@@ -1,0 +1,56 @@
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { describe, expect, it } from "vitest";
+import { SOURCE_INDEX_BASE } from "../../src/catalog/sources/sourceCatalogBuilder";
+import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
+import pools from "../data/region-resource-pools.v1.json";
+import { auditRegionalEnemyResourceRoutes, buildRegionalEnemyResourceRoutes } from "../lib/regionalEnemyResourceRoutes";
+import type { OfficialRow } from "../lib/officialDropTables";
+
+const official = JSON.parse(gunzipSync(readFileSync("scripts/data/official-drop-rows.v1.json.gz")).toString()) as {
+    rows: OfficialRow[]; sha256: string };
+const catalog = Object.fromEntries(Object.values(pools.ids).map(path => ["items:/Lotus/Types/" + path, {}]));
+
+describe("regional enemy resource rolls", () => {
+    it("uses the exact enemy roll and regional selection separately", () => {
+        const routes = buildRegionalEnemyResourceRoutes(official.rows, catalog, SOURCE_INDEX_BASE, official.sha256);
+        expect(routes).toHaveLength(854);
+        const drekar = routes.find(r => r.sourceId === "data:resourcebyavatar/drekar-lancer" && r.rewardItemId.endsWith("/PolymerBundle"));
+        const kuva = routes.find(r => r.sourceId === "data:resourcebyavatar/kuva-heavy-gunner" && r.rewardItemId.endsWith("/Salvage"));
+        expect(drekar?.context.locationLabel).toBe("Uranus");
+        expect(kuva?.context.locationLabel).toBe("Kuva Fortress");
+        expect(drekar?.chance.kind === "conditional" ? drekar.chance.value : 0).toBeCloseTo(0.3794);
+        expect(kuva?.chance.kind === "conditional" ? kuva.chance.value : 0).toBeCloseTo(0.7588);
+        const nullifier = routes.find(r => r.sourceId === "data:resourcebyavatar/corrupted-nullifier");
+        expect(nullifier?.context.stageLabel).toContain("level 30+");
+        expect(nullifier?.prerequisites).toContainEqual({ kind: "node", id: "junction_earth_mars" });
+        const ranger = routes.find(r => r.sourceId === "data:resourcebyavatar/vapos-tech-ranger" && r.rewardItemId.endsWith("/Salvage"));
+        expect(ranger?.chance).toMatchObject({ kind: "conditional", trigger: { kind: "known", value: 0.15 } });
+        const ballista = routes.filter(r => r.sourceId === "data:resourcebyavatar/ballista" && r.rewardItemId.endsWith("/Salvage"));
+        expect(ballista.map(r => r.context.locationLabel).sort()).toEqual(["Mars", "Sedna"]);
+        expect(new Set(routes.map(r => r.id)).size).toBe(routes.length);
+        expect(routes.filter(r => r.sourceId === "data:resourcebyavatar/butcher" && r.rewardItemId.endsWith("/Salvage")))
+            .toHaveLength(1);
+        expect(routes.filter(r => r.sourceId === "data:resourcebyavatar/butcher" && r.rewardItemId.endsWith("/PolymerBundle"))
+            .map(r => r.context.locationLabel).sort()).toEqual(["Mercury", "Uranus"]);
+        const butcher = routes.find(r => r.sourceId === "data:resourcebyavatar/butcher" && r.rewardItemId.endsWith("/Salvage"));
+        expect(butcher).toMatchObject({ quantityMin: 75, quantityMax: 150,
+            context: { locationLabel: "Sedna", enemyId: "data:resourcebyavatar/butcher" },
+            chance: { kind: "conditional", value: 0.3872, trigger: { kind: "known", value: 0.07 } } });
+        expect(classifyRouteAvailability(butcher!)).toBe("permanent");
+        expect(butcher?.context.stageLabel).toContain("non-Survival");
+        auditRegionalEnemyResourceRoutes(routes, official.rows, catalog, SOURCE_INDEX_BASE, official.sha256);
+        expect(() => auditRegionalEnemyResourceRoutes(routes.slice(1), official.rows, catalog, SOURCE_INDEX_BASE, official.sha256)).toThrow();
+    });
+    it("rejects a refreshed official snapshot until the native lists are reviewed", () => {
+        expect(() => buildRegionalEnemyResourceRoutes(official.rows, catalog, SOURCE_INDEX_BASE, "changed")).toThrow();
+    });
+    it("rejects changed official enemy rolls", () => {
+        const changed = official.rows.map(r => r.sourceId === "data:resourcebyavatar/butcher"
+            && r.section === "Resource Drops by Source" ? { ...r, trigger: 0.08 } : r);
+        expect(() => buildRegionalEnemyResourceRoutes(changed, catalog, SOURCE_INDEX_BASE, official.sha256)).toThrow();
+        const changedRanger = official.rows.map(r => r.sourceId === "data:resourcebyavatar/vapos-tech-ranger"
+            && r.section === "Resource Drops by Source" ? { ...r, trigger: 0.07 } : r);
+        expect(() => buildRegionalEnemyResourceRoutes(changedRanger, catalog, SOURCE_INDEX_BASE, official.sha256)).toThrow();
+    });
+});

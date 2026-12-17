@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "entries": [
+    {
+      "routeId": "local-route:494a496e8e10f7fc8127aeb0",
+      "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "rotation": "B",
+      "fingerprint": "07c2ade8a095e34821bed2a16e4c2886f4b258c2546ff971b2d5e59a7c557f4d"
+    },
+    {
+      "routeId": "local-route:53496b968e7f987b1075ecfc",
+      "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+      "rotation": "B",
+      "fingerprint": "6e1f247f9535837f580029c3d9a7f1c996ad8f7910c841fd447fb141b513b1de"
+    },
+    {
+      "routeId": "local-route:9526cb23d36b387d45272ba7",
+      "rewardItemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "rotation": "B",
+      "fingerprint": "7dbfa156ac338ba54584b3298893e2bc8ee64f857fb81e6f40ff4aa7d6c15a45"
+    },
+    {
+      "routeId": "local-route:abca84d4e1c5268329b1aea4",
+      "rewardItemId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
+      "rotation": "B",
+      "fingerprint": "ffbca345b0965bedc4c9a2a2d0c86d0b2699b7e2da13ec101d8690b11b3d0be8"
+    }
+  ]
+}

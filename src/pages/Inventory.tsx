@@ -8,10 +8,8 @@ import {
 } from "../domain/catalog/loadFullCatalog";
 import { OVERLEVEL_WEAPON_PATHS } from "../domain/catalog/overLevelWeapons";
 import { useTrackerStore } from "../store/store";
-import {
-  determineItemAvailability,
-  getBlockingReasons,
-} from "../domain/logic/plannerEngine";
+import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
+import { describeAcquisitionPrerequisite } from "../components/acquisition/acquisitionPresentation";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
 import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
@@ -58,13 +56,11 @@ import { useCollectionVirtualWindow } from "../components/collection/useCollecti
 import { getAllWikiBlueprintReferencedCatalogIds, getWikiBlueprintRequirements } from "../catalog/items/wikiBlueprintRequirements";
 import { getEntityImageUrl } from "../utils/entityImage";
 import { getSyndicateVendorOffer, getSyndicateVendorPrice, parseSyndicateVendorLabel } from "../catalog/sources/syndicateVendorPricing";
-import { buildCatalogSharedRequirementPlan, getWfcdRequirementRecipes } from "../domain/logic/sharedRequirementCatalog";
+import { buildCatalogSharedRequirementPlan, createCatalogSourceAccessEvaluator, getWfcdRequirementRecipes } from "../domain/logic/sharedRequirementCatalog";
 import { getManualReleaseDateFallback, withManualReleaseDateFallback } from "../catalog/items/manualReleaseDates";
 import {
-  GroupedSourceList,
   classifySourceFamilyFromCatalog,
   classifySourceFamilyFromDropLocation,
-  dedupeGroupedSourceEntries,
   extractInlinePriceMeta,
   type SourceFamily,
   type GroupedSourceBadge,
@@ -765,25 +761,6 @@ export function buildInventorySourceEntries(args: {
   return [...catalogEntries, ...dropEntries];
 }
 
-function getKnownMarketPrices(rawData: Record<string, unknown> | null | undefined, fallbackCredits?: number | null) {
-  const regularPriceRaw = Number(rawData?.RegularPrice ?? 0);
-  const premiumPriceRaw = Number(rawData?.PremiumPrice ?? 0);
-  const fallbackCreditValue = Number(fallbackCredits ?? 0);
-
-  return {
-    marketCreditsPrice:
-      (Number.isFinite(fallbackCreditValue) && fallbackCreditValue > 0
-        ? fallbackCreditValue
-        : Number.isFinite(regularPriceRaw) && regularPriceRaw > 0
-          ? regularPriceRaw
-          : null),
-    marketPlatinumPrice:
-      Number.isFinite(premiumPriceRaw) && premiumPriceRaw > 0
-        ? premiumPriceRaw
-        : null,
-  };
-}
-
 type SortKey =
   | "az"
   | "za"
@@ -1372,19 +1349,6 @@ function fmtPct(v: number): string {
 function fmtMult(v: number): string {
   return `${v.toFixed(1)}x`;
 }
-
-const SOURCE_FAMILY_LABELS: Record<Exclude<SourceFamily, "all">, string> = {
-  vendor: "Vendor",
-  mission: "Mission",
-  cache: "Cache",
-  relic: "Relic",
-  enemy: "Enemy",
-  activity: "Activity",
-  market: "Market",
-  quest: "Quest",
-  crafting: "Crafting",
-  other: "Other",
-};
 
 const POLARITY_LABELS: Record<string, string> = {
   madurai: "Madurai (V)",
@@ -2402,7 +2366,7 @@ const EMPTY_ARRAY: never[] = [];
 
 // 5.2 Filter mode types
 type OwnershipFilter = "all" | "owned" | "unowned" | "mastered";
-type AccessFilter = "all" | "available" | "partial" | "blocked";
+type AccessFilter = "all" | "available" | "partial" | "blocked" | "unknown";
 type MrColumnFilterMode = "all" | "exists" | "equals" | "lte" | "gte";
 type MasteredColumnFilter = "all" | "mastered" | "unmastered" | "na";
 type ReleaseColumnFilterMode = "all" | "exists" | "before" | "after";
@@ -2453,6 +2417,10 @@ export default function Inventory() {
     () => deriveCompletedMap(completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, counts),
     [completedPrereqs, masteryRank, nodeCompletedMap, railjackIntrinsics, syndicates, counts],
   );
+
+  const evaluateSourceAccess = useMemo(() => createCatalogSourceAccessEvaluator({
+    completedPrereqs: effectiveCompletedPrereqs, counts, vaultTrader: worldState?.vaultTrader,
+  }), [effectiveCompletedPrereqs, counts, worldState?.vaultTrader]);
 
   const goals = useTrackerStore((s) => s.state.goals ?? EMPTY_ARRAY);
   const inventoryCredits = useTrackerStore((s) => s.state.inventory.credits ?? 0);
@@ -3273,11 +3241,7 @@ export default function Inventory() {
       // Available only: at least one acquisition source is accessible
       if (showAvailableOnly) {
         result = result.filter((r) => {
-          const avail = determineItemAvailability(
-            r.id,
-            effectiveCompletedPrereqs,
-            masteryRank,
-          );
+          const avail = evaluateSourceAccess(r.id).state;
           return avail === "available" || avail === "partial";
         });
       }
@@ -3300,9 +3264,7 @@ export default function Inventory() {
 
     if (tableAccessFilter !== "all") {
       result = result.filter(
-        (r) =>
-          determineItemAvailability(r.id, effectiveCompletedPrereqs, masteryRank) ===
-          tableAccessFilter,
+        (r) => evaluateSourceAccess(r.id).state === tableAccessFilter,
       );
     }
 
@@ -3353,7 +3315,7 @@ export default function Inventory() {
     counts,
     mastered,
     overLevelMastered,
-    effectiveCompletedPrereqs,
+    evaluateSourceAccess,
     masteryRank,
     tableTypeFilter,
     tableAccessFilter,
@@ -3621,7 +3583,7 @@ export default function Inventory() {
     }
   }
   if (tableTypeFilter !== "all") activeFilters.push({ id: "table-type", label: `Type: ${tableTypeFilter}`, onRemove: () => setTableTypeFilter("all") });
-  if (tableAccessFilter !== "all") activeFilters.push({ id: "table-access", label: `Access: ${tableAccessFilter === "available" ? "Now" : titleCase(tableAccessFilter)}`, onRemove: () => setTableAccessFilter("all") });
+  if (tableAccessFilter !== "all") activeFilters.push({ id: "table-access", label: `Access: ${tableAccessFilter === "available" ? "Accessible" : titleCase(tableAccessFilter)}`, onRemove: () => setTableAccessFilter("all") });
   if (tableMrFilterMode !== "all") {
     const mrLabel = tableMrFilterMode === "exists" ? "Has MR" : tableMrFilterMode === "equals" ? `MR = ${tableMrFilterValue || "any"}` : tableMrFilterMode === "lte" ? `MR ≤ ${tableMrFilterValue || "any"}` : `MR ≥ ${tableMrFilterValue || "any"}`;
     activeFilters.push({ id: "table-mr", label: mrLabel, onRemove: () => { setTableMrFilterMode("all"); setTableMrFilterValue(""); } });
@@ -3881,9 +3843,10 @@ export default function Inventory() {
                     Access
                     <select className="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-slate-200" value={tableAccessFilter} onChange={(event) => setTableAccessFilter(event.target.value as AccessFilter)}>
                       <option value="all">All access</option>
-                      <option value="available">Now</option>
+                      <option value="available">Accessible</option>
                       <option value="partial">Partial</option>
                       <option value="blocked">Blocked</option>
+                      <option value="unknown">Unverified</option>
                     </select>
                   </label>
                   <label className="grid gap-1 text-xs text-slate-400">
@@ -4320,9 +4283,10 @@ export default function Inventory() {
                           onChange={(e) => setTableAccessFilter(e.target.value as AccessFilter)}
                         >
                           <option value="all">All access</option>
-                          <option value="available">Now</option>
+                          <option value="available">Accessible</option>
                           <option value="partial">Partial</option>
                           <option value="blocked">Blocked</option>
+                      <option value="unknown">Unverified</option>
                         </select>
                       </div>
                     );
@@ -4408,22 +4372,16 @@ export default function Inventory() {
                       r.path,
                     );
                   const rowAllE = ALL_BY_UNIQUE[r.path];
-                  const availability = determineItemAvailability(
-                    r.id,
-                    effectiveCompletedPrereqs,
-                    masteryRank,
-                  );
+                  const availability = evaluateSourceAccess(r.id).state;
                   const availabilityLabel =
-                    availability === "available"
-                      ? "Now"
-                      : availability === "partial"
-                        ? "Partial"
-                        : "Blocked";
+                    availability === "available" ? "Accessible" : availability === "partial" ? "Partial"
+                      : availability === "unknown" ? "Unverified" : "Blocked";
                   const availabilityTone =
                     availability === "available"
                       ? "text-emerald-300 border-emerald-800/50 bg-emerald-950/30"
                       : availability === "partial"
                         ? "text-amber-300 border-amber-800/50 bg-amber-950/30"
+                        : availability === "unknown" ? "text-slate-400 border-slate-700/50 bg-slate-950/30"
                         : "text-rose-300 border-rose-800/50 bg-rose-950/30";
                   const primeAvailability = getPrimeAvailabilityStatus(String(r.id), worldState);
                   const isVaulted = primeAvailability === "vaulted";
@@ -4699,98 +4657,22 @@ export default function Inventory() {
           const matchedSellProtections = sellSafety?.protectionKeys ?? [];
           const activeGoalNeeds = sellSafety?.activeGoalNeeds ?? [];
 
-          const acq = getAcquisitionByCatalogId(selectedDetailId);
-          const sources: string[] = Array.isArray(acq?.sources)
-            ? (acq.sources as string[])
-            : [];
-          const recRaw = rec?.raw as Record<string, unknown> | undefined;
-          const lotusData = (recRaw?.rawLotus as { data?: Record<string, unknown> } | undefined)?.data
-            ?? (recRaw?.data as Record<string, unknown> | undefined)
-            ?? null;
-          const { marketCreditsPrice, marketPlatinumPrice } = getKnownMarketPrices(
-            lotusData,
-            typeof (allE as { marketCost?: unknown } | null)?.marketCost === "number"
-              ? Number((allE as { marketCost?: number }).marketCost)
-              : null,
-          );
-          const itemSourceEntries = buildInventorySourceEntries({
-            itemName: name,
-            sourceIds: sources,
-            drops: resolveDropsForUniqueName(uniqueName),
-            worldState,
-            marketCreditsPrice,
-            marketPlatinumPrice,
-          });
           const componentModels = (allE?.components ?? []).map((comp, i) => {
-            const componentKey = `${comp.uniqueName ?? comp.name}:${i}`;
-            const resolvedCompDrops = resolveComponentDrops(comp);
-            const compCatalogId = comp.uniqueName
-              ? (`items:${comp.uniqueName}` as import("../domain/catalog/loadFullCatalog").CatalogId)
-              : null;
-            const compAcq = compCatalogId
-              ? getAcquisitionByCatalogId(compCatalogId)
-              : null;
-            const compRecord = compCatalogId ? FULL_CATALOG.recordsById[compCatalogId] : null;
-            const compRecordRaw = (compRecord?.raw as Record<string, unknown> | undefined) ?? null;
-            const compLotusData =
-              (compRecordRaw?.rawLotus as { data?: Record<string, unknown> } | undefined)?.data
-              ?? (compRecordRaw?.data as Record<string, unknown> | undefined)
-              ?? null;
-            const { marketCreditsPrice: componentMarketCreditsPrice, marketPlatinumPrice: componentMarketPlatinumPrice } =
-              getKnownMarketPrices(
-                compLotusData,
-                typeof (comp as { marketCost?: unknown }).marketCost === "number"
-                  ? Number((comp as { marketCost?: number }).marketCost)
-                  : null,
-              );
-            const sourceEntries = buildInventorySourceEntries({
-              itemName: [comp.name, `${name} ${comp.name}`, `${name} ${comp.name} Blueprint`],
-              sourceIds: compAcq?.sources ?? [],
-              drops: resolvedCompDrops,
-              worldState,
-              marketCreditsPrice: componentMarketCreditsPrice,
-              marketPlatinumPrice: componentMarketPlatinumPrice,
-            });
-            const dedupedEntries = dedupeGroupedSourceEntries(sourceEntries);
-            const familyCounts = dedupedEntries.reduce((map, entry) => {
-              map.set(entry.family, (map.get(entry.family) ?? 0) + 1);
-              return map;
-            }, new Map<Exclude<SourceFamily, "all">, number>());
-            const familySummary = [...familyCounts.entries()]
-              .sort((a, b) => b[1] - a[1])
-              .slice(0, 3)
-              .map(([family, count]) => `${SOURCE_FAMILY_LABELS[family]} ${count}`)
-              .join(" · ");
-
+            const catalogId = comp.uniqueName ? `items:${comp.uniqueName}` as CatalogId : null;
             return {
-              key: componentKey,
-              catalogId: compCatalogId,
+              key: `${comp.uniqueName ?? comp.name}:${i}`,
+              catalogId: catalogId && FULL_CATALOG.recordsById[catalogId] ? catalogId : null,
               component: comp,
-              entries: dedupedEntries,
-              acquisitionCount: dedupedEntries.length,
-              familySummary,
-              sourceIds: compAcq?.sources ?? [],
-              hasDrops: resolvedCompDrops.length > 0,
-              ownedCount: compCatalogId ? safeInt(counts[String(compCatalogId)] ?? 0, 0) : 0,
+              ownedCount: catalogId ? safeInt(counts[String(catalogId)] ?? 0, 0) : 0,
             };
           });
           const activeComponent =
             componentModels.find((component) => component.key === selectedComponentKey)
             ?? componentModels[0]
             ?? null;
-          const avail = determineItemAvailability(
-            selectedDetailId,
-            effectiveCompletedPrereqs,
-            masteryRank,
-          );
-          const blockingReasons =
-            avail !== "available"
-              ? getBlockingReasons(
-                  selectedDetailId,
-                  effectiveCompletedPrereqs,
-                  masteryRank,
-                )
-              : [];
+          const sourceAccess = evaluateSourceAccess(selectedDetailId);
+          const avail = sourceAccess.state;
+          const blockingReasons = sourceAccess.missing.map(describeAcquisitionPrerequisite);
           const isOwned = safeInt(counts[String(selectedDetailId)] ?? 0, 0) > 0;
           const isMastered = checkMastered(
             mastered,
@@ -4803,19 +4685,16 @@ export default function Inventory() {
               ? "text-emerald-400"
               : avail === "partial"
                 ? "text-amber-400"
-                : "text-rose-400";
+                : avail === "unknown" ? "text-slate-400" : "text-rose-400";
           const availLabel =
-            avail === "available"
-              ? "Available"
-              : avail === "partial"
-                ? "Partial Access"
-                : "Blocked";
+            avail === "available" ? "Available" : avail === "partial" ? "Partial Access"
+              : avail === "unknown" ? "Unverified" : "Blocked";
           const accessExplanation =
             avail === "available"
-              ? "At least one acquisition path is open for your current progression."
+              ? "The recorded source requirements are satisfied for your current progression."
               : avail === "partial"
-                ? "Some acquisition paths are open now, but other sources are still gated by mastery rank or progression requirements."
-                : "No current acquisition path is open for your present mastery rank or progression state.";
+                ? "At least one source is accessible. Other methods may be gated or unverified."
+                : avail === "unknown" ? "Source access could not be verified from the recorded progression." : "Recorded sources are unavailable or require additional progression.";
 
           const cat = allE?.category ?? "";
           const isWeapon = [
@@ -4877,7 +4756,7 @@ export default function Inventory() {
                       {(allE?.masteryReq ?? 0) > 0 ? <WorkspaceStat label="Mastery" value={`MR ${allE!.masteryReq}`} hint="Required rank" /> : null}
                       {allE?.type ? <WorkspaceStat label="Type" value={allE.type} hint={allE?.category ?? "Catalog entry"} /> : null}
                       <WorkspaceStat label="Owned" value={isOwned ? "Yes" : "No"} hint={isMastered ? "Mastered in profile" : "Not mastered yet"} />
-                      <WorkspaceStat label="Access" value={availLabel} hint={avail === "available" ? "Ready to acquire or use" : "Review blockers below"} />
+                      <WorkspaceStat label="Access" value={availLabel} hint="Source requirements" />
                     </>
                   }
                   className="overflow-hidden"
@@ -5237,7 +5116,7 @@ export default function Inventory() {
                   {avail !== "available" && (
                     <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5">
                       <Label color={avail === "partial" ? "text-amber-400" : "text-rose-400"}>
-                        {avail === "partial" ? "Why Access Is Partial" : "Why Access Is Blocked"}
+                        {avail === "partial" ? "Source access varies" : avail === "unknown" ? "Source access unverified" : "Source access blocked"}
                       </Label>
                       <p className={["mb-2 text-xs leading-relaxed", avail === "partial" ? "text-amber-200" : "text-rose-300"].join(" ")}>
                         {accessExplanation}
@@ -5308,33 +5187,8 @@ export default function Inventory() {
                   )}
 
                   <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5">
-                    <Label>Source Locations</Label>
-                    {itemSourceEntries.length > 0 ? (
-                      <GroupedSourceList entries={itemSourceEntries} maxHeightClassName="max-h-[24rem]" />
-                    ) : (
-                      <div className="rounded-[24px] border border-dashed border-slate-800/60 px-4 py-6 text-sm text-slate-500">
-                        No drop data available.
-                        <a
-                          href={wikiUrl(name) + "#Acquisition"}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="ml-2 inline-flex items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors"
-                        >
-                          <svg
-                            className="w-3 h-3"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                          >
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                            <polyline points="15 3 21 3 21 9" />
-                            <line x1="10" y1="14" x2="21" y2="3" />
-                          </svg>
-                          Wiki
-                        </a>
-                      </div>
-                    )}
+                    <Label>Acquisition methods</Label>
+                    <ItemAcquisitionMethods catalogId={selectedDetailId} />
                   </div>
 
                   {/* Build info */}
@@ -5434,11 +5288,7 @@ export default function Inventory() {
                                           </span>
                                         )}
                                       </div>
-                                      <div className="mt-1 text-sm text-slate-500">
-                                        {model.acquisitionCount > 0
-                                          ? `${model.acquisitionCount} acquisition path${model.acquisitionCount === 1 ? "" : "s"}`
-                                          : "No structured acquisition data"}
-                                      </div>
+
                                     </div>
                                   </div>
                                   <div className="mt-4 border-t border-slate-800/60 pt-3">
@@ -5474,9 +5324,7 @@ export default function Inventory() {
                                         </div>
                                       </div>
                                     ) : null}
-                                    <div className="text-[12px] leading-relaxed text-slate-400">
-                                      {model.familySummary || "Wiki-only or unstructured source data"}
-                                    </div>
+
                                   </div>
                                 </button>
                               );
@@ -5495,11 +5343,7 @@ export default function Inventory() {
                                       </span>
                                     ) : null}
                                   </div>
-                                  <div className="mt-1 text-sm text-slate-400">
-                                    {activeComponent.acquisitionCount > 0
-                                      ? `${activeComponent.acquisitionCount} acquisition path${activeComponent.acquisitionCount === 1 ? "" : "s"}`
-                                      : "No structured acquisition data"}
-                                  </div>
+
                                   {activeComponent.catalogId ? (
                                     <div className="mt-3 flex items-center gap-3">
                                       <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
@@ -5530,17 +5374,14 @@ export default function Inventory() {
                                     </div>
                                   ) : null}
                                 </div>
-                                <div className="max-w-[32rem] text-right text-sm text-slate-500">
-                                  {activeComponent.familySummary || "Wiki-only or unstructured source data"}
-                                </div>
+
                               </div>
                               <div className="px-4 py-4">
-                                {activeComponent.entries.length > 0 ? (
-                                  <GroupedSourceList entries={activeComponent.entries} maxHeightClassName="max-h-[28rem]" />
+                                {activeComponent.catalogId ? (
+                                  <ItemAcquisitionMethods catalogId={activeComponent.catalogId} />
                                 ) : (
-                                  <div className="rounded-[20px] border border-dashed border-slate-800/60 px-4 py-6 text-sm text-slate-500">
-                                    No structured source data available for this component.
-                                  </div>
+                                  <a className="text-sm underline" href={wikiUrl(activeComponent.component.name) + "#Acquisition"}
+                                    target="_blank" rel="noopener noreferrer">Check the Warframe Wiki</a>
                                 )}
                               </div>
                             </div>

@@ -1,0 +1,174 @@
+# Acquisition overhaul validation
+
+## Status
+
+Acceptance remains open. The full catalog and source research, independent review, browser performance comparison and review-ready PR remain outstanding. No merge or deployment has been performed.
+
+## Checks
+
+- Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.
+- Production TypeScript and Vite build pass on the latest candidate.
+- Source, prerequisite, farming availability, farming obtainability, data snapshot and farming recommendation validators pass.
+- Focused acquisition, identity, recipe, availability and presentation tests pass. The latest Nightwave mapping and relic gate run passed 10 tests across 3 files.
+- The 12 non-optimizer shards passed after retrying the timed-out shard and correcting the legacy Nightwave blueprint mapping. The corrected source-integrity shard passed on retry. Other shards ran before that last mapping change.
+- The regional and Conclave batches passed 22 focused tests across 7 files and 17 tests across the official-table and regional files. Candidate fingerprint and regional consistency audits, source validation, prerequisite and farming audits, data snapshot and recommendation validation, production build, and focused ESLint passed. Regeneration reproduced the acquisition snapshot SHA256 76d248d75dd1fbe5ec7736de2571071d951a688f0cd987e58d22d8c717b32e7a. The build retains the existing large-chunk warning.
+- Focused ESLint passed for the new reconciliation code. Two existing legacy files have 49 pre-existing explicit-any errors at both the base and candidate revisions.
+- The in-app production preview displayed the Nightwave component blueprint with its permanent Cred Offering and cost of 35. The Salvage production preview showed regional summaries and readable Junction labels after the UI correction. Earlier preview checks covered Io payouts, mobile overflow and both themes.
+
+## Regression limitations
+
+The optimizer comparison remains inconclusive. In the matched individual run, 53 of 85 candidate cases and 54 of 85 base cases timed out. An earlier mixed-defense TTK assertion also reproduced at the pinned base. Timeouts are not passes. Additional matched runs and individual investigation are required before release.
+
+The scoped Node search benchmark measures shared-dependency imports and repeated queries. Browser cold load, navigation, on-demand requests, recomputation and memory comparisons remain open.
+
+## Release checks
+
+Run both audit modes, deterministic generation, `npm run build`, `npm run validate:sources`, `npm run audit:prerequisites`, `npm run audit:farming-availability`, `npm run audit:farming-obtainability`, `npm run validate:data-snapshot`, `npm run validate:farming-recommendations`, focused lint and diff checks. Run the repository regression shards and compare failures against the pinned base under matched conditions.
+
+Verify synthetic-profile import, owned vaulted relics, live availability changes and all acquisition consumers in the production preview, including mobile and dark mode. Complete independent source review and the final census before opening a review-ready PR.
+
+## Regional, Riven, Tau and Narmer follow-up
+
+The focused identity, currency and Narmer test run passed 27 tests across 3 files. The candidate and baseline acquisition audits passed. Regeneration reproduced the compressed production snapshot SHA256 `a9dbb2eb8bc2242eaf88528b6ba2e60aa164f6668b2e554d2630acc538145470`.
+
+Source validation, prerequisite audit, farming availability and obtainability audits, data snapshot validation, farming recommendation and production validation, production build and focused ESLint passed. The build retains the existing large-chunk warning. Earlier focused regional and Constellations tests passed. Full regression acceptance, independent source review and browser performance comparison remain open. Optimizer timeouts and the reproduced base assertion remain inconclusive.
+## Boss regions, entity dispositions and source blockers
+
+The focused run passed 35 tests across five files. Candidate audit, focused lint and production build passed. The production validators and deterministic regeneration passed for the boss-region batch. The compressed snapshot SHA256 was `e6aa15d615e135677b80830f6bdcc1bc5c97cfd744f06e2420ab1e0ec39041ee` after the Höllars and key identity changes. The source review ledger retains eight blocked records and the non-item ledger retains 919 exact entity dispositions. Full acceptance remains open.
+## Regional leads, Index wagers and cache bundles
+
+The source queue and regional lead generation pass the candidate audit. The focused Index, cache and production reconciliation run passed 33 tests across three files. The candidate audit checks all 138 annotated non-currency cache rows against the published table. The production build, source and prerequisite audits, farming availability and obtainability audits, snapshot and recommendation validators, and focused lint passed. Lint reports four existing Star Chart warnings. Both acquisition audit modes passed. Repeat generation reproduced compressed snapshot SHA256 81cb0598a39b12c62e16c570454c41742fabdf9262c7427c5db88bc8817c63d9. Full regression acceptance remains open.
+
+## Conclave and Salvage checkpoint
+
+The focused Conclave run passed four tests. The candidate audit verifies 54 shared rewards against official rows and all 742 crosswalk targets. It also checks the Salvage item-wide coverage fingerprint and its 44 source review links. Full-catalog research and release acceptance remain open.
+
+## Boss resource overlap checkpoint
+
+Ten focused tests passed across the regional boss and presentation files. The candidate and baseline audits, scoped ESLint, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation validators, and production build passed. Repeat generation reproduced compressed snapshot SHA256 a3898a1ee294796672386b827c155fffa81230d5851950c1b3c6c432aa6ad37b. The existing Vite large-chunk warning remains.
+
+The candidate audit checks nine direct-cell source crosswalks and reconstructs the boss routes from the pinned official rows and regional pools. The scoped reviews retain the per-roll interpretation. Full regression and independent source review remain open.
+
+## Shared availability follow-up
+
+Twenty-one focused tests passed across availability, boss, Narmer and source-family files. Both acquisition audits, scoped ESLint, farming availability and obtainability audits, snapshot and recommendation validators, and the production build passed. The Vite large-chunk warning remains.
+
+## Relic opening reconciliation
+
+The focused relic tests passed 6 tests across 3 files. The candidate audit validates the 96 Vanguard and 48 Lith G12 crosswalk entries, the pinned relic definitions, and the scoped Meso D1 bundle correction. The opening check covers 20,144 routes with zero exceptions. The review migration ledger records the changed Requiem field fingerprints.
+
+Source validation, prerequisite and farming audits, data snapshot and recommendation validation, production build, focused ESLint, and both acquisition audit modes passed. Repeat generation reproduced SHA256 25928b36c25ab7e47a78e152246ab11a00a0325a7661a6c57cfbd4cb80c065ce. The build retains the existing large-chunk warning. The full-corpus and browser performance gates remain open.
+
+The final availability follow-up passed 11 focused tests across 4 files, the production build, all source and farming validators, both acquisition audits, focused lint and the diff check. The generated source-availability index excludes relic opening routes so they cannot imply permanent acquisition of the relic. Vanguard offers require fresh World State evidence.
+
+## Nitain source batch
+
+Four focused tests passed across two files. The candidate audit verifies the two enemy crosswalks, their conditional probabilities and the Wolf Beacon cost. The scoped review ledger records the Nitain and Beacon facts and remaining source questions.
+
+Both acquisition audits, production build, source and farming validators, focused lint and diff checks passed. Repeat generation reproduced SHA256 625c92e63afa59e1ad22e72a9ed0c859b9b9d27f54a2ca9bacf537cfddffc29b. Full acceptance remains open.
+
+
+## Nitain mission follow-up
+
+Two focused tests and the candidate audit passed. The audit checks 20 reconciled cache, bounty and historical event routes against the pinned official rows. Seven cache labels without current node matches remain open. Region-level gates are recorded as partial where local unlocks are unverified.
+
+## Rare-resource checkpoint
+
+The scoped tests passed 23 cases. Both acquisition audits, source and farming validators, production build, focused lint and diff checks passed. The audit checks all six exported recipes and the three documented Market offers. The other three blueprint acquisitions remain blocked.
+
+## Forma identity and purchases
+
+Ten focused tests passed across three files. Production build, source and farming validators, both acquisition audits, scoped lint and diff checks passed. Repeat generation reproduced the route snapshot. Legacy explicit-any lint violations in two existing files were disabled for those files during scoped lint. Full-corpus certification remains open.
+
+## Operational Supply
+
+Three focused tests passed. The candidate audit checks all 32 reconciled event listings and the Forma price. Production build, focused lint, source and farming validators, both acquisition audits and diff checks passed. Four unmatched listings remain open.
+
+## Forma containers
+
+Two focused tests passed. The candidate audit checks all five container opportunities, including the separate 12.5% puzzle roll. Production build, focused lint, source and farming validators, both acquisition audits and diff checks passed after removing an unused test parameter.
+
+## Forma activity rewards
+
+Five focused tests passed across activity and Operational Supply files. The candidate audit checks the Baro cost, Archon bundle, cache rotation and progression gates. Build, focused lint, source and farming validators, both acquisition audits and diff checks passed.
+
+## Forma progression rewards
+
+The focused progression test, candidate audit, source and production farming validators, and both farming audits passed. The compiled source catalog must be regenerated before validating a newly registered source. Full-corpus certification and browser acceptance remain open.
+
+## Market blueprint crosswalk
+
+The focused crosswalk regression, candidate audit, source and production farming validators, and both farming audits passed. The regression checks every reconciled offer and rejects a modified price. Full-corpus certification and browser acceptance remain open.
+
+## Market evidence validation
+
+The focused Market tests passed six cases across three files. The candidate audit checks all 560 pinned offers, the five sentinel aliases, retired Machete routes and both Omni Forma quantities. Repeat generation matched all 132 checked output hashes. The production build, source and farming validators, both farming audits, baseline and candidate acquisition audits, and focused lint passed during the Market pass. Full-corpus certification and responsive acceptance remain open.
+
+## Omni Forma validation
+
+The focused Omni Forma tests, ESLint, source validation, production farming validation, both farming audits and both acquisition audits passed. The production build passed before the final source-label correction. Repeat generation matched 160 output hashes. Full-corpus certification and browser acceptance remain open.
+
+## Regional source registration
+
+The regional source coverage tests, focused ESLint, source and farming validators, both farming audits, both acquisition audits and the production build passed. The source catalog has 86 pre-existing ESLint errors before and after this change. The full regression run exposed stale dependency fixtures and a Market chance expectation, which were corrected and passed their focused tests. The unsharded full suite was stopped after a test ran for over five minutes. The repository file shards passed 13 of 15 groups. The two timed-out groups were isolated, and 19 ordinary files plus four oracle files passed. The shared optimizer rank oracle exceeded a 120-second process timeout and remains unverified in this pass. The focused farming-data suite passed 108 tests. Repeat generation matched 160 hashes. The production build passed with the existing chunk-size warning.
+
+## Regional enemy resource validation
+
+Both acquisition audits, nine focused tests, scoped ESLint, source and farming validators, both farming audits, snapshot and recommendation validation, and the production build passed. The farming-data suite passed 108 tests across 22 files. The existing Vite chunk warning remains. Full regression and independent review remain open.
+
+## Regional variant validation
+
+The production build, source and farming validators, prerequisite and farming audits, snapshot and recommendation checks, farming-data tests, both acquisition audits and scoped lint passed. The focused regional tests passed nine cases after correcting a floating-point comparison. Full regression and independent review remain open.
+
+## Regional faction validation
+
+The candidate and baseline audits, production build, source, prerequisite and farming checks, snapshot and recommendation validation, farming-data suite, nine focused tests and scoped lint passed. The existing Vite chunk warning remains. Full regression and independent review remain open.
+
+## Vapos Ranger validation
+
+Both acquisition audits, the production build, all source and farming validators, prerequisite and farming audits, farming-data tests, nine focused tests and scoped lint passed. The focused tests reject a changed Ranger trigger. Full regression and independent review remain open.
+
+## Native faction validation
+
+The public Wiki revision verifier passed for all 11 lists. Both acquisition audits, ten focused tests, scoped lint, the production build, source and farming validators, prerequisite and farming audits, snapshot and recommendation checks, and farming-data tests passed. The existing Vite chunk warning remains. Full regression and independent review remain open.
+
+## Regional context validation
+
+The pinned-list verifier, ten focused tests, scoped lint, both acquisition audits, production build, source and farming validators, prerequisite and farming audits, snapshot and recommendation checks and farming-data tests passed. The existing Vite warning remains.
+
+## Regional source coverage validation
+
+Four focused tests, scoped lint and both acquisition audits passed. Repeated audit generation reproduced all ten candidate audit output hashes. Runtime route data is unchanged in this audit-only batch.
+
+## Research Dante validation
+
+Both acquisition audits, three focused tests, scoped lint, source and prerequisite validation, farming audits, snapshot and recommendation validation, farming-data tests and the production build passed. Repeated generation reproduced 212 tracked generated files. The Simulacrum claim state remains unknown to the recommendation classifier. Full regression and independent review remain open.
+
+
+## Relic and Inventory follow-up
+
+The candidate and baseline audits, prerequisite audit, source validation, farming availability and obtainability audits, data snapshot, production and recommendation validators, 125 farming data tests, focused lint and production build passed. Inventory lint has the same 49 diagnostics as its unchanged baseline. The build retains the large-chunk warning.
+
+The preview verified Ruvox Blade Blueprint navigation, Armatus and Loid methods, Neo Y2 mission labels and a single Akkad entry, and vaulted relic messaging. The recommendation validator now checks direct Armatus overlap separately from shared relic tables. A prior quantity failure exposed circular mission inputs and was corrected in the generator. The full regression and independent review gates remain open.
+
+## Relic and shared acquisition presentation checkpoint
+
+The production build and focused acquisition validators pass. All 178 non-optimizer test files passed across 15 shards, with shard 12 passing on an isolated retry after its initial timeout. These runs cover 1,533 tests. The optimizer comparison remains inconclusive as described above.
+
+Repeat generation changed none of 258 generated files. The production preview verified reconciled relic mission opportunities, Foundry ingredient links, and vaulted relic messaging. The existing Vite large-chunk warning remains. Full acceptance is open.
+
+## Bounty summary validation
+
+The candidate audit verifies all 326 crosswalk entries against published rows and checks the Nano Spores review migration. Baseline and candidate audits, nine focused tests, focused lint, production build, source and prerequisite checks, farming audits, snapshot validation, recommendation validation and 125 farming-data tests passed. The full optimizer and independent review gates remain open.
+
+## Laboratory and Nano Spores validation
+
+The candidate and baseline audits pass, including the laboratory review migrations and Conclave exclusions. Ten focused tests, focused lint, the production build, 125 farming-data tests and the source, prerequisite, availability, obtainability, snapshot and recommendation checks pass. Repeat generation changed none of 262 files. The full optimizer and independent review remain open.
+
+## Acquisition source checkpoint
+
+The candidate and baseline audits, 13 focused tests, scoped lint, 127 farming tests, source and prerequisite validation, farming audits, snapshot and recommendation validation, and production build passed. Ferrite coverage adds nine reviews across 94 sources; the candidate audit passes at 2,527 reviews and 2,847 reviewed routes. The route snapshot SHA256 is 9563eaef7be304c76c1d9b42d44f3b3b17b15aedab9c3df6c34ead28846f4102. Full regression, independent review and browser performance remain open.
+
+## Current-main reconciliation
+
+Current main `c76cedf4` was fetched and reconciled on a new local branch. Clean dependency installation, candidate and both baseline audits, 16 focused tests, focused lint, 127 farming tests, source and prerequisite checks, farming audits and validators, snapshot validation and production build passed. The clean install reports 30 dependency vulnerabilities, inherited from the current-main lockfile. Full optimizer regression, independent review and browser performance comparison remain open.

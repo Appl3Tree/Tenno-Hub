@@ -71,6 +71,7 @@ describe("shared Farming Planner integration", () => {
             sourceId: "data:node/ceres/bode",
             label: "Ceres - Bode",
             state: "progression-locked" as const,
+            availability: "permanent" as const,
             missingPrereqs: ["junction_mars_ceres"],
         };
         const baseInput = {

@@ -5385,12 +5385,22 @@ for (const source of SOURCE_NODES) {
     if (node) SOURCE_BY_CURATED_NODE_ID.set(node.id, source);
 }
 
+// Wiki Module:Missions/data revision 2833077 resolves ambiguous legacy chart labels.
+const VERIFIED_MISSION_METADATA: Record<string, Partial<Pick<StarChartNode, "name" | "missionType" | "faction">>> = {
+    SolNode65: { name: "Gradivus", missionType: "Sabotage", faction: "Corpus" },
+    SolNode11: { faction: "Grineer" },
+    SolNode189: { missionType: "Rescue" },
+    SolNode741: { missionType: "Assault" },
+};
+
 export const STAR_CHART_NODES: StarChartNode[] = CURATED_STAR_CHART_NODES.map((node) => {
     const source = SOURCE_BY_CURATED_NODE_ID.get(node.id);
     if (!source) return node;
 
     return {
         ...node,
+        ...(source.uniqueName && node.id.endsWith("-(caches)") ? { name: node.name.replace(/ \(Caches\)$/i, "") } : {}),
+        ...VERIFIED_MISSION_METADATA[source.uniqueName],
         sourceUniqueName: source.uniqueName,
         sourceSystemName: source.systemName,
         sourceMissionIndex: source.missionIndex,

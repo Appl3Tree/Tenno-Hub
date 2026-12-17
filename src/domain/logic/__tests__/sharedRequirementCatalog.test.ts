@@ -22,6 +22,21 @@ function walk(children: ChildNode[], output: string[] = []): string[] {
 }
 
 describe("canonical shared requirement adapter", () => {
+    it("allocates imported Forma store IDs and built Forma goals against one stock", () => {
+        const canonical = "items:/Lotus/Types/Items/MiscItems/Forma";
+        const store = "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma";
+        const plan = buildCatalogSharedRequirementPlan({
+            goals: [
+                { id: "first", type: "item", catalogId: canonical, qty: 1, isActive: true },
+                { id: "second", type: "item", catalogId: store, qty: 1, isActive: true },
+            ],
+            inventory: { counts: { [canonical]: 1, [store]: 1 } }, completedPrereqs: {}, spoilerProtection: false,
+        });
+        expect(plan.itemNeeds.find(need => need.itemId === canonical)).toMatchObject({
+            totalDemand: 2, ownedAllocated: 1, remaining: 1,
+        });
+        expect(plan.goals.map(goal => goal.itemId)).toEqual([canonical, canonical]);
+    });
     it("applies the tracked vendor rank to the same requirement across goals", () => {
         const item = "items:/Lotus/Types/Items/MiscItems/WeaponAmpArcaneUnlocker";
         const plan = (rank: boolean) => buildCatalogSharedRequirementPlan({

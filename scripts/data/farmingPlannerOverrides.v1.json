@@ -1,91 +1,623 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-15",
+  "revision": "2026-12-17",
   "overrides": [
+    {
+      "id": "source.activity.archon-hunt",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:activity/archon-hunt",
+      "scope": {
+        "id": "data:activity/archon-hunt"
+      },
+      "rationale": "Distinct documented acquisition opportunity with its own access conditions.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe patch notes",
+          "field": "Acquisition access and rewards",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/32-0-0",
+          "confidence": "verified",
+          "recordKey": "data:activity/archon-hunt"
+        }
+      ],
+      "value": {
+        "id": "data:activity/archon-hunt",
+        "label": "Archon Hunt",
+        "type": "other",
+        "prereqIds": [
+          "quest_veilbreaker"
+        ]
+      }
+    },
+    {
+      "id": "source.vendor.baro-ki-teer.void-surplus",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:vendor/baro-ki-teer/void-surplus",
+      "scope": {
+        "id": "data:vendor/baro-ki-teer/void-surplus"
+      },
+      "rationale": "Distinct documented acquisition opportunity with its own access conditions.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe patch notes",
+          "field": "Acquisition access and rewards",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "confidence": "verified",
+          "recordKey": "data:vendor/baro-ki-teer/void-surplus"
+        }
+      ],
+      "value": {
+        "id": "data:vendor/baro-ki-teer/void-surplus",
+        "label": "Baro Ki’Teer — Void Surplus",
+        "type": "vendor",
+        "prereqIds": [
+          "hub_relay"
+        ]
+      }
+    },
+    {
+      "id": "source.lua-music-puzzle-container",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:resourcebyavatar/rare-orokin-storage-container-lua-music-puzzle",
+      "scope": {
+        "id": "data:resourcebyavatar/rare-orokin-storage-container-lua-music-puzzle"
+      },
+      "rationale": "The Lua Music Puzzle container has a different resource roll from ordinary Rare Orokin Storage Containers.",
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Storage Container",
+          "recordKey": "Orokin container variants",
+          "field": "Lua Music Puzzle resource drop",
+          "sourceUrl": "https://wiki.warframe.com/w/Storage_Container",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:resourcebyavatar/rare-orokin-storage-container-lua-music-puzzle",
+        "label": "Lua Music Puzzle — rare container",
+        "type": "drop",
+        "prereqIds": [
+          "quest_the_second_dream"
+        ]
+      }
+    },
     {
       "id": "source.cavalero-incarnon-market",
       "entity": "source",
       "operation": "add",
       "targetKey": "data:vendor/zariman/cavalero/incarnon-market",
-      "scope": { "id": "data:vendor/zariman/cavalero/incarnon-market" },
+      "scope": {
+        "id": "data:vendor/zariman/cavalero/incarnon-market"
+      },
       "rationale": "Cavalero sells the current weekly Genesis Adapters in the separate Incarnon Market.",
-      "evidence": [{
-        "source": "wiki", "dataset": "Incarnon", "recordKey": "Acquisition", "field": "Incarnon market",
-        "sourceUrl": "https://wiki.warframe.com/w/Incarnon?oldid=2824949", "confidence": "verified"
-      }],
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Incarnon",
+          "recordKey": "Acquisition",
+          "field": "Incarnon market",
+          "sourceUrl": "https://wiki.warframe.com/w/Incarnon?oldid=2824949",
+          "confidence": "verified"
+        }
+      ],
       "value": {
-        "id": "data:vendor/zariman/cavalero/incarnon-market", "label": "Cavalero — Incarnon Market", "type": "vendor",
-        "prereqIds": ["hub_zariman", "quest_the_duviri_paradox", "quest_angels_of_the_zariman", "activity_circuit_steel_path"]
+        "id": "data:vendor/zariman/cavalero/incarnon-market",
+        "label": "Cavalero — Incarnon Market",
+        "type": "vendor",
+        "prereqIds": [
+          "hub_zariman",
+          "quest_the_duviri_paradox",
+          "quest_angels_of_the_zariman",
+          "activity_circuit_steel_path"
+        ]
       }
     },
     {
-      "id": "route.official.tau.fornax-resource.chimeric-distillate", "entity": "route", "operation": "add",
-      "targetKey": "route:official/tau/fornax-resource/chimeric-distillate", "scope": { "id": "route:official/tau/fornax-resource/chimeric-distillate" },
+      "id": "route.official.tau.fornax-resource.chimeric-distillate",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:official/tau/fornax-resource/chimeric-distillate",
+      "scope": {
+        "id": "route:official/tau/fornax-resource/chimeric-distillate"
+      },
       "rationale": "Digital Extremes documents Chimeric Distillate among resources acquired in Fornax missions and bounties, with chances from containers, crates, and enemies.",
-      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
-      "value": { "id": "route:official/tau/fornax-resource/chimeric-distillate", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate", "rewardAlias": { "value": "Chimeric Distillate", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official Fornax resource list names this exact resource.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:activity/tau/fornax-resources", "sourceKind": "mission", "context": { "gameMode": "Fornax missions and bounties", "locationLabel": "Fornax missions and bounties; containers, crates, and enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 45: Tau (PC)",
+          "recordKey": "Fornax Resources",
+          "field": "acquisition activity; numeric probability not published",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "route:official/tau/fornax-resource/chimeric-distillate",
+        "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+        "rewardAlias": {
+          "value": "Chimeric Distillate",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Update 45: Tau (PC)",
+          "rationale": "The official Fornax resource list names this exact resource.",
+          "evidence": {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Fornax Resources",
+            "field": "acquisition activity; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:activity/tau/fornax-resources",
+        "sourceKind": "mission",
+        "context": {
+          "gameMode": "Fornax missions and bounties",
+          "locationLabel": "Fornax missions and bounties; containers, crates, and enemies"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [
+          {
+            "kind": "quest",
+            "id": "quest_tau"
+          }
+        ],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Fornax Resources",
+            "field": "acquisition activity; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        ]
+      }
     },
     {
-      "id": "route.official.tau.fornax-resource.sentient-vitalizer", "entity": "route", "operation": "add",
-      "targetKey": "route:official/tau/fornax-resource/sentient-vitalizer", "scope": { "id": "route:official/tau/fornax-resource/sentient-vitalizer" },
+      "id": "route.official.tau.fornax-resource.sentient-vitalizer",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:official/tau/fornax-resource/sentient-vitalizer",
+      "scope": {
+        "id": "route:official/tau/fornax-resource/sentient-vitalizer"
+      },
       "rationale": "Digital Extremes documents Sentient Vitalizer among resources acquired in Fornax missions and bounties, with chances from containers, crates, and enemies.",
-      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
-      "value": { "id": "route:official/tau/fornax-resource/sentient-vitalizer", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer", "rewardAlias": { "value": "Sentient Vitalizer", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official Fornax resource list names this exact resource.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:activity/tau/fornax-resources", "sourceKind": "mission", "context": { "gameMode": "Fornax missions and bounties", "locationLabel": "Fornax missions and bounties; containers, crates, and enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 45: Tau (PC)",
+          "recordKey": "Fornax Resources",
+          "field": "acquisition activity; numeric probability not published",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "route:official/tau/fornax-resource/sentient-vitalizer",
+        "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer",
+        "rewardAlias": {
+          "value": "Sentient Vitalizer",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Update 45: Tau (PC)",
+          "rationale": "The official Fornax resource list names this exact resource.",
+          "evidence": {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Fornax Resources",
+            "field": "acquisition activity; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:activity/tau/fornax-resources",
+        "sourceKind": "mission",
+        "context": {
+          "gameMode": "Fornax missions and bounties",
+          "locationLabel": "Fornax missions and bounties; containers, crates, and enemies"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [
+          {
+            "kind": "quest",
+            "id": "quest_tau"
+          }
+        ],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Fornax Resources",
+            "field": "acquisition activity; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        ]
+      }
     },
     {
-      "id": "route.official.tau.fornax-resource.universal-amniotika", "entity": "route", "operation": "add",
-      "targetKey": "route:official/tau/fornax-resource/universal-amniotika", "scope": { "id": "route:official/tau/fornax-resource/universal-amniotika" },
+      "id": "route.official.tau.fornax-resource.universal-amniotika",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:official/tau/fornax-resource/universal-amniotika",
+      "scope": {
+        "id": "route:official/tau/fornax-resource/universal-amniotika"
+      },
       "rationale": "Digital Extremes documents Universal Amniotika among resources acquired in Fornax missions and bounties, with chances from containers, crates, and enemies.",
-      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
-      "value": { "id": "route:official/tau/fornax-resource/universal-amniotika", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika", "rewardAlias": { "value": "Universal Amniotika", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official Fornax resource list names this exact resource.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:activity/tau/fornax-resources", "sourceKind": "mission", "context": { "gameMode": "Fornax missions and bounties", "locationLabel": "Fornax missions and bounties; containers, crates, and enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 45: Tau (PC)",
+          "recordKey": "Fornax Resources",
+          "field": "acquisition activity; numeric probability not published",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "route:official/tau/fornax-resource/universal-amniotika",
+        "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika",
+        "rewardAlias": {
+          "value": "Universal Amniotika",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Update 45: Tau (PC)",
+          "rationale": "The official Fornax resource list names this exact resource.",
+          "evidence": {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Fornax Resources",
+            "field": "acquisition activity; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:activity/tau/fornax-resources",
+        "sourceKind": "mission",
+        "context": {
+          "gameMode": "Fornax missions and bounties",
+          "locationLabel": "Fornax missions and bounties; containers, crates, and enemies"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [
+          {
+            "kind": "quest",
+            "id": "quest_tau"
+          }
+        ],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Fornax Resources",
+            "field": "acquisition activity; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        ]
+      }
     },
     {
-      "id": "route.official.tau.fornax-resource.lastbloom-signet", "entity": "route", "operation": "add",
-      "targetKey": "route:official/tau/fornax-resource/lastbloom-signet", "scope": { "id": "route:official/tau/fornax-resource/lastbloom-signet" },
+      "id": "route.official.tau.fornax-resource.lastbloom-signet",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:official/tau/fornax-resource/lastbloom-signet",
+      "scope": {
+        "id": "route:official/tau/fornax-resource/lastbloom-signet"
+      },
       "rationale": "Digital Extremes documents Lastbloom Signet among resources acquired in Fornax missions and bounties, with chances from containers, crates, and enemies.",
-      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
-      "value": { "id": "route:official/tau/fornax-resource/lastbloom-signet", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet", "rewardAlias": { "value": "Lastbloom Signet", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official Fornax resource list names this exact resource.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:activity/tau/fornax-resources", "sourceKind": "mission", "context": { "gameMode": "Fornax missions and bounties", "locationLabel": "Fornax missions and bounties; containers, crates, and enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 45: Tau (PC)",
+          "recordKey": "Fornax Resources",
+          "field": "acquisition activity; numeric probability not published",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "route:official/tau/fornax-resource/lastbloom-signet",
+        "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet",
+        "rewardAlias": {
+          "value": "Lastbloom Signet",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Update 45: Tau (PC)",
+          "rationale": "The official Fornax resource list names this exact resource.",
+          "evidence": {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Fornax Resources",
+            "field": "acquisition activity; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:activity/tau/fornax-resources",
+        "sourceKind": "mission",
+        "context": {
+          "gameMode": "Fornax missions and bounties",
+          "locationLabel": "Fornax missions and bounties; containers, crates, and enemies"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [
+          {
+            "kind": "quest",
+            "id": "quest_tau"
+          }
+        ],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Fornax Resources",
+            "field": "acquisition activity; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        ]
+      }
     },
     {
-      "id": "route.official.tau.fornax-resource.hydraulystic-fluid", "entity": "route", "operation": "add",
-      "targetKey": "route:official/tau/fornax-resource/hydraulystic-fluid", "scope": { "id": "route:official/tau/fornax-resource/hydraulystic-fluid" },
+      "id": "route.official.tau.fornax-resource.hydraulystic-fluid",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:official/tau/fornax-resource/hydraulystic-fluid",
+      "scope": {
+        "id": "route:official/tau/fornax-resource/hydraulystic-fluid"
+      },
       "rationale": "Digital Extremes documents Hydraulystic Fluid among resources acquired in Fornax missions and bounties, with chances from containers, crates, and enemies.",
-      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
-      "value": { "id": "route:official/tau/fornax-resource/hydraulystic-fluid", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid", "rewardAlias": { "value": "Hydraulystic Fluid", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official Fornax resource list names this exact resource.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:activity/tau/fornax-resources", "sourceKind": "mission", "context": { "gameMode": "Fornax missions and bounties", "locationLabel": "Fornax missions and bounties; containers, crates, and enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 45: Tau (PC)",
+          "recordKey": "Fornax Resources",
+          "field": "acquisition activity; numeric probability not published",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "route:official/tau/fornax-resource/hydraulystic-fluid",
+        "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid",
+        "rewardAlias": {
+          "value": "Hydraulystic Fluid",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Update 45: Tau (PC)",
+          "rationale": "The official Fornax resource list names this exact resource.",
+          "evidence": {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Fornax Resources",
+            "field": "acquisition activity; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:activity/tau/fornax-resources",
+        "sourceKind": "mission",
+        "context": {
+          "gameMode": "Fornax missions and bounties",
+          "locationLabel": "Fornax missions and bounties; containers, crates, and enemies"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [
+          {
+            "kind": "quest",
+            "id": "quest_tau"
+          }
+        ],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Fornax Resources",
+            "field": "acquisition activity; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        ]
+      }
     },
     {
-      "id": "route.official.tau.hive-drowned-core", "entity": "route", "operation": "add",
-      "targetKey": "route:official/tau/hive-drowned-core", "scope": { "id": "route:official/tau/hive-drowned-core" },
+      "id": "route.official.tau.hive-drowned-core",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:official/tau/hive-drowned-core",
+      "scope": {
+        "id": "route:official/tau/hive-drowned-core"
+      },
       "rationale": "Digital Extremes states Hive-Drowned Cores drop exclusively from Fornax Vulchies and enemies affected by Black Rain in Fornax missions.",
-      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Hive-Drowned Core", "field": "exclusive enemy sources; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
-      "value": { "id": "route:official/tau/hive-drowned-core", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore", "rewardAlias": { "value": "Hive-Drowned Core", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official resource entry names the exact item and its exclusive enemy sources.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Hive-Drowned Core", "field": "exclusive enemy sources; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:enemy/tau/hive-drowned", "sourceKind": "enemy", "context": { "enemyId": "data:enemy/tau/hive-drowned", "locationLabel": "Fornax Vulchies and Black Rain-affected enemies", "availabilityWindow": "During Fornax missions when Black Rain affects enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the exclusive enemy source but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Hive-Drowned Core", "field": "exclusive enemy sources; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 45: Tau (PC)",
+          "recordKey": "Hive-Drowned Core",
+          "field": "exclusive enemy sources; numeric probability not published",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "route:official/tau/hive-drowned-core",
+        "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+        "rewardAlias": {
+          "value": "Hive-Drowned Core",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Update 45: Tau (PC)",
+          "rationale": "The official resource entry names the exact item and its exclusive enemy sources.",
+          "evidence": {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Hive-Drowned Core",
+            "field": "exclusive enemy sources; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemy/tau/hive-drowned",
+        "sourceKind": "enemy",
+        "context": {
+          "enemyId": "data:enemy/tau/hive-drowned",
+          "locationLabel": "Fornax Vulchies and Black Rain-affected enemies",
+          "availabilityWindow": "During Fornax missions when Black Rain affects enemies"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "Digital Extremes documents the exclusive enemy source but does not publish a numeric probability here."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [
+          {
+            "kind": "quest",
+            "id": "quest_tau"
+          }
+        ],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Hive-Drowned Core",
+            "field": "exclusive enemy sources; numeric probability not published",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        ]
+      }
     },
     {
       "id": "route.wiki.recipe-input.greater-focus-lens-market",
       "entity": "route",
       "operation": "add",
       "targetKey": "route:wiki/greater-focus-lens-market",
-      "scope": { "id": "route:wiki/greater-focus-lens-market" },
+      "scope": {
+        "id": "route:wiki/greater-focus-lens-market"
+      },
       "rationale": "The Wiki documents the completed Greater Focus Lens as a direct 40 Platinum Market purchase; this does not treat its separately purchasable blueprint as the completed item.",
-      "evidence": [{
-        "source": "wiki", "dataset": "Focus Lens", "recordKey": "Greater Focus Lens", "field": "Acquisition",
-        "sourceUrl": "https://wiki.warframe.com/w/Focus_Lens", "confidence": "verified"
-      }],
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Focus Lens",
+          "recordKey": "Greater Focus Lens",
+          "field": "Acquisition",
+          "sourceUrl": "https://wiki.warframe.com/w/Focus_Lens",
+          "confidence": "verified"
+        }
+      ],
       "value": {
         "id": "route:wiki/greater-focus-lens-market",
         "rewardItemId": "items:/Lotus/Types/Items/MiscItems/FocusLensGreater",
         "rewardAlias": {
-          "value": "Greater Focus Lens", "scope": "exact-source", "sourceDataset": "Focus Lens",
+          "value": "Greater Focus Lens",
+          "scope": "exact-source",
+          "sourceDataset": "Focus Lens",
           "rationale": "The Wiki identifies this completed lens as a Market purchase for 40 Platinum.",
-          "evidence": { "source": "warframe-wiki", "dataset": "Focus Lens", "recordKey": "Greater Focus Lens", "field": "Acquisition", "sourceUrl": "https://wiki.warframe.com/w/Focus_Lens", "confidence": "verified" }
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Focus Lens",
+            "recordKey": "Greater Focus Lens",
+            "field": "Acquisition",
+            "sourceUrl": "https://wiki.warframe.com/w/Focus_Lens",
+            "confidence": "verified"
+          }
         },
-        "sourceId": "data:market/platinum", "sourceKind": "market", "context": {},
-        "quantityMin": 1, "quantityMax": 1,
-        "chance": { "kind": "known", "value": 1, "semantics": "guaranteed" },
-        "inputDisposition": "none", "inputs": [], "costsDisposition": "known",
-        "costs": [{ "currencyId": "currency:platinum", "amount": 40 }],
-        "prerequisitesDisposition": "none", "prerequisites": [], "availability": "available",
-        "evidence": [{ "source": "warframe-wiki", "dataset": "Focus Lens", "recordKey": "Greater Focus Lens", "field": "completed lens Market price", "sourceUrl": "https://wiki.warframe.com/w/Focus_Lens", "confidence": "verified" }]
+        "sourceId": "data:market/platinum",
+        "sourceKind": "market",
+        "context": {},
+        "quantityMin": 1,
+        "quantityMax": 1,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "known",
+        "costs": [
+          {
+            "currencyId": "currency:platinum",
+            "amount": 40
+          }
+        ],
+        "prerequisitesDisposition": "none",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "warframe-wiki",
+            "dataset": "Focus Lens",
+            "recordKey": "Greater Focus Lens",
+            "field": "completed lens Market price",
+            "sourceUrl": "https://wiki.warframe.com/w/Focus_Lens",
+            "confidence": "verified"
+          }
+        ]
       }
     },
     {
@@ -93,27 +625,67 @@
       "entity": "route",
       "operation": "add",
       "targetKey": "route:wiki/antiserum-fragment-oestrus",
-      "scope": { "id": "route:wiki/antiserum-fragment-oestrus" },
+      "scope": {
+        "id": "route:wiki/antiserum-fragment-oestrus"
+      },
       "rationale": "The Wiki resource entry identifies Oestrus on Eris as the Antiserum Injector Fragment location. Exact node mapping follows the current Tenno-Hub chart identity; no probability or quantity is added.",
-      "evidence": [{
-        "source": "wiki", "dataset": "Module:Resources/data", "recordKey": "Antiserum Injector Fragment", "field": "Description location",
-        "sourceUrl": "https://wiki.warframe.com/w/Module%3AResources/data", "confidence": "verified"
-      }],
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Module:Resources/data",
+          "recordKey": "Antiserum Injector Fragment",
+          "field": "Description location",
+          "sourceUrl": "https://wiki.warframe.com/w/Module%3AResources/data",
+          "confidence": "verified"
+        }
+      ],
       "value": {
         "id": "route:wiki/antiserum-fragment-oestrus",
         "rewardItemId": "items:/Lotus/Types/Items/MiscItems/SyringeComponent",
         "rewardAlias": {
-          "value": "Antiserum Injector Fragment", "scope": "exact-source", "sourceDataset": "Module:Resources/data",
+          "value": "Antiserum Injector Fragment",
+          "scope": "exact-source",
+          "sourceDataset": "Module:Resources/data",
           "rationale": "The Wiki resource record names this exact item and Oestrus location.",
-          "evidence": { "source": "warframe-wiki", "dataset": "Module:Resources/data", "recordKey": "Antiserum Injector Fragment", "field": "Description location", "sourceUrl": "https://wiki.warframe.com/w/Module%3AResources/data", "confidence": "verified" }
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Module:Resources/data",
+            "recordKey": "Antiserum Injector Fragment",
+            "field": "Description location",
+            "sourceUrl": "https://wiki.warframe.com/w/Module%3AResources/data",
+            "confidence": "verified"
+          }
         },
-        "sourceId": "data:node/eris-mortem/oestrus", "sourceKind": "mission",
-        "context": { "nodeId": "data:node/eris-mortem/oestrus", "gameMode": "Infested Salvage", "locationLabel": "Oestrus, Eris" },
-        "quantityMin": null, "quantityMax": null,
-        "chance": { "kind": "unknown", "reason": "The cited Wiki resource record identifies Oestrus but does not provide a numeric drop probability." },
-        "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [],
-        "prerequisitesDisposition": "none", "prerequisites": [], "availability": "available",
-        "evidence": [{ "source": "warframe-wiki", "dataset": "Module:Resources/data", "recordKey": "Antiserum Injector Fragment", "field": "Description location", "sourceUrl": "https://wiki.warframe.com/w/Module%3AResources/data", "confidence": "verified" }]
+        "sourceId": "data:node/eris-mortem/oestrus",
+        "sourceKind": "mission",
+        "context": {
+          "nodeId": "data:node/eris-mortem/oestrus",
+          "gameMode": "Infested Salvage",
+          "locationLabel": "Oestrus, Eris"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "The cited Wiki resource record identifies Oestrus but does not provide a numeric drop probability."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "none",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "warframe-wiki",
+            "dataset": "Module:Resources/data",
+            "recordKey": "Antiserum Injector Fragment",
+            "field": "Description location",
+            "sourceUrl": "https://wiki.warframe.com/w/Module%3AResources/data",
+            "confidence": "verified"
+          }
+        ]
       }
     },
     {
@@ -121,27 +693,66 @@
       "entity": "route",
       "operation": "add",
       "targetKey": "route:wiki/trembera-essence-pyrus-project",
-      "scope": { "id": "route:wiki/trembera-essence-pyrus-project" },
+      "scope": {
+        "id": "route:wiki/trembera-essence-pyrus-project"
+      },
       "rationale": "The Wiki identifies Trembera Essence as a Pyrus Project event enemy drop and states that the event has concluded on all platforms. Preserve the historical method while marking it currently inaccessible; do not imply recurrence.",
-      "evidence": [{
-        "source": "wiki", "dataset": "The Pyrus Project", "recordKey": "Trembera Essence", "field": "Event enemy drop and event status",
-        "sourceUrl": "https://wiki.warframe.com/w/The_Pyrus_Project", "confidence": "verified"
-      }],
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "The Pyrus Project",
+          "recordKey": "Trembera Essence",
+          "field": "Event enemy drop and event status",
+          "sourceUrl": "https://wiki.warframe.com/w/The_Pyrus_Project",
+          "confidence": "verified"
+        }
+      ],
       "value": {
         "id": "route:wiki/trembera-essence-pyrus-project",
         "rewardItemId": "items:/Lotus/Types/Items/RelayRebuild/PhaseThreeEarthEssence",
         "rewardAlias": {
-          "value": "Trembera Essence", "scope": "exact-source", "sourceDataset": "The Pyrus Project",
+          "value": "Trembera Essence",
+          "scope": "exact-source",
+          "sourceDataset": "The Pyrus Project",
           "rationale": "The Wiki identifies the exact event resource and its enemy-drop activity.",
-          "evidence": { "source": "warframe-wiki", "dataset": "The Pyrus Project", "recordKey": "Trembera Essence", "field": "Event enemy drop", "sourceUrl": "https://wiki.warframe.com/w/The_Pyrus_Project", "confidence": "verified" }
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "The Pyrus Project",
+            "recordKey": "Trembera Essence",
+            "field": "Event enemy drop",
+            "sourceUrl": "https://wiki.warframe.com/w/The_Pyrus_Project",
+            "confidence": "verified"
+          }
         },
-        "sourceId": "data:events/pyrus-project", "sourceKind": "event",
-        "context": { "isEvent": true, "locationLabel": "Pyrus Project enemy drops on Earth, Mercury, Ceres, and Saturn" },
-        "quantityMin": null, "quantityMax": null,
-        "chance": { "kind": "unknown", "reason": "The cited Wiki event page does not provide a numeric enemy-drop probability." },
-        "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [],
-        "prerequisitesDisposition": "unknown", "prerequisites": [], "availability": "temporarily-unavailable",
-        "evidence": [{ "source": "warframe-wiki", "dataset": "The Pyrus Project", "recordKey": "Trembera Essence", "field": "Event ended; enemy drop location", "sourceUrl": "https://wiki.warframe.com/w/The_Pyrus_Project", "confidence": "verified" }]
+        "sourceId": "data:events/pyrus-project",
+        "sourceKind": "event",
+        "context": {
+          "isEvent": true,
+          "locationLabel": "Pyrus Project enemy drops on Earth, Mercury, Ceres, and Saturn"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "The cited Wiki event page does not provide a numeric enemy-drop probability."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "temporarily-unavailable",
+        "evidence": [
+          {
+            "source": "warframe-wiki",
+            "dataset": "The Pyrus Project",
+            "recordKey": "Trembera Essence",
+            "field": "Event ended; enemy drop location",
+            "sourceUrl": "https://wiki.warframe.com/w/The_Pyrus_Project",
+            "confidence": "verified"
+          }
+        ]
       }
     },
     {
@@ -149,27 +760,67 @@
       "entity": "route",
       "operation": "add",
       "targetKey": "route:wiki/proof-fragment-limbo-theorem",
-      "scope": { "id": "route:wiki/proof-fragment-limbo-theorem" },
+      "scope": {
+        "id": "route:wiki/proof-fragment-limbo-theorem"
+      },
       "rationale": "The Wiki documents Proof Fragments dropping from enemies during the Syrtis stage of The Limbo Theorem and allows repeating that stage until enough fragments are collected. The current data model cannot detect active quest stage, so access remains unknown.",
-      "evidence": [{
-        "source": "wiki", "dataset": "The Limbo Theorem", "recordKey": "Nonsense: Syrtis, Mars", "field": "Proof Fragment enemy drops while quest is active",
-        "sourceUrl": "https://wiki.warframe.com/w/The_Limbo_Theorem", "confidence": "verified"
-      }],
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "The Limbo Theorem",
+          "recordKey": "Nonsense: Syrtis, Mars",
+          "field": "Proof Fragment enemy drops while quest is active",
+          "sourceUrl": "https://wiki.warframe.com/w/The_Limbo_Theorem",
+          "confidence": "verified"
+        }
+      ],
       "value": {
         "id": "route:wiki/proof-fragment-limbo-theorem",
         "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Beacon",
         "rewardAlias": {
-          "value": "Proof Fragment", "scope": "exact-source", "sourceDataset": "The Limbo Theorem",
+          "value": "Proof Fragment",
+          "scope": "exact-source",
+          "sourceDataset": "The Limbo Theorem",
           "rationale": "The Wiki identifies Proof Fragments as enemy drops in the Syrtis quest stage.",
-          "evidence": { "source": "warframe-wiki", "dataset": "The Limbo Theorem", "recordKey": "Nonsense: Syrtis, Mars", "field": "Proof Fragment enemy drops while quest is active", "sourceUrl": "https://wiki.warframe.com/w/The_Limbo_Theorem", "confidence": "verified" }
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "The Limbo Theorem",
+            "recordKey": "Nonsense: Syrtis, Mars",
+            "field": "Proof Fragment enemy drops while quest is active",
+            "sourceUrl": "https://wiki.warframe.com/w/The_Limbo_Theorem",
+            "confidence": "verified"
+          }
         },
-        "sourceId": "data:quest/the-limbo-theorem", "sourceKind": "quest",
-        "context": { "gameMode": "Archwing Interception", "stageLabel": "Nonsense: Syrtis, Mars", "locationLabel": "The Limbo Theorem quest stage at Syrtis, Mars" },
-        "quantityMin": null, "quantityMax": null,
-        "chance": { "kind": "unknown", "reason": "The cited Wiki quest walkthrough identifies enemy drops but does not provide a numeric probability or pickup quantity." },
-        "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [],
-        "prerequisitesDisposition": "unknown", "prerequisites": [], "availability": "unknown",
-        "evidence": [{ "source": "warframe-wiki", "dataset": "The Limbo Theorem", "recordKey": "Nonsense: Syrtis, Mars", "field": "Proof Fragment enemy drops while quest is active", "sourceUrl": "https://wiki.warframe.com/w/The_Limbo_Theorem", "confidence": "verified" }]
+        "sourceId": "data:quest/the-limbo-theorem",
+        "sourceKind": "quest",
+        "context": {
+          "gameMode": "Archwing Interception",
+          "stageLabel": "Nonsense: Syrtis, Mars",
+          "locationLabel": "The Limbo Theorem quest stage at Syrtis, Mars"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "The cited Wiki quest walkthrough identifies enemy drops but does not provide a numeric probability or pickup quantity."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "warframe-wiki",
+            "dataset": "The Limbo Theorem",
+            "recordKey": "Nonsense: Syrtis, Mars",
+            "field": "Proof Fragment enemy drops while quest is active",
+            "sourceUrl": "https://wiki.warframe.com/w/The_Limbo_Theorem",
+            "confidence": "verified"
+          }
+        ]
       }
     },
     {
@@ -177,27 +828,68 @@
       "entity": "route",
       "operation": "add",
       "targetKey": "route:official/tau/brysko-blueprint",
-      "scope": { "id": "route:official/tau/brysko-blueprint" },
+      "scope": {
+        "id": "route:official/tau/brysko-blueprint"
+      },
       "rationale": "Digital Extremes identifies the exact Brysko Main Blueprint as a reward for completing the Tau Quest. Quest availability/reclaim state is left unknown because the source does not establish repeatability.",
-      "evidence": [{
-        "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Brysko", "field": "Main Blueprint acquisition",
-        "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified"
-      }],
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 45: Tau (PC)",
+          "recordKey": "Brysko",
+          "field": "Main Blueprint acquisition",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+          "confidence": "verified"
+        }
+      ],
       "value": {
         "id": "route:official/tau/brysko-blueprint",
         "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint",
         "rewardAlias": {
-          "value": "Brysko Blueprint", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)",
+          "value": "Brysko Blueprint",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Update 45: Tau (PC)",
           "rationale": "The official patch names Brysko's Main Blueprint as the Tau Quest completion reward.",
-          "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Brysko", "field": "Main Blueprint acquisition", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }
+          "evidence": {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Brysko",
+            "field": "Main Blueprint acquisition",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
         },
-        "sourceId": "data:quest/tau", "sourceKind": "quest",
-        "context": { "stageLabel": "Complete The Tau Quest", "availabilityWindow": "Main Blueprint completion reward", "locationLabel": "The Tau Quest" },
-        "quantityMin": 1, "quantityMax": 1,
-        "chance": { "kind": "known", "value": 1, "semantics": "guaranteed" },
-        "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [],
-        "prerequisitesDisposition": "none", "prerequisites": [], "availability": "unknown",
-        "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Brysko", "field": "Main Blueprint acquisition; repeatability not stated", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }]
+        "sourceId": "data:quest/tau",
+        "sourceKind": "quest",
+        "context": {
+          "stageLabel": "Complete The Tau Quest",
+          "availabilityWindow": "Main Blueprint completion reward",
+          "locationLabel": "The Tau Quest"
+        },
+        "quantityMin": 1,
+        "quantityMax": 1,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "none",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "official",
+            "dataset": "Warframe Update 45: Tau (PC)",
+            "recordKey": "Brysko",
+            "field": "Main Blueprint acquisition; repeatability not stated",
+            "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+            "confidence": "verified"
+          }
+        ]
       }
     },
     {
@@ -205,36 +897,91 @@
       "entity": "route",
       "operation": "add",
       "targetKey": "route:wiki/hunhow-trinket-pontis-tower",
-      "scope": { "id": "route:wiki/hunhow-trinket-pontis-tower" },
+      "scope": {
+        "id": "route:wiki/hunhow-trinket-pontis-tower"
+      },
       "rationale": "The Wiki documents Hunhow selling the blueprint at Pontis Tower after Jade Shadows: Constellations for 12 Emerald and 12 Crimson Talents.",
-      "evidence": [{
-        "source": "wiki", "dataset": "War Prime", "recordKey": "Acquisition", "field": "Hunhow vendor and talent costs",
-        "sourceUrl": "https://wiki.warframe.com/w/War_Prime", "confidence": "verified"
-      }, {
-        "source": "wiki", "dataset": "Pontis Tower", "recordKey": "Hunhow's inventory", "field": "Hunhow's Trinket Blueprint listing",
-        "sourceUrl": "https://wiki.warframe.com/w/Pontis_Tower", "confidence": "verified"
-      }],
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "War Prime",
+          "recordKey": "Acquisition",
+          "field": "Hunhow vendor and talent costs",
+          "sourceUrl": "https://wiki.warframe.com/w/War_Prime",
+          "confidence": "verified"
+        },
+        {
+          "source": "wiki",
+          "dataset": "Pontis Tower",
+          "recordKey": "Hunhow's inventory",
+          "field": "Hunhow's Trinket Blueprint listing",
+          "sourceUrl": "https://wiki.warframe.com/w/Pontis_Tower",
+          "confidence": "verified"
+        }
+      ],
       "value": {
         "id": "route:wiki/hunhow-trinket-pontis-tower",
         "rewardItemId": "items:/Lotus/Types/Recipes/HunhowTrinketBlueprint",
         "rewardAlias": {
-          "value": "Hunhow's Trinket Blueprint", "scope": "exact-source", "sourceDataset": "War Prime",
+          "value": "Hunhow's Trinket Blueprint",
+          "scope": "exact-source",
+          "sourceDataset": "War Prime",
           "rationale": "The Wiki names this exact blueprint as Hunhow's Pontis Tower offering.",
-          "evidence": { "source": "warframe-wiki", "dataset": "War Prime", "recordKey": "Acquisition", "field": "Hunhow vendor and talent costs", "sourceUrl": "https://wiki.warframe.com/w/War_Prime", "confidence": "verified" }
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "War Prime",
+            "recordKey": "Acquisition",
+            "field": "Hunhow vendor and talent costs",
+            "sourceUrl": "https://wiki.warframe.com/w/War_Prime",
+            "confidence": "verified"
+          }
         },
-        "sourceId": "data:vendor/uranus-proxima/hunhow", "sourceKind": "vendor",
-        "context": { "vendorId": "data:vendor/uranus-proxima/hunhow", "locationLabel": "Hunhow, Pontis Tower" },
-        "quantityMin": 1, "quantityMax": 1,
-        "chance": { "kind": "known", "value": 1, "semantics": "guaranteed" },
-        "inputDisposition": "none", "inputs": [], "costsDisposition": "known",
+        "sourceId": "data:vendor/uranus-proxima/hunhow",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/uranus-proxima/hunhow",
+          "locationLabel": "Hunhow, Pontis Tower"
+        },
+        "quantityMin": 1,
+        "quantityMax": 1,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "known",
         "costs": [
-          { "currencyId": "items:/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/AshFavor", "amount": 12 },
-          { "currencyId": "items:/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/GarudaFavor", "amount": 12 }
+          {
+            "currencyId": "items:/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/AshFavor",
+            "amount": 12
+          },
+          {
+            "currencyId": "items:/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/GarudaFavor",
+            "amount": 12
+          }
         ],
-        "prerequisitesDisposition": "none", "prerequisites": [], "availability": "available",
+        "prerequisitesDisposition": "none",
+        "prerequisites": [],
+        "availability": "available",
         "evidence": [
-          { "source": "warframe-wiki", "dataset": "War Prime", "recordKey": "Acquisition", "field": "Hunhow vendor and talent costs", "sourceUrl": "https://wiki.warframe.com/w/War_Prime", "confidence": "verified" },
-          { "source": "warframe-wiki", "dataset": "Pontis Tower", "recordKey": "Hunhow's inventory", "field": "Hunhow's Trinket Blueprint listing", "sourceUrl": "https://wiki.warframe.com/w/Pontis_Tower", "confidence": "verified" }
+          {
+            "source": "warframe-wiki",
+            "dataset": "War Prime",
+            "recordKey": "Acquisition",
+            "field": "Hunhow vendor and talent costs",
+            "sourceUrl": "https://wiki.warframe.com/w/War_Prime",
+            "confidence": "verified"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Pontis Tower",
+            "recordKey": "Hunhow's inventory",
+            "field": "Hunhow's Trinket Blueprint listing",
+            "sourceUrl": "https://wiki.warframe.com/w/Pontis_Tower",
+            "confidence": "verified"
+          }
         ]
       }
     },
@@ -243,33 +990,1888 @@
       "entity": "route",
       "operation": "add",
       "targetKey": "route:wiki/surge-eximus-specter-weekly-mission",
-      "scope": { "id": "route:wiki/surge-eximus-specter-weekly-mission" },
+      "scope": {
+        "id": "route:wiki/surge-eximus-specter-weekly-mission"
+      },
       "rationale": "The Wiki documents a weekly Fables & Frontiers Exterminate mission after its six-day campaign. This source is recorded with unknown prerequisites and availability because the local progression model does not track that campaign state.",
-      "evidence": [{
-        "source": "wiki", "dataset": "Specter", "recordKey": "Surge Eximus", "field": "Blueprint reward after campaign progression",
-        "sourceUrl": "https://wiki.warframe.com/w/Specter", "confidence": "verified"
-      }, {
-        "source": "wiki", "dataset": "Fables & Frontiers", "recordKey": "Oops! All Eximus!", "field": "weekly mission frequency and location",
-        "sourceUrl": "https://wiki.warframe.com/w/Fables_%26_Frontiers", "confidence": "verified"
-      }],
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Specter",
+          "recordKey": "Surge Eximus",
+          "field": "Blueprint reward after campaign progression",
+          "sourceUrl": "https://wiki.warframe.com/w/Specter",
+          "confidence": "verified"
+        },
+        {
+          "source": "wiki",
+          "dataset": "Fables & Frontiers",
+          "recordKey": "Oops! All Eximus!",
+          "field": "weekly mission frequency and location",
+          "sourceUrl": "https://wiki.warframe.com/w/Fables_%26_Frontiers",
+          "confidence": "verified"
+        }
+      ],
       "value": {
         "id": "route:wiki/surge-eximus-specter-weekly-mission",
         "rewardItemId": "items:/Lotus/Types/Recipes/Components/SurgeEximusBallBlueprint",
         "rewardAlias": {
-          "value": "Surge Eximus Specter Blueprint", "scope": "exact-source", "sourceDataset": "Specter",
+          "value": "Surge Eximus Specter Blueprint",
+          "scope": "exact-source",
+          "sourceDataset": "Specter",
           "rationale": "The Wiki identifies this exact blueprint as a reward from the weekly Exterminate mission.",
-          "evidence": { "source": "warframe-wiki", "dataset": "Specter", "recordKey": "Surge Eximus", "field": "Blueprint reward after campaign progression", "sourceUrl": "https://wiki.warframe.com/w/Specter", "confidence": "verified" }
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Specter",
+            "recordKey": "Surge Eximus",
+            "field": "Blueprint reward after campaign progression",
+            "sourceUrl": "https://wiki.warframe.com/w/Specter",
+            "confidence": "verified"
+          }
         },
-        "sourceId": "data:activity/fables-frontiers/weekly-exterminate", "sourceKind": "mission",
-        "context": { "gameMode": "Exterminate", "stageLabel": "Oops! All Eximus!", "availabilityWindow": "Unlocked after six campaign days; once per week", "locationLabel": "Amir, Höllvania Central Mall" },
-        "quantityMin": 1, "quantityMax": 1,
-        "chance": { "kind": "known", "value": 1, "semantics": "guaranteed" },
-        "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [],
-        "prerequisitesDisposition": "unknown", "prerequisites": [], "availability": "unknown",
+        "sourceId": "data:activity/fables-frontiers/weekly-exterminate",
+        "sourceKind": "mission",
+        "context": {
+          "gameMode": "Exterminate",
+          "stageLabel": "Oops! All Eximus!",
+          "availabilityWindow": "Unlocked after six campaign days; once per week",
+          "locationLabel": "Amir, Höllvania Central Mall"
+        },
+        "quantityMin": 1,
+        "quantityMax": 1,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
         "evidence": [
-          { "source": "warframe-wiki", "dataset": "Specter", "recordKey": "Surge Eximus", "field": "Blueprint reward after campaign progression", "sourceUrl": "https://wiki.warframe.com/w/Specter", "confidence": "verified" },
-          { "source": "warframe-wiki", "dataset": "Fables & Frontiers", "recordKey": "Oops! All Eximus!", "field": "weekly mission frequency and location", "sourceUrl": "https://wiki.warframe.com/w/Fables_%26_Frontiers", "confidence": "verified" }
+          {
+            "source": "warframe-wiki",
+            "dataset": "Specter",
+            "recordKey": "Surge Eximus",
+            "field": "Blueprint reward after campaign progression",
+            "sourceUrl": "https://wiki.warframe.com/w/Specter",
+            "confidence": "verified"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Fables & Frontiers",
+            "recordKey": "Oops! All Eximus!",
+            "field": "weekly mission frequency and location",
+            "sourceUrl": "https://wiki.warframe.com/w/Fables_%26_Frontiers",
+            "confidence": "verified"
+          }
         ]
+      }
+    },
+    {
+      "id": "item.landing-craft.gyroscope.avionics",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint"
+      },
+      "expectedBeforeSha256": "e616385274aa098c21c6980be9695d024da918fe908f9a17a689efd6d525376a",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint",
+        "displayName": "Xiphos Avionics Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Avionics Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 4516,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint",
+            "texture": "/Lotus/Interface/Icons/Store/GenericLandingCraftSystems.png",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftSystems.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsComponent"
+          }
+        }
+      },
+      "rationale": "The named cache reward is the consumed blueprint whose exported resultType is the crafted component.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Xiphos Avionics Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.gyroscope.engines",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint"
+      },
+      "expectedBeforeSha256": "07797002905b409f22c8f9784fae160012f383b4333b7db4696c463afbe89f3a",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint",
+        "displayName": "Xiphos Engines Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Engines Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 4518,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint",
+            "texture": "/Lotus/Interface/Icons/Store/GenericLandingCraftEngines.png",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftEngines.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesComponent"
+          }
+        }
+      },
+      "rationale": "The named cache reward is the consumed blueprint whose exported resultType is the crafted component.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Xiphos Engines Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.gyroscope.fuselage",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint"
+      },
+      "expectedBeforeSha256": "ac4464a72e6b2ba462718dbce2853bed0e41a364cb2e9e42f4d813c4a4fedbac",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint",
+        "displayName": "Xiphos Fuselage Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Fuselage Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 4520,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint",
+            "texture": "/Lotus/Interface/Icons/Store/GenericLandingCraftFuselage.png",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftFuselage.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageComponent"
+          }
+        }
+      },
+      "rationale": "The named cache reward is the consumed blueprint whose exported resultType is the crafted component.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Xiphos Fuselage Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.bluesky.avionics",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsBlueprint"
+      },
+      "expectedBeforeSha256": "494b7d2e370c39e861b389e143b1e9ad7c77c194dbd46bdd71a815493f4b4cd2",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsBlueprint",
+        "displayName": "Scimitar Avionics Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Avionics Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 4510,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsBlueprint",
+            "texture": "/Lotus/Interface/Icons/Store/GenericLandingCraftSystems.png",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftSystems.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsComponent"
+          }
+        }
+      },
+      "rationale": "The named cache reward is the consumed blueprint whose exported resultType is the crafted component.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Scimitar Avionics Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.bluesky.engines",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesBlueprint"
+      },
+      "expectedBeforeSha256": "a33b4ddfddf1474a267af4ff89d161b43bec6a572f063bc2e58757e3fc6bdb33",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesBlueprint",
+        "displayName": "Scimitar Engines Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Engines Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 4512,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesBlueprint",
+            "texture": "/Lotus/Interface/Icons/Store/GenericLandingCraftEngines.png",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftEngines.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesComponent"
+          }
+        }
+      },
+      "rationale": "The named cache reward is the consumed blueprint whose exported resultType is the crafted component.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Scimitar Engines Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.bluesky.fuselage",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageBlueprint"
+      },
+      "expectedBeforeSha256": "7d73859c37c6530e39cf137a2d41b0ce400bbd459fd03a67f870ed1b93c5ba29",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageBlueprint",
+        "displayName": "Scimitar Fuselage Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Fuselage Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 4514,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageBlueprint",
+            "texture": "/Lotus/Interface/Icons/Store/GenericLandingCraftFuselage.png",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftFuselage.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageComponent"
+          }
+        }
+      },
+      "rationale": "The named cache reward is the consumed blueprint whose exported resultType is the crafted component.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Scimitar Fuselage Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.zarimanship.avionics",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsBlueprint"
+      },
+      "expectedBeforeSha256": "98ad2030a48faa2a05445884746884dcec62377fd677f53a1f6eb5c9e6b8a532",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsBlueprint",
+        "displayName": "Parallax Avionics Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Avionics Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 6410,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsBlueprint",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftSystems.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsComponent"
+          }
+        }
+      },
+      "rationale": "The named cache reward is the consumed blueprint whose exported resultType is the crafted component.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Parallax Avionics Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.zarimanship.engines",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesBlueprint"
+      },
+      "expectedBeforeSha256": "bcb46454d6669fb644adbac50457caa53258f62adc15831a01d533e83776cd23",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesBlueprint",
+        "displayName": "Parallax Engines Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Engines Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 6412,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesBlueprint",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftEngines.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesComponent"
+          }
+        }
+      },
+      "rationale": "The named cache reward is the consumed blueprint whose exported resultType is the crafted component.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Parallax Engines Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.zarimanship.fuselage",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageBlueprint"
+      },
+      "expectedBeforeSha256": "94767190558091ba2a367d067e34a0b68649eff100ef308aa73a7d8edfbfac39",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageBlueprint",
+        "displayName": "Parallax Fuselage Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Fuselage Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 6414,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageBlueprint",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftFuselage.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageComponent"
+          }
+        }
+      },
+      "rationale": "The named cache reward is the consumed blueprint whose exported resultType is the crafted component.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Parallax Fuselage Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.mantys-mantysstarchartblueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartBlueprint"
+      },
+      "expectedBeforeSha256": "9ca3f494b6b3a61649ce7f568b4431eccc137048c8b69d155f3b17a684a12e8e",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartBlueprint",
+        "displayName": "Mantis Avionics Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Avionics Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 4526,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartBlueprint",
+            "texture": "/Lotus/Interface/Icons/Store/GenericLandingCraftSystems.png",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftSystems.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartComponent"
+          }
+        }
+      },
+      "rationale": "The named acquisition is the consumed component blueprint identified by the exported recipe.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Mantis Avionics Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.mantys-mantyspowercoreblueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreBlueprint"
+      },
+      "expectedBeforeSha256": "54361750f2d8bf8b645454c76cfbb19589306a8b8c338060e169259644dc85c1",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreBlueprint",
+        "displayName": "Mantis Engines Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Engines Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 4524,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreBlueprint",
+            "texture": "/Lotus/Interface/Icons/Store/GenericLandingCraftEngines.png",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftEngines.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreComponent"
+          }
+        }
+      },
+      "rationale": "The named acquisition is the consumed component blueprint identified by the exported recipe.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Mantis Engines Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.mantys-mantysexoskeletonblueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonBlueprint"
+      },
+      "expectedBeforeSha256": "80d05017001de1c1c14f7b6de0bc53fb883129e8fc24866c91010dec81e4fa4c",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonBlueprint",
+        "displayName": "Mantis Fuselage Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Fuselage Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 4522,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonBlueprint",
+            "texture": "/Lotus/Interface/Icons/Store/GenericLandingCraftFuselage.png",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericLandingCraftFuselage.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonComponent"
+          }
+        }
+      },
+      "rationale": "The named acquisition is the consumed component blueprint identified by the exported recipe.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Mantis Fuselage Blueprint",
+          "field": "reward label",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.nightwaveship-norashipblueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint"
+      },
+      "expectedBeforeSha256": "005c7d935090529fc05f42e1ab1c09b0a5d919917de7ced505b3672a72c4d54e",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+        "displayName": "Nightwave Landing Craft Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [
+          "Components",
+          "blueprint"
+        ],
+        "raw": {
+          "name": "Nightwave Blueprint",
+          "category": "Components",
+          "categories": [
+            "Components",
+            "blueprint"
+          ],
+          "type": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+          "rawWfcd": {
+            "name": "Blueprint",
+            "category": "Components",
+            "productCategory": null,
+            "type": null,
+            "tags": [],
+            "masteryReq": null,
+            "masterable": false,
+            "tradable": false,
+            "wfcdFile": "Components.json",
+            "source": "wfcd"
+          },
+          "rawLotus": {
+            "name": "Nightwave Blueprint",
+            "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+            "categories": [
+              "blueprint"
+            ],
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+            "category": "Misc",
+            "data": {
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Items/Ships/NoraShip",
+              "type": "Misc"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Items/Ships/NoraShip",
+            "type": "Misc"
+          },
+          "rawAlecaFrame": {
+            "catalogId": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+            "lotusPath": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+            "displayName": "Nightwave Blueprint",
+            "kind": "component",
+            "categories": [
+              "Components"
+            ],
+            "aliases": [
+              "Nightwave Blueprint"
+            ],
+            "source": "alecaframe",
+            "evidence": [
+              [
+                "custom/basic.json",
+                "items display metadata"
+              ],
+              [
+                "custom/basic.json",
+                "items identity"
+              ],
+              [
+                "alecaframe",
+                "json/Components.json uniqueName"
+              ]
+            ]
+          }
+        }
+      },
+      "rationale": "The named acquisition is the consumed component blueprint identified by the exported recipe.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Warframe Update 43.5",
+          "recordKey": "Permanent Cred Offerings",
+          "field": "permanent Nightwave blueprints",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/43-5-0",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.nightwaveship-norashipavionicsblueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint"
+      },
+      "expectedBeforeSha256": "e3779c0ab150d6218621bf99cc4e7dee85a31e9d67a051af7090bfabaecaae11",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
+        "displayName": "Nightwave Avionics Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [
+          "Recipes",
+          "blueprint"
+        ],
+        "raw": {
+          "name": "Nightwave Avionics Blueprint",
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
+          "category": "Recipes",
+          "categories": [
+            "blueprint"
+          ],
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsComponent",
+            "identityNameSource": "public-export-result"
+          }
+        }
+      },
+      "rationale": "The named acquisition is the consumed component blueprint identified by the exported recipe.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Warframe Update 43.5",
+          "recordKey": "Permanent Cred Offerings",
+          "field": "permanent Nightwave blueprints",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/43-5-0",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.nightwaveship-norashipenginesblueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint"
+      },
+      "expectedBeforeSha256": "4cf49306bd99b34a2840cd00b69ddc71db4e53ea4eca820e4d0312b938e96bb4",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
+        "displayName": "Nightwave Engines Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [
+          "Recipes",
+          "blueprint"
+        ],
+        "raw": {
+          "name": "Nightwave Engines Blueprint",
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
+          "category": "Recipes",
+          "categories": [
+            "blueprint"
+          ],
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesComponent",
+            "identityNameSource": "public-export-result"
+          }
+        }
+      },
+      "rationale": "The named acquisition is the consumed component blueprint identified by the exported recipe.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Warframe Update 43.5",
+          "recordKey": "Permanent Cred Offerings",
+          "field": "permanent Nightwave blueprints",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/43-5-0",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.landing-craft.nightwaveship-norashipfuselageblueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint"
+      },
+      "expectedBeforeSha256": "125ad47d5b2e74dfce887f5a18214fa7b218a01666e7c701c98a92c40e2fb351",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
+        "displayName": "Nightwave Fuselage Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [
+          "Recipes",
+          "blueprint"
+        ],
+        "raw": {
+          "name": "Nightwave Fuselage Blueprint",
+          "path": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
+          "category": "Recipes",
+          "categories": [
+            "blueprint"
+          ],
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageComponent",
+            "identityNameSource": "public-export-result"
+          }
+        }
+      },
+      "rationale": "The named acquisition is the consumed component blueprint identified by the exported recipe.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Warframe Update 43.5",
+          "recordKey": "Permanent Cred Offerings",
+          "field": "permanent Nightwave blueprints",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/43-5-0",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.forma.built-label",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Items/MiscItems/Forma",
+      "scope": {
+        "id": "items:/Lotus/Types/Items/MiscItems/Forma",
+        "path": "/Lotus/Types/Items/MiscItems/Forma"
+      },
+      "expectedBeforeSha256": "b6f4500adb36e378fae27ecc367ec3cd25fd0358adb5effbdfc0ae318ad57b3c",
+      "value": {
+        "id": "items:/Lotus/Types/Items/MiscItems/Forma",
+        "source": "items",
+        "path": "/Lotus/Types/Items/MiscItems/Forma",
+        "displayName": "Forma",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [
+          "Misc",
+          "component"
+        ],
+        "raw": {
+          "name": "Forma",
+          "category": "Misc",
+          "categories": [
+            "Misc",
+            "component"
+          ],
+          "type": "Equipment Adapter",
+          "rawWfcd": {
+            "name": "Forma",
+            "category": "Misc",
+            "productCategory": null,
+            "type": "Equipment Adapter",
+            "tags": [],
+            "masteryReq": null,
+            "masterable": false,
+            "tradable": false,
+            "wfcdFile": "Misc.json",
+            "source": "wfcd"
+          },
+          "rawLotus": {
+            "categories": [
+              "component"
+            ],
+            "id": 3504,
+            "name": "Forma",
+            "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+            "parents": [
+              "/Lotus/Types/Items/MiscItems/MiscItemBase"
+            ],
+            "path": "/Lotus/Types/Items/MiscItems/Forma",
+            "storeData": {
+              "DisplayRecipe": "/Lotus/Types/Recipes/Components/FormaBlueprint",
+              "PremiumPrice": 20,
+              "ProductCategory": "MiscItems",
+              "UseAlternateItemDisplay": 1
+            },
+            "storeItemType": "/Lotus/StoreItems/Types/Items/MiscItems/Forma",
+            "tag": "Misc",
+            "texture": "/Lotus/Interface/Icons/Store/GenericComponent.png",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericComponent.png",
+            "data": {
+              "Icon": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericComponent.png",
+              "MarketMode": "MM_VISIBLE",
+              "PremiumPrice": 20
+            }
+          },
+          "path": "/Lotus/Types/Items/MiscItems/Forma",
+          "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+          "data": {
+            "Icon": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericComponent.png",
+            "MarketMode": "MM_VISIBLE",
+            "PremiumPrice": 20
+          },
+          "rawAlecaFrame": {
+            "catalogId": "items:/Lotus/Types/Items/MiscItems/Forma",
+            "lotusPath": "/Lotus/Types/Items/MiscItems/Forma",
+            "displayName": "Forma Blueprint",
+            "kind": "item",
+            "categories": [
+              "Misc"
+            ],
+            "aliases": [
+              "Forma Blueprint",
+              "Forma"
+            ],
+            "source": "alecaframe",
+            "evidence": [
+              [
+                "custom/basic.json",
+                "items display metadata"
+              ],
+              [
+                "custom/basic.json",
+                "items identity"
+              ],
+              [
+                "alecaframe",
+                "json/Misc.json uniqueName"
+              ],
+              [
+                "custom/basic.json",
+                "identity metadata"
+              ],
+              [
+                "custom/crafting.json",
+                "components[4].componentType"
+              ],
+              [
+                "custom/crafting.json",
+                "nested output"
+              ],
+              [
+                "custom/crafting.json",
+                "components[2].componentType"
+              ],
+              [
+                "custom/crafting.json",
+                "components[1].componentType"
+              ],
+              [
+                "custom/crafting.json",
+                "components[3].componentType"
+              ]
+            ]
+          }
+        }
+      },
+      "rationale": "The exported blueprint produces built Forma. The catalog label incorrectly names the output as a blueprint.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/Components/FormaBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "recipe.forma.consume-blueprint",
+      "entity": "recipe",
+      "operation": "replace",
+      "targetKey": "alecaframe:/Lotus/Types/Items/MiscItems/Forma",
+      "scope": {
+        "id": "alecaframe:/Lotus/Types/Items/MiscItems/Forma",
+        "outputItemId": "items:/Lotus/Types/Items/MiscItems/Forma"
+      },
+      "expectedBeforeSha256": "f3b0cd3e0f130f8f19edcdf885a16dd063f48610c73d93f010dbfccd95947157",
+      "value": {
+        "id": "alecaframe:/Lotus/Types/Items/MiscItems/Forma",
+        "outputItemId": "items:/Lotus/Types/Items/MiscItems/Forma",
+        "outputQuantity": 1,
+        "runsPerAction": 1,
+        "blueprintRequirements": [
+          {
+            "itemId": "items:/Lotus/Types/Recipes/Components/FormaBlueprint",
+            "count": 1,
+            "consumedOnBuild": "yes"
+          }
+        ],
+        "ingredients": [
+          {
+            "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+            "count": 1
+          },
+          {
+            "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+            "count": 1
+          },
+          {
+            "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+            "count": 1
+          },
+          {
+            "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+            "count": 1
+          }
+        ],
+        "craftingCredits": 35000,
+        "craftingTimeSeconds": 82800,
+        "prerequisites": [],
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "custom/crafting.json",
+            "recordPath": "/Lotus/Types/Items/MiscItems/Forma",
+            "field": "nested output",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "rationale": "The exported Forma blueprint has consumeOnUse enabled and produces one built Forma.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportRecipes.json",
+          "recordKey": "/Lotus/Types/Recipes/Components/FormaBlueprint",
+          "field": "resultType and consumeOnUse",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.forma.store-alias",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma",
+      "scope": {
+        "id": "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma",
+        "path": "/Lotus/StoreItems/Types/Items/MiscItems/Forma"
+      },
+      "expectedBeforeSha256": "27579c89d21f655a53c33b2461162f6c31b8cc86ba38365c3ed975080fb83b3a",
+      "value": {
+        "id": "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma",
+        "source": "items",
+        "path": "/Lotus/StoreItems/Types/Items/MiscItems/Forma",
+        "displayName": "Forma",
+        "isDisplayable": false,
+        "isInventoryItem": true,
+        "categories": [
+          "Misc"
+        ],
+        "raw": {
+          "name": "Forma",
+          "category": "Misc",
+          "categories": [
+            "Misc"
+          ],
+          "type": "Equipment Adapter",
+          "rawWfcd": {
+            "name": "Forma",
+            "category": "Misc",
+            "productCategory": null,
+            "type": "Equipment Adapter",
+            "tags": [],
+            "masteryReq": null,
+            "masterable": false,
+            "tradable": false,
+            "wfcdFile": "Misc.json",
+            "source": "wfcd"
+          },
+          "rawLotus": null,
+          "path": "/Lotus/StoreItems/Types/Items/MiscItems/Forma",
+          "parent": null,
+          "data": null,
+          "rawAlecaFrame": {
+            "catalogId": "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma",
+            "lotusPath": "/Lotus/StoreItems/Types/Items/MiscItems/Forma",
+            "displayName": "Forma",
+            "kind": "unclassified",
+            "categories": [
+              "Misc"
+            ],
+            "aliases": [
+              "Forma"
+            ],
+            "source": "alecaframe",
+            "evidence": [
+              [
+                "custom/basic.json",
+                "items display metadata"
+              ],
+              [
+                "custom/basic.json",
+                "items identity"
+              ],
+              [
+                "alecaframe",
+                "json/Misc.json uniqueName"
+              ]
+            ]
+          }
+        },
+        "displayAliasOf": "items:/Lotus/Types/Items/MiscItems/Forma"
+      },
+      "rationale": "The StoreItems record is the Market wrapper of the built Forma identity. Retain it for imported IDs while hiding the duplicate catalog display.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: item export",
+          "recordKey": "/Lotus/Types/Items/MiscItems/Forma",
+          "field": "storeItemType",
+          "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "item.research-dante.dante-chassis-blueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint"
+      },
+      "rationale": "The Research Dante offerings and official Armatus rewards identify this exact blueprint.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 35.5: Dante Unbound",
+          "recordKey": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+          "field": "Armatus blueprint reward identity",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "confidence": "verified"
+        }
+      ],
+      "expectedBeforeSha256": "9be49d986390d98ef18df2540f1b2381e70dff6ecc4528c5115fda1f274aecbd",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+        "displayName": "Dante Chassis Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Dante Chassis Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 6512,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericWarframeChassis.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "RegularPrice": 15000,
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/PagemasterChassisComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "RegularPrice": 15000,
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/PagemasterChassisComponent"
+          },
+          "rawAlecaFrame": {
+            "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+            "lotusPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+            "displayName": "Chassis Blueprint",
+            "kind": "blueprint",
+            "categories": [],
+            "aliases": [
+              "Chassis Blueprint"
+            ],
+            "source": "alecaframe",
+            "evidence": [
+              [
+                "custom/crafting.json",
+                "components[0].componentType"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "item.research-dante.dante-neuroptics-blueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint"
+      },
+      "rationale": "The Research Dante offerings and official Armatus rewards identify this exact blueprint.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 35.5: Dante Unbound",
+          "recordKey": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+          "field": "Armatus blueprint reward identity",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "confidence": "verified"
+        }
+      ],
+      "expectedBeforeSha256": "90682273fa2af64695eef95c34aea7e7f2d7b18545f0cc91c03e734530e758f9",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+        "displayName": "Dante Neuroptics Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Dante Neuroptics Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 6510,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericWarframeHelmet.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "RegularPrice": 15000,
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/PagemasterHelmetComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "RegularPrice": 15000,
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/PagemasterHelmetComponent"
+          },
+          "rawAlecaFrame": {
+            "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+            "lotusPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+            "displayName": "Neuroptics Blueprint",
+            "kind": "blueprint",
+            "categories": [],
+            "aliases": [
+              "Neuroptics Blueprint"
+            ],
+            "source": "alecaframe",
+            "evidence": [
+              [
+                "custom/crafting.json",
+                "components[0].componentType"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "item.research-dante.dante-systems-blueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint"
+      },
+      "rationale": "The Research Dante offerings and official Armatus rewards identify this exact blueprint.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 35.5: Dante Unbound",
+          "recordKey": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+          "field": "Armatus blueprint reward identity",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "confidence": "verified"
+        }
+      ],
+      "expectedBeforeSha256": "f05982bbfb1341462a9264e970e955b2cf49a8260ae633b195948946df5f840e",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+        "displayName": "Dante Systems Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Dante Systems Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 6514,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericWarframeSystem.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "RegularPrice": 15000,
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsComponent",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/PagemasterSystemsComponent"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "RegularPrice": 15000,
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsComponent",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/PagemasterSystemsComponent"
+          },
+          "rawAlecaFrame": {
+            "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+            "lotusPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+            "displayName": "Systems Blueprint",
+            "kind": "blueprint",
+            "categories": [],
+            "aliases": [
+              "Systems Blueprint"
+            ],
+            "source": "alecaframe",
+            "evidence": [
+              [
+                "custom/crafting.json",
+                "components[0].componentType"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "item.research-dante.ruvox-blade-blueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint"
+      },
+      "rationale": "The Research Dante offerings and official Armatus rewards identify this exact blueprint.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 35.5: Dante Unbound",
+          "recordKey": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
+          "field": "Armatus blueprint reward identity",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "confidence": "verified"
+        }
+      ],
+      "expectedBeforeSha256": "609da1bca80491fc96baf2a013ac67d6f4a14ee35d18e97bac6f440a21e994ef",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
+        "displayName": "Ruvox Blade Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Ruvox Blade Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 6517,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericWeaponBlade.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "RegularPrice": 15000,
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBlade",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBlade"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "RegularPrice": 15000,
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBlade",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBlade"
+          },
+          "rawAlecaFrame": {
+            "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
+            "lotusPath": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
+            "displayName": "Blade Blueprint",
+            "kind": "blueprint",
+            "categories": [],
+            "aliases": [
+              "Blade Blueprint"
+            ],
+            "source": "alecaframe",
+            "evidence": [
+              [
+                "custom/crafting.json",
+                "components[0].componentType"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "item.research-dante.ruvox-glove-blueprint",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+      "scope": {
+        "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint"
+      },
+      "rationale": "The Research Dante offerings and official Armatus rewards identify this exact blueprint.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Update 35.5: Dante Unbound",
+          "recordKey": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+          "field": "Armatus blueprint reward identity",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "confidence": "verified"
+        }
+      ],
+      "expectedBeforeSha256": "f361a6f67695b95581d221664cdeb554bd43bb43ddc1d972cc34888f615aa87f",
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+        "displayName": "Ruvox Glove Blueprint",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": [],
+        "raw": {
+          "name": "Glove Blueprint",
+          "category": null,
+          "categories": [],
+          "type": null,
+          "rawWfcd": null,
+          "rawLotus": {
+            "id": 6519,
+            "parent": "/Lotus/Types/Game/RecipeItem",
+            "parents": [
+              "/Lotus/Types/Game/RecipeItem"
+            ],
+            "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+            "texture_new": "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/GenericWeaponHilt.png",
+            "data": {
+              "MarketMode": "MM_HIDDEN",
+              "RegularPrice": 15000,
+              "ProductCategory": "Recipes",
+              "resultItemType": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGlove",
+              "ResultItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGlove"
+            }
+          },
+          "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+          "parent": "/Lotus/Types/Game/RecipeItem",
+          "data": {
+            "MarketMode": "MM_HIDDEN",
+            "RegularPrice": 15000,
+            "ProductCategory": "Recipes",
+            "resultItemType": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGlove",
+            "ResultItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGlove"
+          },
+          "rawAlecaFrame": {
+            "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+            "lotusPath": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+            "displayName": "Glove Blueprint",
+            "kind": "blueprint",
+            "categories": [],
+            "aliases": [
+              "Glove Blueprint"
+            ],
+            "source": "alecaframe",
+            "evidence": [
+              [
+                "custom/crafting.json",
+                "components[0].componentType"
+              ]
+            ]
+          }
+        }
       }
     }
   ]

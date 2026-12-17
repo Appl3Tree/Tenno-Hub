@@ -22,7 +22,7 @@ import { SYNDICATE_VENDOR_CATALOG } from "../catalog/syndicates/syndicateVendorC
 import { getSyndicateDisplayName } from "../ids/syndicateIds";
 import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
 import { buildCatalogSharedRequirementPlan } from "./sharedRequirementCatalog";
-import type { RequirementAcquisitionOption, RequirementStatus, SharedRequirementPlan } from "./sharedRequirementEngine";
+import { isActionableAcquisitionSource, type RequirementAcquisitionOption, type RequirementStatus, type SharedRequirementPlan } from "./sharedRequirementEngine";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
 import type { VaultTrader } from "../../lib/worldStateCache";
 import type { AcquisitionAvailability } from "../items/routeAvailabilityClassification";
@@ -995,7 +995,7 @@ export function buildFarmingSnapshot(args: {
 
         for (const need of requirements.sharedPlan.acquisitionNeeds) {
             const sources = need.sources
-                .filter((source) => source.state === "available" || (accessibilityMode === "ignore-prerequisites" && source.state === "progression-locked"))
+                .filter(source => isActionableAcquisitionSource(source, accessibilityMode === "ignore-prerequisites"))
                 .map((source) => ({
                     sourceId: source.sourceId as SourceId,
                     sourceLabel: source.label,

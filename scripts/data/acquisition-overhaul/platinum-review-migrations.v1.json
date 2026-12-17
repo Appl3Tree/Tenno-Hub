@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint|data:market/credits",
+      "from": "ccef642faa4c460b5db667af089ba05e8339e36e7b234f6833a563a8913cf3e6",
+      "to": "e2cdf6affa71413fbb3e701cc922e0a34201443911c5af66a004afbeb8348b51",
+      "reason": "The current Wiki identifies the Market sale as historical and documents the current Machete acquisition sources."
+    }
+  ]
+}

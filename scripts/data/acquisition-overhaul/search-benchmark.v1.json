@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "base": "54eea79a168747c2e6124b9d162d778914f87c82",
+  "platform": "win32",
+  "node": "v22.16.0",
+  "scope": "Desktop Node search module, shared current dependencies. Not browser load or rendering time.",
+  "queries": [
+    "Salvage",
+    "Nano Spores",
+    "Rhino Prime",
+    "Braton Prime",
+    "Orokin Cell Blueprint"
+  ],
+  "baseline": {
+    "importMs": 2412.9685,
+    "firstQueryMs": 235.8226999999997,
+    "warmMedianMs": 146.90869999999995,
+    "warmP95Ms": 164.11080000000038,
+    "rssBytes": 552775680,
+    "samples": 60
+  },
+  "candidate": {
+    "importMs": 2337.0034,
+    "firstQueryMs": 253.43190000000004,
+    "warmMedianMs": 168.0657000000001,
+    "warmP95Ms": 182.9426000000003,
+    "rssBytes": 538017792,
+    "samples": 60
+  }
+}

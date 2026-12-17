@@ -1,5 +1,6 @@
 // ===== FILE: src/pages/Requirements.tsx =====
 import { useEffect, useMemo, useState } from "react";
+import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
@@ -196,13 +197,6 @@ function ExpectedRolls({ chance }: { chance: AcquisitionRoute["chance"] }) {
     </div>;
 }
 
-function formatRouteCostId(id: string | null): string {
-    if (id === "currency:nightwave-cred") return "Nightwave Cred";
-    if (id === "currency:credits") return "Credits";
-    if (id === "currency:platinum") return "Platinum";
-    return id ?? "currency unknown";
-}
-
 function formatRouteContext(route: AcquisitionRoute): string[] {
     const context = route.context;
     return [
@@ -219,91 +213,8 @@ function formatRouteContext(route: AcquisitionRoute): string[] {
 }
 
 function SourceRouteDetails(props: { catalogId: string; sourceIds: string[] }) {
-    const [expanded, setExpanded] = useState(false);
-    const [loading, setLoading] = useState(false);
-    const [routes, setRoutes] = useState<AcquisitionRoute[] | null>(null);
-    const [error, setError] = useState<string | null>(null);
-
-    async function toggle() {
-        const nextExpanded = !expanded;
-        setExpanded(nextExpanded);
-        if (!nextExpanded || routes || loading) return;
-        setLoading(true);
-        setError(null);
-        try {
-            const itemRoutes = await getAcquisitionRoutesByCatalogId(props.catalogId as CatalogId);
-            const sourceIds = new Set(props.sourceIds);
-            setRoutes(itemRoutes.filter((route) => sourceIds.has(route.sourceId)));
-        } catch (error) {
-            console.error("Failed to load item route evidence.", error);
-            setError("Route evidence could not be loaded.");
-        } finally {
-            setLoading(false);
-        }
-    }
-
-    return (
-        <div className="mt-2">
-            <button
-                type="button"
-                aria-expanded={expanded}
-                onClick={toggle}
-                className="text-[11px] text-cyan-300 underline decoration-cyan-700 underline-offset-2 hover:text-cyan-200"
-            >
-                {expanded ? "Hide route evidence" : "Show route evidence, drop chance, and context"}
-            </button>
-            {expanded && (
-                <div className="mt-2 space-y-2">
-                    {loading && <div className="text-xs text-slate-400">Loading route evidence…</div>}
-                    {error && <div className="text-xs text-rose-300">{error}</div>}
-                    {routes?.length === 0 && !loading && <div className="text-xs text-slate-400">No detailed route record is available for these sources.</div>}
-                    {routes?.slice(0, 8).map((route) => {
-                        const context = formatRouteContext(route);
-                        const evidence = route.evidence.slice(0, 3);
-                        return (
-                            <div key={route.id} className="rounded-lg border border-slate-700/80 bg-slate-900/50 px-3 py-2 text-xs">
-                                <div className="font-medium text-slate-100">{route.sourceKind[0].toUpperCase() + route.sourceKind.slice(1)}</div>
-                                {context.length > 0 && <div className="mt-1 text-slate-300">{context.join(" · ")}</div>}
-                                <div className="mt-1 text-slate-300">{formatRouteChance(route.chance)}</div>
-                                <ExpectedRolls chance={route.chance} />
-                                {(route.quantityMin !== null || route.quantityMax !== null) && (
-                                    <div className="mt-1 text-slate-400">
-                                        Quantity: {route.quantityMin ?? "?"}{route.quantityMax !== null && route.quantityMax !== route.quantityMin ? `–${route.quantityMax}` : ""}
-                                    </div>
-                                )}
-                                <div className="mt-1 text-slate-400">Availability: {route.availability.replaceAll("-", " ")}</div>
-                                {route.prerequisitesDisposition !== "none" && (
-                                    <div className="mt-1 text-amber-200/90">
-                                        Prerequisite details: {route.prerequisitesDisposition === "known" ? "see source route gates" : route.prerequisitesDisposition}
-                                    </div>
-                                )}
-                                {(route.sourceKind === "vendor" || route.sourceKind === "market") && (
-                                    <div className="mt-1 text-slate-400">
-                                        {route.costsDisposition === "known" || route.costsDisposition === "partially-known"
-                                            ? route.costs.length > 0
-                                                ? route.costs.map((cost) => `${cost.amount === null ? "?" : cost.amount.toLocaleString()} ${formatRouteCostId(cost.currencyId)}`).join(" · ")
-                                                : "Vendor cost details are incomplete."
-                                            : route.costsDisposition === "unknown" ? "Vendor cost unknown." : "No price is recorded in this source row."}
-                                    </div>
-                                )}
-                                {evidence.length > 0 && (
-                                    <div className="mt-1 text-[10px] text-slate-500">
-                                        Evidence: {evidence.map((entry, index) => (
-                                            <span key={`${entry.source}:${entry.dataset}:${index}`} className="mr-2 inline-block">
-                                                {entry.source} · {entry.dataset} · {entry.confidence}
-                                                {entry.sourceUrl && <a className="ml-1 text-cyan-300 underline" href={entry.sourceUrl} target="_blank" rel="noreferrer">Open</a>}
-                                            </span>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
-                        );
-                    })}
-                    {routes && routes.length > 8 && <div className="text-[10px] text-slate-500">Showing 8 of {routes.length} route records.</div>}
-                </div>
-            )}
-        </div>
-    );
+    return <ItemAcquisitionMethods key={props.catalogId + props.sourceIds.join("|")}
+        catalogId={props.catalogId} sourceIds={props.sourceIds} />;
 }
 
 function OverlapRouteDetails(props: {

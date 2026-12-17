@@ -1,6 +1,6 @@
 import type { AcquisitionRoute, CanonicalFarmingItem } from "./normalizedFarmingData";
 
-export type LocalRelicReward = { catalogId: string; itemName: string; chance: number; rarity: "Common" | "Uncommon" | "Rare" };
+export type LocalRelicReward = { catalogId: string; itemName: string; chance: number; quantity?: number; rarity: "Common" | "Uncommon" | "Rare" };
 export type LocalRelicEntry = {
     key: string;
     tier: string;

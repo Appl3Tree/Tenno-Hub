@@ -51,3 +51,68 @@ export function buildOfficialRelicAcquisitionRoutes(rows: OfficialRow[], opening
     }
     return result.sort((a, b) => a.id.localeCompare(b.id));
 }
+
+/** Merge official mission relic rewards into their existing intact-location
+ * opportunities. A matching source, mode, event and rotation are required. */
+export function reconcileOfficialRelicLocations(existing: AcquisitionRoute[], official: AcquisitionRoute[]) {
+    const byOpportunity = new Map<string, AcquisitionRoute[]>();
+    for (const route of existing) {
+        if (route.sourceKind !== "mission" || !route.context.baseRelicId
+            || !(route.context.tableId?.startsWith("relic-location/") || route.context.tableId?.startsWith("missionRewards/"))) continue;
+        const key = JSON.stringify([route.rewardItemId, route.sourceId]);
+        const group = byOpportunity.get(key) ?? [];
+        group.push(route); byOpportunity.set(key, group);
+    }
+    const updates = new Map<string, AcquisitionRoute>();
+    const additions: AcquisitionRoute[] = [];
+    const accepted: AcquisitionRoute[] = [];
+    const ambiguous: string[] = [];
+    for (const row of official) {
+        const c = row.context;
+        const matches = (byOpportunity.get(JSON.stringify([row.rewardItemId, row.sourceId])) ?? []).filter((route) => {
+            const r = route.context;
+            return r.baseRelicId === row.rewardItemId && r.refinement === "intact"
+                && r.nodeId === c.nodeId && r.rotation === c.rotation
+                && r.gameMode === c.gameMode && (r.isEvent ?? false) === (c.isEvent ?? false);
+        });
+        if (matches.length > 1 || matches.some(({ context: r }) => r.bountyTier || r.bountyStage || r.stageLabel || r.difficulty)) {
+            ambiguous.push(row.id); continue;
+        }
+        const match = matches[0];
+        if (!match) additions.push(row);
+        else {
+            const evidence = [...new Map([...match.evidence, ...row.evidence].map((e) => [JSON.stringify(e), e])).values()];
+            updates.set(match.id, { ...match, chance: row.chance, quantityMin: 1, quantityMax: 1, evidence });
+        }
+        accepted.push(row);
+    }
+    return { routes: existing.map((route) => updates.get(route.id) ?? route), additions, accepted, ambiguous };
+}
+
+export function officialRelicRowKey(row: Pick<OfficialRow, "sourceId" | "label" | "rotation" | "gameMode" | "isEvent" | "chance">): string {
+    return JSON.stringify([row.sourceId, row.label, row.rotation ?? null, row.gameMode ?? null, row.isEvent ?? false, row.chance]);
+}
+
+export function officialRelicRouteKey(route: AcquisitionRoute): string | null {
+    if (route.chance.kind !== "known") return null;
+    return officialRelicRowKey({ sourceId: route.sourceId, label: route.rewardAlias.value,
+        rotation: route.context.rotation, gameMode: route.context.gameMode,
+        isEvent: route.context.isEvent, chance: route.chance.value });
+}
+
+
+/** A relic rewarded by a mission is never an input to that same reward.
+ * Legacy relic-location projections sometimes copied the reward into inputs.
+ * Keep other inputs and leave non-mission access requirements unverified.
+ */
+export function removeCircularRelicMissionInputs(routes: readonly AcquisitionRoute[]): AcquisitionRoute[] {
+    return routes.map(route => {
+        if (route.sourceKind !== "mission" || route.context.baseRelicId !== route.rewardItemId
+            || route.context.refinement !== "intact") return route;
+        const inputs = route.inputs.filter(input => input.itemId !== route.rewardItemId);
+        if (inputs.length === route.inputs.length) return route;
+        const officialNode = route.sourceId.startsWith("data:node/")
+            && route.evidence.some(e => e.source === "official" && e.recordKey === "Missions");
+        return { ...route, inputs, inputDisposition: inputs.length ? "partially-known" : officialNode ? "none" : "unknown" };
+    });
+}

@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "officialSnapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "scope": "Native faction lists only. Exact official Region Resource rows with a 7% trigger and no previously represented source. Spawn conditions remain partially known.",
+  "regions": [
+    {
+      "pool": "planet:mercury",
+      "gate": "mercury",
+      "page": "Mercury",
+      "revision": 2827654,
+      "faction": "Grineer",
+      "nonSurvival": true,
+      "enemies": [
+        "Ballista",
+        "Eviscerator",
+        "Scorch",
+        "Seeker",
+        "Shield Lancer",
+        "Trooper",
+        "Bombard",
+        "Heavy Gunner",
+        "Napalm"
+      ]
+    },
+    {
+      "pool": "planet:mars",
+      "gate": "mars",
+      "page": "Mars",
+      "revision": 2827657,
+      "faction": "Grineer",
+      "nonSurvival": true,
+      "enemies": [
+        "Ballista",
+        "Shield Lancer",
+        "Commander",
+        "Roller"
+      ]
+    },
+    {
+      "pool": "planet:ceres",
+      "gate": "ceres",
+      "page": "Ceres",
+      "revision": 2827663,
+      "faction": "Grineer",
+      "nonSurvival": true,
+      "enemies": [
+        "Flameblade",
+        "Powerfist",
+        "Ballista",
+        "Eviscerator",
+        "Scorch",
+        "Seeker",
+        "Shield Lancer",
+        "Trooper",
+        "Bombard",
+        "Heavy Gunner",
+        "Napalm",
+        "Roller",
+        "Guardsman",
+        "Hellion",
+        "Nox"
+      ]
+    },
+    {
+      "pool": "planet:saturn",
+      "gate": "saturn",
+      "page": "Saturn",
+      "revision": 2827659,
+      "faction": "Grineer",
+      "nonSurvival": true,
+      "enemies": [
+        "Ballista",
+        "Commander",
+        "Drahk Master",
+        "Eviscerator",
+        "Flameblade",
+        "Heavy Gunner",
+        "Napalm",
+        "Nox",
+        "Powerfist",
+        "Roller",
+        "Scorch",
+        "Seeker",
+        "Shield Lancer",
+        "Trooper"
+      ]
+    },
+    {
+      "pool": "planet:uranus",
+      "gate": "uranus",
+      "page": "Uranus",
+      "revision": 2827661,
+      "faction": "Grineer",
+      "nonSurvival": true,
+      "enemies": [
+        "Flameblade",
+        "Powerfist",
+        "Ballista",
+        "Eviscerator",
+        "Scorch",
+        "Seeker",
+        "Shield Lancer",
+        "Trooper",
+        "Bombard",
+        "Commander",
+        "Heavy Gunner",
+        "Napalm",
+        "Roller"
+      ]
+    },
+    {
+      "pool": "planet:sedna",
+      "gate": "sedna",
+      "page": "Sedna",
+      "revision": 2827666,
+      "faction": "Grineer",
+      "nonSurvival": true,
+      "enemies": [
+        "Flameblade",
+        "Powerfist",
+        "Ballista",
+        "Eviscerator",
+        "Scorch",
+        "Seeker",
+        "Shield Lancer",
+        "Trooper",
+        "Bombard",
+        "Commander",
+        "Heavy Gunner",
+        "Napalm",
+        "Roller",
+        "Nox"
+      ]
+    },
+    {
+      "pool": "planet:phobos",
+      "gate": "phobos",
+      "page": "Phobos",
+      "revision": 2827667,
+      "faction": "Corpus",
+      "nonSurvival": true,
+      "enemies": [
+        "Crewman",
+        "Elite Crewman",
+        "Prod Crewman",
+        "Fusion MOA",
+        "MOA",
+        "Shockwave MOA",
+        "Corpus Tech",
+        "Nullifier Crewman"
+      ]
+    },
+    {
+      "pool": "planet:europa",
+      "gate": "europa",
+      "page": "Europa",
+      "revision": 2827665,
+      "faction": "Corpus",
+      "nonSurvival": true,
+      "enemies": [
+        "Corpus Tech",
+        "Crewman",
+        "Elite Crewman",
+        "Prod Crewman",
+        "Sniper Crewman",
+        "Fusion MOA",
+        "MOA",
+        "Shockwave MOA",
+        "Shield Osprey",
+        "Denial Bursa",
+        "Drover Bursa",
+        "Isolator Bursa"
+      ]
+    },
+    {
+      "pool": "planet:neptune",
+      "gate": "neptune",
+      "page": "Neptune",
+      "revision": 2827660,
+      "faction": "Corpus",
+      "nonSurvival": true,
+      "enemies": [
+        "Corpus Tech",
+        "Crewman",
+        "Elite Crewman",
+        "Prod Crewman",
+        "Sniper Crewman",
+        "Fusion MOA",
+        "MOA",
+        "Shockwave MOA",
+        "Shield Osprey",
+        "Denial Bursa",
+        "Drover Bursa",
+        "Isolator Bursa"
+      ]
+    },
+    {
+      "pool": "planet:pluto",
+      "gate": "pluto",
+      "page": "Pluto",
+      "revision": 2827662,
+      "faction": "Corpus",
+      "nonSurvival": true,
+      "enemies": [
+        "Corpus Tech",
+        "Crewman",
+        "Elite Crewman",
+        "Prod Crewman",
+        "Sniper Crewman",
+        "Fusion MOA",
+        "MOA",
+        "Railgun MOA",
+        "Shockwave MOA",
+        "Shield Osprey",
+        "Nullifier Crewman",
+        "Denial Bursa",
+        "Drover Bursa",
+        "Isolator Bursa"
+      ]
+    },
+    {
+      "pool": "planet:eris",
+      "gate": "eris",
+      "page": "Eris",
+      "revision": 2829271,
+      "faction": "Infested",
+      "nonSurvival": false,
+      "enemies": [
+        "Charger",
+        "Volatile Runner",
+        "Crawler",
+        "Lobber Crawler",
+        "Ancient Healer",
+        "Ancient Disruptor",
+        "Toxic Ancient"
+      ]
+    }
+  ]
+}

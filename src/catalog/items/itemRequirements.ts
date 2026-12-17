@@ -17,6 +17,8 @@ export type ItemRequirementEdgeProvenance =
     | "wfcd"
     | "lotus-recipe"
     | "wiki-blueprint"
+    | "public-export"
+    | "public-export-output-blueprint"
     | "wfcd-output-blueprint"
     | "derived-output-blueprint";
 
@@ -521,7 +523,11 @@ function isExplicitBlueprintForOutput(blueprintCatalogId: CatalogId, outputCatal
 
 function getPreferredRecipeForOutput(outputCatalogId: CatalogId) {
     const recipes = getProductionRecipesForOutput(outputCatalogId);
-    return recipes.length === 1 ? recipes[0]! : null;
+    if (recipes.length === 1) return recipes[0]!;
+    // An exported Foundry recipe is directly craftable from its listed materials.
+    // Keep other recipes available in the shared planner as separate alternatives.
+    const exported = recipes.filter(recipe => recipe.provenance === "public-export");
+    return exported.length === 1 ? exported[0]! : null;
 }
 
 function getPreferredRecipeForBlueprint(blueprintCatalogId: CatalogId) {
@@ -567,7 +573,7 @@ function getCraftingBlueprintEdgeForOutput(outputCatalogId: CatalogId, publicOnl
     if (localRecipe) {
         const localBlueprints = localRecipe.blueprintRequirements;
         return localBlueprints.length === 1
-            ? { catalogId: localBlueprints[0]!.itemId as CatalogId, count: localBlueprints[0]!.count, provenance: localRecipe.provenance === "alecaframe" ? "alecaframe" : "wfcd-output-blueprint" }
+            ? { catalogId: localBlueprints[0]!.itemId as CatalogId, count: localBlueprints[0]!.count, provenance: localRecipe.provenance === "alecaframe" ? "alecaframe" : localRecipe.provenance === "public-export" ? "public-export-output-blueprint" : "wfcd-output-blueprint" }
             : null;
     }
     const raw = parseMap(wfcdReqJson);

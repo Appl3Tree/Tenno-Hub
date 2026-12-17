@@ -1,3 +1,4 @@
+import { getResourceRewardInventoryId } from "../catalog/resourceRewardRecords";
 import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
 import { FULL_CATALOG, type CatalogId, type CatalogSource } from "../catalog/loadFullCatalog";
 import { getManualReleaseDateFallback, withManualReleaseDateFallback } from "../../catalog/items/manualReleaseDates";
@@ -52,9 +53,6 @@ function normalizeText(value: string): string {
         .replace(/[^a-z0-9]+/g, " ")
         .trim();
 }
-function tokenize(value: string): string[] {
-    return normalizeText(value).split(/\s+/).filter(Boolean);
-}
 
 function asStringList(value: unknown): string[] {
     if (!Array.isArray(value)) return [];
@@ -103,18 +101,14 @@ function buildKeywords(entry: SearchEntityRecord): string[] {
     );
 }
 
-function scoreEntity(result: SearchEntityResult, query: string): number {
-    if (!query) return 0;
-    const normalizedQuery = normalizeText(query);
+function scoreEntity(result: SearchEntityResult, normalizedQuery: string, queryTokens: string[]): number {
     if (!normalizedQuery) return 0;
-
     const name = normalizeText(result.name);
     const subtitle = normalizeText(result.subtitle);
     const summary = normalizeText(result.summary);
     const keywords = result.keywords.map(normalizeText);
-    const queryTokens = tokenize(query);
-    const nameTokens = tokenize(result.name);
-    const keywordTokens = keywords.flatMap(tokenize);
+    const nameTokens = name.split(" ").filter(Boolean);
+    const keywordTokens = keywords.flatMap(keyword => keyword.split(" ").filter(Boolean));
 
     let score = 0;
 
@@ -138,6 +132,7 @@ function scoreEntity(result: SearchEntityResult, query: string): number {
         if (keywordTokens.some((keywordToken) => keywordToken.startsWith(token))) score += 14;
     }
 
+    if (score === 0) return 0;
     if (result.kind === "mod") score += 6;
     if (result.kind === "arcane") score += 8;
 
@@ -223,6 +218,17 @@ let searchOverlay: { revision: number; entities: SearchEntityResult[]; byKey: Ma
 function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<string, SearchEntityResult> } {
     if (searchOverlay) return searchOverlay;
     const byKey = new Map(ENTITY_BY_KEY);
+    // The upstream search feed omits some player inventory resources. Include
+    // displayable catalog items so exact resource searches can reach their methods.
+    for (const catalogId of FULL_CATALOG.displayableInventoryItemIds) {
+        const record = FULL_CATALOG.recordsById[catalogId];
+        if (getResourceRewardInventoryId(catalogId)) continue;
+        const path = record.path;
+        if (!record.categories.includes("resource") && (["item", "mod", "arcane"] as const).some(kind => byKey.has(`${kind}:${path}`))) continue;
+        const kind: SearchEntityKind = record.categories.includes("Arcanes") ? "arcane" : "item";
+        const entity = getFallbackSearchEntity({ kind, id: path });
+        if (entity) byKey.set(`${kind}:${path}`, entity);
+    }
     for (const item of approvedItems) {
         const record = FULL_CATALOG.recordsById[item.catalogId as CatalogId];
         if (!record?.isDisplayable || !item.displayName) continue;
@@ -238,7 +244,7 @@ function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<strin
             keywords: [...new Set([...(existing?.keywords ?? []), ...record.categories, ...item.aliases])],
         });
     }
-    searchOverlay = { revision: 0, entities: [...byKey.values()], byKey };
+    searchOverlay = { revision: 0, entities: [...byKey.values()].filter(entity => !getResourceRewardInventoryId(entity.id)), byKey };
     return searchOverlay;
 }
 
@@ -372,8 +378,10 @@ export function searchCatalogEntities(query: string, limit = 10): SearchEntityRe
     const trimmed = query.trim();
     if (!trimmed) return [];
 
+    const normalizedQuery = normalizeText(trimmed);
+    const queryTokens = normalizedQuery.split(" ").filter(Boolean);
     return getSearchEntities().entities
-        .map((entity) => ({ entity, score: scoreEntity(entity, trimmed) }))
+        .map((entity) => ({ entity, score: scoreEntity(entity, normalizedQuery, queryTokens) }))
         .filter((entry) => entry.score > 0)
         .sort((a, b) => {
             if (b.score !== a.score) return b.score - a.score;

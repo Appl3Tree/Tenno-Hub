@@ -114,6 +114,7 @@ export function WorkspaceSection(props: {
     subtitle?: string;
     headingLevel?: 1 | 2;
     actions?: ReactNode;
+    wrapActions?: boolean;
     children: ReactNode;
     className?: string;
     bodyClassName?: string;
@@ -127,7 +128,7 @@ export function WorkspaceSection(props: {
                     <Heading id={headingId} className="text-lg font-semibold text-[color:var(--wf-text-strong)]">{props.title}</Heading>
                     {props.subtitle ? <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">{props.subtitle}</div> : null}
                 </div>
-                {props.actions ? <div className="flex items-center gap-2">{props.actions}</div> : null}
+                {props.actions ? <div className={joinClasses("flex items-center gap-2", props.wrapActions && "w-full min-w-0 max-w-full flex-wrap sm:w-auto")}>{props.actions}</div> : null}
             </div>
             <div className={joinClasses("mt-4", props.bodyClassName)}>{props.children}</div>
         </WorkspacePanel>

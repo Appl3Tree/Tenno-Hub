@@ -2,6 +2,15 @@ import { describe, expect, it } from "vitest";
 import { getOwnedRelicCount, getRelicInventoryIds } from "./relicInventory";
 
 describe("relic inventory identities", () => {
+    it("counts both verified Lith G12 catalog paths and all refinements", () => {
+        const ids = getRelicInventoryIds("data:relic/lith/g12");
+        const first = "items:/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDBronze";
+        const second = "items:/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEBronze";
+        expect(ids).toHaveLength(8);
+        expect(ids).toContain(first);
+        expect(ids).toContain(second);
+        expect(getOwnedRelicCount("Lith G12", { [first]: 2, [second]: 3 })).toBe(5);
+    });
     it("counts owned refinements of the exact relic without counting other relics", () => {
         const ids = getRelicInventoryIds("data:relic/axi/a1");
         const other = getRelicInventoryIds("data:relic/axi/a11");

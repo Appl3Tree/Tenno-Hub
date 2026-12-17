@@ -4,6 +4,7 @@ import { buildCatalogSharedRequirementPlan } from "../src/domain/logic/sharedReq
 import { buildFarmingSnapshot, buildRequirementsSnapshot, isUsefulUnverifiedFarmingSource } from "../src/domain/logic/requirementEngine";
 import { buildRelicGoalItemIds } from "../src/domain/logic/relicGoalExpansion";
 import { scoreRelicsForItems } from "../src/domain/catalog/relicCatalog";
+import { getReconciledRelicAvailabilityStatus } from "../src/domain/logic/acquisitionAvailability";
 import { readFile } from "node:fs/promises";
 import { decryptAlecaFrameDat, parseAlecaFrameInventory } from "../src/utils/alecaFrameImport";
 import { exactAlecaFrameCatalogMatch } from "../src/utils/alecaFrameCatalogMatch";
@@ -39,14 +40,24 @@ const relicGoals = buildRelicGoalItemIds(args);
 assert(!relicGoals.has(ids.chassisBlueprint) || need(ids.chassisBlueprint)?.remainingToPlan === 1);
 const shared = scoreRelicsForItems(relicGoals).filter((row) => row.matchedItems.length > 1);
 assert(shared.length > 0, "The three Prime goals should share at least one relic reward table.");
-const overlap = farming.overlap.filter((row) => row.accessibleItemCount > 1 && row.goalCount > 1);
-if (!overlap.length) console.log(JSON.stringify({ targeted: farming.targeted.length, groups: farming.overlap.length,
-    sample: farming.targeted.slice(0, 8).map((row) => ({ name: row.name, sources: row.sources.slice(0, 2).map((s) => s.sourceId) })),
-    goals: plan.goals.map((row) => ({ id: row.goalId, status: row.status })) }, null, 2));
-assert(overlap.length > 0, "Unlocked multi-goal planning should identify shared farming opportunities.");
-console.log(JSON.stringify({ goals: plan.goals.length, outstandingItems: plan.itemNeeds.filter((row) => row.remainingToPlan > 0).length,
+assert(shared.some(row => getReconciledRelicAvailabilityStatus(row.relic.key) === "available"),
+    "At least one shared Prime relic should have a verified farming route.");
+
+// Relic openings are tracked separately. Exercise direct mission overlap with
+// two documented Armatus rewards.
+const missionGoals = [
+    goal("ruvox-blade", "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint"),
+    goal("ruvox-glove", "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint"),
+];
+const missionRequirements = buildRequirementsSnapshot({ goals: missionGoals, inventory: { counts: {} },
+    completedPrereqs, spoilerProtection: false, syndicates: [] });
+const missionFarming = buildFarmingSnapshot({ requirements: missionRequirements, completedPrereqs, spoilerProtection: false });
+const overlap = missionFarming.overlap.filter(row => row.sourceId === "data:node/deimos/armatus"
+    && row.accessibleItemCount === 2 && row.goalCount === 2);
+assert(overlap.length > 0, "Unlocked direct mission rewards should identify shared farming opportunities.");
+console.log(JSON.stringify({ goals: plan.goals.length, outstandingItems: plan.itemNeeds.filter(row => row.remainingToPlan > 0).length,
     sharedRelicTables: shared.length, sharedFarmingSources: overlap.length, targetedItems: farming.targeted.length,
-    examples: overlap.slice(0, 5).map((row) => ({ source: row.sourceLabel, goals: row.goalCount, items: row.accessibleItemCount })) }, null, 2));
+    examples: overlap.slice(0, 5).map(row => ({ source: row.sourceLabel, goals: row.goalCount, items: row.accessibleItemCount })) }, null, 2));
 
 const snapshotIndex = process.argv.indexOf("--snapshot");
 if (snapshotIndex >= 0) {

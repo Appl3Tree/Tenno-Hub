@@ -1,0 +1,2362 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
+  "matched": 329,
+  "corrected": 7,
+  "retired": 2,
+  "supersededSimarisSource": "data:vendor/syndicate/cephalon-simaris",
+  "changes": [
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrineerLeverActionPistol/GLAPistol",
+      "routeId": "route:000c6adc8a57f9a8b33968b0",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Gunblade/TnoGunblade",
+      "routeId": "route:011260c267e4a1ab28a054ad",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/QuillDartgun/QuillDartGunWeapon",
+      "routeId": "route:0173dbabba1840aa494de6dc",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkLexPistols",
+      "routeId": "route:0299696e10c3875bb3e899da",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Soma/SomaDualKamas",
+      "routeId": "route:02aa9f72846a1515fa2e14bf",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Thanotech/EntSphereHammer/EntSphereHammer",
+      "routeId": "route:02c0502af7d6bc3004166e88",
+      "oldPrice": 165,
+      "price": 240,
+      "evidence": "Warframe Wiki: Ekhein"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnRevolverRifle/TnRevolverRifleGun",
+      "routeId": "route:02d51ec936b4999450869b14",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSplitLaser/CrpSplitLaser",
+      "routeId": "route:02d56083d29697fc2240601a",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle",
+      "routeId": "route:03cf311b5a191414dfb65efa",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Runner/Runner",
+      "routeId": "route:0540035f5e25b7cc2a818bd2",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/CorpusMinigun",
+      "routeId": "route:07374411e614283ce7f9b7b9",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/InfTransformClaw/InfTransformClawsWeapon",
+      "routeId": "route:07bb747de50e55ba01c2c1db",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnQueenGuardDualPistol/GrnQueenGuardDualPistols",
+      "routeId": "route:07dd261926061317e75110ac",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrineerAkimboPistol",
+      "routeId": "route:088b033efca4f1d49ed88ed5",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/BrokenFrame/BrokenFrame",
+      "routeId": "route:08953d728f464e2c579c71f8",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Archon/Melee/Whip/ArchonWhipPlayerWep",
+      "routeId": "route:08f219060d887ecfb136b2b4",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/RevenantShotgun/RevenantShotgun",
+      "routeId": "route:094c8af28fcf2f60c2ead294",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnDWUniques/GrnTwinKohmaks",
+      "routeId": "route:0af4433228c15d81e26b1e8b",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Staff/MonkSpade/TnoMonkStaff",
+      "routeId": "route:0b0e4f525f496ee18f219688",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnHarpoonGun/GrnHarpoonGun",
+      "routeId": "route:0cad6409e5289d6d77b2d377",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/GrenadeLauncher",
+      "routeId": "route:0d45c0ca092401e96b70d0c9",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Polearm/CorpusPolearm01/CorpusPolearmWeapon",
+      "routeId": "route:0d47d2e341d04d57eb57fee7",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchSwordHook/ArchHookSwordWeapon",
+      "routeId": "route:0e768976391838486ab39155",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchwingHeavyPistols/ArchHeavyPistols",
+      "routeId": "route:0eb3fb287dd49a11f2f08fab",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/GarudaCrossbow/GarudaCrossbow",
+      "routeId": "route:0f13aea5dff186ff12424620",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Choir/Choir",
+      "routeId": "route:1049529598abad384cb454c8",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/AsymetricalBow/AsymetricalBow",
+      "routeId": "route:107ff5ea324f9feb406e063e",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpSentAmalgPistol/CrpSentAmalgPistol",
+      "routeId": "route:11687e6dbcbc716a66224e1a",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Tonfa/TonfaContestWinner/TennoTonfa",
+      "routeId": "route:11c07efe912a1b8c7c7f421e",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Pistols/InfBeamPistol/InfBeamPistol",
+      "routeId": "route:125fd868628e66b563e39ad2",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Garuda/Garuda",
+      "routeId": "route:1300fea638c24de639549bbe",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/Spears/Railgun/CorpusRailgun",
+      "routeId": "route:141afe1f3dd4847cab047de8",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnRailjackRifle/RailjackRifleGun",
+      "routeId": "route:142d580ad866cbe31b55afc4",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnOdaliskSmg/TnOdaliskSmgPistol",
+      "routeId": "route:1524ccb6e09329e2bd0bf289",
+      "oldPrice": 120,
+      "price": 120,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/PaxDuviricus/PaxDuviricus",
+      "routeId": "route:1599f08ab9e32e6d9b8a014b",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/CrpVenusHatchet/CrpVenusHatchet",
+      "routeId": "route:168ba988e99e0585b1d475b0",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/TennoAR",
+      "routeId": "route:18bb9f986224d95c4f780ce0",
+      "oldPrice": 265,
+      "price": 265,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/HuntingBow",
+      "routeId": "route:18dc10ba062c754d1f3878b2",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Katana",
+      "routeId": "route:18f8bfe56d5f203c9f64f800",
+      "oldPrice": 275,
+      "price": 275,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Nunchaku/Nunchaku/Nunchaku",
+      "routeId": "route:1983a3acf18aa12d3db11494",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Fist/Fist",
+      "routeId": "route:1a1225ea6d2a5c3fa0d324f1",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Frumentarius/Frumentarius",
+      "routeId": "route:1a8293f343c80579e442102c",
+      "oldPrice": 370,
+      "price": 370,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Ember/Ember",
+      "routeId": "route:1ab80f2896bc88493d3adddb",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/LiDagger/LiDagger",
+      "routeId": "route:1afe2e0de3b5b049593189ac",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/LongGuns/QuantaFullyInfested/InfQuantaRifle",
+      "routeId": "route:1b8d81648db1a733722cdec1",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Loki/Loki",
+      "routeId": "route:1bcd99bdcbf9a5a035290725",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Dagger/Dagger",
+      "routeId": "route:1c800fbbce73f186ae033716",
+      "oldPrice": 75,
+      "price": 75,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle",
+      "routeId": "route:1cc69c6738cc92068cbaf614",
+      "oldPrice": 250,
+      "price": 250,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray",
+      "routeId": "route:1f9bcd64890768fc6be10e52",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai",
+      "routeId": "route:213fa97926d90b9ed240e27e",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Lasria/LasSilencedPistol/LasSilencedPistolWeapon",
+      "routeId": "route:22400020499ee80e83f8f860",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualDagger/DualDagger",
+      "routeId": "route:23a23be23e5ac4c736fd8e8c",
+      "oldPrice": 135,
+      "price": 135,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TigrisRedeemerSetPistol/TnoBladedPistols",
+      "routeId": "route:246e2bb0f975e20f7a04d878",
+      "oldPrice": 235,
+      "price": 235,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/ThrowingWeapons/GrnVorStickyBomb/GrnVorStickyBomb",
+      "routeId": "route:2703fcfad02dd34d3af3afc9",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSentExperimentRifle/CrpSentExperimentRifle",
+      "routeId": "route:278d488db6b6319c2dfa11a1",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/TwinGrakatas",
+      "routeId": "route:2833e1e9afe004a326ef4b55",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/GreatSword/GreatSword",
+      "routeId": "route:2896e958a8f1f77bb2c1ee7e",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerSniperRifle/GrnSniperRifle",
+      "routeId": "route:28e87516d95b11e5be6633d8",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Axe/WolfFrameAxeWeapon",
+      "routeId": "route:2931cd141417599b196a0d18",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/RepurposedGrineerAntiAircraftGun/ArchGRNAAGun",
+      "routeId": "route:295b5d49ad0b4041f374d64b",
+      "oldPrice": 250,
+      "price": 250,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnCannon/GrnCannonWeapon",
+      "routeId": "route:29afa469aa9ea95685af58ec",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Glaive/CrpGlaive/CrpGlaive",
+      "routeId": "route:2a80bf80264b4777ad423eac",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpRubanRifle/CrpRubanRifle",
+      "routeId": "route:2a85a8e6299340e101ef8f49",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Bow/Longbow/CrpBow",
+      "routeId": "route:2b13d6511da1d51cc351237f",
+      "oldPrice": 235,
+      "price": 235,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Archon/Melee/DualDaggers/ArchonDualDaggersPlayerWep",
+      "routeId": "route:2cf83d32e9a330c0c2968a32",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/Railgun/ArchRailgun",
+      "routeId": "route:2d8e27fbd97e49148c4dadca",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnBeltFedRifle/TnBeltFedRifleWeapon",
+      "routeId": "route:2ec140d5f69484f3b52d502b",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Pagemaster/Pagemaster",
+      "routeId": "route:2f6e118e46df3c597caef62b",
+      "oldPrice": 350,
+      "price": 350,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistol/HandShotGun",
+      "routeId": "route:2f9ce6450a39ab21ed06f1bd",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/TennoStars",
+      "routeId": "route:30d4cec72c7f7dd4c2a65259",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriTwoHandedKatana/DaxDuviriTwoHandedKatanaWeapon",
+      "routeId": "route:30f07d27a8be2479cedfa357",
+      "oldPrice": 250,
+      "price": 250,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Tonfa/Boltonfa/Boltonfa",
+      "routeId": "route:3150e18e12f69920f041dfce",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnHopliteSpear/TnHopliteSpearGunWeapon",
+      "routeId": "route:318b31d1700b494cbcd6a6cf",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnGorgSniperRifle/GrnGorgSniperRifle",
+      "routeId": "route:31aefca1bcece1df8ba05441",
+      "oldPrice": 250,
+      "price": 250,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrineerMicrowavegun/GrnMicrowavePistol",
+      "routeId": "route:32c597c67ce343e59ed1c407",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun",
+      "routeId": "route:330c6801c3ed3c0f1fa35213",
+      "oldPrice": 120,
+      "price": 120,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/GrnEgyptSwdWeapon",
+      "routeId": "route:3431b666c31bce39f27e1f64",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Shotgun/DoubleBarrelShotgun",
+      "routeId": "route:345b30b52a4c17dd0bc68a44",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun",
+      "routeId": "route:348cab5d95e58d81fa78fe34",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/TnHalberdPolearm/TnHalberdPolearmWeapon",
+      "routeId": "route:36f7eed957e583d96519bc79",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Paladin/Paladin",
+      "routeId": "route:380b149d750e092cfbdd7082",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistol/CrossBow",
+      "routeId": "route:3974b7f8c3c147301846f717",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrnHeavyPistol",
+      "routeId": "route:3aa91873bbc94c7581128633",
+      "oldPrice": 120,
+      "price": 120,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpElectroMag/CrpElectroMag",
+      "routeId": "route:3ae35b218e1e268391fe0f48",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnPriestSpear/TnPriestSpearGun",
+      "routeId": "route:3d8cc4ecfa11295e792f835b",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Gauntlet/Gauntlet",
+      "routeId": "route:3e3f9c9e527645dee93fa166",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnInkRifle/TnInkRifleWeapon",
+      "routeId": "route:3ffd31aa45e3b164c8ff1eb3",
+      "oldPrice": 235,
+      "price": 235,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Pacifist/Pacifist",
+      "routeId": "route:4174eb9800ac1b2c0254c5bf",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerWhip/GrineerWhip",
+      "routeId": "route:41beaf0f444f8fc7cf2f8af7",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/AntiMatter/Anti",
+      "routeId": "route:420b6f92cacda5ade0d1d549",
+      "oldPrice": 375,
+      "price": 375,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Staff/Staff",
+      "routeId": "route:439f829aa504540a939b4695",
+      "oldPrice": 65,
+      "price": 65,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/KrisDagger/KrisDagger",
+      "routeId": "route:454f879114024bc38816c65a",
+      "oldPrice": 95,
+      "price": 95,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/LongSword/EtherSword",
+      "routeId": "route:45f1cf59a892afbc21ac3269",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnSharbola/GrnSharbolaWeapon",
+      "routeId": "route:48060f8e00fa7bc09dd3cd22",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/BurstRifle",
+      "routeId": "route:4846db29610aa7d1867ba57a",
+      "oldPrice": 120,
+      "price": 120,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun",
+      "routeId": "route:49c4ea75b9b4aadedccb89a5",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShapeBlast/CrpShapeBlastShotgun",
+      "routeId": "route:4c0c473724feb6430a7d4884",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Axe/AxeWeapon",
+      "routeId": "route:4ccd1722b38ec2532361bd8a",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Nokko/Nokko",
+      "routeId": "route:4df8a88ff8baa9ecc0c92fe8",
+      "oldPrice": 370,
+      "price": 370,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnBardPistol/TnBardPistolGun",
+      "routeId": "route:4eec729d38880206f8672dba",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Ranger/Ranger",
+      "routeId": "route:4f362c501b7af03371bda71d",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Tengu/Tengu",
+      "routeId": "route:4f68033c6eb05af6d64cbce7",
+      "oldPrice": 275,
+      "price": 275,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/LongGuns/InfWFAccompanyingPri/InfestedBurstRifle",
+      "routeId": "route:5071f1c3a5d14c3631e2e8f9",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnFlameSpear/GrnFlameSpear",
+      "routeId": "route:5146b7d76f38d0cc4bacd070",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/PaxDuviricusShotgun/PaxDuviricusShotgun",
+      "routeId": "route:51922a7ac33d4adbe73273aa",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
+      "routeId": "route:51ec86b7ea1a3ff2a2303d79",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Maces/PaladinMace/PaladinMaceWeapon",
+      "routeId": "route:527236f1ed263ac78eb7a41b",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnGhoulSaw/GrnGhoulSawPlayer",
+      "routeId": "route:53646afce735b6fb20d6e131",
+      "oldPrice": 245,
+      "price": 245,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/Swords/Mios/Mios",
+      "routeId": "route:53ca36d185cfedf1ca611688",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Wraith/Wraith",
+      "routeId": "route:541584311f83de87093e4ebf",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Scythe/ParisScythe/ParisScythe",
+      "routeId": "route:548bd2b729bf0c5f1857db42",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/SapientPrimary/SapientPrimaryWeapon",
+      "routeId": "route:5505f0d8f7e74e5682ded334",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Whips/CrpShockGrip/CrpShockGripWhipWeapon",
+      "routeId": "route:55f03aabc74f00ac95e3b80d",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Dragon/Dragon",
+      "routeId": "route:587da13c1bcf5700ae8b7ce3",
+      "oldPrice": 375,
+      "price": 375,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/PolearmWeapon",
+      "routeId": "route:592d5c76c22e4dd2262a4b73",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/U18ThrowingKnives/U18throwingknives",
+      "routeId": "route:5a2e25f2847abcc32217321e",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/TnGuandaoPolearm/TnGuandaoPolearmWeapon",
+      "routeId": "route:5a8e0f41b8286414e6c7bae7",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Alchemist/Alchemist",
+      "routeId": "route:5aa7c8ae995eb628f4f4a828",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSentAmlgSniper/CrpSentAmlgSniper",
+      "routeId": "route:5af4a33e9d4743ff942f119d",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Priest/Priest",
+      "routeId": "route:5b3634a780af316786601a4c",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Cephalon/Melee/Hammer/CephHammerWeapon",
+      "routeId": "route:5b4c2564ef6832e87042846c",
+      "oldPrice": 160,
+      "price": 175,
+      "evidence": "Warframe Wiki: Heliocor"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnPriestPistolScope/TnPriestPistolWeapon",
+      "routeId": "route:5c04e9d573b0009d15e066e3",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Hammer/IceHammer/IceHammer",
+      "routeId": "route:5c2f202dff4d4986d23930b7",
+      "oldPrice": 165,
+      "price": 165,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Oraxia/Oraxia",
+      "routeId": "route:5cf37d0c3fb128209c32aeb1",
+      "oldPrice": 370,
+      "price": 370,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/DualCorpusMinigun",
+      "routeId": "route:5f4118a11eb1c33e5a820646",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon",
+      "routeId": "route:5fa73f5d3ef2f90e7767bcc3",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerJetPoweredPolearm/GrineerJetPolearm",
+      "routeId": "route:600c828843a633a83aff2e1a",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/MeleeContestWinnerOne/TennoSwordShield",
+      "routeId": "route:62613d9591c399e6da03e7c4",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/ChainLightningGun/ChainLightningRifle",
+      "routeId": "route:627461fed8b7b831e8bcdb8b",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Rhino/Rhino",
+      "routeId": "route:62ac263f83cb6e020574c5e1",
+      "oldPrice": 375,
+      "price": 375,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistol/AutoPistol",
+      "routeId": "route:63eea7aea6c788be8b398bce",
+      "oldPrice": 120,
+      "price": 120,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/SomaSidearm/AkimboSomaPistols",
+      "routeId": "route:64a0f61cc78eb0133720be34",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/DrakeRifle/DrakeRifle",
+      "routeId": "route:65ae382c3734849c5d3a52e8",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Bow/InfCernosBow/InfCernos",
+      "routeId": "route:65eb5f70482b280a2cad4b26",
+      "oldPrice": 250,
+      "price": 250,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/DualMagnus",
+      "routeId": "route:6661af80855035b252b514ec",
+      "oldPrice": 220,
+      "price": 220,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnRailjackGreatKatana/TnRailJackGreatKatanaWeapon",
+      "routeId": "route:66f2fdbe54f7d277f4b65781",
+      "oldPrice": 275,
+      "price": 275,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/LongGuns/Tentacluster/InfestedShotgun",
+      "routeId": "route:693fabdbaa1c34952166e663",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Sandman/Sandman",
+      "routeId": "route:6a29a3d91bcda4310f5ffdd5",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/Swords/Mire/MireSword",
+      "routeId": "route:6a37b5545ca5ac26666e1e04",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerTylAxeAndBoar/RegorAxeShield",
+      "routeId": "route:6b8de1c5ec0a01d3293421e2",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpChargeGun/CrpChargeGun",
+      "routeId": "route:6bb327c5818cdabcfb45cbe2",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnKusarigama/GrnKusarigamaWeapon",
+      "routeId": "route:6c9cc112f6754b13b5b149ef",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Brawler/Brawler",
+      "routeId": "route:6d2f9c94037efab53cc49830",
+      "oldPrice": 275,
+      "price": 275,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Pistols/InfVomitGun/InfVomitGunWep",
+      "routeId": "route:6d946479c239041dd9959f7a",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/LongGuns/InfCrpShockSwarm/InfCrpShockSwarmRifle",
+      "routeId": "route:6ddda5f9b7be9928126a641f",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Lasria/LasGooSickle/LasGooSicklePlayerWeapon",
+      "routeId": "route:6eb2f7b9f1035c3b1ce74bbe",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Warfan/WarfanWeapon",
+      "routeId": "route:6f305f6b8ecb231c9154b804",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnFourBarrelRifle/GrnFourBarrelRifleWeapon",
+      "routeId": "route:6fa448ea84d9684c2d6e590b",
+      "oldPrice": 210,
+      "price": 210,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon",
+      "routeId": "route:728407f4330829a71c7ad404",
+      "oldPrice": 225,
+      "price": 175,
+      "evidence": "Warframe Wiki: Venato"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Glass/Glass",
+      "routeId": "route:72e977ce9553601459164718",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Geode/Geode",
+      "routeId": "route:72e9794aae7972aa1a1538ed",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/LaunchGrenade/ArchCannon",
+      "routeId": "route:72f82cf12200bb149a92a8c5",
+      "oldPrice": 210,
+      "price": 210,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnoPrmryXbow/TnoPrmryXbowWeapon",
+      "routeId": "route:737d13a4dc161776b6faa214",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboViperPistols",
+      "routeId": "route:73f04b811bfb1a6c1860d937",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Pistols/InfUzi/InfUziWeapon",
+      "routeId": "route:7417e3a315ae412b211a460f",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/HeavyScythe/DuviriScythe/DuviriHeavyScytheWeapon",
+      "routeId": "route:758aab54bee40e3f5a32c07b",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Wisp/Wisp",
+      "routeId": "route:779b0bbb44f143c95c0d784d",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpFreezeRay/CrpFreezeRayRifle",
+      "routeId": "route:78518efdc5ad5ab739d54b74",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/Miter/TnoMiter",
+      "routeId": "route:79c2f68ee7019230b71fc003",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Dagath/Dagath",
+      "routeId": "route:7a5fca5c6e27f0260cbf6e4c",
+      "oldPrice": 325,
+      "price": 275,
+      "evidence": "Warframe Wiki: Dagath"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/ConcreteFrame/ConcreteFrame",
+      "routeId": "route:7ade3ffd274ca16ce0c274aa",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
+      "routeId": "route:7b6f3f972eca524cf220469c",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Scythe/TnChoirScythe/TnChoirScythe",
+      "routeId": "route:7b7c9be8baebaf7b6777a507",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Volt/Volt",
+      "routeId": "route:7bf213a0050e4e34bd7e034a",
+      "oldPrice": 75,
+      "price": 75,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchHammer/ArchHammer",
+      "routeId": "route:7df94574cf1ab355a9a8f754",
+      "oldPrice": 160,
+      "price": 160,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TennoUzi/TennoUzi",
+      "routeId": "route:7e5e062321722791de93fb89",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/StickyBomb/StickyBombs",
+      "routeId": "route:7eda10f5bd005443d33a176d",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Harlequin/Harlequin",
+      "routeId": "route:7ede4420f20e4c7d1405b205",
+      "oldPrice": 275,
+      "price": 275,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Fairy/Fairy",
+      "routeId": "route:7efa2159c9b636d41f5d70c6",
+      "oldPrice": 275,
+      "price": 275,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriKatana/DaxDuviriKatanaWeapon",
+      "routeId": "route:807943600a6b9988b7bae68c",
+      "oldPrice": 250,
+      "price": 250,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualEtherSword",
+      "routeId": "route:8118baa6f47cceb715efc4a4",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon",
+      "routeId": "route:812fcef59a659a770e2979de",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher",
+      "routeId": "route:8161742f2ebcac1d8a181f84",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnSpark/GrnSparkRifle",
+      "routeId": "route:8187fe6347433584f2e79e29",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualShortSword",
+      "routeId": "route:86152c54b18582ceb31c5909",
+      "oldPrice": 130,
+      "price": 130,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Mag/Mag",
+      "routeId": "route:8843455be70d9b633789f5e1",
+      "oldPrice": 75,
+      "price": 75,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Koumei/Koumei",
+      "routeId": "route:88629677542124afe01b4769",
+      "oldPrice": 370,
+      "price": 370,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/FiveShotSniper/FiveShotSniper",
+      "routeId": "route:88fc4c8c810ffa5fef416af0",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Archon/Melee/Trident/ArchonTridentPlayerWep",
+      "routeId": "route:891fdf4f6b9804497ef8179c",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnTorpedoPistol/GrnTorpedoPistol",
+      "routeId": "route:8925adf054bc49e30447b1c1",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow",
+      "routeId": "route:899a56974049663580985784",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Yareli/Yareli",
+      "routeId": "route:89e274c8fd57584a49b8c09e",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnAlchemistShotgun/TnAlchemistShotgun",
+      "routeId": "route:8a0e7f13f273c8f95b18dde0",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/FlowerPowerPolearm/FlowerPowerPolearmWep",
+      "routeId": "route:8d8d1755aa74780f98d3e666",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpSonificBlastor/CrpBlastorWeapon",
+      "routeId": "route:8df6e1b16f8c6c0e6280580c",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnWraitheSidearm/TnWraitheSidearmWeapon",
+      "routeId": "route:8ee422c238de4ec5c44836dc",
+      "oldPrice": 200,
+      "price": 225,
+      "evidence": "Warframe Wiki: Epitaph"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Lasria/LasGooPistol/LasGooPistolPlayerWeapon",
+      "routeId": "route:8ef04b601a2ba66fe16482d7",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Jade/Jade",
+      "routeId": "route:9043f2c7f8f0eaf5600a70a1",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerLeverActionRifle/GLARifle",
+      "routeId": "route:91ef50c5c3e6357d5f218b23",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnTwoHandedKatana/TnTwoHandedKatana",
+      "routeId": "route:91fb2fe56acaa2b5ea090e7e",
+      "oldPrice": 275,
+      "price": 275,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnChiselKanabo/TnChiselKanabo",
+      "routeId": "route:9302f2eec978ef7b8c4424c5",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/Archaxe/ArchAxeWeapon",
+      "routeId": "route:936bb6078f96ea83fbb9bce5",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnUzi/GrnUziWeapon",
+      "routeId": "route:940e64bc08e78b4169d3d2a2",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
+      "routeId": "route:945fed9fc7d499a958030e3c",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/LowKatana",
+      "routeId": "route:9460662cc7c4f1e7b177d3dd",
+      "oldPrice": 275,
+      "price": 275,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Temple/Temple",
+      "routeId": "route:954dac227696d820f1677ae8",
+      "oldPrice": 370,
+      "price": 370,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/TnChoirBow/TnChoirBow",
+      "routeId": "route:959ffeb1e2f39dc982425447",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchScythe/ArchScythe",
+      "routeId": "route:98978dd7cfa4a8faf7378381",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Shotgun/QuadShotgun",
+      "routeId": "route:98c1f2a6235943d2c4bf310b",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/GreatSword/TennoGreatSword",
+      "routeId": "route:99bf49415ffd4f4f2c3f249e",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnSparring/GrnSpiderSparring/GrnSpiderSparring",
+      "routeId": "route:9a3853a9239c6bd25d635db2",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/Magnum/Magnum",
+      "routeId": "route:9b40771b5432d86365a5bee6",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Claws/TennoClaws",
+      "routeId": "route:9c8a112957033f665f5ea9b0",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Cephalon/Primary/CephPrimary/CephPrimary",
+      "routeId": "route:9f8c714c88e54ce3d27a16dd",
+      "oldPrice": 210,
+      "price": 210,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/BoltoRifle",
+      "routeId": "route:a06f8f08d63a08c6ec08425a",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Trinity/Trinity",
+      "routeId": "route:a077753d7079456392596825",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/DualCleaverWeapon",
+      "routeId": "route:a08bdc96720c421466ffdea1",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/1999EntHybridPistolWeapon/1999EntHybridPistolWeapon",
+      "routeId": "route:a121f1f19bf3ab3bc10a273c",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerSawbladeGun/SawBladeGun",
+      "routeId": "route:a125eb67f097358f7e29ff27",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnAmphisPistol/GrnAmphisPistol",
+      "routeId": "route:a12a51ed711666949b421272",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistol/RevolverPistol",
+      "routeId": "route:a220d9996b35aa73cfe33cff",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/BurstRifle/GrnBurstRifle",
+      "routeId": "route:a23f05de10799580d0b881b9",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ExaltedArchScythe/ExaltedAWScytheWeapon",
+      "routeId": "route:a31909bf669c4ccf8318b601",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/ThreeLeaf/ThreeLeaf",
+      "routeId": "route:a36ce9249a78ec9cade2d2e9",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Scythe/EtherScytheWeapon",
+      "routeId": "route:a3d9eddf2d614090b7521225",
+      "oldPrice": 230,
+      "price": 230,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang",
+      "routeId": "route:a49b9007d42310a70be138f7",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Gunblade/GunbladeAutomatic/TnoGunbladeAutomatic",
+      "routeId": "route:a5401adc7a1cd3b0c90ab9b4",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboAutoPistols",
+      "routeId": "route:a5a65e8db1630a2c74cd0793",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Lasria/LasGooAK/LasGooAKPlayerWeapon",
+      "routeId": "route:a619488677c639b0acf426eb",
+      "oldPrice": 220,
+      "price": 220,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Cowgirl/Cowgirl",
+      "routeId": "route:a625aeda8e429ddea7c66d9f",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/TnChoirframeKunai/TnChoirframeKunai",
+      "routeId": "route:a794b74c73f599f7e8812e79",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShockRifle/CrpShockRifle",
+      "routeId": "route:a7b48c6558648c074233078a",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/PrimeDerelictCernos/DerelictCernos",
+      "routeId": "route:a8797bb7dcf4e6d442ea84e0",
+      "oldPrice": 245,
+      "price": 245,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchBurstGun/ArchBurstGun",
+      "routeId": "route:a9818740772364ec91d74555",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CorpusUMP/CorpusUMP",
+      "routeId": "route:a9fa02960bd4fad65ceac372",
+      "oldPrice": 175,
+      "price": 125,
+      "evidence": "Warframe Wiki: Tetra"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
+      "routeId": "route:abd914274461f40c9827bc81",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Sentient/Sentient",
+      "routeId": "route:ad45166475cee1c608cc61be",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Odalisk/Odalisk",
+      "routeId": "route:adaf74b2f19078bdd83b7296",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/GrnArchHand/GrnArchHandWeapon",
+      "routeId": "route:adb1980d56fc5ec0a50eba59",
+      "oldPrice": 170,
+      "price": 170,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/TipedoStaff/InfTipedoStaff",
+      "routeId": "route:af3785508411551290401a9b",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboBolto",
+      "routeId": "route:afaf190cd4819102e97b4a3a",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchLongRifle/ArchLongRifle",
+      "routeId": "route:b1bfa1d72378cf0a2c80fd6c",
+      "oldPrice": 220,
+      "price": 220,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Devourer/Devourer",
+      "routeId": "route:b28b7928ecc4986dc53f1dd9",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Nezha/Nezha",
+      "routeId": "route:b458b5d53116d0a0e6e074f7",
+      "oldPrice": 275,
+      "price": 275,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerFlakCannon/FlakCannon",
+      "routeId": "route:b468f70b62233e208c2741f2",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/TnShieldframeArchGun/TnShieldFrameArchGun",
+      "routeId": "route:b4d0f5fcc735e2e0e6b2860f",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/Staff/InfStaff/InfStaff",
+      "routeId": "route:b590900eebdf0a0361d43d7b",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnQuadSniper/TnQuadSniper",
+      "routeId": "route:b596a35289ba7d3cf0b0f346",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/Archswordandshield/ArchSwordShield",
+      "routeId": "route:b81bbf1f3b872458259e612b",
+      "oldPrice": 195,
+      "price": 195,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Nunchaku/TnoNunchaku/TnoNunchaku",
+      "routeId": "route:b88ce325528dc8ef0777432e",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Hoplite/Hoplite",
+      "routeId": "route:b9c374761c2bb89cb760c713",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/LongGuns/InfArmCannon/InfArmCannon",
+      "routeId": "route:ba040214113a87954d3087f2",
+      "oldPrice": 265,
+      "price": 265,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/RepeatingCrossbow/RepeatingCrossbow",
+      "routeId": "route:ba51f9c93e7486bd56e9ea8f",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Gyre/Gyre",
+      "routeId": "route:baabfc8c995a46284b69b2db",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Gunblade/CrpGunBlade/CrpGunbladeWeapon",
+      "routeId": "route:bac70130d70da75ac7e7b804",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualKamas/SingleKama",
+      "routeId": "route:bb4836f985498e011728c54c",
+      "oldPrice": 160,
+      "price": 160,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/LaserAimRifle/LaserAimRifle",
+      "routeId": "route:bbabdea57bb71c8f7bf654f7",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/DemonFrame/DemonFrame",
+      "routeId": "route:bbb627a9215cadb8ee687b9c",
+      "oldPrice": 370,
+      "price": 370,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Excalibur/Excalibur",
+      "routeId": "route:bc36d942e5ad476fe991053c",
+      "oldPrice": 75,
+      "price": 75,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/SniperPistol/CrpScopeGun",
+      "routeId": "route:bd4b9e164bbf1bbda261cc65",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/AntlerBow/AntlerBow",
+      "routeId": "route:bda2406eae427b5a0a399c64",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnBardRifle/TnBardRifle",
+      "routeId": "route:bddcb78e29f255cd723961f3",
+      "oldPrice": 265,
+      "price": 265,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrineerLightPistol",
+      "routeId": "route:bf4a774abfaff7c8ecff8352",
+      "oldPrice": 75,
+      "price": 75,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/PersianMachete/DjinnMachete",
+      "routeId": "route:bf9622123546730ef3c52f40",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Magician/Magician",
+      "routeId": "route:c1030faa6f2f4e62646777fb",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/DaxDuviriMaceShieldWeapon",
+      "routeId": "route:c1228809795edc4797e74dde",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/InfWFAccompanyingSparring/InfestedKogake",
+      "routeId": "route:c27b9821fc3e3c452f947f8b",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/Nunchaku/InfNunchuck/InfNunchuck",
+      "routeId": "route:c3e5d03f7ba2ae879e2d8eb9",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Bard/Bard",
+      "routeId": "route:c42c88ec396023bf4bb48ee6",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Warfan/TnBrokenFrameWarfan/TnBrokenFrameWarfanWeapon",
+      "routeId": "route:c515ca22b37f56b69711d7d6",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Banshee/Banshee",
+      "routeId": "route:c5954ca91b8d41eddf6b5931",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/DaxDuviriAsymetricalBow/DaxDuviriAsymmetricalLongBowPlayerWeapon",
+      "routeId": "route:c65ea9ca3950684ee85fa556",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/MonkeyKing/MonkeyKing",
+      "routeId": "route:c716de82676f56acfa9625d7",
+      "oldPrice": 275,
+      "price": 275,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnKohmPistol/GrnKohmPistol",
+      "routeId": "route:c7967dec1dede470f8e56322",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnoLeverAction/TnoLeverActionRifle",
+      "routeId": "route:c82e59b70c3601e1970e822f",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Lasria/LasGrenadeLauncher/LasrianNoxPlayerWeapon",
+      "routeId": "route:c9710737b9765fde22f1373f",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/IronFrame/IronFrame",
+      "routeId": "route:c9b4a89bb79b44c9fced8b2f",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PacifistShieldAndSword/PacifistShieldSword",
+      "routeId": "route:ca2c6b3a2f54072e1cab1534",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/GyreRifle/GyreRifleWeapon",
+      "routeId": "route:cb0a82d2c64d1e5d91407b71",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa",
+      "routeId": "route:cc69b510a84cbfa29eeaa602",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/InfEmbolistScythe/InfestedScythe",
+      "routeId": "route:cc83861a269587462b2dab0d",
+      "oldPrice": 230,
+      "price": 230,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Necro/Necro",
+      "routeId": "route:ccc3760661694b99eb5bcde0",
+      "oldPrice": 375,
+      "price": 375,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnWispRifle/TnWispRifle",
+      "routeId": "route:ccef717b23b085d74e36c69d",
+      "oldPrice": 265,
+      "price": 265,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/RocketArtillery/ArchRocketCrossbow",
+      "routeId": "route:cd96158c6559dc5f33500e6e",
+      "oldPrice": 210,
+      "price": 210,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Hammer/DaxDuviriHammer/DaxDuviriHammerWeapon",
+      "routeId": "route:d1f6b97e418a8ecbb3bdb0ba",
+      "oldPrice": 275,
+      "price": 275,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/SawnOffShotgun/TennoHandShotgun",
+      "routeId": "route:d2bdbfc8f03eb14d0c89735b",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerHalberd/GrnHalberd",
+      "routeId": "route:d3ae8c8405af5ec0a3cab0a0",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpArSniper/CrpArSniperRifle",
+      "routeId": "route:d4342bc3e9af0da88c297748",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Hammer/GlassHammer/GlassHammer",
+      "routeId": "route:d44ac44ac9c6b27737c837e6",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Infestation/Infestation",
+      "routeId": "route:d47051de43b54ab0d5eefdf4",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerM16Homage/GrineerM16Rifle",
+      "routeId": "route:d64a8ec8d56ce183a95d3e1d",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Hammer/CorpusHammerWeapon",
+      "routeId": "route:d67071c190ae5f4e69c39701",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun",
+      "routeId": "route:d6c05959f2f2bd074e72632c",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/BrassKnuckles/BrassKnuckles",
+      "routeId": "route:d731086f4bc33dd2c4079c14",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnoRapier/TnoRapier",
+      "routeId": "route:d85ee59fa2da12d932ed9c48",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnGuandoPistol/TnGuandoPistolGun",
+      "routeId": "route:d9139f9115bd980c9910eab0",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/GrnAssaultRifle",
+      "routeId": "route:d9a102de38ab2c9351fb5fa1",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnDagathBladeWhip/TnDagathBladeWhip",
+      "routeId": "route:da6daf583451a03ef7a7fec5",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpBFG/CrpBFG",
+      "routeId": "route:db07171030ec9fa062e82412",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/TennoCutlass",
+      "routeId": "route:dc320c109b1ec1a06637003a",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/Naginata/ShrineMaidenNaginataWeapon",
+      "routeId": "route:ddca30aa45bc2c80832c592e",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Pirate/Pirate",
+      "routeId": "route:dff467fba3c3213e8afab91d",
+      "oldPrice": 300,
+      "price": 300,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpSentExperimentPistol/CrpSentExperimentPistol",
+      "routeId": "route:e03c0754eb56e3905bb13caf",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Staff/GrnStaff",
+      "routeId": "route:e17efd5728f33fce2a3378f7",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Gauntlet/BrawlerKnuckles/BrawlerKnuckles",
+      "routeId": "route:e1df9fe6be0605b8500c432c",
+      "oldPrice": 125,
+      "price": 125,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/SapientPistol/SapientPistol",
+      "routeId": "route:e26cf86c078803ac06cb592d",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Frost/Frost",
+      "routeId": "route:e2d464dee8a94915e613eb95",
+      "oldPrice": 375,
+      "price": 375,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnSMG/TnSMGWeapon",
+      "routeId": "route:e4b2e0921bac6f90e6ffe752",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualHeatSwords",
+      "routeId": "route:e4dd12740d91e2ac23fcef21",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboShotGun",
+      "routeId": "route:e6515cf33ff218175888ebc5",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/QuillSword/QuillDualSwords",
+      "routeId": "route:e7290eff0c8e26b611ca94da",
+      "oldPrice": 130,
+      "price": 130,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualKamas/DualKamas",
+      "routeId": "route:e878eac2030081b8e7ae7483",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpAirPistol/CrpAirPistolArray",
+      "routeId": "route:e972ac06b26b5a657f4575ae",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Pistols/InfestedDartPistol/InfestedDartPistol",
+      "routeId": "route:eb77d9b45049a527b63ba7a5",
+      "oldPrice": 120,
+      "price": 120,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Inkblot/Inkblot",
+      "routeId": "route:ec5a72e979a0f2187e8cf68a",
+      "oldPrice": 370,
+      "price": 370,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Ninja/Ninja",
+      "routeId": "route:ed0ed75896b27372f5035bf2",
+      "oldPrice": 375,
+      "price": 375,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/DaxDuviriPolearm/DaxDuviriPolearmWeapon",
+      "routeId": "route:ed503a51e7ecfeebe864cdeb",
+      "oldPrice": 250,
+      "price": 250,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Berserker/Berserker",
+      "routeId": "route:ee5a8aad4156287b0ac05edf",
+      "oldPrice": 300,
+      "price": 300,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Khora/Khora",
+      "routeId": "route:eeaf5a7aa4273005e10b5820",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnHeavyShotgun/TnHeavyShotgunGun",
+      "routeId": "route:ef08fd84620f979a26616f27",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Werewolf/Werewolf",
+      "routeId": "route:ef9fea328e0c9b8c45d10c41",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TennoTommyGun/TennoTommyGunRifle",
+      "routeId": "route:efbe92e30d660c4148be64e2",
+      "oldPrice": 230,
+      "price": 230,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerClaws/GrnClaws",
+      "routeId": "route:efc8132850270e9bf6c4d9c3",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnTrident/GrnTridentWeapon",
+      "routeId": "route:efeb7ebe29265a9d90497fcf",
+      "oldPrice": 180,
+      "price": 180,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/DualVastos",
+      "routeId": "route:f0812b55a453cdee346133c0",
+      "oldPrice": 220,
+      "price": 220,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnDualFireAxe/GrnDualFireAxe",
+      "routeId": "route:f08c3896e175ac721eeaf28b",
+      "oldPrice": 185,
+      "price": 185,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Axe/DualAxeWeapon",
+      "routeId": "route:f19f3768bc64584164bb315e",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnYareliPistol/TnYareliPistolWeapon",
+      "routeId": "route:f1c2ad1285281ede6357c8b6",
+      "oldPrice": 120,
+      "price": 120,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Trapper/Trapper",
+      "routeId": "route:f1edfdac61ab291f20aa6bd2",
+      "oldPrice": 300,
+      "price": 300,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/GlassKunai/GlassKunaiWeapon",
+      "routeId": "route:f34f84c1cafd886d98c7d172",
+      "oldPrice": 190,
+      "price": 190,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon",
+      "routeId": "route:f3683ed670c9680bd8403800",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnGrenadeLauncher/GrnGrenadeLauncher",
+      "routeId": "route:f39c85a762ea450a1ff515bf",
+      "oldPrice": 200,
+      "price": 200,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/Glaives/PunctureGlaive/PunctureGlaiveWeapon",
+      "routeId": "route:f3ae4f26114aa09d9f045cec",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/Gunbrella/ShrineMaidenGunbrellaWeapon",
+      "routeId": "route:f4922e2942af68ad53f31cd2",
+      "oldPrice": 245,
+      "price": 245,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnGlassShotgun/TnGlassShotgunGun",
+      "routeId": "route:f6b45b79e21cb77551281012",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/HarlequinGun/HarlequinPistols",
+      "routeId": "route:f72039e435a60b007378a2a1",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Whip/CorpusWhipWeapon",
+      "routeId": "route:f78bd7881fb54b5d207431c7",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnRifleErsatz/TnRifleErsatzWeapon",
+      "routeId": "route:f7c852db5c6d16d77ebe4fd2",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/CutlassPoignardSwords",
+      "routeId": "route:f89baf04302cc38a44cbc93f",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/StalkerMios/StalkerMios",
+      "routeId": "route:fa59d6dabe2c27ed80f7ada1",
+      "oldPrice": 175,
+      "price": 175,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Revenant/Revenant",
+      "routeId": "route:fb5f9391950d475be740548c",
+      "oldPrice": 325,
+      "price": 325,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/NokkoArchGun/NokkoArchGun",
+      "routeId": "route:fc6822e3de0bf023eede3e15",
+      "oldPrice": 270,
+      "price": 240,
+      "evidence": "Warframe Wiki: Arbucep"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnoLotusPodShotgun/TnoLotusPodShotgun",
+      "routeId": "route:fce3653b655928ebb061c008",
+      "oldPrice": 240,
+      "price": 240,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon",
+      "routeId": "route:fd6ee6694831d11da0b4b013",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon",
+      "routeId": "route:febbd518d5f2c613c1d9167e",
+      "oldPrice": 150,
+      "price": 150,
+      "evidence": "WFCD: Market item prices"
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Saryn/Saryn",
+      "routeId": "route:ff8aae74050c94f0c0e7d71a",
+      "oldPrice": 225,
+      "price": 225,
+      "evidence": "WFCD: Market item prices"
+    }
+  ]
+}

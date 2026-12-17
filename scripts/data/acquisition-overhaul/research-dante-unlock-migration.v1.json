@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "key": "items:/Lotus/Types/Items/DangerRoom/DangerRoomTileEntrati|data:vendor/sanctum/loid",
+  "from": "3a9ae3361c4ee790b42ba5b204843824ce3dd59cb948ba1ef97d24aa4cb5f08d",
+  "to": "d34467ab2b920ff52df79f31eb80d039f02bdf7176a8b1e6ff11125c65920c87",
+  "priorReview": {
+    "key": "items:/Lotus/Types/Items/DangerRoom/DangerRoomTileEntrati|data:vendor/sanctum/loid",
+    "itemId": "items:/Lotus/Types/Items/DangerRoom/DangerRoomTileEntrati",
+    "sourceId": "data:vendor/sanctum/loid",
+    "scope": "research-dante",
+    "status": "in progress",
+    "disposition": "Armatus and Research Dante source facts reviewed",
+    "fields": {
+      "routeIds": "[\"route:research-dante/vendor/sanctum-simulacrum\"]",
+      "quantity": "[[1,1]]",
+      "chance": "[{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}]",
+      "costs": "[[{\"currencyId\":\"items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries\",\"amount\":75}]]",
+      "prerequisites": "[[{\"kind\":\"other\",\"id\":\"hub_sanctum_anatomica\"}]]",
+      "scope": "This source only. Other acquisition methods and the full item remain under review."
+    },
+    "evidence": [
+      {
+        "url": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+        "scope": "Vessel Capillaries offerings",
+        "version": "Pinned Wiki revision"
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+        "scope": "Armatus and Research Dante acquisition",
+        "version": "Official patch notes"
+      }
+    ],
+    "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
+    "reviewedAt": "2026-12-17",
+    "fingerprint": "3a9ae3361c4ee790b42ba5b204843824ce3dd59cb948ba1ef97d24aa4cb5f08d"
+  },
+  "reason": "The official shop provides access to the Sanctum Simulacrum. The purchase is a one-time unlock."
+}

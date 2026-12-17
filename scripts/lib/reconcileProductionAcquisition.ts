@@ -120,10 +120,11 @@ function contextKey(route: AcquisitionRoute): string {
 }
 
 /** Reconcile fields independently and retain all evidence for the same exact context. */
-export function reconcileProductionAcquisition(routes: AcquisitionRoute[]) {
+export function reconcileProductionAcquisition(routes: AcquisitionRoute[], options: { preserveCacheBundles?: boolean } = {}) {
     const groups = new Map<string, AcquisitionRoute[]>();
     for (const route of routes) {
-        const key = contextKey(route);
+        const key = options.preserveCacheBundles && route.context.gameMode === "Caches" && route.quantityMin !== null
+            ? JSON.stringify([contextKey(route), route.quantityMin, route.quantityMax]) : contextKey(route);
         const group = groups.get(key) ?? [];
         group.push(route);
         groups.set(key, group);

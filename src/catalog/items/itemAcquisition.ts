@@ -24,7 +24,7 @@ function normalizeSources(rawSources: unknown): string[] {
 }
 
 const ACQUISITION_BY_CATALOG_ID: Record<string, AcquisitionDef> = Object.create(null);
-const routeIndex = ROUTE_SOURCE_INDEX_JSON as { sourcePool: string[]; byCatalogId: Record<string, number[]> };
+const routeIndex = ROUTE_SOURCE_INDEX_JSON as { sourcePool: string[]; byCatalogId: Record<string, number[]>; canonicalByCatalogId?: Record<string, string> };
 for (const [id, indices] of Object.entries(routeIndex.byCatalogId)) {
     const sources = normalizeSources(indices.map((index) => routeIndex.sourcePool[index]).filter(Boolean));
     if (sources.length) ACQUISITION_BY_CATALOG_ID[id] = { sources, routes: [] };
@@ -110,6 +110,7 @@ export function getAcquisitionByCatalogId(catalogId: CatalogId): AcquisitionDef 
 
 export async function getAcquisitionRoutesByCatalogId(catalogId: CatalogId): Promise<readonly AcquisitionRoute[]> {
     if (!ACQUISITION_BY_CATALOG_ID[String(catalogId)]) return [];
-    const routes = await loadAcquisitionBucket(acquisitionBucketForId(String(catalogId)));
-    return routes.get(String(catalogId)) ?? [];
+    const canonical = routeIndex.canonicalByCatalogId?.[String(catalogId)] ?? String(catalogId);
+    const routes = await loadAcquisitionBucket(acquisitionBucketForId(canonical));
+    return routes.get(canonical) ?? [];
 }

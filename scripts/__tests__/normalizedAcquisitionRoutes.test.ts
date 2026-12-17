@@ -6,6 +6,7 @@ import {
     buildMaintainerSourceRoutes,
     buildNormalizedAcquisitionRoutes,
     dataSourceId,
+    modDropIdentityKey,
     reconcileSemanticRouteDuplicates,
     resolveExactCatalogAlias,
     vendorListingAliasCandidates,
@@ -268,6 +269,22 @@ describe("normalized acquisition routes", () => {
         expect(conflictResult.acquisitionRoutes[0]?.evidence.filter((row) => row.field === "itemName")).toHaveLength(2);
     });
 
+    it("merges resolved aliases of one opportunity without merging different rotations", () => {
+        const aliases = buildExactCatalogAliasIndex([alias("items:/Lotus/Test/Reward", "Reward Part")]);
+        const routes = buildNormalizedAcquisitionRoutes({
+            "missionRewards.json": { missionRewards: { Earth: { Hydron: { rewards: {
+                A: [{ _id: "row-a", itemName: "Reward Part", chance: 12.5 }],
+                B: [{ _id: "row-b", itemName: "Reward Part", chance: 12.5 }],
+            } } } } },
+        }, aliases).acquisitionRoutes;
+        const first = routes.find(r => r.context.rotation === "A")!;
+        const copy = { ...first, id: "route:alias-copy", rewardAlias: { ...first.rewardAlias, value: "Alternate name" } };
+        const result = reconcileSemanticRouteDuplicates([...routes, copy]);
+        expect(result.duplicateRowsRemoved).toBe(1);
+        expect(result.acquisitionRoutes).toHaveLength(2);
+        expect(result.acquisitionRoutes.every(r => r.chance.kind === "known")).toBe(true);
+    });
+
     it("uses the documented source priority for comparable route fields", () => {
         const aliases = buildExactCatalogAliasIndex([alias("items:/Lotus/Test/Reward", "Reward Part")]);
         const sourceRows = buildNormalizedAcquisitionRoutes({
@@ -407,6 +424,21 @@ describe("normalized acquisition routes", () => {
         expect(unknownPrice).toMatchObject({ chance: { kind: "unknown" }, costsDisposition: "unknown", costs: [] });
     });
 
+    it("resolves stripped mod names only for the officially confirmed enemy", () => {
+        const name = "Fury";
+        const standard = "mods:/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod";
+        const flawed = "mods:/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner";
+        const index = buildExactCatalogAliasIndex([alias(standard, name), alias(flawed, name)]);
+        const raw = { "modLocations.json": { modLocations: [{ modName: name, enemies: [
+            { enemyName: "Test Enemy", enemyModDropChance: 10, chance: 5 },
+        ] }] } };
+        const source = dataSourceId(["enemy-mod", "Test Enemy"]);
+        expect(buildNormalizedAcquisitionRoutes(raw, index).acquisitionRoutes).toHaveLength(0);
+        expect(buildNormalizedAcquisitionRoutes(raw, index, new Set([modDropIdentityKey("data:other", name)])).acquisitionRoutes).toHaveLength(0);
+        const routes = buildNormalizedAcquisitionRoutes(raw, index, new Set([modDropIdentityKey(source, name)])).acquisitionRoutes;
+        expect(routes).toHaveLength(1);
+        expect(routes[0]).toMatchObject({ rewardItemId: standard, rewardAlias: { evidence: { source: "warframe-wiki" } } });
+    });
     it("keeps same-name enemy table variants separate when their exact records have different trigger rates", () => {
         const aliases = buildExactCatalogAliasIndex([
             alias("items:/Lotus/Test/EnemyModItem", "Variant Mod"),

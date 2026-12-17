@@ -1,0 +1,1243 @@
+{
+  "schemaVersion": 1,
+  "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "wfcdFingerprint": "9120393289c541be6655925566417118362b94d60714995108625311e6738385",
+  "tables": [
+    {
+      "sourceId": "data:enemymod/ancient-protector",
+      "fingerprint": "3c4c6d794d0b465dc1469cbff7203858a860b6efd754554d6915d66c0b3c4e5c",
+      "sourceTableId": "74f2d846cb080248613e5f322016bf27",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/ancient-protector",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "dc66ee961239568df57bf5b351bf1695",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/attack-drone",
+      "fingerprint": "61bed50961c7c4fa96d473e06c2d72801064f22c2180f53121266de0b4318f02",
+      "sourceTableId": "6d2798e21d749ad5e7a86ef5eab24fa1",
+      "rows": 5
+    },
+    {
+      "sourceId": "data:enemymod/attack-drone",
+      "fingerprint": "8d7bd776c6895cfa4d6872c0224222c401d7d5e88dbb0f84c37e36b3a990516f",
+      "sourceTableId": "965f60274376b2ff31fd9301c80ff31c",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/bailiff",
+      "fingerprint": "8373e1f6b2426cdbe4ed8a49dbe50f753708b9e71c50a27055748d70ae794875",
+      "sourceTableId": "f92c05cf71695913edcd0144682a28a9",
+      "rows": 5
+    },
+    {
+      "sourceId": "data:enemymod/bailiff",
+      "fingerprint": "eaa6c005b910b9357f2d34deb044d2c171c7ff2f16531db1335c03669ecadeda",
+      "sourceTableId": "d13c223e3e2f1c7b9425b841aae7b837",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/bloodfrenzy-trencher",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "e4e953ce1172dd474a336a041a5b10f0",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/bloodfrenzy-trencher",
+      "fingerprint": "7769e4aa766a5072b58c1442455960b9dbdc0c3298e8633bbeb6e087e8f04033",
+      "sourceTableId": "e2e9b9b77b125497af1c2c1029dd3379",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/brood-mother",
+      "fingerprint": "650e676286f9e19ec31b89475165f408a3b2435644612c70edf21cef6ec0df63",
+      "sourceTableId": "c3ff432a7650f618c0eb684f37ce8276",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/brood-mother",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "486dffcb9628b47c2ceb591fcd7a27af",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/cannon-battery",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "c1f63667723c1a88594bf98fe2874459",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/cannon-battery",
+      "fingerprint": "1162c15dc66fbadff888773e712d7ae13a8edba319eaa538cfe036db91b6f8ef",
+      "sourceTableId": "08427b93b6e5ca7cab596a1ebbb5270b",
+      "rows": 5
+    },
+    {
+      "sourceId": "data:enemymod/cannon-battery",
+      "fingerprint": "347f487e7ff481f9d1553c362af56e123bfed996a110985b7624ff8283692769",
+      "sourceTableId": "08427b93b6e5ca7cab596a1ebbb5270b",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/cannon-battery",
+      "fingerprint": "da7419f15553f1074fd34ffd8dc6d1e63c5e9e5ef10c5d9de684d618bccdd323",
+      "sourceTableId": "c1f63667723c1a88594bf98fe2874459",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/cannon-battery",
+      "fingerprint": "efb18104a669241d647c7d697d363b6520509f818db976fabe26acc63352fef8",
+      "sourceTableId": "e1dc708d1dd2030f750d231e36480333",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/commandeered-ember-prime",
+      "fingerprint": "cd68f64fd829906ec3d4ec9399f697a7b968c1c59f23998fbefae7d642f32053",
+      "sourceTableId": "6e1fb04bc3994ebd2d041e221c92ada0",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/commandeered-ember-prime",
+      "fingerprint": "e10d7c35a6c275644f88fae9c1e86fe2590d729cdcda99935e75eade019533e8",
+      "sourceTableId": "a8692a7bfa77d0c5e3368c468fd959b8",
+      "rows": 5
+    },
+    {
+      "sourceId": "data:enemymod/commandeered-protea-prime",
+      "fingerprint": "cd68f64fd829906ec3d4ec9399f697a7b968c1c59f23998fbefae7d642f32053",
+      "sourceTableId": "9b2dcd634a65e597d9f23bf84962df74",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/commandeered-protea-prime",
+      "fingerprint": "e10d7c35a6c275644f88fae9c1e86fe2590d729cdcda99935e75eade019533e8",
+      "sourceTableId": "6888c7b393467596740234b785fb5d73",
+      "rows": 5
+    },
+    {
+      "sourceId": "data:enemymod/corpus-power-carrier",
+      "fingerprint": "40f35d56f33fdf25a2bb0585e93b369f85a1c376f993b9895d0bdbe9c93676ac",
+      "sourceTableId": "2a355e007e324558e65ac311d29c0ed8",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/corpus-power-carrier",
+      "fingerprint": "59fe67bcbedcf553382c3336eb0adcd54a17aec24168b28e945395dd151bb9ea",
+      "sourceTableId": "78957b137c71f657dd5da3c15e470634",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/corpus-ramsled",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "38bc0c5d34d2f6aaf7618da8e192ba46",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/corpus-ramsled",
+      "fingerprint": "4537af65cbcb264a58a0b06f0561d5d279bc774ba716dc651c76f0d2276cfbbf",
+      "sourceTableId": "fdf517284be5c465bed4268ee6116a7f",
+      "rows": 4
+    },
+    {
+      "sourceId": "data:enemymod/councilor-vay-hek",
+      "fingerprint": "82004655bd6459c2436982b9f537bff1bd2d60d3a2b6d2cc50129f8a45e60bbc",
+      "sourceTableId": "c8236c669d9179f6e8f2397249addfe0",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/councilor-vay-hek",
+      "fingerprint": "d3f69b2bb39574b3bf36331479f1d93774b4751b837b9e2b087b84641b29c339",
+      "sourceTableId": "d2f31b2d4cb7b361b49108412f93d8a9",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/deimos-carnis",
+      "fingerprint": "0ec47252407934e21cc562c053b2921463e6e007cb66fa300a09fb43ed880625",
+      "sourceTableId": "c81d539b695a71e1530c1290512fb6d8",
+      "rows": 3
+    },
+    {
+      "sourceId": "data:enemymod/deimos-carnis",
+      "fingerprint": "e01bdd35c6c8f46ead4f162a3e1c82479014762d6c298b1af89c3144e97237f7",
+      "sourceTableId": "bad2e28d98974d2312149f47b766feca",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/deimos-leaper",
+      "fingerprint": "005a0c7b73949b1cb3af6088777ef0abc11e24f4c5a308d1b209cfb9608ff6e4",
+      "sourceTableId": "955146d0a4014022f469d8849922d48a",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/deimos-leaper",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "28ea7085edd770570e58023e024d45d0",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/deimos-saxum",
+      "fingerprint": "c5f260398eadf36ec65e2b774a71e5d698558e0357a5759c1897198e4f8448d4",
+      "sourceTableId": "c9a2a89690978ffc2558d0a3b66940d5",
+      "rows": 3
+    },
+    {
+      "sourceId": "data:enemymod/deimos-saxum",
+      "fingerprint": "e01bdd35c6c8f46ead4f162a3e1c82479014762d6c298b1af89c3144e97237f7",
+      "sourceTableId": "9834ae91a0c2b62fc2a861915e3ddfea",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/deimos-saxum-rex",
+      "fingerprint": "c5f260398eadf36ec65e2b774a71e5d698558e0357a5759c1897198e4f8448d4",
+      "sourceTableId": "35712e798f53c4ad79e77b894e71f84d",
+      "rows": 3
+    },
+    {
+      "sourceId": "data:enemymod/deimos-saxum-rex",
+      "fingerprint": "ff77f741a297307b026a879db4b75cfb8af5b6cb4ff291387864c291a961ab9a",
+      "sourceTableId": "67adf7ab76f2cdf81242c6d7983d220f",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/dreg",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "76bb925f682f92ed3b02d18e7dc4ee95",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/dreg",
+      "fingerprint": "b9e2706f6f4dfbd22b924ba2167a1d924c6e034b3749d6bdc54edec74dac88a8",
+      "sourceTableId": "4bf9da71daf3d77842d2272264d17554",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/eidolon-gantulyst",
+      "fingerprint": "0e003932cca4f03be548afc156b5481a19879140702eb4f38f17e7b3748f99cb",
+      "sourceTableId": "950cbdadbf1dd9b3acab831fc031dd4b",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/eidolon-gantulyst",
+      "fingerprint": "e234ff35382fc3154229748698b0779402c782f7986bebd243b7ab994e3eb2fe",
+      "sourceTableId": "e998080528225f1501de1e8e454810b9",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/eidolon-hydrolyst",
+      "fingerprint": "73f631112867758fe56c8789a52b7a370b4464caccfa4f40c9710f2a85a8a0cb",
+      "sourceTableId": "7068a3e836382763e215b06b0d3f8040",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/eidolon-hydrolyst",
+      "fingerprint": "79f81e9e5ad49e23c8a236078214cf177bc4a4f928f9bcc367f4dffdc079a24d",
+      "sourceTableId": "9ffe5722428456913a06e57f2e9f5ee6",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/eidolon-teralyst",
+      "fingerprint": "2e9c6d94a1daab1715ec320e28ee57dd30bf1fc800e97a3c306684cbb386880b",
+      "sourceTableId": "3f1078403fa0a60c0d4726fbba54ca38",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/eidolon-teralyst",
+      "fingerprint": "846315b54501614f630a63d13b152a031f1c66a412ae0605efbc44e4c93eac9e",
+      "sourceTableId": "de9a7119d1c097da1aea6320703046a4",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/electric-crawler",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "22270eb1a3fb51bd2971f320c1fcd2f8",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/electric-crawler",
+      "fingerprint": "d78c036c54521e34c5c3186c18fe88c09b39061cc9fcb9bc92b098e22df0668e",
+      "sourceTableId": "7ac31ae67a44ba62a5fe11baa844a1c6",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/elite-exo-cutter",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "3fb5d96a9c1bb6fecc837f584d1867b7",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/elite-exo-cutter",
+      "fingerprint": "2a6980cb46bbca8e9633d46aca1fa149565784ee0334087c4332f8d654296aaf",
+      "sourceTableId": "488a49eaaf836cec99d7d97d61ffac9f",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/elite-exo-flak",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "f8dc81bf693ec69b41c49562883fa155",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/elite-exo-flak",
+      "fingerprint": "4a420d5f894ee2899a1dd796f48edaa87fedd1baf36e5da02c3995ca656121ac",
+      "sourceTableId": "3d8f5fba1479f19ae32b13a541cde179",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/elite-exo-taktis",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "9b8909934a851a5c9f39a7f1e3a72a5e",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/elite-exo-taktis",
+      "fingerprint": "21ea0a38b4d7a79e03658e51fdc7978400a25c7d1865f28086031f69a9d53e16",
+      "sourceTableId": "1c0e9c255880e57260d88f94adef4926",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/elite-lancer",
+      "fingerprint": "155831cd0f1b94aee2567b6f495d1279cf7dd08feecf973085be549d4b4ffb56",
+      "sourceTableId": "865099ba46bbbf480117333bf846e620",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/elite-lancer",
+      "fingerprint": "3a5a7ef1068e11d5e9d85283b7530576f6349c7d274a643ffdaacf66de484906",
+      "sourceTableId": "0e03a5b591dc1802d9e52b722b1fb58b",
+      "rows": 3
+    },
+    {
+      "sourceId": "data:enemymod/elite-orm-harpi",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "3e0fa104998788818abfb6a714e728af",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/elite-orm-harpi",
+      "fingerprint": "25e56fb3187732d39a744f50936867678d724e9aeefadab09260f7b5011988a5",
+      "sourceTableId": "4654c4cecebb47f15b6ec1ab78393296",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/elite-orm-weaver",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "52b93713f7e9434e0e2027540825fac4",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/elite-orm-weaver",
+      "fingerprint": "3cb4390307841eeb5926c395c75930afb49af2896a38171cf85d7086cb240ac0",
+      "sourceTableId": "420b2910f8f8b922079eaa5318f5c622",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/exo-butcher",
+      "fingerprint": "94446e6db5f2c2eddf5d886ea92c14a2dab5d2365636109103d572f64c795ade",
+      "sourceTableId": "36d0f33978ed9796ffac70739d634046",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/exo-butcher",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "5b9c8e0d78f849000e3cba2146a4cd91",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/exo-cutter",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "842cd0d88056b43e4b0567759afa556f",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/exo-cutter",
+      "fingerprint": "cc6f52c3368843d7b7b7dbf6d7d1f9600526143002545fa797667fd57490564d",
+      "sourceTableId": "e898b3193388653f35d2f15b37f0f72c",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/exo-elite-lancer",
+      "fingerprint": "94446e6db5f2c2eddf5d886ea92c14a2dab5d2365636109103d572f64c795ade",
+      "sourceTableId": "d5e2396d064601dd37f492b89ad2f838",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/exo-elite-lancer",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "9b909a69d6dc3d1ab4dfe6d48519cbef",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/exo-eviscerator",
+      "fingerprint": "9b535d799c09d45f9a73e8c12800ae65d814d5f20f45a7965b105707e1e183fb",
+      "sourceTableId": "48981fd81e03860d8f5b10eeda5b99cb",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/exo-eviscerator",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "6458e8f1e2cb062364c78af7762bf05b",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/exo-gokstad-officer",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "a7f23140451d42ef8a05a595fa8fac66",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/exo-gokstad-officer",
+      "fingerprint": "ff77f741a297307b026a879db4b75cfb8af5b6cb4ff291387864c291a961ab9a",
+      "sourceTableId": "a59b284f29e63b0d340336b1395f947b",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/exo-outrider",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "2465580e4a88be73ebae8997720bfb0d",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/exo-outrider",
+      "fingerprint": "2c9eb8ac68bec01e0604d3cf95956daff24faa38c7d6b7aaa52b27eca8ca6002",
+      "sourceTableId": "d46ce263d05c01327f32826a3814f720",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/exo-raider",
+      "fingerprint": "7769e4aa766a5072b58c1442455960b9dbdc0c3298e8633bbeb6e087e8f04033",
+      "sourceTableId": "4daf53effc03e416a17f63d92589a012",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/exo-raider",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "93a028cc709fe5a6025f7bd3d49ece5e",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/exo-raider-carver",
+      "fingerprint": "7769e4aa766a5072b58c1442455960b9dbdc0c3298e8633bbeb6e087e8f04033",
+      "sourceTableId": "566560aee419c2bb0ebf668d5a1a1a6e",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/exo-raider-carver",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "e3f75cb70e7368ccb123de36f60ce853",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/exo-raider-eviscerator",
+      "fingerprint": "7769e4aa766a5072b58c1442455960b9dbdc0c3298e8633bbeb6e087e8f04033",
+      "sourceTableId": "f99e9434d2e816373af446c15b58beac",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/exo-raider-eviscerator",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "624dccc0a116b7864735ab52af26a876",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/exo-roller-sentry",
+      "fingerprint": "94446e6db5f2c2eddf5d886ea92c14a2dab5d2365636109103d572f64c795ade",
+      "sourceTableId": "549cc82d5ee7c397b7a659b3c601478f",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/exo-roller-sentry",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "c45937ddf51565c53c543cbb01e313e9",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/fog-comba",
+      "fingerprint": "00d669dfce8a447ed0ab0ae3f61eae2728367390c9ef0de8dda675368be70159",
+      "sourceTableId": "dd94b40b962932907d137df3116207fb",
+      "rows": 4
+    },
+    {
+      "sourceId": "data:enemymod/fog-comba",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "0c254d6516b2931042b02bf727ce733b",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/grineer-manic",
+      "fingerprint": "3271e84a8dc1858ece94c60c14d93ed3eb2643d59afe6c8ee26abb0cc6e28dbf",
+      "sourceTableId": "2e92547c2754482bb610b6ffd51a8ad7",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/grineer-manic",
+      "fingerprint": "e19cee563742b3d9680b43839ea8a3dac7ee0ed50f93b9e242aa26c17686afb5",
+      "sourceTableId": "97c93efa7d355d320cd6fc3295a5bcdf",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/hellion-dargyn",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "4b7c2968c05cb5e66a429995f94bc5c7",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/hellion-dargyn",
+      "fingerprint": "eaa26110937175ef0e4c3d573b64f06d260cd2dca37c879099d89708261a7e1a",
+      "sourceTableId": "3e4b3e7980b3c0ec32aa5b9fcc961f71",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/hellion-power-carrier",
+      "fingerprint": "40f35d56f33fdf25a2bb0585e93b369f85a1c376f993b9895d0bdbe9c93676ac",
+      "sourceTableId": "443c9430cd2af5f4c475bfd6cbdfc012",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/hellion-power-carrier",
+      "fingerprint": "ebfb077ba284db598b6bb3d701dc20dd7e6a6860ed28c5a3dea1039e359f9e9a",
+      "sourceTableId": "92b75243112e517a92e235a08ff5f36c",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/jackal",
+      "fingerprint": "723cc282c6adb89edcc686b3d5f9058c5c0608f890e881a4a132ce102579daf6",
+      "sourceTableId": "9fd531ec185b75e7b4f91700eef72478",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/jackal",
+      "fingerprint": "a2f280dc9c0cb6b8033d1249de21e660c8f0fb0816a1304a64711d4f0e4608a4",
+      "sourceTableId": "557274f8f67ba26958ca2a839c21264c",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/juggernaut",
+      "fingerprint": "90a41e2eacd83de683e7b6129b57d5048ad4df1fc00ae13159a812bf2b4165cf",
+      "sourceTableId": "70aba7155b92bcf8f8458eb808a231b9",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/juggernaut",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "e9cffa65ecefd83cf5318abe2037c35b",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/leaper",
+      "fingerprint": "005a0c7b73949b1cb3af6088777ef0abc11e24f4c5a308d1b209cfb9608ff6e4",
+      "sourceTableId": "4c263842f41ae140803c39df50837f67",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/leaper",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "71a77cb190f924169bee4717d21bf791",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/mine-osprey",
+      "fingerprint": "01004abd4d285d0f5c97a18b789238a5e5ba6401a8b4bf6bdb38e91be4826e12",
+      "sourceTableId": "622bf532d9f5ce428275ac234d18cf5a",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/mine-osprey",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "d1af7a71a38c8448a146b2f023bdc994",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/narmer-crewman",
+      "fingerprint": "40f35d56f33fdf25a2bb0585e93b369f85a1c376f993b9895d0bdbe9c93676ac",
+      "sourceTableId": "94873186f191d28e9c6aeb62daa0da55",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/narmer-crewman",
+      "fingerprint": "66ec2b606f94de44b16c6d804ed90c3dc3ffe1e81b5b86f342b47dd8effdc977",
+      "sourceTableId": "3b4d8a726e675f5e4937e5499ed25c91",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/narmer-mine-osprey",
+      "fingerprint": "01004abd4d285d0f5c97a18b789238a5e5ba6401a8b4bf6bdb38e91be4826e12",
+      "sourceTableId": "61806dc1ce5b6853e2b9aee38805a606",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/narmer-mine-osprey",
+      "fingerprint": "3753c36297a93e0203e2302f9e263dba874a47264120a5cff32c007e173681e4",
+      "sourceTableId": "7a1f6421eaa31a0802f5dfc208ec0fb3",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/nauseous-crawler",
+      "fingerprint": "7a062139efec01fe1905e05ca876ab41d14e08c080a904c534ab8373cdc335ad",
+      "sourceTableId": "50bd92d86a8325bfe1441de65b878529",
+      "rows": 5
+    },
+    {
+      "sourceId": "data:enemymod/nauseous-crawler",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "5e56a8c283807c51e7f3dab2860b8677",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/nul-comba",
+      "fingerprint": "00d669dfce8a447ed0ab0ae3f61eae2728367390c9ef0de8dda675368be70159",
+      "sourceTableId": "d02b2146cce7eb84794a58a01619cc29",
+      "rows": 4
+    },
+    {
+      "sourceId": "data:enemymod/nul-comba",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "ddb07ae2117b384b1ae46dd9e19ba645",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/orm-basilisk",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "2e00dbf5da87f8b283c07b1c4e895d59",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/orm-basilisk",
+      "fingerprint": "da7419f15553f1074fd34ffd8dc6d1e63c5e9e5ef10c5d9de684d618bccdd323",
+      "sourceTableId": "35338277b83c37b9e4cd892ba6bdb3da",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/orm-crewman",
+      "fingerprint": "40f35d56f33fdf25a2bb0585e93b369f85a1c376f993b9895d0bdbe9c93676ac",
+      "sourceTableId": "1b5addd57ce4aecea6ae9745d97a47ff",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/orm-crewman",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "affee1bf5bd02107f1673f9e2a4a4af5",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/orm-detron-crewman",
+      "fingerprint": "66ec2b606f94de44b16c6d804ed90c3dc3ffe1e81b5b86f342b47dd8effdc977",
+      "sourceTableId": "81de8fb7b10e1c631635fe370fa33c8b",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/orm-detron-crewman",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "4dd68142d3234b44b17a129b5f1f129a",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/orm-harpi",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "9654dfcfa89f477c1012170832d1b177",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/orm-harpi",
+      "fingerprint": "aabcf82aec049158af293c1bcd4f47f7839077a0f3e82847d24e66db39d8a0f7",
+      "sourceTableId": "ec792c1dd8caffdb8994a36bd4f328eb",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/orm-nullifier-crewman",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "b44f80a12898a56cb41deb1a551a7992",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/orm-nullifier-crewman",
+      "fingerprint": "e3fd9f871e2acc93cce281f352045c96d52cffbc57429599ffe84da1c2144a5e",
+      "sourceTableId": "0c68137953117588faf12d159c4f6a69",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/orm-railgun-moa",
+      "fingerprint": "4016d7e20777ac3af6ed92d4fe71344e0f02b07db824b4fa28c9e4196b0d1295",
+      "sourceTableId": "7859b7246151c3a12a603152866e5746",
+      "rows": 4
+    },
+    {
+      "sourceId": "data:enemymod/orm-railgun-moa",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "c97fb6f08a1b39b5c82eeef0f15824fb",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/orm-shield-osprey",
+      "fingerprint": "81a0103af020aa3df948465fd3541e8d54d3672b155ecb1ec281e8f71235474b",
+      "sourceTableId": "0a969825717c73da066dd1592b84d03b",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/orm-shield-osprey",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "3e7f656d87c35ef35f5c0926441ecd6f",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/orm-stropha-crewman",
+      "fingerprint": "034a33ff074bb7307808c2154835ba0baca8df84c795443c1ec9d2c7679ca1d4",
+      "sourceTableId": "132e2ab77c7454c12201aa57e6e63b8b",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/orm-stropha-crewman",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "fafc886a42fd98ba24e5e6c053b70e02",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/orm-tech",
+      "fingerprint": "c59bf8587d9c6ef54619fd06655cf4001b8435111f2a79b8df461bbfccb540fd",
+      "sourceTableId": "670293b677f4282bd50aed59a8021be5",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/orm-tech",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "1836858e88ea07149fa32235256dde4a",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/orm-weaver",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "584d5e2b97d9e7fea865722f98792b83",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/orm-weaver",
+      "fingerprint": "ea4568f80adab2b98b6bf617c6d61f7232e240174d569107011fd1458fb4e7a2",
+      "sourceTableId": "fb5e18d7a8b3fb0206d5c9089f32e2df",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/rare-corpus-storage-container",
+      "fingerprint": "12d92eb6b96ba521dfce57a7624f65e7907e89841edba9f5123ce258983e874d",
+      "sourceTableId": "774b26c12d4169334e0fc945197ee3f9",
+      "rows": 1
+    },
+    {
+      "sourceId": "data:enemymod/rare-corpus-storage-container",
+      "fingerprint": "a6513432694b7d871d29ffc5491432ac7f8cac4033f6d9fcb9004a182a00a66a",
+      "sourceTableId": "cc904a991fee8964feda3aef5dade04c",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/rare-grineer-storage-container",
+      "fingerprint": "12d92eb6b96ba521dfce57a7624f65e7907e89841edba9f5123ce258983e874d",
+      "sourceTableId": "938356988eb92949ed38f07b049559d4",
+      "rows": 1
+    },
+    {
+      "sourceId": "data:enemymod/rare-grineer-storage-container",
+      "fingerprint": "a6513432694b7d871d29ffc5491432ac7f8cac4033f6d9fcb9004a182a00a66a",
+      "sourceTableId": "72f452de413728874bf5371e10d1b9aa",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/rare-orokin-storage-container",
+      "fingerprint": "064924043ad9cb5449d479268d36f0ba871cb0915f18e48a600db0ef598e59b5",
+      "sourceTableId": "4b041ce987dd917128a892ed82ef9557",
+      "rows": 3
+    },
+    {
+      "sourceId": "data:enemymod/rare-orokin-storage-container",
+      "fingerprint": "1000a3ece3cd3a77e99362110da58483c0683bdacd21c920e9b0a12dac20e4d0",
+      "sourceTableId": "aa9ddb2f4285a7bfcd6e968aebd02a1a",
+      "rows": 1
+    },
+    {
+      "sourceId": "data:enemymod/rare-orokin-storage-container",
+      "fingerprint": "28c4ed4832866c6b2773dd8d6d858e3be44ec75487f3b48f5374847e80e1a379",
+      "sourceTableId": "b77f881fd5b43da9162adb8c73ee11aa",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/ratel",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "ba7dfc74f376f568dcfb2869615e65e7",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/ratel",
+      "fingerprint": "e6e21753f264e75ebe004d59444064b273de71b1bbffef19f1d1ebf29a9ccb41",
+      "sourceTableId": "88949d6ec33918b0355a3e0e752262c0",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/reinforced-grineer-storage-container",
+      "fingerprint": "12d92eb6b96ba521dfce57a7624f65e7907e89841edba9f5123ce258983e874d",
+      "sourceTableId": "24f3433d75d640b0c85d3a9013200a2f",
+      "rows": 1
+    },
+    {
+      "sourceId": "data:enemymod/reinforced-grineer-storage-container",
+      "fingerprint": "a3a05cf931fdee7d214d0c0c96758fd8df014f1c036e8f5cc7f9241bb56fd325",
+      "sourceTableId": "23c70f7a1bef3c49ed6fbfdc9a53f073",
+      "rows": 14
+    },
+    {
+      "sourceId": "data:enemymod/reinforced-orokin-storage-container",
+      "fingerprint": "1000a3ece3cd3a77e99362110da58483c0683bdacd21c920e9b0a12dac20e4d0",
+      "sourceTableId": "d6e66a457670edbadbf6a4b8d7930f31",
+      "rows": 1
+    },
+    {
+      "sourceId": "data:enemymod/reinforced-orokin-storage-container",
+      "fingerprint": "28c4ed4832866c6b2773dd8d6d858e3be44ec75487f3b48f5374847e80e1a379",
+      "sourceTableId": "fccfb824a2ba84b35026170b3ce0ddb8",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/sap-comba",
+      "fingerprint": "00d669dfce8a447ed0ab0ae3f61eae2728367390c9ef0de8dda675368be70159",
+      "sourceTableId": "82ff8a65e7f0c519cb8c8171473085d8",
+      "rows": 4
+    },
+    {
+      "sourceId": "data:enemymod/sap-comba",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "01b2fdb78c584f9f48039b570714e49f",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scavenger-drone",
+      "fingerprint": "4b360c0b58701e72673913af49e8789d467d6752d5f28f16200d9260bd1578a8",
+      "sourceTableId": "a2028aaf0d0053544406e0ca427b3b68",
+      "rows": 4
+    },
+    {
+      "sourceId": "data:enemymod/scavenger-drone",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "a8c7e8756acf114f311b37699a3a5944",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-crewman",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "1c2e465b94715c21b735290cbfcda033",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-crewman",
+      "fingerprint": "fc7bc8eb6a701a6b0e6615ac72d4a7fd8f08eb3d806964186b4290f8be16ed6a",
+      "sourceTableId": "7138d3c09cfae09738239a0f4878948f",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-heavy-trencher",
+      "fingerprint": "078c64f0eafa891ad2ab7ac0bd755600d913d7509a479a39107adbef079f3699",
+      "sourceTableId": "3b49e6a339232af670ad785f62e43b28",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-heavy-trencher",
+      "fingerprint": "6944e741cb2919cea9861d1464bd2da1b8cdb7d76dc9a126b40b41dab24af7fe",
+      "sourceTableId": "013b4260e530335aab110cea539675d1",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-laser-moa",
+      "fingerprint": "a2f280dc9c0cb6b8033d1249de21e660c8f0fb0816a1304a64711d4f0e4608a4",
+      "sourceTableId": "41e5da7db6b2fe059a4a98611ac47f8a",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-laser-moa",
+      "fingerprint": "a78e28d4c23d13cb6697abda009926ee72f579ba7f866875d158e9210ba08871",
+      "sourceTableId": "7a35f22b78e5d0e6cab1f344f6b099e4",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-legionary",
+      "fingerprint": "078c64f0eafa891ad2ab7ac0bd755600d913d7509a479a39107adbef079f3699",
+      "sourceTableId": "229e56b20d838bc62a9cf3f38e291f31",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-legionary",
+      "fingerprint": "6944e741cb2919cea9861d1464bd2da1b8cdb7d76dc9a126b40b41dab24af7fe",
+      "sourceTableId": "1b3f66326d986f6ee5ac98cb41754bbe",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-light-trencher",
+      "fingerprint": "078c64f0eafa891ad2ab7ac0bd755600d913d7509a479a39107adbef079f3699",
+      "sourceTableId": "067b5005291dce55ec0747c290400c36",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-light-trencher",
+      "fingerprint": "6944e741cb2919cea9861d1464bd2da1b8cdb7d76dc9a126b40b41dab24af7fe",
+      "sourceTableId": "56999317886cb76e02c3b4615e2e6e7f",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-plasmor-crewman",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "6fe2d8bf6a1b264a6cbb8b433e8aa47b",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-plasmor-crewman",
+      "fingerprint": "fc7bc8eb6a701a6b0e6615ac72d4a7fd8f08eb3d806964186b4290f8be16ed6a",
+      "sourceTableId": "ab3ff6726bf46bd637d2811ea613a5eb",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-provisor",
+      "fingerprint": "078c64f0eafa891ad2ab7ac0bd755600d913d7509a479a39107adbef079f3699",
+      "sourceTableId": "8e5a45003adc0fe58707b2307e8e29a0",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-provisor",
+      "fingerprint": "6944e741cb2919cea9861d1464bd2da1b8cdb7d76dc9a126b40b41dab24af7fe",
+      "sourceTableId": "7332d169af337a4b4b06877988ec7746",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-railgun-moa",
+      "fingerprint": "a2f280dc9c0cb6b8033d1249de21e660c8f0fb0816a1304a64711d4f0e4608a4",
+      "sourceTableId": "915e13ae2cca7fcf79d92ac812562225",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-railgun-moa",
+      "fingerprint": "a78e28d4c23d13cb6697abda009926ee72f579ba7f866875d158e9210ba08871",
+      "sourceTableId": "884c5488c5ba602bdb0c8f8b8e606da5",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-shield-osprey",
+      "fingerprint": "31323bce4f7a1a81dd8d4cc280cefb8be7b8c61c5d82f1e410ea79214504a3c0",
+      "sourceTableId": "567f1b14c7e9ede5b6c0a61992afd643",
+      "rows": 12
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-shield-osprey",
+      "fingerprint": "5c5db2a58a12ddd5ea3ba64ecd8bd1efd42e0b69df3b1722a499004716ba252a",
+      "sourceTableId": "d96b6f4dbf5fe0d79da9b17d5beac94b",
+      "rows": 12
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-sniper-ranger",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "f879636a1223f9f2165fad2c48b78384",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-sniper-ranger",
+      "fingerprint": "fc7bc8eb6a701a6b0e6615ac72d4a7fd8f08eb3d806964186b4290f8be16ed6a",
+      "sourceTableId": "591249aec2f7353757a5e50592ffdd41",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/slo-comba",
+      "fingerprint": "00d669dfce8a447ed0ab0ae3f61eae2728367390c9ef0de8dda675368be70159",
+      "sourceTableId": "4fd308c12d0ebc29be370dd0eb790e07",
+      "rows": 4
+    },
+    {
+      "sourceId": "data:enemymod/slo-comba",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "2e61240b4da479e8388fd5d8647be9f5",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/swarm-mutalist-moa",
+      "fingerprint": "3c4c6d794d0b465dc1469cbff7203858a860b6efd754554d6915d66c0b3c4e5c",
+      "sourceTableId": "8ec54c436cb3d499ea85f8793ce3cf7c",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/swarm-mutalist-moa",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "4aa7d515cd3e060fe8f96e1c0551798c",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/syzygy-light-trencher",
+      "fingerprint": "078c64f0eafa891ad2ab7ac0bd755600d913d7509a479a39107adbef079f3699",
+      "sourceTableId": "d7e906fb91627a42fe68889fb8e813b2",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/syzygy-light-trencher",
+      "fingerprint": "6944e741cb2919cea9861d1464bd2da1b8cdb7d76dc9a126b40b41dab24af7fe",
+      "sourceTableId": "cd08478ec25560b8cd846a0e78c0ab1a",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/syzygy-prod-crewman",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "2d08e989b15ab652adf73f6b907c6ba8",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/syzygy-prod-crewman",
+      "fingerprint": "fc7bc8eb6a701a6b0e6615ac72d4a7fd8f08eb3d806964186b4290f8be16ed6a",
+      "sourceTableId": "1e60cf27fd365e18f1a04fe9c756221c",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/syzygy-sniper-ranger",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "bf0053fd7da340053fb9d48090e36fef",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/syzygy-sniper-ranger",
+      "fingerprint": "fc7bc8eb6a701a6b0e6615ac72d4a7fd8f08eb3d806964186b4290f8be16ed6a",
+      "sourceTableId": "4659e8fbe5bbda8b0edc225edcb27ab2",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/tar-mutalist-moa",
+      "fingerprint": "b6648fa59a5c2fcc2e8b60ca079629814459cf1a44012cdce34d32612560747f",
+      "sourceTableId": "f3d1761f8881861377b73e6c77027571",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/tar-mutalist-moa",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "74a9e495205b666aca86661090bd5cf5",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/taro-crewship",
+      "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+      "sourceTableId": "c7721e60e665eb7117c9f242b4f0048c",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/taro-crewship",
+      "fingerprint": "76ead39060cfb9ba6bf1b0fe15e74ec3f190119ae11d123e9e866b86672d6de7",
+      "sourceTableId": "2a5f4f30f3a2fc738c284f6f183a7e6b",
+      "rows": 2
+    },
+    {
+      "sourceId": "data:enemymod/terra-anti-moa",
+      "fingerprint": "a2f280dc9c0cb6b8033d1249de21e660c8f0fb0816a1304a64711d4f0e4608a4",
+      "sourceTableId": "599cd349abedd6b69d7447720513851c",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/terra-anti-moa",
+      "fingerprint": "a78e28d4c23d13cb6697abda009926ee72f579ba7f866875d158e9210ba08871",
+      "sourceTableId": "366597fb4391de9ac52bfb42fec92b6c",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/terra-attack-drone",
+      "fingerprint": "31323bce4f7a1a81dd8d4cc280cefb8be7b8c61c5d82f1e410ea79214504a3c0",
+      "sourceTableId": "aba779c478fa34a8d8f56a14ef0e4a94",
+      "rows": 12
+    },
+    {
+      "sourceId": "data:enemymod/terra-attack-drone",
+      "fingerprint": "5c5db2a58a12ddd5ea3ba64ecd8bd1efd42e0b69df3b1722a499004716ba252a",
+      "sourceTableId": "db0a88f47bd4ccf6f2e87b505506c5ba",
+      "rows": 12
+    },
+    {
+      "sourceId": "data:enemymod/terra-crewman",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "630b8741096f15d3b25acd68fba6ad73",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-crewman",
+      "fingerprint": "fc7bc8eb6a701a6b0e6615ac72d4a7fd8f08eb3d806964186b4290f8be16ed6a",
+      "sourceTableId": "507bc785a36cf9f9b22bdc759c29d614",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-manker",
+      "fingerprint": "078c64f0eafa891ad2ab7ac0bd755600d913d7509a479a39107adbef079f3699",
+      "sourceTableId": "8f021c1cad9ef08315dd28106ab0871b",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-manker",
+      "fingerprint": "6944e741cb2919cea9861d1464bd2da1b8cdb7d76dc9a126b40b41dab24af7fe",
+      "sourceTableId": "b421566c9e207065543182b9fe2bd732",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-moa",
+      "fingerprint": "a2f280dc9c0cb6b8033d1249de21e660c8f0fb0816a1304a64711d4f0e4608a4",
+      "sourceTableId": "d99aea7c9dda84335c1099425cd75bdc",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/terra-moa",
+      "fingerprint": "a78e28d4c23d13cb6697abda009926ee72f579ba7f866875d158e9210ba08871",
+      "sourceTableId": "5a197951a4d689aa16755e5696b4dfc4",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/terra-overtaker",
+      "fingerprint": "078c64f0eafa891ad2ab7ac0bd755600d913d7509a479a39107adbef079f3699",
+      "sourceTableId": "98bb570e4594965b019cd86e48abca26",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-overtaker",
+      "fingerprint": "6944e741cb2919cea9861d1464bd2da1b8cdb7d76dc9a126b40b41dab24af7fe",
+      "sourceTableId": "7adf0a4d31d9552ec2c36635611684ea",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-oxium-osprey",
+      "fingerprint": "31323bce4f7a1a81dd8d4cc280cefb8be7b8c61c5d82f1e410ea79214504a3c0",
+      "sourceTableId": "c9ae6530bf02d7d379a46268e81463ff",
+      "rows": 12
+    },
+    {
+      "sourceId": "data:enemymod/terra-oxium-osprey",
+      "fingerprint": "5c5db2a58a12ddd5ea3ba64ecd8bd1efd42e0b69df3b1722a499004716ba252a",
+      "sourceTableId": "c4fc01c8084b09e29b91782390b078d5",
+      "rows": 12
+    },
+    {
+      "sourceId": "data:enemymod/terra-plasmor-crewman",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "5bdcb4352b44201e447b189445057f43",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-plasmor-crewman",
+      "fingerprint": "fc7bc8eb6a701a6b0e6615ac72d4a7fd8f08eb3d806964186b4290f8be16ed6a",
+      "sourceTableId": "d7f9a44ba4a99f8862404b10565a7705",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-provisor",
+      "fingerprint": "078c64f0eafa891ad2ab7ac0bd755600d913d7509a479a39107adbef079f3699",
+      "sourceTableId": "d7663719c3da6acb02858417940315d8",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-provisor",
+      "fingerprint": "6944e741cb2919cea9861d1464bd2da1b8cdb7d76dc9a126b40b41dab24af7fe",
+      "sourceTableId": "6afa4e38f1e96fb852c392030a2b2403",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-railgun-moa",
+      "fingerprint": "a2f280dc9c0cb6b8033d1249de21e660c8f0fb0816a1304a64711d4f0e4608a4",
+      "sourceTableId": "432daaa10129d5ae9d07054d3b5fa0c2",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/terra-railgun-moa",
+      "fingerprint": "a78e28d4c23d13cb6697abda009926ee72f579ba7f866875d158e9210ba08871",
+      "sourceTableId": "ab66fadd6c3b248c5ab34c8353efc7d6",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/terra-shield-osprey",
+      "fingerprint": "31323bce4f7a1a81dd8d4cc280cefb8be7b8c61c5d82f1e410ea79214504a3c0",
+      "sourceTableId": "d93a1735db92d662ad07c6c193c34c8c",
+      "rows": 12
+    },
+    {
+      "sourceId": "data:enemymod/terra-shield-osprey",
+      "fingerprint": "5c5db2a58a12ddd5ea3ba64ecd8bd1efd42e0b69df3b1722a499004716ba252a",
+      "sourceTableId": "2040cc84220b6faff6632df3456ce651",
+      "rows": 12
+    },
+    {
+      "sourceId": "data:enemymod/terra-shockwave-moa",
+      "fingerprint": "a2f280dc9c0cb6b8033d1249de21e660c8f0fb0816a1304a64711d4f0e4608a4",
+      "sourceTableId": "b1c85c898e9037962f55a69c866c9195",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/terra-shockwave-moa",
+      "fingerprint": "a78e28d4c23d13cb6697abda009926ee72f579ba7f866875d158e9210ba08871",
+      "sourceTableId": "bee9ee63868f92a5bac6b3096fb0395f",
+      "rows": 10
+    },
+    {
+      "sourceId": "data:enemymod/terra-sniper-crewman",
+      "fingerprint": "12ac26ec0c1af87221abec8bc697a87591b9bb33ed4ea6ed52b64a6aba4b3569",
+      "sourceTableId": "8aaca8c60c26eaef0b4b5677e0a1cc6b",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-sniper-crewman",
+      "fingerprint": "fc7bc8eb6a701a6b0e6615ac72d4a7fd8f08eb3d806964186b4290f8be16ed6a",
+      "sourceTableId": "1a1fe35d6ae7eb461170bb407b17f763",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-trencher",
+      "fingerprint": "078c64f0eafa891ad2ab7ac0bd755600d913d7509a479a39107adbef079f3699",
+      "sourceTableId": "58124a779bfb24c71b9e0d7c818ee2db",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/terra-trencher",
+      "fingerprint": "6944e741cb2919cea9861d1464bd2da1b8cdb7d76dc9a126b40b41dab24af7fe",
+      "sourceTableId": "0d4f551ef8686e361388f538656db1a8",
+      "rows": 11
+    },
+    {
+      "sourceId": "data:enemymod/toxic-crawler",
+      "fingerprint": "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12",
+      "sourceTableId": "2a38be1a37d4218388c97bdc01798962",
+      "rows": 8
+    },
+    {
+      "sourceId": "data:enemymod/toxic-crawler",
+      "fingerprint": "d14d1d66c4a6b91901d203effb082b2b47c45a7d4e9d63392144212810680832",
+      "sourceTableId": "09eefbe60cd26e98dba4b02439553881",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/tusk-dargyn",
+      "fingerprint": "92d622b4012b1c4b9a1c13f355a173733795dbacf362bf1f5357e5270c6b4ef4",
+      "sourceTableId": "51362ca5a38ef5aeac6d7faaae4a70ea",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/tusk-dargyn",
+      "fingerprint": "eaa26110937175ef0e4c3d573b64f06d260cd2dca37c879099d89708261a7e1a",
+      "sourceTableId": "95764cd1226f92cfb387f4c16c8266de",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/tusk-shield-dargyn",
+      "fingerprint": "92d622b4012b1c4b9a1c13f355a173733795dbacf362bf1f5357e5270c6b4ef4",
+      "sourceTableId": "ca22de21b8ebf677343db2043786e3f2",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/tusk-shield-dargyn",
+      "fingerprint": "eaa26110937175ef0e4c3d573b64f06d260cd2dca37c879099d89708261a7e1a",
+      "sourceTableId": "4076f0eb002423d8f3ee65487f407430",
+      "rows": 6
+    },
+    {
+      "sourceId": "data:enemymod/vena",
+      "fingerprint": "9b535d799c09d45f9a73e8c12800ae65d814d5f20f45a7965b105707e1e183fb",
+      "sourceTableId": "c6bcca25a05e178f4e750180cb09784a",
+      "rows": 7
+    },
+    {
+      "sourceId": "data:enemymod/vena",
+      "fingerprint": "e10d7c35a6c275644f88fae9c1e86fe2590d729cdcda99935e75eade019533e8",
+      "sourceTableId": "377b6983326125413043e9a4a95af7ea",
+      "rows": 5
+    }
+  ]
+}

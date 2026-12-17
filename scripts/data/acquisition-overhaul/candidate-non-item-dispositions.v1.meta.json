@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "sourcePath": "external/warframe-items/raw/All.json",
+  "sourceSha256": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
+  "count": 919,
+  "scope": "Exact non-inventory catalog-only Enemy and Node records"
+}

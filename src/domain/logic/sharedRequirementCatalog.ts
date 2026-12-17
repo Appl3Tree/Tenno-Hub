@@ -1,9 +1,11 @@
+import { canonicalizeCatalogCounts, getCanonicalCatalogId } from "../catalog/catalogIdentity";
 import acquisitionRouteSourcesJson from "../../data/_generated/acquisition-route-sources.v2.auto.json";
 import routeAccessJson from "../../data/_generated/farming-route-access.v2.auto.json";
 import { getRelicInventoryIds } from "../items/relicInventory";
 import acquisitionInputsJson from "../../data/_generated/farming-acquisition-inputs.v1.auto.json";
 import { getCompactFarmingRouteAccess, type CompactFarmingRouteAccess } from "../items/compactFarmingRouteAccess";
 import { PR } from "../ids/prereqIds";
+import { PERITA_GARNET_PRECEDING_NODES } from "../catalog/starChart/peritaAccess";
 import internalFarmingRecords from "../../data/_generated/internal-farming-exceptions.v1.auto.json";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
@@ -17,6 +19,7 @@ import type { VaultTrader } from "../../lib/worldStateCache";
 import { getAcquisitionSourceAvailability, isActiveRelicOffer } from "./acquisitionAvailability";
 import {
     buildSharedRequirementPlan,
+    isActionableAcquisitionSource,
     type PendingCraft,
     type RequirementAcquisitionOption,
     type RequirementItemDefinition,
@@ -68,7 +71,7 @@ const acquisitionInputs = acquisitionInputsJson as unknown as Record<string, Rec
 const acquisitionInputIds = new Set<string>();
 for (const sources of Object.values(acquisitionInputs)) for (const options of Object.values(sources))
     for (const option of options) for (const part of option.inputs) acquisitionInputIds.add(part.itemId);
-const trackedPrerequisites = new Set<string>(Object.values(PR));
+const trackedPrerequisites = new Set<string>([...Object.values(PR), ...PERITA_GARNET_PRECEDING_NODES]);
 
 type CompactRouteSourceIndex = { sourcePool?: unknown; byCatalogId?: unknown };
 const COMPACT_ROUTE_SOURCE_INDEX = acquisitionRouteSourcesJson as CompactRouteSourceIndex;
@@ -115,7 +118,7 @@ function sourceOptionsForCatalogId(
             continue;
         }
         nonSpoilerSourceCount += 1;
-        const relic = sourceId.match(/^data:relic\/(lith|meso|neo|axi)\/([a-z0-9]+)$/i);
+        const relic = sourceId.match(/^data:relic\/(lith|meso|neo|axi|requiem|vanguard)\/([a-z0-9]+)$/i);
         const relicIds = relic ? getRelicInventoryIds(sourceId) : [];
         const accessKey = `${catalogId}\0${sourceId}`;
         let sourceAccess = accessCache.get(accessKey);
@@ -135,12 +138,13 @@ function sourceOptionsForCatalogId(
             const ownedRelic = relicIds.some((id) => (counts[id] ?? 0) > 0) ? true
                 : relicIds.length && relicIds.every((id) => Object.prototype.hasOwnProperty.call(counts, id)) ? false : undefined;
             let state: RequirementAcquisitionOption["state"] = access.state;
-            if (relic && (ownedRelic || availability === "permanent" || availability === "vaulted" || isActiveRelicOffer(sourceId, vaultTrader))) {
+            if (relic && relic[1]?.toLowerCase() !== "requiem"
+                && (ownedRelic || availability === "permanent" || availability === "vaulted" || isActiveRelicOffer(sourceId, vaultTrader))) {
                 const segment = completedPrereqs[PR.JUNCTION_EARTH_MARS];
                 state = segment === false ? "progression-locked" : segment === true ? "available" : "unknown";
                 if (segment === false) missingPrereqs.push(PR.JUNCTION_EARTH_MARS);
             }
-            if (availability === "retired" || availability === "currently-inaccessible") state = "unavailable";
+            if ((availability === "retired" && !(relic && ownedRelic)) || availability === "currently-inaccessible") state = "unavailable";
             else if (availability === "vaulted") {
                 if (ownedRelic === false) state = "unavailable";
                 else if (ownedRelic === undefined) state = "unknown";
@@ -159,6 +163,8 @@ function sourceOptionsForCatalogId(
             sourceId: String(sourceId),
             label,
             ...sourceAccess,
+            ...(relic && ownedRelicId ? { ownedRelic: true } : {}),
+            ...(isActiveRelicOffer(sourceId, vaultTrader) ? { availabilityConfirmed: true } : {}),
             ...(inputOptions ? { inputOptions } : {}),
         });
     }
@@ -166,6 +172,31 @@ function sourceOptionsForCatalogId(
     return {
         options: output.sort((a, b) => a.label.localeCompare(b.label) || a.sourceId.localeCompare(b.sourceId)),
         hiddenBySpoiler: spoilerHiddenSourceCount > 0 && nonSpoilerSourceCount === 0,
+    };
+}
+
+/** Summarize the same source access decisions used by the shared planner. */
+export function createCatalogSourceAccessEvaluator(args: {
+    completedPrereqs: Record<string, boolean>;
+    counts?: Record<string, number>;
+    vaultTrader?: VaultTrader | null;
+}) {
+    const accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs">>();
+    const summaries = new Map<string, { state: "available" | "partial" | "blocked" | "unknown"; missing: string[] }>();
+    return (id: string) => {
+        const canonical = getCanonicalCatalogId(id);
+        const cached = summaries.get(canonical);
+        if (cached) return cached;
+        const { options } = sourceOptionsForCatalogId(canonical, args.completedPrereqs, args.completedPrereqs,
+            false, args.vaultTrader, args.counts, accessCache);
+        const accessible = options.filter(option => isActionableAcquisitionSource(option));
+        const state = accessible.length
+            ? accessible.length === options.length ? "available" as const : "partial" as const
+            : !options.length || options.some(option => option.state === "unknown") ? "unknown" as const : "blocked" as const;
+        const missing = state === "blocked" ? [...new Set(options.flatMap(option => option.missingPrereqs ?? []))] : [];
+        const summary = { state, missing };
+        summaries.set(canonical, summary);
+        return summary;
     };
 }
 
@@ -201,7 +232,7 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
     const index = buildCatalogRecipeIndex();
     const itemIds = new Set(index.itemIds);
     for (const itemId of acquisitionInputIds) itemIds.add(itemId);
-    for (const goal of args.goals) itemIds.add(goal.catalogId);
+    for (const goal of args.goals) itemIds.add(getCanonicalCatalogId(goal.catalogId));
 
     const items: Record<string, RequirementItemDefinition> = Object.create(null) as Record<string, RequirementItemDefinition>;
     const spoilerProtection = args.spoilerProtection !== false;
@@ -221,17 +252,17 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
         };
     }
 
-    const counts = { ...(args.inventory.counts ?? {}) };
+    const counts = canonicalizeCatalogCounts(args.inventory.counts);
     for (const goal of args.goals) {
-        if (inventoryCountWasRecorded(goal.catalogId, args.inventory)) {
-            counts[goal.catalogId] = getOwnedCountForCatalogId(goal.catalogId, args.inventory);
-        }
+        const canonical = getCanonicalCatalogId(goal.catalogId);
+        if (inventoryCountWasRecorded(canonical, { ...args.inventory, counts }))
+            counts[canonical] = getOwnedCountForCatalogId(canonical, args.inventory);
     }
 
     return {
         goals: args.goals.map((goal) => ({
             id: goal.id,
-            itemId: goal.catalogId,
+            itemId: getCanonicalCatalogId(goal.catalogId),
             quantity: goal.qty,
             isActive: goal.isActive,
             ...(typeof goal.priority === "number" ? { priority: goal.priority } : {}),
@@ -242,8 +273,10 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
             counts,
             credits: args.inventory.credits,
         },
-        pendingCrafts: args.pendingCrafts,
-        planPreferenceByItem: args.planPreferenceByItem,
+        pendingCrafts: args.pendingCrafts?.map(craft => ({ ...craft, itemId: getCanonicalCatalogId(craft.itemId) })),
+        planPreferenceByItem: args.planPreferenceByItem && Object.fromEntries(Object.entries(args.planPreferenceByItem)
+            .sort(([a], [b]) => Number(a === getCanonicalCatalogId(a)) - Number(b === getCanonicalCatalogId(b)))
+            .map(([id, preference]) => [getCanonicalCatalogId(id), preference])),
         accessibilityMode: args.accessibilityMode,
         maxDepth: args.maxDepth,
         maxWork: args.maxWork,

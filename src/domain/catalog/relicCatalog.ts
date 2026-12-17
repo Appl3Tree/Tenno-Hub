@@ -16,6 +16,7 @@ export interface RelicReward {
     rarity: RelicRarity;
     /** Drop chance percent (e.g. 25.33 = 25.33%) */
     chance: number;
+    quantity?: number;
 }
 
 export interface RelicMission {
@@ -24,6 +25,7 @@ export interface RelicMission {
     rotation: string;
     /** Chance this relic appears in that rotation (percent) */
     chance: number;
+    quantity?: number;
 }
 
 export interface RelicEntry {

@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "methodology": "Displayable catalog IDs; direct means a normalized noncrafting route, including paid and unknown availability routes. Exalted weapons are inherent to their Warframe. Craftable only is indirect. Legacy hints are unverified and are not equivalent to direct routes. Categories may overlap; source counts are distinct items per kind.",
   "totals": {
-    "displayable": 5998,
-    "legacyItemsWithHints": 4457,
-    "direct": 3035,
-    "craftableOnly": 982,
+    "displayable": 5997,
+    "legacyItemsWithHints": 4456,
+    "direct": 3074,
+    "craftableOnly": 983,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1198
+    "unresolved": 1157
   },
   "byCategory": {
     "Arch-Gun": {
@@ -59,27 +59,27 @@
     },
     "blueprint": {
       "total": 565,
-      "direct": 256,
+      "direct": 279,
       "craftableOnly": 0,
-      "unresolved": 225,
+      "unresolved": 202,
       "internal": 81,
       "inherent": 0,
       "unavailable": 3
     },
     "component": {
       "total": 1376,
-      "direct": 805,
+      "direct": 804,
       "craftableOnly": 455,
-      "unresolved": 109,
+      "unresolved": 110,
       "internal": 0,
       "inherent": 0,
       "unavailable": 7
     },
     "Components": {
       "total": 1936,
-      "direct": 1333,
+      "direct": 1349,
       "craftableOnly": 401,
-      "unresolved": 198,
+      "unresolved": 182,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -149,8 +149,8 @@
     },
     "melee": {
       "total": 268,
-      "direct": 144,
-      "craftableOnly": 92,
+      "direct": 143,
+      "craftableOnly": 93,
       "unresolved": 8,
       "internal": 0,
       "inherent": 24,
@@ -158,8 +158,8 @@
     },
     "Melee": {
       "total": 274,
-      "direct": 142,
-      "craftableOnly": 124,
+      "direct": 141,
+      "craftableOnly": 125,
       "unresolved": 8,
       "internal": 0,
       "inherent": 0,
@@ -266,8 +266,8 @@
     },
     "melee-machete": {
       "total": 10,
-      "direct": 7,
-      "craftableOnly": 1,
+      "direct": 6,
+      "craftableOnly": 2,
       "unresolved": 2,
       "internal": 0,
       "inherent": 0,
@@ -382,10 +382,10 @@
       "unavailable": 0
     },
     "Misc": {
-      "total": 1320,
-      "direct": 398,
+      "total": 1319,
+      "direct": 401,
       "craftableOnly": 119,
-      "unresolved": 532,
+      "unresolved": 528,
       "internal": 227,
       "inherent": 36,
       "unavailable": 8
@@ -545,27 +545,27 @@
     },
     "Recipes": {
       "total": 213,
-      "direct": 37,
+      "direct": 40,
       "craftableOnly": 0,
-      "unresolved": 96,
+      "unresolved": 93,
       "internal": 80,
       "inherent": 0,
       "unavailable": 0
     },
     "resource": {
       "total": 323,
-      "direct": 206,
+      "direct": 207,
       "craftableOnly": 45,
-      "unresolved": 66,
+      "unresolved": 65,
       "internal": 0,
       "inherent": 0,
       "unavailable": 6
     },
     "Resources": {
       "total": 257,
-      "direct": 162,
+      "direct": 166,
       "craftableOnly": 32,
-      "unresolved": 63,
+      "unresolved": 59,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -635,9 +635,9 @@
     },
     "unclassified": {
       "total": 444,
-      "direct": 401,
+      "direct": 414,
       "craftableOnly": 0,
-      "unresolved": 43,
+      "unresolved": 30,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -671,8 +671,8 @@
     },
     "weapon": {
       "total": 662,
-      "direct": 356,
-      "craftableOnly": 238,
+      "direct": 355,
+      "craftableOnly": 239,
       "unresolved": 32,
       "internal": 0,
       "inherent": 36,
@@ -698,24 +698,25 @@
     }
   },
   "bySourceKind": {
+    "alert": 2,
     "circuit": 56,
     "clan": 196,
-    "enemy": 269,
-    "event": 59,
+    "enemy": 292,
+    "event": 56,
     "invasion": 49,
-    "market": 587,
-    "mission": 600,
-    "nightwave": 61,
-    "other": 172,
-    "quest": 61,
+    "market": 604,
+    "mission": 609,
+    "nightwave": 62,
+    "other": 203,
+    "quest": 62,
     "relic": 607,
-    "vendor": 680
+    "vendor": 713
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 589,
-    "no-source-evidence": 561,
-    "unclassified-blueprint": 47
+    "legacy-source-without-exact-route": 556,
+    "no-source-evidence": 556,
+    "unclassified-blueprint": 44
   },
   "gaps": [
     {
@@ -2269,481 +2270,6 @@
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma",
-      "name": "Forma",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:caches/earth/cervantes",
-        "data:conclave",
-        "data:drop:be079fcbcb",
-        "data:drop:node:deimos:hyf",
-        "data:drop:node:duviri:endless-repeated-rewards",
-        "data:drop:node:duviri:endless-tier-1",
-        "data:drop:node:duviri:endless-tier-3",
-        "data:drop:node:duviri:endless-tier-4",
-        "data:drop:node:earth:cervantes",
-        "data:drop:node:saturn:kasios-rest",
-        "data:drop:node:saturn:lupal-pass",
-        "data:drop:node:saturn:mordo-cluster",
-        "data:drop:node:saturn:nodo-gap",
-        "data:drop:node:saturn:vand-cluster",
-        "data:drop:node:sedna:nakki",
-        "data:drop:node:sedna:undine",
-        "data:drop:node:sedna:vodyanoi",
-        "data:drop:node:sedna:yam",
-        "data:drop:node:veil-proxima:flexa",
-        "data:drop:node:veil-proxima:h2-cloud",
-        "data:drop:node:veil-proxima:nsu-grid",
-        "data:drop:node:veil-proxima:r9-cloud",
-        "data:missionreward/deimos/hyf",
-        "data:missionreward/deimos/hyf/rotationc",
-        "data:missionreward/earth/cervantes",
-        "data:missionreward/earth/cervantes/rotationc",
-        "data:node/earth/cervantes-caches",
-        "data:relic/axi/a10",
-        "data:relic/axi/a12",
-        "data:relic/axi/a13",
-        "data:relic/axi/a15",
-        "data:relic/axi/a17",
-        "data:relic/axi/a18",
-        "data:relic/axi/a2",
-        "data:relic/axi/a21",
-        "data:relic/axi/a23",
-        "data:relic/axi/a27",
-        "data:relic/axi/a4",
-        "data:relic/axi/a5",
-        "data:relic/axi/b10",
-        "data:relic/axi/b3",
-        "data:relic/axi/b5",
-        "data:relic/axi/b6",
-        "data:relic/axi/b7",
-        "data:relic/axi/b8",
-        "data:relic/axi/b9",
-        "data:relic/axi/c13",
-        "data:relic/axi/c2",
-        "data:relic/axi/c3",
-        "data:relic/axi/c6",
-        "data:relic/axi/c8",
-        "data:relic/axi/c9",
-        "data:relic/axi/d4",
-        "data:relic/axi/f1",
-        "data:relic/axi/f3",
-        "data:relic/axi/f6",
-        "data:relic/axi/g10",
-        "data:relic/axi/g11",
-        "data:relic/axi/g13",
-        "data:relic/axi/g15",
-        "data:relic/axi/g3",
-        "data:relic/axi/g6",
-        "data:relic/axi/g9",
-        "data:relic/axi/h1",
-        "data:relic/axi/h8",
-        "data:relic/axi/i2",
-        "data:relic/axi/i3",
-        "data:relic/axi/k10",
-        "data:relic/axi/k11",
-        "data:relic/axi/k12",
-        "data:relic/axi/k2",
-        "data:relic/axi/k4",
-        "data:relic/axi/k5",
-        "data:relic/axi/k6",
-        "data:relic/axi/k7",
-        "data:relic/axi/k8",
-        "data:relic/axi/l4",
-        "data:relic/axi/m3",
-        "data:relic/axi/m4",
-        "data:relic/axi/m5",
-        "data:relic/axi/n1",
-        "data:relic/axi/n11",
-        "data:relic/axi/n12",
-        "data:relic/axi/n14",
-        "data:relic/axi/n26",
-        "data:relic/axi/n3",
-        "data:relic/axi/n8",
-        "data:relic/axi/n9",
-        "data:relic/axi/o1",
-        "data:relic/axi/o3",
-        "data:relic/axi/o6",
-        "data:relic/axi/p1",
-        "data:relic/axi/p10",
-        "data:relic/axi/p3",
-        "data:relic/axi/p5",
-        "data:relic/axi/r2",
-        "data:relic/axi/r4",
-        "data:relic/axi/s1",
-        "data:relic/axi/s10",
-        "data:relic/axi/s13",
-        "data:relic/axi/s15",
-        "data:relic/axi/s18",
-        "data:relic/axi/s19",
-        "data:relic/axi/s20",
-        "data:relic/axi/s22",
-        "data:relic/axi/s4",
-        "data:relic/axi/s6",
-        "data:relic/axi/s7",
-        "data:relic/axi/s8",
-        "data:relic/axi/s9",
-        "data:relic/axi/t11",
-        "data:relic/axi/t12",
-        "data:relic/axi/t6",
-        "data:relic/axi/t7",
-        "data:relic/axi/t8",
-        "data:relic/axi/v11",
-        "data:relic/axi/v12",
-        "data:relic/axi/v13",
-        "data:relic/axi/v5",
-        "data:relic/axi/v6",
-        "data:relic/axi/v8",
-        "data:relic/axi/v9",
-        "data:relic/axi/w2",
-        "data:relic/axi/w3",
-        "data:relic/axi/w4",
-        "data:relic/axi/y1",
-        "data:relic/axi/z1",
-        "data:relic/lith/a1",
-        "data:relic/lith/a10",
-        "data:relic/lith/a11",
-        "data:relic/lith/a12",
-        "data:relic/lith/a14",
-        "data:relic/lith/a2",
-        "data:relic/lith/a4",
-        "data:relic/lith/a5",
-        "data:relic/lith/a9",
-        "data:relic/lith/b1",
-        "data:relic/lith/b10",
-        "data:relic/lith/b12",
-        "data:relic/lith/b2",
-        "data:relic/lith/b3",
-        "data:relic/lith/b4",
-        "data:relic/lith/b7",
-        "data:relic/lith/b9",
-        "data:relic/lith/c10",
-        "data:relic/lith/c13",
-        "data:relic/lith/c14",
-        "data:relic/lith/c4",
-        "data:relic/lith/c5",
-        "data:relic/lith/c6",
-        "data:relic/lith/c7",
-        "data:relic/lith/d2",
-        "data:relic/lith/d4",
-        "data:relic/lith/d5",
-        "data:relic/lith/d6",
-        "data:relic/lith/e1",
-        "data:relic/lith/f1",
-        "data:relic/lith/f3",
-        "data:relic/lith/g10",
-        "data:relic/lith/g11",
-        "data:relic/lith/g13",
-        "data:relic/lith/g14",
-        "data:relic/lith/g4",
-        "data:relic/lith/g6",
-        "data:relic/lith/g7",
-        "data:relic/lith/g8",
-        "data:relic/lith/g9",
-        "data:relic/lith/h10",
-        "data:relic/lith/h2",
-        "data:relic/lith/h4",
-        "data:relic/lith/h5",
-        "data:relic/lith/i1",
-        "data:relic/lith/k11",
-        "data:relic/lith/k3",
-        "data:relic/lith/k4",
-        "data:relic/lith/k5",
-        "data:relic/lith/k8",
-        "data:relic/lith/k9",
-        "data:relic/lith/l1",
-        "data:relic/lith/l4",
-        "data:relic/lith/l5",
-        "data:relic/lith/l6",
-        "data:relic/lith/m1",
-        "data:relic/lith/m11",
-        "data:relic/lith/m12",
-        "data:relic/lith/m3",
-        "data:relic/lith/m6",
-        "data:relic/lith/m8",
-        "data:relic/lith/n10",
-        "data:relic/lith/n15",
-        "data:relic/lith/n18",
-        "data:relic/lith/n27",
-        "data:relic/lith/n4",
-        "data:relic/lith/n5",
-        "data:relic/lith/n9",
-        "data:relic/lith/o3",
-        "data:relic/lith/p10",
-        "data:relic/lith/p2",
-        "data:relic/lith/p3",
-        "data:relic/lith/p7",
-        "data:relic/lith/p9",
-        "data:relic/lith/r1",
-        "data:relic/lith/r3",
-        "data:relic/lith/r5",
-        "data:relic/lith/s11",
-        "data:relic/lith/s12",
-        "data:relic/lith/s13",
-        "data:relic/lith/s14",
-        "data:relic/lith/s15",
-        "data:relic/lith/s16",
-        "data:relic/lith/s17",
-        "data:relic/lith/s19",
-        "data:relic/lith/s20",
-        "data:relic/lith/s4",
-        "data:relic/lith/s6",
-        "data:relic/lith/s8",
-        "data:relic/lith/s9",
-        "data:relic/lith/t1",
-        "data:relic/lith/t10",
-        "data:relic/lith/t11",
-        "data:relic/lith/t13",
-        "data:relic/lith/t2",
-        "data:relic/lith/t5",
-        "data:relic/lith/t6",
-        "data:relic/lith/t7",
-        "data:relic/lith/t9",
-        "data:relic/lith/v10",
-        "data:relic/lith/v8",
-        "data:relic/lith/v9",
-        "data:relic/lith/w1",
-        "data:relic/lith/w2",
-        "data:relic/lith/w3",
-        "data:relic/lith/w4",
-        "data:relic/lith/x1",
-        "data:relic/lith/z2",
-        "data:relic/lith/z4",
-        "data:relic/meso/a10",
-        "data:relic/meso/a11",
-        "data:relic/meso/a12",
-        "data:relic/meso/a2",
-        "data:relic/meso/a6",
-        "data:relic/meso/a8",
-        "data:relic/meso/a9",
-        "data:relic/meso/b1",
-        "data:relic/meso/b10",
-        "data:relic/meso/b14",
-        "data:relic/meso/b3",
-        "data:relic/meso/b7",
-        "data:relic/meso/b8",
-        "data:relic/meso/c1",
-        "data:relic/meso/c10",
-        "data:relic/meso/c7",
-        "data:relic/meso/c9",
-        "data:relic/meso/d10",
-        "data:relic/meso/d2",
-        "data:relic/meso/d4",
-        "data:relic/meso/d5",
-        "data:relic/meso/d7",
-        "data:relic/meso/e3",
-        "data:relic/meso/e4",
-        "data:relic/meso/e5",
-        "data:relic/meso/e6",
-        "data:relic/meso/e7",
-        "data:relic/meso/e8",
-        "data:relic/meso/e9",
-        "data:relic/meso/f4",
-        "data:relic/meso/g1",
-        "data:relic/meso/g10",
-        "data:relic/meso/g2",
-        "data:relic/meso/g3",
-        "data:relic/meso/g6",
-        "data:relic/meso/h2",
-        "data:relic/meso/h5",
-        "data:relic/meso/h8",
-        "data:relic/meso/i2",
-        "data:relic/meso/i3",
-        "data:relic/meso/k5",
-        "data:relic/meso/k6",
-        "data:relic/meso/l2",
-        "data:relic/meso/l3",
-        "data:relic/meso/l5",
-        "data:relic/meso/m5",
-        "data:relic/meso/n15",
-        "data:relic/meso/n16",
-        "data:relic/meso/n17",
-        "data:relic/meso/n5",
-        "data:relic/meso/n6",
-        "data:relic/meso/n8",
-        "data:relic/meso/n9",
-        "data:relic/meso/o1",
-        "data:relic/meso/o3",
-        "data:relic/meso/o4",
-        "data:relic/meso/o5",
-        "data:relic/meso/p10",
-        "data:relic/meso/p11",
-        "data:relic/meso/p12",
-        "data:relic/meso/p16",
-        "data:relic/meso/p2",
-        "data:relic/meso/p4",
-        "data:relic/meso/p6",
-        "data:relic/meso/p7",
-        "data:relic/meso/r2",
-        "data:relic/meso/r5",
-        "data:relic/meso/r6",
-        "data:relic/meso/s10",
-        "data:relic/meso/s13",
-        "data:relic/meso/s14",
-        "data:relic/meso/s15",
-        "data:relic/meso/s24",
-        "data:relic/meso/s7",
-        "data:relic/meso/s8",
-        "data:relic/meso/t2",
-        "data:relic/meso/t3",
-        "data:relic/meso/t4",
-        "data:relic/meso/t5",
-        "data:relic/meso/t6",
-        "data:relic/meso/v10",
-        "data:relic/meso/v12",
-        "data:relic/meso/v13",
-        "data:relic/meso/v16",
-        "data:relic/meso/v17",
-        "data:relic/meso/v3",
-        "data:relic/meso/v4",
-        "data:relic/meso/v6",
-        "data:relic/meso/v7",
-        "data:relic/meso/v8",
-        "data:relic/meso/v9",
-        "data:relic/meso/w3",
-        "data:relic/meso/w5",
-        "data:relic/meso/y1",
-        "data:relic/meso/z1",
-        "data:relic/meso/z3",
-        "data:relic/meso/z4",
-        "data:relic/meso/z5",
-        "data:relic/meso/z6",
-        "data:relic/neo/a1",
-        "data:relic/neo/a10",
-        "data:relic/neo/a11",
-        "data:relic/neo/a13",
-        "data:relic/neo/a15",
-        "data:relic/neo/a4",
-        "data:relic/neo/a5",
-        "data:relic/neo/a6",
-        "data:relic/neo/a7",
-        "data:relic/neo/a9",
-        "data:relic/neo/b3",
-        "data:relic/neo/b4",
-        "data:relic/neo/b5",
-        "data:relic/neo/b6",
-        "data:relic/neo/b8",
-        "data:relic/neo/b9",
-        "data:relic/neo/c10",
-        "data:relic/neo/c12",
-        "data:relic/neo/c2",
-        "data:relic/neo/c3",
-        "data:relic/neo/c5",
-        "data:relic/neo/c7",
-        "data:relic/neo/c9",
-        "data:relic/neo/d10",
-        "data:relic/neo/d11",
-        "data:relic/neo/d2",
-        "data:relic/neo/d4",
-        "data:relic/neo/d6",
-        "data:relic/neo/d7",
-        "data:relic/neo/d9",
-        "data:relic/neo/e3",
-        "data:relic/neo/e4",
-        "data:relic/neo/f2",
-        "data:relic/neo/g1",
-        "data:relic/neo/g10",
-        "data:relic/neo/g2",
-        "data:relic/neo/g3",
-        "data:relic/neo/g5",
-        "data:relic/neo/g6",
-        "data:relic/neo/g8",
-        "data:relic/neo/h3",
-        "data:relic/neo/h4",
-        "data:relic/neo/h5",
-        "data:relic/neo/i2",
-        "data:relic/neo/i3",
-        "data:relic/neo/k10",
-        "data:relic/neo/k3",
-        "data:relic/neo/k4",
-        "data:relic/neo/k5",
-        "data:relic/neo/k7",
-        "data:relic/neo/k8",
-        "data:relic/neo/l2",
-        "data:relic/neo/l3",
-        "data:relic/neo/l4",
-        "data:relic/neo/l9",
-        "data:relic/neo/m2",
-        "data:relic/neo/m6",
-        "data:relic/neo/n1",
-        "data:relic/neo/n10",
-        "data:relic/neo/n14",
-        "data:relic/neo/n15",
-        "data:relic/neo/n16",
-        "data:relic/neo/n19",
-        "data:relic/neo/n21",
-        "data:relic/neo/n25",
-        "data:relic/neo/n5",
-        "data:relic/neo/o1",
-        "data:relic/neo/o3",
-        "data:relic/neo/o4",
-        "data:relic/neo/p10",
-        "data:relic/neo/p11",
-        "data:relic/neo/p5",
-        "data:relic/neo/p6",
-        "data:relic/neo/p7",
-        "data:relic/neo/p8",
-        "data:relic/neo/r1",
-        "data:relic/neo/r2",
-        "data:relic/neo/r5",
-        "data:relic/neo/r7",
-        "data:relic/neo/s14",
-        "data:relic/neo/s15",
-        "data:relic/neo/s16",
-        "data:relic/neo/s17",
-        "data:relic/neo/s18",
-        "data:relic/neo/s19",
-        "data:relic/neo/s6",
-        "data:relic/neo/s8",
-        "data:relic/neo/t1",
-        "data:relic/neo/t10",
-        "data:relic/neo/t11",
-        "data:relic/neo/t3",
-        "data:relic/neo/t4",
-        "data:relic/neo/t6",
-        "data:relic/neo/t8",
-        "data:relic/neo/t9",
-        "data:relic/neo/v1",
-        "data:relic/neo/v10",
-        "data:relic/neo/v6",
-        "data:relic/neo/v7",
-        "data:relic/neo/v9",
-        "data:relic/neo/x1",
-        "data:relic/neo/z10",
-        "data:relic/neo/z11",
-        "data:relic/neo/z3",
-        "data:relic/neo/z7",
-        "data:relic/neo/z9",
-        "data:resourcebyavatar/ancient-molted-cask",
-        "data:resourcebyavatar/molted-cask",
-        "data:resourcebyavatar/rare-orokin-storage-container",
-        "data:resourcebyavatar/reinforced-orokin-storage-container",
-        "data:sortie",
-        "data:transient/the-icebind-frozen-chests",
-        "data:vendor/syndicate/operational-supply",
-        "data:wfitems:loc:ancient-molted-cask",
-        "data:wfitems:loc:hallowed-flame-endurance-caches-rotation-b",
-        "data:wfitems:loc:hallowed-flame-mission-caches-rotation-b",
-        "data:wfitems:loc:molted-cask",
-        "data:wfitems:loc:operational-supply-neutral",
-        "data:wfitems:loc:rare-orokin-storage-container",
-        "data:wfitems:loc:reinforced-orokin-storage-container",
-        "data:wfitems:loc:sorties",
-        "data:wfitems:loc:temporal-archimedea-gold-rewards",
-        "data:wfitems:loc:temporal-archimedea-legendary-rewards",
-        "data:wfitems:loc:the-descendia-uncommon-rewards-steel-path",
-        "data:wfitems:loc:the-icebind-crested-frozen-chests-rotation-a",
-        "data:wfitems:loc:the-icebind-frozen-chests-rotation-a",
-        "data:wfitems:loc:void-surplus"
-      ]
     },
     {
       "id": "items:/Lotus/StoreItems/Types/Items/MiscItems/Kuva",
@@ -8662,21 +8188,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries",
-      "name": "Vessel Capillaries",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:openworld/deimos/entrati-lab"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Gameplay/ErisMortem/ErisMortemMissionKey",
       "name": "Eris Dermacrust",
       "categories": [
@@ -9319,18 +8830,6 @@
     {
       "id": "items:/Lotus/Types/Items/DangerRoom/DangerRoomTileDuviriDragonArena",
       "name": "Orowyrm Arena Simulacrum",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/DangerRoom/DangerRoomTileEntrati",
-      "name": "Sanctum Simulacrum",
       "categories": [
         "Misc"
       ],
@@ -13603,53 +13102,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Items/MiscItems/SteelEssence",
-      "name": "Steel Essence",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:drop:node:duviri:endless-tier-9",
-        "data:enemydrop/h09-apex",
-        "data:node/duviri/endless-tier-9-hard",
-        "data:resourcebyavatar/angst",
-        "data:resourcebyavatar/hokraruuv",
-        "data:resourcebyavatar/hokraskoth",
-        "data:resourcebyavatar/hokrasten",
-        "data:resourcebyavatar/hokravekk",
-        "data:resourcebyavatar/hokrazef",
-        "data:resourcebyavatar/malice",
-        "data:resourcebyavatar/mania",
-        "data:resourcebyavatar/misery",
-        "data:resourcebyavatar/sentient-eidolons-steel-path",
-        "data:resourcebyavatar/sister-of-parvos-ascension-mode-steel-path",
-        "data:resourcebyavatar/torment",
-        "data:resourcebyavatar/violence",
-        "data:transient/the-descendia-steel-essence-rewards-steel-path",
-        "data:wfitems:loc:angst",
-        "data:wfitems:loc:h09-apex",
-        "data:wfitems:loc:hokraruuv",
-        "data:wfitems:loc:hokraskoth",
-        "data:wfitems:loc:hokrasten",
-        "data:wfitems:loc:hokravekk",
-        "data:wfitems:loc:hokrazef",
-        "data:wfitems:loc:malice",
-        "data:wfitems:loc:mania",
-        "data:wfitems:loc:misery",
-        "data:wfitems:loc:sentient-eidolons-steel-path",
-        "data:wfitems:loc:sister-of-parvos-ascension-mode-steel-path",
-        "data:wfitems:loc:the-descendia-steel-essence-rewards-steel-path",
-        "data:wfitems:loc:torment",
-        "data:wfitems:loc:violence"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/MiscItems/SteelEssence20Pack",
       "name": "Steel Essence",
       "categories": [
@@ -13897,32 +13349,8 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileDeadEndSecret",
-      "name": "Dante's Retreat Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileHubLabMITW",
       "name": "Sanctum Anatomica Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileIntFailureMITW",
-      "name": "The Abandoned Vessel Scene",
       "categories": [
         "Misc"
       ],
@@ -16535,30 +15963,6 @@
       "name": "Unlock Arbitrations",
       "categories": [
         "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/AshFavor",
-      "name": "Emerald Talent",
-      "categories": [
-        "Resources"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/GarudaFavor",
-      "name": "Crimson Talent",
-      "categories": [
-        "Resources"
       ],
       "cause": "unresolved",
       "rootCause": "no-source-evidence",
@@ -24590,36 +23994,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint",
-      "name": "Titan Extractor Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Drones/BasicUcResourceDroneBlueprint",
-      "name": "Distilling Extractor Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonGemACutABlueprint",
       "name": "Tear Azurite Blueprint",
       "categories": [
@@ -24920,22 +24294,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsBlueprint",
-      "name": "Avionics Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:enemy/zanuka-hunter",
-        "data:enemydrop/zanuka-hunter",
-        "data:wfitems:loc:zanuka-hunter"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsComponent",
       "name": "Scimitar Avionics",
       "categories": [
@@ -24948,43 +24306,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:zanuka-hunter"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyBlueprint",
-      "name": "Scimitar Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesBlueprint",
-      "name": "Engines Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:enemy/protector-stalker",
-        "data:enemy/shadow-stalker",
-        "data:enemy/stalker",
-        "data:enemydrop/hunhow",
-        "data:enemydrop/protector-stalker",
-        "data:enemydrop/shadow-stalker",
-        "data:enemydrop/stalker",
-        "data:wfitems:loc:hunhow",
-        "data:wfitems:loc:stalker"
       ]
     },
     {
@@ -25006,22 +24327,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageBlueprint",
-      "name": "Fuselage Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:enemy/vem-tabook",
-        "data:enemydrop/vem-tabook",
-        "data:wfitems:loc:vem-tabook"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageComponent",
       "name": "Scimitar Fuselage",
       "categories": [
@@ -25034,69 +24339,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:vem-tabook"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint",
-      "name": "Avionics Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:caches/kuva-fortress/dakata",
-        "data:caches/neptune/halimede",
-        "data:caches/neptune/thalassa",
-        "data:caches/pluto/charon",
-        "data:caches/pluto/cypress",
-        "data:caches/sedna/phithale",
-        "data:caches/sedna/rusalka",
-        "data:caches/uranus/portia",
-        "data:caches/void/marduk",
-        "data:caches/void/stribog",
-        "data:drop:node:kuva-fortress:dakata",
-        "data:drop:node:neptune:halimede",
-        "data:drop:node:neptune:thalassa",
-        "data:drop:node:pluto:charon",
-        "data:drop:node:pluto:cypress",
-        "data:drop:node:sedna:phithale",
-        "data:drop:node:sedna:rusalka",
-        "data:drop:node:uranus:portia",
-        "data:drop:node:void:marduk",
-        "data:drop:node:void:stribog",
-        "data:missionreward/kuva-fortress/dakata",
-        "data:missionreward/kuva-fortress/dakata/rotationc",
-        "data:missionreward/neptune/halimede",
-        "data:missionreward/neptune/halimede/rotationc",
-        "data:missionreward/neptune/thalassa",
-        "data:missionreward/neptune/thalassa/rotationc",
-        "data:missionreward/pluto/charon",
-        "data:missionreward/pluto/charon/rotationc",
-        "data:missionreward/pluto/cypress",
-        "data:missionreward/pluto/cypress/rotationc",
-        "data:missionreward/sedna/phithale",
-        "data:missionreward/sedna/phithale/rotationc",
-        "data:missionreward/sedna/rusalka",
-        "data:missionreward/sedna/rusalka/rotationc",
-        "data:missionreward/uranus/portia",
-        "data:missionreward/uranus/portia/rotationc",
-        "data:missionreward/void/marduk",
-        "data:missionreward/void/marduk/rotationc",
-        "data:missionreward/void/stribog",
-        "data:missionreward/void/stribog/rotationc",
-        "data:node/kuva-fortress/dakata-caches",
-        "data:node/neptune/halimede-caches",
-        "data:node/neptune/thalassa-caches",
-        "data:node/pluto/charon-caches",
-        "data:node/pluto/cypress-caches",
-        "data:node/sedna/phithale-caches",
-        "data:node/sedna/rusalka-caches",
-        "data:node/uranus/portia-caches",
-        "data:node/void/marduk-caches",
-        "data:node/void/stribog-caches"
       ]
     },
     {
@@ -25154,69 +24396,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeBlueprint",
-      "name": "Xiphos Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint",
-      "name": "Engines Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:caches/ceres/ker",
-        "data:caches/ceres/thon",
-        "data:caches/jupiter/adrastea",
-        "data:caches/jupiter/carpo",
-        "data:caches/lua/plato",
-        "data:caches/saturn/calypso",
-        "data:caches/saturn/pallene",
-        "data:drop:node:ceres:ker",
-        "data:drop:node:ceres:thon",
-        "data:drop:node:jupiter:adrastea",
-        "data:drop:node:jupiter:carpo",
-        "data:drop:node:lua:plato",
-        "data:drop:node:saturn:calypso",
-        "data:drop:node:saturn:pallene",
-        "data:missionreward/ceres/ker",
-        "data:missionreward/ceres/ker/rotationc",
-        "data:missionreward/ceres/thon",
-        "data:missionreward/ceres/thon/rotationc",
-        "data:missionreward/jupiter/adrastea",
-        "data:missionreward/jupiter/adrastea/rotationc",
-        "data:missionreward/jupiter/carpo",
-        "data:missionreward/jupiter/carpo/rotationc",
-        "data:missionreward/lua/plato",
-        "data:missionreward/lua/plato/rotationc",
-        "data:missionreward/saturn/calypso",
-        "data:missionreward/saturn/calypso/rotationc",
-        "data:missionreward/saturn/pallene",
-        "data:missionreward/saturn/pallene/rotationc",
-        "data:node/ceres/ker-caches",
-        "data:node/ceres/thon-caches",
-        "data:node/jupiter/adrastea-caches",
-        "data:node/jupiter/carpo-caches",
-        "data:node/lua/plato-caches",
-        "data:node/saturn/calypso-caches",
-        "data:node/saturn/pallene-caches"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesComponent",
       "name": "Xiphos Engines",
       "categories": [
@@ -25259,39 +24438,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint",
-      "name": "Fuselage Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:caches/mars/gradivus",
-        "data:caches/mercury/neruda",
-        "data:caches/mercury/terminus",
-        "data:caches/venus/ishtar",
-        "data:drop:node:mars:gradivus",
-        "data:drop:node:mercury:neruda",
-        "data:drop:node:mercury:terminus",
-        "data:drop:node:venus:ishtar",
-        "data:missionreward/mars/gradivus",
-        "data:missionreward/mars/gradivus/rotationc",
-        "data:missionreward/mercury/neruda",
-        "data:missionreward/mercury/neruda/rotationc",
-        "data:missionreward/mercury/terminus",
-        "data:missionreward/mercury/terminus/rotationc",
-        "data:missionreward/venus/ishtar",
-        "data:missionreward/venus/ishtar/rotationc",
-        "data:node/mars/gradivus-caches",
-        "data:node/mercury/neruda-caches",
-        "data:node/mercury/terminus-caches",
-        "data:node/venus/ishtar-caches"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageComponent",
       "name": "Xiphos Fuselage",
       "categories": [
@@ -25322,37 +24468,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysBlueprint",
-      "name": "Mantis Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonBlueprint",
-      "name": "Fuselage Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:container/rare-corpus-storage",
-        "data:enemydrop/rare-corpus-storage-container",
-        "data:wfitems:loc:rare-corpus-storage-container"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonComponent",
       "name": "Mantis Fuselage",
       "categories": [
@@ -25365,25 +24480,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:rare-corpus-storage-container"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreBlueprint",
-      "name": "Engines Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:container/forgotten-grineer-storage",
-        "data:container/rare-grineer-storage",
-        "data:enemydrop/forgotten-grineer-storage-container",
-        "data:enemydrop/rare-grineer-storage-container",
-        "data:wfitems:loc:forgotten-grineer-storage-container",
-        "data:wfitems:loc:rare-grineer-storage-container"
       ]
     },
     {
@@ -25403,22 +24499,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartBlueprint",
-      "name": "Avionics Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:container/rare-orokin-storage",
-        "data:enemydrop/rare-orokin-storage-container",
-        "data:wfitems:loc:rare-orokin-storage-container"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartComponent",
       "name": "Mantis Avionics",
       "categories": [
@@ -25434,64 +24514,48 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
-      "name": "Nightwave Avionics Blueprint",
+      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsComponent",
+      "name": "Nightwave Avionics",
       "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
-      "name": "Nightwave Engines Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
-      "name": "Nightwave Fuselage Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsBlueprint",
-      "name": "Avionics Blueprint",
-      "categories": [
-        "unclassified"
+        "Components",
+        "component"
       ],
       "cause": "unresolved",
       "rootCause": "legacy-source-without-exact-route",
       "craftable": false,
-      "usedInRecipe": false,
+      "usedInRecipe": true,
       "legacyHints": [
-        "data:container/reinforced-carrypod",
-        "data:enemydrop/reinforced-carrypod",
-        "data:wfitems:loc:reinforced-carrypod"
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesComponent",
+      "name": "Nightwave Engines",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageComponent",
+      "name": "Nightwave Fuselage",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
       ]
     },
     {
@@ -25506,37 +24570,6 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:wfitems:loc:reinforced-carrypod"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipBlueprint",
-      "name": "Parallax Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesBlueprint",
-      "name": "Engines Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:container/reinforced-carrypod",
-        "data:enemydrop/reinforced-carrypod",
         "data:wfitems:loc:reinforced-carrypod"
       ]
     },
@@ -25556,22 +24589,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageBlueprint",
-      "name": "Fuselage Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:container/reinforced-carrypod",
-        "data:enemydrop/reinforced-carrypod",
-        "data:wfitems:loc:reinforced-carrypod"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageComponent",
       "name": "Parallax Fuselage",
       "categories": [
@@ -25584,23 +24601,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:reinforced-carrypod"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Lens/AttackLensGreaterBlueprint",
-      "name": "Greater Madurai Lens Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:bounty/entratilab/level-75-80-entrati-lab-bounty",
-        "data:bounty/hex/level-75-80-wf1999-bounty",
-        "data:bounty/zariman/level-70-75-zariman-bounty"
       ]
     },
     {
@@ -25619,25 +24619,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/Lens/DefenseLensGreaterBlueprint",
-      "name": "Greater Vazarin Lens Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:bounty/entratilab/level-95-100-entrati-lab-bounty",
-        "data:bounty/hex/level-85-90-wf1999-bounty",
-        "data:bounty/hex/level-95-100-wf1999-bounty",
-        "data:bounty/zariman/level-110-115-zariman-bounty",
-        "data:bounty/zariman/level-90-95-zariman-bounty"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/Lens/DefenseLensOstronConvertBlueprint",
       "name": "Eidolon Vazarin Lens Blueprint",
       "categories": [
@@ -25650,23 +24631,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Lens/PowerLensGreaterBlueprint",
-      "name": "Greater Zenurik Lens Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:bounty/entratilab/level-75-80-entrati-lab-bounty",
-        "data:bounty/hex/level-75-80-wf1999-bounty",
-        "data:bounty/zariman/level-70-75-zariman-bounty"
       ]
     },
     {
@@ -25685,25 +24649,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/Lens/TacticLensGreaterBlueprint",
-      "name": "Greater Naramon Lens Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:bounty/entratilab/level-115-120-entrati-lab-bounty",
-        "data:bounty/hex/level-85-90-wf1999-bounty",
-        "data:bounty/hex/level-95-100-wf1999-bounty",
-        "data:bounty/zariman/level-110-115-zariman-bounty",
-        "data:bounty/zariman/level-90-95-zariman-bounty"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/Lens/TacticLensOstronConvertBlueprint",
       "name": "Eidolon Naramon Lens Blueprint",
       "categories": [
@@ -25716,26 +24661,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Lens/WardLensGreaterBlueprint",
-      "name": "Greater Unairu Lens Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:bounty/entratilab/level-115-120-entrati-lab-bounty",
-        "data:bounty/entratilab/level-95-100-entrati-lab-bounty",
-        "data:bounty/hex/level-85-90-wf1999-bounty",
-        "data:bounty/hex/level-95-100-wf1999-bounty",
-        "data:bounty/zariman/level-110-115-zariman-bounty",
-        "data:bounty/zariman/level-90-95-zariman-bounty"
       ]
     },
     {
@@ -26947,51 +25872,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:bounty/deimos/level-30-40-cambion-drift-bounty"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisComponent",
-      "name": "Brysko Chassis",
-      "categories": [
-        "Components",
-        "component"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetComponent",
-      "name": "Brysko Neuroptics",
-      "categories": [
-        "Components",
-        "component"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsComponent",
-      "name": "Brysko Systems",
-      "categories": [
-        "Components",
-        "component"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:crafting"
       ]
     },
     {
@@ -31337,6 +30217,54 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisComponent",
+      "name": "Sirius & Orion Chassis",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:node:uranus:scorias-angel",
+        "data:drop:node:uranus:the-kuva-wytch"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetComponent",
+      "name": "Sirius & Orion Neuroptics",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:node:uranus:scorias-angel",
+        "data:drop:node:uranus:the-kuva-wytch"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsComponent",
+      "name": "Sirius & Orion Systems",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:node:uranus:scorias-angel",
+        "data:drop:node:uranus:the-kuva-wytch"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisComponent",
       "name": "Styanax Chassis",
       "categories": [
@@ -33823,25 +32751,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
-      "name": "Glove Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:drop:node:deimos:armatus",
-        "data:market/credits",
-        "data:missionreward/deimos/armatus",
-        "data:missionreward/deimos/armatus/rotationb",
-        "data:node/deimos/armatus",
-        "data:vendor/sanctum/loid"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GalariakPrimeBlade",
       "name": "Galariak Prime Blade",
       "categories": [
@@ -34504,20 +33413,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:drop:node:uranus:scorias-angel"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/OrionScytheBladeBlueprint",
-      "name": "Blade Blueprint",
-      "categories": [
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:node/uranus/the-kuva-wytch"
       ]
     },
     {
@@ -37333,21 +36228,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/FomorianNegatorBlueprint",
-      "name": "Fomorian Disruptor Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:events/fomorian-sabotage"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HealthDebuffKeyBlueprint",
       "name": "Bleeding Dragon Key Blueprint",
       "categories": [
@@ -37528,44 +36408,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SelfHealBlueprint",
-      "name": "Health Restore (Large) Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:node/ceres/lex",
-        "data:node/earth/cervantes-caches",
-        "data:node/earth/mantle",
-        "data:node/eris-mortem/cosis",
-        "data:node/eris-mortem/isos",
-        "data:node/europa/abaddon",
-        "data:node/europa/beleth",
-        "data:node/europa/cryotic-front",
-        "data:node/jupiter/ananke",
-        "data:node/lua/copernicus",
-        "data:node/mars/ara",
-        "data:node/mars/quirinus",
-        "data:node/mercury/elion",
-        "data:node/neptune/galatea",
-        "data:node/phobos/limtoc",
-        "data:node/phobos/skyresh",
-        "data:node/phobos/todd",
-        "data:node/pluto/corb",
-        "data:node/pluto/hydra",
-        "data:node/saturn/cassini",
-        "data:node/saturn/phoebe",
-        "data:node/uranus/ariel",
-        "data:node/uranus/trinculo",
-        "data:node/venus/venera"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/ShieldDebuffKeyBlueprint",
       "name": "Decaying Dragon Key Blueprint",
       "categories": [
@@ -37638,96 +36480,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:quest/the-silver-grove"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/DayCommonAntitoxinBlueprint",
-      "name": "Beryl Antitoxin Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/DayUnCommonAntitoxinBlueprint",
-      "name": "Citrine Antitoxin Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/NightCommonAntitoxinBlueprint",
-      "name": "Amethyst Antitoxin Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/NightUnCommonAntitoxinBlueprint",
-      "name": "Topaz Antitoxin Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/RareAntitoxinBlueprint",
-      "name": "Lapis Antitoxin Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/SoloRareAntitoxinBlueprint",
-      "name": "Vermillion Antitoxin Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
       ]
     },
     {
@@ -41655,6 +40407,25 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:events/naberus"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/Machete",
+      "name": "Machete",
+      "categories": [
+        "Melee",
+        "melee",
+        "melee-machete",
+        "weapon"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:crafting",
+        "data:drop:3af9940f6d",
+        "data:market/platinum"
       ]
     },
     {
@@ -46603,7 +45374,7 @@
       "name-not-blueprint": 3,
       "same-name-unresolved": 14,
       "same-name-with-direct-route": 10,
-      "unlinked-blueprint": 12
+      "unlinked-blueprint": 9
     },
     "records": [
       {
@@ -46766,33 +45537,6 @@
         "craftable": false
       },
       {
-        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
-        "name": "Nightwave Avionics Blueprint",
-        "reason": "unlinked-blueprint",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
-        "name": "Nightwave Engines Blueprint",
-        "reason": "unlinked-blueprint",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
-        "name": "Nightwave Fuselage Blueprint",
-        "reason": "unlinked-blueprint",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
         "id": "items:/Lotus/Types/Recipes/Lens/AttackLensOstronConvertBlueprint",
         "name": "Eidolon Madurai Lens Blueprint",
         "reason": "same-name-with-direct-route",
@@ -46913,7 +45657,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
@@ -46980,7 +45723,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
@@ -47053,7 +45795,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
@@ -47119,7 +45860,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
@@ -47195,7 +45935,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",
@@ -47265,7 +46004,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",
@@ -47337,7 +46075,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
@@ -47404,7 +46141,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
@@ -47477,7 +46213,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
@@ -47543,7 +46278,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
@@ -47619,7 +46353,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
@@ -47689,7 +46422,6 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",

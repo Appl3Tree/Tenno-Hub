@@ -82,7 +82,8 @@ export function getDirectRequirementsForExpansion(catalogId: CatalogId): ReqChil
     // Craftable OUTPUT => show Blueprint only (qty 1) and let Blueprint expand to ingredients.
     if (!isExplicitBlueprintItem(catalogId, name)) {
         const blueprintEdge = resolution.edges.find((edge) =>
-            edge.provenance === "wfcd-output-blueprint" || edge.provenance === "derived-output-blueprint",
+            edge.provenance === "wfcd-output-blueprint" || edge.provenance === "derived-output-blueprint"
+            || edge.provenance === "public-export-output-blueprint",
         );
         if (isDirectMarketPurchasableOutput(catalogId) && !blueprintEdge) return [];
         if (blueprintEdge) {

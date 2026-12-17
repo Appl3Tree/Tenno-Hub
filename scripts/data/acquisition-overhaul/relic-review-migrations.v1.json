@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "key": "items:/Lotus/Types/Items/FusionTreasures/OroFusexOrnamentB|data:relic/requiem/i",
+      "from": "8ba85ff1b09865f8d6cc10cf72ced30c8d2151d9fc7a0940202a1ed8ff4b139a",
+      "to": "cd900041bdae8dd86a33ba0966f4dc83a05d81f5c1c02a1a3b44444416c7e6d0",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/FusionTreasures/OroFusexOrnamentB|data:relic/requiem/ii",
+      "from": "60fece98bb73359f9e3e893ad0eab55f0650bbf9b9b7c1beb72a384a0b00c0fe",
+      "to": "4baf18e0259e4e547c11b335edaebb52d7d276a1ebba090943091c54b3749c9e",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/FusionTreasures/OroFusexOrnamentB|data:relic/requiem/iii",
+      "from": "90375370b0e1d1ec60e3df86706e656b688b123e2b4d744a03beccb66637226a",
+      "to": "eb38d4749887840416d781bc166e6803a7e9a31d3ec5f7dbc2dd9eaaca503b1b",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/FusionTreasures/OroFusexOrnamentB|data:relic/requiem/iv",
+      "from": "c0481b72c2c404aad9e9b7bd8d3d6bef3093977b5795ca29836259b4a896eaf2",
+      "to": "12c8c994dc6c5a6a37cfaa28b3c80e0e2ecfc303d2efc7446b65896de94d9a55",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Kuva|data:relic/requiem/i",
+      "from": "a3bec4a1c955cfba3dffa3d0dc610544ebdb4f012f314bf710bfbde3745208d5",
+      "to": "a38436456bee411b65c9143ddbe5d037390645d5a6f3909156c78decc0f7a1f7",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Kuva|data:relic/requiem/ii",
+      "from": "824946e6dcc0ef6ec45f6d134a1af03f0c9dbf8f832233e0031137c602366318",
+      "to": "5aced49069c149d95b6a2911429e765dbb23305f605287a5b63f12ed2c090ccc",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Kuva|data:relic/requiem/iii",
+      "from": "bf6474c9322fa49152a38f09f34d8048a83a48591ff09c0f45bd26e35ba08c16",
+      "to": "1486ddaff07ea94223c5ce8975d3e011865f7e59c1e559a3e6d836582b6508c5",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Kuva|data:relic/requiem/iv",
+      "from": "30835718fab0352f99fbf8fdee62f0e8b6e9067e72c89f3e24a894a6be019b79",
+      "to": "fe664136696bd50fb2ea52818fa2cf1de38d1505d2b84253a220fe9be7a18d2a",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/RivenFragment|data:relic/requiem/i",
+      "from": "9fa1b86a029b629f48212d09f8dce06773c516f552db8f301f0aff621e3ccb91",
+      "to": "ffec4877952e1f388eddb1a632897ff70883fbe9726b86c3fea69c4b06a8d726",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/RivenFragment|data:relic/requiem/ii",
+      "from": "11fd71e86dddf0f05d245ace0e58fc126811c2b514e645aa6079b17b234c2655",
+      "to": "4f1b16dd40f54e7bd7e0db0662eb55e60001898ad46a6e0f12306dd5b5307884",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/RivenFragment|data:relic/requiem/iii",
+      "from": "57c1f07969754204b2d9a3fe289f2bcff2565f478659ba93cf18eda4bfc5aaa0",
+      "to": "c9de3570c85743f24628fc5e3de5ee4cc5f6949a639c2f7b4c696a3cd0af7c23",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/RivenFragment|data:relic/requiem/iv",
+      "from": "e92543ba024772b2d03c4064ea3e5d7f52eaa9db3f60e6f6f575270507ae6d47",
+      "to": "971727e754e57afdc55eecab549afdb8f191a3ce27ad1eeedfe8c46ad35a818b",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint|data:relic/requiem/i",
+      "from": "07f7675baecc4ae8cb333eef0c9889008245c6bb43da9d1bd19edd35c08f1330",
+      "to": "3d56bd056b30ed0401d9cd88c81b445388478f766e45eaf738ce21ee1cf72eb6",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint|data:relic/requiem/ii",
+      "from": "60d0f91095be4f142414bb3481145a3b8db3754ec847d4d2e9e39cb682683fd3",
+      "to": "34297ebd1d07e99cce1c95b7f4a93caf5194cd4dae67831b4da67a8d5f248748",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint|data:relic/requiem/iii",
+      "from": "21b3476af0fefca7745696532b0c6e916d644515f92c6d19395a87d811121f24",
+      "to": "e74f5e8ba8ba1dfdca7fb103341664407ec4490f3b259efcddc5c1295aa1fbea",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint|data:relic/requiem/iv",
+      "from": "480a847403cfc2a24a3d50c08ca23f7b7ae69282c0cfc095bb51ab8434692c31",
+      "to": "87246f19d3922af98f8e0172d016db8467475f0198dc1832531646e525c1a91f",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalEightMod|data:relic/requiem/eterna",
+      "from": "6ffebca03e953b0c6f92f9b1c26c4cfae5267d33b3ff3ddbf82cf738794c370b",
+      "to": "cbf68c2d5378c0d1a5b9a3585657717111d462a12bb5b317612749d858b4149e",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalEightMod|data:relic/requiem/iv",
+      "from": "55b18627efb54608e94101e947e80fe48e63a4035f81dd32e6d71da5bb4cabbf",
+      "to": "f5de0857d33ee0d5494d2393942e81c0311acf80540e55bd82fbab65d31334a8",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalFiveMod|data:relic/requiem/eterna",
+      "from": "524e81b736b9761865278c225f1a8880187ebcb555ca7c8f83b3176135b472d2",
+      "to": "783edfdd8d5e846b20279a079e89cd168318f7de22b491dd209c5ff0af8e82f5",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalFiveMod|data:relic/requiem/iii",
+      "from": "bc2d8c5e5c9ad360717c328f2faa92636ce071b151735f25fa1173b40cbedcc7",
+      "to": "67b59086432c4b9f7059b558d8e39b76eea46a8e2544447917288e693701cb1b",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalFourMod|data:relic/requiem/eterna",
+      "from": "44202a7818598aeb62085b8b6214dfa6a4f83c76cd9d05516fc4cb73f5c9be06",
+      "to": "f67974dfeca42e25c3f74c5de56ae310a8f00cc19b89e8dbfdbded9593fff8f6",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalFourMod|data:relic/requiem/ii",
+      "from": "2865d92d591d267e07b324022d5abad36e6485bfcffad459fc3f156ca59632e2",
+      "to": "bb5de3ed6729c4da892fe5d118872fb39fcff7839f7935bfeb0fedfbee45f619",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalOneMod|data:relic/requiem/eterna",
+      "from": "bd4901d9f61f3843ce0c62de02e36db969b68389a594780feaa16869feed76c6",
+      "to": "ccb1482cb2f3901150046d9acf14d7e5e19a82867056892e9aaf7bfe63065fce",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalOneMod|data:relic/requiem/i",
+      "from": "65db3240cd92f7507d82904a42764bc28dac3e42d0d6c01349feee5e9fc7c74e",
+      "to": "5d8b7258a9812bce3651d431aab2880efa0919fb1df82974d1aee8ba59fde949",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalSevenMod|data:relic/requiem/eterna",
+      "from": "942c32d112d30fd3a592fd0194c1c72c0693af0b218f8046359b2135262c0542",
+      "to": "56e569c194f72ddc41205b340d53498e1aac2c67c826379d84c8c06bfeeec3c6",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalSevenMod|data:relic/requiem/iv",
+      "from": "caa2cba7d4a127190e5fdae52ac277737e1b6380adc4a76f2dcb934f8f19c94c",
+      "to": "3f965cef81b1f234dbeccfcabbc69cd8a9eaea9be5aa12d5a2b02e5cf201b1fe",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalSixMod|data:relic/requiem/eterna",
+      "from": "947fba843bf38520420b0e3e3eaed42dcc1ba2f3c27d17598ece356717eb9d7f",
+      "to": "622acc8b2c95c256d0404dd820cf7835ed80170676855b8c1f34b3b2a63fb0ae",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalSixMod|data:relic/requiem/iii",
+      "from": "a827e882c611206768450efd5a501e75315f280e107650e1b09373df520fcd69",
+      "to": "937a847e803cbd83d45ddc1f5d3396716f3df477ddd9a175c0700d7cdda24959",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalThreeMod|data:relic/requiem/eterna",
+      "from": "854a7ebcf357377dc23bfcf4ade7da621fb5663e0040565a2776eefd213671f2",
+      "to": "31c83dc02c06afa320cd781fa680e3657d9469e490bbd0c6c8fcf16da55824dd",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalThreeMod|data:relic/requiem/ii",
+      "from": "11d0bcb2575c1992d80cbe32296ac1b518b8fa71eec6d5f1af6284b0ff31e260",
+      "to": "874865def37c463bc89cad13c93b49f37cd734362281b764779aef6840305f0d",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalTwoMod|data:relic/requiem/eterna",
+      "from": "b2061979012794a9e176ad60d7dbfbbf96a8247b234e8e2bc8af360fbf4e807c",
+      "to": "040512fa57c6527181d99d7c11b57f32a4bd16e8ba3ebc2c8661e2c69186f41c",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalTwoMod|data:relic/requiem/i",
+      "from": "8914dbfa6eed0cf2a33bd47211259ff8415e65486ccd7103c9f8d8043f188890",
+      "to": "8659ffa7decc097bcee3f36151973b5e2c7ca4e145a7c5ccfdc720aaa2ae3d81",
+      "reason": "Exact pinned relic definitions establish quantity; opening and optional refinement are separated."
+    }
+  ]
+}

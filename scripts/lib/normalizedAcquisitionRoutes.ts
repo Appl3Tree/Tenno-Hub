@@ -1,3 +1,4 @@
+import { resolveNamedModIdentity, resolveVerifiedStandardModIdentity, type NamedModIndex } from "./officialRewardIdentityOverrides";
 import { createHash } from "node:crypto";
 import vendorIdentityOverrides from "../data/farmingPlannerVendorIdentityOverrides.v1.json";
 import { PREREQ_REGISTRY } from "../../src/catalog/prereqs/prereqRegistry";
@@ -155,6 +156,16 @@ function routeSemanticBaseKey(route: AcquisitionRoute): string {
     });
 }
 
+// A resolved alias is evidence for the reward identity, not a distinct roll.
+// Preserve the legacy key for stable IDs when no aliases differ.
+export function routeSemanticMatchKey(route: AcquisitionRoute): string {
+    const key = JSON.parse(routeSemanticBaseKey(route)) as Record<string, unknown>;
+    delete key.rewardAlias;
+    key.context = Object.entries(route.context).sort(([a], [b]) => a.localeCompare(b));
+    key.inputs = [...route.inputs].sort((a, b) => a.itemId.localeCompare(b.itemId) || a.count - b.count);
+    return JSON.stringify(key);
+}
+
 function fieldSourcePriority(route: AcquisitionRoute, fields: readonly string[]): number {
     const fieldSources = route.evidence
         .filter((evidence) => evidence.field && fields.includes(evidence.field))
@@ -198,7 +209,7 @@ function choosePreferredValue<T>(
 export function reconcileSemanticRouteDuplicates(routes: AcquisitionRoute[]): RouteReconciliationResult {
     const groups = new Map<string, AcquisitionRoute[]>();
     for (const route of routes) {
-        const key = routeSemanticBaseKey(route);
+        const key = routeSemanticMatchKey(route);
         const group = groups.get(key) ?? [];
         group.push(route);
         groups.set(key, group);
@@ -214,7 +225,7 @@ export function reconcileSemanticRouteDuplicates(routes: AcquisitionRoute[]): Ro
     let prerequisiteConflictsResolvedByPriority = 0;
     let availabilityConflicts = 0;
     let availabilityConflictsResolvedByPriority = 0;
-    for (const [semanticKey, unsorted] of groups) {
+    for (const unsorted of groups.values()) {
         const group = [...unsorted].sort((a, b) => a.id.localeCompare(b.id));
         duplicateRowsRemoved += group.length - 1;
         const primary = group[0]!;
@@ -240,7 +251,14 @@ export function reconcileSemanticRouteDuplicates(routes: AcquisitionRoute[]): Ro
         );
         let costsDisposition = costChoice.value?.disposition
             ?? (group.some((route) => route.costsDisposition === "partially-known") ? "partially-known" : "unknown");
-        let costs = costChoice.value?.costs ?? [];
+        const partialCosts = group.filter(route => route.costsDisposition === "partially-known" && route.costs.length);
+        const partialValues = new Map(partialCosts.map(route => [JSON.stringify(route.costs), route.costs]));
+        let costs: AcquisitionRoute["costs"] = costChoice.value?.costs
+            ?? (partialValues.size === 1 ? [...partialValues.values()][0]! : []);
+        if (!costChoice.value && partialValues.size > 1) {
+            costConflicts += 1;
+            costsDisposition = "unknown";
+        }
         if (costChoice.unresolvedConflict) {
             costConflicts += 1;
             costsDisposition = "unknown";
@@ -294,7 +312,7 @@ export function reconcileSemanticRouteDuplicates(routes: AcquisitionRoute[]): Ro
         }
         result.push({
             ...primary,
-            id: `route:${createHash("sha256").update(semanticKey).digest("hex").slice(0, 24)}`,
+            id: `route:${createHash("sha256").update(routeSemanticBaseKey(primary)).digest("hex").slice(0, 24)}`,
             chance,
             costsDisposition,
             costs,
@@ -487,11 +505,17 @@ function stableRouteId(seed: RouteSeed, rewardItemId: string, quantity: number |
     return `route:${createHash("sha256").update(routeKey).digest("hex").slice(0, 24)}`;
 }
 
+export function modDropIdentityKey(sourceId: string, name: string): string {
+    return JSON.stringify([sourceId, name.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase()]);
+}
+
 function addSeed(
     seed: RouteSeed,
     aliasIndex: ReadonlyMap<string, CatalogAliasCandidate[]>,
     routes: AcquisitionRoute[],
     diagnostics: Record<string, RouteDatasetDiagnostic>,
+    confirmedModDrops: ReadonlySet<string> = new Set(),
+    namedMods: NamedModIndex = new Map(),
 ): void {
     const stats = diagnostics[seed.dataset] ??= {
         rows: 0,
@@ -506,6 +530,18 @@ function addSeed(
     const resolutionName = seed.resolutionAlias ?? seed.rewardName;
     const parsed = parseRewardName(resolutionName);
     let resolution = findSourceCandidate(aliasIndex, parsed.name, seed.aliasCandidates);
+    // Resolve stripped names only when the official enemy table confirms the source.
+    if (resolution.kind === "ambiguous" && seed.sourceKind === "enemy"
+        && /\/(?:modLocations|enemyModTables)\.json$/.test(seed.dataset)
+        && confirmedModDrops.has(modDropIdentityKey(seed.sourceId, parsed.name))) {
+        const allowed = seed.aliasCandidates ? new Set(seed.aliasCandidates.map((entry) => entry.catalogId)) : null;
+        const candidates = (aliasIndex.get(normalizeAlias(parsed.name)) ?? [])
+            .filter((entry) => entry.catalogId.startsWith("mods:") && (!allowed || allowed.has(entry.catalogId)));
+        const ids = candidates.map((entry) => entry.catalogId);
+        const verified = resolveNamedModIdentity(parsed.name, ids, namedMods) ?? resolveVerifiedStandardModIdentity(parsed.name, ids);
+        const candidate = candidates.find((entry) => entry.catalogId === verified?.id);
+        if (verified && candidate) resolution = { kind: "resolved", candidate: { ...candidate, evidence: verified.evidence } };
+    }
     let quantityAlias = parsed.quantity !== null;
     if (resolution.kind === "missing" && parsed.quantity === null) {
         const quantityPrefix = resolutionName.replace(/\s+/g, " ").trim().match(/^([\d,]+)\s+(.+)$/);
@@ -917,6 +953,8 @@ function addEnemyTableRoutes(
     aliasIndex: ReadonlyMap<string, CatalogAliasCandidate[]>,
     routes: AcquisitionRoute[],
     diagnostics: Record<string, RouteDatasetDiagnostic>,
+    confirmedModDrops: ReadonlySet<string> = new Set(),
+    namedMods: NamedModIndex = new Map(),
 ): void {
     const dataset = `external/warframe-drop-data/raw/${key}.json`;
     const root = unwrapTable(raw, key);
@@ -953,7 +991,7 @@ function addEnemyTableRoutes(
             source: "wfcd",
             sourceUrl: WFCD_REPOSITORY_URL,
             ...(aliasCandidates ? { aliasCandidates } : {}),
-        }, aliasIndex, routes, diagnostics);
+        }, aliasIndex, routes, diagnostics, confirmedModDrops, namedMods);
     };
 
     root.forEach((rawRow, parentIndex) => {
@@ -1120,6 +1158,8 @@ function addVendorRoutes(
 export function buildNormalizedAcquisitionRoutes(
     rawFiles: Readonly<Record<string, unknown>>,
     aliasIndex: ReadonlyMap<string, CatalogAliasCandidate[]>,
+    confirmedModDrops: ReadonlySet<string> = new Set(),
+    namedMods: NamedModIndex = new Map(),
 ): NormalizedRouteBuildResult {
     const routes: AcquisitionRoute[] = [];
     const diagnosticsByDataset: Record<string, RouteDatasetDiagnostic> = {};
@@ -1140,8 +1180,8 @@ export function buildNormalizedAcquisitionRoutes(
     addEnemyTableRoutes(file("additionalItemByAvatar.json"), "additionalItemByAvatar", aliasIndex, routes, diagnosticsByDataset);
     addEnemyTableRoutes(file("blueprintLocations.json"), "blueprintLocations", aliasIndex, routes, diagnosticsByDataset);
     addEnemyTableRoutes(file("enemyBlueprintTables.json"), "enemyBlueprintTables", aliasIndex, routes, diagnosticsByDataset);
-    addEnemyTableRoutes(file("modLocations.json"), "modLocations", aliasIndex, routes, diagnosticsByDataset);
-    addEnemyTableRoutes(file("enemyModTables.json"), "enemyModTables", aliasIndex, routes, diagnosticsByDataset);
+    addEnemyTableRoutes(file("modLocations.json"), "modLocations", aliasIndex, routes, diagnosticsByDataset, confirmedModDrops, namedMods);
+    addEnemyTableRoutes(file("enemyModTables.json"), "enemyModTables", aliasIndex, routes, diagnosticsByDataset, confirmedModDrops, namedMods);
     addVendorRoutes(file("syndicates.json"), aliasIndex, routes, diagnosticsByDataset);
 
     routes.sort((a, b) => a.rewardItemId.localeCompare(b.rewardItemId)

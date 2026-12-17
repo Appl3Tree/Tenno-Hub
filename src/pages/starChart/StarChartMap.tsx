@@ -1,7 +1,10 @@
+import { currencyRewardDisplayName } from "../../domain/items/currencyRewardData";
 // StarChartMap — the main interactive SVG star chart canvas.
 // Extracted from StarChart.tsx as part of Phase 5 file decomposition.
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { getCurrencyRewardsForSource } from "../../catalog/items/currencyRewards";
+import { currencySourceForStarChartNode, type CurrencyReward } from "../../domain/items/currencyRewardData";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { STAR_CHART_DATA } from "../../domain/catalog/starChart";
 import type { NodeId, PlanetId, StarChartNode, StarChartPlanet } from "../../domain/models/starChart";
@@ -714,7 +717,7 @@ export default function StarChartMap(props: {
         };
 
         svg.addEventListener("wheel", onWheel, { passive: false });
-        return () => svg.removeEventListener("wheel", onWheel as any);
+        return () => svg.removeEventListener("wheel", onWheel);
     }, [setVb]);
 
     // Clear selection when zoomed out.
@@ -751,7 +754,7 @@ export default function StarChartMap(props: {
 
     const edgesById = useMemo(() => {
         const m = new Map<string, string[]>();
-        for (const n of STAR_CHART_DATA.nodes as any[]) {
+        for (const n of STAR_CHART_DATA.nodes) {
             const id = String(n.id);
             const edges = Array.isArray(n.edges) ? n.edges.map(String) : [];
             m.set(id, edges);
@@ -760,8 +763,8 @@ export default function StarChartMap(props: {
     }, []);
 
     function nodeManualLocal(n: StarChartNode): { x: number; y: number } | null {
-        const anyN = n as any;
-        const p = anyN?.pos;
+
+        const p = n.pos;
         if (!p) return null;
         const x = typeof p.x === "number" ? p.x : Number(p.x);
         const y = typeof p.y === "number" ? p.y : Number(p.y);
@@ -1309,6 +1312,25 @@ export default function StarChartMap(props: {
      * names with quantities (e.g. "400 Endo", "2X Orokin Cell") and include items
      * like Endo / Cyclone Kraken that have no catalog entry.
      */
+    const currencyNodeId = !activeTab || !["all", "base", "mission_rewards"].includes(activeTab.kind) ? null
+        : steelPathMode ? tabsForPanel.find(tab => tab.kind === "extra")?.nodeId ?? null : activeTab.nodeId;
+    const currencySourceId = currencySourceForStarChartNode(currencyNodeId);
+    const [currencyState, setCurrencyState] = useState<{ sourceId: string; rewards: CurrencyReward[]; error?: boolean } | null>(null);
+    useEffect(() => {
+        if (!currencySourceId) return;
+        let cancelled = false;
+        getCurrencyRewardsForSource(currencySourceId).then(rewards => {
+            if (!cancelled) setCurrencyState({ sourceId: currencySourceId, rewards });
+        }).catch(() => {
+            if (!cancelled) setCurrencyState({ sourceId: currencySourceId, rewards: [], error: true });
+        });
+        return () => { cancelled = true; };
+    }, [currencySourceId]);
+    const currencyRewards = useMemo(() => currencyState?.sourceId === currencySourceId ? currencyState.rewards : [], [currencyState, currencySourceId]);
+    const indexWagers = currencyRewards.some(reward => !!reward.indexWager);
+    const currencyLabels = useMemo(() => new Set(currencyRewards.map(reward =>
+        JSON.stringify([reward.sourceLabel.toLowerCase(), reward.indexWager ? "" : reward.context.rotation ?? ""]))), [currencyRewards]);
+
     const rotationItems = useMemo((): RotationItem[] => {
         if (!activeTab) return [];
         const rotSources = activeTab.dropSources.filter((s) => /\/rotation[abc]$/.test(s));
@@ -1323,6 +1345,9 @@ export default function StarChartMap(props: {
                 const normDisplay = normItemKey(meta.displayName);
                 if (normDisplay !== normKey) continue;
 
+                if (indexWagers && /^Return:/i.test(meta.displayName)) continue;
+                if (currencyLabels.has(JSON.stringify([meta.displayName.toLowerCase(), meta.rotation ?? ""]))
+                    || currencyLabels.has(JSON.stringify([meta.displayName.toLowerCase(), ""]))) continue;
                 const baseName = stripQtyPrefix(meta.displayName);
                 const catalogId = findCatalogIdForRewardName(baseName, catalogNameMap);
                 items.push({
@@ -1342,8 +1367,11 @@ export default function StarChartMap(props: {
             return b.meta.chance - a.meta.chance;
         });
         return items;
-    }, [activeTab, dropMetaLookup, catalogNameMap]);
+    }, [activeTab, dropMetaLookup, catalogNameMap, currencyLabels, indexWagers]);
 
+    const visibleCurrencyRewards = currencyRewards.filter(reward =>
+        (reward.indexWager ? !rotationFilter : !rotationFilter || reward.context.rotation === rotationFilter)
+        && (!itemFilter.trim() || reward.sourceLabel.toLowerCase().includes(itemFilter.trim().toLowerCase())));
     const filteredRotationItems = useMemo(() => {
         const q = itemFilter.trim().toLowerCase();
         let items = rotationFilter ? rotationItems.filter((it) => it.meta.rotation === rotationFilter) : rotationItems;
@@ -1662,6 +1690,30 @@ export default function StarChartMap(props: {
                                                 )}
                                             </div>
 
+                                            {currencyState?.sourceId === currencySourceId && currencyState?.error && (
+                                                <p className="mb-3 text-xs text-amber-400">Currency reward data could not be loaded.</p>
+                                            )}
+                                            {visibleCurrencyRewards.length > 0 && (
+                                                <section className="mb-3 rounded-xl border border-slate-800 bg-slate-950/30 p-2">
+                                                    <div className="mb-1 text-[11px] uppercase tracking-wide text-slate-500">Published currency rewards</div>
+                                                    <ul className="space-y-1 text-xs text-slate-300">
+                                                        {visibleCurrencyRewards.map(reward => (
+                                                            <li key={reward.id} className="flex flex-wrap gap-x-2">
+                                                                <span className="font-semibold">{reward.bundleCount > 1 ? reward.bundleCount + " × " : ""}{reward.unitsPerBundle.toLocaleString()} {currencyRewardDisplayName(reward)}</span>
+                                                                <span>{[reward.context.gameMode, reward.context.rotation ? "Rotation " + reward.context.rotation : null,
+                                                                    reward.matchingSlot ? "Entry " + reward.matchingSlot : null, reward.context.isEvent ? "Event" : null].filter(Boolean).join(" · ")}</span>
+                                                                {reward.indexWager && <span>{reward.indexWager.risk} risk · {reward.indexWager.entryCredits.toLocaleString()} Credits wager per match · {reward.indexWager.pointTarget} points for full return</span>}
+                                                                <span>{reward.chance.kind === "known" ? formatChance(reward.chance.value * 100)
+                                                                    : reward.chance.kind === "conditional" ? formatChance(reward.chance.value * 100) + " when the table rolls"
+                                                                        + (reward.chance.trigger.kind === "known" ? " (" + formatChance(reward.chance.trigger.value * 100) + " trigger)" : "")
+                                                                    : "Chance not published"}</span>
+                                                                {reward.indexWager && <a className="underline" href="https://wiki.warframe.com/w/The_Index" target="_blank" rel="noreferrer">Wager details</a>}
+                                                                <a className="underline" href="https://www.warframe.com/droptables" target="_blank" rel="noreferrer">Source</a>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </section>
+                                            )}
                                             <div className="mb-2 text-[11px] uppercase tracking-wide text-slate-500">Obtainable here</div>
 
                                             {!activeTab ? (

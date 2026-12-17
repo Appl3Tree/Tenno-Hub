@@ -25,6 +25,16 @@ describe("acquisition availability evidence", () => {
         expect(classifyRouteAvailability(mission)).toBe("unknown");
         expect(classifyRouteAvailability({ ...mission, evidence: [{ source: "official", dataset: "test", recordKey: "Missions", confidence: "verified" }] })).toBe("permanent");
     });
+    it("distinguishes documented fishing cycles from permanent processing", () => {
+        const fishing = route({ sourceKind: "other", sourceId: "data:fishing/deimos/caves", availability: "available",
+            context: { availabilityWindow: "Vome" }, evidence: [{ source: "warframe-wiki", dataset: "Warframe Wiki: Fishing", confidence: "verified" }] });
+        expect(classifyRouteAvailability(fishing)).toBe("rotational");
+        expect(classifyRouteAvailability({ ...fishing, context: { availabilityWindow: "Fass or Vome" } })).toBe("permanent");
+        expect(classifyRouteAvailability({ ...fishing, sourceId: "data:fishing/fortuna/processing", context: {} })).toBe("permanent");
+        expect(classifyRouteAvailability({ ...fishing, context: { availabilityWindow: "Unverified" } })).toBe("unknown");
+        expect(classifyRouteAvailability({ ...fishing, sourceId: "data:fishing/fortuna/warm-ponds", context: {} })).toBe("unknown");
+        expect(classifyRouteAvailability({ ...fishing, availability: "retired" })).toBe("retired");
+    });
     it("distinguishes retired, event, rotational, and unknown sources", () => {
         expect(classifyRouteAvailability(route({ sourceKind: "event" }))).toBe("event-limited");
         expect(classifyRouteAvailability(route({ sourceKind: "mission", context: { nodeId: "test", isEvent: true } }))).toBe("event-limited");
@@ -36,11 +46,21 @@ describe("acquisition availability evidence", () => {
         expect(getAcquisitionSourceAvailability("data:nightwave/cred-offerings")).toBe("unknown");
         expect(getAcquisitionSourceAvailability("data:missing")).toBe("unknown");
     });
+    it("requires a fresh offer for Vanguard relic acquisition", () => {
+        const source = "data:relic/vanguard/p1";
+        const trader = { active: true, observedAt: new Date().toISOString(),
+            activation: new Date(Date.now() - 60_000).toISOString(), expiry: new Date(Date.now() + 60_000).toISOString(),
+            inventory: [{ item: "Vanguard P1 Relic" }] } as unknown as VaultTrader;
+        expect(getAcquisitionSourceAvailability(source)).toBe("unknown");
+        expect(getAcquisitionSourceAvailability(source, trader)).toBe("rotational");
+        expect(isActiveRelicOffer(source, { ...trader, active: false })).toBe(false);
+    });
     it("recognizes an active offer without making vaulted relics permanently available", () => {
         const key = vaultStatus.vaulted[0]!;
         const [tier, name] = key.split(" ");
         const source = `data:relic/${tier}/${name}`;
-        const trader = { active: true, inventory: [{ item: `${key} Relic` }] } as unknown as VaultTrader;
+        const trader = { active: true, observedAt: new Date().toISOString(),
+            activation: new Date(Date.now() - 60_000).toISOString(), expiry: new Date(Date.now() + 60_000).toISOString(), inventory: [{ item: `${key} Relic` }] } as unknown as VaultTrader;
         expect(getAcquisitionSourceAvailability(source)).toBe("vaulted");
         expect(getAcquisitionSourceAvailability(source, trader)).toBe("rotational");
         expect(isActiveRelicOffer(source, trader)).toBe(true);

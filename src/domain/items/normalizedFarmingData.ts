@@ -120,7 +120,7 @@ export const AcquisitionContextSchema = z.object({
     enemyId: z.string().min(1).optional(),
     vendorId: z.string().min(1).optional(),
     baseRelicId: z.string().min(1).optional(),
-    refinement: z.enum(["intact", "exceptional", "flawless", "radiant"]).optional(),
+    refinement: z.enum(["intact", "exceptional", "flawless", "radiant", "unrefinable"]).optional(),
     rotation: z.string().min(1).optional(),
     bountyStage: z.number().int().positive().optional(),
     bountyTier: z.string().min(1).optional(),
@@ -150,8 +150,10 @@ export const AcquisitionChanceSchema = z.discriminatedUnion("kind", [
 
 export const FarmingCurrencyIdSchema = z.union([
     z.literal("currency:credits"),
+    z.literal("currency:endo"),
     z.literal("currency:platinum"),
     z.literal("currency:nightwave-cred"),
+    z.literal("currency:judgement-points"),
     z.string().regex(/^currency:standing\/[a-z0-9-]+$/),
 ]);
 
@@ -177,6 +179,7 @@ export const AcquisitionRouteSchema = z.object({
     context: AcquisitionContextSchema,
     quantityMin: z.number().int().positive().nullable(),
     quantityMax: z.number().int().positive().nullable(),
+    refinementCostFromIntact: z.number().int().positive().optional(),
     chance: AcquisitionChanceSchema,
     inputDisposition: z.enum(["none", "known", "partially-known", "unknown"]),
     inputs: z.array(z.object({ itemId: FarmingCatalogIdSchema, count: z.number().int().positive() }).strict()),
@@ -187,6 +190,14 @@ export const AcquisitionRouteSchema = z.object({
     availability: z.enum(["available", "temporarily-unavailable", "retired", "unknown"]),
     evidence: z.array(SourceEvidenceSchema).min(1),
 }).strict().superRefine((route, context) => {
+    if (route.refinementCostFromIntact !== undefined) {
+        const expected = { exceptional: 25, flawless: 50, radiant: 100 };
+        const refinement = route.context.refinement;
+        if (route.sourceKind !== "relic" || !refinement || !(refinement in expected)
+            || route.refinementCostFromIntact !== expected[refinement as keyof typeof expected]) {
+            context.addIssue({ code: "custom", message: "Refinement cost must match the relic quality.", path: ["refinementCostFromIntact"] });
+        }
+    }
     if (route.quantityMin !== null && route.quantityMax !== null && route.quantityMax < route.quantityMin) {
         context.addIssue({ code: "custom", message: "Maximum reward quantity cannot be less than minimum quantity.", path: ["quantityMax"] });
     }

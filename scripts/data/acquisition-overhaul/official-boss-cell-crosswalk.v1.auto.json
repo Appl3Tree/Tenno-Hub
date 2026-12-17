@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "entries": [
+    {
+      "originalId": "route:6391d210fec092f0819e9fa9",
+      "sourceId": "data:resourcebyavatar/tyl-regor",
+      "fingerprint": "d73453e8be8fc41b3ea51fa6661d9d021501fdedc3b0433d0e304d5a41fe69f4",
+      "canonicalIds": [
+        "route:regional-boss-resource/641d6f3adb17068f726173bf"
+      ]
+    },
+    {
+      "originalId": "route:6f703e4c73ff3cad7c36c86d",
+      "sourceId": "data:resourcebyavatar/kela-de-thaym",
+      "fingerprint": "6b57a4281041112f8e11b6a4cfb598c4d20f0d3409be381ca7018efe6ad715fe",
+      "canonicalIds": [
+        "route:regional-boss-resource/b42468fc13b0c67142488497"
+      ]
+    },
+    {
+      "originalId": "route:85d6c21c4e7f62bf0c8544e9",
+      "sourceId": "data:resourcebyavatar/lephantis",
+      "fingerprint": "47ce466591eb5b8caca18ddc733a8cbff81f86319bf6923f5800aaa86b364194",
+      "canonicalIds": [
+        "route:regional-boss-resource/90cff5e564c25d257bd3338e"
+      ]
+    },
+    {
+      "originalId": "route:a208dff8edbd33b0b4ad24ec",
+      "sourceId": "data:resourcebyavatar/general-sargas-ruk",
+      "fingerprint": "45ac00aee0a74314ae88cbbd15d833131c27bd6d55b8aa541885ea43d12f064e",
+      "canonicalIds": [
+        "route:regional-boss-resource/aa5b8c7ae64d74389eb54156"
+      ]
+    },
+    {
+      "originalId": "route:a447552210e428cff5f278e9",
+      "sourceId": "data:resourcebyavatar/janus-captain-vor",
+      "fingerprint": "7c8860d43e2462bea673a82e61a4f3dc18757230bd2fc40ef14ffc1817c88922",
+      "canonicalIds": [
+        "route:regional-boss-resource/aeb2723297c094eb4a84bf9b"
+      ]
+    },
+    {
+      "originalId": "route:ac469cda70482e5d95bcc34a",
+      "sourceId": "data:resourcebyavatar/the-sergeant",
+      "fingerprint": "d846d2a996c54ad34eae79466334ff0bbf373f955d5d9ca17c8bb8784b9230a7",
+      "canonicalIds": [
+        "route:regional-boss-resource/7c6358c379a05de6996c7a75"
+      ]
+    },
+    {
+      "originalId": "route:b187d8a3d51e4ad674e3d5dc",
+      "sourceId": "data:resourcebyavatar/captain-vor",
+      "fingerprint": "c9b665418532d7813812b3e4f558a1b6c24569723f1408283b4c76389d1e6e56",
+      "canonicalIds": [
+        "route:regional-boss-resource/b46bde296aec6775890f1340",
+        "route:regional-boss-resource/f2c4fa95e4bdd3937d7eb2c3"
+      ]
+    },
+    {
+      "originalId": "route:e0e1f66e9edb961ba127361d",
+      "sourceId": "data:resourcebyavatar/alad-v",
+      "fingerprint": "0e05e4ef4e69f8a7c7d28fe2e36a00b127ee89b48e6439303ed0f6021a03cea3",
+      "canonicalIds": [
+        "route:regional-boss-resource/dc43525761a2ea20705ac24d"
+      ]
+    },
+    {
+      "originalId": "route:ffc10e764f2ee1d82e69e53f",
+      "sourceId": "data:resourcebyavatar/lt-lech-kril",
+      "fingerprint": "faf691d4bada9f96bc09ec023435ab91c9a5369c0b5c63bbf092d6264b1a9e1a",
+      "canonicalIds": [
+        "route:regional-boss-resource/5aa868a1fe7f23f2c415ff71",
+        "route:regional-boss-resource/d6a31a312b6c594cd727c3b6"
+      ]
+    }
+  ]
+}

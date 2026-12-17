@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+import pools from "../data/region-resource-pools.v1.json";
+import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
+import { buildRegionalBossResourceRoutes as buildBossRoutes } from "../lib/regionalBossResourceRoutes";
+import type { OfficialRow } from "../lib/officialDropTables";
+
+const catalog = Object.fromEntries(Object.values(pools.ids).map(path => ["items:/Lotus/Types/" + path, {}]));
+const row: OfficialRow = { section: "Resource Drops by Source", sourceId: "data:resourcebyavatar/the-sergeant",
+    label: "Region Resource", trigger: 1, chance: 0.9742 };
+
+function buildRegionalBossResourceRoutes(rows: OfficialRow[], records: Readonly<Record<string, unknown>>) {
+    const direct = [...new Set(rows.map(row => row.sourceId))].map(sourceId => ({
+        ...row, sourceId, label: "Orokin Cell", chance: 0.0258,
+    }));
+    return buildBossRoutes([...rows, ...direct], records);
+}
+
+describe("documented boss regional resource drops", () => {
+    it("joins the fixed assassination region and preserves the conditional source chance", () => {
+        const result = buildRegionalBossResourceRoutes([row, row], catalog);
+        expect(result.coveredRowIndexes.size).toBe(3);
+        expect(result.routes).toHaveLength(5);
+        const morphics = result.routes.find(r => r.rewardItemId.endsWith("/Morphic"));
+        expect(morphics).toMatchObject({ sourceKind: "enemy", quantityMin: 1, quantityMax: 1,
+            context: { nodeId: "data:node/phobos/iliad", enemyId: row.sourceId },
+            chance: { kind: "conditional", trigger: { kind: "known", value: 1 } } });
+        expect(morphics?.chance.kind === "conditional" && morphics.chance.value).toBeCloseTo(0.9742 * 0.0201);
+    });
+    it("keeps the two assassination regions of each dual boss distinct", () => {
+        const result = buildRegionalBossResourceRoutes([
+            { ...row, sourceId: "data:resourcebyavatar/lt-lech-kril" },
+            { ...row, sourceId: "data:resourcebyavatar/captain-vor" },
+        ], catalog);
+        expect(new Set(result.routes.map(r => r.context.nodeId))).toEqual(new Set([
+            "data:node/mars/war", "data:node/ceres/exta", "data:node/mercury/tolstoj",
+        ]));
+        expect(new Set(result.routes.filter(r => r.sourceId.endsWith("lt-lech-kril")).map(r => r.context.nodeId)).size).toBe(2);
+    });
+    it("records Kela entry threshold and net completion cost separately", () => {
+        const result = buildRegionalBossResourceRoutes([{ ...row, sourceId: "data:resourcebyavatar/kela-de-thaym" }], catalog);
+        expect(result.routes.length).toBeGreaterThan(0);
+        for (const route of result.routes) {
+            expect(route.costs).toEqual([{ currencyId: "currency:judgement-points", amount: 12 }]);
+            expect(route.prerequisites).toContainEqual({ kind: "other", id: "currency:judgement-points", minimum: 25 });
+            expect(route.context.stageLabel).toContain("13 refunded");
+        }
+    });
+    it("exposes verified boss routes to shared availability consumers", () => {
+        const route = buildRegionalBossResourceRoutes([{ ...row, sourceId: "data:resourcebyavatar/janus-captain-vor" }], catalog).routes[0]!;
+        expect(classifyRouteAvailability(route)).toBe("permanent");
+        expect(classifyRouteAvailability({ ...route, evidence: [] })).toBe("unknown");
+        expect(classifyRouteAvailability({ ...route, availability: "retired" })).toBe("retired");
+    });
+    it("combines mutually exclusive direct and regional cell slots", () => {
+        const result = buildRegionalBossResourceRoutes([{ ...row, sourceId: "data:resourcebyavatar/lephantis" }], catalog);
+        const cells = result.routes.filter(r => r.rewardItemId.endsWith("/OrokinCell"));
+        expect(cells).toHaveLength(1);
+        expect(cells[0]?.chance.kind === "conditional" && cells[0].chance.value).toBeCloseTo(0.0258 + 0.9742 * 0.01);
+        expect(cells[0]?.quantityMin).toBe(1);
+    });
+    it("preserves the hardmode gate for Janus Vor", () => {
+        const result = buildRegionalBossResourceRoutes([{ ...row, sourceId: "data:resourcebyavatar/janus-captain-vor" }], catalog);
+        expect(result.routes.length).toBeGreaterThan(0);
+        expect(result.routes.every(r => r.context.difficulty === "Steel Path"
+            && r.prerequisites.some(p => p.kind === "steel-path"))).toBe(true);
+    });
+    it("leaves unverified sources open and rejects changed source tables", () => {
+        expect(buildRegionalBossResourceRoutes([{ ...row, sourceId: "data:resourcebyavatar/other" }], catalog).routes).toHaveLength(0);
+        expect(() => buildRegionalBossResourceRoutes([{ ...row, chance: 0.5 }], catalog)).toThrow("Review changed");
+    });
+});

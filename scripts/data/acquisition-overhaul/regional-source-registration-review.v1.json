@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+  "previousFingerprint": "ce30a31157e15026ad913ba6beb2dd4b119ee88f84f5478479997fe5167719ff",
+  "currentFingerprint": "80191bd15f494fc922f583807d93b5f3505d2d35033d9f273a7624d7b3c2af04",
+  "addedSources": [
+    "data:node/jupiter/adrastea",
+    "data:node/jupiter/carme",
+    "data:node/jupiter/thebe",
+    "data:node/kuva-fortress/koro",
+    "data:node/kuva-fortress/rotuma",
+    "data:node/mars/ares",
+    "data:node/mars/gradivus",
+    "data:node/mars/tharsis",
+    "data:node/mars/vallis",
+    "data:node/sedna/charybdis",
+    "data:node/sedna/marid",
+    "data:node/sedna/rusalka"
+  ],
+  "reviewMigrations": [
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:node/sedna/naga",
+      "from": "7fe98d1d9bf724040ec06222b7f2d8bc6079ad31224e32ee55085f9f347aa76b",
+      "to": "63057ae538156a778b763746b1cf05a33056a3d6fc1e541ac3a47f2f5f88ef2c",
+      "reason": "Wiki Module:Missions/data revision 2833077 identifies Naga as Rescue."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/sedna/naga",
+      "from": "9a7d38379632663a801e2e30f6ebf19291354b24f2da2a8d891c6c327b3a6250",
+      "to": "e038a35100ace0397805c333cfa19f3bee6c86b5e6e06a0253a1ce54270a0c39",
+      "reason": "Wiki Module:Missions/data revision 2833077 identifies Naga as Rescue."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/sedna/naga",
+      "from": "494f0649ef6a97940eee39b09624351e6da45778f478f473f780146c5b853dda",
+      "to": "621ef5ff29156dc8981df5cbe7dc52959b3b0bf7d1be4f1d251c856d2836b1a2",
+      "reason": "Wiki Module:Missions/data revision 2833077 identifies Naga as Rescue."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/naga",
+      "from": "cc9c19152cc1107e2f9f5bb1f1684aa12c26fbc0e8a016f1a24283460bde9d50",
+      "to": "1b4361ab335f1122822cdc6091c834b9df12c03d8e540d00d9467de9f286bde2",
+      "reason": "Wiki Module:Missions/data revision 2833077 identifies Naga as Rescue."
+    }
+  ],
+  "reason": "Current unique Star Chart nodes were absent from the mission reward source catalog. Regional pickup routes retain unknown initial rolls and partial access."
+}

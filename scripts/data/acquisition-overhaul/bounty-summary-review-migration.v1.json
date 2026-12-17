@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:bounty/solaris/level-10-30-orb-vallis-bounty",
+  "from": "1b8e38db5f0e3647d70a968050cbb47ecf50d84c74abc83e4eee3b687d02a8d5",
+  "to": "6fe07e58da58fb3f245391150b5d30c4bc6b0cab7f77da497bac60de9869e84c",
+  "priorReview": {
+    "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:bounty/solaris/level-10-30-orb-vallis-bounty",
+    "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+    "sourceId": "data:bounty/solaris/level-10-30-orb-vallis-bounty",
+    "scope": "published-resource-reward",
+    "status": "in progress",
+    "disposition": "Documented source fields reviewed",
+    "fields": {
+      "routeIds": "[\"route:5d7ec9927bb0383791db6669\",\"route:c0296453140cdbe28722e3ec\",\"route:f5b1df41f208f130e8dc51b1\"]",
+      "quantity": "[[200,200],[200,200],[200,200]]",
+      "chance": "[{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.25,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.1324,\"semantics\":\"table-slot\"}]",
+      "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]},{\"disposition\":\"unknown\",\"gates\":[]},{\"disposition\":\"unknown\",\"gates\":[]}]",
+      "costs": "[{\"disposition\":\"none\",\"costs\":[]},{\"disposition\":\"none\",\"costs\":[]},{\"disposition\":\"none\",\"costs\":[]}]"
+    },
+    "evidence": [
+      {
+        "url": "https://www.warframe.com/droptables",
+        "scope": "Exact published reward fields for listed route IDs",
+        "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+      }
+    ],
+    "nextAction": "Verify access, event timing and any additional mission or bounty conditions.",
+    "reviewedAt": "2026-12-16",
+    "fingerprint": "1b8e38db5f0e3647d70a968050cbb47ecf50d84c74abc83e4eee3b687d02a8d5"
+  },
+  "priorRoute": {
+    "id": "local-route:1a447e13c1dfd8955ae31052",
+    "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+    "rewardAlias": {
+      "value": "200X Nano Spores",
+      "scope": "exact-source",
+      "sourceDataset": "json/Misc.json",
+      "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+      "evidence": {
+        "source": "alecaframe",
+        "dataset": "custom/basic.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "items display metadata",
+        "confidence": "verified"
+      }
+    },
+    "sourceId": "data:bounty/solaris/level-10-30-orb-vallis-bounty",
+    "sourceKind": "mission",
+    "context": {
+      "tableId": "json/Misc.json",
+      "rotation": "C",
+      "bountyTier": "10 - 30",
+      "gameMode": "Orb Vallis Bounty",
+      "isEvent": false,
+      "locationLabel": "Venus/Orb Vallis (Level 10 - 30 Orb Vallis Bounty), Rotation C"
+    },
+    "quantityMin": 200,
+    "quantityMax": 200,
+    "chance": {
+      "kind": "unknown",
+      "reason": "No consistent probability evidence for this context."
+    },
+    "inputDisposition": "unknown",
+    "inputs": [],
+    "costsDisposition": "unknown",
+    "costs": [],
+    "prerequisitesDisposition": "unknown",
+    "prerequisites": [],
+    "availability": "unknown",
+    "evidence": [
+      {
+        "source": "alecaframe",
+        "dataset": "custom/basic.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "items display metadata",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[10].chance",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[10].location",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[10].rarity",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[10].type",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[17].chance",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[17].location",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[17].rarity",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[17].type",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[8].chance",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[8].location",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[8].rarity",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Misc.json",
+        "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+        "field": "drops[8].type",
+        "confidence": "verified"
+      }
+    ]
+  },
+  "reason": "Remove an unsupported category-only bounty summary when the same reward is covered by three published stage-specific rolls."
+}

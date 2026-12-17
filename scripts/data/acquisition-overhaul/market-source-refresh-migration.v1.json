@@ -1,0 +1,1690 @@
+{
+  "schemaVersion": 1,
+  "previousSourceSha256": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
+  "currentSourceSha256": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
+  "previousSourceUrl": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/All.json",
+  "currentSourceUrl": "https://github.com/WFCD/warframe-items/blob/ff575d8d148644a32cb89847d5fa68c0d03b7464/data/json/All.json",
+  "reason": "Exact Market prices and all other route fields match. The WFCD source revision and file fingerprint changed.",
+  "migrations": [
+    {
+      "key": "items:/Lotus/Powersuits/Alchemist/Alchemist|data:market/platinum",
+      "from": "9c38c4e0306956033fb8c1c3e347264c1951da1973cd37c71c4c490f5dbc2779",
+      "to": "34897065b40ced2fad10cb161c571900c76920c612268d8e536644b8c90e675a"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/AntiMatter/Anti|data:market/platinum",
+      "from": "5bd55de3f8786b7b3c6e70436628f0781bb4558289aaebce99843026e55cff96",
+      "to": "4f6c6dabaa2bf1d9cf9fb8b424567dfe4873d3e56c2183599ffb7ae6c7fb026f"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Banshee/Banshee|data:market/platinum",
+      "from": "8b511d40bf53063d649800845fc5e8a94ea36b238b57359e79b438291a4a7249",
+      "to": "e20d969b829cf51b57223c979229da1c45eabc540f393574e65e21fdf722cdb5"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Bard/Bard|data:market/platinum",
+      "from": "38febdb125feee93441ef893539c0ced0705f4d2c880fa3188a431c8f881a196",
+      "to": "2adaa235993a6356b99ff2295809873afae1136cc39128d787b8a5d3137ef0eb"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Berserker/Berserker|data:market/platinum",
+      "from": "52a11947071ccf81d5ebc7298dea001d23fe5fd344e8cbf79299e8bb23f257f0",
+      "to": "4b93d899fe8e9006013d89480994349d260c3661cfb3ebe939bd444075e77298"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Brawler/Brawler|data:market/platinum",
+      "from": "65b88fb070bafe364313c9e7a43f823967401e50bf3239c15dc8c2570e097b0b",
+      "to": "58e1956b1116bd6e404d542b98329ead17b885ef4609e3762be364aae7cd3813"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/BrokenFrame/BrokenFrame|data:market/platinum",
+      "from": "1e5229042f74078ed7fcc62ef036f63e6bc1b3c7d51b0b81996c9ad5ee4b8bbb",
+      "to": "51968d0af73f329e891e3f087ab1ffbcded7c744a93a32061ec27a069fb3d66c"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Choir/Choir|data:market/platinum",
+      "from": "c8d994a20860ef012125696236fd6ded8e0659e4913054df4189f0fb55eb8a73",
+      "to": "78b2ea4826dcae5214a5983813155ad379428b24d1b609b375a7f8bdaeefca3d"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/ConcreteFrame/ConcreteFrame|data:market/platinum",
+      "from": "f095e90015f4f4c352390fb8bc206bd7ac2fae844820271952b8805b663e88b1",
+      "to": "e4eafbd955f94358c02aa187d630cb4b6d86d6517566937a8c93f0c6e56ea494"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Cowgirl/Cowgirl|data:market/platinum",
+      "from": "c8bd56639aee612145aa43d1ba09b1f96d43f98313faad5f11ceee6314558e77",
+      "to": "c0f0fbe7b891950fe5bd32b41f460fb3284441c9056fe6e1512ec7c633d90cc6"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Dagath/Dagath|data:market/platinum",
+      "from": "82dfe0f71df24219bd43b1db13da9c092890cf269570ea592dde409e996c50ca",
+      "to": "d6f1cf0c421f5cdebf4a2287093ce1f2a860db45faac13cae4fc868370a8ba94"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/DemonFrame/DemonFrame|data:market/platinum",
+      "from": "0e57ddce7042b79014985b83b9518d019164d3e626ea6702527f7135b377a909",
+      "to": "c39ccbad6900bf9a9838280fa06d11fb859519d7c1bb75e8ed7ff912d505dca2"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Devourer/Devourer|data:market/platinum",
+      "from": "50fffb7b926ab5a3736f53c7c272249ffe5964a0c80b1817c75ac26142db0dba",
+      "to": "c888bf36ff33fba4f084d4067a6e6da97110c099831f98bdbcd9722cf6c6dd0a"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Dragon/Dragon|data:market/platinum",
+      "from": "5516583f3f88b1eedc5b750ccec5634c26e90172e92b904a02f4a1c1a53f3a97",
+      "to": "aee68578b78cd57985230fb5020126c163df3ec7680d231cab6710f289f514c2"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Ember/Ember|data:market/platinum",
+      "from": "dd3336f2737707b690240d02b5196efce0a3095cea7f295414b982ea4bf2e2bd",
+      "to": "3763d5e5a3046bec6167140dd5a7b8fa5769ad4a92589ced9531595caefb556d"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Excalibur/Excalibur|data:market/platinum",
+      "from": "d8076e1a48a335a9ffd0f6a4742546a04fd947fa145ba77aa4b2be8b1df073ce",
+      "to": "277be181b6fe0a26d4b1da73c14dc08b155391d8535dd3894548ec988cf857f1"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Fairy/Fairy|data:market/platinum",
+      "from": "72027b73f4f687fe40386e3c8d15ed87a6eb852e2a51ba0314bac8090e5de5a8",
+      "to": "36938ed35b38ff9c9147e8d41d0a221cfe6f3cf774d9c081bd6e1d2ad196d3f2"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Frost/Frost|data:market/platinum",
+      "from": "1206dd273aabbb3a8d7b1482c23393edbbe2032dbe4916e47d1a6c09b942e4c5",
+      "to": "1e8d67d8d3939538ae17fbee451af7deca2c53bd829307e3305383b12647d9d4"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Frumentarius/Frumentarius|data:market/platinum",
+      "from": "6949c23a7b9779284cf94a17436742ccabb915ec33079c0852ab68d0b6108cf0",
+      "to": "b8f792392e8cb4e5f426dfdf7add6f5ceaa5fb21c52e292f81048a2407e50631"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Garuda/Garuda|data:market/platinum",
+      "from": "765276cedea63cae65fa36025d8112036602e37929eb8955fa7d5760ac65ccd1",
+      "to": "f80d2ea4b9d69c6078f1588627de44b51f35ddef349b39785d737c9b5bdcbd48"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Geode/Geode|data:market/platinum",
+      "from": "1ba2f3481e3e5b437ccb49391535dfd35df07dc6e42db193712fd1d8e674eca8",
+      "to": "ab1e6361be837b0927cc9d89b91610d47d7ed39e8104ebacd9b3cf87047b9a13"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Glass/Glass|data:market/platinum",
+      "from": "ee314a46926b22d5849c2dd8f7683d0bbae654a026d13a7ad4cf3c8590cf4366",
+      "to": "6558cb191a589bb2be8701f09f99f433384b7db357703030f9327ee26e0b7725"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Gyre/Gyre|data:market/platinum",
+      "from": "589a67e6a6a1bf0c06d946720b30d1b16870e4821bae73ee6267413047f748ac",
+      "to": "78fa1c468eb404b48af596d006ae8ac8068ecd936baa8952e9b5ffc654891add"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Harlequin/Harlequin|data:market/platinum",
+      "from": "f48d0bb82de84df4c8e5f2148f236ad89acb385fe8fd600663fba79d5fd8d0aa",
+      "to": "021c5f3ba9e46211a00d13df3b79fcb399ae7f56f2963cab2701a05e1fb0b6e4"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Hoplite/Hoplite|data:market/platinum",
+      "from": "5cca910234661ca3d6b418a81bfb282d18dff586743f8fe6f2860150fae3c058",
+      "to": "f5c574fc823076798f2fa7b4f2c21cdc5d691c61f89d448bdb79648e703497f4"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Infestation/Infestation|data:market/platinum",
+      "from": "7d4e61dc75bd14312100a1257211708f42e5a5eb7a6fe656d55e953418ced343",
+      "to": "0ddd6bd124d5d031487cfa4abbef3173af2850e127f52efca4a287b08e8a77d6"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Inkblot/Inkblot|data:market/platinum",
+      "from": "be59aeb2887d576cd5f1cb2378f0a47e4ba5b2575fa1697a9c9d1eee8c79445e",
+      "to": "6091e08ce71493bd4d9ea1963f1b4fe4f91060ab50218ad3a0c726e25b514338"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/IronFrame/IronFrame|data:market/platinum",
+      "from": "df0538496fc38cc1ea58148a764718f5c56eeddc46b44ade742076d747210eb2",
+      "to": "3d1ec0172ac51dc9dc350939880fb05399f4499ec121ecf53ee8ebc8876c0475"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Jade/Jade|data:market/platinum",
+      "from": "9af4d10432393ddc64283ac1a018c2964f5952521366ce53244d39a185653738",
+      "to": "9952f962eee94f2eceb81d1c30e353c0b64437236493e602cf6ae65878ec7acc"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Khora/Khora|data:market/platinum",
+      "from": "78973cb41765b3037e5950d7c0fd8ab6ee04ee4a107fefe5b0173597de4736d3",
+      "to": "35ecd6a3a163c8658d8b7c524e6e1dfd1ea4639871ba7607dfefa39d45de7bb3"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Koumei/Koumei|data:market/platinum",
+      "from": "7f0f7a3ad34f3b268b28fc68fb3316b031f3538368bc6d14b75ac96319acb8e6",
+      "to": "dd563f36a9ad28bd5837a9b2dc1dabe6cfa94d3d8ed5e60622eba6b55a1810c1"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Loki/Loki|data:market/platinum",
+      "from": "13a6494a19be60767e80f8b476360ab052b82b9adf3455d531d154c2a148b5a9",
+      "to": "c2155733d19550e185627dab10f7172c6124936c7683547014e94881f890135b"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Mag/Mag|data:market/platinum",
+      "from": "4475a923965af6ada47c60b89af327d7bf1e59166be6c922e8fdb8974fa7a82b",
+      "to": "40ab59c70a1d6974332538dd328d5218366be05eff8d3b6bd357ea5e26c68704"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Magician/Magician|data:market/platinum",
+      "from": "cf3445584f81a9afc7c5ed5ee6b16d548c0979a7c2dbd914e64bb389475e0d7b",
+      "to": "3fe7a9924e715098a6e1b827712b9d0f8613a2a1dcb147581b29f6403f543387"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/MonkeyKing/MonkeyKing|data:market/platinum",
+      "from": "14a5c7556a57587ff06e0511cf7dd789daef2f911eccd71deaf2f5ed2c0a693d",
+      "to": "13f3d7691a4617447f409cb013d7ced75447f38f555e5367496d40da0f9f5d47"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Necro/Necro|data:market/platinum",
+      "from": "ef7ca9b28ec0ba250b398bafa19a527d87f81b5d59f5fc9a90c60ad931062a09",
+      "to": "49d4888fa1a145c5f4bc41f3d4716bf2788862add0c15900b9d5186ab5f8639b"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Nezha/Nezha|data:market/platinum",
+      "from": "9848d6b201901895af383184f5ef6e2a15a9c59d823dc3ae59517ca5836fa539",
+      "to": "a2db8ef5af5dcf3a09684e692248dbda3eaaf6d7a7ddcd37496d01f0bb7846f3"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Ninja/Ninja|data:market/platinum",
+      "from": "4f1842cdcc873fa6c27d38175225632aac7b68d3ed2f5aa4cb10c907f428e638",
+      "to": "75f610e05809c231e266dec12db07b267d60eccaf221e92540ecf8fc08a72875"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Nokko/Nokko|data:market/platinum",
+      "from": "1f378d1308ad44fb024173fff9662a482ecf7af6f209b0d110eed315bf85d5aa",
+      "to": "ae80922d4338f400ddf814b522df4675f64d1bfd55295bfdb9eb35eb494a0709"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Odalisk/Odalisk|data:market/platinum",
+      "from": "a5c9a33456c257188eb15d8905d58307c92dca37ede180a0c7040e64e02bff62",
+      "to": "9b54c76a1da0ffa3f518ed64196f1f6c2b3b0e496844d8c462e9d0688e0e1901"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Oraxia/Oraxia|data:market/platinum",
+      "from": "f66c3e34bfb7ebc8ac376bdc908f6a0345e63855d8ddb9364f98f6ec73167a68",
+      "to": "22540f7083d165fb4bde55ba028b0d883c4b9745274aac218d3e6db031fb8d1f"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Pacifist/Pacifist|data:market/platinum",
+      "from": "4fa86723f12587196e81cd1878dc7a4c144d9f1108b0020ed8cbddaab75d59bd",
+      "to": "6bc0e1c1bda7596924ee20c12110aabe849c5ff2ad73f804b5801acf09366cf6"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Pagemaster/Pagemaster|data:market/platinum",
+      "from": "1ae45a73e72d1eb4c504caa266aa05c0d2a83ef03ad38a20d3cf3ff6b6cdd1e9",
+      "to": "fe33ccae39f35d3017868705d87fa57fdb6e55fb58b9c7929781f651a389d335"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Paladin/Paladin|data:market/platinum",
+      "from": "382ba4f5e8baccd92d72a71c3bfa725964a93b90edcfffac09664ddd83b945e8",
+      "to": "7b3e1a830f02bba3375986caf080e59a2542e9aa448191de58b3fe2b16976508"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/PaxDuviricus/PaxDuviricus|data:market/platinum",
+      "from": "91ffe99acdd4ab99818dbb9647b98ec59af9bf4164e8a07e21328774d2867b19",
+      "to": "bad1a922e4123f0ac0c4435d002edbc56891067b472d8489e864a5edbb6079c2"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Pirate/Pirate|data:market/platinum",
+      "from": "0c6449045c217f944ef0f83982d334025f0b87aa5e5eec585c71d0a388b9010d",
+      "to": "c4be85bf22d625385edf7bc93da1ef9a9465649a4fed00361f7ef743bda361d5"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Priest/Priest|data:market/platinum",
+      "from": "94dcedbf7467d837f591410be2be9717705ed941772d6db91237e8a2bc15e0bd",
+      "to": "01d57f0b6266dc00a2ef0c00140d3b86503ce6a562e8f82e63055c7a8ea0e18e"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Ranger/Ranger|data:market/platinum",
+      "from": "7f9da0539bd3f8371ec380830856403b2908ff4e1e9054c18be103ba3403c55d",
+      "to": "097ba775ebd722e378f3dde551b329ca36ee25352e57a7b90d5c7dd520ba43a6"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Revenant/Revenant|data:market/platinum",
+      "from": "b404c30bc862537429b920260aed4d9d2f3cdd66c4afb93b90c48b5134d11166",
+      "to": "73cfb1a766cca7d8902660b8432eb94e1489ad2c2c4d08a7d8954dee44a83489"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Rhino/Rhino|data:market/platinum",
+      "from": "61dc2d96410821b6d21d28a51edbfa92d09375d69e8cfaa15f5b57da5a0a8a8a",
+      "to": "966003978e518f3dccab9af82234edb8d1e6d614e1cc19efafc767e447902cdf"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Runner/Runner|data:market/platinum",
+      "from": "00c6c447e167384263d5b68dade1183909a20658ddbb4a6ee3a7d7b77f8f3a58",
+      "to": "06875852303a739925c7d466753e0c5280557ed7fb3b07efb0b9a1083bee0014"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Sandman/Sandman|data:market/platinum",
+      "from": "15de1fe0323108a336e34fa209b3a13ccd12d86f7a39ac7ad3887721180acead",
+      "to": "41e4e5eae0aff67c0ba66b7dc5b5848fa7140fed82ce2c058cca18ea98c66c1d"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Saryn/Saryn|data:market/platinum",
+      "from": "8b9eee924cf43a40efec3d5ff6074c2df6efaeca610f3e28c2242e856b130eae",
+      "to": "a5264ec59dbe87169b388ca801e56a7a8603c6f13f76d7b7b1485fd61adeb391"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Sentient/Sentient|data:market/platinum",
+      "from": "d2033d45d125032778644fa28bfb658f7200935036dfd1b33faade4569bfb22e",
+      "to": "4b8ae98b2a2a97b0b6c48780cd0aaae219629540b22bf91f211102fd48db43e5"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Temple/Temple|data:market/platinum",
+      "from": "814a78d5ce52049e65c652af2c2e16484c3555e7f7cef2b806f5e708d30491dd",
+      "to": "60db7bfc22a9cc8308002338f62615b310b6f7f3b7c11451fd05d260ff488d03"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Tengu/Tengu|data:market/platinum",
+      "from": "83c69128bbbef3936ef6fd1bea69c7cb29d8b3a649fc52e607b20ecfdee9c0ff",
+      "to": "f525b8c06a3ffd4043c0bd7c728bb426803789d72e29f68b9b8365aff1a7c447"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Trapper/Trapper|data:market/platinum",
+      "from": "df0a02eb28836bb75cbb90bfbb63ccaa489c6ecf03103d978a608717808fdd89",
+      "to": "c2a68c3dc6f62ac6561c38236a8229352bb30b18e890d8d85d60b9cd20b9ec3c"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Trinity/Trinity|data:market/platinum",
+      "from": "dd3692a89c4b45e7fb26bcec686292bc4c08dfb3c2142e749b85c9ae84cbec82",
+      "to": "7e0d23e7c235148ef437144f25b870033cc05c6daef2783e8755688dc8f688ea"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Volt/Volt|data:market/platinum",
+      "from": "c84909a47f67622b8f2f0ef5a54324182651aed3b45f59fdc4b1f72cf163c1f0",
+      "to": "52913526389985955498a1ada99d10be65b1429d10bde0b61b7607cdbd94c923"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Werewolf/Werewolf|data:market/platinum",
+      "from": "fce97d9c9f8eeb68a23a8e0e6f4cd9346dcff9fed87826f85cd7a086f364cfb7",
+      "to": "01fd0cc4f874772a577aa8dcfe871fbf2b76a9a3dfa16d42e03050e45f65aff6"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Wisp/Wisp|data:market/platinum",
+      "from": "ce85b3f2e72a071598309613b6f8055f8756914271f8f0cdc56989a485beeaae",
+      "to": "2f5c956591311fc961907434ef6c8982fd43db6f03e64e24ea748b3cbea1a031"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Wraith/Wraith|data:market/platinum",
+      "from": "739dea5b7992fefe203e7e96bf080adffc1bd617d8304831a0a57f586ae690a7",
+      "to": "09d9a684dea920db1be076ba9cde71a06c964bd58f5c5d393fdb32c84a7d9203"
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Yareli/Yareli|data:market/platinum",
+      "from": "5010961d1a912f7994d1728a07dabaca0b3f875bc93b7bcc6db051cb7584a867",
+      "to": "6c1f4cda28374988990b3ee41c4688c59f071412799825e0b4329b3629d55431"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Archon/Melee/DualDaggers/ArchonDualDaggersPlayerWep|data:market/platinum",
+      "from": "d182599a0db4922b3f7a86442e832f6231f354df5658a537be950e9cc1f12353",
+      "to": "1db04a0f9a2bba8574e2f23e3bed1f31b300a9dab80f1cf8a273fb2f6561f32e"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Archon/Melee/Trident/ArchonTridentPlayerWep|data:market/platinum",
+      "from": "37af6ec62fdd15cd742a2f50a210590944ac84429e0c6718d76ec64e1f0da836",
+      "to": "532e2323725c6d28ecb914b90be69ce4d6650b0c31a0dcaf1091fee8f21e5eef"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Archon/Melee/Whip/ArchonWhipPlayerWep|data:market/platinum",
+      "from": "65184a9ad605640300c6cf7b12194fda4496629de08041af99d2bc76b14f8cf9",
+      "to": "19afe6ca596c2ff398d2da1489de9eb7881dbd6553a5756a2bc473a0c8d05b81"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Cephalon/Melee/Hammer/CephHammerWeapon|data:market/platinum",
+      "from": "7d53a6ea078151dbc75fa030412fbfe2cf3bac3ef0529afb7da11fd2f98cf9ce",
+      "to": "bfcdc329248e70ce57ce8ea19938ddbfbde42f3735d1601515c05b8f404dbd58"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Cephalon/Primary/CephPrimary/CephPrimary|data:market/platinum",
+      "from": "6452133c51f033ea314fb12db912b77616042d48006da4318bcd52ff24020eb5",
+      "to": "a6b87f31f55bf19c91767c83d6d6e1356ea85e4dc199331aba3c293ba84ab1fb"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Bow/Longbow/CrpBow|data:market/platinum",
+      "from": "a8d728808a6028a4d5b886a30ff69669e4993b6a01525fe2de7ae7212766f410",
+      "to": "b5dec4aa82f46dc2450f7f697301eabf6a68293724cbe4b61a6de899595a60f2"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/ChainLightningGun/ChainLightningRifle|data:market/platinum",
+      "from": "cdcd105a83130ab34f0bd5ef0e9d9006360bce15b6cc9b82df085727902492d2",
+      "to": "c1e673c8030d06a6e34943bb8ec456ff186a0b302eea32aa926f824911fdba8c"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CorpusUMP/CorpusUMP|data:market/platinum",
+      "from": "c4802c3561acd930c4749a7fa1c05a0852b3b2688677aa1bf4227cc20a137d5a",
+      "to": "79387f0455e33350bd70713cd43866890fbea600b1b27cc9525f654e0c79eff3"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpArSniper/CrpArSniperRifle|data:market/platinum",
+      "from": "dc2948257af6e00758dd90df2d7be260d3e11701cd9da9df782f7f6f8651f708",
+      "to": "5b4bd589d3029480582ca4407cea6e0cd54c9d26e3452593db1e21ef45bd90b3"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpBFG/CrpBFG|data:market/platinum",
+      "from": "9372eb8a7324ccf38fab3eceea2c24eab64858a8ed1835543c925e9f159457b9",
+      "to": "1595723d56400c0652614fcd4dadb7f83558037514d541cb070e9d6efacc4b87"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpFreezeRay/CrpFreezeRayRifle|data:market/platinum",
+      "from": "226c144b9f4aea2f9de0e904457043133e3251b590f433e669bf929347be1ca6",
+      "to": "f68c0e55db8b443e4d41099cd8ef84478d6ad28bffa19191bcb755a477f29a2c"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpRubanRifle/CrpRubanRifle|data:market/platinum",
+      "from": "6c54dce8ff9802d8c4d05407884dfe5b6c7e18901683d8c8a3e9ead30b3b6dcb",
+      "to": "ef314be65091f00e29035e6aa6ba1fe47fb3365003f7123d54006b9511b8f58d"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSentAmlgSniper/CrpSentAmlgSniper|data:market/platinum",
+      "from": "f888ff82cd03a88e744a85b3591687e0bee29a7d566f61141aca89c2430db84a",
+      "to": "d191547774098fffa1ba1f2c43c3e1faf11f6547054761f6066b1bb50fde9581"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSentExperimentRifle/CrpSentExperimentRifle|data:market/platinum",
+      "from": "318736a9dced4918f2d511e7b4aa8706074f10d3d081f80cea799d758e2cf314",
+      "to": "de1f1848f20761fedc87c97b8bd2336544724af9075392d27cd91a9eee28cd04"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShapeBlast/CrpShapeBlastShotgun|data:market/platinum",
+      "from": "e70b04e645d2315e5cec7e741260e78dbac68a6db876c533d9d0a2e5437b1ccc",
+      "to": "28610d69de5bd5dd39ec39ba018f6a0e30b62477ced3b5c74263dcff9b18c31f"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShockRifle/CrpShockRifle|data:market/platinum",
+      "from": "9383ea0a25e8dc1891e21bd3b7a6c9c038b355d3554ea773a1bff4a8d0ca25e8",
+      "to": "b39e5eb2bbb5f49894195a226706cdffb21570d68a6577d528c71001d91e3de4"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun|data:market/platinum",
+      "from": "76560248eae5da6ada641fd937dc69aa33ba1585fb705f1e7837d9ebf97cbd73",
+      "to": "71ee71c504d223f4df2d69fc21594dfa34f59851c27cb9bfda15ab1daf940962"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSplitLaser/CrpSplitLaser|data:market/platinum",
+      "from": "a1ff46a588109489ad554167c0648bf83f9b4ce48e9a7372601b2e4c1efa6ff3",
+      "to": "709c0cf9cafd7f69733d4f344e1198ea39e8c2851d26e58efccfd8da09a07a37"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/GrenadeLauncher|data:market/platinum",
+      "from": "687cee775e875cd0d4e60ae8fb681f93dbb6c0b35a6c6659fadaa18ac165be38",
+      "to": "b0a1a20ac8d3152e69164668ad22e5c293995eae228c54e2930f56591c1ec16f"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/Spears/Railgun/CorpusRailgun|data:market/platinum",
+      "from": "f60de1121fb8596694ebb9698c83c8908f630471ef3f783f7bb3992c52d3774e",
+      "to": "cfc1f5f08aa60a51153f0bf019465833333f4ed80447df25803af6b4569b30fb"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa|data:market/platinum",
+      "from": "8a9ac1ca6d1b170a871e1b438d0b645c3f4c5a979596a9bead7d6d3ebbeb38f5",
+      "to": "eba060dbe7bb34f756bccf994b9296014a6191a2d64cb50427c0a742aadbf548"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/CrpVenusHatchet/CrpVenusHatchet|data:market/platinum",
+      "from": "7e6ad75b633b6c5636ffe1bb3b9a6287a21ac48179133e4464438cb52f0171c9",
+      "to": "89bf8418e2dd9e9909564020e1a352b72a77e4c6c485f760fb28373897936496"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Glaive/CrpGlaive/CrpGlaive|data:market/platinum",
+      "from": "f31d1973aa5b300020fb0037c9b14eb2ec282557160c6c70a444875feed93fe0",
+      "to": "ceb09932fdc1eb0560461014ea73385c17da8e2214aed60a10062e2e2278f41c"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Gunblade/CrpGunBlade/CrpGunbladeWeapon|data:market/platinum",
+      "from": "dba0e204ab34104728ee944e246eeaa7192b2aca2151927a1d16289b11b73130",
+      "to": "5e4f4fa53d02a41e9adf175afceb3655e0a75e5fcf12eadef65d47fc503c4af2"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Hammer/CorpusHammerWeapon|data:market/platinum",
+      "from": "ead119769e3873aa5ce20a29a97151a095cdb28ae9fb00876fb86b2d13f60c71",
+      "to": "246083d41a684084427b01e8c5e0412c4bffbc352ff69cc7cd032b19b45fa416"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon|data:market/platinum",
+      "from": "235a30a26246587b68151b2cd285787d7284c7acc3fc0de550808a4a9810bbee",
+      "to": "28ccd436b15f839affde499f6ccbe60671a5950357b5b37553d04be8c208b20b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Polearm/CorpusPolearm01/CorpusPolearmWeapon|data:market/platinum",
+      "from": "bd1f148ce0c216e9b8906bb1fc20d8db0acc4c162c69bdbc89d8e799c71b1e33",
+      "to": "178287cd880efa55a8a066123d8fc6bd0626b061943fd4f93413cd2c174b7c8e"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Whip/CorpusWhipWeapon|data:market/platinum",
+      "from": "e5a32713fe7beab186527d870241f6ce071025408192de46cc9cd6844eaf6d24",
+      "to": "2af45b9cdf080e992118d3fd016548231cbd551bd578f94da6f20ad1e83ce5d9"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Whips/CrpShockGrip/CrpShockGripWhipWeapon|data:market/platinum",
+      "from": "3cb01e9613171119251da8ab136456fe4ce8c88f1b857d04f5ab0a2efb6a6da4",
+      "to": "13ca04939e0ec7ce6cdc0bb7e1474f779c7ecbecca40f67271ff9895c4eb366f"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/CorpusMinigun|data:market/platinum",
+      "from": "4b293843a50c17ea0667b72e107fc0eac504dc0001bd772870d48f84b11734a5",
+      "to": "d07f73c046acef12fb19ec809f61f522a907d754e56f9ff6508f4f2e9c2db0c6"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/DualCorpusMinigun|data:market/platinum",
+      "from": "a7e89722fd1fdbd1395a62c3692de3b006c04f8f8352909caa354177145e3f20",
+      "to": "fdf1b36b343cbba53bffb9c4ab62cd244f4d4050d3a3504af2cc51de1344bab3"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpAirPistol/CrpAirPistolArray|data:market/platinum",
+      "from": "213441d7e13c593cb2e62e57c3c8f9fe47a5015a4b6c1707dd7f5e07f5f955f5",
+      "to": "54525631f97c1f8a8301bfa5043a93838349a441ac625a9ea56b510793ea4f75"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpChargeGun/CrpChargeGun|data:market/platinum",
+      "from": "0f0e2aeecf8e8d4b1ff9dca1121ae1eb3fa51dfc8fbe3f7a405e6a9950d09ee3",
+      "to": "a3d497b50ca13db82ed3b7576c4a793e3d39335e1cfd21099228ff5bf2302f60"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpElectroMag/CrpElectroMag|data:market/platinum",
+      "from": "92232b83ea0d43ba8e4cd10a70e0214b1312e6c6ce40d7c9fc0f35cf2d8b38c7",
+      "to": "3206ee2ef9627793b183ed3f5f5f573a5cff6f573590661ea9cd3feb901157c8"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher|data:market/platinum",
+      "from": "bbb8bd0b6c9ffdb2021ad838ab1d60b0113f59e1eac44034f7eadc2f02cc4a12",
+      "to": "8b9371569109d0d935e6ede8ecfa431034caa5594ecd2bc768ed9e17fa6d35bb"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpSentAmalgPistol/CrpSentAmalgPistol|data:market/platinum",
+      "from": "be890c9237eb6d33ac48813caea7c09b14ddd4bb560f1a5af8b256b04b99851f",
+      "to": "ccc642369d08405374dc886aaf8dce1dd280d61b81456339c66df469c9c5e0fe"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpSentExperimentPistol/CrpSentExperimentPistol|data:market/platinum",
+      "from": "9ebc2ad3896d0b4d66da0e2aaf87d381b6b0667e32384c26673c0c0d7f017dc2",
+      "to": "3346b58f83a77f10f3c519432e7dd32efaf7d19b05a0356b9f3f72a1701a7c48"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpSonificBlastor/CrpBlastorWeapon|data:market/platinum",
+      "from": "f2585001cad1950fbd29e6a7cf3c51e2dde9375cb95924130ea6c6129da9b13b",
+      "to": "5555591af3da202d31961ba6036274b0a2de3db2fae5457ec079d2f1f63f6491"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/SniperPistol/CrpScopeGun|data:market/platinum",
+      "from": "7629c7e8a80df873ba0df366ef85ef706dc9e5da48d18f751de35921479f0108",
+      "to": "d961df5fdb6dc026fcf39eb3349aaa2c6341fa3317555e9b0c0f2fa768f0dc41"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrineerAkimboPistol|data:market/platinum",
+      "from": "f86286b537bbf9a476bb8b2359c5115304e71cb278cfb000e383a2fd99706296",
+      "to": "5c954f1ab6cff3ca0769d7ae7aa1f252c6cf889e6f83f93a0c3d35fd29cd725b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrineerLightPistol|data:market/platinum",
+      "from": "96d74301245c28e244e9ca8580a366fd86ef2ae82025d7b691ccfa4b2c3016d6",
+      "to": "4c9b38f4a8ac22e9830bec4eb3c63ebd5f4ffc363c9dd1cb5a04457a0bbeb4a1"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrnHeavyPistol|data:market/platinum",
+      "from": "fba75e4639dcc340d730b1b786040dd13d5fcaf278ddaf1e95ec2e7d406eb65e",
+      "to": "36b094485346525e416980de734fe6cb2d26750d88f11c093b30b95efa31bed6"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/BurstRifle/GrnBurstRifle|data:market/platinum",
+      "from": "03c9972da0b94762fcd720d442ceb92b76d97711cadb50eed5f43ee941e957dc",
+      "to": "73fa22ce04e47a052c5246e518c3203bc1de34d519def6dec10d3f91ce509ca2"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/GrnAssaultRifle|data:market/platinum",
+      "from": "33dbe2094bc8e50da613be134d8b1e9c377386800f34c0db20695c64c0231f41",
+      "to": "7458920e4c903343284926a320fbc929ac4c40951420d120ee6bb6666eba8bff"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/TwinGrakatas|data:market/platinum",
+      "from": "e2448e3f74f57fd4733cea61482947328b06022711f3d957968757881080e349",
+      "to": "24ff51d3954975811d128f282831a3985399444a82bb2ea0e6f579a80c2c6bde"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerFlakCannon/FlakCannon|data:market/platinum",
+      "from": "5f7dfc73b423423756e21c128a6c39136c9092f89df3463b0df476ec1f9e2a9a",
+      "to": "821f3173548579f82f5a6d2bcf8b790c33d320e5c7e8cfc463c239965cddc3a7"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerLeverActionRifle/GLARifle|data:market/platinum",
+      "from": "17b129102416235b8c6fbc2b6d571cef339e66ecc20adcdde16dff2e86b1c189",
+      "to": "ae2f79a4a4647e06fbee265dd3a49dbf3d68133611c0bb06c7cc6503a27f6207"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerM16Homage/GrineerM16Rifle|data:market/platinum",
+      "from": "6e0f4d6f9c62f9ca57938f19c603c4e94af98ba295f2d8b83f35c2252012f5c0",
+      "to": "cda7fa60b04a0eb4f715eff845355069ed22f21c8440dc4ba0a8bd036d43dbbe"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerSawbladeGun/SawBladeGun|data:market/platinum",
+      "from": "efb4112d7a17ee931ad29c9e3fa78f7168ff67f99b93536af2f19315ecfdff54",
+      "to": "f5abc2a16bc6f44844ad555808fc4db6964cbf14950e28a239de1d9e3e2b7427"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerSniperRifle/GrnSniperRifle|data:market/platinum",
+      "from": "6cca37604973fcbc44cdf3c92465934f41ad77143ab59e8031b7c07c617ca089",
+      "to": "f72da41cef399d5dfe76ad706c7a9d8b8d1c340c5840ebf792293e228566a014"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnCannon/GrnCannonWeapon|data:market/platinum",
+      "from": "3afe5b385519c92d92a8a28865015ae846b79f4375e362828fdceaf47e87a9d2",
+      "to": "8534e8b445b4d6dc93ca13cc1b95b0ee74513362759289e80790ee48da4cae41"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnFlameSpear/GrnFlameSpear|data:market/platinum",
+      "from": "1c2ab711c3b8ae07a3a26986a2ed5e500a32409f095de48cf929dcb687efc086",
+      "to": "12f9ec58db8fa7b54f7f44f5a99238ebc045f5056ea04f34297ed28395fcd3e8"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnFourBarrelRifle/GrnFourBarrelRifleWeapon|data:market/platinum",
+      "from": "42cb6690a424bcb5a05c9c598f7f49cc21f24d6843635e0bf36b1e1c0c5a9a36",
+      "to": "cac56edcc46d2ab454069786fabccafc64f8d45aadf14f6eb0081efbfc18c726"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnGorgSniperRifle/GrnGorgSniperRifle|data:market/platinum",
+      "from": "f284854f588983735bcd9a9dfa0c6946390c5e0fdb136dba12f907ffd9e5e5ec",
+      "to": "cae050b56a0aa2b62fe99d1c3221ef8c20b1b34e580af3faa166a9d6dd7218bf"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnGrenadeLauncher/GrnGrenadeLauncher|data:market/platinum",
+      "from": "c8cb48cbf9df37e2bfc95c1133662ba91e3e1b048cf8d7f00bd13b0c5cff53c4",
+      "to": "445c1ab6c0f2f91e2d421e58421fa5442de71926aae6a77a8b4d4a03a817b48b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnHarpoonGun/GrnHarpoonGun|data:market/platinum",
+      "from": "52ba5527c949d22c9b3b56ced7a7fb2ebdfa8660bbc93876ca2afd50dea8065e",
+      "to": "89fb0243f9b661f5b36ea483ca3c8df0250ae75010be1ef216eed7528d43f1a1"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnSpark/GrnSparkRifle|data:market/platinum",
+      "from": "6b7db8204b61fb07c93a0416e535985daf7e51d004c2f3fce994590efca52b8e",
+      "to": "0029205f7d7f7ab6f349139c5a2dee13f4a410654d50c0da28c19f3d83d12056"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/LaserAimRifle/LaserAimRifle|data:market/platinum",
+      "from": "b66b3af7fa40dc9977e6c214a5fe90216f7c69cc28b86733f861e3a99a8e75e5",
+      "to": "db18ea959b63cd6f16fc890bd4032adb2800ace766e729c10affdc8c6f1296cc"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerClaws/GrnClaws|data:market/platinum",
+      "from": "30b594c35c4d69415c1223e6d76075002dc23a22bfaea58b25e336d8c376edf8",
+      "to": "50c7e4f7820a5a5cb83fa04dee99634a9352ca18fc0449a02bed161ca75776ea"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerHalberd/GrnHalberd|data:market/platinum",
+      "from": "d33b035a28ad1ce8ba891441f623f8ef289cbeadd8adfc6c43f3733273859563",
+      "to": "82ca7081cbc22effedfbbdc5e1063f344a12b90afc2e23add8fc1db857c62c39"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerJetPoweredPolearm/GrineerJetPolearm|data:market/platinum",
+      "from": "b21ea7189568a5e839823e478c3ee7baab5f8436dfc648c1979cee4cab5aa800",
+      "to": "fac72bbaea0869ab8a0394573ec1ecc151dec75181c9a8a88da105fb5852645e"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/DualCleaverWeapon|data:market/platinum",
+      "from": "ece3667a166e95ea8c8225d58dcc0aa85e45e31aa2f16b9af7fce3b5b61223e1",
+      "to": "8538ff4bbe2b90ee88d5c4bfa4517b9774d84dbe85f89e1631a3b5b5d1cad164"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerTylAxeAndBoar/RegorAxeShield|data:market/platinum",
+      "from": "8b04e71745315cc46768175e174fb8d6425a6019412dc7774ce23e2fcefc5a0b",
+      "to": "a66089753644c0babac403555ee6f3a2779bcbdefbe7c183c8db7bda103b7d13"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerWhip/GrineerWhip|data:market/platinum",
+      "from": "9b2ecf6556878c547922c905a49224596d0265821534203f51481fe95a194a52",
+      "to": "a1dca6b03a43104944c0bedae740b863584e1b701b5b14b5840ac55ade45d42a"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang|data:market/platinum",
+      "from": "b66764c7fc50e36f4f8a40ac8ba64f79564fc6f8615eebd84509cb6807d7cdea",
+      "to": "a61473fedb738d51dd83798130405c57c7b6dc932e446c4180933a91bfa4d074"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnDualFireAxe/GrnDualFireAxe|data:market/platinum",
+      "from": "646fc42bd3f7c47974dc978149bea5c305659506780e1d809fb8d264fede68bb",
+      "to": "7eb26c472c2f20e857b933e026056f9f8ae43de191e181ec64b837a7956175e7"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/GrnEgyptSwdWeapon|data:market/platinum",
+      "from": "ff4dc7ccbb943a5b2b89691e0d1070a78c7e96ccc4f728ba5ace6a26b016fc54",
+      "to": "0f126bb95d19d2f9d00a1282406f3a6de98526610670ef0fea46eda3620ff81d"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnGhoulSaw/GrnGhoulSawPlayer|data:market/platinum",
+      "from": "eec2bcf09b313ba80374c074d4bc52c5bdb040a6a5df40e4b8a8c81cece7a1d1",
+      "to": "2b5d13360bd71aeb4992c2e4cda63b6abf5bce816555093244d7de43b8911a1b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnKusarigama/GrnKusarigamaWeapon|data:market/platinum",
+      "from": "b6756db20bcc215f35a755a35306ac54496f13c00c20524868f2eafbd782f8ab",
+      "to": "670dbc0264521a2b99162db026ff077f7c277f9157d558d6d0806965b8536b4f"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnSharbola/GrnSharbolaWeapon|data:market/platinum",
+      "from": "bcdc09a95262431b14befaa22ea64350d6c6e9b56213a73bc7b59aece21d661e",
+      "to": "0b4b3e3c9413ad341fbef65d01f0a1f7732f6b8200b641f0e63837886d0afc04"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnSparring/GrnSpiderSparring/GrnSpiderSparring|data:market/platinum",
+      "from": "7aa2d0ca427a224304a1cd59a8bb0f2592e2f750e4836ee4b1b3d571c0aa3347",
+      "to": "5daca92f0f5f2379c81c94d63393f4ea1fa9ec0786ffad792b3cb4df3bd1dab3"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnTrident/GrnTridentWeapon|data:market/platinum",
+      "from": "99ffeaa0bc44b7843a16591a857ceb89ca545cce1b69df293ddd67ae1c71e251",
+      "to": "ce79b3df23db279374f253f75d29efc4432e97462f31ad9f73d5513f7753d093"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun|data:market/platinum",
+      "from": "841062d114c9551537e05dae08f1f5b948228a5da7e9e7813f33d89bf9873b04",
+      "to": "61ea2419ab7cb55f87a944d77dcd6754da8cd340f4d3550a921c5c4a15342c5e"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrineerLeverActionPistol/GLAPistol|data:market/platinum",
+      "from": "f8f52d1f0f0eff19246ec9fc60cfc900e44df071bad305c8ec4dd070483c352c",
+      "to": "b5169237207ff936a6f0258ca8e6e7ef5f3b5775940912f24511bf1080929dbd"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrineerMicrowavegun/GrnMicrowavePistol|data:market/platinum",
+      "from": "bf2b112c832826ae905ad1842d621b28edf19e6b5545d970ff6276b8f439314e",
+      "to": "3572aee1300eec0a9af3be7aa46a70dc9dbfee6005400f6bd24a08a8c2bc696b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnAmphisPistol/GrnAmphisPistol|data:market/platinum",
+      "from": "21ec4de14e524c20822bfdacb591e55966474713e2d9a3e0648452940b3cdd59",
+      "to": "3f167f0ae09118ee426b920433107d0447dfe8c521c4e72c093f8d89304bb40d"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnDWUniques/GrnTwinKohmaks|data:market/platinum",
+      "from": "3d252fc8e537aac41af66e5d856645e2eedc59203c39d724d00f1db38220243a",
+      "to": "456dbc53b64e947e3746faad9a54c691f0127ada40d27651a570b79d4fbe298b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnKohmPistol/GrnKohmPistol|data:market/platinum",
+      "from": "25e8f050f6215f4942b36ded0e5383384cfb3f6bfa509763b1a997dff9fd4961",
+      "to": "75b0c6b3228753d5c0721d848ed0e1323068920c86298f83bd9e1b0b9490b2fa"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnQueenGuardDualPistol/GrnQueenGuardDualPistols|data:market/platinum",
+      "from": "931e89fb6c6af0e669242eb60596773e7e59447df0878735e32f7e750c244675",
+      "to": "e9632a7abe2fc62f4e0bd6f973090547b9961d6c9c41afe43da131353fb311ad"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnTorpedoPistol/GrnTorpedoPistol|data:market/platinum",
+      "from": "ddc4572adb7b2403f13b17d62741255eaca01bcb1ebc86d2182ed92233c4ab8f",
+      "to": "8857b7a92c3017bba88399a5defffddb4db868edaf9f742cab49f2cd9e14c6e0"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnUzi/GrnUziWeapon|data:market/platinum",
+      "from": "3d58a427f48ad8411e7939cf364160bca94d63963aa86b2b7af05df580343d3a",
+      "to": "128450e9ea422ff9972f7a6b421d0f7b091b0f6ca2b798100072ed1ef6fdb479"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun|data:market/platinum",
+      "from": "29179108ae94a3751a3bc5b81ad21bc0ef7757073b2bc290ac6a603fd190e117",
+      "to": "b9f7a17f22c47371d7595296b31771cb7656ce8384cd55669b3c74efbcd89101"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/ThrowingWeapons/GrnVorStickyBomb/GrnVorStickyBomb|data:market/platinum",
+      "from": "6a008e3a6f486997dffbe0384be9cda6992aee25d9716fae8e1bcdc21401fa63",
+      "to": "eab164cb945d8d8dbd2ceee63e2d6bf4b303034a19ef6bffb00c9208ddef646c"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Bow/InfCernosBow/InfCernos|data:market/platinum",
+      "from": "f39fa7dbf9f4ac35b41fe4b8c70ec0967598c6ada7ad5bce7debeb53eb08d38e",
+      "to": "c9449c5c2bdb93d7581818175e2a76ca134c2409e644ca42a99429b421617109"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/LongGuns/InfArmCannon/InfArmCannon|data:market/platinum",
+      "from": "845cb5f6e72001bad710ee943c7736734b52de61fceb70715a10e917c2e19c01",
+      "to": "48d7f13d46c243d9030bcec037d684b9c827fddfbdcac321d4d8752dea92ebfa"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/LongGuns/InfCrpShockSwarm/InfCrpShockSwarmRifle|data:market/platinum",
+      "from": "8d0797d82d3bea5325726df48bfdaa3a3d2c1bc5b88df2c84804f99e57658195",
+      "to": "9ccafa8e9439bfa5a477a85c9434f750a914dc8b1e9f07c119adbc2828c0c458"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/LongGuns/InfWFAccompanyingPri/InfestedBurstRifle|data:market/platinum",
+      "from": "6bafe713ccb19cf660eafe9f0732af4f3c24677cae7c736715332f19f56865b5",
+      "to": "2afd560fe4419106995fc507998bd5c7479c541ec2a32eebc593d1a7127b6d20"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/LongGuns/QuantaFullyInfested/InfQuantaRifle|data:market/platinum",
+      "from": "3fa3f42cae4762aca14fff405e4802beabcc9dd59a36ed66af95ab7532654b6a",
+      "to": "ec7335b320ba3a20fb4d8860396f082ba90862f7946999cf8516335f85cc54b9"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/LongGuns/Tentacluster/InfestedShotgun|data:market/platinum",
+      "from": "42a2dc698e4cf597484a77c3e6d895f1e3af5464cea8bcbfc4bea400a8c26e3b",
+      "to": "1ae2e9ac7500747b238f0b3844358907be7eb70e41a33f5dedfbf7b68468e1f7"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/Glaives/PunctureGlaive/PunctureGlaiveWeapon|data:market/platinum",
+      "from": "3f3a10984fc65820b2a30bf6484dae8ff87f029f8dd9dc9a6da016ee8fed9915",
+      "to": "49122bda54de14d543f31a45c38f72c93c6a4ee57d277c0b320ab4f5e6cef65b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/InfEmbolistScythe/InfestedScythe|data:market/platinum",
+      "from": "9b05c80ca67c22d83e08c2cac8e26dac9f3f928b3a1c84f9bd538be2fc01cfd0",
+      "to": "e7cd93027cd8d17df7d0ce0de833f16dcd326b3e71d53d8a6a678e9c3b43f356"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/InfTransformClaw/InfTransformClawsWeapon|data:market/platinum",
+      "from": "5221ddfddb8f4e9087e22bf2888a4780442535669a3cf7b833fead21b8bff2eb",
+      "to": "edf0229a920e9774c2ea143447d3131488a356ae4f0b7709077858c701cd37e4"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/InfWFAccompanyingSparring/InfestedKogake|data:market/platinum",
+      "from": "7aad5234b9df425b86ae3d7e527a8aa92f035fdc7baf7c0bbb0bd7be303c0840",
+      "to": "d173986e8aac9e2b14a3e6f4ccf297d4f9ed43afd7772d44581eee33aa7774ee"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/Nunchaku/InfNunchuck/InfNunchuck|data:market/platinum",
+      "from": "7e9c1a85b7c741f43a34369f4310a3501cd4fb76309c8025673ba1b68e8b6b08",
+      "to": "925e97076f320e80569d27b980094761bc5cb421de4f86539040ef22fe9c814f"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/Staff/InfStaff/InfStaff|data:market/platinum",
+      "from": "9a518823926700562f45fe0d930fd3ef4cbae0d1cf9d6afa5905da9d462a0d2e",
+      "to": "abffeddb57eb5c77c386a80d3c4288dc8f42803e45da96a8831f6d5c849d3f46"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/Swords/Mios/Mios|data:market/platinum",
+      "from": "faad7eaf100aae1868b1c9fe5cc8680fe9245bba696051d613e14af8cb65f97a",
+      "to": "633ef82b032914030f70fe57c67323bd60da39b422a7891304ee88b744621106"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/Swords/Mire/MireSword|data:market/platinum",
+      "from": "fa8d523a10cf94c813d364027d16cde775c685cb776164d270986227050c2564",
+      "to": "9529087063c93c8c211a566471fd253fa835ad9305ffa6a9a0ef4c0752fe28f6"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/TipedoStaff/InfTipedoStaff|data:market/platinum",
+      "from": "2d48394e0d50c7a2779e696c2795809025a91bba2a9039d2f408cbea0352205c",
+      "to": "21f2640bf9b58156a77697b943885f884a1637026654559957958b961957167f"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Pistols/InfBeamPistol/InfBeamPistol|data:market/platinum",
+      "from": "6719eb4e051db90fbe958e23485d06445d277271bb87f954b49e61071b4ec688",
+      "to": "613e21eaa254b3f21d8f4368be0dcbf642253af2e38939569826a4e82b4b6fda"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Pistols/InfestedDartPistol/InfestedDartPistol|data:market/platinum",
+      "from": "61c630b01a2fb4811bc70f5616c890dd66ffebe07269a01cdba4317b39993ac6",
+      "to": "f2e6593d4842e99ecfd8371db5ba7ec7951ecd3da1a52f3fc306dedfcd1e74e2"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars|data:market/platinum",
+      "from": "54043134e9d0246c0e3b994504137698bd3b20884a3f13a388b4eba9b5838b6f",
+      "to": "597a1dc9b66b32e7492e25aa8fa3bef50c9d85426990f194653697b18535e199"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Pistols/InfUzi/InfUziWeapon|data:market/platinum",
+      "from": "b3c0af9f280a0b0fc1158bb63191ddd5d61d9b807166126ef826e964a035a75d",
+      "to": "0f2e06de3cbd0e95a52bb0d819d16fcfb64909241b2394535f5389d2c4b990e2"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Pistols/InfVomitGun/InfVomitGunWep|data:market/platinum",
+      "from": "2f4601a1adaea08b0aecfe64c4112d4576adee6bd221e9a2cf29fcfd24338320",
+      "to": "d71bf8fd1f54167b4a401717923381ded5ef427808331456078be18852e2f9d7"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Lasria/LasGooAK/LasGooAKPlayerWeapon|data:market/platinum",
+      "from": "db858d1ea6517d815309c5d8d2a8f457ae64903fc90f94d51c021ea6dd943a5a",
+      "to": "bf1e2e77c179183867559fbc054f1c92c6b17fc2967565b4da1eb23ca72dfe28"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Lasria/LasGooPistol/LasGooPistolPlayerWeapon|data:market/platinum",
+      "from": "936fac0aad7fe4909212689dbabe4f1124adce074984a4159f5088716147b601",
+      "to": "e8bb08efacf763ceca88796d75c619e49cba041f07a0b04417277491c731a690"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Lasria/LasGooSickle/LasGooSicklePlayerWeapon|data:market/platinum",
+      "from": "5236c4d700cfc44fe6b0c32711653d8e505928e32c8a39d8f03b1596b2af970d",
+      "to": "8c5c965e606eb02e727af0dcc8b06dfed35d21251988c521f8f9050201f4d8c3"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Lasria/LasGrenadeLauncher/LasrianNoxPlayerWeapon|data:market/platinum",
+      "from": "d404d1f33d0e310ff7e7d73f841c42f743cf019c18c6a33838fd6276065d5a8f",
+      "to": "8c5bca238f6d5712e0289445a24082949c9d8ad0453bd388336ee9c372992fdd"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Lasria/LasSilencedPistol/LasSilencedPistolWeapon|data:market/platinum",
+      "from": "f5a69be80f09ea717d9e10c14a9d016edbfd90afd4ccf808bd372b92fe415236",
+      "to": "98a6b5153263a641e465ef645a28a3b960673501b650523ff0b299d7fb92af1d"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon|data:market/platinum",
+      "from": "20b0b253fae19bb4d16f876a9fc06deec453be1c180796c240c17c33a6a57391",
+      "to": "b3d4101e20739f4e5a4e7eedc5b300ebc82abb2226b45cc1618d7654eeb9772d"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray|data:market/platinum",
+      "from": "903d8c1e88fa0d1ed3f0f47152ff287b99342a1996631b9c44a57a144a3e6833",
+      "to": "1b35ffcd85fa5e66df8204653a73fc17987aaee46bc2bb37a974d0bb12e41407"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboAutoPistols|data:market/platinum",
+      "from": "6df03ae578b00928caf4733643dcaeba895c5a8057c6ede6052ffdbae8bf45cd",
+      "to": "ac0acd22953625ca354898b4ab7dc8f8a19a2dd1f504f84f99b27f052d4d41a1"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboBolto|data:market/platinum",
+      "from": "1380fa5ea1997a1ca7d3024f4cd0bc7548f8203c3a5c50a6361a519ddb09c253",
+      "to": "d979b288c5545d0bc5c5c47aa6f4250bd535bf37c758137258501ec504f3926c"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboShotGun|data:market/platinum",
+      "from": "8793c5adfbd83dc558185a5391e3c979b87ed235446861260008882a2487a1dd",
+      "to": "426cd2b31cea62da92aa9e083a65cf79e47e4981894d7bd16ce4e4cb5c8dbf54"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboViperPistols|data:market/platinum",
+      "from": "ecd01ab7346840350bd093c2c3c7d83b5179a4cb65ba24448472ce473767430a",
+      "to": "964cc5d14d0727d4ae4448a92cbe7d822fb79797dbd72aca1bbf7b58345c44ac"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/AkLexPistols|data:market/platinum",
+      "from": "21c232c65b8f70fd623efc3117cd93ccb91a61db4d446492ced67440be32afdb",
+      "to": "7fef68d2963d8bfcc19f7b14d1762028725d85c7a25f96407598e4cbb7d77ca7"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/DualMagnus|data:market/platinum",
+      "from": "7282d3879fb0e8c1e4a37498f15bc51927bd61f80bbbf46454e5b683231f2bc3",
+      "to": "afcb0f11298a114837522b20c4a1588f8058d9f4dd957cfe8e5e466f13d57c60"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/DualVastos|data:market/platinum",
+      "from": "f517cf177b5537f4260fb29bc30d46159157780f90ac006506030c8b202180fc",
+      "to": "58c4ae5c87c084c08bb69861fb0d47e9ad89824d70e4c86d63d9ce9005de8580"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/Archaxe/ArchAxeWeapon|data:market/platinum",
+      "from": "086ec56f04fc32d3f1c76b0c53e97134607875226d09c9520165d051bc53a3f5",
+      "to": "f3bfc488c787cb85b5dc15e8e56f0201410f3b9c1f600c33327ce9d8086841ed"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchHammer/ArchHammer|data:market/platinum",
+      "from": "ac13ae22f30041ab31504a442c0ccd544a874ba594234a3ce4f99e7407d9898e",
+      "to": "4d6cba4b4ff4d0a92462e660c7081682b7ff0ba983e7d901b2492882791e8ced"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchScythe/ArchScythe|data:market/platinum",
+      "from": "1dbaafc7fa5b3333a167481874d838221c784318d2d27fca76803f6a29e93623",
+      "to": "109be494ebc08454080ae94331e50a62cd90bff770c51fb7bbcb40f457c30e71"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/Archswordandshield/ArchSwordShield|data:market/platinum",
+      "from": "80a930b5a822aacc0d2ef0cae4c8a641afdb9847a695de3d1a0ce82f92ad6fea",
+      "to": "1d81587f32831f1d72f3206484d280bd59df83f7374cf2cfe136ad99ea658ef9"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchSwordHook/ArchHookSwordWeapon|data:market/platinum",
+      "from": "150a58350c0160e06fa0f574da4e64f2d31ad0901d9be6d508cb3dd06640b1b2",
+      "to": "0c3b36b540c848eb16276c90a1c3f9c30f5290e39eb181763cdf58dce08da76a"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ExaltedArchScythe/ExaltedAWScytheWeapon|data:market/platinum",
+      "from": "af9a669b42233b444c1dcf2fff77ec9c5ff4dadadc248bf7e6f2f2eefc2a4813",
+      "to": "381038f8e5450c72611f4e9878b7ed6a47610169a5c06b10d9c3dbf00a80c807"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/GrnArchHand/GrnArchHandWeapon|data:market/platinum",
+      "from": "7a9db6fb328f0c3b132ff7dc11bf2df3f96a2c3f80dc5d2dccf134792dbc7d57",
+      "to": "81556c78502b19c3304a7e14710e7b2fa84d0299dd2d86d0d50d17ed44a6cce4"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchBurstGun/ArchBurstGun|data:market/platinum",
+      "from": "38ba96844287757fd38d9aad334aa1c4173bdaee0c98f35bce4a11244c7b12f1",
+      "to": "b1b082cb03f7ee49c8f38d660dbfaa1b6efcdd92793154227e572ed5e4f8ef3f"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchLongRifle/ArchLongRifle|data:market/platinum",
+      "from": "bb156f350f044967e6afb11d1d156fc7b79314ced53a58bb241dcd2080c97863",
+      "to": "785a89ed8638056c8ff316831420848ffd7e959efadb5ad82122c0d618ebc2a3"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchwingHeavyPistols/ArchHeavyPistols|data:market/platinum",
+      "from": "b250c16a987ba0fa5ea9fa47088b30aa39417f05ef7b80d46449c7467e890beb",
+      "to": "ac80ca5aa3e151cda73cef186c4d4712a6433701f464324a403a2649f7a8cac5"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/LaunchGrenade/ArchCannon|data:market/platinum",
+      "from": "4487b765ee6621a69521e47ce35631105750a7a5ca9211d3caee2b5551ba7bc2",
+      "to": "2e213642036a175e6ce03d026690454be62f28afef2f40ec308fc4b5d01b8ed7"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/NokkoArchGun/NokkoArchGun|data:market/platinum",
+      "from": "74633a21eac01b8d0cecb7feee16935c7ab8db79f506b7eb4e47c4265bc1a04d",
+      "to": "9674881d98434ffec83dfc63a1e003ca0ae058db874b467aa042a6d204e30798"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/Railgun/ArchRailgun|data:market/platinum",
+      "from": "0f6414f7d1e76f37981d0e1338286abe60cec8fcac67a0712f103c618e1e5e67",
+      "to": "5f53d8cd4d386a0d980c75a2c3658fdc407ec84973edbb04b025eb9e3c2e7e33"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/RepurposedGrineerAntiAircraftGun/ArchGRNAAGun|data:market/platinum",
+      "from": "3201da4729ecf38c4177de3c0a186955164e3943482bfd8a1c90165f497ac193",
+      "to": "7f21e78a465ada36a601784a256d4984981dd7ff939df961ec761141db005b26"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/RocketArtillery/ArchRocketCrossbow|data:market/platinum",
+      "from": "4fd7736d95d429278a2aa1555a5b181accc2971ccf130fcf4bf1233f4f4c04f0",
+      "to": "1edc45d00b5b963a4c921300038075c3e152731a713e8450e8a89d605a134615"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/TnShieldframeArchGun/TnShieldFrameArchGun|data:market/platinum",
+      "from": "da495b6f673f820db791436646dec1ac399d335e00394b3ffb4af9b569f7a19a",
+      "to": "dc3d3dd3f71cb06a7ebf99c3dba22d130f4c3c236c0dc708bf46e0255b582849"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/AntlerBow/AntlerBow|data:market/platinum",
+      "from": "c0b3ff2d1a818f4e4c2c6354eaa61dce1338f9e6e878f8dbeb0772393efb62ed",
+      "to": "51ac75ca13b37a91b2082fe6d444a7b01c95f70dc84149fd40b432da3f02cba4"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/AsymetricalBow/AsymetricalBow|data:market/platinum",
+      "from": "8f3e3eb3ba7fc28b39cb3be4091a50b4099e0422433ff95439bdbf194e270226",
+      "to": "35f2eb24d79fa33f12819382dff812625c849fb3eb89bdc23dbf7e75f3392366"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/DaxDuviriAsymetricalBow/DaxDuviriAsymmetricalLongBowPlayerWeapon|data:market/platinum",
+      "from": "cb5f093271525789a1e99c07fa88cfb26dc49023ebfdd065801005824017bb9f",
+      "to": "e331678ba5598174b29c274045894cecc88aed9cbf787c1cd27cc002935b4411"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/HuntingBow|data:market/platinum",
+      "from": "a486740b9a3e460174995d0212c1aaa00d99e54366df59f0149871332bc71e8f",
+      "to": "ab3c10a3b3c6a67afe367c37cf288b5c2cfc6603411e9a2178619b31992c0d2c"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/PrimeDerelictCernos/DerelictCernos|data:market/platinum",
+      "from": "241f16f3b864629d5b4bf0e75ece245bdd5167ef97ff07f8539b24286b8ea883",
+      "to": "6fcfc3819562ec2b7134e0b96e93be6bc543aaa320af585c8fc541c5342b4fd8"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/TnChoirBow/TnChoirBow|data:market/platinum",
+      "from": "f1b23013f8cce3f419790a0819a967ce6fe2b391ba01fdf216e1e7a44115d817",
+      "to": "b4f52497a9ba2138d9a8f7a32b9b4d7617aa56925a7007617256e1839006c87e"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun|data:market/platinum",
+      "from": "d1f73f8ffc2773c7d8156f40855dbc36454aa5beced5e4ff721f22a52da88122",
+      "to": "1d44fe606104f1360da32fc85070b4aa88555d6149c04c64f587079a9478145d"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/DrakeRifle/DrakeRifle|data:market/platinum",
+      "from": "ccf8eeba0fad0b3291b20413caad6f70829e100698fb8716bd197a883a9671bb",
+      "to": "fb0306b0e69e7eff5ffaaf921a6c6b875eca23ff024e7f0179df22aaae293df6"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/FiveShotSniper/FiveShotSniper|data:market/platinum",
+      "from": "2041913e395af5c300d5979210ae5f54fb764f939c8094abb669835afd76dab7",
+      "to": "063a1e4e05eeb9e01d626fc0dbbabf37d7e9da24ba99a2bd83576b16ea53c678"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/GarudaCrossbow/GarudaCrossbow|data:market/platinum",
+      "from": "1073bace4615ae25bdfbc74ce7c69371658754bbf075f4fdb0f667468a7c6a68",
+      "to": "4f3fefb20f083bee0151fac0c0024b4854c07782bada2538e7de9f3d4032e022"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/Gunbrella/ShrineMaidenGunbrellaWeapon|data:market/platinum",
+      "from": "df09b3beff1816e4e73e2dcfa8ce41e283ddd8fe1f6cefac4e4a697359fa0177",
+      "to": "815420ec2720d3e8806517d45e5df817d1c782007f3b23acc096a658e81960b7"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/GyreRifle/GyreRifleWeapon|data:market/platinum",
+      "from": "5f0a15bbd8f33fe3579b2bad934557345ee7e11dc4619e194d1207b705708e8e",
+      "to": "7c289699f0c9001c5de9451f11e47442b72e7693a172acd76aa33b2ceb2c4489"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/Miter/TnoMiter|data:market/platinum",
+      "from": "d9f2d6d0d2b8506e8819aebeff476758d83eb1112979dce61313ec8238c211de",
+      "to": "871e49b528ae57ac3d88c7c012cc07dd7f69f66495b85c6e3e7c82c0c17fa615"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/PaxDuviricusShotgun/PaxDuviricusShotgun|data:market/platinum",
+      "from": "b4b26e2f351cfd4bfbf145f4050eae1fdb4d7e1ee41756f30299a9332565fa0c",
+      "to": "213fed2a1916bfe43a9efd34e99609287755019435886503844e569e1a5d1ea8"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/RepeatingCrossbow/RepeatingCrossbow|data:market/platinum",
+      "from": "d42adbba74c8e76a4d54b3b0c0d8d78542c823d08d643a82d1563b00d96f3ef3",
+      "to": "8a114299be0795aa7ad9d371b307c49fcde532f33714ee49e9e51666d2f929c0"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/RevenantShotgun/RevenantShotgun|data:market/platinum",
+      "from": "92a790b9421e7b78b6ecc21dfed5e9d631b0a12ae77540570a64958cf1c80378",
+      "to": "465e334d527640dd98da715a2edb7c09e9ca2cb1b5f168fbfc06a9481a2294de"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/SapientPrimary/SapientPrimaryWeapon|data:market/platinum",
+      "from": "1ef8b7aa6b86df3b7bb6640236bf501006e08b5f036bbe73e15d4eca02e8135f",
+      "to": "2b5501cfa379de419e8b6df21a9ae64a7517c63dd719deb89a36a1fd27e5c479"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TennoTommyGun/TennoTommyGunRifle|data:market/platinum",
+      "from": "215b8ad844a2837b7d287df174dfe13c595c6b791856b225ce9be7b9da2c1631",
+      "to": "addb23de0bdd8728a3a9d854ab325067218375241266bf291cce4e65efdc7bc0"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnAlchemistShotgun/TnAlchemistShotgun|data:market/platinum",
+      "from": "8ac9195e6b580f65e22d2263ca174c3ae8a9aa9385e41570404c4bcf16d08303",
+      "to": "14285b4e0a1f7cb552143117e788b91cfc0874ff50b58097f4299733e12b73c3"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnBardRifle/TnBardRifle|data:market/platinum",
+      "from": "2e417b3a5916be6bebd1b8b1add0e0ca4bfe0a786263c88bc1d01ce34a8146ee",
+      "to": "4e76d657cde70045118798759698922b55c3d8324d3b0e1d0afa12ac921da767"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnBeltFedRifle/TnBeltFedRifleWeapon|data:market/platinum",
+      "from": "1f96f03779f8dd340ff89d556f741877ebafd3bd4a019363a55a1ceacf4e2b29",
+      "to": "e56432bba5c61046568fdef8401afbf98d42a0ed22e9fd5ecb2015f0f9ea40ca"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnGlassShotgun/TnGlassShotgunGun|data:market/platinum",
+      "from": "13e0d9f311647ab7f051e4574d7124a98d102eca2615e813df782a440a8862d6",
+      "to": "68c373dd059ca1f4628c73b51e2f89bc1536bb3eee08d3144f8f2e1637b20043"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnHeavyShotgun/TnHeavyShotgunGun|data:market/platinum",
+      "from": "0618e8f748b5a14cba2bad6564ea275e81cdeec37670df25eedec7244f04dc74",
+      "to": "070296a3cb65ff5d5ae4e5a9556708f7445b7bba9ebcb003cae35fa2442c6981"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnHopliteSpear/TnHopliteSpearGunWeapon|data:market/platinum",
+      "from": "212ee0aa865c8378ba93edc9681e604d6a2bb2750f30790ad45c81c795102174",
+      "to": "5659aa49a91adcba94384d7ea28bcf5d60b1b64503205f4abeae2702ffbfaa91"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnInkRifle/TnInkRifleWeapon|data:market/platinum",
+      "from": "2033309ef084382fa31a310038033d9e73a807e2975567b38158a3742ac65a89",
+      "to": "8d8e2a368575fb41e7a5c03db5fd27bc79d8ea27824d01fa892ccc50f0c42340"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnoLeverAction/TnoLeverActionRifle|data:market/platinum",
+      "from": "7a700676f23b6bfc71ffc37c1f458d60d9c1be738bcbd02563c8e5cd9f78eb21",
+      "to": "c67ddf6840f52a8cc8432eb0bebffe90a2535b27d59ce0de43a8755432c1fb3f"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnoLotusPodShotgun/TnoLotusPodShotgun|data:market/platinum",
+      "from": "cc4a515ef791e59b34b782c539069875c7347427ceae9373612fb72866858a95",
+      "to": "1f75b41b86c4d718fef6d8130f02802d31913b1d724482f06b028e2868a68487"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnoPrmryXbow/TnoPrmryXbowWeapon|data:market/platinum",
+      "from": "161eb58146585249c3b09ad8a6dc42115157e8b977dbe79ea11b586f763107ee",
+      "to": "4a8dfc3cc03f51b9a66b1287ea9a36a85ebaa84a95b6c42c49d3662ac3a0f27b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnPriestSpear/TnPriestSpearGun|data:market/platinum",
+      "from": "68a9f1ebf1f5453a248e85ce91686325b18163f0cf571169db93cf40469ca20d",
+      "to": "bd520036b413ef74e67920efe42c67e21d62c451889fba2302b214f2eecc2149"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnQuadSniper/TnQuadSniper|data:market/platinum",
+      "from": "9edc1696b0e61c271cc5f6394bfb5748bce244cfa55565453884d71c11ed9661",
+      "to": "24df01ad2e6a94718d43012866edb2dadb0ced8fcd43ecf51cc145b7681635be"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnRailjackRifle/RailjackRifleGun|data:market/platinum",
+      "from": "b2fc1e8eb27eb438cc4a41f2074931a011390a1982fa01634a24ba6c39dcb11e",
+      "to": "f42a2f85af8bbe2634dcf904a6afba9bdcdcd5792ec00d364f3fd06e04803675"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnRevolverRifle/TnRevolverRifleGun|data:market/platinum",
+      "from": "ddbf93e3bd0b57d41fd58420ebf1f064e1042a752a93aa43efac5823b9464623",
+      "to": "8d60e7fc80ec5eb71ff34389ae45e3b57532806cfcc2bff641b590e83a5f3cdf"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnRifleErsatz/TnRifleErsatzWeapon|data:market/platinum",
+      "from": "dac1ec19833ef2451c3d6c8fc845263307edf992d2e7ab1bdb4eee8b52aac843",
+      "to": "0aecc9d8be734470baee0028d00359c6c40ea19e7ccf4ae7d5c12b0b295db5bc"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnSMG/TnSMGWeapon|data:market/platinum",
+      "from": "328517c01e5d358827d44596eaaff0874c342cb6411041c01902ad70ff69eb0f",
+      "to": "5bb77e2048c88f65e8e522eb4ca836a78a4ebff5d6488df692a8250d13cf1aff"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnWispRifle/TnWispRifle|data:market/platinum",
+      "from": "9593ebb8a023c7a99de4675d53c0b0c8ed91536870015719e92194ab7bb6257b",
+      "to": "590b56e81d824a1ee4bd4f2596a28c590e85f1c978f0495acd38b8cace275f83"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Axe/AxeWeapon|data:market/platinum",
+      "from": "25d31ca8c808cc9d75f3c9482a8a872a13d05bfe61eb741286ed6315e56cbada",
+      "to": "9d280e172c4b9bbe46173cf039862263889c253ff420c9c2d7cbbf78905d91fc"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Axe/DualAxeWeapon|data:market/platinum",
+      "from": "bc4e26569337bd12299cc5dd3f25e815f2abe45ea8ff6ee4c832cdba246d58c2",
+      "to": "809ea4d2b1e1d05025814713d44f8b4cd2dda00dff873b8c9322debccc3471b9"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Axe/WolfFrameAxeWeapon|data:market/platinum",
+      "from": "2a2c7ad87545d83e36b6b399f9f13b4e8fbd175c8228f293a164ff48fcce1577",
+      "to": "273e747e3990911f95151bc4b2a7321515d6508db1f6d901021f136cf25514ad"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/BrassKnuckles/BrassKnuckles|data:market/platinum",
+      "from": "8b2a018c963929e9f95fd9cc2feef3ee108c9ea0b9146438ff80308f2e8d837b",
+      "to": "ce4142d9a73e541aa5c676e1c753342dcc24bffcc73384e41081d39af8db06d8"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Claws/TennoClaws|data:market/platinum",
+      "from": "eb17e1d8bc0c6620ff483afe0fcb7525b5c6f11bb9f54ba8526ce37d156ebb63",
+      "to": "448d3315dd9cd5f16fc97ee0d7a19684342b3c622ff717b86b93b81bf8ea72f9"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Dagger/Dagger|data:market/platinum",
+      "from": "130a5997a54b245a7b1680556bbb4eb03cd9bcc0703645de7e7bb0d280faa35a",
+      "to": "ec2e6a262e6b3d223ec32f62b950d2b4428d39a3db2cc8f293d858365011bc14"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualDagger/DualDagger|data:market/platinum",
+      "from": "ec4f572efcde67c56fa016323d8b53c4067a58f5b37fc2863e34cf2d9c38cbd7",
+      "to": "238d64a18183e6c4f09b8abba490991c326bbd6012c5c40c6b547ed00918c930"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualKamas/DualKamas|data:market/platinum",
+      "from": "571fac09a6c982dcbf3b6b44e36ae6b857b6773bd635d42579bc4a5c89d2d85a",
+      "to": "8e0ce0d0cd4688a434369e06bbf4596d47e777da5ba44d3e80e48b453742c3a1"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualKamas/SingleKama|data:market/platinum",
+      "from": "0b51e1a3717a2633ef5f6ced96efbb55d070e34df6b3cfdb3a72c64a095542fe",
+      "to": "a78994480a1f4143f4ceaef1b6ea29e1788b6b9b4d04a41839692b57a193b228"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualEtherSword|data:market/platinum",
+      "from": "0afd92040b76cccded1f8d1fac855fa15202cac51014736f20c2e3d024f3e7ce",
+      "to": "a65edc1f9c3e3b864682590a960c0c72fda737a604c24bbbff6dac8242321f98"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualHeatSwords|data:market/platinum",
+      "from": "1e4054983b7d7d915315a664a669fd88b18775631e651556219d114776cb64ff",
+      "to": "6ab641272e703f3e3ffbd97514d3583631da9dd44705305e299309448e928769"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualShortSword|data:market/platinum",
+      "from": "d8ed2b3617790d27da4ce8b15c80a1ca73762da7a2c1919d8c16d8fb3f6177ef",
+      "to": "f6a7adbc375862968b380d3ab69fd994bf6626318b1c35aa203a78107886489a"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Fist/Fist|data:market/platinum",
+      "from": "17826d340c3d5a9d0e74b713c239345529c4862f30ad421d3b403765bc494bcb",
+      "to": "9267c6fb3ff9e5cd73a97fb5e4596e37ac96c7b625e4baee29cfc54e8f8e2426"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Gauntlet/BrawlerKnuckles/BrawlerKnuckles|data:market/platinum",
+      "from": "b578f5c643b935efbc766b6ca590375f130943111b5e8e490bfc683d35d69c9b",
+      "to": "b924bf9da09bfa4c4f9ebcc0530a4a553b4230cfd94aa107ddc64894832f471b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Gauntlet/Gauntlet|data:market/platinum",
+      "from": "970b2ce53352b53ec9733286edafb916114a22e28249c44e129ad4f2b7c379a5",
+      "to": "e44064da2d6094f90a1cd702d1eaf20c99275d24133338ce53e7c195e5ad0618"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon|data:market/platinum",
+      "from": "35755477edda44950e031b8de9859dcfdfee6d9d99fbd6e2049dfb15048fb300",
+      "to": "7968760bdfe080840045abda0fc9e3a2f1c6c57219c217119acee6e576196082"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon|data:market/platinum",
+      "from": "8a313df02b6bc79006c6efc24e228e7990b61ce2e78038fed367e235faf21847",
+      "to": "658f18e1ef626114376aecd4b8bcb03590ead496a2ef46e2d04963711c0e2c3e"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/GreatSword/GreatSword|data:market/platinum",
+      "from": "a9450346da0823d7a44a3730230acac9bce3d06b2782575cfde52fb3e0a463a9",
+      "to": "2cf11cb9326811df98a7b2366e0610217a326957a4bb4927f57e3f2662b8358e"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Gunblade/GunbladeAutomatic/TnoGunbladeAutomatic|data:market/platinum",
+      "from": "4233b53d071a88261ae66d48066b60c60da0c4e50d6f82e3bc2af1bb2b2236d4",
+      "to": "b5d4bfb667d091dd2ee83a5605c7372e9e3111002c4d44afa0555757c5fc9cf8"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Gunblade/TnoGunblade|data:market/platinum",
+      "from": "fc6bbf11a833e363705d0aa1778f7a4c5b5fb0d51c3832989d1f33f259b2de78",
+      "to": "e0bc62b6cd96eb1737967ad5c75c6411a3d04b5b36fc189533caf04f0d527b20"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Hammer/DaxDuviriHammer/DaxDuviriHammerWeapon|data:market/platinum",
+      "from": "97a233fd3d87d64ee81e9cf819e7e89c170401cb29f1811022fdfa49cac754e9",
+      "to": "e0800d27b53f89f75f3b6712927e5422620f4b291aa661ca42bf6fe8691e3de0"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Hammer/GlassHammer/GlassHammer|data:market/platinum",
+      "from": "785ae5b2f813cd1f57d515baeceb3d2567db74eea0f25688d2ec17f0d3d05ecb",
+      "to": "d5880f17097d99cb903821c117a8c4532675e5e459ad69fcc1778e2b3133e5a7"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon|data:market/platinum",
+      "from": "4c601e5cb3f4933e02db3b0e91433eeb0a163c9cef3dd51000a3505d628845cb",
+      "to": "e5a4d76b68c1a44434630f412ea740761e8cf0df6efc38af5feb4d86f57c9582"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Hammer/IceHammer/IceHammer|data:market/platinum",
+      "from": "ed16dd51c1b854e51250e8c44a721d3cb3d73169c892e4dfbb4382ce10dc6e7c",
+      "to": "dd7f6793d702d3ea504ee682cd9116d45494277af6da75afcbb8bb26e165c9be"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/HeavyScythe/DuviriScythe/DuviriHeavyScytheWeapon|data:market/platinum",
+      "from": "1a2e06e653558e048b018a385cb813182d94792393e73afae19234b8d36f9aa2",
+      "to": "ef8e75c694663f71361e6c056a89f883f9242f46dc03ef479577456e45432632"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/LongSword/EtherSword|data:market/platinum",
+      "from": "0d474548168eec0d258007ae0f030e29365c5bf86e3510be2895ec2e78d62df9",
+      "to": "3bf5473b0e50f7e470884a25ed18acfd8d5ef5b9cdb9b792d05350e40ccc1247"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/LongSword/LongSword|data:market/platinum",
+      "from": "9e1754a01a1d63a838fd384c6700c2314e9ae62d55c5b2a7afe25539c5990b1e",
+      "to": "d3f5d7e1a73f26a1266e9d36ca2141dd94702ad029860757b91122f45c82bdf3"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Maces/PaladinMace/PaladinMaceWeapon|data:market/platinum",
+      "from": "92b10a4b6a7b0cacc8a1949a0f64d82954d3ceb1446b8ec995bd9733bcc7f481",
+      "to": "4546d07d1a7a66c571918de14a6947785a1ac95d7cc288d2177bba84ef304898"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Nunchaku/Nunchaku/Nunchaku|data:market/platinum",
+      "from": "62cd18cd8921e3cc8e7a0812becc8a8765125e2dc06f8e0dc303f141bfa12000",
+      "to": "dbc4b263ae9eedc7881cb8d1c9c349edda2261434d6846e874c0e1dcc4c5de86"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Nunchaku/TnoNunchaku/TnoNunchaku|data:market/platinum",
+      "from": "d0b6c4ebafabedc389f2bc6eb829bbe8fe8a1e77a0ded22c480332b1db95f48a",
+      "to": "f901d696924215cb845884519bc9dde6abe5bea86e2da190d9ec9b9a29e55a83"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/PersianMachete/DjinnMachete|data:market/platinum",
+      "from": "69ee4661a800ed38071adfe4082019b9cc5019b99a27e843110b577ba9dfca59",
+      "to": "aba1cf578e06fa4a3caf819becb7ea9c6755951a20f3425f3356485c1d37b7c3"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/DaxDuviriPolearm/DaxDuviriPolearmWeapon|data:market/platinum",
+      "from": "d0a2b472ae2975ea4641b51b8fb1bdae1cc70fbcf79af401fa3cb20bdb89287f",
+      "to": "12dd5c2e1cee25d995b576771a07777ac50164a981dc4e1ce0cdfd28c746070c"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/FlowerPowerPolearm/FlowerPowerPolearmWep|data:market/platinum",
+      "from": "87226bb07f32f1715b17b71f4051b5aaf561b28614284853d714a87bbd6eff3c",
+      "to": "7eabf707c88a4e1271937efdacd148636430d834d53511a9f96f68f63c020da6"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/Naginata/ShrineMaidenNaginataWeapon|data:market/platinum",
+      "from": "3f1a529756a9f7095a0e89d3e0c3c894f47381f133cd52b9ff1e6eea42b6242b",
+      "to": "e2d91d27a20626c10e833ee900a21e000f3824106499ac4e69570c92d32a0152"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/PolearmWeapon|data:market/platinum",
+      "from": "31f212994e6483247b5e859ca12d0ef9f28de72065651de137b983d8b54afee9",
+      "to": "930da35ab791879a23af781cd04c920078954ab6e28af91114b0a543bfca13d8"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/TnGuandaoPolearm/TnGuandaoPolearmWeapon|data:market/platinum",
+      "from": "10a6a42bb7c4b9de7fef698ac3f3a1785eb38bb5b6a864fcd9c4594bf47b92ea",
+      "to": "1cb37b72282da70aa34ba8bc8a9ead07f99eace99cf5349cde70ee802286332a"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/TnHalberdPolearm/TnHalberdPolearmWeapon|data:market/platinum",
+      "from": "9aa766ae6d5d855a75e4b876f75f4ca73418c1fc49ab4aadda3321ef1a3009bf",
+      "to": "53531a3acd7e5f2fac93fc2a1526b4e33933a5d37b8867c10c6b0893d7af8062"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Scythe/EtherScytheWeapon|data:market/platinum",
+      "from": "216f8184081eebd199d11aeaa5d3e64e7e39c12da0926396f15b7f9f1e155e12",
+      "to": "6ae8ea2010a617767047490e8f22da50890cd6c93067680e15ec30b04e706695"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Scythe/ParisScythe/ParisScythe|data:market/platinum",
+      "from": "2e0e400e56689bee6df7a0d05dd481a99eb1bdb1cc81d4233681474c91a63555",
+      "to": "78dbe54aa93b85f4317c6e10503f4a1de77a9aa85f33848c738bec7cc575404a"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Scythe/TnChoirScythe/TnChoirScythe|data:market/platinum",
+      "from": "cfe2176ab54659c5a604b4831deecf783b4f8a126cfb979dbdfdd4bf094aaa35",
+      "to": "15e96caf20dc7728d1b7d20a4a3f4cf2fab72780156f3aed86270a8241699acf"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Soma/SomaDualKamas|data:market/platinum",
+      "from": "dfd0fcd21a7f11fc2af5f121c72e4ce08ea858b483b24eba74d1f9b80aaebbf8",
+      "to": "9d936b5d1fd732c537d9dec01c334fe00ca556d33acfe2fb41525b8e24201046"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Staff/GrnStaff|data:market/platinum",
+      "from": "57c30104c0f3859add904c67562a75bf2898254ab5c6b63207ff511fa21b19b7",
+      "to": "99f3d9a5bb02a7f971d05c00e94cbd586cf8f83edf3f013be9372c1628790841"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Staff/MonkSpade/TnoMonkStaff|data:market/platinum",
+      "from": "2e11faff02fe88daada8700922f27567c1399c353b7b039556b0611493b4da94",
+      "to": "03fcd1d0ce5727a81fcfa223b818942939a427c65d3374af3521d42e2106a17b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Staff/Staff|data:market/platinum",
+      "from": "c6c1668d20555f09cc183637ad68ae15483c1ba5eb60a295661a194c6cd4b97a",
+      "to": "766bd7645409661e9753762876d4eb166af5f1862013ece42d64a980544b5ce2"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/CutlassPoignardSwords|data:market/platinum",
+      "from": "3601c17455ad25a9d8f428cf3a1a60d9eb4e123068cc13c3c85a522a5ba7a773",
+      "to": "8127a6168a6c3beadd078ee222605b320c3cd4892f5946859a80b1781d87a9fe"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/TennoCutlass|data:market/platinum",
+      "from": "c35dbc000007a096991c44879d21631bb26fa0f7afbe03fa1d1f484416554eb7",
+      "to": "a51067e5875c6e2d5f23f4b3a2cbbb2bb96b8310986246c4596783b10dfd4e24"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriKatana/DaxDuviriKatanaWeapon|data:market/platinum",
+      "from": "d44a2b0dc10acd90a80f0483b8417bf3a1a9c3fed8e0f34039f35823c35b827f",
+      "to": "76bd3bd84596e2319818676bccbafaa72d8959382f8b3d0e9d04344137c5052b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriTwoHandedKatana/DaxDuviriTwoHandedKatanaWeapon|data:market/platinum",
+      "from": "24bad9652f6b44348e78cd56ea795cf8ed0863ab52ec805892ee61c2df0fd030",
+      "to": "9cf316541922ea330705b522be99b5588191712fdce3a700276b54daa31c29d2"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/GreatSword/TennoGreatSword|data:market/platinum",
+      "from": "7b7eb9531f4714dd1ab31244f4ab9b8522b40a8365cbade5c9e309e2cefd7909",
+      "to": "87bb4efbefe17e09292ecc9751e97c235e16be33674858b415c7dbde2049f5dc"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Katana|data:market/platinum",
+      "from": "3f7f6ff8dbf6f5b086a5719632e13aacdeb8d889cbb6b193866e6a69a372343c",
+      "to": "66b8b7d915c1b28ad3955cd7dd4fb9c0a178305a86f10a366863e05497c87a6b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/LowKatana|data:market/platinum",
+      "from": "3d7cdc7cc270596e66d7b2a9d2752dfda650767eb9889e143a6de7d68d8ad3ca",
+      "to": "bc455dbd7bd2b25b7b3b35dbf12013ce2dea3742813f400dd8051d9ee300458d"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/KrisDagger/KrisDagger|data:market/platinum",
+      "from": "9aeb84a36dfdb8c5fcf3c50d43da1b7d002585f86e3158d237fbd836f643886f",
+      "to": "ebf923a4ef6f730902cecd7448378d572f6042f2708c244bb2603ae1fdfd60a4"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/QuillSword/QuillDualSwords|data:market/platinum",
+      "from": "85f002650f6d4ab4c0be9d7d1ca25147f9bf5f829f370af4333cdeee7dc857d7",
+      "to": "48937ddc262bc15950c2e1e799b398dfb045bc532be011e59f517eb9a265830a"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/StalkerMios/StalkerMios|data:market/platinum",
+      "from": "8c287ad3e7948e3fa494563502276b7a4a0612a3dc10ec89668d828ee7cbe365",
+      "to": "0e687869793bc78ddf45669a774181414afa3c8741abf28300885b0aa2522b9c"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/ThreeLeaf/ThreeLeaf|data:market/platinum",
+      "from": "586b33c7c3ef37f6c8962ed4290ba25aba16009f7e051d83538dca8604b6004f",
+      "to": "c590b2d0d38e9f95bde9bc210d79f5981cddcd35cb941abb695a75f6fca4c59b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnChiselKanabo/TnChiselKanabo|data:market/platinum",
+      "from": "730ca440b254571b18186fef533f2ac990d6172dd0c50e75dd49710152249b14",
+      "to": "3584a5f6b1ea90c26bdfb73a5480c5f74e04de45adf41d52ed6f57bd2ae57593"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnDagathBladeWhip/TnDagathBladeWhip|data:market/platinum",
+      "from": "082501d8e0c69081c4c48955d72566323755be121ef584caf5407b7fc2725b75",
+      "to": "63874243e61c68800283f38cb45039035d8d13d225248fd73e48d32507853e27"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnoRapier/TnoRapier|data:market/platinum",
+      "from": "293e45e7d3681ac2b7daa419e2ed8bec75722e49c8058496a46805af44aba602",
+      "to": "3debfd10c9304c3d13e14f311e8656f2f1fe98fd7ef4a2573406e43dc1ffc16a"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnRailjackGreatKatana/TnRailJackGreatKatanaWeapon|data:market/platinum",
+      "from": "0716c930e1eab0c1c8edade8461a0c41a2434206ce7b3dd0eaca99b7997baf88",
+      "to": "6de84a7f0a56ac5c9420fd727edfd5ada7a50013dc603d05f7362c2bf46daf04"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnTwoHandedKatana/TnTwoHandedKatana|data:market/platinum",
+      "from": "84a24380c993b711b4b33f5e83a83de930bd7b59000e6ec0732f98af77013022",
+      "to": "af09d43325f9fcfc57bfd8c30b795bf1f2474189c89e8d749a177ef2fcf5b65b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/DaxDuviriMaceShieldWeapon|data:market/platinum",
+      "from": "637048a1baddaa5762697f781c78239b1a54585467cdce432bca8293bcaa3ff1",
+      "to": "3d68e83e5430e93723de13989f154f4afa2db97d83ad77f029843b5190f8ff9d"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/MeleeContestWinnerOne/TennoSwordShield|data:market/platinum",
+      "from": "584b2aa00321750bf1757f332befd847376acc5e10951331b864b3bfec28cd48",
+      "to": "89187507274137c4377b7b9dbce579142313da678fd8f8c53661e957f1acfb7c"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PacifistShieldAndSword/PacifistShieldSword|data:market/platinum",
+      "from": "3ab1f7ece8abcbdc03654170f7ea4a9946a81fdd4e4960cef11faf768e92d4c6",
+      "to": "f3df084476992d038a0ce785d845292335170125e7d71779869028bcae5c394f"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Tonfa/Boltonfa/Boltonfa|data:market/platinum",
+      "from": "7b0c49ebc2971b9a5928c8e37155daf25933d92eb7f68e445b2a21d2d05d62a2",
+      "to": "0056766d1a212226bb3f5485eb42e5f27f0a582e9150058c81606bebe739b5bd"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Tonfa/TonfaContestWinner/TennoTonfa|data:market/platinum",
+      "from": "001897929a1bfee78a3257e0b72af75d4f261922380e51e53f64401cfa6e73a7",
+      "to": "fcaaf3ed0339af77ba16ca673033e226e3abeb54db0ef7459234fd32ed57af16"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Warfan/TnBrokenFrameWarfan/TnBrokenFrameWarfanWeapon|data:market/platinum",
+      "from": "3c2f9dc4fc0be32f26caf8503394b23560a9278c5bf36fc675f458a8d0a77e02",
+      "to": "477a40b8de34666b9cefa76c223140919145d64fd57948e93ecd520a474672d2"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Warfan/WarfanWeapon|data:market/platinum",
+      "from": "af2ded3a58cea64b38d19efb1dd108ea78f4bc9587a7ed7f1a86b77bbaedcbf0",
+      "to": "c98fc609e802111be9fa16d1de54b645c838fe172aaa1cd7ba06a95e46b175f8"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistol/AutoPistol|data:market/platinum",
+      "from": "e4067a9a8c37983e45bff50e004463369f6e6da34a3a1904b24354b7adaaf03d",
+      "to": "69937c01055ce403d237d7606ff71e32390749516dd375f34178fa243e4d874b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistol/CrossBow|data:market/platinum",
+      "from": "211de5947baff72cfa6733188bde55f375d2a1d3c06b385bdf028fd6ceb615f4",
+      "to": "ad42d30c1ece1881f041f3fa1cd4a0da85fc376c61b94f04ba72b5e92152a18b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistol/HandShotGun|data:market/platinum",
+      "from": "2a4b2784df5020568ec88f6c561ab449996e629dd77e4683efc2a472ab952f80",
+      "to": "49de68a457374e9f27dfe3ffda62b1157fbc4b0c87791c214952180388f574fd"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistol/RevolverPistol|data:market/platinum",
+      "from": "cb61b824edb948cd3236b2e36c1be80afb04525e348d2145ceaa73558a562b4b",
+      "to": "a8d7d77f844c8afd1cb9d43107639352894359c18c5901736d61b03df49e3a05"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/1999EntHybridPistolWeapon/1999EntHybridPistolWeapon|data:market/platinum",
+      "from": "1f864c8cd71798415b1fb92cd274d1c2fb66fd2b315e0d127897dac802ca497c",
+      "to": "6ea132b9382eb45ae88e4f6ed5aad1abae0f5e10bc8fc4df3897e82702b45250"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow|data:market/platinum",
+      "from": "9740f6cd47136ec2d98755099272fa52dcc24306b2edc7d96f5ccd9d98dc6567",
+      "to": "c89d10a2e877730d947a913ed3ba798d78460b46ff7952fe292ce6007615d5a6"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/HarlequinGun/HarlequinPistols|data:market/platinum",
+      "from": "35f98c525771f1fed1d2b9e9c8d84c6a5ea292a820a7344bf499166ac2609050",
+      "to": "bfe3aa6e313cff137c0e9891fc5ffd0dea8ce507ca09496fa351c9d2d65ee601"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/Magnum/Magnum|data:market/platinum",
+      "from": "c34cc29d6b5525572f7a31b5e6bf33800a0eef3980711dba05c1874b09d8bf07",
+      "to": "ab6724abdff512dd509951d668412ae40afc7c7d1308daafeb6fdf27597a0b5e"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/QuillDartgun/QuillDartGunWeapon|data:market/platinum",
+      "from": "7f52e2f61b1c1a8b74d2a48418e37da63369ddadddfbb445cdd1b4c0d6c93ba3",
+      "to": "e2704beec69f12ad242ca540e04ebd0bcb4c36a88be0d000d9c60f6dfd2bfbd1"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/SapientPistol/SapientPistol|data:market/platinum",
+      "from": "7c875f153098e298734eb429dbdda3c39d30a943800bb263b54b7f65111453e6",
+      "to": "f0137e4b707059a93a0e2bd4ea5d2766f29d10d379f13ae947c406930e489576"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/SawnOffShotgun/TennoHandShotgun|data:market/platinum",
+      "from": "3d7145c703687a799f99139b925bc91b053b5119a7bd5e862860c40d61edb1a1",
+      "to": "8e229180dead71b107f0675761579f2fba5e744f01a3c880651459d01a8c5311"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/SomaSidearm/AkimboSomaPistols|data:market/platinum",
+      "from": "57485a0700c107545b841032cac1e6bc904a89218888191c951eaa9073a42b4f",
+      "to": "6cfd10e8f4a552c7d49b3fc014f8c966e288858509e3e61f78306e99a1b098bd"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TennoUzi/TennoUzi|data:market/platinum",
+      "from": "858d1204155276e1d1a471deea8405933a5a5c37537a59bdf698b91f9a9ba611",
+      "to": "d1af64293f912387fc3349afed591a8815fbb2202b4890500e35c890144fce02"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TigrisRedeemerSetPistol/TnoBladedPistols|data:market/platinum",
+      "from": "7dce04d015105352e30028a25d621f258274f82ce0bb5849718d6f8f2b6072e9",
+      "to": "b865584997512cee9443e49ca2a95f7ef325b1a9ede9417bdecf387ca3e89171"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnBardPistol/TnBardPistolGun|data:market/platinum",
+      "from": "35425b14b1070d5059480e50413724d970a86ea7c5673009ed8746d6f30ab35d",
+      "to": "40cfd03040fe0fba10942bb7e7e1c2be1b22cd8815332b882033a37ab9de1b8a"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnGuandoPistol/TnGuandoPistolGun|data:market/platinum",
+      "from": "6a460f375abf0c34be3947256311b5ac1b93d54ecbeec66c4a4dff7502d37f64",
+      "to": "f2b52f2888910d46b7d4bcfb938c4a2f6804e50ebd11fe76f1740af66d4fcccf"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnOdaliskSmg/TnOdaliskSmgPistol|data:market/platinum",
+      "from": "ca2fdd86dac78c1a2e0001a396681157a26969dffb10cd71b57d8a933c836763",
+      "to": "6f607fecc64242e7d6c517ed185c4d501a66dde6275b6aa5c55f483efac14532"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnPriestPistolScope/TnPriestPistolWeapon|data:market/platinum",
+      "from": "c8d48cfbb8de05d0542d2a49e887788bb57b6d40ddd41b708bab42f351436840",
+      "to": "6c229dc04c6a7a412f744b8ffa452c084d85eea05c890c142f6a34866660e456"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnWraitheSidearm/TnWraitheSidearmWeapon|data:market/platinum",
+      "from": "dd48dbb8353e452cfd85b9e3b6d69fc80cc874fd5e87770800e557fb20ca3c02",
+      "to": "8eaffbc518952560a904d96810d90a14a9b990e9de30a5d1b5ea91a71f8ae4fd"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnYareliPistol/TnYareliPistolWeapon|data:market/platinum",
+      "from": "081817f8fff356cb274568bb839411c7d93c9e7c2feb8f286edc5f94ccfb5b53",
+      "to": "884059239ac01cfbf66df95fc9a5bc5b589f842f27909c6bec4abeb44cda659d"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Rifle/BoltoRifle|data:market/platinum",
+      "from": "a8f4556f6f413d10cafd80d6332d610860a05079aa3073f98971be1c32441d54",
+      "to": "e788df4d1026042cb6e0aced9c74506aabdd2b7076505218c2d04941bd6c9e88"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Rifle/BurstRifle|data:market/platinum",
+      "from": "3a4151b35a3c8dc7db41152047e81e5eb6f4c379fc3bb8adcc21c23196d80881",
+      "to": "ff46ae426093b2334eee109e81917ee4b8c47081731693c498489a0c5322f2e0"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle|data:market/platinum",
+      "from": "41abcb93f1a026c3e9d079722a01dd1a3c9728fc996a86cf79db5d9b0da9ccd5",
+      "to": "46b3e3f51efe2ecefa13f3cf658c4644f0a2190eb44b4f86d6190feaa65c16bb"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Rifle/TennoAR|data:market/platinum",
+      "from": "dc8156ff147febb0bdb510bb3c621ebb96637ada7be9c33f0fc43737d28dd435",
+      "to": "4dad0093611f9edef75016f7e906ada79d539fa8fed4acbdd908301773b0ed0d"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle|data:market/platinum",
+      "from": "3ebeb7a428013434960ac46ead20d98944e05cd247aa50795bf0a1fe9b714b83",
+      "to": "57052c9659fa4d1ee387399c11f58e663cd5452a6e35ab81261cfb0a7374a8db"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Shotgun/DoubleBarrelShotgun|data:market/platinum",
+      "from": "e2a835d95fe9be391d5bba19e73de68518942d80e8210e13eb00d01b2f1384ba",
+      "to": "0742a94cc606f1da7954422135817c99e9e9c0ca1b91720ceb399d40708bb43b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun|data:market/platinum",
+      "from": "56427ca4c772ee69eb02445fb473c9f3bee2d948ab05f595dfbc36cee302a738",
+      "to": "16d74fcff496a6cb89756229f251a5c1471b4d04986ea06bf4db7cb3bf84230a"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Shotgun/QuadShotgun|data:market/platinum",
+      "from": "b5b0d58f794bbb14d7c8b972348a66d90ab84e448111fe8a347bbec1c67838df",
+      "to": "809d968a0d4743dde3022064bcd00ec69ac50697f034618b8a0993c666511036"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/GlassKunai/GlassKunaiWeapon|data:market/platinum",
+      "from": "fc0e72a66c02680610e776119ffeea988809ce2e214eec3e758d58b366a05d55",
+      "to": "24c1bf9b1d42d1af77d8b582086ebc95fb9806310b7f57304f241353382ec573"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai|data:market/platinum",
+      "from": "0e3a4b20d1207d82d0d4eafe44c8504dfc9e1601c4833e8f5459e2124a1f1d7b",
+      "to": "56933c5db310ffb87f9c6c6556768386afcbb9906d637b1deb2705edaf77dcce"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/LiDagger/LiDagger|data:market/platinum",
+      "from": "d9b49ad34b6d466c72a01bf8bf67f16305d4b5954162fbca32fb0b4865588fa9",
+      "to": "fd0d7f9b88ec16c3644e9286e62d51a055bbd36d29f174fc73338c3cf5cbec14"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/StickyBomb/StickyBombs|data:market/platinum",
+      "from": "a33317b56fa8b3f0751696a30423ee292b68a7dd1cf563ee6ca16444a73e45b5",
+      "to": "866d26b41c7bf52704874150dc82e14586c5133f95e20570d6b019ee725a3a27"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/TennoStars|data:market/platinum",
+      "from": "1d13e7393787051faab7d9b7dbd53542118b9cfcd9f42aecf6c260e1ccf9c11e",
+      "to": "41873433fd4336252620a99b051cb0c2ea98e5f6b4eba8b5d62133ad47f86fba"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/TnChoirframeKunai/TnChoirframeKunai|data:market/platinum",
+      "from": "de00e5bce3ad064adc09fbc11ce6d1705395df5ea97eb44ba90ca7b0f1674d66",
+      "to": "30ce4eddb8f0d845586c23688c2d7253613119d0129860c9d10779b48001e289"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/U18ThrowingKnives/U18throwingknives|data:market/platinum",
+      "from": "5470b7dbbbf4e2284a0eacb4a0b4118122638d3a76bf9e4b004a7449f49662d4",
+      "to": "71b33b7d9f96cb6e3de2141015670f245ce386e8cca801cde82e6c70b059de21"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon|data:market/platinum",
+      "from": "5792c5b74d6183eacb992a211d972ac99cfa6ec8f9b64cf3fa92cad359ceea98",
+      "to": "bf6052cf7169c29aa71dd07e5a57675dfe889aeba82bc8ee6c8bef2f5fd5d55c"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon|data:market/platinum",
+      "from": "037abd56ecfef7e0a7e05be585cd75297dc3ad26e3637b0da0d3ffc07968c873",
+      "to": "099ad05ff03898e87d36c0c15462fe55f1fff91aa77163cb5beb00a841cd14c7"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Thanotech/EntSphereHammer/EntSphereHammer|data:market/platinum",
+      "from": "8a8f96ccb35371b6802fa1552a98549f81a7687b14665bab4bfad22e7d8aed01",
+      "to": "40de39c26d2782e901de7cabd848a36e1e28070109e5854b82960744f87a6ba8"
+    }
+  ]
+}

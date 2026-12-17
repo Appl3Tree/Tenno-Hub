@@ -2,6 +2,7 @@
 // Extracted from Goals.tsx (Phase 5 decomposition).
 
 import { memo, useState, useCallback } from "react";
+import { ItemAcquisitionMethods } from "../../components/acquisition/ItemAcquisitionMethods";
 import { createPortal } from "react-dom";
 import { useTrackerStore } from "../../store/store";
 import { useShallow } from "zustand/react/shallow";
@@ -140,6 +141,7 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
             </div>
 
             {/* Details panel: qty, note, requirements tree */}
+            {showDetails && <div className="mt-2"><ItemAcquisitionMethods catalogId={catalogId} /></div>}
             {showDetails && (
                 <div className="mt-3 border-t border-slate-800 pt-3 space-y-2">
                     <div className="grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2">

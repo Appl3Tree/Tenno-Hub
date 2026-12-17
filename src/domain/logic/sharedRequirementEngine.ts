@@ -20,6 +20,8 @@ export type RequirementAcquisitionOption = {
     label: string;
     state: RequirementAcquisitionState;
     availability?: AcquisitionAvailability;
+    availabilityConfirmed?: boolean;
+    ownedRelic?: boolean;
     missingPrereqs?: string[];
     inputOptions?: AcquisitionInputOption[];
 };
@@ -322,15 +324,24 @@ function addAcquisitionNeed(args: {
     state.acquisitionNeeds.set(itemId, existing);
 }
 
+/** Progression preferences never override source availability. Owned relics
+ * authorize opening that relic, including vaulted relics. */
+export function isActionableAcquisitionSource(source: RequirementAcquisitionOption, ignorePrerequisites = false): boolean {
+    if (source.state !== "available" && !(ignorePrerequisites && source.state === "progression-locked")) return false;
+    if (source.sourceId.startsWith("data:relic/") && source.ownedRelic) return true;
+    if (!source.availability) return false;
+    if (source.availability === "retired" || source.availability === "currently-inaccessible") return false;
+    if (source.availability === "vaulted" || source.availability === "unknown") return false;
+    if (source.availability === "event-limited" || source.availability === "rotational") return source.availabilityConfirmed === true;
+    return true;
+}
+
 function selectableAcquisitions(
     item: RequirementItemDefinition | undefined,
     input: SharedRequirementInput,
 ): RequirementAcquisitionOption[] {
-    const sources = item?.acquisitions ?? [];
-    if (input.accessibilityMode === "ignore-prerequisites") {
-        return sources.filter((source) => source.state === "available" || source.state === "progression-locked");
-    }
-    return sources.filter((source) => source.state === "available");
+    return (item?.acquisitions ?? []).filter(source =>
+        isActionableAcquisitionSource(source, input.accessibilityMode === "ignore-prerequisites"));
 }
 
 function acquisitionFallbackStatus(item: RequirementItemDefinition | undefined, input: SharedRequirementInput): RequirementStatus {

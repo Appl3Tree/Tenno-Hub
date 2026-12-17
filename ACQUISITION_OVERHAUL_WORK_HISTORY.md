@@ -1,0 +1,137 @@
+
+# Checkpoint archive through regional enemy passes
+
+# Acquisition overhaul work status
+
+## Checkpoint
+
+The regional enemy pass adds documented enemy resource rolls for Mars, Jupiter, Sedna and Kuva Fortress. Salvage remains in progress, with other enemy spawns and access conditions still unresolved.
+
+In progress. The zero-unknown and full-corpus acceptance gates remain open. No merge or deployment is authorized.
+
+Branch `codex/acquisition-data-overhaul` is based on `54eea79a168747c2e6124b9d162d778914f87c82`. Work is isolated from the original checkout. The candidate contains 24,550 identities, 50,660 routes and 1,876 recipes. The ledger has 1,996 scoped reviews covering 2,086 routes. Three acquisition items are certified, 919 non-item entities have verified dispositions, 758 identities are in progress, 22,867 are pending and three are blocked. A scoped review does not certify an item.
+
+| Milestone | State |
+| --- | --- |
+| M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
+| M1 | In progress. The source queue contains 987 records, including 972 official records and 15 vendor diagnostics. Eight records are blocked, 230 are in progress, 12 have verified mission-local dispositions and 737 are pending. |
+| M2 | Open. Most item completeness reviews and route fields remain unresolved. |
+| M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
+| M4 | In progress. Shared detail, grouped regional methods and responsive presentation exist. Broader journeys remain open. |
+| M5 | Open. Full regression, independent review, browser comparison and the review-ready PR remain outstanding. |
+
+## Latest validated batch
+
+Reconciled resource Market bundles, regional extractors, Constellations missions and vendor costs, and the six named Riven reward identities. Preserved unpublished extractor probabilities and event conditions as unverified. Corrected Tau Bits payouts to use the Credits balance with the local display name. Rebuilt Narmer bounty outcomes from the published tables with separate quantities, stages and rotations. The New War gate is recorded on those routes. The Höllvania Höllars balance shares Credits at 1:1. Standard mod identities are resolved in key rewards.
+
+Deterministic generation, both acquisition audits, focused tests and lint, source and farming validators, and the production build passed. See the validation record for commands and remaining limitations. The exact-key duplicate check reports zero groups. Independent semantic review remains open.
+
+Documented boss assassination locations now link the official Region Resource roll to the appropriate regional pool. Nine bosses have documented regional and direct resource outcomes, including dual-boss locations, the Rathuum threshold and Steel Path activation. Other enemy locations remain under investigation. The non-item ledger retains 638 enemy and 281 node identities with exact upstream evidence and graph-role checks. The source-gap review ledger records eight blocked records for the Encrypted Journal Fragment and Hallowed Flame Norg size. Twelve Powercell records are verified as mission-local pickups or coolant canisters. Regional research leads cover 217 source identities across 234 queued rows. These leads require mission-spawn verification.
+
+## Nitain source checkpoint
+
+The evergreen Nightwave offer gives five Nitain Extract for 15 Cred. The Zealoid Prelate and Wolf of Saturn Six routes retain the official 5% resource roll and 2.58% conditional selection. The Wolf route explicitly consumes a Beacon, sold permanently for 50 Cred. The crosswalk archives two legacy enemy views. Scoped reviews remain in progress until the cache, Ghoul bounty and alert alternatives are reconciled.
+
+## Relic opening checkpoint
+
+The pinned relic definitions reconcile 20,144 opening routes with no remaining exceptions in this scoped check. The crosswalk removes 96 Vanguard display-source duplicates and 48 Lith G12 duplicate views. Both Lith G12 catalog paths and all eight refinement identities remain available to owned-stock tracking. Their pinned names, market identity and complete reward tables agree. The 24 retired Meso V20 openings retain their official retirement context.
+
+Meso D1 now preserves separate one- and two-Forma Blueprint slots. The official table labels both 2X. The Forma Wiki identifies common and uncommon bundles as one and two respectively. Requiem mod IDs and Eterna's equal, unrefinable rewards are validated separately. Opening consumes a relic, while optional refinement has its own trace cost. This does not establish current relic acquisition or full item completeness.
+
+The next independent task is the remaining item and source-family queue. Start with the open Salvage source conditions and the official unmatched-source inventory. The zero-unknown acceptance gate remains open.
+
+## Resume
+
+Read the goal and this checkpoint, then inspect the item queue and research ledger under `scripts/data/acquisition-overhaul`. The first item remains `items:/Lotus/Types/Items/MiscItems/Salvage`. Its item-wide checkpoint now links all 51 current routes across 46 sources to scoped reviews in `item-source-coverage.v1.json`. Continue the unresolved enemy spawn, participation and prerequisite research before certification.
+
+The latest batch also reconciled Index risk wagers and corrected 72 distinct cache bundle routes. The full-snapshot audit checks all 138 annotated non-currency cache rows against published chances and quantities. The Index export repeats every return under every risk variant, so the Wiki risk table supplies the wager mapping.
+
+The Conclave crosswalk consolidates 742 matching source views into 54 shared reward opportunities, including nine resource rewards. The separate Variant Team Annihilation table remains distinct. The original 21 superseded resource reviews are retained with canonical links. The crosswalk preserves original route fingerprints and source IDs.
+
+The largest official source family contains generic Region Resource rows. Determine which source-specific rolls and regional pools can be linked without inventing enemy or container probabilities. The blocked Hallowed Flame Norg rows lack a documented size. The Encrypted Journal Fragment has an empty Wiki InternalName and no matching pinned WFCD identity. Keep this conflict open until evidence resolves it. Continue independent source batches while these remain blocked.
+
+Regenerate with `npx tsx scripts/generate/generateNormalizedAcquisitionRoutes.ts`, then run `npx tsx scripts/auditAcquisitionOverhaul.ts --candidate` and the baseline audit without the flag. Reviewed fingerprints reject changed facts. Open the review-ready PR only after the acceptance evidence is complete. No merge or deployment has occurred.
+
+## Boss resource overlap checkpoint
+
+The official boss resource table contains a direct Orokin Cell slot and a regional slot. Where the region also contains cells, the mutually exclusive slot probabilities are combined into one outcome. Nine context-free cell views are crosswalked to location-specific routes in official-boss-cell-crosswalk.v1.auto.json. The audit checks the original IDs, source hash and canonical targets.
+
+Kela requires 25 Judgement Points to enter Merrow. Completion refunds 13, leaving a net cost of 12. Janus Vor requires Steel Path and activation of the Orokin console. Captain Vor and Lech Kril retain their distinct locations on Ceres and their other planets. Lephantis can also drop resources from its heads; the listed chance is per resource roll and does not assert a mission-wide probability.
+
+The next research batch should resolve remaining enemy and container source contexts using exact mission evidence. The Salvage checkpoint remains in progress. The source queue and item ledger are still far from complete.
+
+## Shared availability follow-up
+
+The shared classifier now recognizes verified boss resource routes and Narmer bounties. Fishing processing and all-weather sources are permanent, while documented weather and Fass/Vome windows are rotational. Unknown windows and missing evidence remain unverified. The source acquisition and owned relic distinction remains in place.
+
+
+## Nitain mission follow-up
+
+Fourteen cache source labels match current Node.json identities and retain rotation C and the published chances. Their region gates are recorded as necessary conditions, with local unlocks still under review. Four Ghoul bounty stage routes retain the mastery gates and event context. Two Hallowed Flame cache routes retain historical event context with current availability unverified. Seven published cache labels have no matching current node identity. Review their historical/event context before changing their classification.
+
+The seven unmatched cache labels retain unknown access and explicit source blockers. The 2019 Wolf Hunt and December 2018 Twitch promotions are recorded as expired, with unpublished Twitch weights left unknown.
+
+## Rare-resource checkpoint
+
+The three documented reusable resource blueprints cost 100 Platinum each. Their direct resource purchases cost 10 Platinum. The six exported recipes match the production crafting ledger. Morphics, Control Module and Gallium blueprint exports are excluded from the Market and have no verified acquisition. Their exact identities remain blocked.
+
+## Forma progression rewards
+
+The Steel Path Honors rotation, The Hex completion inbox, Acrithis weekly wares, 1999 Calendar choices and Daily Tribute rewards now have distinct built and blueprint routes. Calendar selection weights remain unpublished. The Hex claim state remains untracked. The next step is to continue the item-wide source review and the remaining catalog and source queues. The full acceptance gates remain open.
+
+## Market blueprint crosswalk
+
+The Market pass reconciled 169 existing blueprint offers and added 19 missing offers. The candidate now contains 50,315 routes and 1,426 scoped reviews covering 1,513 routes. The item ledger has 23,239 pending, 386 in progress, three blocked and 922 verified dispositions, including 919 non-item entities. Three acquisition items are certified. Other acquisition alternatives and untracked progression gates remain open.
+
+## Market evidence checkpoint
+
+The candidate contains 50,492 routes. The research ledger has 1,802 field reviews covering 1,890 routes. Of 24,550 identities, 22,868 remain pending, 757 are in progress, three are blocked and 922 have verified dispositions. The verified group includes 919 non-item entities and three acquisition items.
+
+The Market crosswalk links 560 offers to pinned Wiki revisions or official purchase announcements. Five sentinel base records resolve to their inventory children. Machete's old Market sale is retired and its Daily Tribute and Simaris routes are separate. Omni Forma has distinct single and three-pack purchases.
+
+Continue the item-wide and source-family queues. The full acquisition, usability and release gates remain open. No pull request has been opened or release performed.
+
+## Omni Forma checkpoint
+
+Nine official reward rows and additional Calendar, clan, Nakak and historical Nightwave/event routes were reconciled. Built and blueprint rewards remain distinct. Unpublished Calendar selection weights and untracked claim conditions remain unresolved. The candidate has 18 Omni Forma routes. Full item certification and the zero-unknown gate remain open.
+
+## Regional source registration checkpoint
+
+Registered current unique Star Chart nodes that lack mission reward tables. Physical cache-view nodes use their base source identity. Corrected Gradivus, Tharsis, Naga and Koro metadata from Wiki revision 2833077. Twelve Salvage source reviews were added, and four Naga review fingerprints were migrated with stable route IDs. The regional routes retain unknown initial rolls and partial access. Continue source-specific enemy and container research before certifying Salvage.
+
+## Regional enemy resource checkpoint
+
+The official 7% enemy resource roll is combined with pinned regional pool selections for 16 documented enemy variants, producing 64 routes. Regional lists exclude Survival where documented. Sixteen Salvage source reviews were added and the prior coverage fingerprint is preserved in the migration. Other spawn locations and mission access remain under review. Full-corpus certification is open.
+
+## Regional enemy resource checkpoint
+
+The official 7% enemy resource roll is combined with pinned regional pool selections for 16 documented enemy variants, producing 64 routes. Regional lists exclude Survival where documented. Sixteen Salvage source reviews were added and the prior coverage fingerprint is preserved in the migration. Other spawn locations and mission access remain under review. Full-corpus certification is open.
+
+## Regional variant checkpoint
+
+Pinned Uranus and Kuva Fortress lists add nine Drekar and seventeen Kuva variants, yielding 104 routes. Their official resource triggers and regional selection rates are preserved. Seventeen additional Salvage source reviews link through the fingerprint migration. Other enemy locations and access conditions remain under review.
+
+## Research Dante checkpoint
+
+The Armatus and Loid pass adds 16 routes and 22 scoped reviews across 24 routes. It records the two Demolisher types on both difficulties, the one-time Simulacrum unlock and five corrected blueprint names. Both audits, the focused tests, lint, production build and data checks passed. Repeated generation matched 212 tracked generated files. The previous unlock review is preserved in a migration record.
+
+
+## Relic, Inventory and Foundry checkpoint
+
+Merged 2,210 duplicate official relic node opportunities and removed 2,760 circular mission inputs. The shared Inventory and Relic Planner views now expose normalized methods and Foundry details. The route snapshot SHA256 is `0a899b5540022a71c60c5478f291091e49b338e14c26c8db90e101c52307dbff` before gzip compression. Validation and preview findings are recorded in the validation file. No item certification was added.
+
+## Bounty summary checkpoint
+
+Removed 326 unsupported category-only bounty summaries when exact published stage rolls cover the same item, source, rotation and quantity. The crosswalk and Nano Spores review migration preserve prior fingerprints. The candidate contains 48,826 routes. Full item certification remains open.
+
+## Laboratory and Nano Spores checkpoint
+
+Corrected 16 generic laboratory pickups and added eight Eximus exceptions for the remaining two laboratory missions. Removed four unsupported Variant Team Annihilation resource entries. Migrated 16 reviews and added 21 scoped reviews. Nano Spores now links its 102 current sources, with open questions retained.
+
+## Acquisition source checkpoint
+
+Alloy Plate and Ferrite now link their current sources to scoped reviews. The separate Conclave variant uses published resource quantities, and cache context displays the number of caches opened.
+
+## Current-main reconciliation
+
+Reconciled the overhaul with current main `c76cedf4` while retaining the prior branch through `bc161acc`. The official refresh changes ten mod tables and the WFCD refresh changes Market provenance for 336 reviewed sources. Exact-price comparisons and guarded fingerprint migrations preserve review lineage. Clean-checkout text hashing now handles both line endings.

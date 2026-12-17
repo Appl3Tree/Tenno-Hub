@@ -1,0 +1,132 @@
+# Acquisition overhaul architecture
+
+## Source authority
+
+Official Digital Extremes drop tables establish chances in exact source contexts. Official patch notes and the Warframe Wiki establish documented mechanics, costs, recipes and access. WFCD and the approved AlecaFrame contribution provide identity and cross-check evidence. Preserve approved global contribution scope and keep personal imports local.
+
+## Routes and reconciliation
+
+The normalized route retains exact reward and source IDs, context, quantity, chance semantics, inputs, costs, prerequisites, availability and evidence. Conditional chances preserve their trigger. The semantic key includes reward, source, context, quantity and inputs. Alias wording is excluded. Distinct rotations, variants and refinements remain separate.
+
+The enemy resource crosswalk requires matching upstream parent and reward IDs, quantity and inputs. Official mod tables are fingerprinted by complete distribution and outer trigger. Named-mod joins require a unique catalog path and matching Overframe name. Shared Lotus paths with matching display names can be canonicalized across namespaces while retaining lookup aliases.
+
+Landing craft drops are resolved to consumed blueprints using the pinned export's result type. The Foundry compiler retains alternative recipes and blueprint consumption. The legacy requirement view prefers the unique public-export recipe when one exists. Item certifications require all current route keys, complete fields and matching fingerprints. They do not establish completeness for other items.
+
+## Access and presentation
+
+The common recommendation gate requires an explicit availability classification. Ignoring progression never authorizes retired, unknown or unconfirmed rotating sources. Owned relic opening remains separate from acquiring the relic. Live World State checks require fresh observations.
+
+Published relic and regional resource routes include tracked region and quest gates where mapped. Extractor routes require the relevant built equipment and region access. Observed sample yields and rates remain explanatory evidence. Junction task rewards have separate sources from Specter completion, and untracked claim state prevents recommendation. Special mission conditions require separate evidence. Regional gates do not capture every node-level dependency.
+
+Shared acquisition detail loads item buckets on demand and separates current, owned-relic, rotating, unverified and historical methods. Regional methods with identical displayed facts and access requirements are grouped by location, with modes summarized and individual missions available on expansion. A candidate audit checks physical region, pinned rates, quantities and duplicate regional opportunities. Official mission rewards never patch regional pickup rolls. Search, goals, requirements and crafting details use shared facts. Further consumer checks remain open.
+
+## Refresh and rollback
+
+Regenerate normalized routes and audit ledgers, then run the documented validators. Review source fingerprints and changed route evidence before accepting refreshes. Revert the feature commits and regenerate from the prior pinned inputs to roll back. No deployment is authorized.
+
+## Scoped source corrections
+
+Named Riven rewards use exact Wiki internal paths. Narmer bounty routes preserve each published quantity as a separate stage and rotation outcome. Tau Bits are currency payouts against the Credits balance, with their original local name and official equivalence evidence retained. Regional extractor observations remain separate from exact probabilities. Unknown source conditions remain excluded from recommendations.
+Non-item dispositions retain exact upstream Enemy and Node records with no inventory or acquisition graph roles. A pinned source hash guards the reviewed classification. Source-gap reviews preserve blocked records and reject changed source fingerprints. Boss-specific regional drops link a documented assassination location to its regional pool and retain the official outer roll. Höllars share the Credits balance in Höllvania.
+The final reconciliation preserves distinct cache bundle quantities. A full-snapshot audit checks the corresponding published chances. Index currency rewards share one canonical source and expose risk-specific wagers through source aliases. The wager is paid once per match. Regional enemy bit masks produce research leads only, and mission-local pickups receive a source disposition without a catalog item.
+
+Conclave shared reward tables are consolidated only after exact table and reward-context checks. The generated crosswalk retains original source IDs, route fingerprints and canonical targets. Superseded reviews remain in a separate archive. Item-wide checkpoints link every current source to a fingerprinted field review and preserve unresolved questions.
+
+
+## Relic opening and identity
+
+The pinned relic definition supplies exact reward identities and quantities. Official tables supply published probabilities. The shared model separates optional refinement from opening and records the trace cost from Intact. Eterna uses the official equal-weight, unrefinable rule. The Lith G12 crosswalk retains both owned identity paths while presenting one opportunity per reward slot. The Meso D1 correction retains distinct bundle quantities even when the upstream labels coincide.
+
+## Nitain source reconciliation
+
+The two named enemy views link to the official resource roll without adding duplicate probabilities. The Wolf route represents a Beacon summon and consumes the Beacon. The permanent Beacon and Nitain purchases use Nightwave Cred costs. Other Nitain methods remain independently scoped.
+
+
+## Nitain mission sources
+
+Published cache reward slots are linked to current Star Chart identities only when the pinned node identity matches. The route retains rotation C and the three-cache requirement. Region gates are necessary conditions, and local unlocks remain partially known. Ghoul bounties preserve stage, mastery and event context. Historical Hallowed Flame routes retain their limited event context and unverified availability.
+
+Historical Nitain promotions use dated, unavailable routes. Unmatched event cache labels retain their published chance without asserting current access.
+
+Rare-resource Market evidence is recorded per resource. Exported recipes with an explicit Market exclusion do not establish a purchasable blueprint.
+
+## Catalog display aliases
+
+A validated display alias preserves the store ID for imports and inventory while resolving its acquisition and goal stock to the canonical identity. Shared planning uses the largest recorded alias count to avoid counting the same stock twice. The Forma alias is guarded by its exported store and recipe links.
+
+## Event vendor listings
+
+The Operational Supply reconciliation matches the source label, rank and both amounts to the documented vendor catalog. The normalized route records the Nakak location and event restriction. Higher-rank requirements remain partially known until progression tracking supports them.
+
+## Container source separation
+
+The Lua Music Puzzle has a dedicated source and quest prerequisite. The ordinary rare-container route retains the guaranteed resource roll. The generated source override supplies the puzzle label and progression gate to shared consumers.
+
+## Activity and vendor source corrections
+
+The Baro Void Surplus roll is represented as a purchase with its Credits cost and visit limit. The Archon Hunt has its own source and weekly reward. Daily and weekly availability remains rotational, with loadout restrictions and untracked unlocks disclosed in route context.
+
+## Progression reward routes
+
+Forma progression sources are registered in the compiled source catalog and generated from guarded, evidence-backed definitions. Rotating offers, random prize choices and one-time inbox claims retain separate contexts and availability handling.
+
+## Market blueprint reconciliation
+
+The generator reads the pinned Public Export recipes and checks exact catalog paths, prices and Market exclusions. Existing Overframe listings are enriched when the price agrees. The explicit missing-offer list carries Wiki citations. A full crosswalk audit validates all 188 routes against the export fingerprint and rejects changed prices.
+
+## Market evidence and identity links
+
+The generation pipeline reads the pinned Wiki Market evidence snapshot and checks every route, currency and price. The explicit sentinel base links require an exact parent relationship and matching inventory name. Duplicate base purchases are removed, and the source index resolves the old IDs to their inventory children.
+
+The research refresh script uses public MediaWiki revisions and stores extracted facts. Normal builds read the checked-in snapshot without network access. Official announcements establish purchase availability for the five exceptions, and the existing catalog price evidence supplies their prices. Scoped fingerprint migrations retain the review history.
+
+## Omni Forma source reconciliation
+
+The normalized generator applies a guarded exact-ID reconciliation for Omni Forma and its blueprint. Shared source definitions and availability classification preserve rotation, historical status and conditional access. A focused audit checks the official rows and additional routes.
+
+## Star Chart regional sources
+
+The source catalog supplements mission reward tables with unique current Star Chart identities for regional pickups. The regional source helper resolves physical cache-view nodes to their base identity. Legacy chart IDs remain available for profile import. A guarded Naga correction preserves previously published route IDs when mission metadata changes.
+
+## Regional enemy resource rolls
+
+The generator combines exact official enemy trigger rows with pinned regional enemy lists and resource pools. The shared availability classifier recognizes these guarded routes. A dedicated audit reconstructs the routes, while the mission-only audit checks mission pickups separately.
+
+The regional enemy builder also covers documented Drekar and Kuva variants. Review migrations preserve the earlier Salvage coverage fingerprint and validate the new source keys.
+
+The regional builder records Void level restrictions in route context. The necessary Earth–Mars gate remains partial because Void has four independent entry branches.
+
+The regional builder verifies per-family trigger rates, including the 15% Vapos Ranger roll.
+
+## Native faction lists
+
+A pinned manifest supplies exact native-faction enemy lists. The public Wiki revision verifier checks their membership and Survival restrictions. The generator requires the matching official snapshot and rejects duplicate enemy-region opportunities. Grouped reviews retain all distinct region routes.
+
+Additional native contexts can share an enemy identity. The review migration preserves the original records and verifies updated fingerprints without collapsing regional routes.
+
+The source-gap queue links regional enemy source IDs to documented route IDs and locations. Unverified upstream region-bit candidates remain separate research leads.
+
+## Research Dante
+
+The generator reconciles official Armatus rows by exact reward identity and rotation. The Loid offers use pinned Wiki prices and exact catalog currencies. Two registered Demolisher sources retain separate difficulty contexts. A snapshot audit checks every reward and price, and a review migration preserves the prior one-time unlock fingerprint.
+
+
+## Inventory, Foundry and relic views
+
+Inventory access summaries use the same source decisions as the shared planner. Foundry details expose the planner's exact blueprint and ingredient identities, costs, output and build time, with unknown consumption labeled. Inspector links use catalog paths. The Relic Planner loads normalized acquisition routes for its refinement identities on demand and uses published mission evidence and the shared vault status. Mission reward reconciliation merges matching official tables and removes circular self-inputs.
+
+## Bounty summaries
+
+Legacy category-only bounty summaries are removed only when exact published stage-specific rolls cover the same reward, source, rotation and quantity. A generated crosswalk records the superseded route fingerprint and stage targets. Unmatched and independently supported summaries remain available for review.
+
+## Laboratory resource exceptions
+
+The laboratory reconciliation replaces generic Deimos pickup claims with the documented Eximus exception. It retains exact mission identities and quest gates, and leaves individual selection rates and yields unknown. The separate Conclave exclusion checks complete official rotation tables before discarding unsupported legacy resource rows.
+
+## Acquisition source checkpoint
+
+Variant Team Annihilation resource slots are reconciled against their own official table. Shared acquisition context displays the first, second and third resource caches by ordinal.
+
+## Current-main reconciliation
+
+The current-main reconciliation retains the historical annotated official snapshot and validates the newer official snapshot as a scoped source for changed mod tables. WFCD Market evidence is pinned to the actual synchronized revision. Review migrations reconstruct the prior Market evidence and verify unchanged route facts. Pinned text hashes normalize CRLF to LF.

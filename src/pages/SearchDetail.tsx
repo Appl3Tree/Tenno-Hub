@@ -1,4 +1,5 @@
 import { startTransition, useEffect, useMemo, useRef, useState } from "react";
+import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
 import type { ReactNode } from "react";
 import blueprintTemplateUrl from "../assets/templates/Blueprint.webp";
 import blueprintChassisUrl from "../assets/templates/240px-Chassis.png";
@@ -632,21 +633,7 @@ function CraftingTreeNode(props: { node: CraftingNode; depth: number; onOpenDeta
                             </button>
                         </div>
                     </div>
-                    {props.node.acquisitionSources.length > 0 ? (
-                        <div className="mt-3 flex flex-wrap gap-2">
-                            {props.node.acquisitionSources.map((source) => (
-                                <div
-                                    key={`${props.node.catalogId}-${source.group}-${source.label}`}
-                                    title={source.missingPrereqs?.length ? `Requires: ${source.missingPrereqs.join(", ")}` : undefined}
-                                    className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] px-2.5 py-1 text-[10px] leading-relaxed text-[color:var(--wf-text-muted)]"
-                                >
-                                    <span className="font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">{source.state === "available" ? source.group : source.state}{source.availability && source.availability !== "permanent" ? ` · ${source.availability.replaceAll("-", " ")}` : ""}</span>
-                                    {" · "}
-                                    <span>{source.label}</span>
-                                </div>
-                            ))}
-                        </div>
-                    ) : null}
+                    <div className="mt-3"><ItemAcquisitionMethods catalogId={props.node.catalogId} /></div>
                 </div>
                 <div
                     className={[
@@ -1316,8 +1303,12 @@ export default function SearchDetail(props: {
                 </>
             ) : null}
 
-            {sourceEntries.length > 0 ? (
-                <WorkspaceSection title="Source Locations" subtitle="Toggle between vendors, mission rewards, caches, relics, and other acquisition paths.">
+            {catalogId ? (
+                <WorkspaceSection title="Acquisition" subtitle="Inspect methods, requirements, and source evidence for this exact item.">
+                    <ItemAcquisitionMethods key={catalogId} catalogId={catalogId} />
+                </WorkspaceSection>
+            ) : sourceEntries.length > 0 ? (
+                <WorkspaceSection title="Source Locations" subtitle="Source information for this entry has no canonical item identity.">
                     <GroupedSourceList entries={sourceEntries} />
                 </WorkspaceSection>
             ) : null}

@@ -1,0 +1,863 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "rule": "Sum mutually exclusive slots only in complete published mission rotation tables within rounding tolerance.",
+  "rewards": [
+    {
+      "sourceId": "data:node/mercury/caduceus",
+      "gameMode": "Exterminate",
+      "isEvent": true,
+      "label": "Shell Rush",
+      "slotChances": [
+        0.0564,
+        0.0564
+      ],
+      "chance": 0.1128
+    },
+    {
+      "sourceId": "data:node/venus/montes",
+      "gameMode": "Exterminate",
+      "isEvent": false,
+      "label": "Shell Rush",
+      "slotChances": [
+        0.0564,
+        0.0564
+      ],
+      "chance": 0.1128
+    },
+    {
+      "sourceId": "data:node/earth/cervantes-caches",
+      "gameMode": "Caches",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Health Restore (Large)",
+      "slotChances": [
+        0.151,
+        0.151
+      ],
+      "chance": 0.302
+    },
+    {
+      "sourceId": "data:node/mars/syrtis",
+      "gameMode": "Exterminate",
+      "isEvent": false,
+      "label": "Shell Rush",
+      "slotChances": [
+        0.0564,
+        0.0564
+      ],
+      "chance": 0.1128
+    },
+    {
+      "sourceId": "data:node/saturn/variant-team-annihilation",
+      "gameMode": "Conclave",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "10X Pyrotic Alloy",
+      "slotChances": [
+        0.0316,
+        0.0316
+      ],
+      "chance": 0.0632
+    },
+    {
+      "sourceId": "data:node/saturn/variant-team-annihilation",
+      "gameMode": "Conclave",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "10X Coprite Alloy",
+      "slotChances": [
+        0.0316,
+        0.0316
+      ],
+      "chance": 0.0632
+    },
+    {
+      "sourceId": "data:node/saturn/variant-team-annihilation",
+      "gameMode": "Conclave",
+      "isEvent": false,
+      "rotation": "B",
+      "label": "10X Pyrotic Alloy",
+      "slotChances": [
+        0.0316,
+        0.0316
+      ],
+      "chance": 0.0632
+    },
+    {
+      "sourceId": "data:node/saturn/variant-team-annihilation",
+      "gameMode": "Conclave",
+      "isEvent": false,
+      "rotation": "B",
+      "label": "10X Coprite Alloy",
+      "slotChances": [
+        0.0316,
+        0.0316
+      ],
+      "chance": 0.0632
+    },
+    {
+      "sourceId": "data:node/uranus/caelus",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "B",
+      "label": "Superior Defenses",
+      "slotChances": [
+        0.1,
+        0.1
+      ],
+      "chance": 0.2
+    },
+    {
+      "sourceId": "data:node/pluto/peregrine-axis",
+      "gameMode": "Skirmish",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Lavan Engines Mk Iii",
+      "slotChances": [
+        0.08,
+        0.08
+      ],
+      "chance": 0.16
+    },
+    {
+      "sourceId": "data:node/void/teshub",
+      "gameMode": "Exterminate",
+      "isEvent": false,
+      "label": "Lith P10 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/teshub",
+      "gameMode": "Exterminate",
+      "isEvent": false,
+      "label": "Lith V12 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/teshub",
+      "gameMode": "Exterminate",
+      "isEvent": false,
+      "label": "Lith G15 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/teshub",
+      "gameMode": "Exterminate",
+      "isEvent": false,
+      "label": "Lith S19 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/teshub",
+      "gameMode": "Exterminate",
+      "isEvent": false,
+      "label": "Lith A14 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/teshub",
+      "gameMode": "Exterminate",
+      "isEvent": false,
+      "label": "Lith S18 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/teshub",
+      "gameMode": "Exterminate",
+      "isEvent": false,
+      "label": "Lith R6 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/hepit",
+      "gameMode": "Capture",
+      "isEvent": false,
+      "label": "Lith P10 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/hepit",
+      "gameMode": "Capture",
+      "isEvent": false,
+      "label": "Lith V12 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/hepit",
+      "gameMode": "Capture",
+      "isEvent": false,
+      "label": "Lith G15 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/hepit",
+      "gameMode": "Capture",
+      "isEvent": false,
+      "label": "Lith S19 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/hepit",
+      "gameMode": "Capture",
+      "isEvent": false,
+      "label": "Lith A14 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/hepit",
+      "gameMode": "Capture",
+      "isEvent": false,
+      "label": "Lith S18 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/hepit",
+      "gameMode": "Capture",
+      "isEvent": false,
+      "label": "Lith R6 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/taranis",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Lith P10 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/taranis",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Lith V12 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/taranis",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Lith G15 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/taranis",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Lith S19 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/taranis",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Lith A14 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/taranis",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Lith S18 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/taranis",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Lith R6 Relic",
+      "slotChances": [
+        0.0667,
+        0.0667
+      ],
+      "chance": 0.1334
+    },
+    {
+      "sourceId": "data:node/void/taranis",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "B",
+      "label": "Lith R6 Relic",
+      "slotChances": [
+        0.1106,
+        0.1106
+      ],
+      "chance": 0.2212
+    },
+    {
+      "sourceId": "data:node/void/taranis",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "B",
+      "label": "Meso S16 Relic",
+      "slotChances": [
+        0.018799999999999997,
+        0.018799999999999997
+      ],
+      "chance": 0.037599999999999995
+    },
+    {
+      "sourceId": "data:node/void/taranis",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "B",
+      "label": "Aya",
+      "slotChances": [
+        0.018799999999999997,
+        0.018799999999999997,
+        0.018799999999999997
+      ],
+      "chance": 0.05639999999999999
+    },
+    {
+      "sourceId": "data:node/void/tiwaz",
+      "gameMode": "Mobile Defense",
+      "isEvent": false,
+      "label": "Lith V12 Relic",
+      "slotChances": [
+        0.0625,
+        0.0625
+      ],
+      "chance": 0.125
+    },
+    {
+      "sourceId": "data:node/void/stribog",
+      "gameMode": "Sabotage",
+      "isEvent": false,
+      "label": "Lith V12 Relic",
+      "slotChances": [
+        0.0625,
+        0.0625
+      ],
+      "chance": 0.125
+    },
+    {
+      "sourceId": "data:node/void/ani",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Meso V18 Relic",
+      "slotChances": [
+        0.018799999999999997,
+        0.018799999999999997
+      ],
+      "chance": 0.037599999999999995
+    },
+    {
+      "sourceId": "data:node/void/ani",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Aya",
+      "slotChances": [
+        0.018799999999999997,
+        0.018799999999999997,
+        0.018799999999999997
+      ],
+      "chance": 0.05639999999999999
+    },
+    {
+      "sourceId": "data:node/void/ani",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "B",
+      "label": "Neo C7 Relic",
+      "slotChances": [
+        0.020499999999999997,
+        0.020499999999999997
+      ],
+      "chance": 0.040999999999999995
+    },
+    {
+      "sourceId": "data:node/void/ani",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "B",
+      "label": "Aya",
+      "slotChances": [
+        0.020499999999999997,
+        0.020499999999999997,
+        0.020499999999999997
+      ],
+      "chance": 0.06149999999999999
+    },
+    {
+      "sourceId": "data:node/void/ani",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Aya",
+      "slotChances": [
+        0.060899999999999996,
+        0.0258
+      ],
+      "chance": 0.0867
+    },
+    {
+      "sourceId": "data:node/void/belenus",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Aya",
+      "slotChances": [
+        0.0649,
+        0.0129
+      ],
+      "chance": 0.0778
+    },
+    {
+      "sourceId": "data:node/void/belenus",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "B",
+      "label": "Neo C12 Relic",
+      "slotChances": [
+        0.0909,
+        0.0909
+      ],
+      "chance": 0.1818
+    },
+    {
+      "sourceId": "data:node/void/belenus",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "B",
+      "label": "Neo R6 Relic",
+      "slotChances": [
+        0.0909,
+        0.0909
+      ],
+      "chance": 0.1818
+    },
+    {
+      "sourceId": "data:node/void/belenus",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "B",
+      "label": "Neo C10 Relic",
+      "slotChances": [
+        0.0909,
+        0.0909
+      ],
+      "chance": 0.1818
+    },
+    {
+      "sourceId": "data:node/void/belenus",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Aya",
+      "slotChances": [
+        0.0968,
+        0.025099999999999997
+      ],
+      "chance": 0.1219
+    },
+    {
+      "sourceId": "data:node/void/mot",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Neo Y2 Relic",
+      "slotChances": [
+        0.0909,
+        0.0909
+      ],
+      "chance": 0.1818
+    },
+    {
+      "sourceId": "data:node/void/mot",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Neo A17 Relic",
+      "slotChances": [
+        0.0909,
+        0.0909
+      ],
+      "chance": 0.1818
+    },
+    {
+      "sourceId": "data:node/void/mot",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Neo K10 Relic",
+      "slotChances": [
+        0.0909,
+        0.0909
+      ],
+      "chance": 0.1818
+    },
+    {
+      "sourceId": "data:node/void/mot",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi A25 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mot",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi K13 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mot",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi V14 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mot",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi C12 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mot",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi A24 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mot",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi C13 Relic",
+      "slotChances": [
+        0.0025,
+        0.09480000000000001
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mot",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi K14 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mot",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi C14 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/aten",
+      "gameMode": "Mobile Defense",
+      "isEvent": false,
+      "label": "Neo K10 Relic",
+      "slotChances": [
+        0.0588,
+        0.0588
+      ],
+      "chance": 0.1176
+    },
+    {
+      "sourceId": "data:node/void/aten",
+      "gameMode": "Mobile Defense",
+      "isEvent": false,
+      "label": "Aya",
+      "slotChances": [
+        0.0588,
+        0.0588
+      ],
+      "chance": 0.1176
+    },
+    {
+      "sourceId": "data:node/void/marduk",
+      "gameMode": "Sabotage",
+      "isEvent": false,
+      "label": "Neo K10 Relic",
+      "slotChances": [
+        0.0588,
+        0.0588
+      ],
+      "chance": 0.1176
+    },
+    {
+      "sourceId": "data:node/void/marduk",
+      "gameMode": "Sabotage",
+      "isEvent": false,
+      "label": "Aya",
+      "slotChances": [
+        0.0588,
+        0.0588
+      ],
+      "chance": 0.1176
+    },
+    {
+      "sourceId": "data:node/void/mithra",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Neo Y2 Relic",
+      "slotChances": [
+        0.0909,
+        0.0909
+      ],
+      "chance": 0.1818
+    },
+    {
+      "sourceId": "data:node/void/mithra",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Neo A17 Relic",
+      "slotChances": [
+        0.0909,
+        0.0909
+      ],
+      "chance": 0.1818
+    },
+    {
+      "sourceId": "data:node/void/mithra",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "A",
+      "label": "Neo K10 Relic",
+      "slotChances": [
+        0.0909,
+        0.0909
+      ],
+      "chance": 0.1818
+    },
+    {
+      "sourceId": "data:node/void/mithra",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi A25 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mithra",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi K13 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mithra",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi V14 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mithra",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi C12 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mithra",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi A24 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mithra",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi C13 Relic",
+      "slotChances": [
+        0.0025,
+        0.09480000000000001
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mithra",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi K14 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/void/mithra",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "rotation": "C",
+      "label": "Axi C14 Relic",
+      "slotChances": [
+        0.09480000000000001,
+        0.0025
+      ],
+      "chance": 0.09730000000000001
+    },
+    {
+      "sourceId": "data:node/phobos/opik",
+      "gameMode": "Rush",
+      "isEvent": true,
+      "rotation": "A",
+      "label": "Fast Deflection",
+      "slotChances": [
+        0.1518,
+        0.1518
+      ],
+      "chance": 0.3036
+    }
+  ]
+}

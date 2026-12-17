@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+  "previousFingerprint": "c60eb16771d44d3d1acef7b4e610dd8b4b038f0fcdb3533c86c724aa85ab9305",
+  "currentFingerprint": "6081f1762e9e457b1677f788a4641f6c9fcbaf7315594f3d81ac6c6c2216c4c6",
+  "addedSources": [
+    "data:resourcebyavatar/vapos-detron-ranger",
+    "data:resourcebyavatar/vapos-elite-ranger",
+    "data:resourcebyavatar/vapos-nullifier-ranger",
+    "data:resourcebyavatar/vapos-sniper-ranger",
+    "data:resourcebyavatar/vapos-tech-ranger"
+  ],
+  "reviewKeys": [
+    "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/vapos-detron-ranger",
+    "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/vapos-elite-ranger",
+    "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/vapos-nullifier-ranger",
+    "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/vapos-sniper-ranger",
+    "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/vapos-tech-ranger",
+    "items:/Lotus/Types/Items/MiscItems/ConcentratedGas|data:resourcebyavatar/vapos-detron-ranger",
+    "items:/Lotus/Types/Items/MiscItems/ConcentratedGas|data:resourcebyavatar/vapos-elite-ranger",
+    "items:/Lotus/Types/Items/MiscItems/ConcentratedGas|data:resourcebyavatar/vapos-nullifier-ranger",
+    "items:/Lotus/Types/Items/MiscItems/ConcentratedGas|data:resourcebyavatar/vapos-sniper-ranger",
+    "items:/Lotus/Types/Items/MiscItems/ConcentratedGas|data:resourcebyavatar/vapos-tech-ranger",
+    "items:/Lotus/Types/Items/MiscItems/NeuralSensor|data:resourcebyavatar/vapos-detron-ranger",
+    "items:/Lotus/Types/Items/MiscItems/NeuralSensor|data:resourcebyavatar/vapos-elite-ranger",
+    "items:/Lotus/Types/Items/MiscItems/NeuralSensor|data:resourcebyavatar/vapos-nullifier-ranger",
+    "items:/Lotus/Types/Items/MiscItems/NeuralSensor|data:resourcebyavatar/vapos-sniper-ranger",
+    "items:/Lotus/Types/Items/MiscItems/NeuralSensor|data:resourcebyavatar/vapos-tech-ranger",
+    "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/vapos-detron-ranger",
+    "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/vapos-elite-ranger",
+    "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/vapos-nullifier-ranger",
+    "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/vapos-sniper-ranger",
+    "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/vapos-tech-ranger"
+  ],
+  "poolSha256": "f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6",
+  "reason": "Pinned Jupiter enemy lists and official Vapos Ranger resource rolls establish these conditional routes."
+}

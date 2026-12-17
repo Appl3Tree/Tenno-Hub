@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+  "sourceSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "parsedBySection": {
     "Missions": 10560,
     "Relics": 20048,
@@ -18,36 +18,36 @@
     "Resource Drops by Source": 1711,
     "Additional Item Drops by Source": 76
   },
-  "matched": 33141,
-  "unchangedRoutes": 30846,
-  "unmatched": 11028,
+  "matched": 34940,
+  "unchangedRoutes": 32650,
+  "unmatched": 9229,
   "ambiguous": 0,
-  "correctedRoutes": 1453,
-  "conflictingOfficialContexts": 185,
+  "correctedRoutes": 1689,
+  "conflictingOfficialContexts": 49,
   "gapCountsByReason": {
-    "reward-label-not-mapped": 4283,
-    "ambiguous-reward-identity": 5131,
-    "context-mismatch": 244,
-    "source-route-missing": 1252,
-    "reward-route-missing": 108,
+    "reward-label-not-mapped": 4366,
+    "reward-route-missing": 3285,
+    "context-mismatch": 325,
+    "ambiguous-reward-identity": 15,
+    "source-route-missing": 1228,
     "source-identity-unregistered": 10,
-    "conflicting-official-rows": 185
+    "conflicting-official-rows": 49
   },
   "gapCountsByIdentityResolution": {
-    "canonical-missing": 5105,
-    "canonical-ambiguous": 5563,
-    "source-alias-exact": 283,
-    "canonical-exact": 262
+    "canonical-missing": 5062,
+    "canonical-exact": 4050,
+    "canonical-ambiguous": 16,
+    "source-alias-exact": 150
   },
   "bySection": {
     "Missions": {
-      "matched": 5626,
-      "unmatched": 4934,
+      "matched": 5557,
+      "unmatched": 5003,
       "ambiguous": 0
     },
     "Relics": {
-      "matched": 20032,
-      "unmatched": 16,
+      "matched": 20040,
+      "unmatched": 8,
       "ambiguous": 0
     },
     "Keys": {
@@ -96,8 +96,8 @@
       "ambiguous": 0
     },
     "Mod Drops by Source": {
-      "matched": 3408,
-      "unmatched": 4104,
+      "matched": 5268,
+      "unmatched": 2244,
       "ambiguous": 0
     },
     "Blueprint/Item Drops by Source": {
@@ -116,18 +116,24 @@
       "ambiguous": 0
     }
   },
-  "addedRoutes": 306,
-  "additionsWithheldForOfficialConflicts": 16,
-  "rowsResolvedByOfficialAdditions": 310,
-  "rowsCoveredByOfficialEvidence": 33451,
-  "unmatchedAfterOfficialAdditions": 10718,
+  "addedRoutes": 4023,
+  "additionsWithheldForOfficialConflicts": 22,
+  "rowsResolvedByOfficialAdditions": 4085,
+  "rowsResolvedByRelicReconciliation": 1534,
+  "rowsResolvedByCurrencyPayouts": 2656,
+  "rowsResolvedByNarmerBounties": 18,
+  "rowsResolvedByRegionalBosses": 10,
+  "ambiguousRelicLocations": 0,
+  "rowsCoveredByOfficialEvidence": 43243,
+  "unmatchedAfterOfficialAdditions": 926,
   "unresolvedGapCountsByReason": {
-    "ambiguous-reward-identity": 5131,
-    "conflicting-official-rows": 201,
-    "context-mismatch": 26,
-    "reward-label-not-mapped": 4283,
+    "ambiguous-reward-identity": 15,
+    "conflicting-official-rows": 67,
+    "context-mismatch": 16,
+    "reward-label-not-mapped": 269,
+    "reward-route-missing": 2,
     "source-identity-unregistered": 10,
-    "source-route-missing": 1252
+    "source-route-missing": 592
   },
   "limitations": [
     "Only exact reward identities and matching source contexts are verified.",

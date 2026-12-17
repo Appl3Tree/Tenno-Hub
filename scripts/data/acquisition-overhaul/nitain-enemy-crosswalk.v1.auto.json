@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "crosswalk": [
+    {
+      "originalId": "local-route:065fd55832eb0da9929eb58c",
+      "originalSourceId": "data:enemydrop/wolf-of-saturn-six",
+      "fingerprint": "f42d9c68c2fab84ac622d722763581318219edf997c6722f9ed7c73a1209e3db",
+      "canonicalId": "route:3c6fb46c4acb6ae48f2f0f2f"
+    },
+    {
+      "originalId": "local-route:44f44ae402251487f5f49b55",
+      "originalSourceId": "data:enemydrop/zealoid-prelate",
+      "fingerprint": "cbfd072bd4875bd329bc2f41855083c646f743d9665b4715e65b309c1220bd36",
+      "canonicalId": "route:004da8847d7843b794e358ac"
+    }
+  ]
+}

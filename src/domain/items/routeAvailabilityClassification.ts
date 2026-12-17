@@ -12,17 +12,113 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.availability === "retired") return "retired";
     if (route.availability === "temporarily-unavailable") return "currently-inaccessible";
     if (route.context.isEvent === true) return "event-limited";
+    if (route.sourceId === "data:vendor/sanctum/loid" && route.context.variant === "Research Dante"
+        && route.context.availabilityWindow === "One-time access unlock") return "unknown";
+    if (route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+        && ((route.sourceKind === "enemy" && route.id.startsWith("route:research-dante/capillaries/")
+            && ["data:activity/armatus/demolisher-bonewidow", "data:activity/armatus/demolisher-voidrig"].includes(route.sourceId)
+            && e.dataset === "Warframe Wiki: Vessel Capillaries")
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/sanctum/loid"
+                && route.context.variant === "Research Dante" && e.dataset === "Warframe Wiki: Research Dante")))) return "permanent";
+    if (route.sourceKind === "mission" && route.sourceId === "data:node/deimos/armatus" && route.availability === "available"
+        && route.evidence.some(e => e.source === "official" && e.field === "Armatus reward and rotation" && e.confidence === "verified"))
+        return "permanent";
+    // Opening an owned relic is separate from acquiring the relic itself.
+    if (route.sourceKind === "relic" && route.availability === "available" && route.context.baseRelicId
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Void Relics" && e.confidence === "verified"))
+        return "permanent";
+    if (route.sourceKind === "enemy" && route.id.startsWith("route:regional-enemy-resource/")
+        && route.availability === "available" && route.context.enemyId === route.sourceId
+        && route.evidence.some(e => e.source === "official" && e.field === "Enemy Region Resource roll" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.field === "Regional enemy list" && e.confidence === "verified"))
+        return "permanent";
+    if (route.sourceKind === "enemy" && route.id?.startsWith("route:regional-boss-resource/")
+        && route.availability === "available" && route.context.nodeId
+        && route.evidence.some(e => e.source === "official" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.field === "Assassination location and resource table" && e.confidence === "verified"))
+        return "permanent";
+    if (route.sourceId === "data:activity/requiem/eterna-inbox") return "unknown";
+    if (["data:transient/kuva-flood", "data:transient/kuva-siphon"].includes(route.sourceId)
+        && route.rewardItemId === "items:/Lotus/Types/Game/Projections/T5VoidProjectionImmortalOmniA"
+        && route.evidence.some(e => e.dataset === "Warframe Wiki: Requiem Eterna")) return "rotational";
+    if (route.rewardItemId === "items:/Lotus/Types/Game/Projections/T5VoidProjectionImmortalOmniA"
+        && route.evidence.some(e => e.dataset === "Warframe Wiki: Requiem Eterna")
+        && ["data:activity/requiem/thralls", "data:activity/requiem/hounds", "data:market/platinum", "data:relic/requiem/eterna"].includes(route.sourceId)) return "permanent";
+    if (route.sourceKind === "relic" && /^data:relic\/requiem\/(i|ii|iii|iv)$/i.test(route.sourceId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 42")) return "permanent";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/iron-wake/palladino"
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Palladino")) return "permanent";
+    if (route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/SteelEssence"
+        && route.availability === "available" && route.evidence.some(e => e.source === "official" || e.source === "warframe-wiki")
+        && (route.sourceId.startsWith("data:activity/steel-path/") || route.sourceId === "data:node/duviri/endless-tier-9"
+            || route.sourceId === "data:transient/the-descendia-steel-essence-rewards-steel-path"
+            || route.sourceKind === "enemy")) {
+        // One-time and weekly rewards need a claim-state check before recommendation.
+        if (["data:activity/steel-path/planet-completion", "data:transient/the-descendia-steel-essence-rewards-steel-path"].includes(route.sourceId)) return "unknown";
+        if (route.sourceId === "data:activity/steel-path/incursions") return "rotational";
+        return "permanent";
+    }
+    if (route.sourceKind === "enemy" && route.availability === "available"
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Mantis")
+        && /^items:\/Lotus\/Types\/Recipes\/LandingCraftRecipes\/Mantys\/Mantys(?:StarChart|PowerCore|Exoskeleton)Blueprint$/.test(route.rewardItemId)) return "permanent";
     if (route.sourceKind === "event") return "event-limited";
-    if (route.sourceKind === "other" && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Fishing")) {
-        if (route.context.availabilityWindow === "Warm weather" && route.sourceId.startsWith("data:fishing/fortuna/warm-")) return "rotational";
-        if (["data:fishing/fortuna/caves", "data:fishing/deimos/caves"].includes(route.sourceId)) return "permanent";
+    if (route.sourceKind === "other" && route.availability === "available"
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Fishing" && e.confidence === "verified")) {
+        const windows: Record<string, readonly string[]> = {
+            "data:fishing/fortuna/processing": [], "data:fishing/deimos/processing": [], "data:fishing/cetus/processing": [],
+            "data:fishing/cetus/charc-eel": [], "data:fishing/fortuna/caves": [],
+            "data:fishing/deimos/caves": ["Fass", "Vome"], "data:fishing/deimos/surface": ["Fass", "Vome"],
+            "data:fishing/fortuna/warm-ponds": ["Warm weather"], "data:fishing/fortuna/warm-lakes": ["Warm weather"],
+            "data:fishing/fortuna/cold-ponds": ["Cold weather"], "data:fishing/fortuna/cold-lakes": ["Cold weather"],
+        };
+        const allowed = windows[route.sourceId];
+        if (!allowed) return "unknown";
+        const window = route.context.availabilityWindow;
+        if (window && allowed.includes(window)) return "rotational";
+        if ((!window && (!allowed.length || route.sourceId === "data:fishing/deimos/caves"))
+            || (window === "Fass or Vome" && route.sourceId === "data:fishing/deimos/caves")) return "permanent";
+        return "unknown";
     }
     if (route.sourceKind === "other" && ["data:zariman/melica-cache", "data:zariman/quinn-bounties"].includes(route.sourceId)
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Voidplume Quill")) return "permanent";
     if (route.evidence.some((e) => e.source === "warframe-wiki")
         && ["data:tokens/deimos/grandmother", "data:tokens/deimos/mother", "data:activity/kuva-survival"].includes(route.sourceId)) return "permanent";
+    if (route.sourceKind === "mission" && route.id?.startsWith("route:narmer-bounty/")
+        && route.availability === "available"
+        && ["data:bounty/cetus/level-50-70-cetus-bounty", "data:bounty/solaris/level-50-70-orb-vallis-bounty"].includes(route.sourceId)
+        && route.evidence.some(e => e.source === "official" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Bounty" && e.confidence === "verified"))
+        return "permanent";
+    if (route.sourceKind === "mission" && route.sourceId === "data:node/perita/garnet"
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 45: Tau")) return "permanent";
     if (route.sourceKind === "mission" && route.sourceId.startsWith("data:bounty/tau/")
         && route.evidence.some((e) => e.source === "official" && e.dataset === "Warframe Update 45")) return "permanent";
+    if (route.sourceKind === "nightwave" && route.sourceId === "data:nightwave/cred-offerings"
+        && /^items:\/Lotus\/Types\/Recipes\/LandingCraftRecipes\/NightwaveShip\/NoraShip(?:Avionics|Engines|Fuselage)?Blueprint$/.test(route.rewardItemId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 43.5")) return "permanent";
+    if (route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Forma" && route.availability === "available"
+        && ((route.sourceId === "data:vendor/baro-ki-teer/void-surplus" && route.evidence.some(e => e.dataset === "Warframe Update 39: Void Surplus"))
+            || (route.sourceId === "data:sortie" && route.evidence.some(e => e.dataset === "Warframe Wiki: Sortie"))
+            || (route.sourceId === "data:transient/the-icebind-frozen-chests" && route.evidence.some(e => e.dataset === "Warframe Wiki: The_Icebind"))
+            || (route.sourceId === "data:activity/archon-hunt" && route.evidence.some(e => e.dataset === "Warframe Wiki: Archon_Hunt"))))
+        return "rotational";
+    if (route.sourceKind === "other" && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Forma"
+        && ["data:resourcebyavatar/rare-orokin-storage-container", "data:resourcebyavatar/reinforced-orokin-storage-container",
+            "data:resourcebyavatar/molted-cask", "data:resourcebyavatar/ancient-molted-cask",
+            "data:resourcebyavatar/rare-orokin-storage-container-lua-music-puzzle"].includes(route.sourceId)
+        && route.availability === "available" && route.evidence.some(e => e.dataset === "Warframe Wiki: Forma Containers"
+            && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "enemy" && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Alertium"
+        && ["data:resourcebyavatar/zealoid-prelate", "data:resourcebyavatar/wolf-of-saturn-six"].includes(route.sourceId)
+        && route.availability === "available" && route.evidence.some(e => e.source === "official" && e.dataset === "Official Nitain resource drops"))
+        return "permanent";
+    if (route.sourceKind === "nightwave" && route.sourceId === "data:nightwave/cred-offerings"
+        && route.rewardItemId === "items:/Lotus/Types/Restoratives/Consumable/AssassinBaitD"
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 43.5")) return "permanent";
+    if (route.sourceKind === "nightwave" && route.sourceId === "data:nightwave/cred-offerings"
+        && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Alertium"
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Nitain Extract"
+            && e.confidence === "verified")) return "permanent";
     // The generic Nightwave source contains both permanent and rotating offerings.
     // A source-wide rotation label would incorrectly hide the permanent ones.
     if (route.sourceKind === "nightwave") {
@@ -30,8 +126,66 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Nightwave Offerings")
             ? "rotational" : "unknown";
     }
+    if (route.sourceKind === "other" && route.sourceId.startsWith("data:extractor/")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Extractor")) return "permanent";
+    if (["items:/Lotus/Types/Items/MiscItems/FormaAura", "items:/Lotus/Types/Recipes/Components/FormaAuraBlueprint"].includes(route.rewardItemId)
+        && route.availability === "available") {
+        if (route.evidence.some(e => e.dataset === "Official Omni Forma rewards" && e.confidence === "verified")
+            && (route.sourceId === "data:transient/arbitrations" || route.sourceId.startsWith("data:transient/temporal-archimedea-")
+                || route.sourceId === "data:transient/the-descendia-rare-rewards-steel-path"
+                || route.sourceId === "data:transient/the-icebind-crested-frozen-chests"
+                || route.sourceId === "data:vendor/baro-ki-teer/void-surplus")) return "rotational";
+        if (route.id.startsWith("route:omni-forma/") && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified")
+            && ["data:activity/1999-calendar", "data:activity/clan-weekly-initiatives"].includes(route.sourceId)) return "rotational";
+    }
+    // These offers have documented schedules, but their selection weights are unpublished.
+    if (route.id?.startsWith("route:forma-progression/") && route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified")) {
+        if (route.sourceId === "data:vendor/steel-path/teshin" && route.evidence.some(e => e.dataset === "Warframe Wiki: Steel_Essence")
+            || route.sourceId === "data:vendor/duviri/acrithis" && route.evidence.some(e => e.dataset === "Warframe Wiki: Acrithis")
+            || route.sourceId === "data:activity/1999-calendar" && route.evidence.some(e => e.dataset === "Warframe Wiki: 1999_Calendar")
+            || route.sourceId === "data:system/daily-tribute" && route.context.rotation === "Evergreen choices A"
+                && route.evidence.some(e => e.dataset === "Warframe Wiki: Daily_Tribute")) return "rotational";
+        if (route.sourceId === "data:system/daily-tribute" && route.context.availabilityWindow === "Non-milestone login"
+            && route.evidence.some(e => e.dataset === "Warframe Wiki: Daily_Tribute")) return "permanent";
+    }
+    // A quest completion inbox can already have been claimed.
+    if (route.sourceId === "data:quest/the-hex" && route.evidence.some(e => e.dataset === "Warframe Update 38: The Hex")) return "unknown";
+    if (route.sourceKind === "market" && ["data:market/platinum", "data:market/credits"].includes(route.sourceId)
+        && route.availability === "available" && route.evidence.some(e => e.confidence === "verified"
+            && ((e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Market revision")
+                || (e.source === "official" && e.dataset === "Warframe official: Market availability")))) return "permanent";
+    if (route.sourceKind === "market" && route.sourceId === "data:market/platinum"
+        && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/FormaAura"
+        && route.evidence.some(e => e.dataset === "Warframe Wiki: Omni Forma Market" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "market" && route.sourceId === "data:market/platinum" && route.availability === "available"
+        && route.evidence.some(e => e.source === "wfcd" && e.dataset === "WFCD: Market item prices" && e.confidence === "verified")
+        && route.costs.length === 1 && route.costs[0]?.currencyId === "currency:platinum") return "permanent";
+    if (route.rewardItemId === "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint" && route.availability === "available"
+        && route.evidence.some(e => e.dataset === "Warframe Wiki: Machete" && e.confidence === "verified")
+        && ["data:system/daily-tribute", "data:vendor/simaris"].includes(route.sourceId)) return "permanent";
+    if (route.sourceKind === "market" && route.sourceId === "data:market/platinum"
+        && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Forma"
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Forma Market" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "market" && route.sourceId === "data:market/platinum"
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Salvage Market")) return "permanent";
+    if (route.sourceKind === "market" && route.sourceId === "data:market/platinum"
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Resource Market Purchases" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "other" && route.sourceId.startsWith("data:junction/task/")
+        && route.context.availabilityWindow === "One-time Junction task"
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Update 39 Junction tasks" && e.confidence === "verified")) return "unknown";
+    if (route.sourceKind === "other" && route.sourceId === "data:junction/phobos/refine-relic"
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Update 39 Junction tasks" && e.confidence === "verified")) return "unknown";
+    if (route.sourceKind === "market" && route.sourceId === "data:market/credits" && route.availability === "available"
+        && route.evidence.some(e => e.source === "public-export" && e.dataset === "Warframe Public Export: ExportRecipes" && e.confidence === "verified")
+        && route.costs.length === 1 && route.costs[0]?.currencyId === "currency:credits") return "permanent";
     if (route.sourceKind === "market" && route.sourceId === "data:market/credits"
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Market blueprints")) return "permanent";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/uranus-proxima/hunhow"
+        && route.availability === "available"
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Hunhow"))
+        return "permanent";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/tau/catulast/aya"
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 45: Tau")) return "permanent";
     if (route.sourceKind === "vendor" && route.evidence.some((e) => e.source === "warframe-wiki"
         && ((route.sourceId === "data:vendor/fortuna/smokefinger" && e.dataset === "Warframe Wiki: Smokefinger")
             || (route.sourceId === "data:vendor/deimos/otak" && e.dataset === "Warframe Wiki: Otak")
@@ -41,8 +195,22 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "The Circuit")) return "rotational";
     if (route.sourceKind === "vendor" && route.context.rotation
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Incarnon")) return "rotational";
+
+    if (route.sourceKind === "mission" && route.context.gameMode === "Skirmish"
+        && ["data:node/uranus/scorias-angel", "data:node/uranus/the-kuva-wytch"].includes(route.sourceId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 43: Jade Shadows: Constellations"))
+        return "permanent";
+    if (route.sourceKind === "mission" && route.context.gameMode === "Conclave") {
+        return route.availability === "available" && (route.sourceId === "data:conclave"
+            && route.context.tableId === "conclave/match-rewards" || /^data:node\/(saturn|neptune)\//.test(route.sourceId))
+            && route.evidence.some(e => e.source === "official" && e.recordKey === "Missions")
+            && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Conclave/Rewards")
+            && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: PvP and Duelling")
+            ? "permanent" : "unknown";
+    }
     if (route.sourceKind === "mission" && route.context.nodeId && route.context.isEvent === false
         && route.evidence.some((e) => e.source === "official" && e.recordKey === "Missions")) return "permanent";
+
     if (route.sourceKind === "mission" && route.context.nodeId && route.context.isEvent === false
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Region Resource")) return "permanent";
     return "unknown";

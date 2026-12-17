@@ -1,0 +1,1916 @@
+{
+  "schemaVersion": 1,
+  "sourceFingerprints": {
+    "miscItems": "5b3b3e6cd521c0b8b628fd21ffaa422dac59030a6f780a420e55776c0ea197cb",
+    "resourceByAvatar": "2c60657914be0ccd2809dadf50fc74838489a99aa704f78817dcc67c1b8cf94e"
+  },
+  "linked": [
+    {
+      "parentId": "133afa352bfa12b773170adb7ddb8708",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:77939a3e97d49349780c6df8",
+      "to": "route:ac469cda70482e5d95bcc34a",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "13aea3e9b9b7d0fc8f459835414d3384",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "from": "route:dbd8c3e200c76da5f4afb60f",
+      "to": "route:12afdf2faf9d74ae6d00053e",
+      "conditional": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "official-preferred"
+    },
+    {
+      "parentId": "5eb8ae31e75f3bc31e1127815ef00fef",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "from": "route:074048a56d75a1e9be06eaf2",
+      "to": "route:81a97dd8b64b72b9eac2ed60",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.7744,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "official-preferred"
+    },
+    {
+      "parentId": "a09beb3e2a5d3ab9a8314998981633ab",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "from": "route:5a0349f721f3fe7c4a41970a",
+      "to": "route:9cd378a58a41a405c97a3dae",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.7744,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "official-preferred"
+    },
+    {
+      "parentId": "931da241cc672aef2c35ec2db0cffa91",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:4ed2637c4220638cf09d6f82",
+      "to": "route:e0e1f66e9edb961ba127361d",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "a3ad69c9d0a953e8d183b32dc9e528d8",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:1ed628c0bf6adb38d85ebd20",
+      "to": "route:a7154d3c60e0e73ddf50ab5b",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "28afbd6dc10620dd6aece25d8d190148",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:bd53bb83561d52893078155b",
+      "to": "route:b187d8a3d51e4ad674e3d5dc",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "00750386c16ec9e304b3755a06b2dee6",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
+      "from": "route:ea5f7a2192dab74c7ac4c032",
+      "to": "route:3be9fcbcaf38fa153bf0ac86",
+      "conditional": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "eda9f7b03e6f4588b1058b16e6b214b8",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:a0350a53914da4b853562958",
+      "to": "route:c2def5bace7b839c2e99b3db",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "e2148b27e22fb8daf2fad12a87089164",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NavCode",
+      "from": "route:e8369b25813843532834b8c2",
+      "to": "route:544d9a8dad47a33ab8a0b84a",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.2256,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.2256,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "afa0e7c2a98747812fd5d91d8faa8550",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NavCode",
+      "from": "route:8d457d7715fcbd3f21b516cf",
+      "to": "route:b408412521d42086af25a0ab",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.2256,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.2256,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "15965ecb9a1888d9c4c1fb2801eb10d5",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NavCode",
+      "from": "route:eb0dcae49d33705b36f757c2",
+      "to": "route:5bad4bb8f89b32bf19224288",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.2256,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.2256,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "c31e59bc2cb6c7cdde0589eb0538612d",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:031104ad88474932112c58e6",
+      "to": "route:85d6c21c4e7f62bf0c8544e9",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "a52fc072a2124dfc07a3e12684207afd",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:74824c24896c812dc2942caa",
+      "to": "route:8316e09905d05c51615fba8f",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "3156a5d51f95f24fab811145d9b68d8b",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
+      "from": "route:aa59265a07568e701e77e1f7",
+      "to": "route:f8e2eee6f0dd8d641692dc2c",
+      "conditional": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "9c01c9222210e2149d983ba73ff24de7",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NavCode",
+      "from": "route:2bdaf36dd4437721cc517c10",
+      "to": "route:ffb1f89cb6b7acd535f3a91c",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.2256,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.2256,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "98d9ccf1b3eef5c3223fe157c25ca94e",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NavCode",
+      "from": "route:61779d916fdc16ffe317bb9d",
+      "to": "route:b7b797dc342e9999496d5bca",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.2256,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.2256,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "27a73f8fb18993d795a38ab8fbaad792",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TeshinGlaiveBlade",
+      "from": "route:cf7ac4d129c91ab4eab8e1fa",
+      "to": "route:84565da7354bc402366bc92c",
+      "conditional": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.05,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.05,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "20acee5e140474aa7be2d48851a6c65e",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:fd1f2c018a49b529226d5178",
+      "to": "route:e68b3557a26391404c02e61a",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "a38b0be94d2186181cc2f3e641d5f912",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:78c58f8b10d6ec9e16720ec7",
+      "to": "route:f06b1bf079e642fce2aa70a8",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "20f29da5f74a0eefcabda55bd2421d0b",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:866910c186f446bd7a08f482",
+      "to": "route:6ee4c2736c7404358a823126",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "83890901b69bd88ff99595982974d3c8",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:999def71ed412d04fae782be",
+      "to": "route:96536b0f3e2dd4dbdba40f47",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "262a67efcb6c80357a923f1ad63d9f24",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:02dcbecb3765d0184ae8c0b8",
+      "to": "route:f90196dac8462bad80b22b51",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "f5d72f1c6ed3b5c249d5380f4eb4dac3",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:ba0130b44d6133dc4b7dcd3d",
+      "to": "route:237cdb9726adee8ab70e8ff1",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "02fbdf6461653e45e46abb28dac97fff",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:6e00fe6344ac036fa5f7e58d",
+      "to": "route:175f7a1013d104c2de89127b",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "7687ee02363faf9c6d0605f53e59e550",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartA",
+      "from": "route:ce82eae5d1beb85f92138fba",
+      "to": "route:0cc0cb68ac4ee53d89ca359c",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "7687ee02363faf9c6d0605f53e59e550",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartB",
+      "from": "route:8d3852741252b58b11a3ce78",
+      "to": "route:2a2fc46a6c835afdd3186076",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "7687ee02363faf9c6d0605f53e59e550",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartC",
+      "from": "route:6222d9734621a777ce5ee779",
+      "to": "route:aee9922488b34a080f251238",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "7687ee02363faf9c6d0605f53e59e550",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartD",
+      "from": "route:70996c1daeb21db579511083",
+      "to": "route:8a52f11c0271b02bc7922938",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "024fc70d51074c9f42ee7f917c37b4ed",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartA",
+      "from": "route:53dd7772c1fc0ced4e15b4ba",
+      "to": "route:fc43c03876dd4fd4f2b1a07e",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "024fc70d51074c9f42ee7f917c37b4ed",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartB",
+      "from": "route:aa339cff97db4bff7959bd67",
+      "to": "route:5c5df7244d18c3184aec3fd2",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "024fc70d51074c9f42ee7f917c37b4ed",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartC",
+      "from": "route:48842bd932c386f3049baaec",
+      "to": "route:c6e4555a2dda2e1aade3dcbc",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "024fc70d51074c9f42ee7f917c37b4ed",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartD",
+      "from": "route:87415cae0a3a1923c0d14ce4",
+      "to": "route:9fa2c7f15ac0768aaf33589f",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "3a4eaf790e4aea8cec2f22ed8d3fc786",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartA",
+      "from": "route:1669a07e3e4ff55418a519d5",
+      "to": "route:c6da4e8ddb33e2d68e26d03a",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "3a4eaf790e4aea8cec2f22ed8d3fc786",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartB",
+      "from": "route:e185666ff098e4fce08fbcb6",
+      "to": "route:43080750f427bc06b0da90cf",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "3a4eaf790e4aea8cec2f22ed8d3fc786",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartC",
+      "from": "route:985591ff09b5cef6862b7ce9",
+      "to": "route:c17bf771cb1e01bbc35f9350",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "3a4eaf790e4aea8cec2f22ed8d3fc786",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartD",
+      "from": "route:19e04bc57418bd10a81ed4e8",
+      "to": "route:4dd094866a4a29a5fd9a390a",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.25,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "f55d9658547fbc3bb6d5c836ee2393dc",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:d9e1e7c972320c617c7d7475",
+      "to": "route:25f0f7da675d35d08513a8e8",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "ee45ef749a4c8267d8bc187c6cebb8c0",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:4c17eb1ba853509c72732bf6",
+      "to": "route:6f703e4c73ff3cad7c36c86d",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "be2a4eb6f0966b6cf6a68603dec5d104",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:de6ea6c2b214066bcaf0e535",
+      "to": "route:ffc10e764f2ee1d82e69e53f",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "4eb393202cebe74d1bc724551326a09c",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:d8cb2ab2159aa5b3e80f57d9",
+      "to": "route:3703a199eddd39a08fe2527b",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "d6793720746f4c4d524f6640611c35dd",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:428c4a05c41ea6dd8ad951cc",
+      "to": "route:ad9b1468ec3cc8c027cf4c07",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "6cb576ec13726583fab7df279410f9b2",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+      "from": "route:51689b8266abfa1b94a8a1f3",
+      "to": "route:9ec231f5b0364fe834fe15f4",
+      "conditional": {
+        "kind": "unknown",
+        "reason": "Duplicate rows for the same scoped route disagree on probability; evidence is retained without choosing or summing values."
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.5,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "flattened-only"
+    },
+    {
+      "parentId": "e73ce7e38dcef8f8a3a225f85842acd9",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+      "from": "route:c76aa951f0d8667f069c9754",
+      "to": "route:8a669fdcd25d8eac068532b1",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.5,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.5,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "19e88ad3a052bad4e7c9b0e408b6046b",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+      "from": "route:d0c7a254f8580d2e1b2d4cad",
+      "to": "route:e2d956fe2fbd862ec7c5f9ec",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.5,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.5,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "72308ae7e19007ece1700145e337ce9a",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+      "from": "route:443021d35d2d1bc77d420517",
+      "to": "route:3ac636484a644077ecbb4ff5",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.5,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.5,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "49dd6a0bd0649e2a86a74b5c80deeaf7",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TeshinGlaiveDisc",
+      "from": "route:8d3ba78213a14c5fba2c594a",
+      "to": "route:96d6830222efd6cdfb45cf6b",
+      "conditional": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.05,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.05,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "31aeacbabc937f65f44dbcc3fc3f636d",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:7d60915459659b4ecb68ad86",
+      "to": "route:a208dff8edbd33b0b4ad24ec",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "97f195bc37d826d647d44baa6440069c",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:31384b767da0820d265f0eac",
+      "to": "route:1e0ed2d6ff08b15574208467",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "dabfa9ce372a2931b0202a11169f6f92",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:be15d66fcd4849810046a3fa",
+      "to": "route:5826d50620b72fe8b2c8f57c",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "7ed01c1f1068e1d4c74bb590e91266c3",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:3eeef824ba37801e9eda419c",
+      "to": "route:ce3af70b3b21559c3d7f6f5f",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "a75805a748b158dbc8a9ac9ce46a139c",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:66e7e84d5a7912d3f760345a",
+      "to": "route:7cf1a091a4ec92b9acd088c3",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "e732800263daf67472e2a95799246c91",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:7028ff4cf85e7387011e2ab9",
+      "to": "route:8479eefa64c47ada7e8b181f",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "097443e91b14b8c9c6d93c4f3593ea2e",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:ac05f57449ab7b2bac6ff056",
+      "to": "route:79937d8cd08032b6840f2e86",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.5,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "3848c8f70ffa3945990c0c2690e7ea2a",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
+      "from": "route:7915375515ce1602a263c498",
+      "to": "route:b0fe04413c9127ac73a0ad1e",
+      "conditional": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 1,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "32ad6bc1638e01acf9d2e312fc44eeb6",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:ba37852b49c9cea7e4c866dc",
+      "to": "route:6391d210fec092f0819e9fa9",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "32ad6bc1638e01acf9d2e312fc44eeb6",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:ba37852b49c9cea7e4c866dc",
+      "to": "route:6391d210fec092f0819e9fa9",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "eda9f7b03e6f4588b1058b16e6b214b8",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:a0350a53914da4b853562958",
+      "to": "route:c2def5bace7b839c2e99b3db",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "53394912e1c6e9e7b498bb8b185e48be",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:11db39336d066095cd91bd77",
+      "to": "route:65acd7c83b0be7a04d1eec43",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "2ca1f6ec876d66fb28605d81d2bfa232",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
+      "from": "route:0f910f8b78f4ecfaf277049c",
+      "to": "route:0d868b96d1a521076ebf0f12",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.5,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.5,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "2ca1f6ec876d66fb28605d81d2bfa232",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:2ca77062c21f690c24019be8",
+      "to": "route:01e8d3984ad6e0d927ced6f0",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.5,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.5,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "2a25887cfb2bcd30b004392c7f54308f",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:637c7020ec1ea48699a96732",
+      "to": "route:190abfe132f97885e15bd238",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 0.25,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "949ebfbb184423b5a5692ff3e23044c8",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:548b63aec29954ec48e21f32",
+      "to": "route:54e8313ff01463fb2966d32a",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "3720697380a067838f23dcd58b4b9c9c",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:40e794310ca06fe2215a5824",
+      "to": "route:8f807a73d86713d86bfb5d3d",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "b85c456129076b54b0061f0092c2524d",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:ac3d368732408c4007f05428",
+      "to": "route:1f6391452ee11cba3632d279",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    },
+    {
+      "parentId": "7496d24241d1a2957b753dce959acd5a",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "from": "route:09e649b76b6e534eb3c130ee",
+      "to": "route:e05a44ee9f7740d468f5531c",
+      "conditional": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "The enemy drop-table roll occurs.",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "flattened": {
+        "kind": "conditional",
+        "value": 0.0258,
+        "semantics": "table-slot",
+        "condition": "Source drop roll",
+        "trigger": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "independent-roll"
+        }
+      },
+      "resolution": "equivalent"
+    }
+  ]
+}

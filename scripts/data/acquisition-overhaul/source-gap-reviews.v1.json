@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "reviews": [
+    {
+      "key": "official-drop-table:a3eddfda07c3dbff6ee6279210c06a29e8c625077d07f763da266a43a21356b9:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Fish size identity unverified",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published reward name and source context"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Norg",
+          "scope": "Review required for exact fish size"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Fish size variants"
+        }
+      ],
+      "nextAction": "Establish which Norg size the Hallowed Flame cache awards. The official label omits size; do not assign a size without evidence."
+    },
+    {
+      "key": "official-drop-table:017330fafb1925e54b5ec50733bf7f3e760d471e3738d58212547cede61cda22:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Fish size identity unverified",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published reward name and source context"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Norg",
+          "scope": "Review required for exact fish size"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Fish size variants"
+        }
+      ],
+      "nextAction": "Establish which Norg size the Hallowed Flame cache awards. The official label omits size; do not assign a size without evidence."
+    },
+    {
+      "key": "official-drop-table:37ad6e4965653c832a901a3a6d28eaed3c2f88946a5cf06bc58b234f37d5275f:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Canonical item identity unverified",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published reward name and source context"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Module:Resources/data",
+          "scope": "Resource record has an empty InternalName"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fragments/Ghoul",
+          "scope": "Ghoul bounty and enemy acquisition"
+        }
+      ],
+      "nextAction": "Find an authoritative canonical inventory identity for the fragment. The pinned WFCD catalog and Wiki resource record do not supply one."
+    },
+    {
+      "key": "official-drop-table:fbb390573102e09638e60059f03c260206c573f5be4ad74307523bf88c6c3921:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Canonical item identity unverified",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published reward name and source context"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Module:Resources/data",
+          "scope": "Resource record has an empty InternalName"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fragments/Ghoul",
+          "scope": "Ghoul bounty and enemy acquisition"
+        }
+      ],
+      "nextAction": "Find an authoritative canonical inventory identity for the fragment. The pinned WFCD catalog and Wiki resource record do not supply one."
+    },
+    {
+      "key": "official-drop-table:b30d8b62e44f447421e1f5815edc04dce5896257c37cb929422e8243569ba7be:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Canonical item identity unverified",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published reward name and source context"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Module:Resources/data",
+          "scope": "Resource record has an empty InternalName"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fragments/Ghoul",
+          "scope": "Ghoul bounty and enemy acquisition"
+        }
+      ],
+      "nextAction": "Find an authoritative canonical inventory identity for the fragment. The pinned WFCD catalog and Wiki resource record do not supply one."
+    },
+    {
+      "key": "official-drop-table:a13362e12f9324568ed6c10cedd81be442f98e9537fd5cf4dc87b43eb192545d:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Canonical item identity unverified",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published reward name and source context"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Module:Resources/data",
+          "scope": "Resource record has an empty InternalName"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fragments/Ghoul",
+          "scope": "Ghoul bounty and enemy acquisition"
+        }
+      ],
+      "nextAction": "Find an authoritative canonical inventory identity for the fragment. The pinned WFCD catalog and Wiki resource record do not supply one."
+    },
+    {
+      "key": "official-drop-table:11f3bdb97c5a52cbe3de000e021bfb0f1b4dd80bdcebc219a5ca895caf829433:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Canonical item identity unverified",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published reward name and source context"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Module:Resources/data",
+          "scope": "Resource record has an empty InternalName"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fragments/Ghoul",
+          "scope": "Ghoul bounty and enemy acquisition"
+        }
+      ],
+      "nextAction": "Find an authoritative canonical inventory identity for the fragment. The pinned WFCD catalog and Wiki resource record do not supply one."
+    },
+    {
+      "key": "official-drop-table:e03bdf9c5ebd296a1077966a1e3ef71ca8976e9131ee42fa0c249e4afba33b3a:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Canonical item identity unverified",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published reward name and source context"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Module:Resources/data",
+          "scope": "Resource record has an empty InternalName"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fragments/Ghoul",
+          "scope": "Ghoul bounty and enemy acquisition"
+        }
+      ],
+      "nextAction": "Find an authoritative canonical inventory identity for the fragment. The pinned WFCD catalog and Wiki resource record do not supply one."
+    },
+    {
+      "key": "official-drop-table:c0526d356e21a967f2b521cb2040f28a8552f667d38bdb52773c9345b213e1f0:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Power_Cell",
+          "scope": "Power Cells are mission pickups used in Excavation and Defection"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    },
+    {
+      "key": "official-drop-table:64176bcc83906ff995ee05e15c744f358f29e6a7f246b12f9aa3f1fce015507f:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Power_Cell",
+          "scope": "Power Cells are mission pickups used in Excavation and Defection"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    },
+    {
+      "key": "official-drop-table:a7e9077197de339c5c17528f0dca91b883901797c3987d6dd698da251abb2eb9:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Power_Cell",
+          "scope": "Power Cells are mission pickups used in Excavation and Defection"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    },
+    {
+      "key": "official-drop-table:ab93373c2a374f3674571f940c1d5ffe4e96eab8efea17642f8c60f419d1ae81:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Power_Cell",
+          "scope": "Power Cells are mission pickups used in Excavation and Defection"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    },
+    {
+      "key": "official-drop-table:1ff979eaa9401e4205a8c8eeb2c5528f7709a07984eb16eb21dc9715108a409e:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Power_Cell",
+          "scope": "Power Cells are mission pickups used in Excavation and Defection"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    },
+    {
+      "key": "official-drop-table:692ffb90a8c9fe2994e6bd43609c43af8b91d1f7159892db20ececcbf2010eed:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Power_Cell",
+          "scope": "Power Cells are mission pickups used in Excavation and Defection"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    },
+    {
+      "key": "official-drop-table:61a294470cafb0f34edf079ec2cf742747d5244438d05025df757a7fe3d71fee:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Power_Cell",
+          "scope": "Power Cells are mission pickups used in Excavation and Defection"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    },
+    {
+      "key": "official-drop-table:9072da562c52c25313f08aac71fd45a994531a29edcdb172d08fefa13bc74317:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Power_Cell",
+          "scope": "Power Cells are mission pickups used in Excavation and Defection"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    },
+    {
+      "key": "official-drop-table:a591bf668aab32d20d2b295d6b63ef882e3f7c87936eec3d233e725d49198794:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Power_Cell",
+          "scope": "Power Cells are mission pickups used in Excavation and Defection"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    },
+    {
+      "key": "official-drop-table:0600c338635f65677185d90361fdea6b7019e67da1522bb0a76a1d5bd4f0d8d9:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Power_Cell",
+          "scope": "Power Cells are mission pickups used in Excavation and Defection"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    },
+    {
+      "key": "official-drop-table:b18b6a5e706ad92329b7ec0a76b825d06259ec2d75d7e824d7956583d216e1ca:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Power_Cell",
+          "scope": "Power Cells are mission pickups used in Excavation and Defection"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    },
+    {
+      "key": "official-drop-table:942fb560cd0de4a0bb5a593822e6a6839ea111b22733fd0fb6b59abdea17b157:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local coolant canister",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Official Powercell source and drop chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Coolant_Raknoid",
+          "scope": "Refined coolant canister used to seal Thermia Fractures"
+        }
+      ],
+      "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
+    }
+  ]
+}

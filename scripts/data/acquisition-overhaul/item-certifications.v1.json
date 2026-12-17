@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint|data:nightwave/cred-offerings"
+      ],
+      "scope": "All current acquisition methods for the component blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Nightwave_%28Landing_Craft%29",
+          "scope": "All component blueprints and price",
+          "version": "Observed 2026-12-16"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nightwave/Offerings",
+          "scope": "Always available, 35 Cred",
+          "version": "Observed 2026-12-16"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/43-5-0",
+          "scope": "Permanent offering and replacement of seasonal rank rewards",
+          "version": "Update 43.5"
+        }
+      ],
+      "fingerprint": "7894c743710d0322169b02475e73e82b27fad35a9f6dc4827a1dff86b89b2f91"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint|data:nightwave/cred-offerings"
+      ],
+      "scope": "All current acquisition methods for the component blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Nightwave_%28Landing_Craft%29",
+          "scope": "All component blueprints and price",
+          "version": "Observed 2026-12-16"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nightwave/Offerings",
+          "scope": "Always available, 35 Cred",
+          "version": "Observed 2026-12-16"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/43-5-0",
+          "scope": "Permanent offering and replacement of seasonal rank rewards",
+          "version": "Update 43.5"
+        }
+      ],
+      "fingerprint": "d7d172cc8f672af649880002a1500a591b5c4a53e0780a8240f940eef0587739"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint|data:nightwave/cred-offerings"
+      ],
+      "scope": "All current acquisition methods for the component blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Nightwave_%28Landing_Craft%29",
+          "scope": "All component blueprints and price",
+          "version": "Observed 2026-12-16"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nightwave/Offerings",
+          "scope": "Always available, 35 Cred",
+          "version": "Observed 2026-12-16"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/43-5-0",
+          "scope": "Permanent offering and replacement of seasonal rank rewards",
+          "version": "Update 43.5"
+        }
+      ],
+      "fingerprint": "8c5d8de2b725a48cd6e242016a9c3e3051df2668e7cc891b9b6afb8a067ef59e"
+    }
+  ]
+}

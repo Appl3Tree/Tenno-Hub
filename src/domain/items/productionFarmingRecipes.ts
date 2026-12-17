@@ -6,7 +6,7 @@ export const PRODUCTION_CRAFTING_RECIPES = recipes as Record<string, Requirement
 type PreferredRecipe = {
     id: string;
     outputQuantity: number | null;
-    provenance: "alecaframe" | "wfcd" | "wiki-blueprint";
+    provenance: "alecaframe" | "wfcd" | "wiki-blueprint" | "public-export";
     ingredients: RequirementRecipe["ingredients"];
     blueprintRequirements: Array<{ itemId: string; count: number }>;
 };
@@ -15,6 +15,7 @@ const byOutput = new Map<string, PreferredRecipe[]>();
 for (const rows of Object.values(PRODUCTION_CRAFTING_RECIPES)) {
     for (const recipe of rows) {
         const provenance = recipe.id.startsWith("alecaframe:") ? "alecaframe" as const
+            : recipe.id.startsWith("public-export:") ? "public-export" as const
             : recipe.id.startsWith("warframe-wiki:") ? "wiki-blueprint" as const : "wfcd" as const;
         const preferred = { id: recipe.id, outputQuantity: recipe.outputQuantity, provenance, ingredients: recipe.ingredients, blueprintRequirements: recipe.blueprints };
         const outputs = byOutput.get(recipe.outputItemId) ?? [];

@@ -14,6 +14,12 @@ export type OfficialRow = {
     isEvent?: boolean;
     chance: number;
     trigger?: number;
+    tableFingerprint?: string;
+    sourceTableId?: string;
+    /** Published mutually exclusive mission slots combined for this reward. */
+    combinedSlotChances?: number[];
+    /** Distinct bundle sizes in the same cache reward table. */
+    cacheQuantity?: number;
 };
 
 export type OfficialRewardIdentityResolution =
@@ -35,7 +41,7 @@ const bountyRegions: Record<string, string> = {
 
 type OfficialSourceIdentity = { label: string; prereqIds?: string[] };
 
-function parseQuantityLabel(label: string): { quantity: number; rewardLabel: string } | null {
+export function parseQuantityLabel(label: string): { quantity: number; rewardLabel: string } | null {
     const match = label.trim().match(/^([\d,]+)(?:\s*[xX]\s*|\s+)(.+)$/);
     if (!match) return null;
     const quantity = Number(match[1]!.replace(/,/g, ""));
@@ -43,7 +49,7 @@ function parseQuantityLabel(label: string): { quantity: number; rewardLabel: str
     return Number.isSafeInteger(quantity) && quantity > 0 && rewardLabel ? { quantity, rewardLabel } : null;
 }
 
-function sourceKindForOfficialSection(section: string): AcquisitionRoute["sourceKind"] | null {
+export function sourceKindForOfficialSection(section: string): AcquisitionRoute["sourceKind"] | null {
     if (section === "Missions" || section === "Sorties" || bountyRegions[section]) return "mission";
     if (section === "Mod Drops by Source" || section === "Blueprint/Item Drops by Source"
         || section === "Resource Drops by Source" || section === "Additional Item Drops by Source") return "enemy";
@@ -64,7 +70,7 @@ function officialContextIdentity(route: Pick<AcquisitionRoute, "sourceId" | "sou
     }]);
 }
 
-function officialRowContext(row: OfficialRow, source: OfficialSourceIdentity, sourceKind: AcquisitionRoute["sourceKind"]): AcquisitionRoute["context"] | null {
+export function officialRowContext(row: OfficialRow, source: OfficialSourceIdentity, sourceKind: AcquisitionRoute["sourceKind"]): AcquisitionRoute["context"] | null {
     const context: AcquisitionRoute["context"] = { locationLabel: source.label };
     if (row.section === "Missions") {
         if (!row.sourceId.startsWith("data:node/") || !row.gameMode) return null;
@@ -147,10 +153,64 @@ export function normalizeOfficialMissionRows(rows: OfficialRow[]): OfficialRow[]
     });
 }
 
-/** Parse only contexts whose identity can be mapped to a normalized source without guessing. */
+/** Combine repeated reward slots only for complete, single mission rotation tables.
+ * Published percentages are rounded, so the table total may differ slightly from 1.
+ * Keep every source row and its original slot probabilities for reconciliation.
+ */
+export function combineVerifiedMissionSlots(rows: OfficialRow[]): OfficialRow[] {
+    const tables = new Map<string, number[]>();
+    for (const [index, row] of rows.entries()) {
+        if (row.section !== "Missions" || !row.gameMode || row.trigger !== undefined) continue;
+        const key = JSON.stringify([row.sourceId, row.gameMode, row.isEvent ?? false, row.rotation ?? null]);
+        const indexes = tables.get(key) ?? [];
+        indexes.push(index); tables.set(key, indexes);
+    }
+    const combined = new Map<number, OfficialRow>();
+    const cacheBundles = new Map<string, Array<{ index: number; quantity: number }>>();
+    for (const [index, row] of rows.entries()) {
+        if (row.section !== "Missions" || row.gameMode !== "Caches") continue;
+        const parsed = parseQuantityLabel(row.label);
+        const key = JSON.stringify([row.sourceId, row.rotation ?? null, norm(parsed?.rewardLabel ?? row.label)]);
+        const group = cacheBundles.get(key) ?? [];
+        group.push({ index, quantity: parsed?.quantity ?? 1 }); cacheBundles.set(key, group);
+    }
+    for (const group of cacheBundles.values()) {
+        if (new Set(group.map(slot => slot.quantity)).size < 2) continue;
+        for (const slot of group) combined.set(slot.index, { ...rows[slot.index]!, cacheQuantity: slot.quantity });
+    }
+    for (const indexes of tables.values()) {
+        const total = indexes.reduce((sum, index) => sum + rows[index]!.chance, 0);
+        if (Math.abs(total - 1) > indexes.length * 0.00005001) continue;
+        const labels = new Map<string, number[]>();
+        for (const index of indexes) {
+            if (/\b(?:Endo|Credits(?: Cache)?)$/i.test(rows[index]!.label)) continue;
+            const key = norm(rows[index]!.label);
+            const slots = labels.get(key) ?? [];
+            slots.push(index); labels.set(key, slots);
+        }
+        for (const slots of labels.values()) {
+            if (slots.length < 2) continue;
+            const chances = slots.map(index => rows[index]!.chance);
+            const chance = chances.reduce((sum, value) => sum + value, 0);
+            if (chance > 1) continue;
+            for (const index of slots) combined.set(index, { ...(combined.get(index) ?? rows[index]!), chance, combinedSlotChances: chances });
+        }
+    }
+    return rows.map((row, index) => combined.get(index) ?? row);
+}
+
+/** Fingerprint the complete table, preserving repeated slots and published precision. */
+export function modTableFingerprint(rows: Array<{ label: string; chance: number; trigger?: number }>): string {
+    const slots = rows.map((row) => [norm(row.label), Math.round(row.chance * 10000),
+        row.trigger === undefined ? null : Math.round(row.trigger * 10000)]);
+    slots.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+    return createHash("sha256").update(JSON.stringify(slots)).digest("hex");
+}
+
 export function parseOfficialDropTables(html: string): { rows: OfficialRow[]; sections: Record<string, number> } {
     const rows: OfficialRow[] = [];
     const sections: Record<string, number> = {};
+    const modTables = new Map<string, OfficialRow[][]>();
     const blocks = /<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>|<table\b[^>]*>([\s\S]*?)<\/table>/gi;
     let section = "";
     for (const block of html.matchAll(blocks)) {
@@ -162,6 +222,7 @@ export function parseOfficialDropTables(html: string): { rows: OfficialRow[]; se
         let trigger: number | undefined;
         let gameMode: string | undefined;
         let isEvent: boolean | undefined;
+        let modTable: OfficialRow[] | undefined;
         for (const row of block[2].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
             const cells = [...row[1].matchAll(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((cell) => ({ tag: cell[1].toLowerCase(), value: clean(cell[2]) })).filter((cell) => cell.value);
             if (!cells.length) continue;
@@ -176,6 +237,11 @@ export function parseOfficialDropTables(html: string): { rows: OfficialRow[]; se
                     const expected = ({ "Mod Drops by Source": "enemy-mod", "Blueprint/Item Drops by Source": "enemy-drop", "Resource Drops by Source": "resource-by-avatar", "Additional Item Drops by Source": "additional-item-by-avatar" } as Record<string, string>)[section];
                     sourceId = kind === expected ? dataSourceId([kind, chance[1]]) : undefined;
                     trigger = Number(chance[2]) / 100;
+                    if (section === "Mod Drops by Source" && sourceId) {
+                        modTable = [];
+                        const tables = modTables.get(sourceId) ?? [];
+                        tables.push(modTable); modTables.set(sourceId, tables);
+                    }
                     continue;
                 }
                 sourceId = undefined; rotation = undefined; refinement = undefined; stage = undefined; trigger = undefined; gameMode = undefined; isEvent = undefined;
@@ -201,9 +267,20 @@ export function parseOfficialDropTables(html: string): { rows: OfficialRow[]; se
             if (!chance) continue;
             const value = Number(chance[1]) / 100;
             if (!Number.isFinite(value) || value < 0 || value > 1 || (trigger !== undefined && trigger > 1)) continue;
-            rows.push({ section, sourceId, label: cells[0].value, chance: value, ...(rotation ? { rotation } : {}), ...(refinement ? { refinement } : {}), ...(stage ? { stage } : {}), ...(gameMode ? { gameMode, isEvent } : {}), ...(trigger !== undefined ? { trigger } : {}) });
+            const parsedRow: OfficialRow = { section, sourceId, label: cells[0].value, chance: value, ...(rotation ? { rotation } : {}), ...(refinement ? { refinement } : {}), ...(stage ? { stage } : {}), ...(gameMode ? { gameMode, isEvent } : {}), ...(trigger !== undefined ? { trigger } : {}) };
+            rows.push(parsedRow);
+            if (section === "Mod Drops by Source") modTable?.push(parsedRow);
             sections[section] = (sections[section] ?? 0) + 1;
         }
+    }
+    // Same-name enemies can have distinct tables. Preserve their complete
+    // distributions so a later crosswalk can identify each table safely.
+    for (const tables of modTables.values()) {
+        const fingerprints = tables.map((table) => modTableFingerprint(table.map((r) => ({
+            label: r.label, chance: r.chance, trigger: r.trigger,
+        }))));
+        if (new Set(fingerprints).size < 2) continue;
+        tables.forEach((table, index) => table.forEach((row) => { row.tableFingerprint = fingerprints[index]; }));
     }
     return { rows, sections };
 }
@@ -234,11 +311,13 @@ export function buildOfficialRouteAdditionReport(
     const rowIndexesByRoute = new Map<string, number[]>();
     const conflictingRowIndexes = new Set<number>();
     for (const [rowIndex, row] of official.entries()) {
+        if (row.tableFingerprint && !row.sourceTableId) continue;
         if (onlyRowIndexes && !onlyRowIndexes.has(rowIndex)) continue;
         const sourceKind = sourceKindForOfficialSection(row.section);
         if (!sourceKind) continue;
         const directIdentity = resolveName(row.label, row);
-        const sourceRoutes = bySource.get(row.sourceId) ?? [];
+        const sourceRoutes = (bySource.get(row.sourceId) ?? []).filter((route) => !row.sourceTableId
+            || route.context.tableId?.endsWith("/" + row.sourceTableId));
         const exactAliases = sourceRoutes.filter((route) => route.rewardAlias.scope === "exact-source"
             && norm(route.rewardAlias.value) === norm(row.label));
         const exactAliasIds = [...new Set(exactAliases.map((route) => route.rewardItemId))];
@@ -253,8 +332,9 @@ export function buildOfficialRouteAdditionReport(
                 ? { id: quantityAliasIds[0]!, evidence: quantityAliases.find((route) => route.rewardItemId === quantityAliasIds[0])!.rewardAlias.evidence }
                 : null));
         if (!identity || exactAliasIds.length > 1 || (quantityLabel && !quantityIdentity && quantityAliasIds.length > 1)) continue;
-        const quantity = !directIdentity && !exactAliasIds.length && quantityLabel ? quantityLabel.quantity : null;
-        const label = quantity !== null ? quantityLabel!.rewardLabel : row.label;
+        const parsedQuantity = !directIdentity && !exactAliasIds.length && quantityLabel ? quantityLabel.quantity : null;
+        const quantity = row.cacheQuantity ?? parsedQuantity;
+        const label = parsedQuantity !== null ? quantityLabel!.rewardLabel : row.label;
         const source = sources?.[row.sourceId];
         if (sources && !source) continue;
         const directContext = source ? officialRowContext(row, source, sourceKind) : null;
@@ -267,12 +347,18 @@ export function buildOfficialRouteAdditionReport(
                 && norm(c.gameMode ?? "") === norm(row.gameMode ?? "") && (c.isEvent ?? false) === row.isEvent;
             return Boolean(c.bountyTier && row.stage && norm(c.stageLabel ?? "") === norm(row.stage));
         });
-        const context = directContext ?? (anchors.length === 1 ? anchors[0]!.context : null);
+        const tableAnchor = row.sourceTableId ? [...anchors].sort((a, b) =>
+            (a.context.tableId ?? "").localeCompare(b.context.tableId ?? ""))[0] : undefined;
+        const context = row.sourceTableId ? tableAnchor?.context : directContext ?? (anchors.length === 1 ? anchors[0]!.context : null);
         if (!context) continue;
         const candidateIdentity = { sourceId: row.sourceId, sourceKind, context };
-        if (routes.some((route) => route.rewardItemId === identity.id && officialContextIdentity(route) === officialContextIdentity(candidateIdentity))) continue;
+        if (row.sourceTableId
+            ? sourceRoutes.some((route) => route.rewardItemId === identity.id)
+            : routes.some((route) => route.rewardItemId === identity.id && officialContextIdentity(route) === officialContextIdentity(candidateIdentity)
+                && (quantity === null || route.quantityMin === quantity && route.quantityMax === quantity))) continue;
         const id = "official-route:" + createHash("sha256")
-            .update(JSON.stringify([identity.id, officialContextIdentity(candidateIdentity)]))
+            .update(JSON.stringify([identity.id, officialContextIdentity(candidateIdentity), ...(row.sourceTableId ? [row.sourceTableId] : []),
+                ...(row.cacheQuantity !== undefined ? ["quantity", quantity] : [])]))
             .digest("hex").slice(0, 24);
         const evidence = { source: "official" as const, dataset: "Digital Extremes published drop tables", recordKey: row.section, sourceUrl: OFFICIAL_DROP_TABLE_URL, confidence: "verified" as const };
         const chance: AcquisitionRoute["chance"] = row.trigger === undefined
@@ -355,7 +441,14 @@ export function reconcileOfficialDropTables(
     };
     for (const [rowIndex, row] of official.entries()) {
         const counts = report.bySection[row.section] ??= { matched: 0, unmatched: 0, ambiguous: 0 };
-        const sourceRoutes = bySource.get(row.sourceId) ?? [];
+        if (row.tableFingerprint && !row.sourceTableId) {
+            report.ambiguous++; counts.ambiguous++;
+            addGap({ reason: "source-table-identity-unresolved", identityResolution: "canonical-ambiguous",
+                sourceRouteCount: (bySource.get(row.sourceId) ?? []).length, rewardRouteCount: 0, contextRouteCount: 0, row, rowIndex });
+            continue;
+        }
+        const sourceRoutes = (bySource.get(row.sourceId) ?? []).filter((route) => !row.sourceTableId
+            || route.context.tableId?.endsWith("/" + row.sourceTableId));
         const directResolution = resolveRewardIdentity?.(row.label, row) ?? { status: "missing" as const };
         const fullSourceAlias = sourceRoutes.some((route) => route.rewardAlias.scope === "exact-source"
             && norm(route.rewardAlias.value) === norm(row.label));
@@ -383,6 +476,15 @@ export function reconcileOfficialDropTables(
                 : resolution.status === "resolved" ? "canonical-exact"
                     : resolution.status === "ambiguous" ? "canonical-ambiguous" : "canonical-missing";
         const candidates = labelRoutes.filter((route) => {
+            // Cache tables can award the same item in distinct bundle sizes.
+            // An unprefixed item is one; unknown legacy quantities may match only that single.
+            if (row.cacheQuantity !== undefined) {
+                const expected = row.cacheQuantity;
+                if (route.quantityMin !== null && (route.quantityMin !== expected || route.quantityMax !== expected)) return false;
+                if (route.quantityMin === null && expected !== 1) return false;
+            }
+            // Mission rewards and regional pickups are distinct rolls on the same node.
+            if (row.section === "Missions" && route.evidence.some(e => e.dataset === "Warframe Wiki: Region Resource")) return false;
             const c = route.context;
             if ((c.rotation ?? "") !== (row.rotation ?? "")) return false;
             if (row.refinement && c.refinement !== row.refinement) return false;
@@ -419,8 +521,9 @@ export function reconcileOfficialDropTables(
             ? { kind: "known", value: row.chance, semantics: "table-slot" }
             : { kind: "conditional", value: row.chance, semantics: "table-slot", condition: "Source drop roll", trigger: { kind: "known", value: row.trigger, semantics: "independent-roll" } };
         for (const route of candidates) {
-            const quantity = explicitQuantity !== null && norm(route.rewardAlias.value) === norm(rewardLabel)
-                ? { quantityMin: explicitQuantity, quantityMax: explicitQuantity } : undefined;
+            const cacheQuantity = row.cacheQuantity ?? null;
+            const quantity = cacheQuantity !== null || explicitQuantity !== null && norm(route.rewardAlias.value) === norm(rewardLabel)
+                ? { quantityMin: cacheQuantity ?? explicitQuantity!, quantityMax: cacheQuantity ?? explicitQuantity! } : undefined;
             const prior = proposals.get(route.id);
             if (prior) {
                 if (JSON.stringify(prior.chance) !== JSON.stringify(next) || JSON.stringify(prior.quantity) !== JSON.stringify(quantity)) prior.conflicting = true;

@@ -102,3 +102,9 @@ describe("production acquisition reconciliation", () => {
         expect(resolveAlecaFrameVendorLocation("Cephalon Suda, Genius", sources)?.sourceId).toBe("data:vendor/syndicate/cephalon-suda");
     });
 });
+
+it("preserves distinct cache bundle quantities in the final pass", () => {
+    const single = { ...route("single", "official"), context: { nodeId: "data:node/test", gameMode: "Caches" }, quantityMin: 1, quantityMax: 1 };
+    const double = { ...single, id: "double", quantityMin: 2, quantityMax: 2 };
+    expect(reconcileProductionAcquisition([single, double], { preserveCacheBundles: true }).routes).toHaveLength(2);
+});

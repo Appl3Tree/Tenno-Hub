@@ -1,0 +1,5608 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-16",
+  "marketRevision": 2808502,
+  "facts": [
+    {
+      "routeId": "route:000c6adc8a57f9a8b33968b0",
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrineerLeverActionPistol/GLAPistol",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Marelok"
+    },
+    {
+      "routeId": "route:011260c267e4a1ab28a054ad",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Gunblade/TnoGunblade",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Redeemer"
+    },
+    {
+      "routeId": "route:0173dbabba1840aa494de6dc",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/QuillDartgun/QuillDartGunWeapon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hystrix"
+    },
+    {
+      "routeId": "route:01b40347cf5c78b0f9c55482",
+      "itemId": "items:/Lotus/Powersuits/Archwing/DemolitionJetPack/DemolitionJetPack",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Elytron"
+    },
+    {
+      "routeId": "route:01cf90dc09f21b0f7c09813e",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Galatine Blueprint"
+    },
+    {
+      "routeId": "route:0299696e10c3875bb3e899da",
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkLexPistols",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Aklex"
+    },
+    {
+      "routeId": "route:02aa9f72846a1515fa2e14bf",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Soma/SomaDualKamas",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Raza"
+    },
+    {
+      "routeId": "route:02c0502af7d6bc3004166e88",
+      "itemId": "items:/Lotus/Weapons/Thanotech/EntSphereHammer/EntSphereHammer",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Ekhein",
+      "revision": 2789898,
+      "field": "Item infobox",
+      "label": "Ekhein"
+    },
+    {
+      "routeId": "route:02d51ec936b4999450869b14",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnRevolverRifle/TnRevolverRifleGun",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Veldt",
+      "revision": 2789965,
+      "field": "Item infobox",
+      "label": "Veldt"
+    },
+    {
+      "routeId": "route:02d56083d29697fc2240601a",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSplitLaser/CrpSplitLaser",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Convectrix"
+    },
+    {
+      "routeId": "route:03a821bca5095debe6f562e4",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Amphis Blueprint"
+    },
+    {
+      "routeId": "route:03cf311b5a191414dfb65efa",
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Latron"
+    },
+    {
+      "routeId": "route:041dc7ce36f83213b2d5412c",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Cobra & Crane Blueprint"
+    },
+    {
+      "routeId": "route:0540035f5e25b7cc2a818bd2",
+      "itemId": "items:/Lotus/Powersuits/Runner/Runner",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Gauss"
+    },
+    {
+      "routeId": "route:0602128d1249f62c0b87acfa",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Stradavar Blueprint"
+    },
+    {
+      "routeId": "route:06af54cd8a1d0cd9c25d6810",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Karyst Blueprint"
+    },
+    {
+      "routeId": "route:07374411e614283ce7f9b7b9",
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/CorpusMinigun",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Cestra"
+    },
+    {
+      "routeId": "route:07bb747de50e55ba01c2c1db",
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/InfTransformClaw/InfTransformClawsWeapon",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Keratinos",
+      "revision": 2820126,
+      "field": "Item infobox",
+      "label": "Keratinos"
+    },
+    {
+      "routeId": "route:07dd261926061317e75110ac",
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnQueenGuardDualPistol/GrnQueenGuardDualPistols",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Twin Rogga"
+    },
+    {
+      "routeId": "route:088b033efca4f1d49ed88ed5",
+      "itemId": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrineerAkimboPistol",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Twin Gremlins"
+    },
+    {
+      "routeId": "route:08953d728f464e2c579c71f8",
+      "itemId": "items:/Lotus/Powersuits/BrokenFrame/BrokenFrame",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Xaku"
+    },
+    {
+      "routeId": "route:08973cbec1a523386843eb7a",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Spira Blueprint"
+    },
+    {
+      "routeId": "route:08a3366c124f76da606885f5",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint",
+      "currency": "Credits",
+      "price": 65000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kronen Blueprint"
+    },
+    {
+      "routeId": "route:08f219060d887ecfb136b2b4",
+      "itemId": "items:/Lotus/Weapons/Archon/Melee/Whip/ArchonWhipPlayerWep",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Verdilac",
+      "revision": 2804985,
+      "field": "Item infobox",
+      "label": "Verdilac"
+    },
+    {
+      "routeId": "route:094c8af28fcf2f60c2ead294",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/RevenantShotgun/RevenantShotgun",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Phantasma"
+    },
+    {
+      "routeId": "route:09a635192ce6ad8eaa3d2c3d",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint",
+      "currency": "Credits",
+      "price": 40000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kama Blueprint"
+    },
+    {
+      "routeId": "route:0a39006ef36737bccbb2c70b",
+      "itemId": "items:/Lotus/Powersuits/Archwing/StealthJetPack/StealthJetPack",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Itzal"
+    },
+    {
+      "routeId": "route:0a5d7410d9fdbc91794a1523",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Rubico Blueprint"
+    },
+    {
+      "routeId": "route:0aa460b2b9f92e55176e2283",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Equinox Blueprint"
+    },
+    {
+      "routeId": "route:0af4433228c15d81e26b1e8b",
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnDWUniques/GrnTwinKohmaks",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Twin Kohmak"
+    },
+    {
+      "routeId": "route:0b0e4f525f496ee18f219688",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Staff/MonkSpade/TnoMonkStaff",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tipedo"
+    },
+    {
+      "routeId": "route:0b87b81d87ddb1b0c50526c5",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hydroid Blueprint"
+    },
+    {
+      "routeId": "route:0bc27ef84d5b16909070947e",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Twin Vipers Blueprint"
+    },
+    {
+      "routeId": "route:0be79879a66d1fb188b152a0",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Astilla Blueprint"
+    },
+    {
+      "routeId": "route:0caa1b4ac53591421864edb9",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kestrel Blueprint"
+    },
+    {
+      "routeId": "route:0cad6409e5289d6d77b2d377",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnHarpoonGun/GrnHarpoonGun",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Harpak"
+    },
+    {
+      "routeId": "route:0d45c0ca092401e96b70d0c9",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/GrenadeLauncher",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Penta"
+    },
+    {
+      "routeId": "route:0d47d2e341d04d57eb57fee7",
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Polearm/CorpusPolearm01/CorpusPolearmWeapon",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Serro"
+    },
+    {
+      "routeId": "route:0e768976391838486ab39155",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchSwordHook/ArchHookSwordWeapon",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Agkuza"
+    },
+    {
+      "routeId": "route:0eb3fb287dd49a11f2f08fab",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchwingHeavyPistols/ArchHeavyPistols",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Decurion"
+    },
+    {
+      "routeId": "route:0f13aea5dff186ff12424620",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/GarudaCrossbow/GarudaCrossbow",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nagantaka"
+    },
+    {
+      "routeId": "route:1049529598abad384cb454c8",
+      "itemId": "items:/Lotus/Powersuits/Choir/Choir",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Jade"
+    },
+    {
+      "routeId": "route:107ff5ea324f9feb406e063e",
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/AsymetricalBow/AsymetricalBow",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Daikyu"
+    },
+    {
+      "routeId": "route:11112826757d06f2d51b0a94",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mutalist Cernos Blueprint"
+    },
+    {
+      "routeId": "route:11687e6dbcbc716a66224e1a",
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpSentAmalgPistol/CrpSentAmalgPistol",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Cyanex",
+      "revision": 2795374,
+      "field": "Item infobox",
+      "label": "Cyanex"
+    },
+    {
+      "routeId": "route:1186514abfa5990a3ea363c5",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
+      "currency": "Credits",
+      "price": 100000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nekros Blueprint"
+    },
+    {
+      "routeId": "route:11c07efe912a1b8c7c7f421e",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Tonfa/TonfaContestWinner/TennoTonfa",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kronen"
+    },
+    {
+      "routeId": "route:120a92834b7259acc3d1493d",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Cyngas Blueprint"
+    },
+    {
+      "routeId": "route:125fd868628e66b563e39ad2",
+      "itemId": "items:/Lotus/Weapons/Infested/Pistols/InfBeamPistol/InfBeamPistol",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Catabolyst",
+      "revision": 2785507,
+      "field": "Item infobox",
+      "label": "Catabolyst"
+    },
+    {
+      "routeId": "route:1300fea638c24de639549bbe",
+      "itemId": "items:/Lotus/Powersuits/Garuda/Garuda",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Garuda"
+    },
+    {
+      "routeId": "route:141afe1f3dd4847cab047de8",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/Spears/Railgun/CorpusRailgun",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ferrox"
+    },
+    {
+      "routeId": "route:142d580ad866cbe31b55afc4",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnRailjackRifle/RailjackRifleGun",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Quellor",
+      "revision": 2791906,
+      "field": "Item infobox",
+      "label": "Quellor"
+    },
+    {
+      "routeId": "route:14327073de41cbe4ebca239b",
+      "itemId": "items:/Lotus/Types/Sentinels/SentinelPowersuits/MeleePetPowerSuit",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Helios"
+    },
+    {
+      "routeId": "route:1524ccb6e09329e2bd0bf289",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnOdaliskSmg/TnOdaliskSmgPistol",
+      "currency": "Platinum",
+      "price": 120,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Velox"
+    },
+    {
+      "routeId": "route:1599f08ab9e32e6d9b8a014b",
+      "itemId": "items:/Lotus/Powersuits/PaxDuviricus/PaxDuviricus",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kullervo"
+    },
+    {
+      "routeId": "route:168ba988e99e0585b1d475b0",
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/CrpVenusHatchet/CrpVenusHatchet",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Kreska",
+      "revision": 2789418,
+      "field": "Item infobox",
+      "label": "Kreska"
+    },
+    {
+      "routeId": "route:176a0064ce865707aa04a42a",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Fulmin",
+      "revision": 2783921,
+      "field": "Item infobox",
+      "label": "Fulmin Blueprint"
+    },
+    {
+      "routeId": "route:18bb9f986224d95c4f780ce0",
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/TennoAR",
+      "currency": "Platinum",
+      "price": 265,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Soma"
+    },
+    {
+      "routeId": "route:18dc10ba062c754d1f3878b2",
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/HuntingBow",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Paris"
+    },
+    {
+      "routeId": "route:18f8bfe56d5f203c9f64f800",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Katana",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nikana"
+    },
+    {
+      "routeId": "route:19652fdcb759ebf192bebd7d",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hikou Blueprint"
+    },
+    {
+      "routeId": "route:1983a3acf18aa12d3db11494",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Nunchaku/Nunchaku/Nunchaku",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ninkondi"
+    },
+    {
+      "routeId": "route:1a1225ea6d2a5c3fa0d324f1",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Fist/Fist",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Furax"
+    },
+    {
+      "routeId": "route:1a38285c9efeb0e685058d82",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akmagnus Blueprint"
+    },
+    {
+      "routeId": "route:1a8293f343c80579e442102c",
+      "itemId": "items:/Lotus/Powersuits/Frumentarius/Frumentarius",
+      "currency": "Platinum",
+      "price": 370,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Cyte-09"
+    },
+    {
+      "routeId": "route:1ab80f2896bc88493d3adddb",
+      "itemId": "items:/Lotus/Powersuits/Ember/Ember",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ember"
+    },
+    {
+      "routeId": "route:1afe2e0de3b5b049593189ac",
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/LiDagger/LiDagger",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Spira"
+    },
+    {
+      "routeId": "route:1b493ecfd3309d6016b7c067",
+      "itemId": "items:/Lotus/Powersuits/EntratiMech/ThanoTech",
+      "currency": "Platinum",
+      "price": 375,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Bonewidow"
+    },
+    {
+      "routeId": "route:1b8d81648db1a733722cdec1",
+      "itemId": "items:/Lotus/Weapons/Infested/LongGuns/QuantaFullyInfested/InfQuantaRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Paracyst"
+    },
+    {
+      "routeId": "route:1bcd99bdcbf9a5a035290725",
+      "itemId": "items:/Lotus/Powersuits/Loki/Loki",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Loki"
+    },
+    {
+      "routeId": "route:1c800fbbce73f186ae033716",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Dagger/Dagger",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Heat Dagger"
+    },
+    {
+      "routeId": "route:1cabddc858942c95ebb8d55a",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ripkas Blueprint"
+    },
+    {
+      "routeId": "route:1cc69c6738cc92068cbaf614",
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle",
+      "currency": "Platinum",
+      "price": 250,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Vectis"
+    },
+    {
+      "routeId": "route:1d3c1cc799250a640599de03",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint",
+      "currency": "Credits",
+      "price": 40000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ballistica Blueprint"
+    },
+    {
+      "routeId": "route:1d7ed4f85995618fef06d5b1",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Ether Blueprint"
+    },
+    {
+      "routeId": "route:1dc69e4908e035240f8ae7ec",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCatalyst",
+      "currency": "Platinum",
+      "price": 20,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Orokin Catalyst"
+    },
+    {
+      "routeId": "route:1e2f86effd39da0ec1f0bfda",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Frost Blueprint"
+    },
+    {
+      "routeId": "route:1f9bcd64890768fc6be10e52",
+      "itemId": "items:/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Gammacor"
+    },
+    {
+      "routeId": "route:1fcae1821f9117d7e5e09320",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Corvas Blueprint"
+    },
+    {
+      "routeId": "route:213fa97926d90b9ed240e27e",
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kunai"
+    },
+    {
+      "routeId": "route:21a5a36c3d4613f685f27cec",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Corinth Blueprint"
+    },
+    {
+      "routeId": "route:22400020499ee80e83f8f860",
+      "itemId": "items:/Lotus/Weapons/Lasria/LasSilencedPistol/LasSilencedPistolWeapon",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Vesper 77",
+      "revision": 2827285,
+      "field": "Item infobox",
+      "label": "Vesper 77"
+    },
+    {
+      "routeId": "route:23777eee290101e630b0f6b1",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Destreza Blueprint"
+    },
+    {
+      "routeId": "route:23a23be23e5ac4c736fd8e8c",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualDagger/DualDagger",
+      "currency": "Platinum",
+      "price": 135,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Fang"
+    },
+    {
+      "routeId": "route:23d8a8a0a3ab5491e239c07c",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Halikar Blueprint"
+    },
+    {
+      "routeId": "route:246e2bb0f975e20f7a04d878",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TigrisRedeemerSetPistol/TnoBladedPistols",
+      "currency": "Platinum",
+      "price": 235,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akjagara"
+    },
+    {
+      "routeId": "route:24c6009be96412935f429bed",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint",
+      "currency": "Credits",
+      "price": 40000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tigris Blueprint"
+    },
+    {
+      "routeId": "route:2703fcfad02dd34d3af3afc9",
+      "itemId": "items:/Lotus/Weapons/Grineer/ThrowingWeapons/GrnVorStickyBomb/GrnVorStickyBomb",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Aegrit",
+      "revision": 2804696,
+      "field": "Item infobox",
+      "label": "Aegrit"
+    },
+    {
+      "routeId": "route:278d488db6b6319c2dfa11a1",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSentExperimentRifle/CrpSentExperimentRifle",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Battacor",
+      "revision": 2814677,
+      "field": "Item infobox",
+      "label": "Battacor"
+    },
+    {
+      "routeId": "route:27f8b16781f99c1a78f30a61",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Cernos Blueprint"
+    },
+    {
+      "routeId": "route:280ecdc2dffe6aad94daab41",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Exergis Blueprint"
+    },
+    {
+      "routeId": "route:2833e1e9afe004a326ef4b55",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/TwinGrakatas",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Twin Grakatas"
+    },
+    {
+      "routeId": "route:2896e958a8f1f77bb2c1ee7e",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/GreatSword/GreatSword",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Gram"
+    },
+    {
+      "routeId": "route:28abde6eb22690ae9110e93b",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ankyros Blueprint"
+    },
+    {
+      "routeId": "route:28e87516d95b11e5be6633d8",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerSniperRifle/GrnSniperRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Vulkar"
+    },
+    {
+      "routeId": "route:2931cd141417599b196a0d18",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Axe/WolfFrameAxeWeapon",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Sarofang",
+      "revision": 2813224,
+      "field": "Item infobox",
+      "label": "Sarofang"
+    },
+    {
+      "routeId": "route:295b5d49ad0b4041f374d64b",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/RepurposedGrineerAntiAircraftGun/ArchGRNAAGun",
+      "currency": "Platinum",
+      "price": 250,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Grattler"
+    },
+    {
+      "routeId": "route:29afa469aa9ea95685af58ec",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnCannon/GrnCannonWeapon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Zarr"
+    },
+    {
+      "routeId": "route:2a143040d6e9c91a8ba12309",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kraken Blueprint"
+    },
+    {
+      "routeId": "route:2a80bf80264b4777ad423eac",
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Glaive/CrpGlaive/CrpGlaive",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Falcor",
+      "revision": 2790171,
+      "field": "Item infobox",
+      "label": "Falcor"
+    },
+    {
+      "routeId": "route:2a85a8e6299340e101ef8f49",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpRubanRifle/CrpRubanRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Stahlta",
+      "revision": 2791907,
+      "field": "Item infobox",
+      "label": "Stahlta"
+    },
+    {
+      "routeId": "route:2b13d6511da1d51cc351237f",
+      "itemId": "items:/Lotus/Weapons/Corpus/Bow/Longbow/CrpBow",
+      "currency": "Platinum",
+      "price": 235,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Lenz"
+    },
+    {
+      "routeId": "route:2b2a18e3a63d1fae7fe034e4",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Limbo Blueprint"
+    },
+    {
+      "routeId": "route:2be5cc8dcd0b315fb49005c6",
+      "itemId": "items:/Lotus/Types/Sentinels/SentinelPowersuits/DethCubePowerSuit",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dethcube"
+    },
+    {
+      "routeId": "route:2cf83d32e9a330c0c2968a32",
+      "itemId": "items:/Lotus/Weapons/Archon/Melee/DualDaggers/ArchonDualDaggersPlayerWep",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Nepheri",
+      "revision": 2817960,
+      "field": "Item infobox",
+      "label": "Nepheri"
+    },
+    {
+      "routeId": "route:2d8e27fbd97e49148c4dadca",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/Railgun/ArchRailgun",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Velocitus"
+    },
+    {
+      "routeId": "route:2e6cb0f50af4c12cf1126029",
+      "itemId": "items:/Lotus/Types/Sentinels/SentinelPowersuits/WyrmPowerSuit",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Wyrm"
+    },
+    {
+      "routeId": "route:2ec140d5f69484f3b52d502b",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnBeltFedRifle/TnBeltFedRifleWeapon",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Reconifex",
+      "revision": 2826018,
+      "field": "Item infobox",
+      "label": "Reconifex"
+    },
+    {
+      "routeId": "route:2edb7a4b5819ec9b13324e52",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint",
+      "currency": "Credits",
+      "price": 40000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Quatz Blueprint"
+    },
+    {
+      "routeId": "route:2f1316d4f803b2644b1ee198",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Valkyr Blueprint"
+    },
+    {
+      "routeId": "route:2f6e118e46df3c597caef62b",
+      "itemId": "items:/Lotus/Powersuits/Pagemaster/Pagemaster",
+      "currency": "Platinum",
+      "price": 350,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dante"
+    },
+    {
+      "routeId": "route:2f9ce6450a39ab21ed06f1bd",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistol/HandShotGun",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Bronco"
+    },
+    {
+      "routeId": "route:300873792cdf666c4fad7689",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Furax Blueprint"
+    },
+    {
+      "routeId": "route:304efe77aa66c68352f17929",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Sibear Blueprint"
+    },
+    {
+      "routeId": "route:305f2c5a266349df5efffdff",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akjagara Blueprint"
+    },
+    {
+      "routeId": "route:30d4cec72c7f7dd4c2a65259",
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/TennoStars",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hikou"
+    },
+    {
+      "routeId": "route:30f07d27a8be2479cedfa357",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriTwoHandedKatana/DaxDuviriTwoHandedKatanaWeapon",
+      "currency": "Platinum",
+      "price": 250,
+      "title": "Azothane",
+      "revision": 2794721,
+      "field": "Item infobox",
+      "label": "Azothane"
+    },
+    {
+      "routeId": "route:314419d1bd18cc1719de43f3",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/RevenantShotgunBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Phantasma Blueprint"
+    },
+    {
+      "routeId": "route:3150e18e12f69920f041dfce",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Tonfa/Boltonfa/Boltonfa",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Boltace"
+    },
+    {
+      "routeId": "route:318b31d1700b494cbcd6a6cf",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnHopliteSpear/TnHopliteSpearGunWeapon",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Afentis",
+      "revision": 2804695,
+      "field": "Item infobox",
+      "label": "Afentis"
+    },
+    {
+      "routeId": "route:31aefca1bcece1df8ba05441",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnGorgSniperRifle/GrnGorgSniperRifle",
+      "currency": "Platinum",
+      "price": 250,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Buzlok"
+    },
+    {
+      "routeId": "route:320a5bf9bd817aa0eafb3d4b",
+      "itemId": "items:/Lotus/Types/Recipes/SentinelRecipes/TnSentinelCrossBlueprint",
+      "currency": "Credits",
+      "price": 5000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Taxon Blueprint"
+    },
+    {
+      "routeId": "route:32c597c67ce343e59ed1c407",
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrineerMicrowavegun/GrnMicrowavePistol",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nukor"
+    },
+    {
+      "routeId": "route:330c6801c3ed3c0f1fa35213",
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun",
+      "currency": "Platinum",
+      "price": 120,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Stug"
+    },
+    {
+      "routeId": "route:3323b0efd0706e7504f11c29",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint",
+      "currency": "Credits",
+      "price": 55000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ohma Blueprint"
+    },
+    {
+      "routeId": "route:3431b666c31bce39f27e1f64",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/GrnEgyptSwdWeapon",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Krohkur"
+    },
+    {
+      "routeId": "route:345b30b52a4c17dd0bc68a44",
+      "itemId": "items:/Lotus/Weapons/Tenno/Shotgun/DoubleBarrelShotgun",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Sobek"
+    },
+    {
+      "routeId": "route:348cab5d95e58d81fa78fe34",
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Atomos"
+    },
+    {
+      "routeId": "route:34e5a41f8c5fa37d84bd5ce5",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint",
+      "currency": "Credits",
+      "price": 40000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nagantaka Blueprint"
+    },
+    {
+      "routeId": "route:356b0ad415b0adb8d7a76127",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Paris Blueprint"
+    },
+    {
+      "routeId": "route:3658de874824288564d80bcd",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Gram Blueprint"
+    },
+    {
+      "routeId": "route:36f7eed957e583d96519bc79",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/TnHalberdPolearm/TnHalberdPolearmWeapon",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Cassowar",
+      "revision": 2658739,
+      "field": "Item infobox",
+      "label": "Cassowar"
+    },
+    {
+      "routeId": "route:380b149d750e092cfbdd7082",
+      "itemId": "items:/Lotus/Powersuits/Paladin/Paladin",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Oberon"
+    },
+    {
+      "routeId": "route:38852b53fd6ba9267651e277",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tonkor Blueprint"
+    },
+    {
+      "routeId": "route:38a2fbd6a578bc337facffa8",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Burston Blueprint"
+    },
+    {
+      "routeId": "route:38d98796127288ae2dc517d9",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kunai Blueprint"
+    },
+    {
+      "routeId": "route:3974b7f8c3c147301846f717",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistol/CrossBow",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Bolto"
+    },
+    {
+      "routeId": "route:39883d4515bcfc907302ca79",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nova Blueprint"
+    },
+    {
+      "routeId": "route:39cbc1ce4a4ad95bd3964afb",
+      "itemId": "items:/Lotus/Types/Sentinels/SentinelPowersuits/RadarPowerSuit",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Oxylus"
+    },
+    {
+      "routeId": "route:39d52f8da442463047f4ec07",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Penta Blueprint"
+    },
+    {
+      "routeId": "route:3a2ad4fc03fde53a39dcc22a",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Rhino Blueprint"
+    },
+    {
+      "routeId": "route:3a40692b77fadd28f62c417c",
+      "itemId": "items:/Lotus/Types/Items/Research/BioComponent",
+      "currency": "Platinum",
+      "price": 10,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mutagen Mass"
+    },
+    {
+      "routeId": "route:3a879810efdd40d1397d3dad",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Lesion Blueprint"
+    },
+    {
+      "routeId": "route:3aa91873bbc94c7581128633",
+      "itemId": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrnHeavyPistol",
+      "currency": "Platinum",
+      "price": 120,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kraken"
+    },
+    {
+      "routeId": "route:3ae35b218e1e268391fe0f48",
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpElectroMag/CrpElectroMag",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Staticor"
+    },
+    {
+      "routeId": "route:3cc192328da4af605ea3bc5e",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ThanoTechArchGun/ThanoTechArchGun",
+      "currency": "Platinum",
+      "price": 250,
+      "title": "Cortege",
+      "field": "Official availability and catalog price",
+      "label": "Cortege",
+      "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/29-6-0"
+    },
+    {
+      "routeId": "route:3d8cc4ecfa11295e792f835b",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnPriestSpear/TnPriestSpearGun",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Scourge",
+      "revision": 2785146,
+      "field": "Item infobox",
+      "label": "Scourge"
+    },
+    {
+      "routeId": "route:3e116bea10dd980362e70b06",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mesa Blueprint"
+    },
+    {
+      "routeId": "route:3e3f9c9e527645dee93fa166",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Gauntlet/Gauntlet",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ankyros"
+    },
+    {
+      "routeId": "route:3ffd31aa45e3b164c8ff1eb3",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnInkRifle/TnInkRifleWeapon",
+      "currency": "Platinum",
+      "price": 235,
+      "title": "Enkaus",
+      "revision": 2813154,
+      "field": "Item infobox",
+      "label": "Enkaus"
+    },
+    {
+      "routeId": "route:40aaa1ec4b35c54f3c60a79e",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ether Sword Blueprint"
+    },
+    {
+      "routeId": "route:4174eb9800ac1b2c0254c5bf",
+      "itemId": "items:/Lotus/Powersuits/Pacifist/Pacifist",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Baruuk"
+    },
+    {
+      "routeId": "route:41beaf0f444f8fc7cf2f8af7",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerWhip/GrineerWhip",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Atterax"
+    },
+    {
+      "routeId": "route:420b6f92cacda5ade0d1d549",
+      "itemId": "items:/Lotus/Powersuits/AntiMatter/Anti",
+      "currency": "Platinum",
+      "price": 375,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nova"
+    },
+    {
+      "routeId": "route:42f807101642d14382533f8e",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tipedo Blueprint"
+    },
+    {
+      "routeId": "route:439f829aa504540a939b4695",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Staff/Staff",
+      "currency": "Platinum",
+      "price": 65,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Bo"
+    },
+    {
+      "routeId": "route:454f879114024bc38816c65a",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/KrisDagger/KrisDagger",
+      "currency": "Platinum",
+      "price": 95,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Karyst"
+    },
+    {
+      "routeId": "route:4589d7e2e6722db3743b7f14",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tekko Blueprint"
+    },
+    {
+      "routeId": "route:45f1cf59a892afbc21ac3269",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/LongSword/EtherSword",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ether Sword"
+    },
+    {
+      "routeId": "route:45f9b09b0ccdbd9d8cc8f39f",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Twin Basolk Blueprint"
+    },
+    {
+      "routeId": "route:46097ecfc672174fdb40081a",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint",
+      "currency": "Credits",
+      "price": 40000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Kamas Blueprint"
+    },
+    {
+      "routeId": "route:468987cf757daedcb365acda",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hek Blueprint"
+    },
+    {
+      "routeId": "route:48060f8e00fa7bc09dd3cd22",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnSharbola/GrnSharbolaWeapon",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Slaytra",
+      "revision": 2804697,
+      "field": "Item infobox",
+      "label": "Slaytra"
+    },
+    {
+      "routeId": "route:4846db29610aa7d1867ba57a",
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/BurstRifle",
+      "currency": "Platinum",
+      "price": 120,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Burston"
+    },
+    {
+      "routeId": "route:49c4ea75b9b4aadedccb89a5",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tigris"
+    },
+    {
+      "routeId": "route:4c0c473724feb6430a7d4884",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShapeBlast/CrpShapeBlastShotgun",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Exergis"
+    },
+    {
+      "routeId": "route:4ccd1722b38ec2532361bd8a",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Axe/AxeWeapon",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Scindo"
+    },
+    {
+      "routeId": "route:4cd135fc9241ab6f2b0799c7",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tiberon Blueprint"
+    },
+    {
+      "routeId": "route:4df8a88ff8baa9ecc0c92fe8",
+      "itemId": "items:/Lotus/Powersuits/Nokko/Nokko",
+      "currency": "Platinum",
+      "price": 370,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nokko"
+    },
+    {
+      "routeId": "route:4e2b6d557415acc618970574",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Volnus Blueprint"
+    },
+    {
+      "routeId": "route:4eec729d38880206f8672dba",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnBardPistol/TnBardPistolGun",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Pandero"
+    },
+    {
+      "routeId": "route:4f362c501b7af03371bda71d",
+      "itemId": "items:/Lotus/Powersuits/Ranger/Ranger",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ivara"
+    },
+    {
+      "routeId": "route:4f68033c6eb05af6d64cbce7",
+      "itemId": "items:/Lotus/Powersuits/Tengu/Tengu",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Zephyr"
+    },
+    {
+      "routeId": "route:4f704b2b4533af5469c956c4",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Centaur Blueprint"
+    },
+    {
+      "routeId": "route:5071f1c3a5d14c3631e2e8f9",
+      "itemId": "items:/Lotus/Weapons/Infested/LongGuns/InfWFAccompanyingPri/InfestedBurstRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hema"
+    },
+    {
+      "routeId": "route:51289e0a65afdc8286ea1448",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tatsu Blueprint"
+    },
+    {
+      "routeId": "route:513635ec73bb67ef368652a5",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nami Solo Blueprint"
+    },
+    {
+      "routeId": "route:5146b7d76f38d0cc4bacd070",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnFlameSpear/GrnFlameSpear",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Javlok"
+    },
+    {
+      "routeId": "route:51922a7ac33d4adbe73273aa",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/PaxDuviricusShotgun/PaxDuviricusShotgun",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Rauta",
+      "revision": 2832337,
+      "field": "Item infobox",
+      "label": "Rauta"
+    },
+    {
+      "routeId": "route:51a28e34b065fe2509bd618f",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Heat Swords Blueprint"
+    },
+    {
+      "routeId": "route:51a9c412df5ecacc28cd463b",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Vauban Blueprint"
+    },
+    {
+      "routeId": "route:51ec86b7ea1a3ff2a2303d79",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Glaive"
+    },
+    {
+      "routeId": "route:527236f1ed263ac78eb7a41b",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Maces/PaladinMace/PaladinMaceWeapon",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Magistar"
+    },
+    {
+      "routeId": "route:5300112a0fadd484a672719e",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Cleavers Blueprint"
+    },
+    {
+      "routeId": "route:53646afce735b6fb20d6e131",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnGhoulSaw/GrnGhoulSawPlayer",
+      "currency": "Platinum",
+      "price": 245,
+      "title": "Ghoulsaw",
+      "revision": 2805043,
+      "field": "Item infobox",
+      "label": "Ghoulsaw"
+    },
+    {
+      "routeId": "route:53ca36d185cfedf1ca611688",
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/Swords/Mios/Mios",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mios"
+    },
+    {
+      "routeId": "route:541584311f83de87093e4ebf",
+      "itemId": "items:/Lotus/Powersuits/Wraith/Wraith",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Sevagoth"
+    },
+    {
+      "routeId": "route:548bd2b729bf0c5f1857db42",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Scythe/ParisScythe/ParisScythe",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Anku"
+    },
+    {
+      "routeId": "route:5505f0d8f7e74e5682ded334",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/SapientPrimary/SapientPrimaryWeapon",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Acceltra",
+      "revision": 2774017,
+      "field": "Item infobox",
+      "label": "Acceltra"
+    },
+    {
+      "routeId": "route:55f03aabc74f00ac95e3b80d",
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Whips/CrpShockGrip/CrpShockGripWhipWeapon",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Galvacord"
+    },
+    {
+      "routeId": "route:57987304a2261eb7eca8708b",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ember Blueprint"
+    },
+    {
+      "routeId": "route:581a5473a44d2434a237e0b7",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Viper Blueprint"
+    },
+    {
+      "routeId": "route:587da13c1bcf5700ae8b7ce3",
+      "itemId": "items:/Lotus/Powersuits/Dragon/Dragon",
+      "currency": "Platinum",
+      "price": 375,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Chroma"
+    },
+    {
+      "routeId": "route:592d5c76c22e4dd2262a4b73",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/PolearmWeapon",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Orthos"
+    },
+    {
+      "routeId": "route:5a2e25f2847abcc32217321e",
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/U18ThrowingKnives/U18throwingknives",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Talons"
+    },
+    {
+      "routeId": "route:5a57ccbaee7e850eec7c77de",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Caliban Blueprint"
+    },
+    {
+      "routeId": "route:5a8e0f41b8286414e6c7bae7",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/TnGuandaoPolearm/TnGuandaoPolearmWeapon",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Guandao"
+    },
+    {
+      "routeId": "route:5aa7c8ae995eb628f4f4a828",
+      "itemId": "items:/Lotus/Powersuits/Alchemist/Alchemist",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Lavos"
+    },
+    {
+      "routeId": "route:5abbe71b565b3c7f10535c41",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Oberon Blueprint"
+    },
+    {
+      "routeId": "route:5af4a33e9d4743ff942f119d",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSentAmlgSniper/CrpSentAmlgSniper",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Komorex",
+      "revision": 2793464,
+      "field": "Item infobox",
+      "label": "Komorex"
+    },
+    {
+      "routeId": "route:5b3634a780af316786601a4c",
+      "itemId": "items:/Lotus/Powersuits/Priest/Priest",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Harrow"
+    },
+    {
+      "routeId": "route:5b4c2564ef6832e87042846c",
+      "itemId": "items:/Lotus/Weapons/Cephalon/Melee/Hammer/CephHammerWeapon",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Heliocor",
+      "revision": 2785106,
+      "field": "Item infobox",
+      "label": "Heliocor"
+    },
+    {
+      "routeId": "route:5be64aa1a8584687880e48fc",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hirudo Blueprint"
+    },
+    {
+      "routeId": "route:5c04e9d573b0009d15e066e3",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnPriestPistolScope/TnPriestPistolWeapon",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Knell"
+    },
+    {
+      "routeId": "route:5c256651e554e22b50bd1a0a",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Onorix Blueprint"
+    },
+    {
+      "routeId": "route:5c2f202dff4d4986d23930b7",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Hammer/IceHammer/IceHammer",
+      "currency": "Platinum",
+      "price": 165,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Sibear"
+    },
+    {
+      "routeId": "route:5cf37d0c3fb128209c32aeb1",
+      "itemId": "items:/Lotus/Powersuits/Oraxia/Oraxia",
+      "currency": "Platinum",
+      "price": 370,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Oraxia"
+    },
+    {
+      "routeId": "route:5d9fee9aa91c1da1bed67f6f",
+      "itemId": "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Krohkur Blueprint"
+    },
+    {
+      "routeId": "route:5e4fc6d4a7ed8879f8630a91",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Cestra Blueprint"
+    },
+    {
+      "routeId": "route:5e63c523733d933dbe3e24fd",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint",
+      "currency": "Credits",
+      "price": 40000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Harpak Blueprint"
+    },
+    {
+      "routeId": "route:5e8db7e427d82194b46766a0",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/FormaAura",
+      "currency": "Platinum",
+      "price": 80,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Omni Forma"
+    },
+    {
+      "routeId": "route:5f4118a11eb1c33e5a820646",
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/DualCorpusMinigun",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Cestra"
+    },
+    {
+      "routeId": "route:5f8b56ad30942be42b0c0936",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Aksomati Blueprint"
+    },
+    {
+      "routeId": "route:5fa73f5d3ef2f90e7767bcc3",
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Obex"
+    },
+    {
+      "routeId": "route:600c828843a633a83aff2e1a",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerJetPoweredPolearm/GrineerJetPolearm",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Jat Kittag"
+    },
+    {
+      "routeId": "route:602fb8cf69f5b16baac63bb8",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/WeaponUtilityUnlocker",
+      "currency": "Platinum",
+      "price": 20,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Exilus Weapon Adapter"
+    },
+    {
+      "routeId": "route:62613d9591c399e6da03e7c4",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/MeleeContestWinnerOne/TennoSwordShield",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Silva & Aegis"
+    },
+    {
+      "routeId": "route:627461fed8b7b831e8bcdb8b",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/ChainLightningGun/ChainLightningRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Amprex"
+    },
+    {
+      "routeId": "route:62ac263f83cb6e020574c5e1",
+      "itemId": "items:/Lotus/Powersuits/Rhino/Rhino",
+      "currency": "Platinum",
+      "price": 375,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Rhino"
+    },
+    {
+      "routeId": "route:63baf0cf759cbee8098927de",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Angstrum Blueprint"
+    },
+    {
+      "routeId": "route:63eea7aea6c788be8b398bce",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistol/AutoPistol",
+      "currency": "Platinum",
+      "price": 120,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Furis"
+    },
+    {
+      "routeId": "route:64a0f61cc78eb0133720be34",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/SomaSidearm/AkimboSomaPistols",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Aksomati"
+    },
+    {
+      "routeId": "route:64d83a2f0309d7bd45066b79",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ivara Blueprint"
+    },
+    {
+      "routeId": "route:650cc52e1925ba158b1c8648",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Aklex Blueprint"
+    },
+    {
+      "routeId": "route:652f793ecf91f8e936e0944d",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Vulkar Blueprint"
+    },
+    {
+      "routeId": "route:656094606bc9727410fd3f51",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ThanoTechGrenadeLaunch/ThanoTechGrenadeLauncher",
+      "currency": "Platinum",
+      "price": 250,
+      "title": "Morgha",
+      "field": "Official availability and catalog price",
+      "label": "Morgha",
+      "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/29-6-0"
+    },
+    {
+      "routeId": "route:65ae382c3734849c5d3a52e8",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/DrakeRifle/DrakeRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tiberon"
+    },
+    {
+      "routeId": "route:65eb5f70482b280a2cad4b26",
+      "itemId": "items:/Lotus/Weapons/Infested/Bow/InfCernosBow/InfCernos",
+      "currency": "Platinum",
+      "price": 250,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mutalist Cernos"
+    },
+    {
+      "routeId": "route:665ed06d6af8472c7b21ef9f",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Furis Blueprint"
+    },
+    {
+      "routeId": "route:6661af80855035b252b514ec",
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/DualMagnus",
+      "currency": "Platinum",
+      "price": 220,
+      "title": "Akmagnus",
+      "revision": 2795836,
+      "field": "Item infobox",
+      "label": "Akmagnus"
+    },
+    {
+      "routeId": "route:6669f274329d59cde82b9e8a",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Excalibur Blueprint"
+    },
+    {
+      "routeId": "route:66f2fdbe54f7d277f4b65781",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnRailjackGreatKatana/TnRailJackGreatKatanaWeapon",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Pennant",
+      "revision": 2815686,
+      "field": "Item infobox",
+      "label": "Pennant"
+    },
+    {
+      "routeId": "route:67d36da5d9f736c47dbc3ed0",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Karak Blueprint"
+    },
+    {
+      "routeId": "route:68e3fe8465f7ea3eb18e3562",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/ValenceAdapter",
+      "currency": "Platinum",
+      "price": 20,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Elemental Vice"
+    },
+    {
+      "routeId": "route:693fabdbaa1c34952166e663",
+      "itemId": "items:/Lotus/Weapons/Infested/LongGuns/Tentacluster/InfestedShotgun",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Phage"
+    },
+    {
+      "routeId": "route:6a29a3d91bcda4310f5ffdd5",
+      "itemId": "items:/Lotus/Powersuits/Sandman/Sandman",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Inaros"
+    },
+    {
+      "routeId": "route:6a37b5545ca5ac26666e1e04",
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/Swords/Mire/MireSword",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mire"
+    },
+    {
+      "routeId": "route:6a57015566c8e14af0496568",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/UtilityUnlocker",
+      "currency": "Platinum",
+      "price": 20,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Exilus Warframe Adapter"
+    },
+    {
+      "routeId": "route:6aafbb769d6357f742d0020b",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Grendel Blueprint"
+    },
+    {
+      "routeId": "route:6b544c902975d6f78390b9dd",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nyx Blueprint"
+    },
+    {
+      "routeId": "route:6b8de1c5ec0a01d3293421e2",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerTylAxeAndBoar/RegorAxeShield",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ack & Brunt"
+    },
+    {
+      "routeId": "route:6bb327c5818cdabcfb45cbe2",
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpChargeGun/CrpChargeGun",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Cycron"
+    },
+    {
+      "routeId": "route:6c9cc112f6754b13b5b149ef",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnKusarigama/GrnKusarigamaWeapon",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Jat Kusar"
+    },
+    {
+      "routeId": "route:6d2f9c94037efab53cc49830",
+      "itemId": "items:/Lotus/Powersuits/Brawler/Brawler",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Atlas"
+    },
+    {
+      "routeId": "route:6d765342fbd949722444776b",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akvasto Blueprint"
+    },
+    {
+      "routeId": "route:6d8f23f061532819d76f4311",
+      "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryUpgradeFeatureItem",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nutrio Incubator Upgrade Segment"
+    },
+    {
+      "routeId": "route:6d946479c239041dd9959f7a",
+      "itemId": "items:/Lotus/Weapons/Infested/Pistols/InfVomitGun/InfVomitGunWep",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Toxocyst"
+    },
+    {
+      "routeId": "route:6ddda5f9b7be9928126a641f",
+      "itemId": "items:/Lotus/Weapons/Infested/LongGuns/InfCrpShockSwarm/InfCrpShockSwarmRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mutalist Quanta"
+    },
+    {
+      "routeId": "route:6e557cda8127cd22a502df01",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Whips/SpiderWhip/SpiderWhipWeapon",
+      "currency": "Platinum",
+      "price": 170,
+      "title": "Spinnerex",
+      "field": "Official availability and catalog price",
+      "label": "Spinnerex",
+      "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0"
+    },
+    {
+      "routeId": "route:6ea1bdaf4c3fda03c1e507ae",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Gammacor Blueprint"
+    },
+    {
+      "routeId": "route:6eb2f7b9f1035c3b1ce74bbe",
+      "itemId": "items:/Lotus/Weapons/Lasria/LasGooSickle/LasGooSicklePlayerWeapon",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Dual Viciss",
+      "revision": 2797493,
+      "field": "Item infobox",
+      "label": "Dual Viciss"
+    },
+    {
+      "routeId": "route:6f145540d084451ae6c31d4b",
+      "itemId": "items:/Lotus/Types/Sentinels/SentinelPowersuits/EmpyreanSentinelPowerSuit",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nautilus"
+    },
+    {
+      "routeId": "route:6f218e997c5d9220d77a56d3",
+      "itemId": "items:/Lotus/Types/Sentinels/SentinelPowersuits/ArcDronePowerSuit",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Diriga"
+    },
+    {
+      "routeId": "route:6f305f6b8ecb231c9154b804",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Warfan/WarfanWeapon",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Gunsen",
+      "revision": 2677722,
+      "field": "Item infobox",
+      "label": "Gunsen"
+    },
+    {
+      "routeId": "route:6fa448ea84d9684c2d6e590b",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnFourBarrelRifle/GrnFourBarrelRifleWeapon",
+      "currency": "Platinum",
+      "price": 210,
+      "title": "Quartakk",
+      "revision": 2785463,
+      "field": "Item infobox",
+      "label": "Quartakk"
+    },
+    {
+      "routeId": "route:70e74f1d3c34087b61830a90",
+      "itemId": "items:/Lotus/Powersuits/Archwing/SupportJetPack/SupportJetPack",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Amesha"
+    },
+    {
+      "routeId": "route:71fd31034e3dc8d306ff698c",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Knell Blueprint"
+    },
+    {
+      "routeId": "route:728407f4330829a71c7ad404",
+      "itemId": "items:/Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Venato",
+      "revision": 2789913,
+      "field": "Item infobox",
+      "label": "Venato"
+    },
+    {
+      "routeId": "route:72e977ce9553601459164718",
+      "itemId": "items:/Lotus/Powersuits/Glass/Glass",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Gara"
+    },
+    {
+      "routeId": "route:72e9794aae7972aa1a1538ed",
+      "itemId": "items:/Lotus/Powersuits/Geode/Geode",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Citrine"
+    },
+    {
+      "routeId": "route:72f82cf12200bb149a92a8c5",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/LaunchGrenade/ArchCannon",
+      "currency": "Platinum",
+      "price": 210,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Corvas"
+    },
+    {
+      "routeId": "route:737d13a4dc161776b6faa214",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnoPrmryXbow/TnoPrmryXbowWeapon",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Attica"
+    },
+    {
+      "routeId": "route:7395352b25789d316976f7ca",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Decurion Blueprint"
+    },
+    {
+      "routeId": "route:73f04b811bfb1a6c1860d937",
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboViperPistols",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Twin Vipers"
+    },
+    {
+      "routeId": "route:7417e3a315ae412b211a460f",
+      "itemId": "items:/Lotus/Weapons/Infested/Pistols/InfUzi/InfUziWeapon",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Zymos",
+      "revision": 2824316,
+      "field": "Item infobox",
+      "label": "Zymos"
+    },
+    {
+      "routeId": "route:7485cb8d7773c0a7f51ce7f0",
+      "itemId": "items:/Lotus/Types/Recipes/Kubrow/EggHatcherBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Incubator Power Core Blueprint"
+    },
+    {
+      "routeId": "route:75769320a8c2bb349d7c5e8f",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Obex Blueprint"
+    },
+    {
+      "routeId": "route:758aab54bee40e3f5a32c07b",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/HeavyScythe/DuviriScythe/DuviriHeavyScytheWeapon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Hespar",
+      "revision": 2813573,
+      "field": "Item infobox",
+      "label": "Hespar"
+    },
+    {
+      "routeId": "route:75f4bdf49809121e7a22e517",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kogake Blueprint"
+    },
+    {
+      "routeId": "route:779b0bbb44f143c95c0d784d",
+      "itemId": "items:/Lotus/Powersuits/Wisp/Wisp",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Wisp"
+    },
+    {
+      "routeId": "route:78518efdc5ad5ab739d54b74",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpFreezeRay/CrpFreezeRayRifle",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Glaxion"
+    },
+    {
+      "routeId": "route:79c2f68ee7019230b71fc003",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/Miter/TnoMiter",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Panthera"
+    },
+    {
+      "routeId": "route:7a5fca5c6e27f0260cbf6e4c",
+      "itemId": "items:/Lotus/Powersuits/Dagath/Dagath",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Dagath",
+      "revision": 2795750,
+      "field": "Item infobox",
+      "label": "Dagath"
+    },
+    {
+      "routeId": "route:7abab3989da6ce6a6223283b",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Fang Blueprint"
+    },
+    {
+      "routeId": "route:7ade3ffd274ca16ce0c274aa",
+      "itemId": "items:/Lotus/Powersuits/ConcreteFrame/ConcreteFrame",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Qorvex"
+    },
+    {
+      "routeId": "route:7b6f3f972eca524cf220469c",
+      "itemId": "items:/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Pox"
+    },
+    {
+      "routeId": "route:7b7c9be8baebaf7b6777a507",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Scythe/TnChoirScythe/TnChoirScythe",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Harmony",
+      "revision": 2789911,
+      "field": "Item infobox",
+      "label": "Harmony"
+    },
+    {
+      "routeId": "route:7bf213a0050e4e34bd7e034a",
+      "itemId": "items:/Lotus/Powersuits/Volt/Volt",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Volt"
+    },
+    {
+      "routeId": "route:7d21aab56e7b51c8283517df",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Keres Blueprint"
+    },
+    {
+      "routeId": "route:7df94574cf1ab355a9a8f754",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchHammer/ArchHammer",
+      "currency": "Platinum",
+      "price": 160,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Rathbone"
+    },
+    {
+      "routeId": "route:7e2076c99675e57abb4a87b5",
+      "itemId": "items:/Lotus/Types/Recipes/SentinelRecipes/DethCubeSentinelBlueprint",
+      "currency": "Credits",
+      "price": 100000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dethcube Blueprint"
+    },
+    {
+      "routeId": "route:7e5e062321722791de93fb89",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TennoUzi/TennoUzi",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akstiletto"
+    },
+    {
+      "routeId": "route:7eda10f5bd005443d33a176d",
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/StickyBomb/StickyBombs",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Castanas"
+    },
+    {
+      "routeId": "route:7ede4420f20e4c7d1405b205",
+      "itemId": "items:/Lotus/Powersuits/Harlequin/Harlequin",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mirage"
+    },
+    {
+      "routeId": "route:7efa2159c9b636d41f5d70c6",
+      "itemId": "items:/Lotus/Powersuits/Fairy/Fairy",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Titania"
+    },
+    {
+      "routeId": "route:807943600a6b9988b7bae68c",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriKatana/DaxDuviriKatanaWeapon",
+      "currency": "Platinum",
+      "price": 250,
+      "title": "Syam",
+      "revision": 2817067,
+      "field": "Item infobox",
+      "label": "Syam"
+    },
+    {
+      "routeId": "route:8118baa6f47cceb715efc4a4",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualEtherSword",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Ether"
+    },
+    {
+      "routeId": "route:812fcef59a659a770e2979de",
+      "itemId": "items:/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Onos",
+      "revision": 2816914,
+      "field": "Item infobox",
+      "label": "Onos"
+    },
+    {
+      "routeId": "route:8161742f2ebcac1d8a181f84",
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Angstrum"
+    },
+    {
+      "routeId": "route:8187fe6347433584f2e79e29",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnSpark/GrnSparkRifle",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kohm"
+    },
+    {
+      "routeId": "route:86152c54b18582ceb31c5909",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualShortSword",
+      "currency": "Platinum",
+      "price": 130,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Skana"
+    },
+    {
+      "routeId": "route:8627eef04ee5e85362b84fa8",
+      "itemId": "items:/Lotus/Powersuits/YinYang/YinYang",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Equinox"
+    },
+    {
+      "routeId": "route:86c234d8feb98ee9b7a923c5",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kohm Blueprint"
+    },
+    {
+      "routeId": "route:8731b7453b8c277b8c8325a0",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tysis Blueprint"
+    },
+    {
+      "routeId": "route:87b9e73c10acdd1ac9ca53f7",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Agkuza Blueprint"
+    },
+    {
+      "routeId": "route:8843455be70d9b633789f5e1",
+      "itemId": "items:/Lotus/Powersuits/Mag/Mag",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mag"
+    },
+    {
+      "routeId": "route:88629677542124afe01b4769",
+      "itemId": "items:/Lotus/Powersuits/Koumei/Koumei",
+      "currency": "Platinum",
+      "price": 370,
+      "title": "Koumei",
+      "revision": 2782454,
+      "field": "Item infobox",
+      "label": "Koumei"
+    },
+    {
+      "routeId": "route:88fc4c8c810ffa5fef416af0",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/FiveShotSniper/FiveShotSniper",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Rubico"
+    },
+    {
+      "routeId": "route:891fdf4f6b9804497ef8179c",
+      "itemId": "items:/Lotus/Weapons/Archon/Melee/Trident/ArchonTridentPlayerWep",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Korumm",
+      "revision": 2789909,
+      "field": "Item infobox",
+      "label": "Korumm"
+    },
+    {
+      "routeId": "route:8925adf054bc49e30447b1c1",
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnTorpedoPistol/GrnTorpedoPistol",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kulstar"
+    },
+    {
+      "routeId": "route:8929f9ee79a9829256b9ab8c",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Boltace Blueprint"
+    },
+    {
+      "routeId": "route:899a56974049663580985784",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ballistica"
+    },
+    {
+      "routeId": "route:89e274c8fd57584a49b8c09e",
+      "itemId": "items:/Lotus/Powersuits/Yareli/Yareli",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Yareli"
+    },
+    {
+      "routeId": "route:8a0e7f13f273c8f95b18dde0",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnAlchemistShotgun/TnAlchemistShotgun",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Cedo",
+      "revision": 2796667,
+      "field": "Item infobox",
+      "label": "Cedo"
+    },
+    {
+      "routeId": "route:8b3320777b7e9c0942abea7f",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Bronco Blueprint"
+    },
+    {
+      "routeId": "route:8bbada3cc9113dbe011a610e",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemComponent",
+      "currency": "Platinum",
+      "price": 10,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Detonite Injector"
+    },
+    {
+      "routeId": "route:8bda6b4159c13ca3bd56cc03",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akbolto Blueprint"
+    },
+    {
+      "routeId": "route:8cbec3b9dce84ae4a1fb1d9e",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Latron Blueprint"
+    },
+    {
+      "routeId": "route:8d57db5d4272d0a65d024c05",
+      "itemId": "items:/Lotus/Types/Sentinels/SentinelPowersuits/ShadePowerSuit",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Shade"
+    },
+    {
+      "routeId": "route:8d60f8cc22ca74939f0e76f6",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Loki Blueprint"
+    },
+    {
+      "routeId": "route:8d8d1755aa74780f98d3e666",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/FlowerPowerPolearm/FlowerPowerPolearmWep",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tonbo"
+    },
+    {
+      "routeId": "route:8df6e1b16f8c6c0e6280580c",
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpSonificBlastor/CrpBlastorWeapon",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Plinx"
+    },
+    {
+      "routeId": "route:8ee422c238de4ec5c44836dc",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnWraitheSidearm/TnWraitheSidearmWeapon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Epitaph",
+      "revision": 2818327,
+      "field": "Item infobox",
+      "label": "Epitaph"
+    },
+    {
+      "routeId": "route:8ef04b601a2ba66fe16482d7",
+      "itemId": "items:/Lotus/Weapons/Lasria/LasGooPistol/LasGooPistolPlayerWeapon",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "EFV-8 Mars",
+      "revision": 2814664,
+      "field": "Item infobox",
+      "label": "EFV-8 Mars"
+    },
+    {
+      "routeId": "route:8ef192b6080feb72c092e5e7",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Afuris Blueprint"
+    },
+    {
+      "routeId": "route:9043f2c7f8f0eaf5600a70a1",
+      "itemId": "items:/Lotus/Powersuits/Jade/Jade",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nyx"
+    },
+    {
+      "routeId": "route:91e9124d29cf3ffbcab32adf",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akbronco Blueprint"
+    },
+    {
+      "routeId": "route:91ef50c5c3e6357d5f218b23",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerLeverActionRifle/GLARifle",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Grinlok"
+    },
+    {
+      "routeId": "route:91fb2fe56acaa2b5ea090e7e",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnTwoHandedKatana/TnTwoHandedKatana",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tatsu"
+    },
+    {
+      "routeId": "route:9302f2eec978ef7b8c4424c5",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnChiselKanabo/TnChiselKanabo",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Masseter",
+      "revision": 2790750,
+      "field": "Item infobox",
+      "label": "Masseter"
+    },
+    {
+      "routeId": "route:936bb6078f96ea83fbb9bce5",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/Archaxe/ArchAxeWeapon",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Onorix"
+    },
+    {
+      "routeId": "route:940e64bc08e78b4169d3d2a2",
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnUzi/GrnUziWeapon",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Stubba",
+      "revision": 2784081,
+      "field": "Item infobox",
+      "label": "Stubba"
+    },
+    {
+      "routeId": "route:945fed9fc7d499a958030e3c",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Skana"
+    },
+    {
+      "routeId": "route:9460662cc7c4f1e7b177d3dd",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/LowKatana",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Dragon Nikana",
+      "revision": 2797803,
+      "field": "Item infobox",
+      "label": "Dragon Nikana"
+    },
+    {
+      "routeId": "route:94947f6839c533f31fa3ff33",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dragon Nikana Blueprint"
+    },
+    {
+      "routeId": "route:94a713cef4f6872d1d01fc6a",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ninkondi Blueprint"
+    },
+    {
+      "routeId": "route:954dac227696d820f1677ae8",
+      "itemId": "items:/Lotus/Powersuits/Temple/Temple",
+      "currency": "Platinum",
+      "price": 370,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Temple"
+    },
+    {
+      "routeId": "route:9569e0ce300b061e33ba8814",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Pandero Blueprint"
+    },
+    {
+      "routeId": "route:959ffeb1e2f39dc982425447",
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/TnChoirBow/TnChoirBow",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Evensong",
+      "revision": 2825428,
+      "field": "Item infobox",
+      "label": "Evensong"
+    },
+    {
+      "routeId": "route:968c448007db3a29825791a4",
+      "itemId": "items:/Lotus/Types/Recipes/SentinelRecipes/ArcTrapSentinelBlueprint",
+      "currency": "Credits",
+      "price": 100000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Diriga Blueprint"
+    },
+    {
+      "routeId": "route:988f33e0154443f9a1f95907",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Grakata Blueprint"
+    },
+    {
+      "routeId": "route:98978dd7cfa4a8faf7378381",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchScythe/ArchScythe",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kaszas"
+    },
+    {
+      "routeId": "route:98c1f2a6235943d2c4bf310b",
+      "itemId": "items:/Lotus/Weapons/Tenno/Shotgun/QuadShotgun",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hek"
+    },
+    {
+      "routeId": "route:98da3392b8cf5ff55864f618",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ether Reaper Blueprint"
+    },
+    {
+      "routeId": "route:9970486da4903d56bfe06254",
+      "itemId": "items:/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature",
+      "currency": "Platinum",
+      "price": 5,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kavat Genetic Code"
+    },
+    {
+      "routeId": "route:99bf49415ffd4f4f2c3f249e",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/GreatSword/TennoGreatSword",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Galatine"
+    },
+    {
+      "routeId": "route:9a3853a9239c6bd25d635db2",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnSparring/GrnSpiderSparring/GrnSpiderSparring",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Korrudo",
+      "revision": 2747538,
+      "field": "Item infobox",
+      "label": "Korrudo"
+    },
+    {
+      "routeId": "route:9b40771b5432d86365a5bee6",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/Magnum/Magnum",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Magnus"
+    },
+    {
+      "routeId": "route:9b4f9a9ccb114e5ebc3414f5",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Rathbone Blueprint"
+    },
+    {
+      "routeId": "route:9c8a112957033f665f5ea9b0",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Claws/TennoClaws",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Venka"
+    },
+    {
+      "routeId": "route:9f2c9c652ff866065bc5a6a0",
+      "itemId": "items:/Lotus/Powersuits/EntratiMech/NechroTech",
+      "currency": "Platinum",
+      "price": 375,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Voidrig"
+    },
+    {
+      "routeId": "route:9f8c714c88e54ce3d27a16dd",
+      "itemId": "items:/Lotus/Weapons/Cephalon/Primary/CephPrimary/CephPrimary",
+      "currency": "Platinum",
+      "price": 210,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Simulor"
+    },
+    {
+      "routeId": "route:9fe1fbf47d19b591003826ed",
+      "itemId": "items:/Lotus/Types/Game/KubrowPet/EggHatcher",
+      "currency": "Platinum",
+      "price": 35,
+      "title": "Incubator Power Core",
+      "revision": 2720978,
+      "field": "Item infobox",
+      "label": "Incubator Power Core"
+    },
+    {
+      "routeId": "route:a06f8f08d63a08c6ec08425a",
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/BoltoRifle",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Boltor"
+    },
+    {
+      "routeId": "route:a077753d7079456392596825",
+      "itemId": "items:/Lotus/Powersuits/Trinity/Trinity",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Trinity"
+    },
+    {
+      "routeId": "route:a08bdc96720c421466ffdea1",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/DualCleaverWeapon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Cleavers"
+    },
+    {
+      "routeId": "route:a121f1f19bf3ab3bc10a273c",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/1999EntHybridPistolWeapon/1999EntHybridPistolWeapon",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Riot-848",
+      "revision": 2797777,
+      "field": "Item infobox",
+      "label": "Riot-848"
+    },
+    {
+      "routeId": "route:a125eb67f097358f7e29ff27",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerSawbladeGun/SawBladeGun",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Miter"
+    },
+    {
+      "routeId": "route:a12a51ed711666949b421272",
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnAmphisPistol/GrnAmphisPistol",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Quatz"
+    },
+    {
+      "routeId": "route:a1530af9b8cdd45a991f13df",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kaszas Blueprint"
+    },
+    {
+      "routeId": "route:a15faf402cdd669c7be960d8",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/TnConcreteArchgun/TnConcreteArchgunWeapon",
+      "currency": "Platinum",
+      "price": 250,
+      "title": "Mandonel",
+      "field": "Official availability and catalog price",
+      "label": "Mandonel",
+      "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-0-0"
+    },
+    {
+      "routeId": "route:a1b02e6af7a587f7b98c1dd5",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mire Blueprint"
+    },
+    {
+      "routeId": "route:a220d9996b35aa73cfe33cff",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistol/RevolverPistol",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Vasto"
+    },
+    {
+      "routeId": "route:a23f05de10799580d0b881b9",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/BurstRifle/GrnBurstRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hind"
+    },
+    {
+      "routeId": "route:a31909bf669c4ccf8318b601",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ExaltedArchScythe/ExaltedAWScytheWeapon",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Corufell",
+      "revision": 2813526,
+      "field": "Item infobox",
+      "label": "Corufell"
+    },
+    {
+      "routeId": "route:a36ce9249a78ec9cade2d2e9",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/ThreeLeaf/ThreeLeaf",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Endura"
+    },
+    {
+      "routeId": "route:a38c55cc0d38a31ca0fa1b9a",
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/TnOraxiaFlechette/TnOraxiaFlechette",
+      "currency": "Platinum",
+      "price": 195,
+      "title": "Scyotid",
+      "field": "Official availability and catalog price",
+      "label": "Scyotid",
+      "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0"
+    },
+    {
+      "routeId": "route:a3d9eddf2d614090b7521225",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Scythe/EtherScytheWeapon",
+      "currency": "Platinum",
+      "price": 230,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ether Reaper"
+    },
+    {
+      "routeId": "route:a417786ddbf9cc338d4213bf",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Skana Blueprint"
+    },
+    {
+      "routeId": "route:a49b9007d42310a70be138f7",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Halikar"
+    },
+    {
+      "routeId": "route:a5401adc7a1cd3b0c90ab9b4",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Gunblade/GunbladeAutomatic/TnoGunbladeAutomatic",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Sarpa"
+    },
+    {
+      "routeId": "route:a5a65e8db1630a2c74cd0793",
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboAutoPistols",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Afuris"
+    },
+    {
+      "routeId": "route:a619488677c639b0acf426eb",
+      "itemId": "items:/Lotus/Weapons/Lasria/LasGooAK/LasGooAKPlayerWeapon",
+      "currency": "Platinum",
+      "price": 220,
+      "title": "EFV-5 Jupiter",
+      "revision": 2814684,
+      "field": "Item infobox",
+      "label": "EFV-5 Jupiter"
+    },
+    {
+      "routeId": "route:a625aeda8e429ddea7c66d9f",
+      "itemId": "items:/Lotus/Powersuits/Cowgirl/Cowgirl",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mesa"
+    },
+    {
+      "routeId": "route:a631f3515ebd116b925d2ef5",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Velox Blueprint"
+    },
+    {
+      "routeId": "route:a794b74c73f599f7e8812e79",
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/TnChoirframeKunai/TnChoirframeKunai",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Cantare",
+      "revision": 2797776,
+      "field": "Item infobox",
+      "label": "Cantare"
+    },
+    {
+      "routeId": "route:a7b48c6558648c074233078a",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShockRifle/CrpShockRifle",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Quanta"
+    },
+    {
+      "routeId": "route:a8154f11c208b17df9893d82",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/DarkSword/DarkSwordDaggerHybridWeapon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dark Split-Sword"
+    },
+    {
+      "routeId": "route:a8797bb7dcf4e6d442ea84e0",
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/PrimeDerelictCernos/DerelictCernos",
+      "currency": "Platinum",
+      "price": 245,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Proboscis Cernos"
+    },
+    {
+      "routeId": "route:a8c696ce404b3361d497da16",
+      "itemId": "items:/Lotus/Types/Sentinels/SentinelPowersuits/CarrierPowerSuit",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Carrier"
+    },
+    {
+      "routeId": "route:a9281de91333ba626d7d2715",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Atomos Blueprint"
+    },
+    {
+      "routeId": "route:a9818740772364ec91d74555",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchBurstGun/ArchBurstGun",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Cyngas"
+    },
+    {
+      "routeId": "route:a9fa02960bd4fad65ceac372",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CorpusUMP/CorpusUMP",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Tetra",
+      "revision": 2814720,
+      "field": "Item infobox",
+      "label": "Tetra"
+    },
+    {
+      "routeId": "route:aac9b96a1c068cad756be702",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Zhuge Blueprint"
+    },
+    {
+      "routeId": "route:aaf057250dbcd1facc9c5046",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Twin Grakatas Blueprint"
+    },
+    {
+      "routeId": "route:abd914274461f40c9827bc81",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Arca Plasmor"
+    },
+    {
+      "routeId": "route:ad45166475cee1c608cc61be",
+      "itemId": "items:/Lotus/Powersuits/Sentient/Sentient",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Caliban"
+    },
+    {
+      "routeId": "route:adaf74b2f19078bdd83b7296",
+      "itemId": "items:/Lotus/Powersuits/Odalisk/Odalisk",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Protea"
+    },
+    {
+      "routeId": "route:adb1980d56fc5ec0a50eba59",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/GrnArchHand/GrnArchHandWeapon",
+      "currency": "Platinum",
+      "price": 170,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Knux"
+    },
+    {
+      "routeId": "route:af3785508411551290401a9b",
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/TipedoStaff/InfTipedoStaff",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Lesion"
+    },
+    {
+      "routeId": "route:af68e9caa59f7975e04f8593",
+      "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryCatbrowUpgradeFeatureItem",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kavat Incubator Upgrade Segment"
+    },
+    {
+      "routeId": "route:af7b3dd7ac5f0a904eea450c",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Vasto Blueprint"
+    },
+    {
+      "routeId": "route:af8070c50db0f7edcdb7e827",
+      "itemId": "items:/Lotus/Types/Recipes/Kubrow/BlankTraitPrintBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Genetic Code Template Blueprint"
+    },
+    {
+      "routeId": "route:afaf190cd4819102e97b4a3a",
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboBolto",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akbolto"
+    },
+    {
+      "routeId": "route:b044242e98e6c572d11e2bd2",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinReactor",
+      "currency": "Platinum",
+      "price": 20,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Orokin Reactor"
+    },
+    {
+      "routeId": "route:b1bfa1d72378cf0a2c80fd6c",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchLongRifle/ArchLongRifle",
+      "currency": "Platinum",
+      "price": 220,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Phaedra"
+    },
+    {
+      "routeId": "route:b28b7928ecc4986dc53f1dd9",
+      "itemId": "items:/Lotus/Powersuits/Devourer/Devourer",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Grendel"
+    },
+    {
+      "routeId": "route:b458b5d53116d0a0e6e074f7",
+      "itemId": "items:/Lotus/Powersuits/Nezha/Nezha",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nezha"
+    },
+    {
+      "routeId": "route:b468f70b62233e208c2741f2",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerFlakCannon/FlakCannon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Drakgoon"
+    },
+    {
+      "routeId": "route:b4d0f5fcc735e2e0e6b2860f",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/TnShieldframeArchGun/TnShieldFrameArchGun",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Larkspur",
+      "revision": 2817548,
+      "field": "Item infobox",
+      "label": "Larkspur"
+    },
+    {
+      "routeId": "route:b5201ad1885d82bccb018a26",
+      "itemId": "items:/Lotus/Types/Recipes/SentinelRecipes/CarrierSentinelBlueprint",
+      "currency": "Credits",
+      "price": 100000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Carrier Blueprint"
+    },
+    {
+      "routeId": "route:b590900eebdf0a0361d43d7b",
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/Staff/InfStaff/InfStaff",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Pupacyst",
+      "revision": 2789910,
+      "field": "Item infobox",
+      "label": "Pupacyst"
+    },
+    {
+      "routeId": "route:b596a35289ba7d3cf0b0f346",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnQuadSniper/TnQuadSniper",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Perigale",
+      "revision": 2820980,
+      "field": "Item infobox",
+      "label": "Perigale"
+    },
+    {
+      "routeId": "route:b66cc5631616f2808b37cf84",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/HeavyWeaponCatalyst",
+      "currency": "Platinum",
+      "price": 20,
+      "title": "Gravimag",
+      "revision": 2777112,
+      "field": "Item infobox",
+      "label": "Gravimag"
+    },
+    {
+      "routeId": "route:b6c21b8b11fb85e4bc11393b",
+      "itemId": "items:/Lotus/Types/Recipes/SentinelRecipes/WyrmSentinelBlueprint",
+      "currency": "Credits",
+      "price": 100000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Wyrm Blueprint"
+    },
+    {
+      "routeId": "route:b7f57943d1a130c91fcf6082",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/StaffBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Bo Blueprint"
+    },
+    {
+      "routeId": "route:b81bbf1f3b872458259e612b",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Melee/Archswordandshield/ArchSwordShield",
+      "currency": "Platinum",
+      "price": 195,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Centaur"
+    },
+    {
+      "routeId": "route:b88ce325528dc8ef0777432e",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Nunchaku/TnoNunchaku/TnoNunchaku",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Shaku"
+    },
+    {
+      "routeId": "route:b949c3529548643db5ee7cf5",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Fusilai Blueprint"
+    },
+    {
+      "routeId": "route:b9c374761c2bb89cb760c713",
+      "itemId": "items:/Lotus/Powersuits/Hoplite/Hoplite",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Styanax"
+    },
+    {
+      "routeId": "route:ba040214113a87954d3087f2",
+      "itemId": "items:/Lotus/Weapons/Infested/LongGuns/InfArmCannon/InfArmCannon",
+      "currency": "Platinum",
+      "price": 265,
+      "title": "Bubonico",
+      "revision": 2830444,
+      "field": "Item infobox",
+      "label": "Bubonico"
+    },
+    {
+      "routeId": "route:ba4453d243d0577f66cbe504",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Stug Blueprint"
+    },
+    {
+      "routeId": "route:ba51f9c93e7486bd56e9ea8f",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/RepeatingCrossbow/RepeatingCrossbow",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Zhuge"
+    },
+    {
+      "routeId": "route:ba5cbe9628a505b6913debaf",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint",
+      "currency": "Credits",
+      "price": 40000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hind Blueprint"
+    },
+    {
+      "routeId": "route:baabfc8c995a46284b69b2db",
+      "itemId": "items:/Lotus/Powersuits/Gyre/Gyre",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Gyre"
+    },
+    {
+      "routeId": "route:bac70130d70da75ac7e7b804",
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Gunblade/CrpGunBlade/CrpGunbladeWeapon",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Stropha",
+      "revision": 2823773,
+      "field": "Item infobox",
+      "label": "Stropha"
+    },
+    {
+      "routeId": "route:bb4836f985498e011728c54c",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualKamas/SingleKama",
+      "currency": "Platinum",
+      "price": 160,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kama"
+    },
+    {
+      "routeId": "route:bbabdea57bb71c8f7bf654f7",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/LaserAimRifle/LaserAimRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Argonak"
+    },
+    {
+      "routeId": "route:bbb627a9215cadb8ee687b9c",
+      "itemId": "items:/Lotus/Powersuits/DemonFrame/DemonFrame",
+      "currency": "Platinum",
+      "price": 370,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Uriel"
+    },
+    {
+      "routeId": "route:bc36d942e5ad476fe991053c",
+      "itemId": "items:/Lotus/Powersuits/Excalibur/Excalibur",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Excalibur"
+    },
+    {
+      "routeId": "route:bcff4976c58e6245c45c1fb5",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Drakgoon Blueprint"
+    },
+    {
+      "routeId": "route:bd4b9e164bbf1bbda261cc65",
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/SniperPistol/CrpScopeGun",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Arca Scisco"
+    },
+    {
+      "routeId": "route:bda2406eae427b5a0a399c64",
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/AntlerBow/AntlerBow",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Cernos"
+    },
+    {
+      "routeId": "route:bdc850fd917210961eeaee99",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Lecta Blueprint"
+    },
+    {
+      "routeId": "route:bddcb78e29f255cd723961f3",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnBardRifle/TnBardRifle",
+      "currency": "Platinum",
+      "price": 265,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tenora"
+    },
+    {
+      "routeId": "route:bdf786f00130924670104885",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Bolto Blueprint"
+    },
+    {
+      "routeId": "route:bf4a774abfaff7c8ecff8352",
+      "itemId": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrineerLightPistol",
+      "currency": "Platinum",
+      "price": 75,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Viper"
+    },
+    {
+      "routeId": "route:bf9622123546730ef3c52f40",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/PersianMachete/DjinnMachete",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Gazal Machete"
+    },
+    {
+      "routeId": "route:c1030faa6f2f4e62646777fb",
+      "itemId": "items:/Lotus/Powersuits/Magician/Magician",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Limbo"
+    },
+    {
+      "routeId": "route:c1228809795edc4797e74dde",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/DaxDuviriMaceShieldWeapon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Argo & Vel",
+      "revision": 2789917,
+      "field": "Item infobox",
+      "label": "Argo & Vel"
+    },
+    {
+      "routeId": "route:c27b9821fc3e3c452f947f8b",
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/InfWFAccompanyingSparring/InfestedKogake",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hirudo"
+    },
+    {
+      "routeId": "route:c35336b2b04f8a62dd3b7f78",
+      "itemId": "items:/Lotus/Types/Items/Research/EnergyComponent",
+      "currency": "Platinum",
+      "price": 10,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Fieldron"
+    },
+    {
+      "routeId": "route:c3e5d03f7ba2ae879e2d8eb9",
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/Nunchaku/InfNunchuck/InfNunchuck",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Pulmonars"
+    },
+    {
+      "routeId": "route:c42c88ec396023bf4bb48ee6",
+      "itemId": "items:/Lotus/Powersuits/Bard/Bard",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Octavia"
+    },
+    {
+      "routeId": "route:c515ca22b37f56b69711d7d6",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Warfan/TnBrokenFrameWarfan/TnBrokenFrameWarfanWeapon",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Quassus",
+      "revision": 2789922,
+      "field": "Item infobox",
+      "label": "Quassus"
+    },
+    {
+      "routeId": "route:c5954ca91b8d41eddf6b5931",
+      "itemId": "items:/Lotus/Powersuits/Banshee/Banshee",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Banshee"
+    },
+    {
+      "routeId": "route:c5fec9ffdaab56729d66ffa8",
+      "itemId": "items:/Lotus/Types/Game/KubrowPet/BlankTraitPrint",
+      "currency": "Platinum",
+      "price": 15,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Genetic Code Template"
+    },
+    {
+      "routeId": "route:c65ea9ca3950684ee85fa556",
+      "itemId": "items:/Lotus/Weapons/Tenno/Bows/DaxDuviriAsymetricalBow/DaxDuviriAsymmetricalLongBowPlayerWeapon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Cinta",
+      "revision": 2825419,
+      "field": "Item infobox",
+      "label": "Cinta"
+    },
+    {
+      "routeId": "route:c6ac636a1ba7c40bb10e0e1b",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Orthos Blueprint"
+    },
+    {
+      "routeId": "route:c716de82676f56acfa9625d7",
+      "itemId": "items:/Lotus/Powersuits/MonkeyKing/MonkeyKing",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Wukong"
+    },
+    {
+      "routeId": "route:c7967dec1dede470f8e56322",
+      "itemId": "items:/Lotus/Weapons/Grineer/Pistols/GrnKohmPistol/GrnKohmPistol",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kohmak"
+    },
+    {
+      "routeId": "route:c82e59b70c3601e1970e822f",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnoLeverAction/TnoLeverActionRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Sybaris"
+    },
+    {
+      "routeId": "route:c9710737b9765fde22f1373f",
+      "itemId": "items:/Lotus/Weapons/Lasria/LasGrenadeLauncher/LasrianNoxPlayerWeapon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Purgator 1",
+      "revision": 2822878,
+      "field": "Item infobox",
+      "label": "Purgator 1"
+    },
+    {
+      "routeId": "route:c9b4a89bb79b44c9fced8b2f",
+      "itemId": "items:/Lotus/Powersuits/IronFrame/IronFrame",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hildryn"
+    },
+    {
+      "routeId": "route:c9ba0f22dcf56c2f2cdc8485",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Skana Blueprint"
+    },
+    {
+      "routeId": "route:ca0ba5c8182f9e29ca580f34",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hystrix Blueprint"
+    },
+    {
+      "routeId": "route:ca2c6b3a2f54072e1cab1534",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PacifistShieldAndSword/PacifistShieldSword",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Cobra & Crane"
+    },
+    {
+      "routeId": "route:ca355f815b705fed143b5dcf",
+      "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/FoundryVesselUpgradeFeatureItem",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Landing Craft Foundry Segment"
+    },
+    {
+      "routeId": "route:cb0a82d2c64d1e5d91407b71",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/GyreRifle/GyreRifleWeapon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Alternox",
+      "revision": 2791901,
+      "field": "Item infobox",
+      "label": "Alternox"
+    },
+    {
+      "routeId": "route:cc69b510a84cbfa29eeaa602",
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ohma"
+    },
+    {
+      "routeId": "route:cc83861a269587462b2dab0d",
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/InfEmbolistScythe/InfestedScythe",
+      "currency": "Platinum",
+      "price": 230,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Caustacyst"
+    },
+    {
+      "routeId": "route:ccc3760661694b99eb5bcde0",
+      "itemId": "items:/Lotus/Powersuits/Necro/Necro",
+      "currency": "Platinum",
+      "price": 375,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nekros"
+    },
+    {
+      "routeId": "route:ccef717b23b085d74e36c69d",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnWispRifle/TnWispRifle",
+      "currency": "Platinum",
+      "price": 265,
+      "title": "Fulmin",
+      "revision": 2783921,
+      "field": "Item infobox",
+      "label": "Fulmin"
+    },
+    {
+      "routeId": "route:cd96158c6559dc5f33500e6e",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/RocketArtillery/ArchRocketCrossbow",
+      "currency": "Platinum",
+      "price": 210,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Fluctus"
+    },
+    {
+      "routeId": "route:d0fee19db0cc3500987980b4",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint",
+      "currency": "Credits",
+      "price": 40000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Vectis Blueprint"
+    },
+    {
+      "routeId": "route:d1f6b97e418a8ecbb3bdb0ba",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Hammer/DaxDuviriHammer/DaxDuviriHammerWeapon",
+      "currency": "Platinum",
+      "price": 275,
+      "title": "Sampotes",
+      "revision": 2779643,
+      "field": "Item infobox",
+      "label": "Sampotes"
+    },
+    {
+      "routeId": "route:d29cf8e0dca658b09f12a10a",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Khora Blueprint"
+    },
+    {
+      "routeId": "route:d2bdbfc8f03eb14d0c89735b",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/SawnOffShotgun/TennoHandShotgun",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Pyrana"
+    },
+    {
+      "routeId": "route:d3ae8c8405af5ec0a3cab0a0",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerHalberd/GrnHalberd",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kesheg"
+    },
+    {
+      "routeId": "route:d4342bc3e9af0da88c297748",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpArSniper/CrpArSniperRifle",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Ambassador",
+      "revision": 2797561,
+      "field": "Item infobox",
+      "label": "Ambassador"
+    },
+    {
+      "routeId": "route:d44ac44ac9c6b27737c837e6",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Hammer/GlassHammer/GlassHammer",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Volnus"
+    },
+    {
+      "routeId": "route:d47051de43b54ab0d5eefdf4",
+      "itemId": "items:/Lotus/Powersuits/Infestation/Infestation",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nidus"
+    },
+    {
+      "routeId": "route:d49d2b0ca5524ca4bdc4c7f5",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Boltor Blueprint"
+    },
+    {
+      "routeId": "route:d64a8ec8d56ce183a95d3e1d",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerM16Homage/GrineerM16Rifle",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Karak"
+    },
+    {
+      "routeId": "route:d67071c190ae5f4e69c39701",
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Hammer/CorpusHammerWeapon",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Arca Titron"
+    },
+    {
+      "routeId": "route:d6ab7fdbf61bea3fae910350",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Soma Blueprint"
+    },
+    {
+      "routeId": "route:d6c05959f2f2bd074e72632c",
+      "itemId": "items:/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Boar"
+    },
+    {
+      "routeId": "route:d731086f4bc33dd2c4079c14",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/BrassKnuckles/BrassKnuckles",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kogake"
+    },
+    {
+      "routeId": "route:d85ee59fa2da12d932ed9c48",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnoRapier/TnoRapier",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Destreza"
+    },
+    {
+      "routeId": "route:d9139f9115bd980c9910eab0",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnGuandoPistol/TnGuandoPistolGun",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Zakti"
+    },
+    {
+      "routeId": "route:d9a102de38ab2c9351fb5fa1",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/GrnAssaultRifle",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Grakata"
+    },
+    {
+      "routeId": "route:d9dcdad4ba26d82037380321",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Zoren Blueprint"
+    },
+    {
+      "routeId": "route:da6daf583451a03ef7a7fec5",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnDagathBladeWhip/TnDagathBladeWhip",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Dorrclave",
+      "revision": 2812872,
+      "field": "Item infobox",
+      "label": "Dorrclave"
+    },
+    {
+      "routeId": "route:db07171030ec9fa062e82412",
+      "itemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpBFG/CrpBFG",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Opticor"
+    },
+    {
+      "routeId": "route:dc23b536e1dbc54beb46071a",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ash Blueprint"
+    },
+    {
+      "routeId": "route:dc320c109b1ec1a06637003a",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/TennoCutlass",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nami Solo"
+    },
+    {
+      "routeId": "route:dd069295cdfa25cae35079f3",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Zarr Blueprint"
+    },
+    {
+      "routeId": "route:ddca30aa45bc2c80832c592e",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/Naginata/ShrineMaidenNaginataWeapon",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Amanata",
+      "revision": 2789907,
+      "field": "Item infobox",
+      "label": "Amanata"
+    },
+    {
+      "routeId": "route:de5fe8ef099eb9cecea5d90c",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mag Blueprint"
+    },
+    {
+      "routeId": "route:de754348d35897e470889e98",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Trinity Blueprint"
+    },
+    {
+      "routeId": "route:dff467fba3c3213e8afab91d",
+      "itemId": "items:/Lotus/Powersuits/Pirate/Pirate",
+      "currency": "Platinum",
+      "price": 300,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Hydroid"
+    },
+    {
+      "routeId": "route:e03c0754eb56e3905bb13caf",
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpSentExperimentPistol/CrpSentExperimentPistol",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Ocucor",
+      "revision": 2785514,
+      "field": "Item infobox",
+      "label": "Ocucor"
+    },
+    {
+      "routeId": "route:e04bfdea21401cbe16165316",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Gauss Blueprint"
+    },
+    {
+      "routeId": "route:e1313cb0acdd00ab571a9351",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Magnus Blueprint"
+    },
+    {
+      "routeId": "route:e17efd5728f33fce2a3378f7",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Staff/GrnStaff",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Amphis"
+    },
+    {
+      "routeId": "route:e1ba16cfa23a6e8d6d752728",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Redeemer Blueprint"
+    },
+    {
+      "routeId": "route:e1df9fe6be0605b8500c432c",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Gauntlet/BrawlerKnuckles/BrawlerKnuckles",
+      "currency": "Platinum",
+      "price": 125,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tekko"
+    },
+    {
+      "routeId": "route:e26cf86c078803ac06cb592d",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/SapientPistol/SapientPistol",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Akarius",
+      "revision": 2762114,
+      "field": "Item infobox",
+      "label": "Akarius"
+    },
+    {
+      "routeId": "route:e280055d07a7a78bbb823546",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Magistar Blueprint"
+    },
+    {
+      "routeId": "route:e2cb75aefdc81e9df5963b20",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Fragor Blueprint"
+    },
+    {
+      "routeId": "route:e2d464dee8a94915e613eb95",
+      "itemId": "items:/Lotus/Powersuits/Frost/Frost",
+      "currency": "Platinum",
+      "price": 375,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Frost"
+    },
+    {
+      "routeId": "route:e3965e7d9e8a40e694d6f5cf",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Proboscis Cernos Blueprint"
+    },
+    {
+      "routeId": "route:e4b2e0921bac6f90e6ffe752",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnSMG/TnSMGWeapon",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Baza",
+      "revision": 2658058,
+      "field": "Item infobox",
+      "label": "Baza"
+    },
+    {
+      "routeId": "route:e4dd12740d91e2ac23fcef21",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualHeatSwords",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Heat Swords"
+    },
+    {
+      "routeId": "route:e579a33f33ead31a8870bbca",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint",
+      "currency": "Credits",
+      "price": 15000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Scindo Blueprint"
+    },
+    {
+      "routeId": "route:e6515cf33ff218175888ebc5",
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboShotGun",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akbronco"
+    },
+    {
+      "routeId": "route:e7290eff0c8e26b611ca94da",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/QuillSword/QuillDualSwords",
+      "currency": "Platinum",
+      "price": 130,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Keres"
+    },
+    {
+      "routeId": "route:e72e0529d3ba4f1ea2bd1237",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint",
+      "currency": "Credits",
+      "price": 25000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Sobek Blueprint"
+    },
+    {
+      "routeId": "route:e850a9a92bc03fb2eb5c944f",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Twin Rogga Blueprint"
+    },
+    {
+      "routeId": "route:e878eac2030081b8e7ae7483",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/DualKamas/DualKamas",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Kamas"
+    },
+    {
+      "routeId": "route:e8c4f51bc086ca16f3321d25",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Plinx Blueprint"
+    },
+    {
+      "routeId": "route:e972ac06b26b5a657f4575ae",
+      "itemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpAirPistol/CrpAirPistolArray",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Sonicor"
+    },
+    {
+      "routeId": "route:eaa60da86efa67252914dc39",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Atterax Blueprint"
+    },
+    {
+      "routeId": "route:eb77d9b45049a527b63ba7a5",
+      "itemId": "items:/Lotus/Weapons/Infested/Pistols/InfestedDartPistol/InfestedDartPistol",
+      "currency": "Platinum",
+      "price": 120,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tysis"
+    },
+    {
+      "routeId": "route:ec5a72e979a0f2187e8cf68a",
+      "itemId": "items:/Lotus/Powersuits/Inkblot/Inkblot",
+      "currency": "Platinum",
+      "price": 370,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Follie"
+    },
+    {
+      "routeId": "route:ed0ed75896b27372f5035bf2",
+      "itemId": "items:/Lotus/Powersuits/Ninja/Ninja",
+      "currency": "Platinum",
+      "price": 375,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ash"
+    },
+    {
+      "routeId": "route:ed503a51e7ecfeebe864cdeb",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Polearms/DaxDuviriPolearm/DaxDuviriPolearmWeapon",
+      "currency": "Platinum",
+      "price": 250,
+      "title": "Edun",
+      "revision": 2821788,
+      "field": "Item infobox",
+      "label": "Edun"
+    },
+    {
+      "routeId": "route:ee5a8aad4156287b0ac05edf",
+      "itemId": "items:/Lotus/Powersuits/Berserker/Berserker",
+      "currency": "Platinum",
+      "price": 300,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Valkyr"
+    },
+    {
+      "routeId": "route:eeaf5a7aa4273005e10b5820",
+      "itemId": "items:/Lotus/Powersuits/Khora/Khora",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Khora"
+    },
+    {
+      "routeId": "route:eed290cda9c15175d6b47eed",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Arca Titron Blueprint"
+    },
+    {
+      "routeId": "route:eede7f7511883e446a58574c",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint",
+      "currency": "Credits",
+      "price": 40000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kulstar Blueprint"
+    },
+    {
+      "routeId": "route:ef08fd84620f979a26616f27",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnHeavyShotgun/TnHeavyShotgunGun",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Corinth"
+    },
+    {
+      "routeId": "route:ef3147a5a0e2b8f5472b2189",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint",
+      "currency": "Credits",
+      "price": 30000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tetra Blueprint"
+    },
+    {
+      "routeId": "route:ef5f6537cdde440d81f06fe8",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akzani Blueprint"
+    },
+    {
+      "routeId": "route:ef9fea328e0c9b8c45d10c41",
+      "itemId": "items:/Lotus/Powersuits/Werewolf/Werewolf",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Voruna"
+    },
+    {
+      "routeId": "route:efbe92e30d660c4148be64e2",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TennoTommyGun/TennoTommyGunRifle",
+      "currency": "Platinum",
+      "price": 230,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Stradavar"
+    },
+    {
+      "routeId": "route:efc8132850270e9bf6c4d9c3",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrineerClaws/GrnClaws",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Ripkas"
+    },
+    {
+      "routeId": "route:efeb7ebe29265a9d90497fcf",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnTrident/GrnTridentWeapon",
+      "currency": "Platinum",
+      "price": 180,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Sydon"
+    },
+    {
+      "routeId": "route:f0812b55a453cdee346133c0",
+      "itemId": "items:/Lotus/Weapons/Tenno/Akimbo/DualVastos",
+      "currency": "Platinum",
+      "price": 220,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akvasto"
+    },
+    {
+      "routeId": "route:f08c3896e175ac721eeaf28b",
+      "itemId": "items:/Lotus/Weapons/Grineer/Melee/GrnDualFireAxe/GrnDualFireAxe",
+      "currency": "Platinum",
+      "price": 185,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Twin Basolk"
+    },
+    {
+      "routeId": "route:f19f3768bc64584164bb315e",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Axe/DualAxeWeapon",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Dual Zoren"
+    },
+    {
+      "routeId": "route:f1c2ad1285281ede6357c8b6",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/TnYareliPistol/TnYareliPistolWeapon",
+      "currency": "Platinum",
+      "price": 120,
+      "title": "Kompressa",
+      "revision": 2826475,
+      "field": "Item infobox",
+      "label": "Kompressa"
+    },
+    {
+      "routeId": "route:f1edfdac61ab291f20aa6bd2",
+      "itemId": "items:/Lotus/Powersuits/Trapper/Trapper",
+      "currency": "Platinum",
+      "price": 300,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Vauban"
+    },
+    {
+      "routeId": "route:f2b6346260b53524febad717",
+      "itemId": "items:/Lotus/Types/Recipes/SentinelRecipes/ShadeSentinelBlueprint",
+      "currency": "Credits",
+      "price": 100000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Shade Blueprint"
+    },
+    {
+      "routeId": "route:f34f84c1cafd886d98c7d172",
+      "itemId": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/GlassKunai/GlassKunaiWeapon",
+      "currency": "Platinum",
+      "price": 190,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Fusilai"
+    },
+    {
+      "routeId": "route:f3683ed670c9680bd8403800",
+      "itemId": "items:/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Ruvox",
+      "revision": 2833484,
+      "field": "Item infobox",
+      "label": "Ruvox"
+    },
+    {
+      "routeId": "route:f39c85a762ea450a1ff515bf",
+      "itemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnGrenadeLauncher/GrnGrenadeLauncher",
+      "currency": "Platinum",
+      "price": 200,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Tonkor"
+    },
+    {
+      "routeId": "route:f3ae4f26114aa09d9f045cec",
+      "itemId": "items:/Lotus/Weapons/Infested/Melee/Glaives/PunctureGlaive/PunctureGlaiveWeapon",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Cerata"
+    },
+    {
+      "routeId": "route:f4131a10c26a3df3e8a82578",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Panthera Blueprint"
+    },
+    {
+      "routeId": "route:f4922e2942af68ad53f31cd2",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/Gunbrella/ShrineMaidenGunbrellaWeapon",
+      "currency": "Platinum",
+      "price": 245,
+      "title": "Higasa",
+      "revision": 2831405,
+      "field": "Item infobox",
+      "label": "Higasa"
+    },
+    {
+      "routeId": "route:f52ac19d70e3fe5d4b6a7773",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mirage Blueprint"
+    },
+    {
+      "routeId": "route:f5bcff418e8d85b95c2caf4a",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Phaedra",
+      "revision": 2817554,
+      "field": "Item infobox",
+      "label": "Phaedra Blueprint"
+    },
+    {
+      "routeId": "route:f5e1dfcae0e8b5f719e42acd",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Pulmonars Blueprint"
+    },
+    {
+      "routeId": "route:f6b45b79e21cb77551281012",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnGlassShotgun/TnGlassShotgunGun",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Astilla"
+    },
+    {
+      "routeId": "route:f72039e435a60b007378a2a1",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistols/HarlequinGun/HarlequinPistols",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Akzani"
+    },
+    {
+      "routeId": "route:f775762de0c3c52cfe9f1175",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Cadus",
+      "revision": 2793376,
+      "field": "Item infobox",
+      "label": "Cadus Blueprint"
+    },
+    {
+      "routeId": "route:f78bd7881fb54b5d207431c7",
+      "itemId": "items:/Lotus/Weapons/Corpus/Melee/Whip/CorpusWhipWeapon",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Lecta"
+    },
+    {
+      "routeId": "route:f7c852db5c6d16d77ebe4fd2",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnRifleErsatz/TnRifleErsatzWeapon",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Aeolak",
+      "revision": 2813572,
+      "field": "Item infobox",
+      "label": "Aeolak"
+    },
+    {
+      "routeId": "route:f89baf04302cc38a44cbc93f",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/CutlassPoignardSwords",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Nami Skyla"
+    },
+    {
+      "routeId": "route:f8e723de0f8c239ad3b0f2ff",
+      "itemId": "items:/Lotus/Weapons/Tenno/Bayonet/TnBayonetRifleWeapon",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Vinquibus",
+      "revision": 2811587,
+      "field": "Item infobox",
+      "label": "Vinquibus"
+    },
+    {
+      "routeId": "route:f9986cb6526850f425593dc8",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Sonicor Blueprint"
+    },
+    {
+      "routeId": "route:fa59d6dabe2c27ed80f7ada1",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/StalkerMios/StalkerMios",
+      "currency": "Platinum",
+      "price": 175,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Lacera"
+    },
+    {
+      "routeId": "route:fb5f9391950d475be740548c",
+      "itemId": "items:/Lotus/Powersuits/Revenant/Revenant",
+      "currency": "Platinum",
+      "price": 325,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Revenant"
+    },
+    {
+      "routeId": "route:fc6822e3de0bf023eede3e15",
+      "itemId": "items:/Lotus/Weapons/Tenno/Archwing/Primary/NokkoArchGun/NokkoArchGun",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Arbucep",
+      "revision": 2817545,
+      "field": "Item infobox",
+      "label": "Arbucep"
+    },
+    {
+      "routeId": "route:fce3653b655928ebb061c008",
+      "itemId": "items:/Lotus/Weapons/Tenno/LongGuns/TnoLotusPodShotgun/TnoLotusPodShotgun",
+      "currency": "Platinum",
+      "price": 240,
+      "title": "Steflos",
+      "revision": 2813522,
+      "field": "Item infobox",
+      "label": "Steflos"
+    },
+    {
+      "routeId": "route:fd551c33ea977fd343f72639",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Sarpa Blueprint"
+    },
+    {
+      "routeId": "route:fd6ee6694831d11da0b4b013",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Kestrel"
+    },
+    {
+      "routeId": "route:febada5e2600fa358f6dc69e",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint",
+      "currency": "Credits",
+      "price": 20000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Galvacord Blueprint"
+    },
+    {
+      "routeId": "route:febbd518d5f2c613c1d9167e",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon",
+      "currency": "Platinum",
+      "price": 150,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Fragor"
+    },
+    {
+      "routeId": "route:ff85f1b99590de8684245cab",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Saryn Blueprint"
+    },
+    {
+      "routeId": "route:ff8aae74050c94f0c0e7d71a",
+      "itemId": "items:/Lotus/Powersuits/Saryn/Saryn",
+      "currency": "Platinum",
+      "price": 225,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Saryn"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/amethyst-antitoxin",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/NightCommonAntitoxinBlueprint",
+      "currency": "Credits",
+      "price": 1500,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Amethyst Antitoxin Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/beryl-antitoxin",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/DayCommonAntitoxinBlueprint",
+      "currency": "Credits",
+      "price": 1500,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Beryl Antitoxin Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/citrine-antitoxin",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/DayUnCommonAntitoxinBlueprint",
+      "currency": "Credits",
+      "price": 1500,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Citrine Antitoxin Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/distilling-extractor",
+      "itemId": "items:/Lotus/Types/Recipes/Drones/BasicUcResourceDroneBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Distilling Extractor Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/fomorian-disruptor",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/FomorianNegatorBlueprint",
+      "currency": "Credits",
+      "price": 5000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Fomorian Disruptor Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/health-restore",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SelfHealBlueprint",
+      "currency": "Credits",
+      "price": 1500,
+      "title": "Health Restore",
+      "revision": 2699164,
+      "field": "Item infobox",
+      "label": "Health Restore (Large) Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/lapis-antitoxin",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/RareAntitoxinBlueprint",
+      "currency": "Credits",
+      "price": 1500,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Lapis Antitoxin Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/madurai",
+      "itemId": "items:/Lotus/Types/Recipes/Lens/AttackLensGreaterBlueprint",
+      "currency": "Credits",
+      "price": 200000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Greater Madurai Lens Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/mantis",
+      "itemId": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Mantis Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/naramon",
+      "itemId": "items:/Lotus/Types/Recipes/Lens/TacticLensGreaterBlueprint",
+      "currency": "Credits",
+      "price": 200000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Greater Naramon Lens Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/parallax",
+      "itemId": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipBlueprint",
+      "currency": "Credits",
+      "price": 70000,
+      "title": "Parallax",
+      "revision": 2804640,
+      "field": "Item infobox",
+      "label": "Parallax Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/scimitar",
+      "itemId": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Scimitar Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/titan-extractor",
+      "itemId": "items:/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint",
+      "currency": "Credits",
+      "price": 50000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Titan Extractor Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/topaz-antitoxin",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/NightUnCommonAntitoxinBlueprint",
+      "currency": "Credits",
+      "price": 1500,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Topaz Antitoxin Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/unairu",
+      "itemId": "items:/Lotus/Types/Recipes/Lens/WardLensGreaterBlueprint",
+      "currency": "Credits",
+      "price": 200000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Greater Unairu Lens Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/vazarin",
+      "itemId": "items:/Lotus/Types/Recipes/Lens/DefenseLensGreaterBlueprint",
+      "currency": "Credits",
+      "price": 200000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Greater Vazarin Lens Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/vermillion-antitoxin",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/SoloRareAntitoxinBlueprint",
+      "currency": "Credits",
+      "price": 1500,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Vermillion Antitoxin Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/xiphos",
+      "itemId": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeBlueprint",
+      "currency": "Credits",
+      "price": 35000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Xiphos Blueprint"
+    },
+    {
+      "routeId": "route:verified-market-blueprint/zenurik",
+      "itemId": "items:/Lotus/Types/Recipes/Lens/PowerLensGreaterBlueprint",
+      "currency": "Credits",
+      "price": 200000,
+      "title": "Market",
+      "revision": 2808502,
+      "field": "Market listing",
+      "label": "Greater Zenurik Lens Blueprint"
+    }
+  ],
+  "unresolved": []
+}

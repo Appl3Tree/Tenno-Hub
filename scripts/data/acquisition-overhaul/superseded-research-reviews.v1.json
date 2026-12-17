@@ -1,0 +1,748 @@
+{
+  "schemaVersion": 1,
+  "reason": "Seven identical published Conclave tables consolidated to the shared match source. Original reviews retained for provenance.",
+  "reviews": [
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/saturn/team-annihilation",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "sourceId": "data:node/saturn/team-annihilation",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "quantity": "[[600,600]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Exact Conclave match source, rotation, quantity and chance",
+            "version": "Official drop table snapshot SHA256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave resource reward table",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Orbiter Conclave console access",
+            "version": "Official support page observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify any additional match eligibility or reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "91974b5d8fce03bd7f33ee4f1a92826f9c272e6992cddcdc3bea2c4e556516f8"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Salvage|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/neptune/cephalon-capture",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "sourceId": "data:node/neptune/cephalon-capture",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "quantity": "[[600,600]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Exact Conclave match source, rotation, quantity and chance",
+            "version": "Official drop table snapshot SHA256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave resource reward table",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Orbiter Conclave console access",
+            "version": "Official support page observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify any additional match eligibility or reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "01f23435ddc5239c97b5cdbee7943c8a1e12c33653d0b31fedeac49dbe659d24"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Salvage|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/saturn/lunaro-arena",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "sourceId": "data:node/saturn/lunaro-arena",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "quantity": "[[600,600]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Exact Conclave match source, rotation, quantity and chance",
+            "version": "Official drop table snapshot SHA256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave resource reward table",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Orbiter Conclave console access",
+            "version": "Official support page observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify any additional match eligibility or reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "fa2e381688cee931a64db91fcafaf6aff88359dba5fd8d63b26fb6d2082aac85"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Salvage|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/saturn/annihilation",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "sourceId": "data:node/saturn/annihilation",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "quantity": "[[600,600]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Exact Conclave match source, rotation, quantity and chance",
+            "version": "Official drop table snapshot SHA256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave resource reward table",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Orbiter Conclave console access",
+            "version": "Official support page observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify any additional match eligibility or reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "ceed3976bc2ede09d6678f23b4349d61922113586739699f3d5c43161091fb8f"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Salvage|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/saturn/variant-annihilation",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "sourceId": "data:node/saturn/variant-annihilation",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "quantity": "[[600,600]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Exact Conclave match source, rotation, quantity and chance",
+            "version": "Official drop table snapshot SHA256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave resource reward table",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Orbiter Conclave console access",
+            "version": "Official support page observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify any additional match eligibility or reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "b8df75de671ae4e3228d0f2ede2608b10f8fa7a68b08bc0badcf5d498e5e246a"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Salvage|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/saturn/variant-cephalon-capture",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "sourceId": "data:node/saturn/variant-cephalon-capture",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "quantity": "[[600,600]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Exact Conclave match source, rotation, quantity and chance",
+            "version": "Official drop table snapshot SHA256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave resource reward table",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Orbiter Conclave console access",
+            "version": "Official support page observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify any additional match eligibility or reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "4a81238b9ce02b705d8c6989fd3221641b04981633682449e9a19863ac98440a"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Salvage|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/saturn/cephalon-capture",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "sourceId": "data:node/saturn/cephalon-capture",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "quantity": "[[600,600]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Exact Conclave match source, rotation, quantity and chance",
+            "version": "Official drop table snapshot SHA256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave resource reward table",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Orbiter Conclave console access",
+            "version": "Official support page observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify any additional match eligibility or reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "6c54ba0b149b4969f423275b7bab004f099eea6aa3ec8587a4e93ecd1a2c5ddc"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Salvage|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/saturn/annihilation",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "sourceId": "data:node/saturn/annihilation",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:03708a515d25e272a6213931\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave rewards",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          }
+        ],
+        "nextAction": "Verify additional match eligibility and reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "64f68952f98e86bb7532953421acae2d0212217ad78371bea01c8c67f99d8a70"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/saturn/variant-cephalon-capture",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "sourceId": "data:node/saturn/variant-cephalon-capture",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:095493b16fcd701dacac02dc\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave rewards",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          }
+        ],
+        "nextAction": "Verify additional match eligibility and reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "26397f3b638f5d76c9b2c02dd0bb34a5d4f593c4ffff74c543e70529e90cef25"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/saturn/variant-annihilation",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "sourceId": "data:node/saturn/variant-annihilation",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:097dd6516bc004f00d8daa15\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave rewards",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          }
+        ],
+        "nextAction": "Verify additional match eligibility and reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "222cbbad3916cd381206955df3ce8a3fbe319df54cb209bd189ae77b645c5211"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/saturn/team-annihilation",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "sourceId": "data:node/saturn/team-annihilation",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:ae16c660ee0af06d13df21f8\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave rewards",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          }
+        ],
+        "nextAction": "Verify additional match eligibility and reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "5d11c465a78ac28a7825d6ce3bbbf08a879dce15a2f704edc5035359d1c0d561"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/neptune/cephalon-capture",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "sourceId": "data:node/neptune/cephalon-capture",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:bc5f18718d944237214b3707\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave rewards",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          }
+        ],
+        "nextAction": "Verify additional match eligibility and reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "acca1e0aa00c4718fdb686f8fb035dcc727706bd5be0709de2fd044318da8a4d"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/saturn/cephalon-capture",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "sourceId": "data:node/saturn/cephalon-capture",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:eabddb67a6cc25a2c6fa0b9c\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave rewards",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          }
+        ],
+        "nextAction": "Verify additional match eligibility and reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "02a8672b5ac4b5718693f0306046f992ab4c413b8805ec8dacc3a6020b07c763"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/saturn/lunaro-arena",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "sourceId": "data:node/saturn/lunaro-arena",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:c23d9276940695912b5896a4\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Conclave/Rewards",
+            "scope": "Conclave rewards",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          }
+        ],
+        "nextAction": "Verify additional match eligibility and reward restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "26d52a4b7329d47f7f7df74276e6d4746eb70b561ff62fb8f63d78b1c2b8745d"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/saturn/lunaro-arena",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "sourceId": "data:node/saturn/lunaro-arena",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"official-route:2228cee24075b4db40dceb77\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Pinned official table reconciliation"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Conclave access",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify match eligibility and variant-specific restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "62ae6d10e7d637bd0fdae578be15efdd89aae6bc28bdd8ea1f41479cdadc52ec"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/saturn/annihilation",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "sourceId": "data:node/saturn/annihilation",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"official-route:2b8a4b82b771126311703ed3\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Pinned official table reconciliation"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Conclave access",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify match eligibility and variant-specific restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "39a405d6fe1ebfb6db16775ce487ecfb731ad31b8a4cb776119e8c52af1002b2"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/saturn/variant-annihilation",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "sourceId": "data:node/saturn/variant-annihilation",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"official-route:7640cd0bfc364ff432dc8726\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Pinned official table reconciliation"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Conclave access",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify match eligibility and variant-specific restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "5e1f2dd8f470af40175ffd8982e30e187eb1fd24263a4f674818dc5fd4d706af"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/saturn/cephalon-capture",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "sourceId": "data:node/saturn/cephalon-capture",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"official-route:76fe307a5a32e5a848b160a1\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Pinned official table reconciliation"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Conclave access",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify match eligibility and variant-specific restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "0b9ccf4ce9ef2f818aae12e8f94afb57348e26179e875e3b0c9cdfd5da2f8368"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/saturn/team-annihilation",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "sourceId": "data:node/saturn/team-annihilation",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"official-route:7e9543e23e39c54b57ff8798\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Pinned official table reconciliation"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Conclave access",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify match eligibility and variant-specific restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "eeb4024bd03928b3869b5ae299dee6affa510ae155ecdcd4aeadf638891787c9"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/saturn/variant-cephalon-capture",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "sourceId": "data:node/saturn/variant-cephalon-capture",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"official-route:81519eb4aff1b7bb4bfa3cdd\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Pinned official table reconciliation"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Conclave access",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify match eligibility and variant-specific restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "23f9da1686b95faf160ef4f83f7378b9f386ec6b24146d5676acc7b54606f836"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:conclave"
+    },
+    {
+      "original": {
+        "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/neptune/cephalon-capture",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "sourceId": "data:node/neptune/cephalon-capture",
+        "scope": "conclave-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"official-route:fbc4db9b6e70e1ad9dad54f5\"]",
+          "quantity": "[[500,500]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Available Conclave match reward; exact participation restrictions remain under review"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published match rotation, quantity and chance",
+            "version": "Pinned official table reconciliation"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200419864-PvP-and-Duelling",
+            "scope": "Conclave access",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify match eligibility and variant-specific restrictions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "84f7261fb1d06e487bc0b5bdd9f85e58af305fb1e99bdf4beb3f2e49fd93478d"
+      },
+      "canonicalKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:conclave"
+    }
+  ]
+}

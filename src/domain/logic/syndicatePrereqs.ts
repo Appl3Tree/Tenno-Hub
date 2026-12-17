@@ -11,6 +11,7 @@
 import { ARCHWING_CATALOG_IDS, PREREQ_REGISTRY } from "../../catalog/prereqs/prereqRegistry";
 import { DERIVED_PREREQUISITE_COMPLETIONS } from "../../catalog/prereqs/externalPrerequisiteConsumers";
 import { PR } from "../ids/prereqIds";
+import { PERITA_GARNET_PRECEDING_NODES } from "../catalog/starChart/peritaAccess";
 import { SY } from "../ids/syndicateIds";
 import type { SyndicateState } from "../types";
 import { isNightmareUnlockedFromNodeCompletion, isSteelPathUnlockedFromNodeCompletion } from "./starChartProgression";
@@ -78,6 +79,10 @@ export function deriveCompletedMap(
         // Note: we never set merged[def.id] = false here — if the player manually
         // marked it complete but their rank dropped, we trust the manual mark.
         // The Syndicates page is the canonical source for rank going forward.
+    }
+
+    for (const id of PERITA_GARNET_PRECEDING_NODES) {
+        if (typeof nodeCompletedMap[id] === "boolean") merged[id] = nodeCompletedMap[id]!;
     }
 
     // Junction checkmarks are imported and edited in the Star Chart tracker.

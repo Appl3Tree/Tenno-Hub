@@ -1,0 +1,1654 @@
+{
+  "schemaVersion": 1,
+  "reason": "Replace generic Deimos pickups with the documented laboratory Eximus exception and quest access.",
+  "migrations": [
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/deimos/armatus",
+      "from": "442b7db9cfa649183ba0390b5f673252455a3c3a76d7a1241ca84b5177191fda",
+      "to": "bc054a1fae3e8c5236875251107dc6bdc84fb03605047dda52a4eda3b8bc6adc",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/deimos/armatus",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "sourceId": "data:node/deimos/armatus",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:1f0cd96de7e4bbd2c1d642dc\"]",
+          "quantity": "[[150,200]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Regional quantity and conditional selection",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junction",
+            "scope": "Necessary region unlocks",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          }
+        ],
+        "nextAction": "Verify node-specific access and initial enemy or container roll.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "442b7db9cfa649183ba0390b5f673252455a3c3a76d7a1241ca84b5177191fda"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:1f0cd96de7e4bbd2c1d642dc",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+          "rewardAlias": {
+            "value": "Nano Spores",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/armatus",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/armatus",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Disruption",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 150,
+          "quantityMax": 200,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.7587999999999999,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:1f0cd96de7e4bbd2c1d642dc\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_the_deadlock_protocol\"},{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/deimos/cambire",
+      "from": "3e806890357b447e86055b2729325507ab9edf8a829e61b95b21a7d7a9331a44",
+      "to": "cc2de8e20ddf5f8bf26116445b19ce21240436fc645b67cd9042fa38a2a05ded",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/deimos/cambire",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "sourceId": "data:node/deimos/cambire",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:bf57ef57561343a5d658b205\"]",
+          "quantity": "[[150,200]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Regional quantity and conditional selection",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junction",
+            "scope": "Necessary region unlocks",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          }
+        ],
+        "nextAction": "Verify node-specific access and initial enemy or container roll.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "3e806890357b447e86055b2729325507ab9edf8a829e61b95b21a7d7a9331a44"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:bf57ef57561343a5d658b205",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+          "rewardAlias": {
+            "value": "Nano Spores",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/cambire",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/cambire",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Alchemy",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 150,
+          "quantityMax": 200,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.7587999999999999,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:bf57ef57561343a5d658b205\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/deimos/effervo",
+      "from": "13127e6d056d561304168e2f1ecb04e161128fcd6d7e7a9141a0c056b24818d1",
+      "to": "cab89665dc80ec3cec5ae8ace40f78679e415d47dc8a1b929d1d392374bb0ef1",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/deimos/effervo",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "sourceId": "data:node/deimos/effervo",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:7a34dd7fb71d50991d3eafe1\"]",
+          "quantity": "[[150,200]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Regional quantity and conditional selection",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junction",
+            "scope": "Necessary region unlocks",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          }
+        ],
+        "nextAction": "Verify node-specific access and initial enemy or container roll.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "13127e6d056d561304168e2f1ecb04e161128fcd6d7e7a9141a0c056b24818d1"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:7a34dd7fb71d50991d3eafe1",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+          "rewardAlias": {
+            "value": "Nano Spores",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/effervo",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/effervo",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Assassination",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 150,
+          "quantityMax": 200,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.7587999999999999,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:7a34dd7fb71d50991d3eafe1\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/deimos/persto",
+      "from": "2044cda2f656beafeee7490949066034a470f6d38ffbdca462ff8f103ea99f7a",
+      "to": "631a8732a93fe2313a807e709520e7f128f173d7b8cae1dff2ef4d0df3d55637",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:node/deimos/persto",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "sourceId": "data:node/deimos/persto",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:7949d3488e6609f77572a46d\"]",
+          "quantity": "[[150,200]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Regional quantity and conditional selection",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junction",
+            "scope": "Necessary region unlocks",
+            "version": "Observed 2026-12-16; pinned inputs retained in route evidence"
+          }
+        ],
+        "nextAction": "Verify node-specific access and initial enemy or container roll.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "2044cda2f656beafeee7490949066034a470f6d38ffbdca462ff8f103ea99f7a"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:7949d3488e6609f77572a46d",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+          "rewardAlias": {
+            "value": "Nano Spores",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/persto",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/persto",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Survival",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 150,
+          "quantityMax": 200,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.7587999999999999,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:7949d3488e6609f77572a46d\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:node/deimos/armatus",
+      "from": "26ea6c4e7162057635d307ba234bb02ff0a0061f666477bcdf160c60619f4c1b",
+      "to": "bab32a4c9ae832e6a26e2fb0355e1e54d90c813a62ce73d7b603aa154172f77b",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:node/deimos/armatus",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "sourceId": "data:node/deimos/armatus",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:3568b3d860ec324a3412f7da\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.01,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "26ea6c4e7162057635d307ba234bb02ff0a0061f666477bcdf160c60619f4c1b"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:3568b3d860ec324a3412f7da",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+          "rewardAlias": {
+            "value": "Neurodes",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/armatus",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/armatus",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Disruption",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.01,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:3568b3d860ec324a3412f7da\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_the_deadlock_protocol\"},{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:node/deimos/cambire",
+      "from": "2d5b7cafd50a84bbace6612f8614e7756a5e38decedd5b0ad35070ad0195d7be",
+      "to": "0f95e9f176614c80d32b94d108aee1ba896841c94ca98e2d72e9911dce181a21",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:node/deimos/cambire",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "sourceId": "data:node/deimos/cambire",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:6a2f5b9c1385bd568619fc67\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.01,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "2d5b7cafd50a84bbace6612f8614e7756a5e38decedd5b0ad35070ad0195d7be"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:6a2f5b9c1385bd568619fc67",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+          "rewardAlias": {
+            "value": "Neurodes",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/cambire",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/cambire",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Alchemy",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.01,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:6a2f5b9c1385bd568619fc67\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:node/deimos/effervo",
+      "from": "d2409e2423907ae7c94c6cc6b10ee948908654447b400c1e58a99c92c4263614",
+      "to": "0aa19895ad1edcfa397e71eab03c3a6f083b2e15859d066f5f6dcaa14db7cbcb",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:node/deimos/effervo",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "sourceId": "data:node/deimos/effervo",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:360a3bebc68411f7c2dea2c8\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.01,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "d2409e2423907ae7c94c6cc6b10ee948908654447b400c1e58a99c92c4263614"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:360a3bebc68411f7c2dea2c8",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+          "rewardAlias": {
+            "value": "Neurodes",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/effervo",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/effervo",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Assassination",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.01,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:360a3bebc68411f7c2dea2c8\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:node/deimos/persto",
+      "from": "e95fde74dfd9007f94a71d1b59d877382ad548408df8e664968760c73d5a511b",
+      "to": "364883ccd4c53a02e9ea30ff099c31a9bfeff8cecf241faf9766631bf41f3671",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:node/deimos/persto",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "sourceId": "data:node/deimos/persto",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:12bf6b7786789674d02c13b9\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.01,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "e95fde74dfd9007f94a71d1b59d877382ad548408df8e664968760c73d5a511b"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:12bf6b7786789674d02c13b9",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+          "rewardAlias": {
+            "value": "Neurodes",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/persto",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/persto",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Survival",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.01,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:12bf6b7786789674d02c13b9\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/deimos/armatus",
+      "from": "4b035c1f8198a5778a187c3a10684eab88821f12c1a1e33cc0df20f181da13d8",
+      "to": "bd1ebde7ff6ce1e3b6a9789108268aad573d29e31633a060fb16c8d9ec6f044c",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/deimos/armatus",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+        "sourceId": "data:node/deimos/armatus",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:154f5fb20933c0119131a76b\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.01,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "4b035c1f8198a5778a187c3a10684eab88821f12c1a1e33cc0df20f181da13d8"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:154f5fb20933c0119131a76b",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+          "rewardAlias": {
+            "value": "Orokin Cell",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/armatus",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/armatus",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Disruption",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.01,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:154f5fb20933c0119131a76b\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_the_deadlock_protocol\"},{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/deimos/cambire",
+      "from": "a514cfaaab6e66a0600cca3d59845c65ee0016e7d1dc16988421d25930d65d8e",
+      "to": "8307d4444e946b6fe73ece15ea72121001931e2ddd1183a140c5f42eccb3e84a",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/deimos/cambire",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+        "sourceId": "data:node/deimos/cambire",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:12dd8681e31af81ff6759c04\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.01,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "a514cfaaab6e66a0600cca3d59845c65ee0016e7d1dc16988421d25930d65d8e"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:12dd8681e31af81ff6759c04",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+          "rewardAlias": {
+            "value": "Orokin Cell",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/cambire",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/cambire",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Alchemy",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.01,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:12dd8681e31af81ff6759c04\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/deimos/effervo",
+      "from": "eb93dfeb9217cd21285a0311059f6ac48aee90dacd6cc8c9fde1299b04a977ab",
+      "to": "6727ead4b25806111aecadd943abce6fa791305ab6c7c499b7b459ff1f6a5439",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/deimos/effervo",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+        "sourceId": "data:node/deimos/effervo",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:82ecf00c3c84593fefda754b\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.01,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "eb93dfeb9217cd21285a0311059f6ac48aee90dacd6cc8c9fde1299b04a977ab"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:82ecf00c3c84593fefda754b",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+          "rewardAlias": {
+            "value": "Orokin Cell",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/effervo",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/effervo",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Assassination",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.01,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:82ecf00c3c84593fefda754b\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/deimos/persto",
+      "from": "e4dc555c27645a211dab4bd946702bb514a0351d8bc6da2440892d8b31cae60a",
+      "to": "5eb11fb32f1a54093fcb65027f9600c59939396a562e5b6748245e2106f273b5",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/deimos/persto",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+        "sourceId": "data:node/deimos/persto",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:80f77b22af6fba58e5e4dd48\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.01,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "e4dc555c27645a211dab4bd946702bb514a0351d8bc6da2440892d8b31cae60a"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:80f77b22af6fba58e5e4dd48",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+          "rewardAlias": {
+            "value": "Orokin Cell",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/persto",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/persto",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Survival",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.01,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:80f77b22af6fba58e5e4dd48\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/BioFragment|data:node/deimos/armatus",
+      "from": "0a9e12dbd20fc562b057264e44e71316ae1960c292749d4e1b6a98f514d3688e",
+      "to": "0c318d4fbeb6b521fb639b3d527191fab6cbae9d7b1f2dfd0c8b660132d8bbce",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/Research/BioFragment|data:node/deimos/armatus",
+        "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
+        "sourceId": "data:node/deimos/armatus",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:95c8e642bea8445ff54f806b\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "0a9e12dbd20fc562b057264e44e71316ae1960c292749d4e1b6a98f514d3688e"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:95c8e642bea8445ff54f806b",
+          "rewardItemId": "items:/Lotus/Types/Items/Research/BioFragment",
+          "rewardAlias": {
+            "value": "Mutagen Sample",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/armatus",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/armatus",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Disruption",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.2211,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:95c8e642bea8445ff54f806b\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_the_deadlock_protocol\"},{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/BioFragment|data:node/deimos/cambire",
+      "from": "2bf01451976774e74e6a5150e116ecb95469ac1446bf4ab3c2bbdd2f0a342770",
+      "to": "8a148e95d36d13ef767092fe30e103182ef5cfb363859cd82a9c6567720a13a4",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/Research/BioFragment|data:node/deimos/cambire",
+        "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
+        "sourceId": "data:node/deimos/cambire",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:5860a02d913e69dfee43cda8\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "2bf01451976774e74e6a5150e116ecb95469ac1446bf4ab3c2bbdd2f0a342770"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:5860a02d913e69dfee43cda8",
+          "rewardItemId": "items:/Lotus/Types/Items/Research/BioFragment",
+          "rewardAlias": {
+            "value": "Mutagen Sample",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/cambire",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/cambire",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Alchemy",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.2211,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:5860a02d913e69dfee43cda8\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/BioFragment|data:node/deimos/effervo",
+      "from": "a696c6aa1b7b1015a67e20d7b63fb66d3c2fabf613d3a5f76c9d45ade667e671",
+      "to": "dbde9141b9ec95e389c1c06aa575a3886c35373e66cd1a4f1ed3d82d6130fbbe",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/Research/BioFragment|data:node/deimos/effervo",
+        "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
+        "sourceId": "data:node/deimos/effervo",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:7aae59745dadc05321eb91cc\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "a696c6aa1b7b1015a67e20d7b63fb66d3c2fabf613d3a5f76c9d45ade667e671"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:7aae59745dadc05321eb91cc",
+          "rewardItemId": "items:/Lotus/Types/Items/Research/BioFragment",
+          "rewardAlias": {
+            "value": "Mutagen Sample",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/effervo",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/effervo",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Assassination",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.2211,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:7aae59745dadc05321eb91cc\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/BioFragment|data:node/deimos/persto",
+      "from": "2d1f1cc20df33b474741909783b553d78dd8c4fc8da51af00a9f644c635a1a33",
+      "to": "90b5ba5e1a5dd0b1da16cb58546f29c3bea8426c2c240e602479e85f26c124bd",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/Research/BioFragment|data:node/deimos/persto",
+        "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
+        "sourceId": "data:node/deimos/persto",
+        "scope": "regional-resource-mission",
+        "status": "in progress",
+        "disposition": "Documented regional pickup fields reviewed",
+        "fields": {
+          "routeIds": "[\"route:bcb77c387dbca822ff09d622\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Deimos regional resource and conditional selection and quantity",
+            "version": "Observed 2026-12-16; curated regional pool and route fingerprint retained"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Junctions",
+            "scope": "Necessary region unlocks; full node access remains under review",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify node-specific access and the initial enemy or container roll where published. Review other acquisition methods for the item.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "2d1f1cc20df33b474741909783b553d78dd8c4fc8da51af00a9f644c635a1a33"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:bcb77c387dbca822ff09d622",
+          "rewardItemId": "items:/Lotus/Types/Items/Research/BioFragment",
+          "rewardAlias": {
+            "value": "Mutagen Sample",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Region Resource",
+            "rationale": "The regional table lists this exact resource for the region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/deimos/persto",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/persto",
+            "stageLabel": "Regional enemy and container pickups",
+            "gameMode": "Survival",
+            "isEvent": false,
+            "locationLabel": "Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "conditional",
+            "value": 0.2211,
+            "semantics": "table-slot",
+            "condition": "Wiki calculated selection when a Region Resource is rolled",
+            "trigger": {
+              "kind": "unknown",
+              "reason": "The initial drop roll depends on the enemy or container."
+            }
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Region Resource",
+              "field": "Calculated regional selection rates and pickup quantities",
+              "sourceUrl": "https://wiki.warframe.com/w/Region_Resource",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFields": {
+        "routeIds": "[\"route:bcb77c387dbca822ff09d622\"]",
+        "quantity": "[[null,null]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Eximus exception is documented. Its resource selection rate and yield are unverified.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      }
+    }
+  ]
+}

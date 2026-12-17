@@ -14,8 +14,12 @@ describe("relic availability evidence", () => {
     it("keeps Baro rotations distinct and prioritizes an active Varzia offer", () => {
         expect(getRelicAvailabilityStatus(vaultStatus.baro[0]!, false)).toBe("baro");
         const key = vaultStatus.vaulted[0]!;
-        const trader = { active: true, inventory: [{ item: `${key} Relic` }] } as unknown as VaultTrader;
+        const trader = { active: true, observedAt: new Date().toISOString(),
+            activation: new Date(Date.now() - 60_000).toISOString(), expiry: new Date(Date.now() + 60_000).toISOString(), inventory: [{ item: `${key} Relic` }] } as unknown as VaultTrader;
         expect(getRelicAvailabilityStatus(key, false, trader)).toBe("prime_resurgence");
         expect(getRelicAvailabilityStatus(key, false, { ...trader, active: false })).toBe("vaulted");
+        expect(getRelicAvailabilityStatus(key, false, { ...trader, observedAt: new Date(Date.now() - 16 * 60_000).toISOString() })).toBe("vaulted");
+        expect(getRelicAvailabilityStatus(key, false, { ...trader, expiry: new Date(Date.now() - 1000).toISOString() })).toBe("vaulted");
+        expect(getRelicAvailabilityStatus(key, false, { ...trader, observedAt: undefined })).toBe("vaulted");
     });
 });

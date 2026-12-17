@@ -8,6 +8,8 @@ import farmingSourceOverrides from "../../data/_generated/farming-source-overrid
 import approvedFarmingSources from "../../data/_generated/farming-sources.v1.auto.json";
 import { canonicalizeWfItemsLocation } from "./wfItemsLocCanonical";
 import { CURATED_SOURCES } from "./curatedSources";
+import { STAR_CHART_NODES } from "../../domain/catalog/starChart/nodes";
+import { isRegionalResourceMission, regionalResourceSourceId } from "../../domain/catalog/starChart/regionalResourceMissions";
 
 // warframe-drop-data/raw inputs
 import missionRewardsJson from "../../../external/warframe-drop-data/raw/missionRewards.json";
@@ -2749,7 +2751,7 @@ function supplementSourcePrerequisites(source: RawSource): RawSource {
     };
 }
 
-export const SOURCE_CATALOG: RawSource[] = [
+const primarySources: RawSource[] = [
     ...(CURATED_SOURCES as unknown as RawSource[]),
     ...buildWfcdDropSources(),
     ...buildMissionNodeSources(),
@@ -2760,7 +2762,30 @@ export const SOURCE_CATALOG: RawSource[] = [
     ...buildWfItemsLocSources(),
     ...buildDropDataSupplementSources(),
     ...buildDropDataRuntimeSrcSources(),
-].map(supplementSourcePrerequisites);
+];
+
+/** Star Chart nodes can supply regional pickups even without a mission reward table.
+ * Register current upstream identities and exclude synthetic table views. */
+function buildMissingStarChartSources(): RawSource[] {
+    const known = new Set([...primarySources.map(s => s.id), ...Object.values(approvedFarmingSources).map(s => s.id)]);
+    const upstreamCounts = new Map<string, number>();
+    for (const node of STAR_CHART_NODES) if (node.sourceUniqueName)
+        upstreamCounts.set(node.sourceUniqueName, (upstreamCounts.get(node.sourceUniqueName) ?? 0) + 1);
+    const result: RawSource[] = [];
+    for (const node of STAR_CHART_NODES) {
+        if (!isRegionalResourceMission(node) || !node.sourceUniqueName || upstreamCounts.get(node.sourceUniqueName) !== 1
+            || /[()]/.test(node.name)) continue;
+        const id = regionalResourceSourceId(node);
+        if (known.has(id)) continue;
+        const region = node.sourceSystemName ?? node.planetId?.split(":")[1]?.replace(/_/g, " ") ?? "Star Chart";
+        result.push({ id, label: region + " - " + node.name + " (" + node.missionType + ")", type: "drop" });
+        known.add(id);
+    }
+    return result;
+}
+
+export const SOURCE_CATALOG: RawSource[] = [...primarySources, ...buildMissingStarChartSources()]
+    .map(supplementSourcePrerequisites);
 
 export const SOURCE_INDEX_BASE: Record<SourceId, Source> = (() => {
     const index = {} as Record<SourceId, Source>;

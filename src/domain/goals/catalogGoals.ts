@@ -1,3 +1,4 @@
+import { getCatalogIdentityIds } from "../catalog/catalogIdentity";
 import { getHighestOwnedArcaneRankWithFallback } from "../logic/arcaneInventory";
 import type { CatalogId } from "../catalog/loadFullCatalog";
 import { FULL_CATALOG } from "../catalog/loadFullCatalog";
@@ -35,7 +36,7 @@ export function getGoalCatalogKind(goal: Pick<UserGoalV1, "type" | "catalogId">)
 
 export function getOwnedCountForCatalogId(catalogId: CatalogId | string, inventory: InventoryLike): number {
     const key = String(catalogId);
-    const flatCount = safeInt(inventory?.counts?.[key] ?? 0, 0);
+    const flatCount = Math.max(...getCatalogIdentityIds(key).map(id => safeInt(inventory?.counts?.[id] ?? 0, 0)));
 
     if (getGoalCatalogKindForCatalogId(key) !== "arcane") return flatCount;
     const rawPath = key.startsWith("mods:") ? key.slice("mods:".length) : key;

@@ -8,10 +8,11 @@ import IconUncommon from "../assets/rarity/IconUncommon.png";
 import {
     getAllRelics,
     scoreRelicsForItems,
-    type RelicEntry,
     type ScoredRelic,
 } from "../domain/catalog/relicCatalog";
-import { getRelicAvailabilityStatus, type RelicAvailabilityStatus } from "../domain/catalog/relicAvailability";
+import type { RelicAvailabilityStatus } from "../domain/catalog/relicAvailability";
+import { getReconciledRelicAvailabilityStatus } from "../domain/logic/acquisitionAvailability";
+import { RelicAcquisitionMethods } from "../components/acquisition/RelicAcquisitionMethods";
 import { useVaultTraderData } from "../lib/useVaultTraderData";
 import { WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
 import { buildRelicGoalItemIds } from "../domain/logic/relicGoalExpansion";
@@ -121,61 +122,6 @@ function renderHighlightedText(text: string, query: string, highlightClassName: 
     );
 }
 
-function MissionList({ relic, availability }: { relic: RelicEntry; availability: RelicAvailabilityStatus }) {
-    const [expanded, setExpanded] = useState(false);
-    const missions = useMemo(() => {
-        const deduped = new Map<string, { pathLabel: string; rotation: string; chance: number }>();
-        for (const m of relic.missions) {
-            const existing = deduped.get(m.pathLabel);
-            if (!existing || m.chance > existing.chance) deduped.set(m.pathLabel, m);
-        }
-        return Array.from(deduped.values()).sort((a, b) => b.chance - a.chance);
-    }, [relic.missions]);
-    if (relic.missions.length === 0 || availability !== "available") {
-        if (availability === "prime_resurgence") {
-            return <span className="text-xs text-violet-300/80 italic">Available from Varzia (Prime Resurgence)</span>;
-        }
-        if (availability === "unknown") {
-            return <span className="text-xs text-slate-400 italic">Current mission availability is unknown</span>;
-        }
-        if (availability === "baro") return <span className="text-xs text-amber-300/80 italic">Baro Ki’Teer offers this relic on rotation</span>;
-        return <span className="text-xs text-red-400/80 italic">No active missions (vaulted)</span>;
-    }
-
-    const shown = expanded ? missions : missions.slice(0, 3);
-
-    return (
-        <div className="mt-1 space-y-0.5">
-            {shown.map((m) => {
-                const parts = m.pathLabel.replace(/missionRewards\s*\/\s*/, "").split(" / ");
-                const [planet, node, rot] = parts;
-                return (
-                    <div key={m.pathLabel} className="flex items-center gap-1.5 text-[10px] text-slate-400">
-                        <span className="text-slate-500">{planet}</span>
-                        <span className="text-slate-600">›</span>
-                        <span>{node}</span>
-                        {rot && (
-                            <>
-                                <span className="text-slate-600">›</span>
-                                <span className="text-slate-500">Rot {rot}</span>
-                            </>
-                        )}
-                        <span className="text-slate-600 ml-auto">{m.chance.toFixed(1)}%</span>
-                    </div>
-                );
-            })}
-            {missions.length > 3 && (
-                <button
-                    className="text-[10px] text-slate-500 hover:text-slate-300 transition-colors"
-                    onClick={() => setExpanded((x) => !x)}
-                >
-                    {expanded ? "Show less" : `+${missions.length - 3} more locations`}
-                </button>
-            )}
-        </div>
-    );
-}
-
 function RelicCard({
     scored, goalItems, availability, ownedCount, searchQuery, showAllRewardsByDefault,
     isSelectedForFarming, onToggleFarming,
@@ -212,7 +158,7 @@ function RelicCard({
                 <span className="text-sm font-semibold text-slate-100">
                     {renderHighlightedText(relic.displayName, searchQuery, "text-amber-200")}
                 </span>
-                <button
+                {(availability === "available" || isSelectedForFarming) && <button
                     onClick={onToggleFarming}
                     title={isSelectedForFarming ? "Remove from Relic Farming tab" : "Add to Relic Farming tab"}
                     className={[
@@ -223,13 +169,14 @@ function RelicCard({
                     ].join(" ")}
                 >
                     {isSelectedForFarming ? "✓ Farming" : "+ Farm"}
-                </button>
+                </button>}
                 {availability === "prime_resurgence" && (
                     <span className="text-[10px] px-1.5 py-0.5 rounded border border-violet-700/50 bg-violet-950/30 text-violet-300 font-semibold shrink-0">
                         PRIME RESURGENCE
                     </span>
                 )}
                 {availability === "baro" && <span className="text-[10px] text-amber-300 font-semibold">BARO ROTATION</span>}
+                {availability === "retired" && <span className="text-[10px] text-red-400 font-semibold">RETIRED</span>}
                 {availability === "vaulted" && (
                     <span className="text-[10px] px-1.5 py-0.5 rounded border border-red-700/50 bg-red-950/30 text-red-400 font-semibold shrink-0">
                         VAULTED
@@ -263,10 +210,10 @@ function RelicCard({
             {matchedItems.length > 0 ? (
                 <div className="space-y-1 mb-2">
                     {matchedItems.map((rw) => (
-                        <div key={rw.itemName} className="flex items-center gap-1.5 text-xs">
+                        <div key={String(rw.catalogId ?? rw.itemName) + ":" + String(rw.quantity ?? 1) + ":" + String(rw.chance)} className="flex items-center gap-1.5 text-xs">
                             <RarityBadge rarity={rw.rarity} />
                             <span className="text-slate-200 font-medium">
-                                {renderHighlightedText(rw.itemName, searchQuery, "text-amber-200")}
+                                {rw.quantity && rw.quantity > 1 ? `${rw.quantity}× ` : ""}{renderHighlightedText(rw.itemName, searchQuery, "text-amber-200")}
                             </span>
                             <span className="ml-auto text-slate-500 text-[10px] font-mono">
                                 {refinementConfig.dropRates[rw.rarity]}%
@@ -292,9 +239,9 @@ function RelicCard({
                     {showAll && (
                         <div className="space-y-0.5 mb-2">
                             {otherRewards.map((rw) => (
-                                <div key={rw.itemName} className="flex items-center gap-1.5 text-[10px] text-slate-500">
+                                <div key={String(rw.catalogId ?? rw.itemName) + ":" + String(rw.quantity ?? 1) + ":" + String(rw.chance)} className="flex items-center gap-1.5 text-[10px] text-slate-500">
                                     <RarityBadge rarity={rw.rarity} />
-                                    <span>{renderHighlightedText(rw.itemName, searchQuery, "text-amber-200")}</span>
+                                    <span>{rw.quantity && rw.quantity > 1 ? `${rw.quantity}× ` : ""}{renderHighlightedText(rw.itemName, searchQuery, "text-amber-200")}</span>
                                     <span className="ml-auto font-mono">{refinementConfig.dropRates[rw.rarity]}%</span>
                                 </div>
                             ))}
@@ -306,7 +253,7 @@ function RelicCard({
             {/* Mission locations */}
             <div className="border-t border-slate-800 pt-2 mt-2">
                 <div className="text-[10px] text-slate-500 uppercase tracking-wide mb-1">Where to farm</div>
-                <MissionList relic={relic} availability={availability} />
+                <RelicAcquisitionMethods relicKey={relic.key} availability={availability} />
             </div>
         </div>
     );
@@ -383,7 +330,7 @@ export default function RelicPlanner() {
     const availabilityByRelicKey = useMemo(() => {
         const entries = relicPool.map((sr) => [
             sr.relic.key,
-            getRelicAvailabilityStatus(sr.relic.key, sr.relic.isActive, vaultTrader, sr.relic.availabilityUnknown),
+            getReconciledRelicAvailabilityStatus(sr.relic.key, vaultTrader),
         ] as const);
         return new Map<string, RelicAvailabilityStatus>(entries);
     }, [relicPool, vaultTrader]);
@@ -392,7 +339,7 @@ export default function RelicPlanner() {
         const query = relicSearch.trim().toLowerCase();
         return relicPool.filter((sr) => {
             const availability = availabilityByRelicKey.get(sr.relic.key) ?? "vaulted";
-            if (!showVaulted && availability === "vaulted" && !ownedByRelicKey.get(sr.relic.key)) return false;
+            if (!showVaulted && (availability === "vaulted" || availability === "retired") && !ownedByRelicKey.get(sr.relic.key)) return false;
             if (tierFilter !== "all" && sr.relic.tier.toLowerCase() !== tierFilter) return false;
             if (!query) return true;
 
@@ -410,7 +357,7 @@ export default function RelicPlanner() {
             const availability = availabilityByRelicKey.get(sr.relic.key) ?? "vaulted";
             if (availability === "available") active += 1;
             else if (availability === "prime_resurgence") resurgence += 1;
-            else if (availability === "vaulted" && !ownedByRelicKey.get(sr.relic.key)) vaulted += 1;
+            else if ((availability === "vaulted" || availability === "retired") && !ownedByRelicKey.get(sr.relic.key)) vaulted += 1;
         }
         return { active, resurgence, vaulted };
     }, [availabilityByRelicKey, ownedByRelicKey, relicPool]);

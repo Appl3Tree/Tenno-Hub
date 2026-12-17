@@ -10,6 +10,8 @@ export type CuratedRawSource = {
 };
 
 export const CURATED_SOURCES: CuratedRawSource[] = [
+    { id: "data:alert/wolf-hunt-2019-1", label: "The Wolf Hunt: Tactical Alert #1 (May 2019)", type: "drop" },
+    { id: "data:promotion/twitch-december-2018", label: "Limited-Time Twitch Drops (December 2018)", type: "other" },
     { id: "data:openworld/deimos/fass-residue", label: "Collect Fass Residue in Cambion Drift during Vome", type: "other", prereqIds: ["hub_necralisk"] },
     { id: "data:fishing/fortuna/cold-ponds", label: "Fish in Orb Vallis ponds during cold weather", type: "other", prereqIds: ["hub_fortuna"] },
     { id: "data:activity/cetus/shrine-defense", label: "Run Shrine Defense at Saya’s Visions", type: "drop", prereqIds: ["quest_once_awake", "quest_sayas_vigil"] },
@@ -34,12 +36,57 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:companions/precept-deimos-pet", label: "Granted upon obtaining the relevant Deimos companion", type: "other", prereqIds: ["hub_necralisk"] },
     { id: "data:companions/posture-vendors", label: "Buy posture mods from Teasonai, The Business, or Son", type: "vendor" },
 
+    { id: "data:activity/requiem/thralls", label: "Kuva Lich Thralls", type: "drop", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
+    { id: "data:activity/requiem/hounds", label: "Sister of Parvos Hounds", type: "drop", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
+    { id: "data:activity/requiem/eterna-inbox", label: "Update 42 Requiem Eterna login inbox", type: "other", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
+    { id: "data:activity/steel-path/incursions", label: "Steel Path Incursions", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+    { id: "data:activity/steel-path/planet-completion", label: "Steel Path planet completion", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+    { id: "data:activity/steel-path/void-fissures", label: "Steel Path Void Fissures", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+    { id: "data:activity/steel-path/orowyrm", label: "Steel Path Orowyrm", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+    { id: "data:activity/steel-path/undercroft", label: "Steel Path Duviri Undercroft portals", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+    { id: "data:activity/steel-path/abyssal-zone", label: "Steel Path Abyssal Zone", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+    { id: "data:activity/steel-path/fragmented-one", label: "The Fragmented One", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+    { id: "data:activity/steel-path/deepmines", label: "Steel Path Deepmines bounties", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+    { id: "data:activity/steel-path/perita-completion", label: "Steel Path Perita Rebellion", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+    { id: "data:activity/steel-path/perita-commandeered", label: "Commandeered Prime Warframes", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+    { id: "data:activity/steel-path/railjack", label: "Steel Path Railjack missions", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+    { id: "data:activity/steel-path/fornax-bounties", label: "Steel Path Fornax bounties", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
+
     // Crafting
     { id: "data:crafting", label: "Craft in the Foundry", type: "crafting" },
 
     // Market (only two useful buckets)
     { id: "data:market/credits", label: "Buy from the Market (Credits)", type: "vendor" },
     { id: "data:market/platinum", label: "Buy from the Market (Platinum)", type: "vendor" },
+
+    { id: "data:extractor/europa", label: "Resource Extractor on Europa", type: "other" },
+    { id: "data:extractor/void", label: "Resource Extractor on the Void", type: "other" },
+    { id: "data:extractor/earth", label: "Resource Extractor on Earth", type: "other" },
+    { id: "data:extractor/lua", label: "Resource Extractor on Lua", type: "other" },
+    { id: "data:extractor/deimos", label: "Resource Extractor on Deimos", type: "other" },
+    { id: "data:extractor/ceres", label: "Resource Extractor on Ceres", type: "other" },
+    { id: "data:extractor/saturn", label: "Resource Extractor on Saturn", type: "other" },
+    { id: "data:extractor/neptune", label: "Resource Extractor on Neptune", type: "other" },
+    { id: "data:extractor/mercury", label: "Resource Extractor on Mercury", type: "other" },
+    { id: "data:extractor/venus", label: "Resource Extractor on Venus", type: "other" },
+    { id: "data:extractor/phobos", label: "Resource Extractor on Phobos", type: "other" },
+    { id: "data:extractor/pluto", label: "Resource Extractor on Pluto", type: "other" },
+    { id: "data:extractor/uranus", label: "Resource Extractor on Uranus", type: "other" },
+    { id: "data:extractor/zariman", label: "Resource Extractor on Zariman", type: "other" },
+    { id: "data:extractor/eris", label: "Resource Extractor on Eris", type: "other" },
+    { id: "data:extractor/mars", label: "Resource Extractor on Mars", type: "other" },
+    { id: "data:extractor/jupiter", label: "Resource Extractor on Jupiter", type: "other" },
+    { id: "data:extractor/sedna", label: "Resource Extractor on Sedna", type: "other" },
+    { id: "data:extractor/kuva-fortress", label: "Resource Extractor on Kuva Fortress", type: "other" },
+    { id: "data:vendor/tau/catulast/aya", label: "Buy weekly Aya bundles from Catulast with Distilled Lashali (Perita)", type: "vendor", prereqIds: [PR.TAU_QUEST] },
+
+    { id: "data:activity/1999-calendar", label: "Earn from the 1999 Calendar", type: "other", prereqIds: ["quest_the_hex"] },
+
+    { id: "data:activity/clan-weekly-initiatives", label: "Earn Clan Weekly Initiatives personal rewards", type: "other", prereqIds: ["system_clan_dojo_access"] },
+
+    { id: "data:nightwave/intermission-i/rank-14", label: "Earn the retired Nightwave Intermission I Rank 14 reward", type: "other" },
+    { id: "data:nightwave/noras-mix-5/rank-26", label: "Earn the retired Nora's Mix Vol. 5 Rank 26 reward", type: "other" },
+    { id: "data:operation/hostile-mergers/mission-3", label: "Complete retired Operation: Hostile Mergers Mission 3", type: "drop" },
 
     // System / account
     { id: "data:system/daily-tribute", label: "Earn from Daily Tribute", type: "other" },
@@ -63,6 +110,15 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:quest/vors-prize", label: "Earn from completing Vor's Prize", type: "other" },
     { id: "data:junction/mercury-venus", label: "Earn from completing the Mercury Junction", type: "other", prereqIds: ["junction_mercury_venus"] },
     { id: "data:junction/earth-mars", label: "Earn from completing the Earth -> Mars Junction", type: "other", prereqIds: ["junction_earth_mars"] },
+    { id: "data:junction/task/saturn/scan-enemies", label: "Saturn Junction: scan an enemy type", type: "other" },
+    { id: "data:junction/task/saturn/dissolve-mods", label: "Saturn Junction: dissolve 5 Mods", type: "other" },
+    { id: "data:junction/task/uranus/survival-titan", label: "Uranus Junction: complete 20 minutes at Titan", type: "other" },
+    { id: "data:junction/task/neptune/melee-only", label: "Neptune Junction: complete a Uranus mission with only melee", type: "other" },
+    { id: "data:junction/task/neptune/rescue-caliban", label: "Neptune Junction: complete a Rescue at Caliban", type: "other" },
+    { id: "data:junction/task/pluto/invasion", label: "Pluto Junction: support one faction in the same Invasion 3 times", type: "other" },
+    { id: "data:junction/task/eris/war-within", label: "Eris Junction: complete The War Within", type: "other" },
+    { id: "data:junction/task/sedna/ambulas", label: "Sedna Junction: defeat Ambulas at Hades", type: "other" },
+    { id: "data:junction/phobos/refine-relic", label: "Phobos Junction: refine a Void Relic", type: "other", prereqIds: ["junction_earth_mars"] },
     { id: "data:junction/mars-phobos", label: "Earn from completing the Mars -> Phobos Junction", type: "other", prereqIds: ["junction_mars_phobos"] },
     { id: "data:junction/mars-ceres", label: "Earn from completing the Mars -> Ceres Junction", type: "other", prereqIds: ["junction_mars_ceres"] },
     { id: "data:junction/ceres-jupiter", label: "Earn from completing the Jupiter Junction on Deimos", type: "other", prereqIds: ["junction_ceres_jupiter"] },
@@ -177,6 +233,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/zariman/yonta", label: "Buy from Archimedean Yonta (Zariman)", type: "vendor", prereqIds: ["hub_zariman"] },
 
     { id: "data:vendor/sanctum/cavia", label: "Buy from Cavia (Sanctum Anatomica)", type: "vendor", prereqIds: ["hub_sanctum_anatomica"] },
+    { id: "data:activity/armatus/demolisher-bonewidow", label: "Demolisher Bonewidow (Armatus)", type: "drop", prereqIds: [PR.DEADLOCK_PROTOCOL, PR.WHISPERS_WALL] },
+    { id: "data:activity/armatus/demolisher-voidrig", label: "Demolisher Voidrig (Armatus)", type: "drop", prereqIds: [PR.DEADLOCK_PROTOCOL, PR.WHISPERS_WALL] },
     { id: "data:vendor/sanctum/loid", label: "Buy from Loid (Sanctum Anatomica)", type: "vendor", prereqIds: ["hub_sanctum_anatomica"] },
     { id: "data:vendor/sanctum/bird-3/researcher", label: "Buy from Bird 3 (Cavia Researcher rank)", type: "vendor", prereqIds: ["hub_sanctum_anatomica", "syndicate_cavia_rank2"] },
     { id: "data:vendor/kahl-garrison/chipper", label: "Buy from Chipper (Kahl’s Garrison)", type: "vendor", prereqIds: ["quest_veilbreaker"] },
@@ -197,6 +255,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:bounty/tau/lastbloom-lounge", label: "Fornax bounties — Lastbloom Lounge", type: "other", prereqIds: ["quest_tau"] },
     { id: "data:bounty/tau/manifold-90bf", label: "Fornax bounties — Manifold 90-BF", type: "other", prereqIds: ["quest_tau"] },
     { id: "data:bounty/tau/elder-rustgarden", label: "Fornax bounties — Elder Rustgarden", type: "other", prereqIds: ["quest_tau"] },
+    { id: "data:vendor/tau/catulast/arcanes", label: "Buy Arcanes from Catulast (World-Seeder Oasis)", type: "vendor", prereqIds: ["quest_tau"] },
+    { id: "data:vendor/tau/vyathan", label: "Buy from Vyathan (Manifold 90-BF)", type: "vendor", prereqIds: ["quest_tau"] },
     { id: "data:vendor/tau/takkatamma", label: "Buy from Takkatamma (Lastbloom Lounge)", type: "vendor", prereqIds: ["quest_tau"] },
     { id: "data:quest/jade-shadows-constellations", label: "Earn from completing Jade Shadows: Constellations", type: "other", prereqIds: ["quest_jade_shadows_constellations"] },
     { id: "data:activity/kuva-siphon", label: "Harvest Kuva Siphons", type: "other", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },

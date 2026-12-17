@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
-import { applyOfficialDropPatches, buildOfficialRouteAdditionReport, buildOfficialRouteAdditions, normalizeOfficialMissionRows, parseOfficialDropTables, reconcileOfficialDropTables } from "../lib/officialDropTables";
+import { combineVerifiedMissionSlots, applyOfficialDropPatches, buildOfficialRouteAdditionReport, buildOfficialRouteAdditions, normalizeOfficialMissionRows, parseOfficialDropTables, reconcileOfficialDropTables } from "../lib/officialDropTables";
 
 function route(overrides: Partial<AcquisitionRoute> = {}): AcquisitionRoute {
     return {
@@ -183,4 +183,33 @@ describe("official drop reconciliation", () => {
         expect(report.coveredRowIndexes).toEqual([]);
         expect(report.conflictingRowIndexes).toEqual([0, 1]);
     });
+});
+
+it("keeps regional pickups separate from official mission rewards on the same node", () => {
+    const pickup = route({ context: { nodeId: "data:node/mercury/apollodorus", gameMode: "Survival", isEvent: false,
+        stageLabel: "Regional enemy and container pickups" },
+        evidence: [{ source: "warframe-wiki", dataset: "Warframe Wiki: Region Resource", confidence: "inferred" }] });
+    const row = { section: "Missions", sourceId: pickup.sourceId, label: "Reward", gameMode: "Survival", isEvent: false, chance: 0.0889 };
+    expect(reconcileOfficialDropTables([pickup], [row]).patches).toHaveLength(0);
+    const resolve = () => ({ id: pickup.rewardItemId, evidence: pickup.rewardAlias.evidence });
+    const additions = buildOfficialRouteAdditionReport([pickup], [row], resolve, { [pickup.sourceId]: { label: "Mercury" } }, new Set([0]));
+    expect(additions.routes).toHaveLength(1);
+    expect(additions.routes[0]?.context.stageLabel).toBeUndefined();
+});
+it("keeps single and double cache bundles separate", () => {
+    const sourceId = "data:node/ceres/ker-caches";
+    const single = { section: "Missions", sourceId, label: "Reward", gameMode: "Caches", isEvent: false, rotation: "C", chance: 0.151 };
+    const double = { ...single, label: "2X Reward", chance: 0.044 };
+    const existing = route({ sourceId, context: { nodeId: sourceId, gameMode: "Caches", isEvent: false, rotation: "C" },
+        quantityMin: 2, quantityMax: 2 });
+    const resolve = (name: string) => name === "Reward" ? { id: existing.rewardItemId } : null;
+    const bundled = combineVerifiedMissionSlots([single, double]);
+    const reconciled = reconcileOfficialDropTables([existing], bundled, name =>
+        name === "Reward" ? { status: "resolved", id: existing.rewardItemId } : { status: "missing" });
+    expect(reconciled.report.conflictingOfficialContexts).toBe(0);
+    expect(reconciled.gaps).toHaveLength(1);
+    const additions = buildOfficialRouteAdditionReport([existing], bundled, name => name === "Reward"
+        ? { id: existing.rewardItemId, evidence: existing.rewardAlias.evidence } : resolve(name) && null,
+        { [sourceId]: { label: "Ceres/Ker (Caches)" } });
+    expect(additions.routes.map(r => r.quantityMin)).toEqual([1]);
 });

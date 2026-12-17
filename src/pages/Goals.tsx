@@ -6,6 +6,7 @@
 //   GoalsModal.tsx      — full-screen overlay tree modal
 
 import { useCallback, useMemo, useState } from "react";
+import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
@@ -139,6 +140,7 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                 </div>
             </div>
 
+            <div className="mt-2"><ItemAcquisitionMethods catalogId={catalogId} /></div>
             {/* Flat ingredient list */}
             {expanded && ingredients.length > 0 && (
                 <div className="mt-2 ml-4 space-y-1 border-l-2 border-slate-800 pl-3">

@@ -1,0 +1,3143 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrineerLeverActionPistol/GLAPistol|data:market/platinum",
+      "from": "82335d9f84d0b796a82071872e180e74ecc034899df0f2bf63eb372604e3bb22",
+      "to": "f8f52d1f0f0eff19246ec9fc60cfc900e44df071bad305c8ec4dd070483c352c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Gunblade/TnoGunblade|data:market/platinum",
+      "from": "2a283df69f114d0b0677869c2e8dec2cd272ad7cc9302e3ea2ca31f36923d7c9",
+      "to": "fc6bbf11a833e363705d0aa1778f7a4c5b5fb0d51c3832989d1f33f259b2de78",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/QuillDartgun/QuillDartGunWeapon|data:market/platinum",
+      "from": "d15e637d3c61538ad0d7623ae2aa7f393f4cce1e52608f24dbe4f9915c73fc4d",
+      "to": "7f52e2f61b1c1a8b74d2a48418e37da63369ddadddfbb445cdd1b4c0d6c93ba3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint|data:market/credits",
+      "from": "fcfcad4d675b62622bc0db132c19135c7b68f29f2f54a4824f58de1d45747f4e",
+      "to": "4a9f560ad923c30205b8eea447e37b4eb74890a5d3e59be4e282ba224d6ab41f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/AkLexPistols|data:market/platinum",
+      "from": "462458a52f00c41284378bf7b79810f771918f03b9d50d354c7b152bb5824851",
+      "to": "21c232c65b8f70fd623efc3117cd93ccb91a61db4d446492ced67440be32afdb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Soma/SomaDualKamas|data:market/platinum",
+      "from": "f7ed17ed0513b89f23ca126aeac7ff95bb5a8ec898c22af772874c1a51ea4225",
+      "to": "dfd0fcd21a7f11fc2af5f121c72e4ce08ea858b483b24eba74d1f9b80aaebbf8",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Thanotech/EntSphereHammer/EntSphereHammer|data:market/platinum",
+      "from": "593392a25fc094a7af539522c57198f45ce424dda7beec6763dc2db7a61583cd",
+      "to": "8a8f96ccb35371b6802fa1552a98549f81a7687b14665bab4bfad22e7d8aed01",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnRevolverRifle/TnRevolverRifleGun|data:market/platinum",
+      "from": "d6a600c7f079b26012ab0798980ac7b6cd5c5c7e2bbf3976d73f62ec399f74ad",
+      "to": "ddbf93e3bd0b57d41fd58420ebf1f064e1042a752a93aa43efac5823b9464623",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSplitLaser/CrpSplitLaser|data:market/platinum",
+      "from": "93991d37e15b05cd3422bf32c832a2f5fe62946e1559de888d08f75b812f76c5",
+      "to": "a1ff46a588109489ad554167c0648bf83f9b4ce48e9a7372601b2e4c1efa6ff3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint|data:market/credits",
+      "from": "2e7b166ba48ed0a83382dd698d56579d48fd1433df250dc04687ceebc17c3d68",
+      "to": "b74fdd9b07e45632350b13c6d9bc9401d0bf1a9972a243d44f898623e477efdb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle|data:market/platinum",
+      "from": "382094ce2d17ade8c1b6c98d7fc35fad9ffa69b2f2f9f01804e870421bccf9ef",
+      "to": "41abcb93f1a026c3e9d079722a01dd1a3c9728fc996a86cf79db5d9b0da9ccd5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint|data:market/credits",
+      "from": "f4fc381b0e9c83f611a61b34e8a477c1bd23d6ea5b0a599525de04b0e2ee5638",
+      "to": "5c20cf66f97cc7bc27d7c98cd7e3a95b709124b7180045c8274cd758f481dd35",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Runner/Runner|data:market/platinum",
+      "from": "ace5c0b046e5255de84f119cc4b7b2b086e281be4768cfad782bb55f9264a803",
+      "to": "00c6c447e167384263d5b68dade1183909a20658ddbb4a6ee3a7d7b77f8f3a58",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint|data:market/credits",
+      "from": "8633d6aa72b5d42196ee905916b5174902c637f3cdfeaaf811ccb0d34f032aad",
+      "to": "8758ea2bea53db3a5c95007d64b9ed9b64e9efa2789492e042165f7002549081",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint|data:market/credits",
+      "from": "b95067b96d8bd5631f969851a4ebf67b9709434b32023639a7d93913ea1834b8",
+      "to": "16a69ffb2c41298b498a8055d27dda7915ba30472c7f5aa054ff74e8be4e1a6b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/CorpusMinigun|data:market/platinum",
+      "from": "a93d8930cb7eee52c4ab0374f45942acddc740799633038ef9612088420fc9bc",
+      "to": "4b293843a50c17ea0667b72e107fc0eac504dc0001bd772870d48f84b11734a5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/InfTransformClaw/InfTransformClawsWeapon|data:market/platinum",
+      "from": "186b5d2f8ad522d757875ff21f9ac85bd381a6f496c4be1bf58b4385841a3127",
+      "to": "5221ddfddb8f4e9087e22bf2888a4780442535669a3cf7b833fead21b8bff2eb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnQueenGuardDualPistol/GrnQueenGuardDualPistols|data:market/platinum",
+      "from": "3181d767d086f1a6a205ec97aae9e511fefe170c23e0408de10c7b89ce2f96cf",
+      "to": "931e89fb6c6af0e669242eb60596773e7e59447df0878735e32f7e750c244675",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrineerAkimboPistol|data:market/platinum",
+      "from": "bdeddc1953fdcaabc4039abe2531b6c88752df79ad6d03911005854c8a858df4",
+      "to": "f86286b537bbf9a476bb8b2359c5115304e71cb278cfb000e383a2fd99706296",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/BrokenFrame/BrokenFrame|data:market/platinum",
+      "from": "bdfb845f2e6518e94c9c4f3b1b73dd23407fe114a30c8bc6b74d677ece7dcb6d",
+      "to": "1e5229042f74078ed7fcc62ef036f63e6bc1b3c7d51b0b81996c9ad5ee4b8bbb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint|data:market/credits",
+      "from": "6b31536a832120f92d53ed8d7fb62c30c57865a61c30711f529afa7f78a7f45e",
+      "to": "6a5b9e22d895b689fd1b6ef4a3f8266ae7e3f021f64bfc4b5891c21a3c904620",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint|data:market/credits",
+      "from": "cc96ae2c2d93974dff480c409e3bf823b5a341ae55b181ba73ed3185b7abe639",
+      "to": "360464b5d7ebd1453f397478efc6c6bf1bae16f04bbc48b8df941c1790ba3bf6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Archon/Melee/Whip/ArchonWhipPlayerWep|data:market/platinum",
+      "from": "86c9d9cf2ced39a63bee5c48ac023dc6359f534752d8f8d5916cee953ec146ed",
+      "to": "65184a9ad605640300c6cf7b12194fda4496629de08041af99d2bc76b14f8cf9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/RevenantShotgun/RevenantShotgun|data:market/platinum",
+      "from": "e8e2f1ad635c5fe7e1840e1a73d0ed987338f827a85dbcd5d7d7ef1c5d5b79a3",
+      "to": "92a790b9421e7b78b6ecc21dfed5e9d631b0a12ae77540570a64958cf1c80378",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint|data:market/credits",
+      "from": "11027a4a82b66b2faf743ba58e86944e654907d41d97d2f0ec6b82ae4fd4ab47",
+      "to": "c23a29c6e9dfb27c224b1a5257f2fa70c668c5c6a4bbbb9239042108665abfa9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint|data:market/credits",
+      "from": "3a12b8868ebc83e1f3b8c4c6ca91b63335210684a31468900fabdfc902a4f942",
+      "to": "ef1e0a7a0638f27e90f3d9f71f8a38b4dcf83a91afd933d7c23528bb03f6e3d7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint|data:market/credits",
+      "from": "541a7ee2771dbb0f1bbebceca3bce56f0e9b3f2611394d280d46a6e43f0091fb",
+      "to": "c20564e134e33b28d03c658c21a4d44c5eedc51a2971d541254b34aae1514952",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnDWUniques/GrnTwinKohmaks|data:market/platinum",
+      "from": "2884cd60cd243a5aa66223b803cb1e793168a9eda155ac80512645c0b85c823e",
+      "to": "3d252fc8e537aac41af66e5d856645e2eedc59203c39d724d00f1db38220243a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Staff/MonkSpade/TnoMonkStaff|data:market/platinum",
+      "from": "52a9e3ec7e64c02b40c1fcce09b05197e09344f18bfaef4f2644a88b301f6348",
+      "to": "2e11faff02fe88daada8700922f27567c1399c353b7b039556b0611493b4da94",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint|data:market/credits",
+      "from": "0e66752e00ee93c19c916e3cbaa4b40babdd0e0550776a47d0941685e289567f",
+      "to": "caaf8e86545acbca31bf1b858be7ea2e515faae1a4596196b5fdc7292aad9da3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint|data:market/credits",
+      "from": "55495d9fbb6770dadd5605d36332cf328b11c4f1cf48aaa55020c20d3251a3f8",
+      "to": "e31077b3e4c7fac30ef82c0518148a040b9b5f1319426aba500096810f3fc827",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint|data:market/credits",
+      "from": "07fb752ff0b86ecb21fd4e023a04f5d519dd96b004e63f14200a4faf6eb8f4af",
+      "to": "bd045bb5417ac12d9c5dc5333dbd6b1ddccfecde2231bcf1499b9f7ae7dd4a17",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint|data:market/credits",
+      "from": "d24ebc91c73d744a7b57da38c8d7ef7dce36a272981b451616bddd37b4eb3c2f",
+      "to": "ad999ea7a6c4a8bd45164bac52e09d9e8bc28be326e8bc15fcba6aed9de494b1",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnHarpoonGun/GrnHarpoonGun|data:market/platinum",
+      "from": "9945e88726724d7c1fe373482052600bb79a8c36e1c3a67e66b0400a0252bfaa",
+      "to": "52ba5527c949d22c9b3b56ced7a7fb2ebdfa8660bbc93876ca2afd50dea8065e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/GrenadeLauncher|data:market/platinum",
+      "from": "0d475fe0c4d88e69d57cd27a42fd5fab5ebdc91d87d85bab38ce790248a24d3b",
+      "to": "687cee775e875cd0d4e60ae8fb681f93dbb6c0b35a6c6659fadaa18ac165be38",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Polearm/CorpusPolearm01/CorpusPolearmWeapon|data:market/platinum",
+      "from": "1a127597106e51665cd715b1bdfcf58313ccf859ac61344a9dd40e087fe73f3e",
+      "to": "bd1f148ce0c216e9b8906bb1fc20d8db0acc4c162c69bdbc89d8e799c71b1e33",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchSwordHook/ArchHookSwordWeapon|data:market/platinum",
+      "from": "591ac7ba0888888cf6a79d8966f5b4a6dc2fa9a706ed177624f9199d8ff1ce70",
+      "to": "150a58350c0160e06fa0f574da4e64f2d31ad0901d9be6d508cb3dd06640b1b2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchwingHeavyPistols/ArchHeavyPistols|data:market/platinum",
+      "from": "bef398b67f6a31e43fee7e2adc1d40c7c7053d89a32a0119f7590e0f7e0dcf7e",
+      "to": "b250c16a987ba0fa5ea9fa47088b30aa39417f05ef7b80d46449c7467e890beb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/GarudaCrossbow/GarudaCrossbow|data:market/platinum",
+      "from": "2afd4e31e43491780018ad441e75bff8f6c2c8de8400e1b62f2193d11ada2a03",
+      "to": "1073bace4615ae25bdfbc74ce7c69371658754bbf075f4fdb0f667468a7c6a68",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Choir/Choir|data:market/platinum",
+      "from": "6134ba9884cd44d694d24253cfc55cf7637319bd9b7a958bc565537b84e9943f",
+      "to": "c8d994a20860ef012125696236fd6ded8e0659e4913054df4189f0fb55eb8a73",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/AsymetricalBow/AsymetricalBow|data:market/platinum",
+      "from": "b9cd77ed424cad74b97dea7887bfaed1fce7892eb7bc47b132e2cc794591db2a",
+      "to": "8f3e3eb3ba7fc28b39cb3be4091a50b4099e0422433ff95439bdbf194e270226",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint|data:market/credits",
+      "from": "e54b90b4b389e9ddd8e54dfc6e0c8b9100e30d687d61734faaa82cce64bf8576",
+      "to": "b5f10e398f1532ce99e5db21cfa0929db671b60ac7f8947c2d26e27a11e790f6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpSentAmalgPistol/CrpSentAmalgPistol|data:market/platinum",
+      "from": "50c76bcbf27e06136524becf99251694319f0876206174b4111a9fe0b77b3c2a",
+      "to": "be890c9237eb6d33ac48813caea7c09b14ddd4bb560f1a5af8b256b04b99851f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint|data:market/credits",
+      "from": "3c1d6874bbaa98510f934037b0d72a5f7d5a91c7ef850694a02da52a045ddac3",
+      "to": "466d14317b6d1b72c893a121a619d3fd327c17915251f1ee92b3a92d0a77d535",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Tonfa/TonfaContestWinner/TennoTonfa|data:market/platinum",
+      "from": "4305b7b206f72c91b4f13638522ee82cc8a24fee3deaae9c14eb35796811cf4e",
+      "to": "001897929a1bfee78a3257e0b72af75d4f261922380e51e53f64401cfa6e73a7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint|data:market/credits",
+      "from": "5a69fbd57976bbc5999fa25c021a6b7f5afdc390294ac717a58cfee1b7c85393",
+      "to": "a4a4de1105c77285df2255130daea0d887d57aec0aee57d43068695cc458f4e3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Pistols/InfBeamPistol/InfBeamPistol|data:market/platinum",
+      "from": "b4eccaf8b4ad1d645f590b431bbc1d3ec143ed4365f05bcb67422e07112ef649",
+      "to": "6719eb4e051db90fbe958e23485d06445d277271bb87f954b49e61071b4ec688",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Garuda/Garuda|data:market/platinum",
+      "from": "70c6a33db7da97f4d992a2b3d91fbe850bbbbb489251eb65bd65e50c52a4ea52",
+      "to": "765276cedea63cae65fa36025d8112036602e37929eb8955fa7d5760ac65ccd1",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/Spears/Railgun/CorpusRailgun|data:market/platinum",
+      "from": "141ecccb826f16a14c5058e39af0ff62ac64a8bdc6df9c421a89ddada98a2fa1",
+      "to": "f60de1121fb8596694ebb9698c83c8908f630471ef3f783f7bb3992c52d3774e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnRailjackRifle/RailjackRifleGun|data:market/platinum",
+      "from": "53b27410b66038b34f22b304f71cead10a9271f72c36054cf8de0171cf821aa7",
+      "to": "b2fc1e8eb27eb438cc4a41f2074931a011390a1982fa01634a24ba6c39dcb11e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnOdaliskSmg/TnOdaliskSmgPistol|data:market/platinum",
+      "from": "ab0bd5d0d0dcec7910662e4858577d0b3ac187a440a14270ac368acc8e54e360",
+      "to": "ca2fdd86dac78c1a2e0001a396681157a26969dffb10cd71b57d8a933c836763",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/PaxDuviricus/PaxDuviricus|data:market/platinum",
+      "from": "f8e82994111c4bd984302d9b3999f9f8d77cdd541a3df8cc23ad16cfb53f2efb",
+      "to": "91ffe99acdd4ab99818dbb9647b98ec59af9bf4164e8a07e21328774d2867b19",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/CrpVenusHatchet/CrpVenusHatchet|data:market/platinum",
+      "from": "f2e697de691139e99483b86ed1cdc08e90b1c53259bf41b079c1f285c8bd5ec9",
+      "to": "7e6ad75b633b6c5636ffe1bb3b9a6287a21ac48179133e4464438cb52f0171c9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint|data:market/credits",
+      "from": "f5f696ba988df88bfef925a573d4eb7f8a376ca6d4c5f9d33c0d5673cbbdcd2f",
+      "to": "ae242c2e6e676385b527577ec92368a8cab81548f129f4aeeedc892598c0f3b5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Rifle/TennoAR|data:market/platinum",
+      "from": "6d72d494226ddbaba847dbebe7de2b9a234f24574b59d44c0c649c4b53ed3ba7",
+      "to": "dc8156ff147febb0bdb510bb3c621ebb96637ada7be9c33f0fc43737d28dd435",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/HuntingBow|data:market/platinum",
+      "from": "f0eb2cf4066db4e3110e99448ff39389efbf027b838ef76ef440e091ea75a773",
+      "to": "a486740b9a3e460174995d0212c1aaa00d99e54366df59f0149871332bc71e8f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Katana|data:market/platinum",
+      "from": "d6c0ac2fa10d108b390ecf10c46c52d5e8a4bbf48d2dd0b7f9fa90ff45d98d5e",
+      "to": "3f7f6ff8dbf6f5b086a5719632e13aacdeb8d889cbb6b193866e6a69a372343c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint|data:market/credits",
+      "from": "5725a60ca8331187174911dcd198faaa1f344740e73d843a5c8403cf19ac30d3",
+      "to": "6f705daad99415ada691a0681258d59ff97fd735f9f35c095e4f77fbbe4a0e40",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Nunchaku/Nunchaku/Nunchaku|data:market/platinum",
+      "from": "f4179a33ab3bf43a8f1d578fb71452ddf4b5fb5a19b46cb20fafe2ad86b18407",
+      "to": "62cd18cd8921e3cc8e7a0812becc8a8765125e2dc06f8e0dc303f141bfa12000",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Fist/Fist|data:market/platinum",
+      "from": "78f4926f87188f337be70a632c03b6d3f4ddf44adaab621ee0a442fbb9b045fc",
+      "to": "17826d340c3d5a9d0e74b713c239345529c4862f30ad421d3b403765bc494bcb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint|data:market/credits",
+      "from": "f7f825cbe9ee3c6e03ffc451a28167290832c744739f96db9e354fb988d06853",
+      "to": "3359e08eed997ed8dae62c0c08214a0d5c3f2d256719365a9e7388912d362b45",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Frumentarius/Frumentarius|data:market/platinum",
+      "from": "8af6650157de158318e9965a37c8484be8a1309a5173637e7b59b04e9b221d59",
+      "to": "6949c23a7b9779284cf94a17436742ccabb915ec33079c0852ab68d0b6108cf0",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Ember/Ember|data:market/platinum",
+      "from": "bb25cbb7c51b2622186f49e7eaad201cfda1ee93439efa93d3d450d30a70a35b",
+      "to": "dd3336f2737707b690240d02b5196efce0a3095cea7f295414b982ea4bf2e2bd",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/LiDagger/LiDagger|data:market/platinum",
+      "from": "11b3ff753e9b788819faecd7cf5f71e1370d1c283bd621f9488bbbe28118b089",
+      "to": "d9b49ad34b6d466c72a01bf8bf67f16305d4b5954162fbca32fb0b4865588fa9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/LongGuns/QuantaFullyInfested/InfQuantaRifle|data:market/platinum",
+      "from": "ee8e73b2c9586b1d02e8d18cd525ecfdbf6841e2455561ee5e9583e387d0f17e",
+      "to": "3fa3f42cae4762aca14fff405e4802beabcc9dd59a36ed66af95ab7532654b6a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Loki/Loki|data:market/platinum",
+      "from": "4f315fccfd794a7be89d5150430c22a1bb34808fb8e3963953a77fcf311de536",
+      "to": "13a6494a19be60767e80f8b476360ab052b82b9adf3455d531d154c2a148b5a9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Dagger/Dagger|data:market/platinum",
+      "from": "2ec39649fcaac1c1a0b0891a39786a491a114d935927152cc080fa0a31fa60de",
+      "to": "130a5997a54b245a7b1680556bbb4eb03cd9bcc0703645de7e7bb0d280faa35a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint|data:market/credits",
+      "from": "bac9a98fc3b747db2d90c31a3ad07e28b5947ab0cc7a34138553223e7812aeaa",
+      "to": "0b61388772111e998e290c1feb52adb6841e2711d7ddc023a72df62859470ce3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle|data:market/platinum",
+      "from": "78f800688c5defeed6732e0e070b3a85aedafcc95a15229c8929ae5ba4e0aead",
+      "to": "3ebeb7a428013434960ac46ead20d98944e05cd247aa50795bf0a1fe9b714b83",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint|data:market/credits",
+      "from": "a264cb81e036702681ea38411c47907917b0ff9215590d5223c086f906a077e9",
+      "to": "c53f8c86485db2ca12b930dbc5d1323c43cc2a23ba0cb586306be73baf8a98ee",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint|data:market/credits",
+      "from": "b4c6753c2651f8e70302b89b8ea99ed12d93983e061b8a9b6e86f3d00560ba1f",
+      "to": "21b0134ce8cbf28228988b89ccd830cc44abf43ac68ea623814d2ce469f911f1",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint|data:market/credits",
+      "from": "ad16614c09de4aa8e6677e024b5f984d86a2b9677a8621b813ef23b8afc6fb7d",
+      "to": "341f4069fa01c0a155ec3574fac9d3bdd890850c031e56b598fab53591577dcc",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray|data:market/platinum",
+      "from": "47fc846b5fdb77f4c7231098ad062c438349f3afd99c138c1997463e07efb621",
+      "to": "903d8c1e88fa0d1ed3f0f47152ff287b99342a1996631b9c44a57a144a3e6833",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint|data:market/credits",
+      "from": "70c3bce61a35edd4c662ca5a0c64da49a3b520a1b8446ae5293264c47fbeee46",
+      "to": "5c25f09ad75ecfa9748bcf4c5b9973629bdc17d62b353364b244055dcf512309",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai|data:market/platinum",
+      "from": "7198d04be2c0e6144b79255e15a403c4fd4fc35b3d610822c2987e684b9ea8ef",
+      "to": "0e3a4b20d1207d82d0d4eafe44c8504dfc9e1601c4833e8f5459e2124a1f1d7b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint|data:market/credits",
+      "from": "284241b4f4e08cf40f0e00f3c2a51ce91e743cd2214fd14b2ee8dc48f7b09e21",
+      "to": "c655d3e45ac3af69d1a05776797ce936ae3b751860b63624c638c3476b243e56",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Lasria/LasSilencedPistol/LasSilencedPistolWeapon|data:market/platinum",
+      "from": "ee70c29f89169d6c6372de0a72b13432b57c1d2b4affaf1974445da91cbc31b9",
+      "to": "f5a69be80f09ea717d9e10c14a9d016edbfd90afd4ccf808bd372b92fe415236",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint|data:market/credits",
+      "from": "6eb241101390aa9064c57d85f61d900681355a65777b908871c8fc2d5fb54dc3",
+      "to": "05ac874c863890293d0e3301cce2a1bd2e11c8b474d53e84b77d5a8e7465e443",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualDagger/DualDagger|data:market/platinum",
+      "from": "7a6b2ecf2f76b645999f68d5628dc3b2b4f9147ce252ea03500de0108d51c191",
+      "to": "ec4f572efcde67c56fa016323d8b53c4067a58f5b37fc2863e34cf2d9c38cbd7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint|data:market/credits",
+      "from": "1d14abc6fa3bf101855ea9095309b3fe61009d067f6cbc1b609184420c722f9e",
+      "to": "4029e7a5c5558c8374656ff3398f1fc0a8e46801e57f21259c69b1c710c33803",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TigrisRedeemerSetPistol/TnoBladedPistols|data:market/platinum",
+      "from": "fc3276e73232298e73acbedca0d060a06cbcea00dee2fdfe73b7a8485dd7809d",
+      "to": "7dce04d015105352e30028a25d621f258274f82ce0bb5849718d6f8f2b6072e9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint|data:market/credits",
+      "from": "cd78fe755cb50302c7482dfe36509533d0b4e2e7b13c6a113cc91f313e8fe3b3",
+      "to": "05ce62397dbb8339dca3ae11e7b8e8107c54f3ff6b170a4b6175922be62ca25a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/ThrowingWeapons/GrnVorStickyBomb/GrnVorStickyBomb|data:market/platinum",
+      "from": "232e4a7ec26b82bb56832bac1fc18e85b082a8954440f7f0b859d3b22e0f9372",
+      "to": "6a008e3a6f486997dffbe0384be9cda6992aee25d9716fae8e1bcdc21401fa63",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSentExperimentRifle/CrpSentExperimentRifle|data:market/platinum",
+      "from": "58c39ac63a5ec9400be1df19fbfb973da3d9bb3613febbdf04a7067b1289ebbe",
+      "to": "318736a9dced4918f2d511e7b4aa8706074f10d3d081f80cea799d758e2cf314",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint|data:market/credits",
+      "from": "1c0103a2d95fccd816b0a833a3f80ec5cd0e9e892b0e2086956b6393b3cd3fb8",
+      "to": "1024dcfb67c120684a9e8fc84fd796f2224e6fbf4e4a6fa748384dde696a7dbf",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint|data:market/credits",
+      "from": "d88b1fa0be366a28edfe284a2833cfc22c6179610170a6f7889cacd72fc244d9",
+      "to": "73491b0a1f1a4868c37d43514ffa246f6fc46856ac0627474dd266bdc5ff24bd",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/TwinGrakatas|data:market/platinum",
+      "from": "90a24fedf8c138b282ba5e577b12f1ccaf19560e24595f3cb6f39fef055c11b7",
+      "to": "e2448e3f74f57fd4733cea61482947328b06022711f3d957968757881080e349",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/GreatSword/GreatSword|data:market/platinum",
+      "from": "7145d61c8d82deb9c23268817fc9722422f1b8aa8bc7fc402efbe72ae2d0cf50",
+      "to": "a9450346da0823d7a44a3730230acac9bce3d06b2782575cfde52fb3e0a463a9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint|data:market/credits",
+      "from": "ea92d141d7a735e01c2d20369f18df2ba81a70c1aaecf8fc22dcd381ad6ef046",
+      "to": "7958672a7b533631d8ac67d857f181d64705b325467e323c8f17d9b7c9999f82",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerSniperRifle/GrnSniperRifle|data:market/platinum",
+      "from": "12b59a1fbeb33bde0d392ea607fd3b60dff44ac8fe93cc1e620efb31b86810d7",
+      "to": "6cca37604973fcbc44cdf3c92465934f41ad77143ab59e8031b7c07c617ca089",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Axe/WolfFrameAxeWeapon|data:market/platinum",
+      "from": "c111f1263724f80cc38468a775231981eb540b0c0384b1e4d0640f75e1c50849",
+      "to": "2a2c7ad87545d83e36b6b399f9f13b4e8fbd175c8228f293a164ff48fcce1577",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/RepurposedGrineerAntiAircraftGun/ArchGRNAAGun|data:market/platinum",
+      "from": "14ceca7078cfc2adf1d412c435c4686c8eb78c0bc28a0087be75cbf22e4fd6f0",
+      "to": "3201da4729ecf38c4177de3c0a186955164e3943482bfd8a1c90165f497ac193",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnCannon/GrnCannonWeapon|data:market/platinum",
+      "from": "b99c34b74327dfb0c011bb542459154d81de9cbcd2b6c035e280e59ff131ea25",
+      "to": "3afe5b385519c92d92a8a28865015ae846b79f4375e362828fdceaf47e87a9d2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:market/credits",
+      "from": "76258b211aef7d69301b7b5fcd28678653e9f8b44d3d3a936b1c037d11e8c317",
+      "to": "9952ab1b608cbf899da8b2b9417d147f9c459035e65120eb14052426467d6562",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Glaive/CrpGlaive/CrpGlaive|data:market/platinum",
+      "from": "ecbc07c22a53130de26eae2a9fd4a514d031035ff69ca49c853de804fc05c102",
+      "to": "f31d1973aa5b300020fb0037c9b14eb2ec282557160c6c70a444875feed93fe0",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpRubanRifle/CrpRubanRifle|data:market/platinum",
+      "from": "1643102d7ebafa38b2a9711a7d087fd9bcea063a890c66e00c774301090c62e5",
+      "to": "6c54dce8ff9802d8c4d05407884dfe5b6c7e18901683d8c8a3e9ead30b3b6dcb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Bow/Longbow/CrpBow|data:market/platinum",
+      "from": "eaf3ecdb3b19aff6fb79e6fbc6aa4d0e1acd5346ecab02ceb51ec65bee227b26",
+      "to": "a8d728808a6028a4d5b886a30ff69669e4993b6a01525fe2de7ae7212766f410",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint|data:market/credits",
+      "from": "31396200eb44d3d232fc057386cc5dadedf7f6f32144a74dbba38a432ea47a34",
+      "to": "0e666cd017037ce0bb6dd21432357c5508232b1993aa7db9ef1551b2f331737c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Archon/Melee/DualDaggers/ArchonDualDaggersPlayerWep|data:market/platinum",
+      "from": "b7f5cb17365150e865e153e3637807880bbe55d53a456232575584da554952fe",
+      "to": "d182599a0db4922b3f7a86442e832f6231f354df5658a537be950e9cc1f12353",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/Railgun/ArchRailgun|data:market/platinum",
+      "from": "e7edb6000669f1211b646231b01c3d2dd7025db1ae94abe02552aad79d5bf674",
+      "to": "0f6414f7d1e76f37981d0e1338286abe60cec8fcac67a0712f103c618e1e5e67",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnBeltFedRifle/TnBeltFedRifleWeapon|data:market/platinum",
+      "from": "fef1d6466ea303b1a3d4440ff7241ae2e98b0837d893b911f0484efae176b99f",
+      "to": "1f96f03779f8dd340ff89d556f741877ebafd3bd4a019363a55a1ceacf4e2b29",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint|data:market/credits",
+      "from": "b2b99b03efeb6a16979b9020fceca7754b3226e46559b56a1b13681fb341d324",
+      "to": "c253cca3042c16a4bf3f2fa2252aacf410aa17006c84dc416d50a09d4fdc3cb8",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint|data:market/credits",
+      "from": "89b51e19e3e1e982bb29ef6498b64e41c1c55bb19e54f00a9e22636cf6ed49da",
+      "to": "90fe12d2d12924dc03701db45212c933ba5fab5fcf2fa590c8b4f020555286a0",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Pagemaster/Pagemaster|data:market/platinum",
+      "from": "fc1c5a7d7e96d80e3e964847e1b9738b3714d5588af93fe7afbe80fa6516eb18",
+      "to": "1ae45a73e72d1eb4c504caa266aa05c0d2a83ef03ad38a20d3cf3ff6b6cdd1e9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistol/HandShotGun|data:market/platinum",
+      "from": "a61407fe1548ccec98c4e19c7aa52b14a8e14dcbfecd7ba00a5d6bbfd0cd41b6",
+      "to": "2a4b2784df5020568ec88f6c561ab449996e629dd77e4683efc2a472ab952f80",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint|data:market/credits",
+      "from": "548f7cb4c3ed3c9ebd42eb8702ecbbdc974f7f6d29177ea132296fb337bd75c9",
+      "to": "02034de6dc5b8beec438cf769f7aba635e4d3a43c67293334a4352b8d679ef6b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint|data:market/credits",
+      "from": "9f620f8af046eda2be2adc5778a07c2788e5a6e5d343f0155f0affb5438fe593",
+      "to": "25b0cccef2e67529517416fd2c3fa4f8444978f7b92836aec634a4e6874b19ad",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint|data:market/credits",
+      "from": "93543c674d50b3787c54657f7dce99dd5aeaf518c71b04cf12877584355154ac",
+      "to": "989c8145b381745a35f1e89e571255fafb3c8bfa475c26b05da696f9cf051941",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/TennoStars|data:market/platinum",
+      "from": "5422ee080559caa882425bf4af237c5dfde223de42da9103d97ad30e797697a4",
+      "to": "1d13e7393787051faab7d9b7dbd53542118b9cfcd9f42aecf6c260e1ccf9c11e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriTwoHandedKatana/DaxDuviriTwoHandedKatanaWeapon|data:market/platinum",
+      "from": "e82dd590ab3f9baa6242c139c74393bed26e1a41a9d3f167f729595cef5aecec",
+      "to": "24bad9652f6b44348e78cd56ea795cf8ed0863ab52ec805892ee61c2df0fd030",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/RevenantShotgunBlueprint|data:market/credits",
+      "from": "5254ce489176b4ca6073ec7c36622040105a0cd9a733f70c20a0057750c61e05",
+      "to": "0a1fae16aec61a01da5c4f54993a206a0dbea32d1e0e794a8d947817fd58ac44",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Tonfa/Boltonfa/Boltonfa|data:market/platinum",
+      "from": "b670f64008775fcce4a51c6f9c812584d9a6a5b5c43d475b3f5f90f5c5447824",
+      "to": "7b0c49ebc2971b9a5928c8e37155daf25933d92eb7f68e445b2a21d2d05d62a2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnHopliteSpear/TnHopliteSpearGunWeapon|data:market/platinum",
+      "from": "2113f210ee8095d42905bd33e31879b4ed16b450aea6d71c6496e9a5182e0799",
+      "to": "212ee0aa865c8378ba93edc9681e604d6a2bb2750f30790ad45c81c795102174",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnGorgSniperRifle/GrnGorgSniperRifle|data:market/platinum",
+      "from": "ff7c790d622e61aad26c5790b45b0b902c8d23bb7d745501d9e4269024289dd7",
+      "to": "f284854f588983735bcd9a9dfa0c6946390c5e0fdb136dba12f907ffd9e5e5ec",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/SentinelRecipes/TnSentinelCrossBlueprint|data:market/credits",
+      "from": "8658cb8e8368556c81ba08d46f3741cb70c141fea63556324007d9591762bc9e",
+      "to": "9206391bb98f0f4da46f56ad762db79dfff4418405fa49726b01776a8de3f126",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrineerMicrowavegun/GrnMicrowavePistol|data:market/platinum",
+      "from": "bb22402dc7d921a91e543e6a97ea6236e0fa7ce2f50b009623926bf609312653",
+      "to": "bf2b112c832826ae905ad1842d621b28edf19e6b5545d970ff6276b8f439314e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun|data:market/platinum",
+      "from": "0ccae248c86f8b85b551486f999e4758c2075581f4351953e83e95c0ac7ce023",
+      "to": "841062d114c9551537e05dae08f1f5b948228a5da7e9e7813f33d89bf9873b04",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint|data:market/credits",
+      "from": "a29cc3b94965ea77d53515367cf0ae5c5a97214dfcb7bbc880f07ef8db0cbdff",
+      "to": "6cae01cf354acac96a355c75dd3428e0fc20b59b6cfa9c9f3a05bb9b99b8d875",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/GrnEgyptSwdWeapon|data:market/platinum",
+      "from": "de5746653928257b483d77f17115d43821cd0a331b74a6a777342a4b291132ee",
+      "to": "ff4dc7ccbb943a5b2b89691e0d1070a78c7e96ccc4f728ba5ace6a26b016fc54",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Shotgun/DoubleBarrelShotgun|data:market/platinum",
+      "from": "fc8b3ec454bf939569654c9ddaf049cb9bad578f98fc7cdf9c6ae40acd866a20",
+      "to": "e2a835d95fe9be391d5bba19e73de68518942d80e8210e13eb00d01b2f1384ba",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun|data:market/platinum",
+      "from": "1b507f5b785d7b03af5ee678801ffa6772b800139aac1f6368dfa359ef52d54c",
+      "to": "29179108ae94a3751a3bc5b81ad21bc0ef7757073b2bc290ac6a603fd190e117",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint|data:market/credits",
+      "from": "aa84f42132489d482f0ff6334ce0248d8575af0eb14470a8c499efe017d2e6af",
+      "to": "84af7621b910df9dd2f31259ec63fca519c1c8846c4268d29d3036e53a7a0e7f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint|data:market/credits",
+      "from": "826295ae88716e4148fcd7574ece23d1bc57df2482a2f4bdf1f92e498cf5e031",
+      "to": "c4c8f53cbf380b9e6c4f08e5a60f9f6bac8d32f47aa8b890adec3a16c38a2167",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint|data:market/credits",
+      "from": "0f858c3809a2485e8a4947ba5d11e940b58030260efc6ff462a4e40083548c3a",
+      "to": "42b456d9dac055aa3562aa16244e4bbeb9e3fbc1aec8b448355a1c5cfd86bfc3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/TnHalberdPolearm/TnHalberdPolearmWeapon|data:market/platinum",
+      "from": "94feba9435b3ac553678bad8cc8b62af765b095660457c4fe11e5c861cecae4d",
+      "to": "9aa766ae6d5d855a75e4b876f75f4ca73418c1fc49ab4aadda3321ef1a3009bf",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Paladin/Paladin|data:market/platinum",
+      "from": "5310245062295d39142b378da4606af290eb006456bd58b80fb660be932d7334",
+      "to": "382ba4f5e8baccd92d72a71c3bfa725964a93b90edcfffac09664ddd83b945e8",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint|data:market/credits",
+      "from": "fe15f528e12ce447821612cb143032772f6315a63b46d0683b916fc74c88ebe9",
+      "to": "f8b9a40b3fd014864a9675aa6faf7f1ccde1f4da024ba3336f2c82a059a8d025",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:market/credits",
+      "from": "031da040145caa2be08073b3c74fe8f1867decf07e11f9cc69154dd982a1075e",
+      "to": "67c4eb0d056a4c25f25a1f02b14704795c56fcbdeaa026a2ad1089399d0e06da",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint|data:market/credits",
+      "from": "a625e7e822b87216751a9d9e3aa20915b8de5d4c36c52f4dcf80af7d9d5ff9b7",
+      "to": "91dc6e21f9ecf7cec5a148fffa46bbc0c32f5c14a0cab67bffdccac1b604cc8f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistol/CrossBow|data:market/platinum",
+      "from": "b4fb584ea4e804d39979e9aa388fda85d3729a2ca5b705c9f7975cacaa4827ab",
+      "to": "211de5947baff72cfa6733188bde55f375d2a1d3c06b385bdf028fd6ceb615f4",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint|data:market/credits",
+      "from": "99d7b36eca095fbc4398dc065400961f39c4d05744742f8c1eb7e90c03309282",
+      "to": "8d82f75250c4a0e1c500b2278d5e6088db3b5cf64eb65431bd433f9612805976",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint|data:market/credits",
+      "from": "3a3a7ec5f1709cab807b296fa3144a0b376483bc701b783669a17bd6fef47905",
+      "to": "4af8ec75713c7d027ac3c6e78eace6f5e6dbb79e6ae2549beb51ecff7514ceee",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint|data:market/credits",
+      "from": "effb6f30eaac5fb403170e9810bcadac315e1aae0a66db4958de5e008fd2b262",
+      "to": "b1ee0f55bda59f982c31f861047218901b2e360f757221e331d356d5e4bfeb03",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint|data:market/credits",
+      "from": "84a8c46a3f00279260b8d022ad157dcaad7376c237231b356d9ca5747106d8dc",
+      "to": "7a467140f65340c18d5dcf4f0c8f47a9ca8e48fd8b2ba5cdda91bd9d249a4ce4",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrnHeavyPistol|data:market/platinum",
+      "from": "f54580792bfcc2a86c42a967dc21189ec0ca10ac49bbd59d537efae3c51dc1d9",
+      "to": "fba75e4639dcc340d730b1b786040dd13d5fcaf278ddaf1e95ec2e7d406eb65e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpElectroMag/CrpElectroMag|data:market/platinum",
+      "from": "0b856fc113864c19c472f95a5f67db924ebff1b59a4938323931a2c0942a55d8",
+      "to": "92232b83ea0d43ba8e4cd10a70e0214b1312e6c6ce40d7c9fc0f35cf2d8b38c7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnPriestSpear/TnPriestSpearGun|data:market/platinum",
+      "from": "70e57a1c81b4745bec537ec5b09c9ecca5cdeb6dc337dba027745204d8a8915b",
+      "to": "68a9f1ebf1f5453a248e85ce91686325b18163f0cf571169db93cf40469ca20d",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint|data:market/credits",
+      "from": "69c5549f17271bd28dca0b2831dda582e98f9eef51d6e7ccc9c07dcf8deefaa5",
+      "to": "497f384fa8410f7c600ebe5f83e50b2de55f9af35b2afd5bfd56fe7a7395276b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Gauntlet/Gauntlet|data:market/platinum",
+      "from": "f6e0e857ae5719af0926445e72ffc1d237725521e70e051b637f6f83716602ae",
+      "to": "970b2ce53352b53ec9733286edafb916114a22e28249c44e129ad4f2b7c379a5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnInkRifle/TnInkRifleWeapon|data:market/platinum",
+      "from": "739b48c6cc0b819265a16530c27529de44163733a2aa71ef83a5a6cdd90cee40",
+      "to": "2033309ef084382fa31a310038033d9e73a807e2975567b38158a3742ac65a89",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint|data:market/credits",
+      "from": "5fdb4788b981f990ccf579d044aa5a360771ebe4434478c48cdcbd486f94bccc",
+      "to": "f9b3004dd25c5e2a7b84b93a6f40df1cec951ffe014bc564e61f52c6e7e6859e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Pacifist/Pacifist|data:market/platinum",
+      "from": "bedd4e6dfe5ca44459ea3381c22c484a8e3d596e7a1ce79ccda09b1dd420308a",
+      "to": "4fa86723f12587196e81cd1878dc7a4c144d9f1108b0020ed8cbddaab75d59bd",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerWhip/GrineerWhip|data:market/platinum",
+      "from": "3183b69a9be16780d74a7f53157247ed145de146de966a75c488a0e5d75bc929",
+      "to": "9b2ecf6556878c547922c905a49224596d0265821534203f51481fe95a194a52",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/AntiMatter/Anti|data:market/platinum",
+      "from": "d2167f175c91f6357716ee3e47ffe364cc94e78a31b0be2e44ff668ac730470a",
+      "to": "5bd55de3f8786b7b3c6e70436628f0781bb4558289aaebce99843026e55cff96",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint|data:market/credits",
+      "from": "c5e22229071351e1c1ff40f5dc5a2c7ff4993d1783f80d811db70493ef234bf7",
+      "to": "b8480df4ab0152debb729a333374a788d18117c02309963240d2da208b08f3d2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Staff/Staff|data:market/platinum",
+      "from": "40afd2a41c9a2ecdbefca3dfb1299ed8bb65114f567d5abb10dd201de2175e1e",
+      "to": "c6c1668d20555f09cc183637ad68ae15483c1ba5eb60a295661a194c6cd4b97a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/KrisDagger/KrisDagger|data:market/platinum",
+      "from": "2f78e41b977b44adbdfc29c4e30dff5dbf7d581f0f1df1dba5c12d9f15747b36",
+      "to": "9aeb84a36dfdb8c5fcf3c50d43da1b7d002585f86e3158d237fbd836f643886f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint|data:market/credits",
+      "from": "994b0393309f0267dd52226c15aa2c023ebd8ee4a43ba785f69f4854f384806d",
+      "to": "dfd86fa9af624d337fcd066d87ab8234d2c364ad146963c3be3c7de17a9576b8",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/LongSword/EtherSword|data:market/platinum",
+      "from": "ef5977b19558d2b1f522bc18b86e51b8a17bf11584e65f0993723e6d21c183f4",
+      "to": "0d474548168eec0d258007ae0f030e29365c5bf86e3510be2895ec2e78d62df9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint|data:market/credits",
+      "from": "b0b4e3c24ca292208c42bf12ce2017cac1461ef06e17f4f1f9efd7805dd1061e",
+      "to": "2aa94183c96f318147038341f2baced43c788e9470f0b66db777dc9c6c70eeee",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint|data:market/credits",
+      "from": "ab6d9926b374851bf2fb518f717bdc386bfd502bf79e8629625274560a27e2b7",
+      "to": "b019fe228dbc5424a97f9c8d198b0df5479d63a04dd65730d4294eb191c8a3d3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint|data:market/credits",
+      "from": "5a0ee6645095e5820e11dd93f052c9aab8c835f95bf68d2de6ca5a0232213443",
+      "to": "774e566dd33adddc25374c0d5ec976aa72202bacecfacf9a03fc523f7ad63328",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnSharbola/GrnSharbolaWeapon|data:market/platinum",
+      "from": "83f765b54cc3a94cfc2f858c12ef1eea1e63149be9a1c30a1f7136e4f1009ac0",
+      "to": "bcdc09a95262431b14befaa22ea64350d6c6e9b56213a73bc7b59aece21d661e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Rifle/BurstRifle|data:market/platinum",
+      "from": "281eb5807fde47f31bd258681f2960ec6b4e51e7ef2416b650f2749e18adbfb5",
+      "to": "3a4151b35a3c8dc7db41152047e81e5eb6f4c379fc3bb8adcc21c23196d80881",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun|data:market/platinum",
+      "from": "fa3bcf8a580cdd9ddf01b8479bbd79dc04ef74129d5a2b6909a1124f70775be7",
+      "to": "d1f73f8ffc2773c7d8156f40855dbc36454aa5beced5e4ff721f22a52da88122",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShapeBlast/CrpShapeBlastShotgun|data:market/platinum",
+      "from": "a12b36659a7037a21dc04ceb78e98c1c8cbe7f4929e74e538d1853cc163c14e2",
+      "to": "e70b04e645d2315e5cec7e741260e78dbac68a6db876c533d9d0a2e5437b1ccc",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Axe/AxeWeapon|data:market/platinum",
+      "from": "0e34a0be1b59fdeebff22dca7aaec0886ec51714a0d60d3fa6b882c89d73dca8",
+      "to": "25d31ca8c808cc9d75f3c9482a8a872a13d05bfe61eb741286ed6315e56cbada",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint|data:market/credits",
+      "from": "0cf8cb7c7843f712989a25c5db7a054f5a50c39f2336ac2d2b995afde6fe8c6f",
+      "to": "6e2dda0f5853aeab1f86c28976a21ef905d062b42e639a26b97359e654983077",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Nokko/Nokko|data:market/platinum",
+      "from": "fd7b31882836de875dd468183b826978129a540d6212192458fc5f7b4f487dd4",
+      "to": "1f378d1308ad44fb024173fff9662a482ecf7af6f209b0d110eed315bf85d5aa",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint|data:market/credits",
+      "from": "9a573c9c520919eb2b0a502f69575798deee621c1bd9774ba07579488a0e3b08",
+      "to": "b8c60b48b759d01e5c7157221f32263aa59d0401f6e42638e35cbf200699d0f3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnBardPistol/TnBardPistolGun|data:market/platinum",
+      "from": "91e41383b7033264107506185ad870eb3f14fdeb9bb4e98ffd83eb3a926cdd1e",
+      "to": "35425b14b1070d5059480e50413724d970a86ea7c5673009ed8746d6f30ab35d",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Ranger/Ranger|data:market/platinum",
+      "from": "23473a6f38f2ccdb3afd4849f7fcb2f2b4291feabfe25789c86aa63222f16009",
+      "to": "7f9da0539bd3f8371ec380830856403b2908ff4e1e9054c18be103ba3403c55d",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Tengu/Tengu|data:market/platinum",
+      "from": "216618ba84e8107672908316fde57d29940dfa1163d84ca390ed769af15c8c75",
+      "to": "83c69128bbbef3936ef6fd1bea69c7cb29d8b3a649fc52e607b20ecfdee9c0ff",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint|data:market/credits",
+      "from": "29c3aba03164a15c98985ab1a9742244942ed8d3f0d4c2b65bac16f65e0dbfc5",
+      "to": "73cb865469c5118bf3d15c363e7d4b9e5caf0f4032c8c4396d675d92e73e75ed",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/LongGuns/InfWFAccompanyingPri/InfestedBurstRifle|data:market/platinum",
+      "from": "5ddeb89723d99cf6999ecc364a7ec465ba46acd96eb6ed815fa4b8c422973dce",
+      "to": "6bafe713ccb19cf660eafe9f0732af4f3c24677cae7c736715332f19f56865b5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint|data:market/credits",
+      "from": "35fcd1a4ed8b38e3ad0c56e51d59ec11cdb81d438dc17e43aaa65f6826095340",
+      "to": "97d454fe4e3f33c5a1962ebe660d8225d913cc9401ab0217899c4c838123d3d1",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint|data:market/credits",
+      "from": "aa5602459aa6f1f0dfd4774e2d7e9711e6c1b56bba7bbaa41935e4def8e8d189",
+      "to": "806da833e5dd82c8fa9f232f3876ac3159491f26536af89cd11dcf3b87d74e29",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnFlameSpear/GrnFlameSpear|data:market/platinum",
+      "from": "552b4dd9a107b076e406f7c0e8db4216934541f308f3e460c2586b39a3d6451d",
+      "to": "1c2ab711c3b8ae07a3a26986a2ed5e500a32409f095de48cf929dcb687efc086",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/PaxDuviricusShotgun/PaxDuviricusShotgun|data:market/platinum",
+      "from": "1018e189e792d43258a2a639ea20e378a79a3f516e8588d02972dfd9ab862acd",
+      "to": "b4b26e2f351cfd4bfbf145f4050eae1fdb4d7e1ee41756f30299a9332565fa0c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint|data:market/credits",
+      "from": "0b5be6badd9e8be666b48e585b142a5f7b6eed5c6eaa7ae02f589f1de3f5717d",
+      "to": "7d87f6fbfaf3ade67abca2623b29c814375d2bcae6254846ffa4a55317b9d09e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint|data:market/credits",
+      "from": "ed56ef3ee2640207f3f64688f847111cbf6cb6258bc4a6bf5a31b65288ce1e1b",
+      "to": "77f4bbc5a6d05f7e1c33607e3973eea8894c4dacb45a03dc8c38a101bff22ea6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon|data:market/platinum",
+      "from": "6af603d9c724ab43112a4263b619b64877265ab8b54bfb101a5be1424609b002",
+      "to": "8a313df02b6bc79006c6efc24e228e7990b61ce2e78038fed367e235faf21847",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Maces/PaladinMace/PaladinMaceWeapon|data:market/platinum",
+      "from": "3979ce6ee5d2d3365593f1da2353829983ffde59a3d15829d5a9f38e9b37c759",
+      "to": "92b10a4b6a7b0cacc8a1949a0f64d82954d3ceb1446b8ec995bd9733bcc7f481",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint|data:market/credits",
+      "from": "226d06afbc9633f868a33e106c74f6f49b016122a3ec3d0c3e72f7ef2f6965a8",
+      "to": "891a374dc3af75ae21ec17e19269b4d7118c12e5e940ed09bda1dbc85a7b7f6a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnGhoulSaw/GrnGhoulSawPlayer|data:market/platinum",
+      "from": "9e9adb20bdd25294a8946ffdcbf12c096749f90fb64085654ac13a13c1786d7d",
+      "to": "eec2bcf09b313ba80374c074d4bc52c5bdb040a6a5df40e4b8a8c81cece7a1d1",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/Swords/Mios/Mios|data:market/platinum",
+      "from": "fef0d3a1f176cc861d9a614810144a7a8b2bba4b1bd36c6ce3c5cbf1dd65ba42",
+      "to": "faad7eaf100aae1868b1c9fe5cc8680fe9245bba696051d613e14af8cb65f97a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Wraith/Wraith|data:market/platinum",
+      "from": "b58b2779becb15f175048b40991aee9e714631cbc664611310630d51a37e5974",
+      "to": "739dea5b7992fefe203e7e96bf080adffc1bd617d8304831a0a57f586ae690a7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Scythe/ParisScythe/ParisScythe|data:market/platinum",
+      "from": "6e1aa3ef12aabe7cfc617ac8811324466dee23f2a89cb6744cf0c862b76a83c3",
+      "to": "2e0e400e56689bee6df7a0d05dd481a99eb1bdb1cc81d4233681474c91a63555",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/SapientPrimary/SapientPrimaryWeapon|data:market/platinum",
+      "from": "42404bacf908298a03cc09fa3e669a23e6fa443a2f9bb236afd5e90fb2c85f1e",
+      "to": "1ef8b7aa6b86df3b7bb6640236bf501006e08b5f036bbe73e15d4eca02e8135f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Whips/CrpShockGrip/CrpShockGripWhipWeapon|data:market/platinum",
+      "from": "8e661571ad21c4d753b7bf0ad3a7dce2c2da47b6977ef920498e7a4872664341",
+      "to": "3cb01e9613171119251da8ab136456fe4ce8c88f1b857d04f5ab0a2efb6a6da4",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint|data:market/credits",
+      "from": "d935d2b06ff5e5924a50c3bf748bd75149e56fba4ccc86b728e945b2f4459f3c",
+      "to": "c9e461152eadc4a39804293c960356fe56671375f38d1eaf3ca485245a8c46d9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint|data:market/credits",
+      "from": "71b070604c90fe1c90608007196e45830c6c6dd89b404675f80e08182abc1a83",
+      "to": "88d6b43c42b79d6aaac69888004f72f4b22d2ada0e833a18ad4b289b10a19411",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Dragon/Dragon|data:market/platinum",
+      "from": "76a6fb7b051747d7711391d20bd7cabc3db73ef7c817f9b48289009e2544e7f4",
+      "to": "5516583f3f88b1eedc5b750ccec5634c26e90172e92b904a02f4a1c1a53f3a97",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/PolearmWeapon|data:market/platinum",
+      "from": "3ff6cf7bb4c7d981ab41c011478b39149dcbc83959224811734f497b4a0efc08",
+      "to": "31f212994e6483247b5e859ca12d0ef9f28de72065651de137b983d8b54afee9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/U18ThrowingKnives/U18throwingknives|data:market/platinum",
+      "from": "4a082b23dec0add14e0ccc51d203460c5b97cf108c66041d3964e3dcfb4575ca",
+      "to": "5470b7dbbbf4e2284a0eacb4a0b4118122638d3a76bf9e4b004a7449f49662d4",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint|data:market/credits",
+      "from": "14872d65c24e3b2c2d6373a81f167ebe176230b946c14d77458aef38c202da5d",
+      "to": "d658eb28da1e2054362838630d2333c822dd74dc870bb26a1e623e64ed2e2318",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/TnGuandaoPolearm/TnGuandaoPolearmWeapon|data:market/platinum",
+      "from": "89390bc422f437bf6c42b94e057ca3ab5478ecb90b340db96f3266094adba447",
+      "to": "10a6a42bb7c4b9de7fef698ac3f3a1785eb38bb5b6a864fcd9c4594bf47b92ea",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Alchemist/Alchemist|data:market/platinum",
+      "from": "f5ca961689d4b8efd79dcf7ca63b18f93f4fca6ec33c23045f1f87c2aefc6b30",
+      "to": "9c38c4e0306956033fb8c1c3e347264c1951da1973cd37c71c4c490f5dbc2779",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint|data:market/credits",
+      "from": "30fc82272f97bf1982ba887db8b19b7b21a470fb8938419204ce85800a159d3f",
+      "to": "206bb5164343d8d10e28d5322e7bf646f736846e8b6ed4aa5f3ad4d0aed5554d",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpSentAmlgSniper/CrpSentAmlgSniper|data:market/platinum",
+      "from": "bada1ba65678f4c1ac9292c2f03a7fbba22811969c112231369fcd83949e7a2d",
+      "to": "f888ff82cd03a88e744a85b3591687e0bee29a7d566f61141aca89c2430db84a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Priest/Priest|data:market/platinum",
+      "from": "b9e91f4f8aa78db5eb75fe704897e476117a868a74dd463d40fcec3f7a096ce4",
+      "to": "94dcedbf7467d837f591410be2be9717705ed941772d6db91237e8a2bc15e0bd",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Cephalon/Melee/Hammer/CephHammerWeapon|data:market/platinum",
+      "from": "2363794617aa0f7de63ea517cfd23e4a339323e811df13c04960c6483af9da71",
+      "to": "7d53a6ea078151dbc75fa030412fbfe2cf3bac3ef0529afb7da11fd2f98cf9ce",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint|data:market/credits",
+      "from": "5eab0c8e0150533f1a615abf88171cfda71f9f7116d32c7716043dfec6b23a34",
+      "to": "9a2ba93b5537b781c0b678cdcecb9ac0d447467c0a4345fdcca8da844b33dea4",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnPriestPistolScope/TnPriestPistolWeapon|data:market/platinum",
+      "from": "112b5e30ffbdbec7d23ebad0d4e51c77f642ccce677da5ceda0a3b43408039dd",
+      "to": "c8d48cfbb8de05d0542d2a49e887788bb57b6d40ddd41b708bab42f351436840",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint|data:market/credits",
+      "from": "2f3badc01bda3465d7b7f2bf1554df550b0a37db367a9cfcf5e14439bb156e26",
+      "to": "6889db6b642527a6701b04d76121c9c2a250f224743f9443807b8090fddd3f1d",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Hammer/IceHammer/IceHammer|data:market/platinum",
+      "from": "8272cd2fdaea6091d8b584be7fb888cfbc9a74b079378ee1133e550a292f5534",
+      "to": "ed16dd51c1b854e51250e8c44a721d3cb3d73169c892e4dfbb4382ce10dc6e7c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Oraxia/Oraxia|data:market/platinum",
+      "from": "1dcc750d5ad38f5a682614c6d6769cb227d5fe02a1e6f0e67a65a1b322dbeeac",
+      "to": "f66c3e34bfb7ebc8ac376bdc908f6a0345e63855d8ddb9364f98f6ec73167a68",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint|data:market/credits",
+      "from": "62ad1d4435585e340ab59760a3d18959f25ee7327b62af7b9635ced2e0358c20",
+      "to": "1a8bf8150d64ee2af20100c536b14910ae9d92ac4ced67808d515a9482eb12cb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint|data:market/credits",
+      "from": "9c2f4457092b9ef3f0e69e2ecdbf83645e87bd5219057042bbab8eb76474a820",
+      "to": "9bfe639d6ae98fd731835db02d99c3e0decb9d74ef32cef7363d27b47f1f1fbe",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint|data:market/credits",
+      "from": "2bba274043494bf7d985a122c133a28a267e8063094342f7b5db602cb083cc9c",
+      "to": "d36d6267cfcb2707137ae513bbfd10176a30c2db11da2c6d6777e97013986843",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/DualCorpusMinigun|data:market/platinum",
+      "from": "f470682a865b721f406574498da757abf64230147be8da85fe4563ddb61065ef",
+      "to": "a7e89722fd1fdbd1395a62c3692de3b006c04f8f8352909caa354177145e3f20",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint|data:market/credits",
+      "from": "fd210e57f00f9805cf75a421c8d1d5c55834ae3a81852b2a0d44a291f421e1a8",
+      "to": "58cb918f99ee8f0edc0de9e5423c62118533431819a4b99336df1ecd9939af29",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon|data:market/platinum",
+      "from": "8201ea3eec06db2a44ae26e7538e6b13b2b908ed091b739526cfecc8687ea1a7",
+      "to": "235a30a26246587b68151b2cd285787d7284c7acc3fc0de550808a4a9810bbee",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerJetPoweredPolearm/GrineerJetPolearm|data:market/platinum",
+      "from": "7df97b368b6d3f5e491153f7823e8eae60c8183c54b5a7569a6ebabab19db9c3",
+      "to": "b21ea7189568a5e839823e478c3ee7baab5f8436dfc648c1979cee4cab5aa800",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/MeleeContestWinnerOne/TennoSwordShield|data:market/platinum",
+      "from": "2bb9e88a7c9e8299d12b88cdf096f57d4ec0015376ae95f7fd73fe3e1bcec6b7",
+      "to": "584b2aa00321750bf1757f332befd847376acc5e10951331b864b3bfec28cd48",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/ChainLightningGun/ChainLightningRifle|data:market/platinum",
+      "from": "0dfecdcf7bb3e5fd0ff535320c7b78ba98c7c5d8e19b39fe12032a6d43363190",
+      "to": "cdcd105a83130ab34f0bd5ef0e9d9006360bce15b6cc9b82df085727902492d2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Rhino/Rhino|data:market/platinum",
+      "from": "a22633cf88c6a8478422ae4e4e934d0973f5a459df290bf97e7e2ebcbd8aceaf",
+      "to": "61dc2d96410821b6d21d28a51edbfa92d09375d69e8cfaa15f5b57da5a0a8a8a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint|data:market/credits",
+      "from": "edca88aa2aebee0e5f0bc592de09e84b6232213ca9df3bff24f6cd326edc52ee",
+      "to": "3fdd70b28d3928c335614e6f10eaac3c71c967e8636fb3cac0f7475f71985ab2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistol/AutoPistol|data:market/platinum",
+      "from": "f84ec17181d666b21906f29340f5425709f212a39eac9324bfe3b77e87e327d2",
+      "to": "e4067a9a8c37983e45bff50e004463369f6e6da34a3a1904b24354b7adaaf03d",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/SomaSidearm/AkimboSomaPistols|data:market/platinum",
+      "from": "082161c67316032c2cf2e37dff6d8f23ebb6f382f37d310d3d2d834549e65242",
+      "to": "57485a0700c107545b841032cac1e6bc904a89218888191c951eaa9073a42b4f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint|data:market/credits",
+      "from": "b53f197300e6a7cfb2aae590c74ee08891f315238841ba4eec6b119ad36ac95c",
+      "to": "fed8903c4f70226053a1dc66ad115222f12904afa9ec318874dab98cd5976144",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint|data:market/credits",
+      "from": "7d55a87f763bc368c403512cd188e0d6846d9e55b9b47fc6ab325f8e4cf23ae0",
+      "to": "baf4a291e36ff8772444bafa402531352095f1f30a3b4b9aa91e2d0ebb6c5414",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint|data:market/credits",
+      "from": "9769cfbb93bc6b20186b83ea3a3e6242d29df222a4c11f674a164e365b5e248d",
+      "to": "19ccc18f680041086fdab1b8ee746ea7c2d5dd61b81fbc4a1d8fd64087810a33",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/DrakeRifle/DrakeRifle|data:market/platinum",
+      "from": "efdf2a645f32b2a6ce958dacbb11a7d4873348f7281bd4129d052e2f1455bc5b",
+      "to": "ccf8eeba0fad0b3291b20413caad6f70829e100698fb8716bd197a883a9671bb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Bow/InfCernosBow/InfCernos|data:market/platinum",
+      "from": "59aa1299a62edea8cc991f28126786f8b2a62633ca22dbaaa6f11dceaef40639",
+      "to": "f39fa7dbf9f4ac35b41fe4b8c70ec0967598c6ada7ad5bce7debeb53eb08d38e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint|data:market/credits",
+      "from": "04699c3766369be2877c77b2dce4c42b2afd1cf38e841b4711a4725d45b0cf99",
+      "to": "3d16c663e980ff1fac77cc3083781fc7b86e40e498b8d6d99b9574eb77eee728",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/DualMagnus|data:market/platinum",
+      "from": "ad8735eee6857bf41ef0fd45a8c9cec2084817a33b9f79c8ac850a1a5fb8a14d",
+      "to": "7282d3879fb0e8c1e4a37498f15bc51927bd61f80bbbf46454e5b683231f2bc3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint|data:market/credits",
+      "from": "be35439b5d162283b5801fc5498345c710a6461c25c1a1af654ab8e7df4a49ba",
+      "to": "03d08eec9f4b5178fa504179d1f0ee592477ccacd8557e50c06612c3d65a54e8",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnRailjackGreatKatana/TnRailJackGreatKatanaWeapon|data:market/platinum",
+      "from": "2d58c56d3fbd02b9eedf2e3904d4539c1c11165a60f569da5d2dd9d28e2bc659",
+      "to": "0716c930e1eab0c1c8edade8461a0c41a2434206ce7b3dd0eaca99b7997baf88",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint|data:market/credits",
+      "from": "c963cf25f453f9c1d857a210a59257e79825e55754ff0ba6e07604b6507b83b4",
+      "to": "28a3fee18400c9329d930ad84598b4912bd28002a5e96b71159394d36098fc55",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/LongGuns/Tentacluster/InfestedShotgun|data:market/platinum",
+      "from": "70b3ccd850502e826bd4340e965b5c57d201882e6e961951e81fbb365fd15c7c",
+      "to": "42a2dc698e4cf597484a77c3e6d895f1e3af5464cea8bcbfc4bea400a8c26e3b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Sandman/Sandman|data:market/platinum",
+      "from": "63af6f421caf3970efceae9fa5280f50000f0217ba44e1596a9242766384ccd3",
+      "to": "15de1fe0323108a336e34fa209b3a13ccd12d86f7a39ac7ad3887721180acead",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/Swords/Mire/MireSword|data:market/platinum",
+      "from": "8bb33aa6a893856829ea764855ca61354e89ccfc0a847fb90397ac7b407fedd8",
+      "to": "fa8d523a10cf94c813d364027d16cde775c685cb776164d270986227050c2564",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint|data:market/credits",
+      "from": "d36a9ca3265aeacce159975bb2c538429526def31c9cb2294d944a61f9e388d3",
+      "to": "00e940dc55b022fcf0217d27eee40f3a38643087528af46ff5cf0f41619b353f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint|data:market/credits",
+      "from": "0eba80a600b942e8835def08760338abc7283a478feee6cd48610e5ec23b229e",
+      "to": "5e7d0a04fb381f5cc0ed0b8617033687657b025bd065e7af3df6de7feae673b2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerTylAxeAndBoar/RegorAxeShield|data:market/platinum",
+      "from": "823f83d7fdc984b1300a4dbc7d5ded7612c4539fac440e99b1b4465eb51388b0",
+      "to": "8b04e71745315cc46768175e174fb8d6425a6019412dc7774ce23e2fcefc5a0b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpChargeGun/CrpChargeGun|data:market/platinum",
+      "from": "da921a0a0856e1bda0ea23f8b49abde45c68d0553a3232862a029142178e370b",
+      "to": "0f0e2aeecf8e8d4b1ff9dca1121ae1eb3fa51dfc8fbe3f7a405e6a9950d09ee3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnKusarigama/GrnKusarigamaWeapon|data:market/platinum",
+      "from": "e456dde2cbac56276dbf6c417c5ac7c20624485f3da65e81763877481d7fae3d",
+      "to": "b6756db20bcc215f35a755a35306ac54496f13c00c20524868f2eafbd782f8ab",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Brawler/Brawler|data:market/platinum",
+      "from": "08a933749e585fc14059df038141a5936f0fce8f13d9951949cb001d378fabdd",
+      "to": "65b88fb070bafe364313c9e7a43f823967401e50bf3239c15dc8c2570e097b0b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint|data:market/credits",
+      "from": "df639359ed593f359f79c9f1c11480d77e8d317dfbb6a8e56731e5b35fb7302f",
+      "to": "e219a954deb1290dad42a614be1d966347bc4e3ade1fded744419f0be8f0a1b6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Pistols/InfVomitGun/InfVomitGunWep|data:market/platinum",
+      "from": "9f1aa19c4b646661c22ce1445936001509aa79793fec8acc02b6fe0dbaa898e5",
+      "to": "2f4601a1adaea08b0aecfe64c4112d4576adee6bd221e9a2cf29fcfd24338320",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/LongGuns/InfCrpShockSwarm/InfCrpShockSwarmRifle|data:market/platinum",
+      "from": "2b84dc9d20e9d801ff56920023fbc8f5ff807093ada484f90c1d88022fd23b75",
+      "to": "8d0797d82d3bea5325726df48bfdaa3a3d2c1bc5b88df2c84804f99e57658195",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:market/credits",
+      "from": "3094134d2090aea151022208326dfae55404bf9f87b337fc1c25dcb26b8367d6",
+      "to": "3e11141d420a2aa1aa2ed7dde4911eef6716d03139cbfcede06df9aabbd9c941",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Lasria/LasGooSickle/LasGooSicklePlayerWeapon|data:market/platinum",
+      "from": "72d6a1b15527c2795978e0266ffd8a9368f4b541a17f78739c63d5d32cfb0806",
+      "to": "5236c4d700cfc44fe6b0c32711653d8e505928e32c8a39d8f03b1596b2af970d",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Warfan/WarfanWeapon|data:market/platinum",
+      "from": "290fa222d3e6611d3b342ed071867b977873cd8d0343c69f2926b466e3fcfbc3",
+      "to": "af2ded3a58cea64b38d19efb1dd108ea78f4bc9587a7ed7f1a86b77bbaedcbf0",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnFourBarrelRifle/GrnFourBarrelRifleWeapon|data:market/platinum",
+      "from": "d84c5ebe38e9d81d960f3cb2116ce208f31e5329606e083992157bbb0c915f87",
+      "to": "42cb6690a424bcb5a05c9c598f7f49cc21f24d6843635e0bf36b1e1c0c5a9a36",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint|data:market/credits",
+      "from": "9e2baf1b392338da4bd9d894caf056fb7634a9678a9ce56a0f1fe6efdb00a1dd",
+      "to": "13abeef00c93a4a72edfcfd7b4226388a58dd2683635039a1831a19b3ff9937b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon|data:market/platinum",
+      "from": "a964fa8ce6770a61834eebe7708bf54497da33f3f1bad3b4c377678a7c210c10",
+      "to": "20b0b253fae19bb4d16f876a9fc06deec453be1c180796c240c17c33a6a57391",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Glass/Glass|data:market/platinum",
+      "from": "bf220ba4342da68a534f898e17270d61104fdaed4fc1eb8a7e6413e6acdbeb1f",
+      "to": "ee314a46926b22d5849c2dd8f7683d0bbae654a026d13a7ad4cf3c8590cf4366",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Geode/Geode|data:market/platinum",
+      "from": "e1cb6bab8966be0dbc450cdf8c08b40e7da2774610d6316d21e1de110a1c3875",
+      "to": "1ba2f3481e3e5b437ccb49391535dfd35df07dc6e42db193712fd1d8e674eca8",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/LaunchGrenade/ArchCannon|data:market/platinum",
+      "from": "dcf28be5f4d5df9ba202ab23080ee87cdda737a1a749a1067a441518815f55b5",
+      "to": "4487b765ee6621a69521e47ce35631105750a7a5ca9211d3caee2b5551ba7bc2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnoPrmryXbow/TnoPrmryXbowWeapon|data:market/platinum",
+      "from": "8b6280e5d08ce86c373ad971525aa89ada752e217e3af201966a0832873a33db",
+      "to": "161eb58146585249c3b09ad8a6dc42115157e8b977dbe79ea11b586f763107ee",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint|data:market/credits",
+      "from": "463c5a07413665edfef95f041c6d41f58f4b8f2fbd98314914feadb64d32cddc",
+      "to": "07968632e51341cf07698ad295c2d368a035af925bb1e0b1ae9914f018ade755",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboViperPistols|data:market/platinum",
+      "from": "5a6c5e41284a762d5a3074f94aa0944a82038606ae8851ec95f7fe21e8d122ca",
+      "to": "ecd01ab7346840350bd093c2c3c7d83b5179a4cb65ba24448472ce473767430a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Pistols/InfUzi/InfUziWeapon|data:market/platinum",
+      "from": "5070e409af5f8b967caaf8d1ef3f6ccf7049e0c530bbff25657f01a8496c041e",
+      "to": "b3c0af9f280a0b0fc1158bb63191ddd5d61d9b807166126ef826e964a035a75d",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Kubrow/EggHatcherBlueprint|data:market/credits",
+      "from": "d53a7a324b2f6e57dce9a5966647f49df74e47b972c56f00baf53c437b33e9fe",
+      "to": "c058dec4197b3debb6ca4b9d537d14cecac8830a7edb3abec6c44475d26dee57",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint|data:market/credits",
+      "from": "ea1984fd32a691234df9e97c959a53e1761ae9ef561e97fe3dfeda66a4c4113e",
+      "to": "fb8d1af13d2f1820c6eccfd0d75dabe661c10d55f535ce61dba90f1738e40541",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/HeavyScythe/DuviriScythe/DuviriHeavyScytheWeapon|data:market/platinum",
+      "from": "21ca1218b7a688de6e635fa0dc72112890a0e7824ced78744b5e5eaa1eec8e52",
+      "to": "1a2e06e653558e048b018a385cb813182d94792393e73afae19234b8d36f9aa2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint|data:market/credits",
+      "from": "a3f7dcf71ccf604ac4ded7e7453748bf767bfce9f132b4051072bcd35278ad63",
+      "to": "3d21b777e328577d295ba7f0ec1b5359073020815c6fd730c93b1ddd1ba4a755",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Wisp/Wisp|data:market/platinum",
+      "from": "f1ecaca8cfd267a5e8b59495891cdf1d3c889e5bdf58f7105e1493e55d1702ec",
+      "to": "ce85b3f2e72a071598309613b6f8055f8756914271f8f0cdc56989a485beeaae",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpFreezeRay/CrpFreezeRayRifle|data:market/platinum",
+      "from": "ab955f5b6f5f5b2941341497d3003700237851640ba49f185c75260effbdb890",
+      "to": "226c144b9f4aea2f9de0e904457043133e3251b590f433e669bf929347be1ca6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/Miter/TnoMiter|data:market/platinum",
+      "from": "a386537bac8003b2800281a10e8d9ced5df5bc77a7d7a956219ba8f7b7981e91",
+      "to": "d9f2d6d0d2b8506e8819aebeff476758d83eb1112979dce61313ec8238c211de",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Dagath/Dagath|data:market/platinum",
+      "from": "a9dac874464ffced1ca2ec0cd0c723865d789f4600c7b59d25fe20830e078f98",
+      "to": "82dfe0f71df24219bd43b1db13da9c092890cf269570ea592dde409e996c50ca",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:market/credits",
+      "from": "3662c9cc4351f8e874e3af818de289ad3e80a47f8fa2439676a6ccce4ee99ae9",
+      "to": "1e973dedc5ac63ca5f2eb155eb6e7f856592818cf3209f171f5abada372763cd",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/ConcreteFrame/ConcreteFrame|data:market/platinum",
+      "from": "0755289fe7e6edb1263e868240a3a3f20855f604e8d6c24e441535907f98d67c",
+      "to": "f095e90015f4f4c352390fb8bc206bd7ac2fae844820271952b8805b663e88b1",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars|data:market/platinum",
+      "from": "84a8c9700780ef6383d214a8c89ae51fc45d41e1894513a75efc57a88c40a8c1",
+      "to": "54043134e9d0246c0e3b994504137698bd3b20884a3f13a388b4eba9b5838b6f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Scythe/TnChoirScythe/TnChoirScythe|data:market/platinum",
+      "from": "774e1a7e84ee842b92fa4cf74d29a943ec0487fc45011dad5bca94e0de05b117",
+      "to": "cfe2176ab54659c5a604b4831deecf783b4f8a126cfb979dbdfdd4bf094aaa35",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Volt/Volt|data:market/platinum",
+      "from": "d1c9e05813de7693ee0faaa5e5eb52b04e80eed39a25c1cd1ff93b5821ae2c36",
+      "to": "c84909a47f67622b8f2f0ef5a54324182651aed3b45f59fdc4b1f72cf163c1f0",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint|data:market/credits",
+      "from": "a54ff87dd8c7ee65177a35f83bbfb21c1b69f1d8d47666e03bda47d0e49c4631",
+      "to": "2c6a906f620238ad34bb72e0fd0d1865da4e9e4eb2abfb9ae8f2e91be67a7549",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchHammer/ArchHammer|data:market/platinum",
+      "from": "2f7a239848ea0052f369ad8a10dfb38c0a4206f66958cba604ff484e5453526a",
+      "to": "ac13ae22f30041ab31504a442c0ccd544a874ba594234a3ce4f99e7407d9898e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/SentinelRecipes/DethCubeSentinelBlueprint|data:market/credits",
+      "from": "0faa7c4794bf3bcd2cf2247d73905a95a0ef00e27afcc8c5085a566ea739de13",
+      "to": "c9c1ff069f3b3e84980628889bd1fbe9b08287682ab7337e0bf131f3defd00b0",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TennoUzi/TennoUzi|data:market/platinum",
+      "from": "814cb12ad719b51f7a5ad71528fc618c9be9f87dad56103465fb6cda84a35d6b",
+      "to": "858d1204155276e1d1a471deea8405933a5a5c37537a59bdf698b91f9a9ba611",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/StickyBomb/StickyBombs|data:market/platinum",
+      "from": "647fc19cfa45bed11e22f80d7ecc4a055c831b1a1252f60a1abea73a526efffb",
+      "to": "a33317b56fa8b3f0751696a30423ee292b68a7dd1cf563ee6ca16444a73e45b5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Harlequin/Harlequin|data:market/platinum",
+      "from": "73f4d63928f4cab0da69fbdcda6d56d1c750b77a82c020452aef5a9cb232b297",
+      "to": "f48d0bb82de84df4c8e5f2148f236ad89acb385fe8fd600663fba79d5fd8d0aa",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Fairy/Fairy|data:market/platinum",
+      "from": "b970288ce51c0b9abe1fc7dc993f90bc98e9c7211e4d5e61870735c6a3f252fd",
+      "to": "72027b73f4f687fe40386e3c8d15ed87a6eb852e2a51ba0314bac8090e5de5a8",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriKatana/DaxDuviriKatanaWeapon|data:market/platinum",
+      "from": "826a7083b3e2b0f5ae57a08b3d11a231992e2b6b64927fc190e0b2d3b5857e20",
+      "to": "d44a2b0dc10acd90a80f0483b8417bf3a1a9c3fed8e0f34039f35823c35b827f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualEtherSword|data:market/platinum",
+      "from": "434a897c21ec89c30b7d691a9eabec8124b8b187f3f4823e82b003270207ce68",
+      "to": "0afd92040b76cccded1f8d1fac855fa15202cac51014736f20c2e3d024f3e7ce",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon|data:market/platinum",
+      "from": "d93fb01d375cfdcfab8f3bf8f19f5345a0b2d98a81058f6601eaec766e139635",
+      "to": "037abd56ecfef7e0a7e05be585cd75297dc3ad26e3637b0da0d3ffc07968c873",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher|data:market/platinum",
+      "from": "05b86dc05d32aa3dccf0ef7dfcce57df4308b0e172c57f6ea9e15eeab37701e5",
+      "to": "bbb8bd0b6c9ffdb2021ad838ab1d60b0113f59e1eac44034f7eadc2f02cc4a12",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnSpark/GrnSparkRifle|data:market/platinum",
+      "from": "2d7a3ba8fe18967938c957a6af00f82f044dadfb6de2e2bc3e0adaa049e8f4b0",
+      "to": "6b7db8204b61fb07c93a0416e535985daf7e51d004c2f3fce994590efca52b8e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualShortSword|data:market/platinum",
+      "from": "5e3078a42f3564babbe97cd92fb8ffd9facd9d495836358a6e36d15acac206d4",
+      "to": "d8ed2b3617790d27da4ce8b15c80a1ca73762da7a2c1919d8c16d8fb3f6177ef",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint|data:market/credits",
+      "from": "444a7051cb8c66a9ecd3adec309e6b3b04e274044bcd285b6ffe09ebd3941df6",
+      "to": "63dce60946d5c35246eab629c6af25f716b5a5fb1cf4c901e28a0a359d85dcdb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint|data:market/credits",
+      "from": "432ec94e476a4771c80f9bb4e573018c3b2f869933483d5f6c4cf482ee5d7f07",
+      "to": "10b9f961464b9dd89b9412b68ef6710bc6729197d3a31c6ddd7534f0c57d2d29",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint|data:market/credits",
+      "from": "0392b0fb3b8a6b336e72ec51fafac29e235dcb524e23d606c721e9c9296ac9b1",
+      "to": "363a899e09352ab40835d276dc96ce81460281bf55d2488abb459f09cdafc025",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Mag/Mag|data:market/platinum",
+      "from": "3864897c2321bebeba80f72a4595e25d270a9cd153d3334805fc2bfcd9cdd291",
+      "to": "4475a923965af6ada47c60b89af327d7bf1e59166be6c922e8fdb8974fa7a82b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Koumei/Koumei|data:market/platinum",
+      "from": "0414eac9d763fbaa0540f4a402e92351bb3d02e216e7afc63464bba9fa103715",
+      "to": "7f0f7a3ad34f3b268b28fc68fb3316b031f3538368bc6d14b75ac96319acb8e6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/FiveShotSniper/FiveShotSniper|data:market/platinum",
+      "from": "f6c320f821795f52846b8cbc0f11fb15df168b95b4af23177b489521e74df203",
+      "to": "2041913e395af5c300d5979210ae5f54fb764f939c8094abb669835afd76dab7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Archon/Melee/Trident/ArchonTridentPlayerWep|data:market/platinum",
+      "from": "6557288b5b57abeacbc5024360ce2240f1e36f984eaf3d8bf55bff717d030883",
+      "to": "37af6ec62fdd15cd742a2f50a210590944ac84429e0c6718d76ec64e1f0da836",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnTorpedoPistol/GrnTorpedoPistol|data:market/platinum",
+      "from": "bbc4d9be4ae791b2b6227383a8a8e48fcd33e8312e018fd0d111202a2d5b2c15",
+      "to": "ddc4572adb7b2403f13b17d62741255eaca01bcb1ebc86d2182ed92233c4ab8f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint|data:market/credits",
+      "from": "b8f1b29e78fe01ff927090fcd24b4c45fce08414e1c9b1222845b1c83f453e7a",
+      "to": "50ed4609448c51bfcc988b136acdce084a4aaa213e07dcd8d641cfdeba794da5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow|data:market/platinum",
+      "from": "ad062ba482bbb5da6eaa1ba602f64f7aaf79fbb101a1d199eac6414c79ebec11",
+      "to": "9740f6cd47136ec2d98755099272fa52dcc24306b2edc7d96f5ccd9d98dc6567",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Yareli/Yareli|data:market/platinum",
+      "from": "2c7f96103df552342b7e265117cecacc6c12df921ba73aa5bc96290f3db947ce",
+      "to": "5010961d1a912f7994d1728a07dabaca0b3f875bc93b7bcc6db051cb7584a867",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnAlchemistShotgun/TnAlchemistShotgun|data:market/platinum",
+      "from": "0820c93ad9ab53bbb828a087305f07ff39ad001617bff05a534ba205cd720790",
+      "to": "8ac9195e6b580f65e22d2263ca174c3ae8a9aa9385e41570404c4bcf16d08303",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint|data:market/credits",
+      "from": "2ed504340ad496e104f06a07a7aafe2e20cf31383b10bc5feebbd005c4003dbc",
+      "to": "5543633b935063ca8f5e2083f6093470ba749ba86a9f37a9a2a98bfd8b40b2b4",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint|data:market/credits",
+      "from": "63888f34b2bf162ae2d8f02f34e80805a894167d93266583dbee28c2027458b2",
+      "to": "df37353ec4d789a1dfc3b63f542de5d38bfea43a015a23d5c85de9ce860c794e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint|data:market/credits",
+      "from": "fa01f7152caa5c0960b94be9cd04edb64fa293a67b0a03a7eac428d85959f7f1",
+      "to": "e0829c041d3a28464263dcc1e0e825a6d1645eb2aa3b9007e138da2cf5e734f4",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint|data:market/credits",
+      "from": "9387a4f0d150775373e806ada937075844ba20349bfe84c22179dd71bf22ea94",
+      "to": "ef7668e49ba6d20d6a8d5cf7ff54653e5e93eb430b10510f2350142e4e9de36b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/FlowerPowerPolearm/FlowerPowerPolearmWep|data:market/platinum",
+      "from": "42d35f0c69b480b608c2b5fb21faea41440579114237b9893e8689545b648662",
+      "to": "87226bb07f32f1715b17b71f4051b5aaf561b28614284853d714a87bbd6eff3c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpSonificBlastor/CrpBlastorWeapon|data:market/platinum",
+      "from": "449bf8d8bf8d63cbd10161dff07d2497ef97c9fb83677fd60c8987bae07f7b77",
+      "to": "f2585001cad1950fbd29e6a7cf3c51e2dde9375cb95924130ea6c6129da9b13b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnWraitheSidearm/TnWraitheSidearmWeapon|data:market/platinum",
+      "from": "042b8c02ff75e0bd7e001ee0e91980b20dbafe1ffe576f9489aa788622cc6ef4",
+      "to": "dd48dbb8353e452cfd85b9e3b6d69fc80cc874fd5e87770800e557fb20ca3c02",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Lasria/LasGooPistol/LasGooPistolPlayerWeapon|data:market/platinum",
+      "from": "4d9d9a43db28a776dbbc799826aac8d746c283e76e80460dcc297110bdcbf6d1",
+      "to": "936fac0aad7fe4909212689dbabe4f1124adce074984a4159f5088716147b601",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint|data:market/credits",
+      "from": "ad049506aedc09755a501639ae18ba9cc2b594595f8a840eda76172a961035f1",
+      "to": "7c9104a9043be6e2774a85ded5401e609813b8af639a4c2548172532effcfe55",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Jade/Jade|data:market/platinum",
+      "from": "1715ced0ad18b062eb50b52ac7fcb8ddcc89452430e1da2ca4af9497991baa78",
+      "to": "9af4d10432393ddc64283ac1a018c2964f5952521366ce53244d39a185653738",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint|data:market/credits",
+      "from": "5f928f7097cc097e8505555782ce60099ec24824d2dac59d4b7db4da3583c2c3",
+      "to": "c29b84e8a9e1d42608e1b22b510be05a6b234aba347cf548546e700da6f19934",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerLeverActionRifle/GLARifle|data:market/platinum",
+      "from": "dc2dbfcf7e2919a1c7000e268b9537cccb6876c0ce8ebc51fa5fc0f50fa1976f",
+      "to": "17b129102416235b8c6fbc2b6d571cef339e66ecc20adcdde16dff2e86b1c189",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnTwoHandedKatana/TnTwoHandedKatana|data:market/platinum",
+      "from": "cb00027d806dfd4d73335bc5067d7aa39cf88dde7a573a5794ba862657efdf23",
+      "to": "84a24380c993b711b4b33f5e83a83de930bd7b59000e6ec0732f98af77013022",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnChiselKanabo/TnChiselKanabo|data:market/platinum",
+      "from": "1d84337949d1a86f4710832626ee3fa0323750a314062858b60c328a5d2c2152",
+      "to": "730ca440b254571b18186fef533f2ac990d6172dd0c50e75dd49710152249b14",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/Archaxe/ArchAxeWeapon|data:market/platinum",
+      "from": "87e10ccf3cb8efd4b1a15439b17b44cebb27b062898b10988bd990e82fc5715a",
+      "to": "086ec56f04fc32d3f1c76b0c53e97134607875226d09c9520165d051bc53a3f5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnUzi/GrnUziWeapon|data:market/platinum",
+      "from": "969f10d59a10d3b5bf9c871fcba972915a267ace41e1f35930248bc3e1e1d5ed",
+      "to": "3d58a427f48ad8411e7939cf364160bca94d63963aa86b2b7af05df580343d3a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/LongSword/LongSword|data:market/platinum",
+      "from": "6252106552fc371a21323b192fef338f2d4e418dc2f6778cf01e7388abe07235",
+      "to": "9e1754a01a1d63a838fd384c6700c2314e9ae62d55c5b2a7afe25539c5990b1e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/LowKatana|data:market/platinum",
+      "from": "b791ab93bd2179186dfd27799c773a70c568970ff5a88d2800c3f0c075a6a55d",
+      "to": "3d7cdc7cc270596e66d7b2a9d2752dfda650767eb9889e143a6de7d68d8ad3ca",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint|data:market/credits",
+      "from": "2a98902edf3afd64c78a76c8a9d50aa386f19d231a5792cbf93690f68b9fed29",
+      "to": "f44ff5da15f0ce1b79561a05471fff4f48a863f8bfaf3c1a2fce757bfbd32d5f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint|data:market/credits",
+      "from": "5bc970cca399ec62a0f2bf7dbc1ab0de3eeb33ee4c4d360d49c0f5f425cd4c78",
+      "to": "06e70280c68a5204438b6fcfe9bf3045f45dce27419ea95805d833f335457a08",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Temple/Temple|data:market/platinum",
+      "from": "bad4e5955d54ca0902f01d08adb01aa35e89ad028b21282e7cbd74ac7911c2b0",
+      "to": "814a78d5ce52049e65c652af2c2e16484c3555e7f7cef2b806f5e708d30491dd",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint|data:market/credits",
+      "from": "40c676e9e84487e45df90a88fc202be792d2ad239be5e3b7cc784c415b370c98",
+      "to": "376488cf8f59dd42d5bfd17770f597d30a829173b19897d90d449cd674424582",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/TnChoirBow/TnChoirBow|data:market/platinum",
+      "from": "b1e3ee7325f653a6a7cc60091ae1dc76e9c611dfe8b31bc3bfc3ee555f48ead1",
+      "to": "f1b23013f8cce3f419790a0819a967ce6fe2b391ba01fdf216e1e7a44115d817",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/SentinelRecipes/ArcTrapSentinelBlueprint|data:market/credits",
+      "from": "f3197adc82f0aba0c1d3ed3c8cb4d55275e21674769df1e18f5c94a7d9a22739",
+      "to": "e0d68c91f81a46e430d86f67a119f848595483faa262553ae43f9e6a9f9497bb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint|data:market/credits",
+      "from": "e231b6a59996225370ffac905373f854e9db01fc653efb6a268356fdf8473b37",
+      "to": "eb6a252f7be17e6769a60d921127a9ff2528148524f62d316a8973b850ae6667",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ArchScythe/ArchScythe|data:market/platinum",
+      "from": "0cb8b9cba78a4d8933d03d095e74a6f0ccc51f86b6ca6b172156580a30c04adc",
+      "to": "1dbaafc7fa5b3333a167481874d838221c784318d2d27fca76803f6a29e93623",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Shotgun/QuadShotgun|data:market/platinum",
+      "from": "622b46bfb838bbbde5093f41a3b1c96f9d9cf0e49a47167d0772ba73a82aef35",
+      "to": "b5b0d58f794bbb14d7c8b972348a66d90ab84e448111fe8a347bbec1c67838df",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint|data:market/credits",
+      "from": "5b4e924e5e1b67565349868c00ff5fb7af3ee2ef0219845948ab241ca7cbe90e",
+      "to": "994e4ae901ddbd141bf2d610c96c761b468defbe6ba8d9d5d93bc6f961711a26",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/GreatSword/TennoGreatSword|data:market/platinum",
+      "from": "9e06fdb6b088a7c9d92157333d4cdfa5bead99371bf8969e61196d66aea2bffc",
+      "to": "7b7eb9531f4714dd1ab31244f4ab9b8522b40a8365cbade5c9e309e2cefd7909",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnSparring/GrnSpiderSparring/GrnSpiderSparring|data:market/platinum",
+      "from": "f95194d6d6b2e40ee02167970e1b6cb6ad1e7aa6e0fee8a0bdec87371fe8d1e6",
+      "to": "7aa2d0ca427a224304a1cd59a8bb0f2592e2f750e4836ee4b1b3d571c0aa3347",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/Magnum/Magnum|data:market/platinum",
+      "from": "6c1ef033043e18f218b4be3211180d02fa9788feac2c8b59d21c65fc963e5d3f",
+      "to": "c34cc29d6b5525572f7a31b5e6bf33800a0eef3980711dba05c1874b09d8bf07",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint|data:market/credits",
+      "from": "bdb8c84ce0e01f9ec0f9f3d20f99ba77226e61c8a52e65162b10a6343be1fe6e",
+      "to": "de222cd3218ef2ec16ef74d12313e40e389b8c903ac3b9d69efce3bfdf69fbdc",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Claws/TennoClaws|data:market/platinum",
+      "from": "07474ef9ed9ff5dbf0d803006c8665a6f02ee53084b0146df3fdc06fc3965b4b",
+      "to": "eb17e1d8bc0c6620ff483afe0fcb7525b5c6f11bb9f54ba8526ce37d156ebb63",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Cephalon/Primary/CephPrimary/CephPrimary|data:market/platinum",
+      "from": "ecad0db8b652f0de0c44186be4b8c7cce3a4faff5b48c740f3ff1e21b2bab0af",
+      "to": "6452133c51f033ea314fb12db912b77616042d48006da4318bcd52ff24020eb5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Rifle/BoltoRifle|data:market/platinum",
+      "from": "41e95820fafcc7b648931057de79a404c777eb5f21dac21b9e4faf945da76950",
+      "to": "a8f4556f6f413d10cafd80d6332d610860a05079aa3073f98971be1c32441d54",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Trinity/Trinity|data:market/platinum",
+      "from": "529fa251ba26cf72e95ade0034256733386ceeba2b275f7fef08e079f884aaee",
+      "to": "dd3692a89c4b45e7fb26bcec686292bc4c08dfb3c2142e749b85c9ae84cbec82",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/DualCleaverWeapon|data:market/platinum",
+      "from": "f1c20357c21f23a2bf0c5ffde4f533851b537cabef1c749e644a62d8385a3f5c",
+      "to": "ece3667a166e95ea8c8225d58dcc0aa85e45e31aa2f16b9af7fce3b5b61223e1",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/1999EntHybridPistolWeapon/1999EntHybridPistolWeapon|data:market/platinum",
+      "from": "6093cef23444ae74e096b4dca29d0a1538cc675d68041dfad18bffa31be0fba1",
+      "to": "1f864c8cd71798415b1fb92cd274d1c2fb66fd2b315e0d127897dac802ca497c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerSawbladeGun/SawBladeGun|data:market/platinum",
+      "from": "ee2844274fa715e89b74ebc109284b142bcc9dd6ba276c490966cf210c3f085d",
+      "to": "efb4112d7a17ee931ad29c9e3fa78f7168ff67f99b93536af2f19315ecfdff54",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnAmphisPistol/GrnAmphisPistol|data:market/platinum",
+      "from": "ac8d11fd5546f64e4ccfadc85d1962f886400c8570f930aac8b1e797793aadc2",
+      "to": "21ec4de14e524c20822bfdacb591e55966474713e2d9a3e0648452940b3cdd59",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint|data:market/credits",
+      "from": "cfe3c2fb2bf8170e989ba155035724b0f191872e7e46df007f77cf9366b4c99e",
+      "to": "977332fb08f95699e82d838e2b97ba3363ef360f72bef6beea2f535ad79ea65e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint|data:market/credits",
+      "from": "e97746eb479e3a316a395ddf5cfb9de60bd8477083b6ac3298f8283beabea3e0",
+      "to": "39f76a056afb272d681d57ad44b77cae4e9bb2fc307cdcdc8edcf306eca2cb1c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistol/RevolverPistol|data:market/platinum",
+      "from": "d7594fe073a5941d039a9c536e5953e626e6a162cc56c9a709eaa3b18f7b022c",
+      "to": "cb61b824edb948cd3236b2e36c1be80afb04525e348d2145ceaa73558a562b4b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/BurstRifle/GrnBurstRifle|data:market/platinum",
+      "from": "6bac8685b7b4f78c0d32be090ecc32d5b3ee0bdb59bfefad6f60797f9a32462c",
+      "to": "03c9972da0b94762fcd720d442ceb92b76d97711cadb50eed5f43ee941e957dc",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/ExaltedArchScythe/ExaltedAWScytheWeapon|data:market/platinum",
+      "from": "42c96eaa99a63fe69af875421f151e6e1b7f020297549393440e42a765aa287a",
+      "to": "af9a669b42233b444c1dcf2fff77ec9c5ff4dadadc248bf7e6f2f2eefc2a4813",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/ThreeLeaf/ThreeLeaf|data:market/platinum",
+      "from": "c98bbe7ef94247dd0391e21ae020fd48f3a2fdbae926d3b2c281d4bf78f9a9d1",
+      "to": "586b33c7c3ef37f6c8962ed4290ba25aba16009f7e051d83538dca8604b6004f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Scythe/EtherScytheWeapon|data:market/platinum",
+      "from": "d05e6824ef4f6c8e8eaab21e37be583d3f7a16abe44c94cd29ca87a632ae5778",
+      "to": "216f8184081eebd199d11aeaa5d3e64e7e39c12da0926396f15b7f9f1e155e12",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint|data:market/credits",
+      "from": "bd6c4893cd5b1371267eb47d8b540c1ded86dba1a5657319c14012edeac04959",
+      "to": "be96d28980538f0672bc9fac9d1ce72d4fb4f774045bd6cac27734f87872c07e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang|data:market/platinum",
+      "from": "26f8e24d5dfc8e7d625066ab1be3a0afd463d02eaa6d90dd9199105d328240f4",
+      "to": "b66764c7fc50e36f4f8a40ac8ba64f79564fc6f8615eebd84509cb6807d7cdea",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Gunblade/GunbladeAutomatic/TnoGunbladeAutomatic|data:market/platinum",
+      "from": "1539303b37d489a5dfce3b6cdd1f57e0be9a4851e27825319abb0878d20b4ee3",
+      "to": "4233b53d071a88261ae66d48066b60c60da0c4e50d6f82e3bc2af1bb2b2236d4",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboAutoPistols|data:market/platinum",
+      "from": "c4f8434bfccbaa9a5e725e03a10ac62ac337a516e25764739d09af34bc63e0a8",
+      "to": "6df03ae578b00928caf4733643dcaeba895c5a8057c6ede6052ffdbae8bf45cd",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Lasria/LasGooAK/LasGooAKPlayerWeapon|data:market/platinum",
+      "from": "f05fba600a2865ff76eebd4ca26a7055858aad97ea3c508aff04b08b7389481b",
+      "to": "db858d1ea6517d815309c5d8d2a8f457ae64903fc90f94d51c021ea6dd943a5a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Cowgirl/Cowgirl|data:market/platinum",
+      "from": "d528463ac54c90bb73d83e188fee128e13c91ef8b8176dcb7e44827ef4862438",
+      "to": "c8bd56639aee612145aa43d1ba09b1f96d43f98313faad5f11ceee6314558e77",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint|data:market/credits",
+      "from": "654e9a350edb523590e30a540ca2b1bea5c8a72d1a378b44db199e250c8badc0",
+      "to": "68caf3b10fdcbfcacdf4e73ec6a81161e9e3b8dc8d3fefab997d931a09bdfa12",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/TnChoirframeKunai/TnChoirframeKunai|data:market/platinum",
+      "from": "e02a06d29dd2d2960065769d018e2aa47d7554a57b7ce68f98a2b3598cadf6e8",
+      "to": "de00e5bce3ad064adc09fbc11ce6d1705395df5ea97eb44ba90ca7b0f1674d66",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShockRifle/CrpShockRifle|data:market/platinum",
+      "from": "35dcefeb35493c45aa8bccbcf6d949a3f50b094b524031a6fcf60532c0760c51",
+      "to": "9383ea0a25e8dc1891e21bd3b7a6c9c038b355d3554ea773a1bff4a8d0ca25e8",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/PrimeDerelictCernos/DerelictCernos|data:market/platinum",
+      "from": "dcdffb384e1c782606a0fa7a5328e8fb28ca26c321d6656d83deda189ac1a911",
+      "to": "241f16f3b864629d5b4bf0e75ece245bdd5167ef97ff07f8539b24286b8ea883",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint|data:market/credits",
+      "from": "9b09c511bbfc0942364e45892ef747e3cdbf50238860c0ffbbd6341bd53bda67",
+      "to": "2735408af8cd3cb071b405974fff68bb674388cc7f6f87c1ccd9ea57c70dc08e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchBurstGun/ArchBurstGun|data:market/platinum",
+      "from": "bcd115c172a8129c98251f3d8f80bddb02d821ca5be3c3c41ad32e612f2fdaef",
+      "to": "38ba96844287757fd38d9aad334aa1c4173bdaee0c98f35bce4a11244c7b12f1",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CorpusUMP/CorpusUMP|data:market/platinum",
+      "from": "76778eda372b35e8592ad6c10946faca5c8f79f3477a53b847b31b74408410de",
+      "to": "c4802c3561acd930c4749a7fa1c05a0852b3b2688677aa1bf4227cc20a137d5a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint|data:market/credits",
+      "from": "623207752ec7be1eeb6a4840f7693f0d66cef68bd206853b2134393ee9bc404b",
+      "to": "c0a9c1865a6a701f51327a98caf5694790f301cc4c01827104ad37ae78db5262",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint|data:market/credits",
+      "from": "ed981dd44def9bb9b9e37713ae6914c575a964e48fbc597fd49323af8656dfe4",
+      "to": "f4f7e13b07f5b85390144b1aba3199d01945a7d7c2e26e4e4566426b10845a39",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun|data:market/platinum",
+      "from": "6a55a6bf4477a06da54a3bc76dd0943af3ab860d389b94e3690cf0385c74d338",
+      "to": "76560248eae5da6ada641fd937dc69aa33ba1585fb705f1e7837d9ebf97cbd73",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Sentient/Sentient|data:market/platinum",
+      "from": "860a00bab5142abad2528d78edf0cc0879f1944c94e3165ac1fee892e9bf71ba",
+      "to": "d2033d45d125032778644fa28bfb658f7200935036dfd1b33faade4569bfb22e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Odalisk/Odalisk|data:market/platinum",
+      "from": "63d06459215f2f8d825d7f852fc42d433ece5cc92b4bf25056c8101ef542c632",
+      "to": "a5c9a33456c257188eb15d8905d58307c92dca37ede180a0c7040e64e02bff62",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/GrnArchHand/GrnArchHandWeapon|data:market/platinum",
+      "from": "2990eb60cf380451c4b18322b23c77841fb8b1399f226fed37458fcc4f619955",
+      "to": "7a9db6fb328f0c3b132ff7dc11bf2df3f96a2c3f80dc5d2dccf134792dbc7d57",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/TipedoStaff/InfTipedoStaff|data:market/platinum",
+      "from": "54461cf612b8a4b5b41f8ff3e75c7f147dafd37b4d593ce54c986a556f330433",
+      "to": "2d48394e0d50c7a2779e696c2795809025a91bba2a9039d2f408cbea0352205c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint|data:market/credits",
+      "from": "3633daf064fca58e8bb7c2724e2a1ebd728b19b5c4ed8c6c25eb4ad7372d864b",
+      "to": "c26c0a226f3441f728cfe88214b1ceed4567a92cf8e8c8bd9dd31a26b0217c37",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Kubrow/BlankTraitPrintBlueprint|data:market/credits",
+      "from": "1e5694a2a512a41b077733698615c12402b1375d6dca16b29c739463f1ff2d2d",
+      "to": "aaf65bce6d943c6bff622f5c1fe49fd13cdb0097caa531bab2f0e645ee3ee1a2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboBolto|data:market/platinum",
+      "from": "967bf2ba56f6cb091398d357c2faa06336406b5b4460b6eb324d47c9f04b8dc4",
+      "to": "1380fa5ea1997a1ca7d3024f4cd0bc7548f8203c3a5c50a6361a519ddb09c253",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/ArchLongRifle/ArchLongRifle|data:market/platinum",
+      "from": "3d9b51c54300378830d3003dbf24762e371febef3e9e1cc911cf1db1c45afef8",
+      "to": "bb156f350f044967e6afb11d1d156fc7b79314ced53a58bb241dcd2080c97863",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Devourer/Devourer|data:market/platinum",
+      "from": "950c2a5c0270821c3ab692d2f29ac16a21cb96ca3f91638ae4aae666eae3adbb",
+      "to": "50fffb7b926ab5a3736f53c7c272249ffe5964a0c80b1817c75ac26142db0dba",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Nezha/Nezha|data:market/platinum",
+      "from": "563049c28002036c49c589bd80ab23c31aad38bb5acab03821ee66799e48086a",
+      "to": "9848d6b201901895af383184f5ef6e2a15a9c59d823dc3ae59517ca5836fa539",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerFlakCannon/FlakCannon|data:market/platinum",
+      "from": "4532edcc9547c24e211a66f8970a6719a35884c8f1964aa187c9ce61f78cfa6c",
+      "to": "5f7dfc73b423423756e21c128a6c39136c9092f89df3463b0df476ec1f9e2a9a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/TnShieldframeArchGun/TnShieldFrameArchGun|data:market/platinum",
+      "from": "cef59f7099885d5db36745d5a02889f1212e5025c07618e86f76f5557fcbd432",
+      "to": "da495b6f673f820db791436646dec1ac399d335e00394b3ffb4af9b569f7a19a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/SentinelRecipes/CarrierSentinelBlueprint|data:market/credits",
+      "from": "22f888e580693e11d73e8237e8b98fe326549d8d938dc4891a5afe8507de2bd5",
+      "to": "d644c2ea09aa9ad61da1101afcff2d1071c7d262e1a99826b1b2062f1861da0f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/Staff/InfStaff/InfStaff|data:market/platinum",
+      "from": "c68ccb8f37190d6798d316c53ffa77ff613150c39f7e2f0a77ac4b2294877c1e",
+      "to": "9a518823926700562f45fe0d930fd3ef4cbae0d1cf9d6afa5905da9d462a0d2e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnQuadSniper/TnQuadSniper|data:market/platinum",
+      "from": "57a4f870eb1d3975842ff7b893810b0f3f88058aba66aa225b8d1f245e1888ce",
+      "to": "9edc1696b0e61c271cc5f6394bfb5748bce244cfa55565453884d71c11ed9661",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/SentinelRecipes/WyrmSentinelBlueprint|data:market/credits",
+      "from": "28d475233c5f0841535a87f535a72f23fad873590f9f60a07fd7c67253022d0b",
+      "to": "c9f15bee27343c198fd6b41b17c218a60614cfa0a01e9f3fe0d1f0bcfc70e287",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/StaffBlueprint|data:market/credits",
+      "from": "5b858623335c85a4f363b1dab97fa0ee0877221a7cbb0ac65930ca5018eba9e1",
+      "to": "510cc258c1f7bad20197f23ab641ca1721d7e0ba53fcb33b7a40644a222c5194",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Melee/Archswordandshield/ArchSwordShield|data:market/platinum",
+      "from": "22505889687423cb4e2c7941d37c721ac40e30c1ecd789be20c0fbf5883a047d",
+      "to": "80a930b5a822aacc0d2ef0cae4c8a641afdb9847a695de3d1a0ce82f92ad6fea",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Nunchaku/TnoNunchaku/TnoNunchaku|data:market/platinum",
+      "from": "2aa292222087edde4da05e2b012e5a9428d196d8258714fc80c7c48879cf3f76",
+      "to": "d0b6c4ebafabedc389f2bc6eb829bbe8fe8a1e77a0ded22c480332b1db95f48a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint|data:market/credits",
+      "from": "8d5818e5cc0fa36b7d1a35d9d96fa0fbe539703d56ecd3cf68383ef0952ef01c",
+      "to": "303d5cc5289211969d42d77d03eaa26e12f98aafe671a57e85d337cca273c535",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Hoplite/Hoplite|data:market/platinum",
+      "from": "5d42a2a9fb6e3ce210b1db02b3d6a5674f699e488f667dada20ef1cc1908f3fd",
+      "to": "5cca910234661ca3d6b418a81bfb282d18dff586743f8fe6f2860150fae3c058",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/LongGuns/InfArmCannon/InfArmCannon|data:market/platinum",
+      "from": "7e8dbc7a98cc20f4737d35edf50ecc8d3bef6d89f4aa779e199d7580e10c08d8",
+      "to": "845cb5f6e72001bad710ee943c7736734b52de61fceb70715a10e917c2e19c01",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint|data:market/credits",
+      "from": "c11a368a3bcb4f863184ebc4a24c35488370d547c1aef80e408eec88ba4c915e",
+      "to": "29ef7ae525c70d24a70c50275f648ae5c1f53d452068e52ffa7ecb60db27e989",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/RepeatingCrossbow/RepeatingCrossbow|data:market/platinum",
+      "from": "3483176329ff4d6203cca49c38bb5acf637130e19c1552d66a3a3779d0b83083",
+      "to": "d42adbba74c8e76a4d54b3b0c0d8d78542c823d08d643a82d1563b00d96f3ef3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint|data:market/credits",
+      "from": "2cf4604578616c869ba5b7fd61ff9f61cf8c05b8a6fd8f9de20ad713095445e0",
+      "to": "afb99eb4a090a9ffee3a22050ba5e3ae29d48627c7958c0e461235e57b64bb12",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Gyre/Gyre|data:market/platinum",
+      "from": "dfdce0a8bf4d02167351e6d2439cfef4e9c374a9a3135e613458593545fad5ad",
+      "to": "589a67e6a6a1bf0c06d946720b30d1b16870e4821bae73ee6267413047f748ac",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Gunblade/CrpGunBlade/CrpGunbladeWeapon|data:market/platinum",
+      "from": "921ff68001dc75030360c014cdcc3fdffe746de13a6bcbc3ec41e9aba58dace8",
+      "to": "dba0e204ab34104728ee944e246eeaa7192b2aca2151927a1d16289b11b73130",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualKamas/SingleKama|data:market/platinum",
+      "from": "b5da6f67f8f605dd6ab2dc3d55e268e4bad5e236eaf0fcfde5222093f6b42f30",
+      "to": "0b51e1a3717a2633ef5f6ced96efbb55d070e34df6b3cfdb3a72c64a095542fe",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/LaserAimRifle/LaserAimRifle|data:market/platinum",
+      "from": "36ef6f21dde23e9ff7f72affe21305536b66540d0c0c7dcce1138d629b9470f2",
+      "to": "b66b3af7fa40dc9977e6c214a5fe90216f7c69cc28b86733f861e3a99a8e75e5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/DemonFrame/DemonFrame|data:market/platinum",
+      "from": "3928fcdac9cd43d85fe812efb11a41e675c54919c2acfb5ccab2abdb932a78c9",
+      "to": "0e57ddce7042b79014985b83b9518d019164d3e626ea6702527f7135b377a909",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Excalibur/Excalibur|data:market/platinum",
+      "from": "80a20423bbb02d3685671a210cf0ec687d6c1f6a9543fcee979c5f4c8a78bf49",
+      "to": "d8076e1a48a335a9ffd0f6a4742546a04fd947fa145ba77aa4b2be8b1df073ce",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint|data:market/credits",
+      "from": "0764668a511c1f845117682ca3bcc2eb455618f7a88b9b57a1e2d69a3d73ceb2",
+      "to": "6007aa7cc86fc06bf971349393423d2dd82d483fab6c423e0182e1a001634301",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/SniperPistol/CrpScopeGun|data:market/platinum",
+      "from": "597a37a8768bb8d7708b3800a613fef2d52a0518b8e5d3494dd96dd998eb1539",
+      "to": "7629c7e8a80df873ba0df366ef85ef706dc9e5da48d18f751de35921479f0108",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/AntlerBow/AntlerBow|data:market/platinum",
+      "from": "a5c185b4b346d40785a611487bd2bdada2ca651900ed637f1e7c7be4be44b483",
+      "to": "c0b3ff2d1a818f4e4c2c6354eaa61dce1338f9e6e878f8dbeb0772393efb62ed",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint|data:market/credits",
+      "from": "bf96b3e015457c560be441d47289b36fbbe0d87440b16f7cc126cb96be9e3a48",
+      "to": "6ea0e88a659efd7aa5476d687e123f23b81ad8d233c040a563b19c582e6154a0",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnBardRifle/TnBardRifle|data:market/platinum",
+      "from": "a8a1510537795fb646ac6159dd0391bdd125f61a5af31aae14ce563698bdd2fc",
+      "to": "2e417b3a5916be6bebd1b8b1add0e0ca4bfe0a786263c88bc1d01ce34a8146ee",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint|data:market/credits",
+      "from": "3ffbb5e94e751cdd2e7eac27e1f54cbc89f03613de2106c242612c201e862433",
+      "to": "f6b631fa429dcf0bf29b39cf109d24c4610f0788fb60e71163a71828e89be368",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrineerLightPistol|data:market/platinum",
+      "from": "5e852ee2904b6aa3df4bfdaeaeb2a35f4274026de7a8901c64982ef97c284a5e",
+      "to": "96d74301245c28e244e9ca8580a366fd86ef2ae82025d7b691ccfa4b2c3016d6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/PersianMachete/DjinnMachete|data:market/platinum",
+      "from": "e409f5772ac3bacbd4317dc716b9da2ec55b5f207cf003140860f2f4522e410d",
+      "to": "69ee4661a800ed38071adfe4082019b9cc5019b99a27e843110b577ba9dfca59",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Magician/Magician|data:market/platinum",
+      "from": "5ddf10c7f226e379527d0a2592160058ca6cbc03e1f960a90ba87af70e9428ab",
+      "to": "cf3445584f81a9afc7c5ed5ee6b16d548c0979a7c2dbd914e64bb389475e0d7b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/DaxDuviriMaceShieldWeapon|data:market/platinum",
+      "from": "21917dbf620de25288b2c747c4b00bd9bce7e4edc5228447dd23441d03407453",
+      "to": "637048a1baddaa5762697f781c78239b1a54585467cdce432bca8293bcaa3ff1",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/InfWFAccompanyingSparring/InfestedKogake|data:market/platinum",
+      "from": "9f977bb0476328ba5dc03865a088793296ae98f58ca1ac13e5cb76abcc6befa6",
+      "to": "7aad5234b9df425b86ae3d7e527a8aa92f035fdc7baf7c0bbb0bd7be303c0840",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/Nunchaku/InfNunchuck/InfNunchuck|data:market/platinum",
+      "from": "1cbdb047a31fef0772c739fa9cc4c7ee2281450aa18adce5fe8121f2be75b0cd",
+      "to": "7e9c1a85b7c741f43a34369f4310a3501cd4fb76309c8025673ba1b68e8b6b08",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Bard/Bard|data:market/platinum",
+      "from": "4275b9fbc1e884cb0c93c768527ea512ee951313ba43652008f75bd41e0bdc7b",
+      "to": "38febdb125feee93441ef893539c0ced0705f4d2c880fa3188a431c8f881a196",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Warfan/TnBrokenFrameWarfan/TnBrokenFrameWarfanWeapon|data:market/platinum",
+      "from": "3e35fe32567434744620dc0051474e4965b3bf08c70ae9f7c6504768cb9f364a",
+      "to": "3c2f9dc4fc0be32f26caf8503394b23560a9278c5bf36fc675f458a8d0a77e02",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Banshee/Banshee|data:market/platinum",
+      "from": "764fb676f1bcb1ad7891087fa45b9066d6d7f52b0926400e737a06deba45e7a1",
+      "to": "8b511d40bf53063d649800845fc5e8a94ea36b238b57359e79b438291a4a7249",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Bows/DaxDuviriAsymetricalBow/DaxDuviriAsymmetricalLongBowPlayerWeapon|data:market/platinum",
+      "from": "be033a4bab0aabfe88e2853659fd518232a1bd13b89f6993d69f83d8ba3687d4",
+      "to": "cb5f093271525789a1e99c07fa88cfb26dc49023ebfdd065801005824017bb9f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint|data:market/credits",
+      "from": "8f3a5dcca8dd3e4ffa6ed69aed835ba0d80fe5ab50ad7213c6f371138bacafbf",
+      "to": "2515e4dd1d59563b67d72957d7883633b2f397203da90ca35e6a82f21f07f9ca",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/MonkeyKing/MonkeyKing|data:market/platinum",
+      "from": "bdd50480d3287b136753063d632e7ac7f59aba2b03981d8228bb5d21816a8c9b",
+      "to": "14a5c7556a57587ff06e0511cf7dd789daef2f911eccd71deaf2f5ed2c0a693d",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Pistols/GrnKohmPistol/GrnKohmPistol|data:market/platinum",
+      "from": "2310be2c7cb659631d4f096daeac270369e4a2a534a02c1d41f2c618c7f4b1b8",
+      "to": "25e8f050f6215f4942b36ded0e5383384cfb3f6bfa509763b1a997dff9fd4961",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnoLeverAction/TnoLeverActionRifle|data:market/platinum",
+      "from": "5348bd3820a54d7a2c54a12d7e81ad5026a68df4f81dd1a164658e866b7bc059",
+      "to": "7a700676f23b6bfc71ffc37c1f458d60d9c1be738bcbd02563c8e5cd9f78eb21",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Lasria/LasGrenadeLauncher/LasrianNoxPlayerWeapon|data:market/platinum",
+      "from": "017fe6b9b3289edf2a16745b6b6862efb7039659809ce501a96aa9015cb6a196",
+      "to": "d404d1f33d0e310ff7e7d73f841c42f743cf019c18c6a33838fd6276065d5a8f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/IronFrame/IronFrame|data:market/platinum",
+      "from": "2a6427b22522901f2cb2fdf0318b87e7de2fbcc3277c4949df064c4b1ecdd0e5",
+      "to": "df0538496fc38cc1ea58148a764718f5c56eeddc46b44ade742076d747210eb2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint|data:market/credits",
+      "from": "a9a2f760d594307cea40e4af8a34f38a28e305b38abe5d44a9e070f7e2141bc5",
+      "to": "d49f49fc6893286feba5afe385983ca2eb17483b15cb6802c2fa735d237058ff",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint|data:market/credits",
+      "from": "700bd9e15ff641ed924efbe58de9a17e1c72b9b99d3cb62450a5c5cbb1b60886",
+      "to": "5ae9263b9c0d90ae81c3229a25f6a35fa6953721e48d6a35d6647e101a4336b6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PacifistShieldAndSword/PacifistShieldSword|data:market/platinum",
+      "from": "23ff5fbb8261f286a5dddbe3596a9310f72ff87fb0fa32ed38f382e281034745",
+      "to": "3ab1f7ece8abcbdc03654170f7ea4a9946a81fdd4e4960cef11faf768e92d4c6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/GyreRifle/GyreRifleWeapon|data:market/platinum",
+      "from": "0c4bb57d6603deb833c9ca04810f633ab91a15aaf43f5f07acdf573e0ac5b885",
+      "to": "5f0a15bbd8f33fe3579b2bad934557345ee7e11dc4619e194d1207b705708e8e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa|data:market/platinum",
+      "from": "b8cd126ec5dc0b5c515d88ca8af93d990b5c0ff750484b60eb02301b4cbb0f97",
+      "to": "8a9ac1ca6d1b170a871e1b438d0b645c3f4c5a979596a9bead7d6d3ebbeb38f5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/InfEmbolistScythe/InfestedScythe|data:market/platinum",
+      "from": "26646ed4732214d8d022b55ec8e448cf790dac774d4aea6553c5cd2e0cae3f79",
+      "to": "9b05c80ca67c22d83e08c2cac8e26dac9f3f928b3a1c84f9bd538be2fc01cfd0",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Necro/Necro|data:market/platinum",
+      "from": "e1ba5fe60b6138adb0a024f433ee21cd911329ad4e229f82f882dd67dc855306",
+      "to": "ef7ca9b28ec0ba250b398bafa19a527d87f81b5d59f5fc9a90c60ad931062a09",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnWispRifle/TnWispRifle|data:market/platinum",
+      "from": "2c1a2aab85ba5f9b8a1d6b615a61c1386c9943eeb1c47ed2b9771c4cc71069fa",
+      "to": "9593ebb8a023c7a99de4675d53c0b0c8ed91536870015719e92194ab7bb6257b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/RocketArtillery/ArchRocketCrossbow|data:market/platinum",
+      "from": "ac491b587a58d49491c82453a7911bd79e78fe7cfd75b63bacbeeb34e7ec6ccb",
+      "to": "4fd7736d95d429278a2aa1555a5b181accc2971ccf130fcf4bf1233f4f4c04f0",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:market/credits",
+      "from": "50715677a4a143120d1e2392095b6a7aa68390f240c8b8029aa17d856d8f4414",
+      "to": "2b12632ae4a6eaa22506798774a8b6d55cb75297aba8eb4b75ebb4180c86cd4a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Hammer/DaxDuviriHammer/DaxDuviriHammerWeapon|data:market/platinum",
+      "from": "8624f8ad7f32cb884e3ca0ecc3d1f6a1f5d9526a132586676f30d6325917220a",
+      "to": "97a233fd3d87d64ee81e9cf819e7e89c170401cb29f1811022fdfa49cac754e9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint|data:market/credits",
+      "from": "e90ab58f57756693c011fa495120748caa1f150b5897137410787f9f154f165c",
+      "to": "8bf54558699129ab9103174dbb3fd8cb47909050fdabefedcc37a46835ad2e47",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/SawnOffShotgun/TennoHandShotgun|data:market/platinum",
+      "from": "7a0ed2a9b49e0d5b2c8fb45d8906210035f51084aa48e3250616587fdee0da4c",
+      "to": "3d7145c703687a799f99139b925bc91b053b5119a7bd5e862860c40d61edb1a1",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerHalberd/GrnHalberd|data:market/platinum",
+      "from": "29efad35eec53a69ba3d58466a4f79e9640aad5772cd782ce41669fba928e043",
+      "to": "d33b035a28ad1ce8ba891441f623f8ef289cbeadd8adfc6c43f3733273859563",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpArSniper/CrpArSniperRifle|data:market/platinum",
+      "from": "b94a0835e0e5e6816191c1031b730284441043f1c9fdb1cf8631b8f24e76dd49",
+      "to": "dc2948257af6e00758dd90df2d7be260d3e11701cd9da9df782f7f6f8651f708",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Hammer/GlassHammer/GlassHammer|data:market/platinum",
+      "from": "fb3c7d7129a33046e42d6d5aff4f012250940ac382151aef593c928d57dd2a6b",
+      "to": "785ae5b2f813cd1f57d515baeceb3d2567db74eea0f25688d2ec17f0d3d05ecb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Infestation/Infestation|data:market/platinum",
+      "from": "1df6819a099267f4f4427a6170445aa5c03f21275ae7afda11b99bd74cbf4c1b",
+      "to": "7d4e61dc75bd14312100a1257211708f42e5a5eb7a6fe656d55e953418ced343",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint|data:market/credits",
+      "from": "d6085f0f7cdee9aa4593a75444be00212a63560a0d3ab2d68c792e3e466e1775",
+      "to": "660f89c92e4695a2372a16a4e0109033eab01d8a90a27e8afea38e235c52a27e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerM16Homage/GrineerM16Rifle|data:market/platinum",
+      "from": "b7a202f58254a5c7e29cc577f74b0d47a5e5d01402b0b282d8cbb734256d09b3",
+      "to": "6e0f4d6f9c62f9ca57938f19c603c4e94af98ba295f2d8b83f35c2252012f5c0",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Hammer/CorpusHammerWeapon|data:market/platinum",
+      "from": "587d17f4fb3df47ec19e82aae9ae6500fee74257c09db8684182eef91b5fd8e5",
+      "to": "ead119769e3873aa5ce20a29a97151a095cdb28ae9fb00876fb86b2d13f60c71",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint|data:market/credits",
+      "from": "b6f02ae15dba458a30d00c115bc4a3493d128680a780c60523d3968530611d5b",
+      "to": "875569b02ab3bbfabfc4a5f4ef35032e4d220ba1527d3b97b72360a95ff5cdac",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun|data:market/platinum",
+      "from": "0f1f814e2cd48286a618ed09b230e3c60ad0104cd8fbc9da2797454680641c9f",
+      "to": "56427ca4c772ee69eb02445fb473c9f3bee2d948ab05f595dfbc36cee302a738",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/BrassKnuckles/BrassKnuckles|data:market/platinum",
+      "from": "3c363cfcd649d5b9ba658b904b1381e1d178b33a2d0c0a3d54de715846b62fb2",
+      "to": "8b2a018c963929e9f95fd9cc2feef3ee108c9ea0b9146438ff80308f2e8d837b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnoRapier/TnoRapier|data:market/platinum",
+      "from": "dcd87b593197e3b417ddce39d4633eb58b775691cf229f68219dfcae70bf95f0",
+      "to": "293e45e7d3681ac2b7daa419e2ed8bec75722e49c8058496a46805af44aba602",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnGuandoPistol/TnGuandoPistolGun|data:market/platinum",
+      "from": "4aa2d0a35aa12f808fa808dbf27d236352a3fa1acc4774e13ee0fe2a8a1de3f9",
+      "to": "6a460f375abf0c34be3947256311b5ac1b93d54ecbeec66c4a4dff7502d37f64",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/GrnAssaultRifle|data:market/platinum",
+      "from": "f965a3d9de5cfc4350fbde6d27ebf6d7b7ab9e9ac82440af7bb7841c5d811c46",
+      "to": "33dbe2094bc8e50da613be134d8b1e9c377386800f34c0db20695c64c0231f41",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint|data:market/credits",
+      "from": "1405b6d7e4cf609adfff5558cb1540198b3cd50ccb6eb3445f87e0b0a29548e8",
+      "to": "ce095073f68b52ad2a18617b748b158dcc0f9ce45e20097d9c254ca7cab221b5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/TnDagathBladeWhip/TnDagathBladeWhip|data:market/platinum",
+      "from": "3fb6f7504231fb1a11c84b638dc4510af3efee4fe7b68cd62f5caedc4fd1fe39",
+      "to": "082501d8e0c69081c4c48955d72566323755be121ef584caf5407b7fc2725b75",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/LongGuns/CrpBFG/CrpBFG|data:market/platinum",
+      "from": "acabbf4efcb674941240e8272ed194ce9867a4d2f4780e4b11e84efe87071ba5",
+      "to": "9372eb8a7324ccf38fab3eceea2c24eab64858a8ed1835543c925e9f159457b9",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint|data:market/credits",
+      "from": "3a89c28089c934212df5aa34a9fbd02cc89d2973bdd40dfffbaec5e8f498fd87",
+      "to": "2705937e1630b16242e27032a51c3475f826b7e0b839fc79ffce338704017a4e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/TennoCutlass|data:market/platinum",
+      "from": "712e4cff43d71d8e9eef62fac995a09a6ff22036298b0fbee9adc612fe50d97d",
+      "to": "c35dbc000007a096991c44879d21631bb26fa0f7afbe03fa1d1f484416554eb7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint|data:market/credits",
+      "from": "c5d69754febe9a3516e71533d23c53ef052540dff2fc1742ce3de19f3cac99e1",
+      "to": "fba2b5e00601b6867aa6133d6948e857628b0526e5e711474a9c09ecb7419c31",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/Naginata/ShrineMaidenNaginataWeapon|data:market/platinum",
+      "from": "3d2f16308c7be4a9600d991f17523e025250a6f9841b0dec85bfee69cfa3dec2",
+      "to": "3f1a529756a9f7095a0e89d3e0c3c894f47381f133cd52b9ff1e6eea42b6242b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint|data:market/credits",
+      "from": "ebab5da6b319e4dc7d29263a7cc9a6bff8422471d66b7cce9d4f5a94fb4a965f",
+      "to": "11ff7323eb22e8d323b2533d2914b0752906e454f7f52bb82ca5e992486fb3b5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint|data:market/credits",
+      "from": "7f5eeece556cf50309cb9fe6a9fdbdb17c44b55658b22786ae378d74a0c556c2",
+      "to": "1e668e1025b1f42fd03adce56a6378176c59f44f2e171d958f0a068a36599f42",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Pirate/Pirate|data:market/platinum",
+      "from": "69e36a01b18f9f4ab6430dcce1fd25678c09477f8dd1c49b23642b0ebb1b4d17",
+      "to": "0c6449045c217f944ef0f83982d334025f0b87aa5e5eec585c71d0a388b9010d",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpSentExperimentPistol/CrpSentExperimentPistol|data:market/platinum",
+      "from": "e63f8fcfa3d40c018868ed853ab83ae92e2cde3aed87aeb001c4b95f5a08bc05",
+      "to": "9ebc2ad3896d0b4d66da0e2aaf87d381b6b0667e32384c26673c0c0d7f017dc2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint|data:market/credits",
+      "from": "24305728a7d18d39e85cf908de97b70da15d952b4e9e573fa8af6d46e79bd675",
+      "to": "22e9fd951b242524ba47fe7c8f7e53bba27d1d4f2b9e17d91581f5c5f643dd99",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint|data:market/credits",
+      "from": "a6877e7115f28485ad1215cbb76e521c3985beca098c6c5812237b1883ac3164",
+      "to": "2a6dd28a53b8972841307c1bf2b0a7693ca94d8cc06aa09f44c0255bafad75ab",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Staff/GrnStaff|data:market/platinum",
+      "from": "321bc5af6916f97ccb78322c82a5b998977ae52ccc0384b272b21a494fcc6906",
+      "to": "57c30104c0f3859add904c67562a75bf2898254ab5c6b63207ff511fa21b19b7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint|data:market/credits",
+      "from": "9ab14feaecde17984b73c4d871d796c3cc05a997531caab1ccba653c6bda626d",
+      "to": "48aa7bd502eb75e5a2331a44f2d174bafb7769502e27fb171ea093fe4196d925",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Gauntlet/BrawlerKnuckles/BrawlerKnuckles|data:market/platinum",
+      "from": "263ccfd35fa8f12d6b9ee16b9b724de40d170931553dd2d30faf8a76d8ab3905",
+      "to": "b578f5c643b935efbc766b6ca590375f130943111b5e8e490bfc683d35d69c9b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/SapientPistol/SapientPistol|data:market/platinum",
+      "from": "94efc18fb106a45141ec6112090941cab9214d4bfc763eb57430c064f2080872",
+      "to": "7c875f153098e298734eb429dbdda3c39d30a943800bb263b54b7f65111453e6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint|data:market/credits",
+      "from": "9b7f4f3494c0c173a02218fddd83e1f6b7640f63f2e6e30b68b18fda6ea162cc",
+      "to": "6ed1c7ee960a26e3c6b27ee9872133c1b45ce053cb78ec719706d72e39a945cb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint|data:market/credits",
+      "from": "f29180a787a707e9e8f33df741cf506867e50de7a1722ce4c32f3dfd9ca2bcb1",
+      "to": "ba7a4f566db9a2bff82708c56e42dd631c90321ed53cd0fa5272b48cfcc5588b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Frost/Frost|data:market/platinum",
+      "from": "83fb9a0d7eeb8d64af72395521fb83baeeb76ff87be869dc6a8159faee4f33ea",
+      "to": "1206dd273aabbb3a8d7b1482c23393edbbe2032dbe4916e47d1a6c09b942e4c5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint|data:market/credits",
+      "from": "3ee4e18820c22b41fe0c89a126ca61530c2c5621d0c8698fccb8540ff4c9af01",
+      "to": "0a560dec9884c657033abb0d6c49a1e43610f4b8595d4cac32eb208839fef1ef",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnSMG/TnSMGWeapon|data:market/platinum",
+      "from": "5537c2c876241e28ad1caeee0fe16542d2c808b6de01149685a698884d2ebea7",
+      "to": "328517c01e5d358827d44596eaaff0874c342cb6411041c01902ad70ff69eb0f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualShortSword/DualHeatSwords|data:market/platinum",
+      "from": "21f3acfcb30daf63a02eb2ccdce8b81ec7d702e15f7255ea58c18888e64fc27c",
+      "to": "1e4054983b7d7d915315a664a669fd88b18775631e651556219d114776cb64ff",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint|data:market/credits",
+      "from": "5c4cda5092666a4e4746b7215141b5870304a8f489a28ead6f0c947bfdca4a96",
+      "to": "cd8bef72c7ea2b95c47632435ea2e66c49b3da8d1e7a2a9fbb37c7d1e9205e95",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboShotGun|data:market/platinum",
+      "from": "8798dac3ca75885c3a0c8babc2a375426e829a3612844988884f7d5171ae5c96",
+      "to": "8793c5adfbd83dc558185a5391e3c979b87ed235446861260008882a2487a1dd",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/QuillSword/QuillDualSwords|data:market/platinum",
+      "from": "7ac07914c765ca0d2e9eab93db8bffca76a10091bb3058d0c9506fbf34a19779",
+      "to": "85f002650f6d4ab4c0be9d7d1ca25147f9bf5f829f370af4333cdeee7dc857d7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint|data:market/credits",
+      "from": "c3e9950e4607caff84c9f9215b348dbb9f7eaf9ba98f4b70f764d25bf405119a",
+      "to": "54d8601600a6323a10b5b218cec33862603597a39228a4a2088efc2a8e4b7b0e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint|data:market/credits",
+      "from": "bdad5ab06e4b554ecbf246e5e1e9692f02fc37ff44266ccbedf7ed2432de7a15",
+      "to": "5beb4313cf7fe0086932d8b2d54a3689fec3aa64864e4953517e4095b9240f57",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/DualKamas/DualKamas|data:market/platinum",
+      "from": "0f804c9f8f0147c3213a11f54eb937c6687e3289d9179c6d4a42232fb47cd936",
+      "to": "571fac09a6c982dcbf3b6b44e36ae6b857b6773bd635d42579bc4a5c89d2d85a",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint|data:market/credits",
+      "from": "f18fa458e13b6d219638908dc85efb28e3761b048d4c459beaf0e1cab9fcf99a",
+      "to": "b3c3f7a2fc9a3f7cac92a39b7bf248f5f5bb0fe7f8135847b443d35ed90ca7df",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Pistols/CrpAirPistol/CrpAirPistolArray|data:market/platinum",
+      "from": "23768b065bb47d896d53b298f552780e34f06afc3d55d2140d3bea12185b3acd",
+      "to": "213441d7e13c593cb2e62e57c3c8f9fe47a5015a4b6c1707dd7f5e07f5f955f5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint|data:market/credits",
+      "from": "9d73af718816d8b32f8a7477e86c487580eb500ad4d89acb6f15f42405d7f50a",
+      "to": "fa112e08d27e6cc1bcf692a4927c7fb46aeffbee2138f08fbf05177b72fa4dc4",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Pistols/InfestedDartPistol/InfestedDartPistol|data:market/platinum",
+      "from": "475873f0d00774663f206af028ba0edca0a8d80b149e332be4dfdc26c2823564",
+      "to": "61c630b01a2fb4811bc70f5616c890dd66ffebe07269a01cdba4317b39993ac6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Inkblot/Inkblot|data:market/platinum",
+      "from": "113ede58136a17652d305982aa5b9e79f2c85b3e5e0c40a965f63c76b182a273",
+      "to": "be59aeb2887d576cd5f1cb2378f0a47e4ba5b2575fa1697a9c9d1eee8c79445e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Ninja/Ninja|data:market/platinum",
+      "from": "7df2e64ed66c2459bbd1b4b50f2f3c75a273595a1037fece50928d3f865e0381",
+      "to": "4f1842cdcc873fa6c27d38175225632aac7b68d3ed2f5aa4cb10c907f428e638",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Polearms/DaxDuviriPolearm/DaxDuviriPolearmWeapon|data:market/platinum",
+      "from": "4605a6fcd306307c5c4da5b7444fe937e96ce534c84343baca0c7de642b43578",
+      "to": "d0a2b472ae2975ea4641b51b8fb1bdae1cc70fbcf79af401fa3cb20bdb89287f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Berserker/Berserker|data:market/platinum",
+      "from": "a6a02bae48ba6b2c9e35a3266eee5315e3bb2e2814daf29d009ed75cba1681b1",
+      "to": "52a11947071ccf81d5ebc7298dea001d23fe5fd344e8cbf79299e8bb23f257f0",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Khora/Khora|data:market/platinum",
+      "from": "03897813a6e73e0b04184cd3ac11e89afe71406c01271671f602e2e68a639564",
+      "to": "78973cb41765b3037e5950d7c0fd8ab6ee04ee4a107fefe5b0173597de4736d3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint|data:market/credits",
+      "from": "aa5c8d8265828481c2c0978521ddd397bafd08b9a012164587be4480ed7066c5",
+      "to": "a4505dd81ec78c11b5f67ab2487dbd845ca8119994784c3bb73b0dac5c852950",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint|data:market/credits",
+      "from": "cf1c64bd010da7af976d3b6bddb0eb9a0dd8daabeea2dc90986178296de78110",
+      "to": "ad08c7dd946e4fb81dbcbed7648a5276f76f97c04505807d781935a6df3dc93f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnHeavyShotgun/TnHeavyShotgunGun|data:market/platinum",
+      "from": "0a877b369d53a572dc1baf661cb9a8d8e125632d2218feb2dcdc32459b4000da",
+      "to": "0618e8f748b5a14cba2bad6564ea275e81cdeec37670df25eedec7244f04dc74",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint|data:market/credits",
+      "from": "d937705741fe846619df49f35944ec374b37fa4173f15a06ccfe3259b8c7cab0",
+      "to": "20d60dcdbb15221b0f50da15678f4a53986239222fb929dccc13e14d5fb1044f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint|data:market/credits",
+      "from": "16a0e0c316f2d9148e8123e071aaad863d3a98fd95b1bb1b8560a8a67f224fc6",
+      "to": "c5241a835d087652b1163f3e8ec64993ec9bc0a6301c9a056104a5ab4255ec16",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Werewolf/Werewolf|data:market/platinum",
+      "from": "2c10fd3d889d32cec4dfae33c876c41b0d2411a304ee8b728206bc6417792977",
+      "to": "fce97d9c9f8eeb68a23a8e0e6f4cd9346dcff9fed87826f85cd7a086f364cfb7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TennoTommyGun/TennoTommyGunRifle|data:market/platinum",
+      "from": "9f3b93826a6020b048beb5f67da0ad40da10644877769383b10e144920586cb9",
+      "to": "215b8ad844a2837b7d287df174dfe13c595c6b791856b225ce9be7b9da2c1631",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrineerClaws/GrnClaws|data:market/platinum",
+      "from": "79d741df289049a835dac3b7619d4ac676fc2b40c24225d5df3f8c761adb86a4",
+      "to": "30b594c35c4d69415c1223e6d76075002dc23a22bfaea58b25e336d8c376edf8",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnTrident/GrnTridentWeapon|data:market/platinum",
+      "from": "ea18f4e41ac21c2bd7341feaa089faa5a0fa003404d5bf06dd9bdc0455c8663b",
+      "to": "99ffeaa0bc44b7843a16591a857ceb89ca545cce1b69df293ddd67ae1c71e251",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Akimbo/DualVastos|data:market/platinum",
+      "from": "99b01de6688286bc637589a74568e47c8bde615a71e0e078eb9cf80903621081",
+      "to": "f517cf177b5537f4260fb29bc30d46159157780f90ac006506030c8b202180fc",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/Melee/GrnDualFireAxe/GrnDualFireAxe|data:market/platinum",
+      "from": "2f06d14ac3b90db72b296172ca3d6b05e08998d0f468cfa91987919bfec37fed",
+      "to": "646fc42bd3f7c47974dc978149bea5c305659506780e1d809fb8d264fede68bb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Axe/DualAxeWeapon|data:market/platinum",
+      "from": "765c00b406c32583f97e347f8c8cbc89a0107cdb9b7827ee65d0b116f120da3a",
+      "to": "bc4e26569337bd12299cc5dd3f25e815f2abe45ea8ff6ee4c832cdba246d58c2",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/TnYareliPistol/TnYareliPistolWeapon|data:market/platinum",
+      "from": "8bd81a881ab0d2a5d1628062c1b38d9872c7966e078a26235b7b4d5a660d0ce8",
+      "to": "081817f8fff356cb274568bb839411c7d93c9e7c2feb8f286edc5f94ccfb5b53",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Trapper/Trapper|data:market/platinum",
+      "from": "1a9ff8cbb60e1d70c9feef138ae81b2d3b0b19f08c55b3b6983f68d958719948",
+      "to": "df0a02eb28836bb75cbb90bfbb63ccaa489c6ecf03103d978a608717808fdd89",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/SentinelRecipes/ShadeSentinelBlueprint|data:market/credits",
+      "from": "a0511f6aaa644455cac5173c59a18d012ad1a54913574444f4a8328c5275adbc",
+      "to": "3d42060cc8a5aec31baebe9cefe9e74fc194b3c104bb97d764260f737f4c5779",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/ThrowingWeapons/GlassKunai/GlassKunaiWeapon|data:market/platinum",
+      "from": "810177227b8e82fd2c1a9387bb9169933d6e28fde172ec8bab4153dbd4aa538e",
+      "to": "fc0e72a66c02680610e776119ffeea988809ce2e214eec3e758d58b366a05d55",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon|data:market/platinum",
+      "from": "56e0ae1b3edee0879fff83699181af13a66fd3526228d43786680a8c43a6a479",
+      "to": "5792c5b74d6183eacb992a211d972ac99cfa6ec8f9b64cf3fa92cad359ceea98",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Grineer/LongGuns/GrnGrenadeLauncher/GrnGrenadeLauncher|data:market/platinum",
+      "from": "ba9c74c54872954a653047ecd39cc8a635b6e16f2533373a004b14738231332d",
+      "to": "c8cb48cbf9df37e2bfc95c1133662ba91e3e1b048cf8d7f00bd13b0c5cff53c4",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Infested/Melee/Glaives/PunctureGlaive/PunctureGlaiveWeapon|data:market/platinum",
+      "from": "512a7e498676d0b5685a72d476df8f858dc850562f4291cf3de6b6b98eefa049",
+      "to": "3f3a10984fc65820b2a30bf6484dae8ff87f029f8dd9dc9a6da016ee8fed9915",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint|data:market/credits",
+      "from": "14c1a927cf0485c91c9f069ad870dadc1720e04639e1cd787c0af72825c65f12",
+      "to": "7b2a3ec5051ac16cd5edbdb6752dbceb67a3e950a82101c0190468728cdfb636",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/Gunbrella/ShrineMaidenGunbrellaWeapon|data:market/platinum",
+      "from": "05c910aa9ac3fec0ce6c04fec9ecde46aa330144b219a2e84715bf614f6b20f3",
+      "to": "df09b3beff1816e4e73e2dcfa8ce41e283ddd8fe1f6cefac4e4a697359fa0177",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint|data:market/credits",
+      "from": "4bddd9eff4e395a5a74e8e9c9e14221bf250aa9cbf9f9717b3effec9cf125625",
+      "to": "258b69cd63182e14fdc58580bfa67a1e988a1c017d5fb7e5c27811827221c8b7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint|data:market/credits",
+      "from": "3f0bca42649536b70ffe5143e7d37f89231aa320fa4c244e645775ac71296186",
+      "to": "4d93b85606797e2bf53b7000a297a86534a0292c78bf396233eb10ad013c13e8",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint|data:market/credits",
+      "from": "985baa635ce27ebba45a74be24ba6dfd73b858e5e54cfaf7b209d7566de1b311",
+      "to": "4d76bc71cac803bb88f95613a8d20ee4a160edba2e21a477be16c23a38d6b81c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnGlassShotgun/TnGlassShotgunGun|data:market/platinum",
+      "from": "77c94a0d4ebab523780771af7699862c3cdc1f7b4eb40f98713379641f03e855",
+      "to": "13e0d9f311647ab7f051e4574d7124a98d102eca2615e813df782a440a8862d6",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistols/HarlequinGun/HarlequinPistols|data:market/platinum",
+      "from": "efb3e96c199a690bd1484ad8e7ba6355c12635c304e927e9ca147f73b78dca00",
+      "to": "35f98c525771f1fed1d2b9e9c8d84c6a5ea292a820a7344bf499166ac2609050",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint|data:market/credits",
+      "from": "accd11282c202e2cfc0d676da035c27b3086c4669687f11b629dc1f23d87d540",
+      "to": "27bc651ce636fa85d97b84c2e96c5b6caacec02fb22645a382229c5e1e986e29",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Corpus/Melee/Whip/CorpusWhipWeapon|data:market/platinum",
+      "from": "dd58aaad25aaccf99d7ada55938a92274ef44b0da7fab30826013c8775d1410a",
+      "to": "e5a32713fe7beab186527d870241f6ce071025408192de46cc9cd6844eaf6d24",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnRifleErsatz/TnRifleErsatzWeapon|data:market/platinum",
+      "from": "8972e168baf37f81b9ba21e0ab7f2d2194f5ebb0b860fadda6e1be84172caa1c",
+      "to": "dac1ec19833ef2451c3d6c8fc845263307edf992d2e7ab1bdb4eee8b52aac843",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/CutlassPoignardSwords|data:market/platinum",
+      "from": "f6363e812bcbc2282f6f3ec5dfae1597f638fc43c61da00a4c049657f22ce96b",
+      "to": "3601c17455ad25a9d8f428cf3a1a60d9eb4e123068cc13c3c85a522a5ba7a773",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint|data:market/credits",
+      "from": "c3827f92c0aea5af8e85d16598e2d5dab20d965b8284f7fb70375098b6e8dd90",
+      "to": "751bd99b6aaf34fe681a9e6fa0f42dccbbba59c7dfaecca4c8d4a7b250398861",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Swords/StalkerMios/StalkerMios|data:market/platinum",
+      "from": "34951009db6d81893125a48e55bb5bf0c1e14025b908549adafc64074d279e26",
+      "to": "8c287ad3e7948e3fa494563502276b7a4a0612a3dc10ec89668d828ee7cbe365",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Revenant/Revenant|data:market/platinum",
+      "from": "203fa648520ece7bb6512bfb361bf8051d6eb5b672316e170744f303111d3dc2",
+      "to": "b404c30bc862537429b920260aed4d9d2f3cdd66c4afb93b90c48b5134d11166",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Archwing/Primary/NokkoArchGun/NokkoArchGun|data:market/platinum",
+      "from": "ad84a6e9595b2fc8ca69b453d9426203e6fd75f88ccecf5620b0c847be732206",
+      "to": "74633a21eac01b8d0cecb7feee16935c7ab8db79f506b7eb4e47c4265bc1a04d",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/LongGuns/TnoLotusPodShotgun/TnoLotusPodShotgun|data:market/platinum",
+      "from": "f98c416edf230a03f51449e8ef5946ab95eee5bfd1b239b894318d6624f0ebac",
+      "to": "cc4a515ef791e59b34b782c539069875c7347427ceae9373612fb72866858a95",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint|data:market/credits",
+      "from": "85a169a418bdc6b428e8cc1c4e673db10d1ea5b9fdf0b26e1dbb6952d2e61dbd",
+      "to": "48d1306b8a455d98dd82c73a8f8c742326bf05433a440ce99c7f749cf1aeddec",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon|data:market/platinum",
+      "from": "7a0ca088bfac3c94bb9aa862d34f2ec6bd9b4944474594c2516d08b1c56f3161",
+      "to": "35755477edda44950e031b8de9859dcfdfee6d9d99fbd6e2049dfb15048fb300",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint|data:market/credits",
+      "from": "8367e5febd87f7b8a3129d281dc1b5ab5b8db50d4c69797dc85437ccdecfb075",
+      "to": "4bd6c583050c361d68c28520a587a3239d82580613b26a456a0250a74b279e97",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon|data:market/platinum",
+      "from": "43e2274daa1353ac35fd5ea9e14fdfb32f24e660f0322c58935a8efb96f096f5",
+      "to": "4c601e5cb3f4933e02db3b0e91433eeb0a163c9cef3dd51000a3505d628845cb",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint|data:market/credits",
+      "from": "48c61259e06983bf2801be5336b3121010e444a32484fd84f98138997adc2900",
+      "to": "b85a308bd93427e616f84b564e579946f5598d0f1b7d128411336cd3a37f0260",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Powersuits/Saryn/Saryn|data:market/platinum",
+      "from": "b5d5fa783b6a6adabafd5114c975731e4fc5b253693eca20b01e6c882d313666",
+      "to": "8b9eee924cf43a40efec3d5ff6074c2df6efaeca610f3e28c2242e856b130eae",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint|data:market/credits",
+      "from": "9dde6884fed77b0fa3f7643cb40a483cb5d5148c6f08245c41502925c9285c1e",
+      "to": "476d0401d88e473fa925cf1b31539102eadfe4a5eb59b59c0b852dc1283fa53f",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Drones/BasicUcResourceDroneBlueprint|data:market/credits",
+      "from": "512a5b4c637d759da871d9e4cf193b1ee45bc730f836f4a626e440861bc406cc",
+      "to": "e028571aabb0a6d7c180fb8e8c251df263ea225d0c3a49222fdba5f8f26cbb16",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyBlueprint|data:market/credits",
+      "from": "ce9f4d86595664f293f27e9389dc838aab7ae84a6e5ed17e4aa4ba7115c294af",
+      "to": "ba568f81723b61646c63692acadb9ae7fb482cfe10a7a4f9dd8673ee6e1420c8",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeBlueprint|data:market/credits",
+      "from": "c472dbd7d03a3fce3975afd478451f724364c47ef7ffcd8c3010e33523595a55",
+      "to": "9cd8d97070cd60f66fb6abeab0160f5e96a71b9f31327ee03eb75f499dcb4e30",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysBlueprint|data:market/credits",
+      "from": "d6208700ecfa4741f159248c315724c1022346eebf4b632f263cb4b733d3dc3c",
+      "to": "371831e3be38f8aa3544190920e5eab187e328130df3a4bd3f0edf8826f29ad4",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipBlueprint|data:market/credits",
+      "from": "9b5e9c51a580fe73ea6ba1667cc0c120a10aa3e6d9586444484378fc044b31c7",
+      "to": "d731ca2f0a77065bb495f1393032a2aa2cb0e2c85890097a81b741b9dc429533",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Lens/AttackLensGreaterBlueprint|data:market/credits",
+      "from": "3b299c7bc8ea77f4921a035ba0c0faa332a3dc73d2ede08ed69e4708d9ab9b5d",
+      "to": "03779a5d471bda9f83b47798feaa7561380aae5ecd255deb2783aebaff5cca20",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Lens/DefenseLensGreaterBlueprint|data:market/credits",
+      "from": "b7d024a3d65210854d27fb3ebd4c0a23b3def6eed0205721b7789579418ebdb9",
+      "to": "015fe777437c9a34726df61fa6356d6b3bfa73435e359bd82b58af1e5f16768b",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Lens/PowerLensGreaterBlueprint|data:market/credits",
+      "from": "935c7b26e920afd04fb55091628a9845b8d9a22bd6699cef0cf6490de9dd26f3",
+      "to": "2f923eebbd3df3b11cc6b2c05faf21a26f440e9db48dd677d6cfdc8359db3fcf",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Lens/TacticLensGreaterBlueprint|data:market/credits",
+      "from": "bca01e8165dcbee2682a64168971c1d5db4f9c1a7a2262500b7f63a7004c13ec",
+      "to": "0e9dd874c99c1fc568696721053111fe22acd99f01721aa1b736cfca3b124bc5",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Lens/WardLensGreaterBlueprint|data:market/credits",
+      "from": "eeda34f74368852661ed18c4f6a76d4145e19e4974aae72ade6c48f0bea9cab4",
+      "to": "7b24088d5a38f4cbf1f0ef329a994b5d5beb3d63fe80e8c199140fd1881e6904",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/DayCommonAntitoxinBlueprint|data:market/credits",
+      "from": "7bc494a2a441a8768569670405c63a87010b82835a17268c9d6687ebd62bb3f7",
+      "to": "119fab2e4330931d8d16600657b421ed31451c3a2315717e8d9c6b542a1cb98c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/DayUnCommonAntitoxinBlueprint|data:market/credits",
+      "from": "f25465a339028b2dc5044cf124b750efc947ef4e80136a186f478d2bb4436ced",
+      "to": "fdb673d1bc366c72d746aa3d7606d2e07154837a0534f0ec8ec80ca07a5ce9c3",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/NightCommonAntitoxinBlueprint|data:market/credits",
+      "from": "ff8d85e8c278cbd57a0913dacbef205670c5dc238ad66f735bc36cb85a9529a9",
+      "to": "6f59f8aca395ecda2208374f88b22d20c9abaa1f8ad7cada75f2b60665647758",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/NightUnCommonAntitoxinBlueprint|data:market/credits",
+      "from": "dc7a13c855669051fba565092b12eb81bb942cd0e0bb6a0bb28850fe8afd4d31",
+      "to": "5d6ff5dd2c483cead80919934f47fc0a76c1664242532cb7038d1b886d83807e",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/RareAntitoxinBlueprint|data:market/credits",
+      "from": "caff5f10e3cf2847a10ad09f63c9244c87c407cbbf0d4f90d1ab8826a4b62a30",
+      "to": "a4cb5e80917a4c83b604985e078bb2ea13736efa97de1e2b0dc17e196bc1cee7",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/SoloRareAntitoxinBlueprint|data:market/credits",
+      "from": "4dfb20e5fe9b8a8549cb9273da3a0512638808c6bac219bb5652c6913e8cf13b",
+      "to": "deb3cb560effbcb9036e6c907997d4e7c895952c7229c481ab6b8e9380feaebe",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/FomorianNegatorBlueprint|data:market/credits",
+      "from": "e9f86abf7d0a3565574b10efbfae1ac2cb71e1876b8e8d912932701a6296ca15",
+      "to": "a6335c8ec9a4d427e70727fcf20e9a4a3784f2dec7dfddfba4c1c34fabb55f27",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SelfHealBlueprint|data:market/credits",
+      "from": "8a27f06c09765a5b5aa09b12e31956e8b21a13d7fdc04cd13261f56fdae114ef",
+      "to": "87cc58312255a115ce63b1746ab1168178cb4b4bae33b10ab7dcacc604d9e83c",
+      "reason": "Add revision-pinned Wiki Market evidence or official purchase availability."
+    }
+  ]
+}

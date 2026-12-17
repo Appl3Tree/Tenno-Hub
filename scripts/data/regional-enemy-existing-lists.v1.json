@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "officialSnapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "scope": "Additional native-faction contexts for four previously reviewed Grineer enemy identities.",
+  "regions": [
+    {
+      "pool": "planet:mercury",
+      "gate": "mercury",
+      "page": "Mercury",
+      "revision": 2827654,
+      "faction": "Grineer",
+      "nonSurvival": true,
+      "enemies": [
+        "Butcher",
+        "Scorpion",
+        "Elite Lancer",
+        "Lancer"
+      ]
+    },
+    {
+      "pool": "planet:ceres",
+      "gate": "ceres",
+      "page": "Ceres",
+      "revision": 2827663,
+      "faction": "Grineer",
+      "nonSurvival": true,
+      "enemies": [
+        "Butcher",
+        "Scorpion",
+        "Elite Lancer",
+        "Lancer"
+      ]
+    },
+    {
+      "pool": "planet:saturn",
+      "gate": "saturn",
+      "page": "Saturn",
+      "revision": 2827659,
+      "faction": "Grineer",
+      "nonSurvival": true,
+      "enemies": [
+        "Butcher",
+        "Scorpion",
+        "Elite Lancer",
+        "Lancer"
+      ]
+    },
+    {
+      "pool": "planet:uranus",
+      "gate": "uranus",
+      "page": "Uranus",
+      "revision": 2827661,
+      "faction": "Grineer",
+      "nonSurvival": true,
+      "enemies": [
+        "Butcher",
+        "Scorpion",
+        "Elite Lancer",
+        "Lancer"
+      ]
+    }
+  ]
+}

@@ -41,7 +41,7 @@ import { WorkspaceAction, WorkspaceSection, WorkspaceSegmented, WorkspaceSegment
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 
 function Section(props: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
-    return <WorkspaceSection title={props.title} subtitle={props.subtitle} actions={props.actions}>{props.children}</WorkspaceSection>;
+    return <WorkspaceSection title={props.title} subtitle={props.subtitle} actions={props.actions} wrapActions>{props.children}</WorkspaceSection>;
 }
 
 export default function StarChart() {
@@ -191,7 +191,7 @@ export default function StarChart() {
 
         const planetGroups = groupedByPlanet.get(String(node.planetId)) ?? [];
         const group = planetGroups.find((g) =>
-            Object.values(g.kinds).some((ids) => ids?.includes(node.id as any))
+            Object.values(g.kinds).some((ids) => ids?.includes(node.id))
         );
         if (!group) return;
 
@@ -382,7 +382,7 @@ export default function StarChart() {
                             </WorkspaceAction>
                         )}
 
-                        <div className="flex flex-col gap-1 rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2">
+                        <div className="flex max-w-full flex-col gap-1 rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2 sm:max-w-64">
                             <label className="flex items-center gap-2 text-sm font-medium text-slate-200">
                                 <input
                                     type="checkbox"

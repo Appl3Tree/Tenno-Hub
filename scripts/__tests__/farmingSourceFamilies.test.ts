@@ -39,9 +39,10 @@ describe("production acquisition source families", () => {
     });
     it("projects only registered regional pickups to existing missions", () => {
         const catalog = { "items:/Lotus/Types/Items/MiscItems/Nanospores": {}, "items:/Lotus/Types/Items/MiscItems/Plastids": {} };
-        const routes = buildPlanetaryResourceRoutes(catalog, { "data:node/saturn/piscinas": {} });
+        const routes = buildPlanetaryResourceRoutes(catalog, { "data:node/saturn/cassini": {} }, { partialCatalog: true });
         expect(routes.map((route) => route.rewardItemId).sort()).toEqual(Object.keys(catalog).sort());
-        expect(routes.every((route) => route.sourceId === "data:node/saturn/piscinas" && route.chance.kind === "unknown")).toBe(true);
+        expect(routes.every((route) => route.sourceId === "data:node/saturn/cassini" && route.chance.kind === "conditional")).toBe(true);
+        for (const route of routes) if (route.chance.kind === "conditional") expect(route.chance.value).toBeCloseTo(0.3794);
     });
     it("links official relic rewards only to unique, nonvaulted intact identities", () => {
         const opening = { sourceKind: "relic", context: { refinement: "intact", baseRelicId: "items:/Lotus/relic", variant: "Lith A24 Intact" } } as AcquisitionRoute;

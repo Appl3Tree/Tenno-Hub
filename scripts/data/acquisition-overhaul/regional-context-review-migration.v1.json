@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "listSha256": "0e55f0286b716e06a47fcbc0fdbae50d8eddabb1a05a5e150eb2d4301cbc8709",
+  "poolSha256": "f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6",
+  "addedRouteIds": [
+    "route:regional-enemy-resource/0638ff6db47b85613d998d2c",
+    "route:regional-enemy-resource/0c2d9e903ceeb18398cfa669",
+    "route:regional-enemy-resource/107cff6c8f0ae6a195f6534e",
+    "route:regional-enemy-resource/1347894297798a5ece82a4be",
+    "route:regional-enemy-resource/182fcb2c350c7848e53f27a0",
+    "route:regional-enemy-resource/1a56fe8d420cd9f33f671c76",
+    "route:regional-enemy-resource/1e13b3ca5cf72f3c03fb9ac5",
+    "route:regional-enemy-resource/20a5eb3182ba6b94e1258ab8",
+    "route:regional-enemy-resource/2700996acbfe5ca613ab7275",
+    "route:regional-enemy-resource/2938d730e307ecc5c86f9a97",
+    "route:regional-enemy-resource/2dfb66fd67be42c77ae19bc8",
+    "route:regional-enemy-resource/32a79dc9431d897ac48dc577",
+    "route:regional-enemy-resource/35b0721b7727edf8f0e9b5e4",
+    "route:regional-enemy-resource/3663f3e5c761d9012c7af0ae",
+    "route:regional-enemy-resource/36bdafe3bdf82b95d6f7352a",
+    "route:regional-enemy-resource/3800e41b3a764dfbd5cf48e4",
+    "route:regional-enemy-resource/3976160313bede28f858c212",
+    "route:regional-enemy-resource/3ac470b71a96608d1f527cd9",
+    "route:regional-enemy-resource/45dbefe287698825bddda22e",
+    "route:regional-enemy-resource/5517a988bcd8dca4520a4d7e",
+    "route:regional-enemy-resource/5dbd2469a30295b144edf5e4",
+    "route:regional-enemy-resource/6322d86eb53ff25e2727bd22",
+    "route:regional-enemy-resource/63bb7be77ed805d60541eed0",
+    "route:regional-enemy-resource/6428cd37e7b47524ca20ecc6",
+    "route:regional-enemy-resource/743cb077b2cc6c980b225bf4",
+    "route:regional-enemy-resource/766a554934c262fe8e865a25",
+    "route:regional-enemy-resource/7bbf9ae2780198f96017e71b",
+    "route:regional-enemy-resource/823c26763bb5af917030e443",
+    "route:regional-enemy-resource/8394e576699e2d0eb91c7de8",
+    "route:regional-enemy-resource/88658377c5503031aa5127ca",
+    "route:regional-enemy-resource/8aca3b7a80c0d61bb5dd626d",
+    "route:regional-enemy-resource/91e8df4404cadb660e4d5a42",
+    "route:regional-enemy-resource/94b69d0d195f235c98429614",
+    "route:regional-enemy-resource/98f0dd0d65cbffc9fd38ccb3",
+    "route:regional-enemy-resource/99ac393c47516b244b3009ab",
+    "route:regional-enemy-resource/9a2a4ffd11d42c574031a12a",
+    "route:regional-enemy-resource/9c55732efb7c8404dce24509",
+    "route:regional-enemy-resource/9d77725f60262188b313a571",
+    "route:regional-enemy-resource/9df7cbc477b3c1405bed5d24",
+    "route:regional-enemy-resource/9ed50b40b2ebd95939736110",
+    "route:regional-enemy-resource/9efd832a62df9ecd143ea545",
+    "route:regional-enemy-resource/a24df0228619120d4a8483e6",
+    "route:regional-enemy-resource/a35c2a0b95aa950a997d898d",
+    "route:regional-enemy-resource/b12d22c261dfa638e9f6f0d8",
+    "route:regional-enemy-resource/be21e798a56255d10ef54758",
+    "route:regional-enemy-resource/c07991ee8db54494f8257bcb",
+    "route:regional-enemy-resource/c5b1ff91eaf90d1bf3b68333",
+    "route:regional-enemy-resource/c600e3055878fe7a46b89737",
+    "route:regional-enemy-resource/cbe4ed0a0f2fde7da4a118e3",
+    "route:regional-enemy-resource/cc85f21a6673fc67269611dc",
+    "route:regional-enemy-resource/da0ad1e5537ba24c55c33d72",
+    "route:regional-enemy-resource/dbb141c77af5005431afd8f5",
+    "route:regional-enemy-resource/dd4dca0614ec3db5bc15a814",
+    "route:regional-enemy-resource/ddcabdb15c6be3e45653d912",
+    "route:regional-enemy-resource/e0981f580cdff3bcdfd8d2df",
+    "route:regional-enemy-resource/e526dd86c3e2bb5c4125969c",
+    "route:regional-enemy-resource/ec7adc9b08b97b1669fe9412",
+    "route:regional-enemy-resource/ecea30ddf29e20d9119c859f",
+    "route:regional-enemy-resource/f1364f292bd5345361677dc6",
+    "route:regional-enemy-resource/f19dd9e36694f7736dc50b1c",
+    "route:regional-enemy-resource/f5aa5ace53d66d89832a2be9",
+    "route:regional-enemy-resource/f67349da5e4d802878404580",
+    "route:regional-enemy-resource/fd646525d4b5c436e6c361b9",
+    "route:regional-enemy-resource/fdf06117d27f2dda23907582"
+  ],
+  "changed": [
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/scorpion",
+      "from": "09dc5e4977945ec113ff53c6395df2c1a24b5e558acd1aa38339db388d6ab4a7",
+      "to": "6e38e3cbc54d4b3ddd4e129841708cfd6afb5ac9b4c734f40962abcbbb88bda6",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/scorpion",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+        "sourceId": "data:resourcebyavatar/scorpion",
+        "scope": "regional-enemy-resource",
+        "status": "in progress",
+        "disposition": "Documented enemy roll and regional selection reviewed",
+        "fields": {
+          "routeIds": "[\"route:regional-enemy-resource/82c57e67c71fd7b699c17075\"]",
+          "quantity": "[[50,150]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.1128,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "scope": "Regional enemy resource roll only. Other enemy variants and mission-specific access remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Enemy Region Resource roll",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Sedna&oldid=2827666",
+            "scope": "Regional enemy list",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Calculated regional selection and quantity",
+            "version": "Regional pool SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+          }
+        ],
+        "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "09dc5e4977945ec113ff53c6395df2c1a24b5e558acd1aa38339db388d6ab4a7"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/butcher",
+      "from": "e01e3f4f97e17399b93bd53baa5e7919d5f45b87975299c62b4aa72e8f9c3cc4",
+      "to": "f6974069e6b617df6b610ad2a1b7ec67d2c648fab15d814611f0ad9874cb0c2b",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/butcher",
+        "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+        "sourceId": "data:resourcebyavatar/butcher",
+        "scope": "regional-enemy-resource",
+        "status": "in progress",
+        "disposition": "Documented enemy roll and regional selection reviewed",
+        "fields": {
+          "routeIds": "[\"route:regional-enemy-resource/27fb10becf1a3c7ce407315e\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.1128,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "scope": "Regional enemy resource roll only. Other enemy variants and mission-specific access remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Enemy Region Resource roll",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Sedna&oldid=2827666",
+            "scope": "Regional enemy list",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Calculated regional selection and quantity",
+            "version": "Regional pool SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+          }
+        ],
+        "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "e01e3f4f97e17399b93bd53baa5e7919d5f45b87975299c62b4aa72e8f9c3cc4"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/elite-lancer",
+      "from": "32f9a7df32b5f7ef625a3d36366c9b7f96da9a400e775973553c720ea71c7caf",
+      "to": "b38bbcc7385e141f62888a07465cafa77dbd1e5757249012a8c1aa53a283786b",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/elite-lancer",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+        "sourceId": "data:resourcebyavatar/elite-lancer",
+        "scope": "regional-enemy-resource",
+        "status": "in progress",
+        "disposition": "Documented enemy roll and regional selection reviewed",
+        "fields": {
+          "routeIds": "[\"route:regional-enemy-resource/219389125c8fe72ac6c6fdd2\"]",
+          "quantity": "[[50,150]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.1128,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "scope": "Regional enemy resource roll only. Other enemy variants and mission-specific access remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Enemy Region Resource roll",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Sedna&oldid=2827666",
+            "scope": "Regional enemy list",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Calculated regional selection and quantity",
+            "version": "Regional pool SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+          }
+        ],
+        "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "32f9a7df32b5f7ef625a3d36366c9b7f96da9a400e775973553c720ea71c7caf"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/lancer",
+      "from": "dc5386c4bdaca0394142aa79e233fe76959d4e37e150cbcc2f0b87d2dc937822",
+      "to": "ab338496b1bb91285219b785bf88283f63c886f176bd483d1c3622c7eab7c20e",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/lancer",
+        "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+        "sourceId": "data:resourcebyavatar/lancer",
+        "scope": "regional-enemy-resource",
+        "status": "in progress",
+        "disposition": "Documented enemy roll and regional selection reviewed",
+        "fields": {
+          "routeIds": "[\"route:regional-enemy-resource/ef922f7fb6dfc686a86c2446\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.1128,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "scope": "Regional enemy resource roll only. Other enemy variants and mission-specific access remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Enemy Region Resource roll",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Sedna&oldid=2827666",
+            "scope": "Regional enemy list",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Calculated regional selection and quantity",
+            "version": "Regional pool SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+          }
+        ],
+        "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "dc5386c4bdaca0394142aa79e233fe76959d4e37e150cbcc2f0b87d2dc937822"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/scorpion",
+      "from": "fbda9b7f40f704aa6279df0b80edea1bced6928850089a4eb4ecc6b16a6fd61e",
+      "to": "18b8b9b359eb3ea3a29a2221609d6f372c527da385c994c618b84abb4c813a89",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/scorpion",
+        "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+        "sourceId": "data:resourcebyavatar/scorpion",
+        "scope": "regional-enemy-resource",
+        "status": "in progress",
+        "disposition": "Documented enemy roll and regional selection reviewed",
+        "fields": {
+          "routeIds": "[\"route:regional-enemy-resource/702bf0db60a7373940a81c70\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.1128,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "scope": "Regional enemy resource roll only. Other enemy variants and mission-specific access remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Enemy Region Resource roll",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Sedna&oldid=2827666",
+            "scope": "Regional enemy list",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Calculated regional selection and quantity",
+            "version": "Regional pool SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+          }
+        ],
+        "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "fbda9b7f40f704aa6279df0b80edea1bced6928850089a4eb4ecc6b16a6fd61e"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/elite-lancer",
+      "from": "5fc1b6665818c6d6ceb966935b328a7687b6aca5cdaffd498bd439005596dfd2",
+      "to": "5808930025787e81bb8f4665f9e6749a9ee4fb87587b63090b27a8d60cc8b523",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/elite-lancer",
+        "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+        "sourceId": "data:resourcebyavatar/elite-lancer",
+        "scope": "regional-enemy-resource",
+        "status": "in progress",
+        "disposition": "Documented enemy roll and regional selection reviewed",
+        "fields": {
+          "routeIds": "[\"route:regional-enemy-resource/6a3b4280a71d24dbf3384e8b\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.1128,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "scope": "Regional enemy resource roll only. Other enemy variants and mission-specific access remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Enemy Region Resource roll",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Sedna&oldid=2827666",
+            "scope": "Regional enemy list",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Calculated regional selection and quantity",
+            "version": "Regional pool SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+          }
+        ],
+        "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "5fc1b6665818c6d6ceb966935b328a7687b6aca5cdaffd498bd439005596dfd2"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/butcher",
+      "from": "3df869029a86d4cbf237f475d3a23cc1c3e2fa49a4420f87ffdbefe604732532",
+      "to": "34045e893bc1b63c5519342c7d07578926eec5c85daa6ed930c7b005b8bf7097",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/butcher",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+        "sourceId": "data:resourcebyavatar/butcher",
+        "scope": "regional-enemy-resource",
+        "status": "in progress",
+        "disposition": "Documented enemy roll and regional selection reviewed",
+        "fields": {
+          "routeIds": "[\"route:regional-enemy-resource/a9eb584786dfc7aea0e32a8e\"]",
+          "quantity": "[[50,150]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.1128,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "scope": "Regional enemy resource roll only. Other enemy variants and mission-specific access remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Enemy Region Resource roll",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Sedna&oldid=2827666",
+            "scope": "Regional enemy list",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Calculated regional selection and quantity",
+            "version": "Regional pool SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+          }
+        ],
+        "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "3df869029a86d4cbf237f475d3a23cc1c3e2fa49a4420f87ffdbefe604732532"
+      }
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/lancer",
+      "from": "54399cec4c468ae2ae281fbd351167fce2890f439268fbeca4769e734d397e78",
+      "to": "c4fc4f6ebc7f5cd67c0c8995c1831ad6b31bac54c045ffe81ccfe6975002ddfe",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/lancer",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+        "sourceId": "data:resourcebyavatar/lancer",
+        "scope": "regional-enemy-resource",
+        "status": "in progress",
+        "disposition": "Documented enemy roll and regional selection reviewed",
+        "fields": {
+          "routeIds": "[\"route:regional-enemy-resource/a600efdca5021eaf4bb73c2e\"]",
+          "quantity": "[[50,150]]",
+          "chance": "[{\"kind\":\"conditional\",\"value\":0.1128,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+          "scope": "Regional enemy resource roll only. Other enemy variants and mission-specific access remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Enemy Region Resource roll",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Sedna&oldid=2827666",
+            "scope": "Regional enemy list",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Region_Resource",
+            "scope": "Calculated regional selection and quantity",
+            "version": "Regional pool SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+          }
+        ],
+        "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "54399cec4c468ae2ae281fbd351167fce2890f439268fbeca4769e734d397e78"
+      }
+    }
+  ],
+  "created": [
+    "items:/Lotus/Types/Items/MiscItems/Circuits|data:resourcebyavatar/butcher",
+    "items:/Lotus/Types/Items/MiscItems/Circuits|data:resourcebyavatar/elite-lancer",
+    "items:/Lotus/Types/Items/MiscItems/Circuits|data:resourcebyavatar/lancer",
+    "items:/Lotus/Types/Items/MiscItems/Circuits|data:resourcebyavatar/scorpion",
+    "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/butcher",
+    "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/elite-lancer",
+    "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/lancer",
+    "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/scorpion",
+    "items:/Lotus/Types/Items/MiscItems/Gallium|data:resourcebyavatar/butcher",
+    "items:/Lotus/Types/Items/MiscItems/Gallium|data:resourcebyavatar/elite-lancer",
+    "items:/Lotus/Types/Items/MiscItems/Gallium|data:resourcebyavatar/lancer",
+    "items:/Lotus/Types/Items/MiscItems/Gallium|data:resourcebyavatar/scorpion",
+    "items:/Lotus/Types/Items/MiscItems/Morphic|data:resourcebyavatar/butcher",
+    "items:/Lotus/Types/Items/MiscItems/Morphic|data:resourcebyavatar/elite-lancer",
+    "items:/Lotus/Types/Items/MiscItems/Morphic|data:resourcebyavatar/lancer",
+    "items:/Lotus/Types/Items/MiscItems/Morphic|data:resourcebyavatar/scorpion",
+    "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/butcher",
+    "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/elite-lancer",
+    "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/lancer",
+    "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/scorpion",
+    "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/butcher",
+    "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/elite-lancer",
+    "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/lancer",
+    "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/scorpion",
+    "items:/Lotus/Types/Items/MiscItems/Plastids|data:resourcebyavatar/butcher",
+    "items:/Lotus/Types/Items/MiscItems/Plastids|data:resourcebyavatar/elite-lancer",
+    "items:/Lotus/Types/Items/MiscItems/Plastids|data:resourcebyavatar/lancer",
+    "items:/Lotus/Types/Items/MiscItems/Plastids|data:resourcebyavatar/scorpion",
+    "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/butcher",
+    "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/elite-lancer",
+    "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/lancer",
+    "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/scorpion"
+  ],
+  "reason": "Additional native-faction regions are distinct opportunities for previously reviewed enemies."
+}

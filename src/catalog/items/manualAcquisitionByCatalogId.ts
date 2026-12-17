@@ -480,9 +480,9 @@ export const MANUAL_ACQUISITION_BY_CATALOG_ID: Record<string, string[]> = {
 
     // Nightwave landing craft blueprint and component blueprints are now permanent Cred Offerings.
     "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint": ["data:nightwave/cred-offerings"],
-    "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsComponent": ["data:nightwave/cred-offerings"],
-    "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesComponent": ["data:nightwave/cred-offerings"],
-    "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageComponent": ["data:nightwave/cred-offerings"],
+    "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint": ["data:nightwave/cred-offerings"],
+    "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint": ["data:nightwave/cred-offerings"],
+    "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint": ["data:nightwave/cred-offerings"],
 
     // Update 44 Cephalon Melica classroom supplies (all parts are blueprint purchases).
     "items:/Lotus/Weapons/Tenno/Bows/DuelistBow/DuelistBow": ["data:crafting"], // Nunchasa

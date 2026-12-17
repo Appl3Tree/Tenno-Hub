@@ -1,3 +1,6 @@
+import { buildLandingCraftRecipes } from "./landingCraftRewardIndex";
+import { buildExportedFoundryRecipes } from "./exportedFoundryRecipes";
+import { FULL_CATALOG } from "../../src/domain/catalog/loadFullCatalog";
 import craftingProductsJson from "../../src/data/_generated/wfcd-crafting-products.v1.auto.json";
 import approvedRecipes from "../../src/data/_generated/farming-recipes.v1.auto.json";
 import { readFileSync } from "node:fs";
@@ -157,6 +160,21 @@ export function buildProductionCraftingCatalog(): CatalogRecipeIndex {
         (recipesByOutput[outputItemId] ??= []).push(recipe);
     }
 
+    for (const recipe of buildExportedFoundryRecipes(FULL_CATALOG.recordsById)) {
+        const existing = recipesByOutput[recipe.outputItemId] ?? [];
+        const blueprint = recipe.blueprints[0]!.itemId;
+        if (!existing.some(row => row.blueprints.some(part => part.itemId === blueprint))) {
+            (recipesByOutput[recipe.outputItemId] ??= []).push(recipe);
+            blueprintIds.add(blueprint);
+            for (const part of recipe.ingredients) itemIds.add(part.itemId);
+            itemIds.add(recipe.outputItemId);
+        }
+    }
+    for (const recipe of buildLandingCraftRecipes(FULL_CATALOG.recordsById)) {
+        if (recipesByOutput[recipe.outputItemId]?.length) throw new Error("Duplicate landing craft recipe: " + recipe.outputItemId);
+        recipesByOutput[recipe.outputItemId] = [recipe];
+        for (const blueprint of recipe.blueprints) blueprintIds.add(blueprint.itemId);
+    }
     for (const recipes of Object.values(recipesByOutput)) recipes.sort((a, b) => a.id.localeCompare(b.id));
     return { recipesByOutput, blueprintIds, itemIds, revision: 0 };
 }

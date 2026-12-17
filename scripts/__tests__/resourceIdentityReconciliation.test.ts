@@ -25,3 +25,16 @@ describe("verified resource identities", () => {
         expect(new Set(routes.map((route) => route.id)).size).toBe(routes.length);
     });
 });
+
+describe("Conclave resource identity", () => {
+    it.each([["Salvage", "Salvage", "Salvage1000JunctionReward"],
+        ["Polymer Bundle", "PolymerBundle", "PolymerBundle240TutorialQuest"]])(
+        "resolves %s only for the reviewed Conclave mission context", (name, base, other) => {
+            const prefix = "items:/Lotus/Types/Items/MiscItems/";
+            const row = { section: "Missions", sourceId: "data:node/saturn/annihilation",
+                label: "600X " + name, gameMode: "Conclave", chance: 0.1265 };
+            expect(resolveVerifiedOfficialIdentity(name, row, [prefix + base, prefix + other])?.id).toBe(prefix + base);
+            expect(resolveVerifiedOfficialIdentity(name, row, [prefix + other])).toBeNull();
+            expect(resolveVerifiedOfficialIdentity(name, { ...row, gameMode: "Defense" }, [prefix + base, prefix + other])).toBeNull();
+        });
+});

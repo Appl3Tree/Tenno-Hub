@@ -237,6 +237,7 @@ function TierBadge({ tier }: { tier: string }) {
 }
 
 function AvailBadge({ avail }: { avail: RelicAvailabilityStatus }) {
+    if (avail === "retired") return <span className="text-[9px] text-red-400 font-semibold shrink-0">RETIRED</span>;
     if (avail === "baro") return <span className="text-[9px] text-amber-300 font-semibold shrink-0">BARO</span>;
     if (avail === "unknown") return <span className="text-[9px] text-slate-400 shrink-0">UNKNOWN</span>;
     if (avail === "prime_resurgence") {
@@ -394,7 +395,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
         const q = search.trim().toLowerCase();
         return allRelics.filter((r) => {
             const avail = availabilityByKey.get(r.key) ?? "vaulted";
-            if (!showVaulted && avail === "vaulted") return false;
+            if (!showVaulted && (avail === "vaulted" || avail === "retired")) return false;
             if (tierFilter !== "all" && r.tier.toLowerCase() !== tierFilter) return false;
             if (!q) return true;
             if (r.displayName.toLowerCase().includes(q)) return true;

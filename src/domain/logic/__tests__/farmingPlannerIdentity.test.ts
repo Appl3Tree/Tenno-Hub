@@ -74,7 +74,7 @@ describe("Rhino Prime exact component blueprint identities", () => {
                     sourceKind: "market",
                     costsDisposition: "known",
                     costs: [{ currencyId: "currency:platinum", amount: 325 }],
-                    chance: { kind: "unknown", reason: expect.any(String) },
+                    chance: { kind: "known", value: 1, semantics: "guaranteed" },
                 }),
             ]));
             const expectedIds = [...PRIME_PARTS.map((part) => part.blueprintId), ticorPlateId, amberStarId, lavosId];

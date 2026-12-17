@@ -1,23 +1,26 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 18173,
-  "routeCount": 46588,
+  "routesWithInheritedGates": 16943,
+  "routeCount": 48830,
   "byAvailability": {
-    "currently-inaccessible": 1,
-    "event-limited": 1787,
-    "permanent": 11976,
-    "retired": 23,
-    "rotational": 397,
-    "unknown": 13952,
-    "vaulted": 18452
+    "currently-inaccessible": 3,
+    "event-limited": 1820,
+    "permanent": 31901,
+    "retired": 29,
+    "rotational": 321,
+    "unknown": 14756
   },
   "byPrerequisites": {
-    "known": 363,
-    "partially-known": 18407,
-    "unknown": 27818
+    "known": 419,
+    "partially-known": 19095,
+    "unknown": 29316
   },
   "bySourceKind": {
+    "alert": {
+      "currently-inaccessible": 1,
+      "rotational": 1
+    },
     "circuit": {
       "rotational": 45,
       "unknown": 11
@@ -26,86 +29,73 @@
       "unknown": 198
     },
     "enemy": {
-      "unknown": 5142
+      "permanent": 933,
+      "unknown": 7767
     },
     "event": {
-      "currently-inaccessible": 1,
-      "event-limited": 146
+      "currently-inaccessible": 2,
+      "event-limited": 143,
+      "retired": 1
     },
     "invasion": {
       "rotational": 75
     },
     "market": {
-      "permanent": 10,
-      "unknown": 582
+      "permanent": 593,
+      "retired": 2,
+      "unknown": 14
     },
     "mission": {
-      "event-limited": 1641,
-      "permanent": 10523,
-      "unknown": 4471
+      "event-limited": 1640,
+      "permanent": 9866,
+      "rotational": 4,
+      "unknown": 3756
     },
     "nightwave": {
-      "retired": 2,
+      "permanent": 6,
+      "retired": 4,
       "rotational": 100,
-      "unknown": 34
+      "unknown": 29
     },
     "other": {
-      "permanent": 23,
-      "retired": 21,
-      "rotational": 12,
-      "unknown": 263
+      "permanent": 264,
+      "retired": 22,
+      "rotational": 47,
+      "unknown": 189
     },
     "quest": {
-      "unknown": 61
+      "unknown": 62
     },
     "relic": {
-      "permanent": 1368,
-      "rotational": 120,
-      "unknown": 432,
-      "vaulted": 18452
+      "permanent": 20144
     },
     "vendor": {
-      "permanent": 52,
-      "rotational": 45,
-      "unknown": 2758
+      "event-limited": 37,
+      "permanent": 95,
+      "rotational": 49,
+      "unknown": 2730
     }
   },
   "unknownSources": [
     {
-      "sourceId": "data:market/platinum",
-      "routes": 400
-    },
-    {
       "sourceId": "data:vendor/syndicate/the-holdfasts",
       "routes": 186
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-40-50-arcana-isolation-vault",
-      "routes": 183
-    },
-    {
-      "sourceId": "data:market/credits",
-      "routes": 182
     },
     {
       "sourceId": "data:vendor/syndicate/conclave",
       "routes": 176
     },
     {
-      "sourceId": "data:bounty/deimos/level-50-60-arcana-isolation-vault",
-      "routes": 172
-    },
-    {
       "sourceId": "data:vendor/syndicate/ostron",
       "routes": 168
     },
     {
-      "sourceId": "data:bounty/deimos/level-30-40-arcana-isolation-vault",
-      "routes": 156
+      "sourceId": "data:vendor/syndicate/cephalon-simaris",
+      "routes": 143
     },
     {
-      "sourceId": "data:vendor/syndicate/cephalon-simaris",
-      "routes": 145
+      "sourceId": "data:bounty/deimos/level-40-50-arcana-isolation-vault",
+      "routes": 139
     },
     {
       "sourceId": "data:vendor/syndicate/steel-meridian",
@@ -120,6 +110,10 @@
       "routes": 134
     },
     {
+      "sourceId": "data:bounty/deimos/level-50-60-arcana-isolation-vault",
+      "routes": 133
+    },
+    {
       "sourceId": "data:vendor/syndicate/cephalon-suda",
       "routes": 133
     },
@@ -132,12 +126,8 @@
       "routes": 124
     },
     {
-      "sourceId": "data:bounty/deimos/level-25-30-cambion-drift-bounty",
-      "routes": 123
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-15-25-cambion-drift-bounty",
-      "routes": 111
+      "sourceId": "data:bounty/deimos/level-30-40-arcana-isolation-vault",
+      "routes": 121
     },
     {
       "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
@@ -149,7 +139,7 @@
     },
     {
       "sourceId": "data:bounty/cetus/level-15-25-plague-star",
-      "routes": 95
+      "routes": 98
     },
     {
       "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
@@ -160,6 +150,10 @@
       "routes": 94
     },
     {
+      "sourceId": "data:bounty/deimos/level-25-30-cambion-drift-bounty",
+      "routes": 93
+    },
+    {
       "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
       "routes": 88
     },
@@ -168,108 +162,120 @@
       "routes": 84
     },
     {
+      "sourceId": "data:bounty/deimos/level-15-25-cambion-drift-bounty",
+      "routes": 78
+    },
+    {
       "sourceId": "data:vendor/cetus/hok",
       "routes": 76
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
-      "routes": 75
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-30-40-cambion-drift-bounty",
-      "routes": 73
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-20-40-orb-vallis-bounty",
-      "routes": 72
     },
     {
       "sourceId": "data:bounty/cetus/level-20-40-cetus-bounty",
       "routes": 69
     },
     {
-      "sourceId": "data:bounty/solaris/level-5-15-orb-vallis-bounty",
+      "sourceId": "data:bounty/cetus/level-30-50-cetus-bounty",
       "routes": 69
     },
     {
-      "sourceId": "data:bounty/cetus/level-30-50-cetus-bounty",
-      "routes": 66
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-10-30-orb-vallis-bounty",
-      "routes": 66
+      "sourceId": "data:bounty/cetus/level-40-60-cetus-bounty",
+      "routes": 65
     },
     {
       "sourceId": "data:conclave/mistral",
       "routes": 62
     },
     {
-      "sourceId": "data:vendor/syndicate/ventkids",
-      "routes": 57
+      "sourceId": "data:key/another-betrayer",
+      "routes": 62
     },
     {
-      "sourceId": "data:bounty/cetus/level-40-60-cetus-bounty",
-      "routes": 56
+      "sourceId": "data:key/family-reunion",
+      "routes": 62
+    },
+    {
+      "sourceId": "data:key/hot-mess",
+      "routes": 62
+    },
+    {
+      "sourceId": "data:key/recover-the-orokin-archive",
+      "routes": 62
+    },
+    {
+      "sourceId": "data:key/sunkiller",
+      "routes": 62
+    },
+    {
+      "sourceId": "data:key/table-for-two",
+      "routes": 62
+    },
+    {
+      "sourceId": "data:key/the-aftermath",
+      "routes": 62
+    },
+    {
+      "sourceId": "data:key/times-up",
+      "routes": 62
+    },
+    {
+      "sourceId": "data:bounty/cetus/level-10-30-cetus-bounty",
+      "routes": 60
+    },
+    {
+      "sourceId": "data:bounty/cetus/level-100-100-cetus-bounty",
+      "routes": 60
+    },
+    {
+      "sourceId": "data:bounty/cetus/level-5-15-cetus-bounty",
+      "routes": 60
+    },
+    {
+      "sourceId": "data:vendor/syndicate/ventkids",
+      "routes": 57
     },
     {
       "sourceId": "data:vendor/syndicate/vox-solaris",
       "routes": 56
     },
     {
-      "sourceId": "data:bounty/solaris/level-100-100-orb-vallis-bounty",
-      "routes": 54
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-40-60-orb-vallis-bounty",
-      "routes": 54
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-30-50-orb-vallis-bounty",
+      "sourceId": "data:bounty/deimos/level-30-40-cambion-drift-bounty",
       "routes": 52
     },
     {
-      "sourceId": "data:node/saturn/annihilation-extra",
-      "routes": 52
-    },
-    {
-      "sourceId": "data:node/saturn/cephalon-capture-extra",
-      "routes": 52
-    },
-    {
-      "sourceId": "data:node/saturn/lunaro-arena-extra",
-      "routes": 52
-    },
-    {
-      "sourceId": "data:node/saturn/team-annihilation-extra",
-      "routes": 52
-    },
-    {
-      "sourceId": "data:node/saturn/variant-annihilation-extra",
-      "routes": 52
-    },
-    {
-      "sourceId": "data:node/saturn/variant-cephalon-capture-extra",
-      "routes": 52
-    },
-    {
-      "sourceId": "data:node/saturn/variant-team-annihilation-extra",
-      "routes": 52
-    },
-    {
-      "sourceId": "data:bounty/cetus/level-100-100-cetus-bounty",
+      "sourceId": "data:bounty/solaris/level-10-30-orb-vallis-bounty",
       "routes": 51
     },
     {
-      "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+      "sourceId": "data:bounty/solaris/level-20-40-orb-vallis-bounty",
       "routes": 51
     },
     {
-      "sourceId": "data:bounty/cetus/level-10-30-cetus-bounty",
-      "routes": 48
+      "sourceId": "data:bounty/solaris/level-5-15-orb-vallis-bounty",
+      "routes": 51
     },
     {
       "sourceId": "data:vendor/syndicate/necraloid",
       "routes": 46
+    },
+    {
+      "sourceId": "data:vendor/syndicate/the-quills",
+      "routes": 44
+    },
+    {
+      "sourceId": "data:conclave/typhoon",
+      "routes": 43
+    },
+    {
+      "sourceId": "data:vendor/fortuna/nightcap",
+      "routes": 43
+    },
+    {
+      "sourceId": "data:vendor/sanctum/loid",
+      "routes": 43
+    },
+    {
+      "sourceId": "data:bounty/solaris/level-100-100-orb-vallis-bounty",
+      "routes": 42
     }
   ]
 }

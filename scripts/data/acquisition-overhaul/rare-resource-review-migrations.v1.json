@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/NeuralSensor|data:market/platinum",
+      "from": "a3da9c33d27219f0ca4fc7a8fb68dc434c9c000220c5e7e288f45b06badc8702",
+      "to": "f7b526552a8618a4847d0d37272b7bdaf9d28b4fcec06a6fedacc24b1ac82794",
+      "reason": "Per-resource Market evidence and explicit absence of a special purchase gate."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Components/NeuralSensorResourceBlueprint|data:market/platinum",
+      "from": "1610ee1d7e5cea6273b17cce95d8a5cbd1ead25d5c5779a546083f865d535004",
+      "to": "ce6020434afb526d430f9f20cc6914b1620a6396a77ee5fc8a94d72105e28278",
+      "reason": "Per-resource Market evidence and explicit absence of a special purchase gate."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:market/platinum",
+      "from": "10a49ed44c6ac32dbef68b86f1d9a8d33d17b2ec6c8fc3d0db10568d04af446c",
+      "to": "48ff8b5f04b8bc92fccbd41c315cf54e639fcb57c8f8fd408ac966fade3b4db2",
+      "reason": "Per-resource Market evidence and explicit absence of a special purchase gate."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Components/NeurodeResourceBlueprint|data:market/platinum",
+      "from": "49d73bdab09e60848682bc64fe5f6a1be4134f2cf6d548e05d07615a1178daaf",
+      "to": "0a3fd292f6c51934370fd54379ccb4dac600a6844723af4cf39b9bf2ca4d5d09",
+      "reason": "Per-resource Market evidence and explicit absence of a special purchase gate."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:market/platinum",
+      "from": "6da48f0addafdb70a5289b374c4f604d0adba94cd4f1739f90d170c256f2c127",
+      "to": "d719612e07dab6a5f67e15e2ca1cf7789ec253c7c617001b3942128a8117a196",
+      "reason": "Per-resource Market evidence and explicit absence of a special purchase gate."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Components/OrokinCellResourceBlueprint|data:market/platinum",
+      "from": "6a2982305f64166ff20a6ffbb9276f2711495aaec7c56aeccb132b7310a0902d",
+      "to": "11c31a4e7b4cf8bca91f70a692410d0a65deba8a70abbd8957889ac6be9e09c5",
+      "reason": "Per-resource Market evidence and explicit absence of a special purchase gate."
+    }
+  ]
+}

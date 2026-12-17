@@ -11,6 +11,7 @@ const route = (sourceId: string): RequirementAcquisitionOption => ({
     sourceId,
     label: sourceId,
     state: "available",
+    availability: "permanent",
 });
 
 function item(itemId: string, options: Partial<RequirementItemDefinition> = {}): RequirementItemDefinition {
@@ -78,6 +79,7 @@ describe("shared global requirement allocation", () => {
             sourceId: "node:locked",
             label: "Locked mission",
             state: "progression-locked",
+            availability: "permanent",
             missingPrereqs: ["quest:required"],
         };
         const input: SharedRequirementInput = {

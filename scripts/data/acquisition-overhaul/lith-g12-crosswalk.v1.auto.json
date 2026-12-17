@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "ca3f17357326cac4ab3e8f6649cededf3d77b43e363f84bb120f6b9f2389722d",
+  "marketId": "66c6098866bbb2aedca6959b",
+  "entries": [
+    {
+      "originalId": "local-route:0898ac0718194afb81b40e5a",
+      "originalSourceId": "data:alecaframe-relic-05e519cd4f40bd2d5497",
+      "fingerprint": "6cc54cf14d3f2542fc994ab7c067cb49af21e134412a6f0c100aaeaa7801fd8c",
+      "canonicalId": "route:63ac16599afda49e439efba1",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeESilver"
+    },
+    {
+      "originalId": "local-route:090b9a50dc78589e7db34097",
+      "originalSourceId": "data:alecaframe-relic-438214d413a108f069a7",
+      "fingerprint": "ff9804886c34d1861ff1faa3140f459f5310dc31d3f55434f86551cabb781973",
+      "canonicalId": "route:e331020d7aa5473758dd143f",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEPlatinum"
+    },
+    {
+      "originalId": "local-route:0b701b0bdadc6dbb61560593",
+      "originalSourceId": "data:alecaframe-relic-438214d413a108f069a7",
+      "fingerprint": "70349db20acf464cbbf4f78631bafd122b85f35726a62b1ae30e12b732bd9809",
+      "canonicalId": "route:453d36ee7cd145010f58aefc",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEPlatinum"
+    },
+    {
+      "originalId": "local-route:1f2523db8037c84b272d512b",
+      "originalSourceId": "data:alecaframe-relic-05e519cd4f40bd2d5497",
+      "fingerprint": "6454718c301206a8cba4835e668e8e1eba2e3a71c1a91b9df1cc64c9820f2c13",
+      "canonicalId": "route:9f2c2a1e2f5e01f844520703",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeESilver"
+    },
+    {
+      "originalId": "local-route:1f70faae9863a518e210beaa",
+      "originalSourceId": "data:alecaframe-relic-dd5d8e7d5886108c8b5d",
+      "fingerprint": "b597f49e1b7d300a0945c3c2ef5b61707551baf45f7e86c0268238354e169cd0",
+      "canonicalId": "route:79aaa2ad02d4ce48e5743558",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEBronze"
+    },
+    {
+      "originalId": "local-route:227ad39c1dd480caf0d94b50",
+      "originalSourceId": "data:alecaframe-relic-3947fe5bdb1e025fdf59",
+      "fingerprint": "500304c69293d205591f448d4310b8031a005bb0e3abf67ecbf1edf4b9f08b9d",
+      "canonicalId": "route:4d6a50478bd7a6b76048e641",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDGold"
+    },
+    {
+      "originalId": "local-route:2305b70c32d523f8bd648f78",
+      "originalSourceId": "data:alecaframe-relic-691527bd8e28fcf42973",
+      "fingerprint": "c0ef50a7c6e807cbdf71855e1dcbf0ecaae7e27a6da6a8bbf10ee4fd1531e899",
+      "canonicalId": "route:a2813faf8236e51e1488cf6e",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDBronze"
+    },
+    {
+      "originalId": "local-route:23d9077007b350820c2f6f87",
+      "originalSourceId": "data:alecaframe-relic-691527bd8e28fcf42973",
+      "fingerprint": "09517776cc5e6660ea212f1a3feed28d74312e2131655d9078eccab188b5fcac",
+      "canonicalId": "route:bb0ee3019346310eb16b0a16",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDBronze"
+    },
+    {
+      "originalId": "local-route:262121dcde3ab63222c29d25",
+      "originalSourceId": "data:alecaframe-relic-a9b40d244b3abb994eb7",
+      "fingerprint": "f6a06a6e391e285d3198dc626db058708a89043a30da022544297290abe46a8b",
+      "canonicalId": "route:489d25093e8e6dc30f6ebb01",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDSilver"
+    },
+    {
+      "originalId": "local-route:2696cd0a394637a94f2d2839",
+      "originalSourceId": "data:alecaframe-relic-691527bd8e28fcf42973",
+      "fingerprint": "c423f6e74a494ed5b03948428431a3ce4f310d7707b03f6052cd78abe810d64c",
+      "canonicalId": "route:5a06c10a3cb468476b44db56",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDBronze"
+    },
+    {
+      "originalId": "local-route:38b2d84a6942365fc1c10bf0",
+      "originalSourceId": "data:alecaframe-relic-16c8f0e9fdfacc3bd411",
+      "fingerprint": "cb402ee6f8663eddeb8db5f290879cb5624e5429910711c069a730652c13aaf7",
+      "canonicalId": "route:e331020d7aa5473758dd143f",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDPlatinum"
+    },
+    {
+      "originalId": "local-route:4443802c8c956059c2f4d900",
+      "originalSourceId": "data:alecaframe-relic-5628ffda51866aac3e31",
+      "fingerprint": "f0a1a0a4c4718170b720d912d7393cee3c3664c1ddb61b82a5e1909912466122",
+      "canonicalId": "route:5d7cba7c6a51bf6666bab3e7",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEGold"
+    },
+    {
+      "originalId": "local-route:49933eb390d064757efe2b51",
+      "originalSourceId": "data:alecaframe-relic-691527bd8e28fcf42973",
+      "fingerprint": "8ca52004ecc3355bcd2c6a5e7134f1e55c641db16375e6cf066ac3229b1be3f8",
+      "canonicalId": "route:79aaa2ad02d4ce48e5743558",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDBronze"
+    },
+    {
+      "originalId": "local-route:4aefcfbdd6280158f2f4a3fe",
+      "originalSourceId": "data:alecaframe-relic-3947fe5bdb1e025fdf59",
+      "fingerprint": "3cdad5c6b54d0babf63dc291c69b42c58b003fd75338c9dc8bcfa242bbbdf333",
+      "canonicalId": "route:18e1dcce5ea1b0a1a0652bbe",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDGold"
+    },
+    {
+      "originalId": "local-route:4b7beac285310382599c9c3a",
+      "originalSourceId": "data:alecaframe-relic-3947fe5bdb1e025fdf59",
+      "fingerprint": "fdecd1700105fe94f3afaa94b5ba321370cb73457f6243900f811f15ecdb07c4",
+      "canonicalId": "route:03b22afe23319e0774c710c1",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDGold"
+    },
+    {
+      "originalId": "local-route:4ba5451048cde2f13374d671",
+      "originalSourceId": "data:alecaframe-relic-dd5d8e7d5886108c8b5d",
+      "fingerprint": "03905b1208bcdee24cdc3b0c0315e0b4f6faa59c7c61138742fbf17418fb17a9",
+      "canonicalId": "route:5a06c10a3cb468476b44db56",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEBronze"
+    },
+    {
+      "originalId": "local-route:4bd43a291c6e2087696971a6",
+      "originalSourceId": "data:alecaframe-relic-16c8f0e9fdfacc3bd411",
+      "fingerprint": "46912659a9c55ef6d9067763f630cb7719626af9dd27c9d631cbd3270594efc5",
+      "canonicalId": "route:7d8db51be64c389edb5418cb",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDPlatinum"
+    },
+    {
+      "originalId": "local-route:50ea9d00e6d0e8f2443ea77f",
+      "originalSourceId": "data:alecaframe-relic-691527bd8e28fcf42973",
+      "fingerprint": "b8ef3f1e64944c95b6561908a02e5bcd64c9d703ae95dfc1c2a75610d3b480b5",
+      "canonicalId": "route:c55e2cbbccd9ffd11e770836",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDBronze"
+    },
+    {
+      "originalId": "local-route:60e8a4d0631d93b7c4d14282",
+      "originalSourceId": "data:alecaframe-relic-3947fe5bdb1e025fdf59",
+      "fingerprint": "b61a47fcac0ae4e2a6e5bf77801f995772632d5d9bd439e5f55477a3c504ccef",
+      "canonicalId": "route:092508a4fbeee3cdb45d92a8",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDGold"
+    },
+    {
+      "originalId": "local-route:66518d8684d49e398961267d",
+      "originalSourceId": "data:alecaframe-relic-16c8f0e9fdfacc3bd411",
+      "fingerprint": "eb614e35e89784c5e2377ed02601e111bc4aa7c6d64adc5d51930435be7b6f8d",
+      "canonicalId": "route:453d36ee7cd145010f58aefc",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDPlatinum"
+    },
+    {
+      "originalId": "local-route:6a5c608e73c4c47c4adad7d0",
+      "originalSourceId": "data:alecaframe-relic-438214d413a108f069a7",
+      "fingerprint": "4b9f6dcede8e850c91d1e50c22e5d7315847683e2ad2d6814b3481678c552eb8",
+      "canonicalId": "route:f530efc9283f6322f2660165",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEPlatinum"
+    },
+    {
+      "originalId": "local-route:6f1bd183c819dc2a3b8c781f",
+      "originalSourceId": "data:alecaframe-relic-438214d413a108f069a7",
+      "fingerprint": "419ed349f1b5872123c1c0bdaf250e22199db1d1397ee14f2258d3fdcb1e62de",
+      "canonicalId": "route:05ee87ac5659e1ad5196bd79",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEPlatinum"
+    },
+    {
+      "originalId": "local-route:78652e43f9e180ca6e60a105",
+      "originalSourceId": "data:alecaframe-relic-dd5d8e7d5886108c8b5d",
+      "fingerprint": "1c704f1a998d52a09dc52ae9d7393404202a85f31e66cf367afc170b002c352c",
+      "canonicalId": "route:a2813faf8236e51e1488cf6e",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEBronze"
+    },
+    {
+      "originalId": "local-route:8170b905d8e2c65766041bb8",
+      "originalSourceId": "data:alecaframe-relic-a9b40d244b3abb994eb7",
+      "fingerprint": "d20ea3d59e8971126321237436cb1f23813a76eb280cf97e99e656f3d2e216cf",
+      "canonicalId": "route:bcf46ab3b1e24d1e87fa6de2",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDSilver"
+    },
+    {
+      "originalId": "local-route:86aa99d980799449f8be1007",
+      "originalSourceId": "data:alecaframe-relic-691527bd8e28fcf42973",
+      "fingerprint": "a6dae181802e99d057f307f22d7bb7390bd08ae99419fed537122cb56db91287",
+      "canonicalId": "route:4ffcdefc37964a816bf6b4b3",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDBronze"
+    },
+    {
+      "originalId": "local-route:8dbfe69150629f3d4d71f817",
+      "originalSourceId": "data:alecaframe-relic-5628ffda51866aac3e31",
+      "fingerprint": "805ff43bef34534eb6563208a519fc3f675e78b4bb1b0da440a2f34cdcd938dd",
+      "canonicalId": "route:18e1dcce5ea1b0a1a0652bbe",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEGold"
+    },
+    {
+      "originalId": "local-route:93cd2e4bf2e77e73d5cf545f",
+      "originalSourceId": "data:alecaframe-relic-5628ffda51866aac3e31",
+      "fingerprint": "dadca4e138159352153db8b6f153472374561a6eba5df23d3900650b7efd2e65",
+      "canonicalId": "route:092508a4fbeee3cdb45d92a8",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEGold"
+    },
+    {
+      "originalId": "local-route:9957d4cde7976c098b52b703",
+      "originalSourceId": "data:alecaframe-relic-dd5d8e7d5886108c8b5d",
+      "fingerprint": "59dbccfbd969d031bd2dcc442009f78fcce4b1dc2f3441c70febd604c72e2274",
+      "canonicalId": "route:4ffcdefc37964a816bf6b4b3",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEBronze"
+    },
+    {
+      "originalId": "local-route:a3d61fa406931dfc189012be",
+      "originalSourceId": "data:alecaframe-relic-16c8f0e9fdfacc3bd411",
+      "fingerprint": "909c7bd125ed782f5045d3be3b22ed65be0f18878e1ec6abc7113b98983fb3cf",
+      "canonicalId": "route:05ee87ac5659e1ad5196bd79",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDPlatinum"
+    },
+    {
+      "originalId": "local-route:ae6ef7888f16c0c743c5e319",
+      "originalSourceId": "data:alecaframe-relic-a9b40d244b3abb994eb7",
+      "fingerprint": "9c3fc492b7b8e4a5d285587008f57cc65b67ce52e6ea9f5dd703823ca69300fb",
+      "canonicalId": "route:63ac16599afda49e439efba1",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDSilver"
+    },
+    {
+      "originalId": "local-route:b36bd1f2bbd1506cfbeb2ae7",
+      "originalSourceId": "data:alecaframe-relic-a9b40d244b3abb994eb7",
+      "fingerprint": "59711690d8fde4910c85299dc803a175069ae97b7b64425ce8d1d565087b6bb7",
+      "canonicalId": "route:565b13517d0ebeeedf8ce8c6",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDSilver"
+    },
+    {
+      "originalId": "local-route:b57089c33d57c00b3c7c7a50",
+      "originalSourceId": "data:alecaframe-relic-5628ffda51866aac3e31",
+      "fingerprint": "884d604da49633e1a22971e14e5acb96ad380360c666c62d085a24920f311aae",
+      "canonicalId": "route:4d6a50478bd7a6b76048e641",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEGold"
+    },
+    {
+      "originalId": "local-route:b5d53c1f42ff02c3108167be",
+      "originalSourceId": "data:alecaframe-relic-438214d413a108f069a7",
+      "fingerprint": "e197f4c60197e3987394431b317b72f6436621324aefc0a36b9e4cbb692a83c3",
+      "canonicalId": "route:b2f4163b7170734ceecb55b6",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEPlatinum"
+    },
+    {
+      "originalId": "local-route:b6ac654e29661755e4a2739b",
+      "originalSourceId": "data:alecaframe-relic-a9b40d244b3abb994eb7",
+      "fingerprint": "629c134e0eff61610202ffc1ad3aa3f48cf3b127e678b3d6278b5060cd3717cc",
+      "canonicalId": "route:9f2c2a1e2f5e01f844520703",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDSilver"
+    },
+    {
+      "originalId": "local-route:b76a1cef801df598c6e86311",
+      "originalSourceId": "data:alecaframe-relic-dd5d8e7d5886108c8b5d",
+      "fingerprint": "1e34243a77fc521bc4e64f2e873bd206ed25b67b277fbeb717274e342698b7f1",
+      "canonicalId": "route:bb0ee3019346310eb16b0a16",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEBronze"
+    },
+    {
+      "originalId": "local-route:b89c42a6dc6c0bb2100a0649",
+      "originalSourceId": "data:alecaframe-relic-a9b40d244b3abb994eb7",
+      "fingerprint": "9a95174e8f951409ac6cb6bbe21a7709b4c8d012f74799d3bb677581298b4cd8",
+      "canonicalId": "route:a9bd3b98d02658280aa2352d",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDSilver"
+    },
+    {
+      "originalId": "local-route:b9b8a157bbf04811d6bd393d",
+      "originalSourceId": "data:alecaframe-relic-438214d413a108f069a7",
+      "fingerprint": "025c874cac059675870767ca242f2658ebfc19591556e6005d221ccc11db65d1",
+      "canonicalId": "route:7d8db51be64c389edb5418cb",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEPlatinum"
+    },
+    {
+      "originalId": "local-route:c65357615417be9686d34d60",
+      "originalSourceId": "data:alecaframe-relic-dd5d8e7d5886108c8b5d",
+      "fingerprint": "265ad32815c798b03b88206e6b4a1b07e7af89b228c4f21e6d7529a89bc39055",
+      "canonicalId": "route:c55e2cbbccd9ffd11e770836",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEBronze"
+    },
+    {
+      "originalId": "local-route:cf73bb4f4b72640c5bd6e785",
+      "originalSourceId": "data:alecaframe-relic-3947fe5bdb1e025fdf59",
+      "fingerprint": "526248dc6dd9fab6f8c5b059fe18a8172f27da23e189c23042528bf2f520c6f2",
+      "canonicalId": "route:5d7cba7c6a51bf6666bab3e7",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDGold"
+    },
+    {
+      "originalId": "local-route:cf8d640e31f7c02706c6902d",
+      "originalSourceId": "data:alecaframe-relic-3947fe5bdb1e025fdf59",
+      "fingerprint": "324265f4754671391216859d55d867d5e5c7ac80cc805037872d6d504655d2a9",
+      "canonicalId": "route:d0711886cefe89c58135df90",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDGold"
+    },
+    {
+      "originalId": "local-route:d002cd8ec97bd3fd87bbfd23",
+      "originalSourceId": "data:alecaframe-relic-05e519cd4f40bd2d5497",
+      "fingerprint": "54ea11e26f1e762541058db7f49be508b556aaedd603247b6c67cb948877cf8a",
+      "canonicalId": "route:a9bd3b98d02658280aa2352d",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeESilver"
+    },
+    {
+      "originalId": "local-route:dab14bc4e45e5d5759c3a9d7",
+      "originalSourceId": "data:alecaframe-relic-5628ffda51866aac3e31",
+      "fingerprint": "320f0cec45c07378616e82e9195d2c9fb9ea4c86e7578a4e1da2e1934b159883",
+      "canonicalId": "route:03b22afe23319e0774c710c1",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEGold"
+    },
+    {
+      "originalId": "local-route:dc89ecbf7787c3d25b9d4037",
+      "originalSourceId": "data:alecaframe-relic-5628ffda51866aac3e31",
+      "fingerprint": "26c6209a0f3d02be37cb013a92e8cc3c890664adf3abaf6f7cc49be98a718587",
+      "canonicalId": "route:d0711886cefe89c58135df90",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEGold"
+    },
+    {
+      "originalId": "local-route:de596767d8e4f342add86d72",
+      "originalSourceId": "data:alecaframe-relic-16c8f0e9fdfacc3bd411",
+      "fingerprint": "9743d808bc324afcfe58f3ceb82ab5d940838352866f31ccd6038e486f3500c0",
+      "canonicalId": "route:b2f4163b7170734ceecb55b6",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDPlatinum"
+    },
+    {
+      "originalId": "local-route:ebe2f3d8adfe13108685f2a5",
+      "originalSourceId": "data:alecaframe-relic-05e519cd4f40bd2d5497",
+      "fingerprint": "d6d6fa2aa4777a10888342584eee5af8d6593de7fd7178ef1629fcbf92cae90c",
+      "canonicalId": "route:489d25093e8e6dc30f6ebb01",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeESilver"
+    },
+    {
+      "originalId": "local-route:f2c442dbc94c8847c1c3a1dc",
+      "originalSourceId": "data:alecaframe-relic-16c8f0e9fdfacc3bd411",
+      "fingerprint": "71411bf64ac0aa4ffc5a9d86afc9773e292d31aa829cfad856945898fbcbe4fa",
+      "canonicalId": "route:f530efc9283f6322f2660165",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDPlatinum"
+    },
+    {
+      "originalId": "local-route:f72c0ae92caae0eb566c1ada",
+      "originalSourceId": "data:alecaframe-relic-05e519cd4f40bd2d5497",
+      "fingerprint": "29ef2c7489de0c1675f3c37080dbc103c57937051086e16aacfd85b8aad62f34",
+      "canonicalId": "route:565b13517d0ebeeedf8ce8c6",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeESilver"
+    },
+    {
+      "originalId": "local-route:fed50d8572f36d71e4450012",
+      "originalSourceId": "data:alecaframe-relic-05e519cd4f40bd2d5497",
+      "fingerprint": "9c2bfe4d4bc09bd8590e8c2a39a72b0e04658ee4d526cfdeeb63c47bc93340ea",
+      "canonicalId": "route:bcf46ab3b1e24d1e87fa6de2",
+      "definitionPath": "/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeESilver"
+    }
+  ]
+}

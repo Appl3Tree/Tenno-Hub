@@ -61,6 +61,9 @@ export const OPERATIONAL_SUPPLY_VENDOR_ENTRY: SyndicateVendorEntry = {
         { name: "Hemocyte Floof", rankRequired: 0, costs: [{ kind: "standing", amount: 1_000 }, { kind: "credits", amount: 3_500 }], notes: "Floof" },
 
         // Rank 1: Collaborator
+        { name: "Ostron Community Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 500 }, { kind: "credits", amount: 1000 }] },
+        { name: "Rift Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 500 }, { kind: "credits", amount: 1000 }] },
+        { name: "Teralyst Prominence Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 500 }, { kind: "credits", amount: 1000 }] },
         { name: "Eidolon Phylaxis (x5) Blueprint", rankRequired: 1, costs: [{ kind: "standing", amount: 2_000 }, { kind: "credits", amount: 4_000 }], notes: "Blueprint" },
         { name: "Snipetron Blueprint", rankRequired: 1, costs: [{ kind: "standing", amount: 3_000 }, { kind: "credits", amount: 5_000 }], notes: "Blueprint" },
         { name: "Ether Daggers Blueprint", rankRequired: 1, costs: [{ kind: "standing", amount: 3_000 }, { kind: "credits", amount: 5_000 }], notes: "Blueprint" },
@@ -72,6 +75,7 @@ export const OPERATIONAL_SUPPLY_VENDOR_ENTRY: SyndicateVendorEntry = {
         { name: "Aspirus Emergent Ephemera", rankRequired: 2, costs: [{ kind: "standing", amount: 4_000 }, { kind: "credits", amount: 8_000 }], notes: "Ephemera" },
 
         // Rank 3: Champion
+        { name: "Two-Handed Nikana Maligna Skin", rankRequired: 3, costs: [{ kind: "standing", amount: 3000 }, { kind: "credits", amount: 5000 }] },
         { name: "Ghoulsaw Blueprint", rankRequired: 3, costs: [{ kind: "standing", amount: 4_000 }, { kind: "credits", amount: 1_500 }], notes: "Blueprint" },
         { name: "Ghoulsaw Blade Blueprint", rankRequired: 3, costs: [{ kind: "standing", amount: 4_000 }, { kind: "credits", amount: 3_500 }], notes: "Blueprint" },
         { name: "Ghoulsaw Chassis Blueprint", rankRequired: 3, costs: [{ kind: "standing", amount: 4_000 }, { kind: "credits", amount: 3_500 }], notes: "Blueprint" },

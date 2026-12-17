@@ -5,6 +5,7 @@
 // so both components see the same data without double-fetching.
 
 import worldStateNodeNames from "../data/_generated/world-state-node-names.auto.json";
+import { WORLD_STATE_MAX_AGE_MS } from "./worldStateFreshness";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -123,6 +124,7 @@ export type VaultTraderItem = {
 };
 
 export type VaultTrader = {
+    observedAt?: string;
     active: boolean;
     character: string;
     location: string;
@@ -321,7 +323,7 @@ function normalizeWorldStateLabel(label: string): string {
 }
 
 const OFFICIAL_WORLD_STATE_API = "https://api.warframe.com/cdn/worldState.php";
-const WORLD_STATE_MAX_AGE_MS = 15 * 60 * 1000;
+// Shared with timed acquisition offers in worldStateFreshness.
 const WORLD_STATE_CLOCK_SKEW_MS = 60 * 1000;
 const OFFICIAL_ALERT_MAX_AGE_MS = 15 * 60 * 1000;
 const OFFICIAL_ALERT_CLOCK_SKEW_MS = 60 * 1000;
@@ -1175,6 +1177,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                 voidTraders: normalizedVoidTraders,
                 vaultTrader: j.vaultTrader
                     ? {
+                        observedAt: apiTimestamp,
                         active:     activeInWindow(j.vaultTrader, fetchedAt),
                         character:  j.vaultTrader.character  ?? "",
                         location:   j.vaultTrader.location   ?? "",

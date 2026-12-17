@@ -1,0 +1,49 @@
+import { z } from "zod";
+import { AcquisitionChanceSchema, AcquisitionContextSchema, SourceEvidenceSchema } from "./normalizedFarmingData";
+
+export const RewardCurrencyIdSchema = z.enum(["currency:credits", "currency:endo"]);
+export const CurrencyRewardSchema = z.object({
+    id: z.string().min(1),
+    currencyId: RewardCurrencyIdSchema,
+    sourceId: z.string().min(1),
+    sourceKind: z.enum(["mission", "enemy", "other"]),
+    context: AcquisitionContextSchema,
+    unitsPerBundle: z.number().int().positive(),
+    bundleCount: z.number().int().positive(),
+    matchingSlot: z.number().int().positive().optional(),
+    indexWager: z.object({
+        risk: z.enum(["Low", "Medium", "High"]),
+        entryCredits: z.number().int().positive(),
+        payment: z.literal("once-per-match"),
+        pointTarget: z.number().int().positive(),
+    }).strict().optional(),
+    sourceLabel: z.string().min(1),
+    chance: AcquisitionChanceSchema,
+    availability: z.literal("unknown"),
+    evidence: z.array(SourceEvidenceSchema).min(1),
+}).strict();
+export type CurrencyReward = z.infer<typeof CurrencyRewardSchema>;
+
+export const CURRENCY_REWARD_BUCKET_COUNT = 32;
+export function currencyRewardBucket(sourceId: string): number {
+    let hash = 2166136261;
+    for (let i = 0; i < sourceId.length; i++) hash = Math.imul(hash ^ sourceId.charCodeAt(i), 16777619);
+    return (hash >>> 0) % CURRENCY_REWARD_BUCKET_COUNT;
+}
+export function currencyRewardBucketPath(bucket: number): string {
+    if (!Number.isInteger(bucket) || bucket < 0 || bucket >= CURRENCY_REWARD_BUCKET_COUNT) throw new Error("Invalid currency reward bucket.");
+    return `data/currency-rewards/v1/${String(bucket).padStart(2, "0")}.json.gz`;
+}
+/** Star Chart node IDs preserve the mission path used by the official table. */
+export function currencySourceForStarChartNode(nodeId: string | null): string | null {
+    if (!nodeId?.startsWith("node:mr/")) return null;
+    return "data:node/" + nodeId.slice("node:mr/".length).replace(/^eris\//, "eris-mortem/");
+}
+
+/** Preserve the local name for Credits in Tau while keeping one currency balance. */
+export function currencyRewardDisplayName(reward: Pick<CurrencyReward, "currencyId" | "sourceLabel">): string {
+    if (reward.currencyId === "currency:endo") return "Endo";
+    if (/\bBits Cache$/i.test(reward.sourceLabel)) return "Bits";
+    if (/\bHöllars Cache$/i.test(reward.sourceLabel)) return "Höllars";
+    return "Credits";
+}

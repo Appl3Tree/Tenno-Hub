@@ -45,6 +45,7 @@ export interface CatalogRecordBase {
     displayName: string;
     isDisplayable: boolean;
     isInventoryItem?: boolean;
+    displayAliasOf?: CatalogId;
     categories: string[];
     raw: unknown;
 }
@@ -107,7 +108,7 @@ export function rebuildFullCatalogFromRecords(input: Record<string, unknown>): F
             || typeof record.isDisplayable !== "boolean"
             || !Array.isArray(record.categories)
             || !record.categories.every((category) => typeof category === "string")
-            || record.isDisplayable !== (record.displayName !== record.path)
+            || record.isDisplayable !== (record.displayName !== record.path && !record.displayAliasOf)
             || (record.source === "items" && typeof record.isInventoryItem !== "boolean")) {
             throw new Error(`Maintainer catalog override ${key} has an invalid catalog record shape.`);
         }
@@ -119,7 +120,13 @@ export function rebuildFullCatalogFromRecords(input: Record<string, unknown>): F
         idsBySource[source].push(id);
         if (record.isDisplayable) displayableIdsBySource[source].push(id);
         else missingNameBySource[source] += 1;
-        if (displayName.trim()) pushIndex(nameIndex, normalizeName(displayName), id);
+        if (record.displayAliasOf) {
+            const target = recordsById[record.displayAliasOf];
+            if (!target || target.id === id || target.displayAliasOf || !target.isDisplayable
+                || target.displayName !== displayName || record.isDisplayable)
+                throw new Error("Invalid catalog display alias: " + id);
+        }
+        if (displayName.trim() && !record.displayAliasOf) pushIndex(nameIndex, normalizeName(displayName), id);
         for (const category of categories) {
             if (typeof category === "string" && category.trim()) pushIndex(categoryIndex, category, id);
         }
@@ -763,7 +770,7 @@ export function buildFullCatalog(includeApproved = true): FullCatalog {
     return rebuildFullCatalogFromRecords(recordsById);
 }
 
-function applyGeneratedItemOverrides(base: FullCatalog, rawOverrides: unknown): FullCatalog {
+export function applyGeneratedItemOverrides(base: FullCatalog, rawOverrides: unknown): FullCatalog {
     if (!rawOverrides || typeof rawOverrides !== "object" || Array.isArray(rawOverrides)) {
         throw new Error("Generated Farming Planner item overrides must be an object.");
     }

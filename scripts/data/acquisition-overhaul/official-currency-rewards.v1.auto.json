@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "coveredRows": 2656,
+  "withheldRows": 7,
+  "rewards": 2609,
+  "withheldDetails": [
+    {
+      "rowIndex": 31399,
+      "reason": "conflicting-official-rows",
+      "row": {
+        "section": "Dynamic Location Rewards",
+        "sourceId": "data:transient/hallowed-flame-mission-caches",
+        "label": "600 Endo",
+        "chance": 0.1518,
+        "rotation": "C"
+      }
+    },
+    {
+      "rowIndex": 31400,
+      "reason": "conflicting-official-rows",
+      "row": {
+        "section": "Dynamic Location Rewards",
+        "sourceId": "data:transient/hallowed-flame-mission-caches",
+        "label": "600 Endo",
+        "chance": 0.1518,
+        "rotation": "C"
+      }
+    },
+    {
+      "rowIndex": 31401,
+      "reason": "conflicting-official-rows",
+      "row": {
+        "section": "Dynamic Location Rewards",
+        "sourceId": "data:transient/hallowed-flame-mission-caches",
+        "label": "600 Endo",
+        "chance": 0.0553,
+        "rotation": "C"
+      }
+    },
+    {
+      "rowIndex": 36527,
+      "reason": "conflicting-official-rows",
+      "row": {
+        "section": "Mod Drops by Source",
+        "sourceId": "data:enemymod/cannon-battery",
+        "label": "15 Endo",
+        "chance": 0.2581,
+        "trigger": 0.03,
+        "tableFingerprint": "1162c15dc66fbadff888773e712d7ae13a8edba319eaa538cfe036db91b6f8ef",
+        "sourceTableId": "08427b93b6e5ca7cab596a1ebbb5270b"
+      }
+    },
+    {
+      "rowIndex": 36529,
+      "reason": "conflicting-official-rows",
+      "row": {
+        "section": "Mod Drops by Source",
+        "sourceId": "data:enemymod/cannon-battery",
+        "label": "50 Endo",
+        "chance": 0.1128,
+        "trigger": 0.03,
+        "tableFingerprint": "1162c15dc66fbadff888773e712d7ae13a8edba319eaa538cfe036db91b6f8ef",
+        "sourceTableId": "08427b93b6e5ca7cab596a1ebbb5270b"
+      }
+    },
+    {
+      "rowIndex": 37419,
+      "reason": "conflicting-official-rows",
+      "row": {
+        "section": "Mod Drops by Source",
+        "sourceId": "data:enemymod/cannon-battery",
+        "label": "15 Endo",
+        "chance": 0.7587999999999999,
+        "trigger": 0.03,
+        "tableFingerprint": "347f487e7ff481f9d1553c362af56e123bfed996a110985b7624ff8283692769",
+        "sourceTableId": "08427b93b6e5ca7cab596a1ebbb5270b"
+      }
+    },
+    {
+      "rowIndex": 37422,
+      "reason": "conflicting-official-rows",
+      "row": {
+        "section": "Mod Drops by Source",
+        "sourceId": "data:enemymod/cannon-battery",
+        "label": "50 Endo",
+        "chance": 0.0737,
+        "trigger": 0.03,
+        "tableFingerprint": "347f487e7ff481f9d1553c362af56e123bfed996a110985b7624ff8283692769",
+        "sourceTableId": "08427b93b6e5ca7cab596a1ebbb5270b"
+      }
+    }
+  ]
+}

@@ -1,3 +1,44 @@
+import { refreshOfficialModTables, annotateRefreshedModTables } from "../lib/refreshOfficialModTables";
+import { reconcileLaboratoryResources } from "../lib/laboratoryResourceRoutes";
+import { reconcileConclaveVariantResourceSlots, reconcileUnsupportedConclaveResources, type UnsupportedConclaveResource } from "../lib/conclaveResourceRewards";
+import { reconcileBountySummaries, type BountySummaryCrosswalk } from "../lib/reconcileBountySummaries";
+import { reconcileResearchDante } from "../lib/reconcileResearchDante";
+import { reconcileOmniFormaSources } from "../lib/reconcileOmniFormaSources";
+import { addOmniFormaBundle } from "../lib/omniFormaMarket";
+import { buildSentinelMarketAliases, reconcileWikiMarketEvidence } from "../lib/reconcileWikiMarketEvidence";
+import { reconcilePlatinumMarket } from "../lib/reconcilePlatinumMarket";
+import { reconcileMarketBlueprints } from "../lib/reconcileMarketBlueprints";
+import { buildFormaProgressionRewards } from "../lib/formaProgressionRewards";
+import { reconcileFormaActivities } from "../lib/reconcileFormaActivities";
+import { reconcileFormaContainers } from "../lib/reconcileFormaContainers";
+import { reconcileOperationalSupply } from "../lib/reconcileOperationalSupply";
+import { reconcileFormaMarket } from "../lib/reconcileFormaMarket";
+import { buildNitainHistoricalSources } from "../lib/nitainHistoricalSources";
+import { reconcileNitainMissionSources } from "../lib/reconcileNitainMissionSources";
+import { reconcileNitainSources } from "../lib/reconcileNitainSources";
+import { buildNitainCredOffering, NITAIN_ID } from "../lib/nitainCredOffering";
+import { reconcileLithG12Views } from "../lib/reconcileLithG12Views";
+import { reconcileMesoD1Forma } from "../lib/reconcileMesoD1Forma";
+import { reconcileLegacyRelicViews } from "../lib/reconcileLegacyRelicViews";
+import { reconcileRelicOpeningFacts } from "../lib/reconcileRelicOpeningFacts";
+import { buildRegionalBossResourceRoutes, reconcileBossDirectCellViews } from "../lib/regionalBossResourceRoutes";
+import { buildNarmerBountyRoutes, reconcileNarmerBountyRoutes } from "../lib/narmerBountyRoutes";
+import { buildConstellationTalentRoutes, reconcileConstellationMissionRoutes } from "../lib/constellationMissionRoutes";
+import { buildRegionalResourceExtractorRoutes } from "../lib/regionalResourceExtractorRoutes";
+import { buildJunctionResourceTaskRoutes } from "../lib/junctionResourceTaskRoutes";
+import { buildCommonResourceExtractorRoutes } from "../lib/commonResourceExtractorRoutes";
+import { buildNanoSporesExtractorRoutes } from "../lib/nanoSporesExtractorRoutes";
+import { consolidateConclaveResourceTables, reconcileConclaveResourceRewards, type ConclaveCrosswalkEntry } from "../lib/conclaveResourceRewards";
+import { buildCatalogAcquisitionAliases, canonicalizeAcquisitionRewards, hasVerifiedFormaStoreAlias } from "../lib/catalogAcquisitionAliases";
+import { reconcileSteelEssence } from "../lib/steelEssenceAcquisition";
+import { reconcileEternaRelic } from "../lib/eternaRelicAcquisition";
+import { reconcileRequiemRelics } from "../lib/requiemRelicAcquisition";
+import { buildOfficialCurrencyRewards } from "../lib/officialCurrencyRewards";
+import { buildLandingCraftRewardIndex, reconcileLandingCraftBlueprints, reconcileLandingCraftContainerRoutes, resolveLandingCraftReward } from "../lib/landingCraftRewardIndex";
+import { currencyRewardBucket, currencyRewardBucketPath, CURRENCY_REWARD_BUCKET_COUNT, type CurrencyReward } from "../../src/domain/items/currencyRewardData";
+import { linkOfficialModTables } from "../lib/officialModTableCrosswalk";
+import { reconcileEnemyResourceCrosswalk } from "../lib/enemyResourceCrosswalk";
+import { buildRareResourceExtractorRoutes } from "../lib/rareResourceExtractorRoutes";
 import { readFile } from "node:fs/promises";
 import { gunzipSync, gzipSync } from "node:zlib";
 import path from "node:path";
@@ -28,8 +69,8 @@ import { buildAlecaFrameRouteDiagnostics } from "../lib/alecaFrameRouteDiagnosti
 import { buildCuratedSyndicateVendorRoutes } from "../lib/curatedSyndicateVendorRoutes";
 import { buildCuratedMarketBlueprintRoutes } from "../lib/curatedMarketBlueprintRoutes";
 import { buildCuratedGrendelRoutes } from "../lib/curatedGrendelRoutes";
-import { buildOfficialRelicAcquisitionRoutes } from "../lib/officialRelicAcquisition";
-import { resolveVerifiedOfficialIdentity } from "../lib/officialRewardIdentityOverrides";
+import { buildOfficialRelicAcquisitionRoutes, reconcileOfficialRelicLocations, officialRelicRowKey, officialRelicRouteKey, removeCircularRelicMissionInputs } from "../lib/officialRelicAcquisition";
+import { buildNamedModIndex, resolveNamedModIdentity, resolveVerifiedOfficialIdentity } from "../lib/officialRewardIdentityOverrides";
 import { buildCetusFishProcessingRoutes, buildFortunaFishProcessingRoutes, buildOpenWorldMiningRoutes } from "../lib/openWorldResourceRoutes";
 import { buildAcquisitionInputIndex } from "../lib/buildAcquisitionInputIndex";
 import { buildPlanetaryResourceRoutes } from "../lib/planetaryResourceRoutes";
@@ -39,10 +80,18 @@ import { buildSpecialWarframeRoutes } from "../lib/specialWarframeRoutes";
 import { buildHighImpactResourceRoutes } from "../lib/highImpactResourceRoutes";
 import { sha256SourceText } from "../lib/sourceTextHash";
 import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
+import { buildCatulastAyaRoutes } from "../lib/catulastAyaRoutes";
+import { buildPeritaThumperRoutes } from "../lib/peritaThumperRoutes";
+import { buildSalvageRegionalRoutes, buildSalvageExtractorRoutes } from "../lib/salvageRoutes";
+import { preserveCorrectedMissionRouteIds } from "../lib/preserveCorrectedMissionRouteIds";
+import { buildRegionalEnemyResourceRoutes } from "../lib/regionalEnemyResourceRoutes";
+import { correctResourceMarketPurchase } from "../lib/resourceMarketBundles";
+import { buildSalvageJunctionTaskRoute } from "../lib/salvageJunctionTaskRoute";
+import { buildRetiredRelicOpeningRoutes } from "../lib/retiredRelicOpeningRoutes";
 import relicVaultStatus from "../../src/data/_generated/relic-vault-status.v1.auto.json";
 import { buildFarmingRouteAccess } from "../lib/buildFarmingRouteAccess";
 import { packFarmingRouteAccess } from "../../src/domain/items/compactFarmingRouteAccess";
-import { applyOfficialDropPatches, buildOfficialRouteAdditionReport, normalizeOfficialMissionRows, reconcileOfficialDropTables, type OfficialRow } from "../lib/officialDropTables";
+import { applyOfficialDropPatches, buildOfficialRouteAdditionReport, combineVerifiedMissionSlots, normalizeOfficialMissionRows, reconcileOfficialDropTables, type OfficialRow } from "../lib/officialDropTables";
 import { ACQUISITION_BUCKET_COUNT, acquisitionBucketForId, acquisitionBucketPath } from "../../src/domain/items/acquisitionRouteBuckets";
 import { classifyRouteAvailability, type AcquisitionAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { writeFileAtomically } from "../lib/warframeItemsData";
@@ -58,13 +107,26 @@ import {
     buildNormalizedResearchRoutes,
     buildMaintainerSourceRoutes,
     buildNormalizedAcquisitionRoutes,
+    modDropIdentityKey,
     reconcileSemanticRouteDuplicates,
+    routeSemanticMatchKey,
     type CatalogAliasCandidate,
     OFFICIAL_DROP_TABLE_URL,
     WARFRAME_WIKI_SYNDICATE_URL,
     WFCD_REPOSITORY_URL,
 } from "../lib/normalizedAcquisitionRoutes";
 
+/** Preserve the checked-in gzip encoding when its JSON payload is unchanged. */
+async function writeGzipIfChanged(target: string, contents: string | Buffer, level = 6): Promise<void> {
+    const payload = Buffer.isBuffer(contents) ? contents : Buffer.from(contents, "utf8");
+    try {
+        const existing = await readFile(target);
+        if (gunzipSync(existing).equals(payload)) return;
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
+    await writeFileAtomically(target, gzipSync(payload, { level }));
+}
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
 const RAW_DROP_DIR = path.join(ROOT, "external/warframe-drop-data/raw");
@@ -240,7 +302,8 @@ async function main(): Promise<void> {
     if (officialSnapshot.schemaVersion !== 1 || !officialSnapshot.rows.length || !/^[a-f0-9]{64}$/.test(officialSnapshot.sha256)) {
         throw new Error("The approved official drop-table snapshot is invalid.");
     }
-    const officialRows = normalizeOfficialMissionRows(officialSnapshot.rows);
+    const currentOfficial = JSON.parse(gunzipSync(await readFile(path.join(ROOT, "scripts/data/official-drop-rows.current.v1.json.gz"))).toString("utf8")) as typeof officialSnapshot;
+    const triggerRefresh = refreshOfficialModTables(officialSnapshot, currentOfficial);
     const rawFiles: Record<string, unknown> = {};
     const sourceManifests = [];
     const wfcdCatalogFiles = [] as Array<{ name: string; records: unknown }>;
@@ -257,6 +320,19 @@ async function main(): Promise<void> {
             licenseDisposition: "permitted" as const,
         });
     }
+
+    const officialRows = linkOfficialModTables(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows)), rawFiles["enemyModTables.json"]);
+    const combinedSlots = new Map<string, { sourceId: string; gameMode?: string; isEvent?: boolean; rotation?: string; label: string; slotChances: number[]; chance: number }>();
+    for (const row of officialRows) {
+        if (!row.combinedSlotChances) continue;
+        const key = JSON.stringify([row.sourceId, row.gameMode, row.isEvent, row.rotation, row.label]);
+        combinedSlots.set(key, { sourceId: row.sourceId, gameMode: row.gameMode, isEvent: row.isEvent,
+            rotation: row.rotation, label: row.label, slotChances: row.combinedSlotChances, chance: row.chance });
+    }
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/official-mission-slots.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256,
+            rule: "Sum mutually exclusive slots only in complete published mission rotation tables within rounding tolerance.",
+            rewards: [...combinedSlots.values()] }, null, 2) + "\n");
 
     for (const name of ["Mods.json", "Arcanes.json"] as const) {
         const filePath = path.join(ROOT, "external/warframe-items/raw", name);
@@ -359,7 +435,10 @@ async function main(): Promise<void> {
         { name: "src/data/_generated/public-export-items.auto.json", value: publicExportItems },
         { name: "src/data/_generated/public-export-mods.auto.json", value: publicExportMods },
     ], publicCatalog));
-    const built = buildNormalizedAcquisitionRoutes(rawFiles, aliasIndex);
+    const namedMods = buildNamedModIndex(JSON.parse(await readFile(path.join(ROOT, "external/overframe-gg/mods.json"), "utf8")));
+    const confirmedModDrops = new Set(officialRows.filter((row) => row.section === "Mod Drops by Source")
+        .map((row) => modDropIdentityKey(row.sourceId, row.label)));
+    const built = buildNormalizedAcquisitionRoutes(rawFiles, aliasIndex, confirmedModDrops, namedMods);
     const marketRoutes = buildNormalizedMarketRoutes(overframeItems, new Set(Object.keys(publicCatalog.recordsById)));
     const existingRewardSources = new Set(built.acquisitionRoutes.map((route) => `${route.rewardItemId}\u0000${route.sourceId}`));
     const uniqueMarketRoutes = marketRoutes.filter((route) => !existingRewardSources.has(`${route.rewardItemId}\u0000${route.sourceId}`));
@@ -398,11 +477,14 @@ async function main(): Promise<void> {
     const resourceRows: unknown = JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Resources.json"), "utf8"));
     const miningRoutes = buildOpenWorldMiningRoutes(resourceRows, effectiveCatalog.recordsById)
         .filter((route) => !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
+    if (existingRoutePairs.has(NITAIN_ID + "\u0000data:nightwave/cred-offerings"))
+        throw new Error("Nitain Nightwave offering changed; reconcile the existing listing.");
     const reconciliation = reconcileSemanticRouteDuplicates([
-        ...routesBeforeMaintainer.filter((route) => !(route.rewardItemId === "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA"
+        ...routesBeforeMaintainer.map(correctResourceMarketPurchase).filter((route) => !(route.rewardItemId === "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA"
             && route.sourceId === "data:tokens/deimos/grandmother")),
         ...uniqueMaintainerRoutes,
         ...uniqueCuratedVendorRoutes,
+        buildNitainCredOffering(effectiveCatalog.recordsById),
         ...uniqueMarketBlueprintRoutes,
         ...buildCuratedGrendelRoutes(effectiveCatalog.recordsById),
         ...miningRoutes,
@@ -412,8 +494,20 @@ async function main(): Promise<void> {
         ...buildZarimanAndDeimosResourceRoutes(effectiveCatalog.recordsById),
         ...buildEntratiTokenExchangeRoutes(effectiveCatalog.recordsById),
         ...buildSpecialWarframeRoutes(effectiveCatalog.recordsById),
+        ...buildConstellationTalentRoutes(effectiveCatalog.recordsById),
         ...buildHighImpactResourceRoutes(effectiveCatalog.recordsById),
         ...buildPriorityResourceRoutes(effectiveCatalog.recordsById),
+        ...buildCatulastAyaRoutes(effectiveCatalog.recordsById),
+        ...buildPeritaThumperRoutes(effectiveCatalog.recordsById),
+        buildSalvageJunctionTaskRoute(),
+        ...buildSalvageRegionalRoutes(effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
+        ...buildSalvageExtractorRoutes(effectiveCatalog.recordsById),
+        ...buildJunctionResourceTaskRoutes(effectiveCatalog.recordsById),
+        ...buildNanoSporesExtractorRoutes(effectiveCatalog.recordsById),
+        ...buildCommonResourceExtractorRoutes(effectiveCatalog.recordsById),
+        ...buildRegionalResourceExtractorRoutes(effectiveCatalog.recordsById),
+        ...buildRareResourceExtractorRoutes(effectiveCatalog.recordsById),
+        ...buildRetiredRelicOpeningRoutes(JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Relics.json"), "utf8")), effectiveCatalog.recordsById),
     ]);
     const prerequisiteRecords: Record<string, unknown> = {};
     for (const route of reconciliation.acquisitionRoutes) {
@@ -502,8 +596,10 @@ async function main(): Promise<void> {
     const wikiCircuit = buildWikiCircuitRoutes(wikiCircuitSnapshot as WikiCircuitSnapshot,
         Object.values(effectiveCatalog.recordsById).map((item) => ({ catalogId: item.id, displayName: item.displayName })));
     console.log(`Wiki Circuit rewards: ${wikiCircuit.routes.length} routes, ${wikiCircuit.unresolved.length} unresolved identities.`);
+    const landingCraftRewards = buildLandingCraftRewardIndex(identitiesRecords);
     const productionReconciliation = reconcileProductionAcquisition([
-        ...overriddenRoutes, ...preparedAlecaRoutes.filter((route) => route.sourceKind !== "unknown"), ...wikiCircuit.routes,
+        ...reconcileEternaRelic(reconcileRequiemRelics(reconcileLandingCraftBlueprints([...overriddenRoutes, ...preparedAlecaRoutes.filter((route) => route.sourceKind !== "unknown")], landingCraftRewards),
+            effectiveCatalog.recordsById), effectiveCatalog.recordsById), ...wikiCircuit.routes,
     ]);
     const names = new Map<string, Map<string, typeof effectiveCatalog.recordsById[string]>>();
     for (const record of Object.values(effectiveCatalog.recordsById)) {
@@ -520,7 +616,21 @@ async function main(): Promise<void> {
         }
         return true;
     };
+    // Persist exact official source-to-name/path joins used to disambiguate mods.
+    const namedModCrosswalk = officialRows.flatMap((row, rowIndex) => {
+        if (row.section !== "Mod Drops by Source" && row.section !== "Missions" && !row.section.endsWith("Bounty Rewards")) return [];
+        const key = row.label.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+        const candidates = [...(names.get(key)?.values() ?? [])].filter((record) => record.id.startsWith("mods:"));
+        if (candidates.length < 2 || (row.section !== "Mod Drops by Source" && candidates.length !== (names.get(key)?.size ?? 0))) return [];
+        const match = resolveNamedModIdentity(row.label, candidates.map((record) => record.id), namedMods);
+        return match ? [{ rowIndex, sourceId: row.sourceId, section: row.section, name: row.label,
+            itemId: match.id, evidence: match.evidence, sourceTableId: row.sourceTableId ?? null }] : [];
+    });
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/named-mod-identity-crosswalk.v1.auto.jsonl.gz"),
+        namedModCrosswalk.map((entry) => JSON.stringify(entry)).join("\n") + "\n", 9);
     const resolveOfficialName = (name: string, row: OfficialRow) => {
+        const landingCraft = resolveLandingCraftReward(name, row, landingCraftRewards);
+        if (landingCraft && effectiveCatalog.recordsById[landingCraft.id]) return { status: "resolved" as const, ...landingCraft };
         const paths = names.get(name.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase());
         const eligiblePaths = [...(paths?.values() ?? [])].filter((record) => officialCatalogIdMatchesSection(record.id, row.section));
         if (eligiblePaths.length === 1) {
@@ -533,6 +643,10 @@ async function main(): Promise<void> {
             }
         }
         if (eligiblePaths.length > 1) {
+            if (eligiblePaths.every((record) => record.id.startsWith("mods:"))) {
+                const named = resolveNamedModIdentity(name, eligiblePaths.map((record) => record.id), namedMods);
+                if (named) return { status: "resolved" as const, ...named };
+            }
             const verified = resolveVerifiedOfficialIdentity(name, row, eligiblePaths.map((record) => record.id));
             if (verified) return { status: "resolved" as const, ...verified };
             return { status: "ambiguous" as const, candidateIds: [...new Set(eligiblePaths.map((record) => record.id))].sort() };
@@ -544,7 +658,11 @@ async function main(): Promise<void> {
         const alias = resolveExactCatalogAlias(aliasIndex, name,
             (candidate) => officialCatalogIdMatchesSection(candidate.catalogId, row.section));
         if (alias.kind === "resolved") return { status: "resolved" as const, id: alias.candidate.catalogId, evidence: alias.candidate.evidence };
-        if (alias.kind === "ambiguous") return { status: "ambiguous" as const, candidateIds: alias.candidateIds };
+        if (alias.kind === "ambiguous") {
+            const verified = resolveVerifiedOfficialIdentity(name, row, alias.candidateIds);
+            if (verified) return { status: "resolved" as const, ...verified };
+            return { status: "ambiguous" as const, candidateIds: alias.candidateIds };
+        }
         return { status: "missing" as const };
     };
     const resolveOfficial = (name: string, row: OfficialRow) => {
@@ -575,26 +693,131 @@ async function main(): Promise<void> {
     const additionRowIndexes = new Set(officialAdditionReport.coveredRowIndexes);
     const conflictingAdditionRowIndexes = new Set(officialAdditionReport.conflictingRowIndexes);
     const rowsResolvedByAddition = officialAdditionReport.coveredRowIndexes.filter((rowIndex) => unmatchedRowIndexes.has(rowIndex)).length;
-    const unresolvedOfficialGaps = officialCheck.gaps
+    const initialUnresolvedOfficialGaps = officialCheck.gaps
         .filter((gap) => gap.rowIndex === undefined || !additionRowIndexes.has(gap.rowIndex))
         .map((gap) => gap.rowIndex !== undefined && conflictingAdditionRowIndexes.has(gap.rowIndex)
             ? { ...gap, reason: "conflicting-official-rows" } : gap);
+    const enemyResourceCrosswalk = reconcileEnemyResourceCrosswalk([...verifiedRoutes, ...officialAdditions], rawFiles["miscItems.json"], rawFiles["resourceByAvatar.json"]);
+    const modTableLinks = new Map<string, { sourceId: string; fingerprint: string; sourceTableId: string | null; rows: number }>();
+    for (const row of officialRows) {
+        if (!row.tableFingerprint) continue;
+        const key = JSON.stringify([row.sourceId, row.tableFingerprint]);
+        const entry = modTableLinks.get(key) ?? { sourceId: row.sourceId, fingerprint: row.tableFingerprint, sourceTableId: row.sourceTableId ?? null, rows: 0 };
+        entry.rows++;
+        modTableLinks.set(key, entry);
+    }
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/official-mod-table-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            wfcdFingerprint: sha256SourceText(JSON.stringify(rawFiles["enemyModTables.json"])),
+            tables: [...modTableLinks.values()].sort((a, b) => a.sourceId.localeCompare(b.sourceId) || a.fingerprint.localeCompare(b.fingerprint)) }, null, 2) + "\n");
+    console.log("Linked enemy resource views:", enemyResourceCrosswalk.merged, "conflicts:", enemyResourceCrosswalk.conflicts);
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/enemy-resource-crosswalk.v1.auto.json"), JSON.stringify(enemyResourceCrosswalk.report, null, 2) + "\n");
+    const officialRoutes = enemyResourceCrosswalk.routes;
+    const storeRoutes = projectRecipeStoreRoutes(officialRoutes, Object.values(effectiveCatalog.recordsById));
+    const relicAcquisitionRoutes = buildOfficialRelicAcquisitionRoutes(officialRows, officialRoutes, effectiveSourceIndex,
+        new Set(relicVaultStatus.vaulted), new Set(relicVaultStatus.baro));
+    const relicReconciliation = reconcileOfficialRelicLocations(officialRoutes, relicAcquisitionRoutes);
+    const coveredRelicKeys = new Set(relicReconciliation.accepted.map(officialRelicRouteKey).filter((key): key is string => key !== null));
+    const regionalBossReport = buildRegionalBossResourceRoutes(officialRows, effectiveCatalog.recordsById);
+    const narmerReport = buildNarmerBountyRoutes(officialRows);
+    if (narmerReport.routes.length !== 48) throw new Error("Narmer bounty table changed. Review both source tables before replacing routes.");
+    const currencyReport = buildOfficialCurrencyRewards(officialRows, effectiveSourceIndex);
+    const currencyBuckets = Array.from({ length: CURRENCY_REWARD_BUCKET_COUNT }, () => ({} as Record<string, CurrencyReward[]>));
+    for (const reward of currencyReport.rewards) {
+        const bucket = currencyBuckets[currencyRewardBucket(reward.sourceId)]!;
+        (bucket[reward.sourceId] ??= []).push(reward);
+    }
+    for (const [index, bucket] of currencyBuckets.entries()) {
+        await writeGzipIfChanged(path.join(ROOT, "public", currencyRewardBucketPath(index)), JSON.stringify(bucket));
+    }
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/official-currency-rewards.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256, coveredRows: currencyReport.coveredRowIndexes.size,
+            withheldRows: currencyReport.withheld, rewards: currencyReport.rewards.length,
+            withheldDetails: currencyReport.withheldDetails }, null, 2) + "\n");
+    const narmerOriginalIds = new Set(officialRoutes.filter(r => r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource" && narmerReport.routes.some(replacement => replacement.sourceId === r.sourceId)).map(r => r.id));
+    const unresolvedOfficialGaps = initialUnresolvedOfficialGaps.filter((gap) => {
+        if (gap.rowIndex === undefined) return !(gap.reason === "conflicting-official-rows"
+            && gap.candidateIds?.length && gap.candidateIds.every(id => narmerOriginalIds.has(id)));
+        if (narmerReport.coveredRowIndexes.has(gap.rowIndex) || regionalBossReport.coveredRowIndexes.has(gap.rowIndex) || currencyReport.coveredRowIndexes.has(gap.rowIndex)) return false;
+        return gap.row.section !== "Missions" || !coveredRelicKeys.has(officialRelicRowKey(gap.row));
+    });
+    const rowsResolvedByCurrencies = initialUnresolvedOfficialGaps.filter(gap => gap.rowIndex !== undefined
+        && currencyReport.coveredRowIndexes.has(gap.rowIndex)).length;
+    const rowsResolvedByRegionalBosses = initialUnresolvedOfficialGaps.filter(gap => gap.rowIndex !== undefined
+        && regionalBossReport.coveredRowIndexes.has(gap.rowIndex)).length;
+    const rowsResolvedByNarmer = initialUnresolvedOfficialGaps.filter(gap => gap.rowIndex !== undefined
+        && narmerReport.coveredRowIndexes.has(gap.rowIndex)).length;
+    const rowsResolvedByRelics = initialUnresolvedOfficialGaps.filter(gap => gap.rowIndex !== undefined
+        && gap.row.section === "Missions" && coveredRelicKeys.has(officialRelicRowKey(gap.row))).length;
     const unresolvedOfficialGapCounts = unresolvedOfficialGaps.reduce<Record<string, number>>((counts, gap) => {
         counts[gap.reason] = (counts[gap.reason] ?? 0) + 1;
         return counts;
     }, {});
-    const officialRoutes = [...verifiedRoutes, ...officialAdditions];
-    const storeRoutes = projectRecipeStoreRoutes(officialRoutes, Object.values(effectiveCatalog.recordsById));
-    const relicAcquisitionRoutes = buildOfficialRelicAcquisitionRoutes(officialRows, officialRoutes, effectiveSourceIndex,
-        new Set(relicVaultStatus.vaulted), new Set(relicVaultStatus.baro));
-    const finalReconciliation = reconcileProductionAcquisition([...officialRoutes, ...storeRoutes, ...relicAcquisitionRoutes]);
+    const finalReconciliation = reconcileProductionAcquisition([...relicReconciliation.routes, ...storeRoutes, ...relicReconciliation.additions], { preserveCacheBundles: true });
     const finalRouteOverrides = applyFarmingPlannerOverrides({
-        route: Object.fromEntries(finalReconciliation.routes.map((route) => [route.id, route])),
+        route: Object.fromEntries(reconcileSteelEssence(finalReconciliation.routes, effectiveCatalog.recordsById).map((route) => [route.id, route])),
     }, overrideSet, { onlyEntities: ["route"] });
     const staleRoutes = finalRouteOverrides.diagnostics.filter((entry) => entry.status === "stale");
     if (staleRoutes.length) throw new Error(`Stale route overrides: ${staleRoutes.map((entry) => `${entry.id}: ${entry.message}`).join("; ")}`);
-    const publishableRoutes = Object.values(finalRouteOverrides.collections.route ?? {})
-        .map((route) => AcquisitionRouteSchema.parse(route)).sort((a, b) => a.id.localeCompare(b.id));
+    if (!hasVerifiedFormaStoreAlias(effectiveCatalog.recordsById)) throw new Error("Forma store identity changed; review the alias.");
+    const catalogIdentityAliases = buildCatalogAcquisitionAliases(effectiveCatalog.recordsById);
+    const canonicalRoutes = canonicalizeAcquisitionRewards(Object.values(finalRouteOverrides.collections.route ?? {})
+        .map((route) => AcquisitionRouteSchema.parse(route)), catalogIdentityAliases);
+    const sentinelAliases = buildSentinelMarketAliases(effectiveCatalog.recordsById);
+    Object.assign(catalogIdentityAliases, sentinelAliases);
+    const bySemanticKey = new Map<string, typeof canonicalRoutes>();
+    for (const route of canonicalRoutes) {
+        const key = routeSemanticMatchKey(route);
+        const group = bySemanticKey.get(key) ?? [];
+        group.push(route); bySemanticKey.set(key, group);
+    }
+    const uniqueRoutes = [...bySemanticKey.values()].flatMap(group => group.length === 1
+        ? group : reconcileSemanticRouteDuplicates(group).acquisitionRoutes);
+    const bossCells = reconcileBossDirectCellViews(uniqueRoutes, regionalBossReport.routes);
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/official-boss-cell-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256, entries: bossCells.crosswalk }, null, 2) + "\n");
+    const conclaveCrosswalk: ConclaveCrosswalkEntry[] = [];
+    const reconciledRoutes = preserveCorrectedMissionRouteIds(reconcileNarmerBountyRoutes(reconcileConstellationMissionRoutes(consolidateConclaveResourceTables(reconcileConclaveResourceRewards(reconcileLandingCraftContainerRoutes([...bossCells.routes, ...regionalBossReport.routes, ...buildRegionalEnemyResourceRoutes(officialSnapshot.rows, effectiveCatalog.recordsById, SOURCE_INDEX_BASE, officialSnapshot.sha256)])), officialRows, entry => conclaveCrosswalk.push(entry))), narmerReport.routes))
+        .sort((a, b) => a.id.localeCompare(b.id));
+    const relicBytes = await readFile(path.join(ROOT, "external/warframe-items/raw/Relics.json"));
+    const nitain = reconcileNitainSources(reconciledRoutes, officialSnapshot.rows, officialSnapshot.sha256, effectiveCatalog.recordsById);
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/nitain-enemy-crosswalk.v1.auto.json"),
+        JSON.stringify(nitain.report, null, 2) + "\n");
+    const nitainMissions = reconcileNitainMissionSources(nitain.routes, officialSnapshot.rows, officialSnapshot.sha256);
+    const legacyRelics = reconcileLegacyRelicViews([...nitainMissions.routes, ...buildNitainHistoricalSources(nitainMissions.routes, effectiveCatalog.recordsById)], relicBytes, effectiveCatalog.recordsById);
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/legacy-relic-crosswalk.v1.auto.json"),
+        JSON.stringify(legacyRelics.report, null, 2) + "\n");
+    const g12 = reconcileLithG12Views(legacyRelics.routes, relicBytes, effectiveCatalog.recordsById);
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/lith-g12-crosswalk.v1.auto.json"),
+        JSON.stringify(g12.report, null, 2) + "\n");
+    const formaRoutes = reconcileMesoD1Forma(g12.routes, officialSnapshot.rows, officialSnapshot.sha256);
+    const relicFacts = reconcileRelicOpeningFacts(formaRoutes, relicBytes);
+    const formaActivityRoutes = reconcileFormaActivities(reconcileFormaContainers(reconcileOperationalSupply(reconcileFormaMarket(relicFacts.routes)), officialSnapshot.rows, officialSnapshot.sha256), officialSnapshot.rows, officialSnapshot.sha256);
+    const marketBlueprintRoutes = reconcileMarketBlueprints(
+        [...formaActivityRoutes, ...buildFormaProgressionRewards(formaActivityRoutes, effectiveCatalog.recordsById)],
+        await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")), effectiveCatalog.recordsById);
+    const wfcdSync = JSON.parse((await readFile(path.join(ROOT, "external/warframe-items/raw/.last-sync.json"))).toString("utf8")) as { sourceCommitSha: string };
+    const platinumMarket = reconcilePlatinumMarket(marketBlueprintRoutes, await readFile(path.join(ROOT, "external/warframe-items/raw/All.json")), wfcdSync.sourceCommitSha);
+    const wikiMarketRoutes = reconcileWikiMarketEvidence(platinumMarket.routes, effectiveCatalog.recordsById, sentinelAliases,
+        await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/wiki-market-evidence.v1.json")));
+    const beforeBountySummaries = removeCircularRelicMissionInputs(reconcileResearchDante(reconcileOmniFormaSources(addOmniFormaBundle(wikiMarketRoutes), officialSnapshot.rows, officialSnapshot.sha256), officialSnapshot.rows, officialSnapshot.sha256, effectiveCatalog.recordsById));
+    const bountyCrosswalk: BountySummaryCrosswalk[] = [];
+    const laboratoryResources = reconcileLaboratoryResources(beforeBountySummaries, effectiveCatalog.recordsById, effectiveSourceIndex);
+    const afterBountySummaries = reconcileBountySummaries(laboratoryResources, officialRows, entry => bountyCrosswalk.push(entry));
+    const excludedConclave: UnsupportedConclaveResource[] = [];
+    const supportedConclave = reconcileUnsupportedConclaveResources(afterBountySummaries, officialSnapshot.rows, entry => excludedConclave.push(entry));
+    const publishableRoutes = annotateRefreshedModTables(reconcileConclaveVariantResourceSlots(supportedConclave, officialSnapshot.rows), triggerRefresh.sources, triggerRefresh.sourceSha256, triggerRefresh.rows);
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/unsupported-conclave-resources.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256, entries: excludedConclave.sort((a, b) => a.routeId.localeCompare(b.routeId)) }, null, 2) + "\n");
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/bounty-summary-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, entries: bountyCrosswalk.sort((a, b) => a.summaryId.localeCompare(b.summaryId)) }, null, 2) + "\n");
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/platinum-market-crosswalk.v1.auto.json"),
+        JSON.stringify(platinumMarket.report, null, 2) + "\n");
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/relic-opening-facts.v1.auto.json"),
+        JSON.stringify(relicFacts.report, null, 2) + "\n");
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/official-conclave-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256,
+            entries: conclaveCrosswalk.sort((a, b) => a.routeId.localeCompare(b.routeId)) }, null, 2) + "\n");
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-inputs.v1.auto.json"),
         JSON.stringify(buildAcquisitionInputIndex(publishableRoutes)));
     const relicTables = buildReconciledRelicTables(publishableRoutes, effectiveCatalog.recordsById);
@@ -611,6 +834,7 @@ async function main(): Promise<void> {
             if (!ids.includes(id)) ids.push(id);
         }
     }
+    relicInventoryIds["data:relic/lith/g12"] = [...g12.inventoryIds];
     for (const [sourceId, ids] of Object.entries(relicInventoryIds)) {
         const base = relicBaseIds.get(sourceId);
         ids.sort((a, b) => Number(b === base) - Number(a === base) || a.localeCompare(b));
@@ -673,6 +897,7 @@ async function main(): Promise<void> {
         ambiguous: totals.ambiguous + stats.ambiguous,
     }), { rows: 0, resolved: 0, missing: 0, ambiguous: 0 });
     const routedCatalogIds = new Set(publishableRoutes.map((route) => route.rewardItemId));
+    for (const [alias, canonical] of Object.entries(catalogIdentityAliases)) if (routedCatalogIds.has(canonical)) routedCatalogIds.add(alias);
     const displayableCatalogIds = effectiveCatalog.displayableInventoryItemIds;
     const routedDisplayableCatalogIds = new Set(displayableCatalogIds.filter((catalogId) => routedCatalogIds.has(catalogId)));
     const displayableByCategory = new Map<string, Set<string>>();
@@ -819,10 +1044,12 @@ async function main(): Promise<void> {
         acquisitionRoutes: publishableRoutes,
     });
     const serialized = JSON.stringify(normalized);
-    const compressed = gzipSync(Buffer.from(serialized, "utf8"));
-    await writeFileAtomically(OUTPUT, compressed);
+    await writeGzipIfChanged(OUTPUT, serialized);
+    const compressed = await readFile(OUTPUT);
     const availabilityBySource = new Map<string, Set<AcquisitionAvailability>>();
     for (const route of publishableRoutes) {
+        // Opening a stocked relic does not establish how the relic is obtained.
+        if (route.sourceKind === "relic") continue;
         const states = availabilityBySource.get(route.sourceId) ?? new Set<AcquisitionAvailability>();
         states.add(classifyRouteAvailability(route)); availabilityBySource.set(route.sourceId, states);
     }
@@ -848,7 +1075,7 @@ async function main(): Promise<void> {
     for (const route of publishableRoutes) buckets[acquisitionBucketForId(route.rewardItemId)]!.push(route);
     for (let bucket = 0; bucket < buckets.length; bucket++) {
         const payload = JSON.stringify({ schemaVersion: 1, bucket, routes: buckets[bucket] });
-        await writeFileAtomically(path.join(ROOT, "public", acquisitionBucketPath(bucket)), gzipSync(Buffer.from(payload, "utf8")));
+        await writeGzipIfChanged(path.join(ROOT, "public", acquisitionBucketPath(bucket)), payload);
     }
     const relicRewardIdentities = new Map<string, [string, string, string]>();
     for (const route of publishableRoutes) {
@@ -873,7 +1100,14 @@ async function main(): Promise<void> {
         .map(([catalogId, sourceIds]) => [catalogId, [...sourceIds]
             .map((sourceId) => sourceIndexById.get(sourceId)!)
             .sort((a, b) => a - b)]));
-    const routeSourceIndex = { sourcePool, byCatalogId: compactSourcesByCatalogId };
+    const canonicalByCatalogId = Object.fromEntries(Object.entries(catalogIdentityAliases)
+        .filter(([, canonical]) => compactSourcesByCatalogId[canonical]));
+    for (const [alias, canonical] of Object.entries(canonicalByCatalogId)) {
+        compactSourcesByCatalogId[alias] = compactSourcesByCatalogId[canonical]!;
+    }
+    const routeSourceIndex = { sourcePool, byCatalogId: compactSourcesByCatalogId, canonicalByCatalogId };
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/catalog-identity-aliases.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, rule: "Identical Lotus path and matching display name across namespaces, or verified Forma StoreItems and sentinel base links.", aliases: catalogIdentityAliases }, null, 2) + "\n");
     await writeFileAtomically(ROUTE_SOURCE_INDEX_OUTPUT, JSON.stringify(routeSourceIndex));
     await writeFileAtomically(ROUTE_AUDIT_OUTPUT, JSON.stringify(routeAudit, null, 2));
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-gaps.v1.auto.json"), JSON.stringify(coverageReport, null, 2));
@@ -909,14 +1143,19 @@ async function main(): Promise<void> {
         ...officialCheck.report, addedRoutes: officialAdditions.length,
         additionsWithheldForOfficialConflicts: officialAdditionReport.conflictingRowIndexes.length,
         rowsResolvedByOfficialAdditions: rowsResolvedByAddition,
-        rowsCoveredByOfficialEvidence: officialCheck.report.matched + rowsResolvedByAddition,
-        unmatchedAfterOfficialAdditions: Math.max(0, officialCheck.report.unmatched - rowsResolvedByAddition),
+        rowsResolvedByRelicReconciliation: rowsResolvedByRelics,
+        rowsResolvedByCurrencyPayouts: rowsResolvedByCurrencies,
+        rowsResolvedByNarmerBounties: rowsResolvedByNarmer,
+        rowsResolvedByRegionalBosses,
+        ambiguousRelicLocations: relicReconciliation.ambiguous.length,
+        rowsCoveredByOfficialEvidence: officialCheck.report.matched + rowsResolvedByAddition + rowsResolvedByRelics + rowsResolvedByCurrencies + rowsResolvedByNarmer + rowsResolvedByRegionalBosses,
+        unmatchedAfterOfficialAdditions: Math.max(0, officialCheck.report.unmatched - rowsResolvedByAddition - rowsResolvedByRelics - rowsResolvedByCurrencies - rowsResolvedByNarmer - rowsResolvedByRegionalBosses),
         unresolvedGapCountsByReason: unresolvedOfficialGapCounts,
         limitations: ["Only exact reward identities and matching source contexts are verified.",
             "Unmatched official rows do not establish unavailability."],
     }, null, 2));
-    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-official-gaps.v1.auto.json.gz"),
-        gzipSync(JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256, gaps: unresolvedOfficialGaps }), { level: 9 }));
+    await writeGzipIfChanged(path.join(ROOT, "src/data/_generated/farming-official-gaps.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256, gaps: unresolvedOfficialGaps }), 9);
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-vendor-route-integration.v1.auto.json"), JSON.stringify({
         schemaVersion: 1,
         generatedRoutes: uniqueCuratedVendorRoutes.length,
