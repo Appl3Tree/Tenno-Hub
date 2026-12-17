@@ -191,3 +191,7 @@ Reconciled six rank-one Specter bundle offers and six distinct death-squad bluep
 ## Syndicate Relic Pack Aya
 
 Added six documented Aya outcomes from rank-two Syndicate Relic Packs. The source ledger separately records six blocked individual-relic pool investigations.
+
+## Arcane reward projections
+
+Removed 191 unclassified legacy Arcane projections that match a single officially verified mission or enemy reward slot. The crosswalk preserves the removed route ID, fingerprint and evidence on the canonical route. Added six exact-slot Arcane quantity reviews. Distinct enemy variants and mission rotations remain separate.

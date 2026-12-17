@@ -2,9 +2,9 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress. The isolated worktree now uses `codex/acquisition-data-overhaul-current-main`, based on current main `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. The previous branch `codex/acquisition-data-overhaul` retains the full checkpoint history through `bc161acc`. The original checkout remains untouched. The last committed checkpoint before this batch is a41bd00d.
+The overhaul remains in progress in the isolated worktree on `codex/acquisition-data-overhaul-current-main`, based on main `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. The original checkout remains untouched.
 
-The candidate has 24,550 identities, 52,144 routes and 1,876 recipes. The ledger has 10,173 scoped reviews covering 13,074 routes, including 4,132 published mod quantity reviews, 2,505 relic refinement reviews and 442 published item quantity reviews. Four acquisition items are certified, 919 non-item entities have verified dispositions, 4,412 identities are in progress, 19,212 are pending and three are blocked. A scoped review does not certify an item. The latest route snapshot SHA256 is 72ed39421639870ed6bdd9baad0c1943d0ff31c70b14a93cc3933648485cca26.
+The candidate contains 24,550 identities, 51,953 routes and 1,876 recipes. There are 10,179 scoped field reviews covering 13,080 routes, including 4,132 published mod quantity reviews, 2,505 relic refinement reviews, 442 published item quantity reviews and six Arcane quantity reviews. Four acquisition items are certified, 919 non-item entities have verified dispositions, 4,412 identities are in progress, 19,212 are pending and three are blocked. Scoped reviews do not certify items. The latest route snapshot SHA256 is `588a1c4869cf5e54b7a864656da2207fac4bb9631f814fcc2c1c4057ad9847d0`.
 
 | Milestone | State |
 | --- | --- |
@@ -17,7 +17,11 @@ The candidate has 24,550 identities, 52,144 routes and 1,876 recipes. The ledger
 
 ## Resume
 
-Inspect git status and read the goal. Continue the item queue in `scripts/data/acquisition-overhaul/candidate-research-queue.v1.jsonl.gz`. Salvage, Nano Spores, Alloy Plate, Ferrite and Polymer Bundle have source coverage ledgers. The Orokin Cell blueprint is certified. Orokin Cell enemy views and quest boss access have been reconciled. Relic refinement paths, published blueprint/component quantities, 33 landing craft blueprint drops and 390 faction Warframe augment offers and 24 rank-4 weapon augment offers six rank-3 restore blueprint offers and 60 rank-1–5 faction Sigil offers and 28 rank-5 syandana and emote offers and 12 initial Sigil methods and 12 Specter vendor and blueprint methods and six Syndicate Pack Aya methods are indexed and reviewed. Faction rank gates derive from Syndicates state. The vault crosswalk excludes 1,692 unverified legacy mission locations for 17 explicitly vaulted relics. Next investigate individual Syndicate Relic Pack pool membership and remaining vendor contexts. Six blocked pool records preserve the exact offer keys and evidence. Official support confirms Aya can appear, but the reviewed sources do not enumerate per-relic membership or probabilities. Do not invent pack identities or odds. Rank-zero initiation is explicitly tracked when needed. First grants and later purchases have separate sources. Preserve evidence and fingerprints. Do not certify an item until its alternatives and access have been checked.
+Inspect git status and read the goal. Continue the item queue in `scripts/data/acquisition-overhaul/candidate-research-queue.v1.jsonl.gz`. Preserve evidence and fingerprints. The latest Arcane crosswalk removes 191 duplicate mission and enemy projections with exact source, identity, context and official-slot matches. It retains their provenance on the canonical routes. Six further Arcane quantities are scoped to matching official slots. Other acquisition methods remain under review.
+
+The faction batches cover initial and purchased Sigils, syandanas, emotes, Specters, and Aya outcomes. Six individual Syndicate Relic Pack pool investigations remain blocked because the reviewed sources do not establish exact per-relic membership or odds. Do not invent those values. Rank-zero initiation is explicitly tracked.
+
+The source queue still includes 368 pending resource-drop source-missing records and 197 pending resource-label mapping records. Investigate the exact identities and source contexts before adding routes. The regional research ledgers contain leads only. Do not certify an item until its alternative methods and access have been checked.
 
 Regenerate with `npx tsx scripts/generate/generateNormalizedAcquisitionRoutes.ts`. Run `npx tsx scripts/auditAcquisitionOverhaul.ts --candidate`, the historical baseline audit and `--current-main` for the pinned current-main comparison. See validation and history records for results and limitations.
 

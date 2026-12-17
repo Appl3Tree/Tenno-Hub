@@ -9,6 +9,7 @@ import { auditFactionAugmentOffers, buildFactionAugmentReviews } from "./lib/rec
 import { auditLandingCraftDrops, buildLandingCraftDropReviews, reconcileLandingCraftDrops } from "./lib/reconcileLandingCraftDrops";
 import { auditVaultedRelicLocations, type VaultedLocationEntry } from "./lib/reconcileVaultedRelicLocations";
 import relicVaultStatus from "../src/data/_generated/relic-vault-status.v1.auto.json";
+import { auditOfficialArcaneQuantities, buildOfficialArcaneQuantityReviews, auditOfficialArcaneProjections, type ArcaneProjectionCrosswalk } from "./lib/officialArcaneQuantities";
 import { auditOfficialItemQuantities, buildOfficialItemQuantityReviews, protectedQuantityItems } from "./lib/officialItemQuantities";
 import { hasLithG12Alias } from "./lib/catalogAcquisitionAliases";
 import { refinementOptionsForFamily, VOID_TRACES_ID } from "../src/domain/items/relicRefinementInputs";
@@ -336,6 +337,21 @@ if (candidate) {
     const quantityCoverage = JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-source-coverage.v1.json", "utf8")) as { items: Array<{ itemId: string }> };
     auditOfficialItemQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256,
         protectedQuantityItems(quantityReviews.reviews, quantityCoverage.items));
+    const arcaneProjectionLedger = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/official-arcane-projection-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+            schemaVersion: number; officialSha256: string; entries: ArcaneProjectionCrosswalk[] };
+    if (arcaneProjectionLedger.schemaVersion !== 1 || arcaneProjectionLedger.officialSha256 !== official.sha256)
+        throw new Error("Stale Arcane projection source.");
+    auditOfficialArcaneProjections(routes, official.rows, FULL_CATALOG.recordsById, official.sha256, arcaneProjectionLedger.entries);
+    auditOfficialArcaneQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256,
+        protectedQuantityItems(quantityReviews.reviews, quantityCoverage.items));
+    const expectedArcaneQuantityLedger = { schemaVersion: 1, officialSha256: official.sha256,
+        evidence: ["https://www.warframe.com/droptables", "https://wiki.warframe.com/w/Arcane_Enhancement"],
+        reviews: buildOfficialArcaneQuantityReviews(routes) };
+    const savedArcaneQuantityLedger = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/official-arcane-quantity-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(expectedArcaneQuantityLedger) !== JSON.stringify(savedArcaneQuantityLedger))
+        throw new Error("Stale official Arcane quantity review ledger.");
     const expectedItemQuantityLedger = { schemaVersion: 1, officialSha256: official.sha256,
         evidence: ["https://www.warframe.com/droptables"], reviews: buildOfficialItemQuantityReviews(routes) };
     const savedItemQuantityLedger = JSON.parse(gunzipSync(await readFile(
@@ -565,7 +581,7 @@ function transitiveRecipeImpact(id: string): number {
 }
 const reviews = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) : { reviews: [] };
 const modQuantityReviews = candidate ? buildOfficialModQuantityReviewLedger(routes, official.sha256).reviews : [];
-const itemQuantityReviews = candidate ? buildOfficialItemQuantityReviews(routes) : [];
+const itemQuantityReviews = candidate ? [...buildOfficialItemQuantityReviews(routes), ...buildOfficialArcaneQuantityReviews(routes)] : [];
 const itemQuantityByItem = new Map<string, typeof itemQuantityReviews>();
 const itemQuantityByRoute = new Map<string, string>();
 for (const review of itemQuantityReviews) {
@@ -984,7 +1000,7 @@ const queue = candidate ? items.map(item => ({
     || Number(b.displayable) - Number(a.displayable) || a.id.localeCompare(b.id, "en")) : [];
 if (candidate) {
     summary.research = { regionalEnemySourcesWithRoutes: regionalEnemyCoverage.filter(r => r.documentedRegions.length).length,
-        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length + refinementReviews.length + itemQuantityReviews.length + factionReviews.length, factionAugmentReviews: factionReviews.filter(r => r.scope === "faction-warframe-augment-offer").length, syndicatePackAyaReviews: factionReviews.filter(r => r.scope === "syndicate-pack-aya").length, factionSpecterReviews: factionReviews.filter(r => r.scope === "faction-specter").length, initialFactionSigilReviews: factionReviews.filter(r => r.scope === "initial-faction-sigil").length, factionCosmeticReviews: factionReviews.filter(r => r.scope === "faction-cosmetic-offer").length, factionSigilReviews: factionReviews.filter(r => r.scope === "faction-sigil-offer").length, factionRestoreReviews: factionReviews.filter(r => r.scope === "faction-restore-blueprint").length, factionWeaponAugmentReviews: factionReviews.filter(r => r.scope === "faction-weapon-augment-offer").length, officialItemQuantityReviews: itemQuantityReviews.length, relicRefinementReviews: refinementReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
+        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length + refinementReviews.length + itemQuantityReviews.length + factionReviews.length, factionAugmentReviews: factionReviews.filter(r => r.scope === "faction-warframe-augment-offer").length, syndicatePackAyaReviews: factionReviews.filter(r => r.scope === "syndicate-pack-aya").length, factionSpecterReviews: factionReviews.filter(r => r.scope === "faction-specter").length, initialFactionSigilReviews: factionReviews.filter(r => r.scope === "initial-faction-sigil").length, factionCosmeticReviews: factionReviews.filter(r => r.scope === "faction-cosmetic-offer").length, factionSigilReviews: factionReviews.filter(r => r.scope === "faction-sigil-offer").length, factionRestoreReviews: factionReviews.filter(r => r.scope === "faction-restore-blueprint").length, factionWeaponAugmentReviews: factionReviews.filter(r => r.scope === "faction-weapon-augment-offer").length, officialItemQuantityReviews: itemQuantityReviews.filter(r => r.scope === "published-item-quantity").length, officialArcaneQuantityReviews: itemQuantityReviews.filter(r => r.scope === "published-arcane-quantity").length, relicRefinementReviews: refinementReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
         itemStatuses: items.reduce<Record<string, number>>((counts, item) => { counts[item.status] = (counts[item.status] ?? 0) + 1; return counts; }, {}), queuedItems: queue.length,
         firstItem: queue[0]?.id ?? null };
 }

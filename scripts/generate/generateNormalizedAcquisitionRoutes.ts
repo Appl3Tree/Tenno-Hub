@@ -8,6 +8,7 @@ import { reconcileFactionWeaponAugments, buildFactionWeaponAugmentReviews } from
 import { reconcileFactionAugmentOffers, buildFactionAugmentReviews } from "../lib/reconcileFactionAugmentOffers";
 import { reconcileLandingCraftDrops, buildLandingCraftDropReviews } from "../lib/reconcileLandingCraftDrops";
 import { reconcileVaultedRelicLocations } from "../lib/reconcileVaultedRelicLocations";
+import { fillOfficialArcaneQuantities, buildOfficialArcaneQuantityReviews, reconcileOfficialArcaneProjections } from "../lib/officialArcaneQuantities";
 import { fillOfficialItemQuantities, buildOfficialItemQuantityReviews, protectedQuantityItems } from "../lib/officialItemQuantities";
 import { buildRelicRefinementFamilies, buildRelicRefinementReviewLedger, buildRelicRefinementRoutes } from "../lib/relicRefinementRoutes";
 import { reconcileQuestBossCellSources } from "../lib/reconcileQuestBossCellSources";
@@ -834,7 +835,8 @@ async function main(): Promise<void> {
     const itemQuantities = fillOfficialItemQuantities(
         fillOfficialMissionModQuantities(enemyQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256),
         officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256, protectedItems);
-    const vaultedLocations = reconcileVaultedRelicLocations(itemQuantities, officialSnapshot.rows,
+    const arcaneQuantities = fillOfficialArcaneQuantities(itemQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256, protectedItems);
+    const vaultedLocations = reconcileVaultedRelicLocations(arcaneQuantities, officialSnapshot.rows,
         JSON.parse(relicBytes.toString("utf8")), relicVaultStatus, protectedItems);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/vaulted-relic-location-crosswalk.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, vaultSnapshotSha256: relicVaultStatus.sha256,
@@ -900,7 +902,16 @@ async function main(): Promise<void> {
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), itemsSha256: sha256SourceText(sigilItemsBytes.toString("utf8")),
             reviews: buildSyndicatePackAyaReviews(syndicatePackAya),
             poolResearch: buildSyndicatePackPoolResearch(JSON.parse(factionOffersBytes.toString("utf8"))) }), 9);
-    const publishableRoutes = [...factionSpecters, ...syndicatePackAya, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)];
+    const arcaneProjections = reconcileOfficialArcaneProjections(
+        [...factionSpecters, ...syndicatePackAya, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)],
+        officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
+    const publishableRoutes = arcaneProjections.routes;
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-arcane-projection-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: arcaneProjections.crosswalk }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-arcane-quantity-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            evidence: ["https://www.warframe.com/droptables", "https://wiki.warframe.com/w/Arcane_Enhancement"],
+            reviews: buildOfficialArcaneQuantityReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-item-quantity-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             evidence: ["https://www.warframe.com/droptables"], reviews: buildOfficialItemQuantityReviews(publishableRoutes) }), 9);

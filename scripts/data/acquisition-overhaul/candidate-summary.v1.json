@@ -26,19 +26,19 @@
       "vaulted-relic-required": 562
     }
   },
-  "routeSnapshotSha256": "72ed39421639870ed6bdd9baad0c1943d0ff31c70b14a93cc3933648485cca26",
+  "routeSnapshotSha256": "588a1c4869cf5e54b7a864656da2207fac4bb9631f814fcc2c1c4057ad9847d0",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
   "missingCatalogReferences": [],
-  "totalRoutes": 52144,
+  "totalRoutes": 51953,
   "recipeCount": 1876,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
-      "mission": 13574,
-      "enemy": 8688,
+      "mission": 13391,
+      "enemy": 8680,
       "relic": 20144,
       "vendor": 2913,
       "other": 528,
@@ -54,30 +54,30 @@
     },
     "chance": {
       "known": 39299,
-      "unknown": 4117,
+      "unknown": 3926,
       "conditional": 8728
     },
     "availability": {
       "available": 28994,
-      "unknown": 23117,
+      "unknown": 22926,
       "retired": 30,
       "temporarily-unavailable": 3
     },
     "cost": {
       "none": 39677,
-      "unknown": 4886,
+      "unknown": 4695,
       "known": 7555,
       "partially-known": 26
     },
     "prerequisites": {
       "partially-known": 23382,
-      "unknown": 22788,
+      "unknown": 22597,
       "known": 5969,
       "none": 5
     },
     "quantity": {
-      "unrecorded": 13942,
-      "recorded": 38202
+      "unrecorded": 13745,
+      "recorded": 38208
     },
     "categories": {
       "Skins": 6879,
@@ -1040,7 +1040,7 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10173,
+    "fieldReviews": 10179,
     "factionAugmentReviews": 390,
     "syndicatePackAyaReviews": 6,
     "factionSpecterReviews": 12,
@@ -1050,9 +1050,10 @@
     "factionRestoreReviews": 6,
     "factionWeaponAugmentReviews": 24,
     "officialItemQuantityReviews": 442,
+    "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4132,
-    "reviewedRoutes": 13074,
+    "reviewedRoutes": 13080,
     "itemStatuses": {
       "pending": 19212,
       "in progress": 4412,

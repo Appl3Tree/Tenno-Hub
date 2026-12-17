@@ -166,3 +166,7 @@ Faction Specter purchases and death-squad blueprint drops have distinct source I
 ## Syndicate Relic Pack Aya
 
 Aya is an exact catalog reward. Each pack purchase is represented as a possible outcome with a rank gate, Standing cost and unpublished chance. The pack itself has no invented catalog identity. Per-relic pool records remain blocked pending authoritative membership evidence.
+
+## Arcane reward projections
+
+The generator compares exact Arcane identity, source and context while ignoring provenance-only table labels. An unclassified legacy projection is collapsed only when a single official slot matches. The canonical route retains the original evidence and a crosswalk marker. Scoped quantity reviews and projection fingerprints are audited and linked to the research queue.

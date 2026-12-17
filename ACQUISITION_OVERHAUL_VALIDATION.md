@@ -226,3 +226,7 @@ The candidate audit checks six vendor bundles, six blueprint drops and six recip
 ## Syndicate Relic Pack Aya
 
 The candidate audit verifies six Aya methods and six blocked pool records. Focused tests, scoped lint, deterministic generation, production build, source, prerequisite, availability, obtainability, snapshot, production and recommendation checks passed. The compressed snapshot SHA256 is 5ee97269d8daa7f42e8c28ee4dc674dda4cb8f31d9a26df82c40bda46d766689. Full optimizer acceptance and independent review remain open.
+
+## Arcane reward projections
+
+Five Arcane tests passed, including the enemy projection extension. The candidate, historical and current-main audits passed on the final output. Scoped lint and the source, prerequisite, farming availability, obtainability, snapshot, recommendation and production validators passed, as did the production build. Repeated generation reproduced compressed SHA256 9494378e229409138d2a93264e6a105e8a607eee5c7c1d93a0169d5c5e35eeec. The in-app production preview showed Arcane Guardian grouped mission methods and exposed the remaining duplicate enemy projection, which the subsequent crosswalk addresses. Full optimizer regression, independent review and browser performance acceptance remain open.

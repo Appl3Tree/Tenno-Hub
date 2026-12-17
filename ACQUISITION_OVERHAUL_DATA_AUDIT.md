@@ -194,3 +194,7 @@ The [Specter page](https://wiki.warframe.com/w/Specter) documents five-unit bund
 ## Syndicate Relic Pack Aya
 
 [Warframe Support](https://support.warframe.com/hc/en-us/articles/4413725645453-Prime-Resurgence-FAQ) confirms Aya can appear in Syndicate Relic Packs. The [Syndicate page](https://wiki.warframe.com/w/Syndicate) documents the 20,000 Standing price, rank two and three relic slots. Exact Aya odds, quantities and individual relic pool membership remain unestablished in the reviewed sources.
+
+## Arcane reward projections
+
+The official-table Arcane crosswalk links 191 removed legacy projections to their verified canonical routes. Six further exact named reward slots record one Arcane. The crosswalk excludes protected item reviews, ambiguous identities, conflicting evidence, differing contexts and routes with recorded costs or inputs. Item-wide completeness remains open.
