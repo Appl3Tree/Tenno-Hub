@@ -261,18 +261,19 @@ export const ENTRATI_VENDOR_ENTRY: SyndicateVendorEntry = {
                 { name: "Otak Token Ornament", rankRequired: 0, costs: [{ kind: "item", name: "Otak Token", qty: 10 }, { kind: "item", name: "Grandmother Token", qty: 5 }] },
                 { name: "Son Token Ornament", rankRequired: 0, costs: [{ kind: "item", name: "Son Token", qty: 10 }, { kind: "item", name: "Grandmother Token", qty: 5 }] },
 
-                // Rotation list items shown without explicit token costs in the provided snippet
-                { name: "Ansophys", rankRequired: 0, costs: [{ kind: "other", label: "On rotation (token cost not provided)" }] },
-                { name: "Auroron", rankRequired: 0, costs: [{ kind: "other", label: "On rotation (token cost not provided)" }] },
-                { name: "Glynort", rankRequired: 0, costs: [{ kind: "other", label: "On rotation (token cost not provided)" }] },
-                { name: "Groptic", rankRequired: 0, costs: [{ kind: "other", label: "On rotation (token cost not provided)" }] },
-                { name: "Kybus", rankRequired: 0, costs: [{ kind: "other", label: "On rotation (token cost not provided)" }] },
-                { name: "Lychnus", rankRequired: 0, costs: [{ kind: "other", label: "On rotation (token cost not provided)" }] },
-                { name: "Rolizor", rankRequired: 0, costs: [{ kind: "other", label: "On rotation (token cost not provided)" }] },
-                { name: "Spilosect", rankRequired: 0, costs: [{ kind: "other", label: "On rotation (token cost not provided)" }] },
-                { name: "Sprongi", rankRequired: 0, costs: [{ kind: "other", label: "On rotation (token cost not provided)" }] },
-                { name: "Veforg", rankRequired: 0, costs: [{ kind: "other", label: "On rotation (token cost not provided)" }] },
-                { name: "Orokin Tree Planter", rankRequired: 0, costs: [{ kind: "other", label: "On rotation (token cost not provided)" }] }
+                // Daily decorations use randomized Entrati Token prices.
+                { name: "Ansophys", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] },
+                { name: "Auroron", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] },
+                { name: "Glynort", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] },
+                { name: "Groptic", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] },
+                { name: "Kybus", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] },
+                { name: "Lychnus", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] },
+                { name: "Rolizor", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] },
+                { name: "Spilosect", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] },
+                { name: "Sprongi", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] },
+                { name: "Veforg", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] },
+                { name: "Orokin Tree Planter", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] },
+                { name: "Vitrific Outcrop Decoration", rankRequired: 0, costs: [{ kind: "other", label: "Daily rotation, 5–20 randomized Entrati Tokens across up to two types" }] }
             ]
         },
 

@@ -91,7 +91,7 @@ function RouteCard({ route }: { route: AcquisitionRoute }) {
         {["unknown", "partially-known"].includes(route.inputDisposition) && <div>Additional inputs not established</div>}
         {route.costs.map((cost, index) => <div key={index}>Cost {cost.amount === null ? "not established" : cost.amount.toLocaleString()} · {itemName(cost.currencyId)}</div>)}
         {route.costsDisposition === "unknown" && <div>Cost not established</div>}
-        {route.costsDisposition === "partially-known" && <div>Cost may depend on the selected method</div>}
+        {route.costsDisposition === "partially-known" && <div>Cost varies or is partly documented</div>}
         {route.prerequisites.map((gate, index) => <div key={index}>Requires {gate.id.startsWith("items:") ? itemName(gate.id) : describeAcquisitionPrerequisite(gate.id)}{gate.minimum != null ? " · minimum " + gate.minimum.toLocaleString() : ""}</div>)}
         {["unknown", "partially-known"].includes(route.prerequisitesDisposition) && <div>Additional requirements may be unverified</div>}
         <details className="mt-2">

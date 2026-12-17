@@ -1,3 +1,5 @@
+import grandmotherDecorations from "../data/grandmother-decoration-offers.v1.json";
+import { auditGrandmotherDecorationOffers, buildGrandmotherDecorationReviews } from "../lib/grandmotherDecorationReviews";
 import { describe, expect, it } from "vitest";
 import { SY } from "../../src/domain/ids/syndicateIds";
 import type { SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
@@ -106,6 +108,24 @@ describe("curated syndicate vendor route generation", () => {
         // Those stay in diagnostics; the exact offers under test must resolve.
         expect(result.diagnostics).not.toContainEqual(expect.objectContaining({ offer: "Winter Spear" }));
         expect(result.diagnostics).not.toContainEqual(expect.objectContaining({ offer: "Seriglass Shard" }));
+    });
+
+    it("preserves daily Grandmother decoration offers without inventing fixed token prices", () => {
+        const aliases = buildExactCatalogAliasIndex(Object.entries(grandmotherDecorations.items)
+            .map(([name, id]) => candidate(id, name)));
+        const id = "data:vendor/deimos/grandmother";
+        const result = buildCuratedSyndicateVendorRoutes(aliases, {
+            [id]: { id, label: "Buy from Grandmother (Necralisk)", type: "vendor" },
+        });
+        const reviews = buildGrandmotherDecorationReviews(result.routes);
+        expect(reviews).toHaveLength(12);
+        expect(() => auditGrandmotherDecorationOffers(result.routes)).not.toThrow();
+        expect(() => auditGrandmotherDecorationOffers(result.routes.slice(1))).toThrow();
+        const outcrop = result.routes.find(r => r.rewardAlias.value === "Vitrific Outcrop Decoration");
+        expect(outcrop).toMatchObject({ costsDisposition: "partially-known", costs: [], inputs: [],
+            context: { rotation: "Daily" }, quantityMin: 1, quantityMax: 1 });
+        expect(classifyRouteAvailability(outcrop!)).toBe("rotational");
+        expect(reviews.every(r => r.status === "in progress")).toBe(true);
     });
 
     it("withholds ambiguous rewards and costs instead of choosing a same-name identity", () => {

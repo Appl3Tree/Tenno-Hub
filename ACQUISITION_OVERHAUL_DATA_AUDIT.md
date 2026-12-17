@@ -206,3 +206,7 @@ Nine Frontier variants have Earth location evidence on their individual Wiki pag
 ## Plains regional resource rolls
 
 The [Plains of Eidolon mission](https://wiki.warframe.com/w/Plains_of_Eidolon) lists the Earth resource pool. Thirteen individually documented Tusk variants have a 7% official Region Resource roll. The two identical Tusk Hellion rows describe one published roll and are not added together. The 52 conditional routes retain the Plains location. Individual spawn conditions remain under review.
+
+## Grandmother rotating decorations
+
+Twelve exact decoration identities are linked to Grandmother. The published daily prices range from 5 to 20 Entrati Tokens and may use two token types. The exact daily price remains variable. The source is [Entrati](https://wiki.warframe.com/w/Entrati) and the [vendor listing](https://wiki.warframe.com/w/Module:Vendors/data). These scoped offers do not establish item-wide completeness.

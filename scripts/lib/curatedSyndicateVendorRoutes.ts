@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import { SY, type SyndicateId } from "../../src/domain/ids/syndicateIds";
+import { PR } from "../../src/domain/ids/prereqIds";
+import grandmotherDecorations from "../data/grandmother-decoration-offers.v1.json";
 import { SYNDICATE_VENDOR_CATALOG, type SyndicateCostLine } from "../../src/domain/catalog/syndicates/syndicateVendorCatalog";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import { resolveExactCatalogAlias, type CatalogAliasCandidate } from "./normalizedAcquisitionRoutes";
@@ -148,7 +150,10 @@ export function buildCuratedSyndicateVendorRoutes(
             if (configuredSource.offeringType === "prospecting-blueprint" && !prospecting) continue;
             const prospectingPrefix = configuredSource.syndicateId === SY.SOLARIS_UNITED
                 ? "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/" : "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/";
-            let reward = prospecting ? resolveExactCatalogAlias(aliasIndex, `${prospecting[1]} Blueprint`, (candidate) =>
+            const decorationId = configuredSource.sourceId === "data:vendor/deimos/grandmother"
+                ? (grandmotherDecorations.items as Record<string, string>)[offering.name] : undefined;
+            let reward = decorationId ? resolveExactCatalogAlias(aliasIndex, offering.name, candidate => candidate.catalogId === decorationId)
+                : prospecting ? resolveExactCatalogAlias(aliasIndex, `${prospecting[1]} Blueprint`, (candidate) =>
                 candidate.lotusPath.startsWith(prospectingPrefix)
                 && getProductionRecipesForBlueprint(candidate.catalogId).some((recipe) => recipe.blueprintRequirements.some((bp) =>
                     bp.itemId === candidate.catalogId && bp.consumption === "reusable"))) : resolveExactCatalogAlias(aliasIndex, offering.name);
@@ -181,7 +186,10 @@ export function buildCuratedSyndicateVendorRoutes(
             const inputs: AcquisitionRoute["inputs"] = [];
             const costs: AcquisitionRoute["costs"] = [];
             let unresolvedCost: VendorRouteDiagnostic["reason"] | null = null;
-            for (const line of offering.costs) {
+            if (decorationId && (offering.costs.length !== 1 || offering.costs[0]?.kind !== "other"
+                || offering.costs[0].label !== "Daily rotation, 5–20 randomized Entrati Tokens across up to two types"))
+                throw new Error("Review Grandmother decoration price: " + offering.name);
+            for (const line of decorationId ? [] : offering.costs) {
                 const resolved = resolveCost(line, aliasIndex, configuredSource.syndicateId);
                 if (typeof resolved === "string") { unresolvedCost = resolved; break; }
                 if (resolved.input) inputs.push(resolved.input);
@@ -200,7 +208,7 @@ export function buildCuratedSyndicateVendorRoutes(
             const normalizedCosts = costs.sort((a, b) => String(a.currencyId).localeCompare(String(b.currencyId))
                 || Number(a.amount) - Number(b.amount));
             const rank = offering.rankRequired ?? 0;
-            const prerequisites: AcquisitionRoute["prerequisites"] = rank > 0
+            const prerequisites: AcquisitionRoute["prerequisites"] = decorationId ? [{ kind: "quest", id: PR.HEART_OF_DEIMOS }] : rank > 0
                 ? configuredSource.offeringType === "prospecting-blueprint" || configuredSource.completeRankedVendor
                     ? [{ kind: "syndicate-rank", id: `${configuredSource.syndicateId}_rank${rank}` }]
                     : [{ kind: "syndicate-rank", id: configuredSource.syndicateId, minimum: rank }]
@@ -208,6 +216,8 @@ export function buildCuratedSyndicateVendorRoutes(
             const routeContext: AcquisitionRoute["context"] = {
                 vendorId: configuredSource.sourceId,
                 locationLabel: source.label,
+                ...(decorationId ? { rotation: "Daily", availabilityWindow: "Daily rotation",
+                    variant: "Randomized price: 5–20 Entrati Tokens across up to two types" } : {}),
                 ...(rank > 0 ? { variant: `Syndicate rank ${rank}` } : {}),
                 ...(offering.notes ? { availabilityWindow: offering.notes } : {}),
                 ...(configuredSource.offeringType === "nightwave-alt-helmet" ? { rotation: "Nightwave Cred Offerings" } : {}),
@@ -228,18 +238,26 @@ export function buildCuratedSyndicateVendorRoutes(
                 sourceId: configuredSource.sourceId,
                 sourceKind: configuredSource.offeringType === "nightwave-alt-helmet" ? "nightwave" : "vendor",
                 context: routeContext,
-                quantityMin: configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
-                quantityMax: configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
+                quantityMin: decorationId || configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
+                quantityMax: decorationId || configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
                 chance: { kind: "known", value: 1, semantics: "guaranteed" },
                 inputDisposition: normalizedInputs.length ? "known" : "none",
                 inputs: normalizedInputs,
-                costsDisposition: normalizedCosts.length ? "known" : "none",
+                costsDisposition: decorationId ? "partially-known" : normalizedCosts.length ? "known" : "none",
                 costs: normalizedCosts,
-                prerequisitesDisposition: rank > 0 && configuredSource.offeringType !== "prospecting-blueprint"
+                prerequisitesDisposition: decorationId ? "partially-known" : rank > 0 && configuredSource.offeringType !== "prospecting-blueprint"
                     && !configuredSource.completeRankedVendor ? "partially-known" : "known",
                 prerequisites,
                 availability: "available",
-                evidence: [evidence, reward.candidate.evidence, ...(excludedLegacyConversion ? [{
+                evidence: [evidence, reward.candidate.evidence, ...(decorationId ? [{
+                    source: "warframe-wiki" as const, dataset: "Warframe Wiki: Grandmother decorations",
+                    field: "Daily rotation and randomized Entrati Token prices",
+                    sourceUrl: "https://wiki.warframe.com/w/Entrati", confidence: "verified" as const,
+                }, {
+                    source: "warframe-wiki" as const, dataset: "Warframe Wiki: Vendors/data",
+                    field: "Grandmother rotating decoration offers",
+                    sourceUrl: "https://wiki.warframe.com/w/Module:Vendors/data", confidence: "verified" as const,
+                }] : []), ...(excludedLegacyConversion ? [{
                     source: "warframe-wiki" as const, dataset: "Warframe Wiki: Arcane Helmet",
                     recordKey: "Legacy conversion blueprints", field: "statless replacement and removed conversion",
                     sourceUrl: "https://wiki.warframe.com/w/Arcane_Helmet", confidence: "verified" as const,

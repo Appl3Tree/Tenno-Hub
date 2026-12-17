@@ -40,6 +40,7 @@ describe("regional enemy resource rolls", () => {
         expect(tusk?.evidence).toContainEqual(expect.objectContaining({ sourceUrl: "https://wiki.warframe.com/w/Lancer" }));
         const hellion = routes.filter(r => r.sourceId === "data:resourcebyavatar/tusk-hellion");
         expect(hellion).toHaveLength(4);
+        expect(hellion.map(classifyRouteAvailability)).toEqual(Array(4).fill("permanent"));
         expect(hellion[0]?.evidence[0]?.field).toContain("identical published rows consolidated");
         expect(new Set(routes.map(r => r.id)).size).toBe(routes.length);
         expect(routes.filter(r => r.sourceId === "data:resourcebyavatar/butcher" && r.rewardItemId.endsWith("/Salvage")))

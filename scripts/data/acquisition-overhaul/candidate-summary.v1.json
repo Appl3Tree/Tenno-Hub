@@ -26,12 +26,12 @@
       "vaulted-relic-required": 562
     }
   },
-  "routeSnapshotSha256": "933bdec98d810fa69482ad23cfa1d88890b316795bf4f6fe703e942437753898",
+  "routeSnapshotSha256": "4e0ccf2b1390e9b12a7be377bd22f779f5e197396a9d85b0b718c0e8e8c10d09",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
   "missingCatalogReferences": [],
-  "totalRoutes": 52041,
+  "totalRoutes": 52053,
   "recipeCount": 1876,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
@@ -40,7 +40,7 @@
       "mission": 13391,
       "enemy": 8768,
       "relic": 20144,
-      "vendor": 2913,
+      "vendor": 2925,
       "other": 528,
       "market": 609,
       "event": 146,
@@ -53,12 +53,12 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39299,
+      "known": 39311,
       "unknown": 3926,
       "conditional": 8816
     },
     "availability": {
-      "available": 29082,
+      "available": 29094,
       "unknown": 22926,
       "retired": 30,
       "temporarily-unavailable": 3
@@ -67,17 +67,17 @@
       "none": 39765,
       "unknown": 4695,
       "known": 7555,
-      "partially-known": 26
+      "partially-known": 38
     },
     "prerequisites": {
-      "partially-known": 23470,
+      "partially-known": 23482,
       "unknown": 22597,
       "known": 5969,
       "none": 5
     },
     "quantity": {
       "unrecorded": 13745,
-      "recorded": 38296
+      "recorded": 38308
     },
     "categories": {
       "Skins": 6879,
@@ -171,8 +171,8 @@
       "arcane": 140
     },
     "itemRoutePresence": {
-      "neither": 14127,
-      "direct": 9115,
+      "neither": 14115,
+      "direct": 9127,
       "recipe-only": 1308
     }
   },
@@ -1023,10 +1023,9 @@
     "officialConflictingContexts": 49,
     "vendorUnresolved": {
       "reward-missing": 2,
-      "reward-ambiguous": 2,
-      "unsupported-cost": 11
+      "reward-ambiguous": 2
     },
-    "queuedSourceRecords": 986
+    "queuedSourceRecords": 975
   },
   "note": "Candidate duplicates require context review. Existing evidence is indexed, not independently verified. Categories overlap.",
   "research": {
@@ -1034,13 +1033,13 @@
     "regionalEnemySourceCount": 710,
     "sourceWorkStatuses": {
       "blocked": 8,
-      "pending": 729,
+      "pending": 718,
       "in progress": 237,
       "verified": 12
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10267,
+    "fieldReviews": 10279,
     "factionAugmentReviews": 390,
     "syndicatePackAyaReviews": 6,
     "factionSpecterReviews": 12,
@@ -1053,10 +1052,10 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4132,
-    "reviewedRoutes": 13168,
+    "reviewedRoutes": 13180,
     "itemStatuses": {
-      "pending": 19212,
-      "in progress": 4412,
+      "pending": 19200,
+      "in progress": 4424,
       "verified": 923,
       "blocked": 3
     },

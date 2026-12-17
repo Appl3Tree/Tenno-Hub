@@ -242,3 +242,7 @@ Focused regional tests and lint passed. Historical and current-main audits, sour
 The candidate audit passed with 52 new conditional routes and scoped reviews. The first focused test exposed the duplicated Tusk Hellion row. The generator now checks the exact expected multiplicity and values and records consolidation in the route evidence.
 
 Focused regional tests and lint, historical and current-main audits, source and prerequisite checks, farming availability and obtainability, snapshot, production and recommendation validators, and the production build passed. Repeated generation reproduced compressed SHA256 1760e9690545d14fa79c94ae74f09fd02bad90d32fc34c901cf980f7dafaee30. Full optimizer acceptance and independent review remain open.
+
+## Grandmother decoration validation
+
+Nine focused tests passed across the vendor and regional suites. The candidate, historical and current-main audits passed, along with source, prerequisite, farming availability, obtainability, snapshot, production farming, recommendation and scoped lint checks. The production build passed. Repeated generation reproduced snapshot SHA256 e1ad54392758f2f9794f2532b3f68188a672e9ffe24206aeb5a251b1cd55fcae. Full optimizer acceptance, independent review and browser performance comparison remain open.

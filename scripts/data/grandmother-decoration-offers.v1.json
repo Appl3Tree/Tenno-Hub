@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-12-17",
+  "scope": "Grandmother daily rotating decorations. Exact token types and prices vary.",
+  "items": {
+    "Ansophys": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropOrokinBeamBase",
+    "Auroron": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropOrokinFloorLight",
+    "Glynort": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedCystC",
+    "Groptic": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedPlantC",
+    "Kybus": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropOrokinBlock",
+    "Lychnus": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropEntratiLamp",
+    "Rolizor": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedCrate",
+    "Spilosect": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedPlantA",
+    "Sprongi": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedCystD",
+    "Veforg": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedPlantE",
+    "Orokin Tree Planter": "items:/Lotus/Types/Items/ShipDecos/Props/Nokko/LisetPropOroPlanterSmallNoTree",
+    "Vitrific Outcrop Decoration": "items:/Lotus/Types/Items/ShipDecos/Props/LisetPropOrbStone"
+  }
+}

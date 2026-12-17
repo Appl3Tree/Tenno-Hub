@@ -178,3 +178,7 @@ The Frontier list pins the official snapshot and links each named variant to its
 ## Plains regional evidence
 
 The Tusk list supplies a Plains location label while selecting the documented Earth pool. The generator checks the expected official row count and identical values for the duplicate Hellion rows. The Ferrite migration chain reconstructs each earlier fingerprint.
+
+## Rotating vendor prices
+
+Grandmother decoration routes preserve the published range and daily rotation in their context. They use a partially known cost disposition and omit fixed numeric costs. The review ledger fingerprints each route. Consolidated Tusk Hellion resource rows retain their regional availability classification.

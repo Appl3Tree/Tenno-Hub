@@ -203,3 +203,7 @@ Added 36 scoped reviews for nine Frontier variants and reconciled the Ferrite co
 ## Plains regional resource rolls
 
 Added 52 scoped reviews for thirteen documented Tusk variants on the Plains. Recorded the duplicate official Hellion rows as one opportunity and preserved the prior Ferrite coverage fingerprint.
+
+## Grandmother rotating decorations
+
+Added twelve daily decoration offers and scoped reviews. Recorded the published token range and left exact daily prices open. Corrected regional availability classification for the consolidated Tusk Hellion rows.
