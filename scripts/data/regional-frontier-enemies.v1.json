@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "officialSnapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "observedDate": "2026-12-17",
+  "scope": "The named Frontier variants have Earth in their Wiki planet infobox or description. Routes apply only where each enemy spawns.",
+  "regions": [
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Lancer",
+      "nonSurvival": false,
+      "enemies": [
+        "Frontier Lancer"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Butcher",
+      "nonSurvival": false,
+      "enemies": [
+        "Frontier Butcher"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Trooper",
+      "nonSurvival": false,
+      "enemies": [
+        "Frontier Trooper"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Eviscerator",
+      "nonSurvival": false,
+      "enemies": [
+        "Frontier Eviscerator"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Heavy_Gunner",
+      "nonSurvival": false,
+      "enemies": [
+        "Frontier Heavy Gunner"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Hellion",
+      "nonSurvival": false,
+      "enemies": [
+        "Frontier Hellion"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Regulator",
+      "nonSurvival": false,
+      "enemies": [
+        "Frontier Regulator"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Seeker",
+      "nonSurvival": false,
+      "enemies": [
+        "Frontier Seeker"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Bailiff",
+      "nonSurvival": false,
+      "enemies": [
+        "Frontier Bailiff"
+      ]
+    }
+  ]
+}

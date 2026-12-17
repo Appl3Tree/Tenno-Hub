@@ -836,6 +836,29 @@ if (candidate) {
                 review.key === source.reviewKey && review.itemId === item.itemId && review.sourceId === source.sourceId && review.fingerprint)))
             throw new Error("Stale item source coverage: " + item.itemId);
     }
+    const frontier = JSON.parse(await readFile("scripts/data/acquisition-overhaul/regional-frontier-review-migration.v1.json", "utf8")) as {
+        schemaVersion: number; itemId: string; previousFingerprint: string; currentFingerprint: string;
+        addedSources: string[]; addedRouteIds: string[]; reviewKeys: string[]; listSha256: string; poolSha256: string; reason: string };
+    const frontierItem = coverage.items.find(item => item.itemId === frontier.itemId);
+    const frontierIds = new Set(frontier.addedRouteIds);
+    const frontierFacts = routes.filter(r => r.rewardItemId === frontier.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    const priorFrontierFacts = frontierFacts.filter(r => !frontierIds.has(r.id));
+    const reviewScopesForFrontier = new Map(reviews.reviews.map((r: { key: string; scope: string }) => [r.key, r.scope]));
+    const frontierRoutes = routes.filter(r => r.id.startsWith("route:regional-enemy-resource/") && frontier.addedSources.includes(r.sourceId));
+    if (frontier.schemaVersion !== 1 || frontier.itemId !== "items:/Lotus/Types/Items/MiscItems/Ferrite"
+        || !frontierItem || frontierItem.routeFingerprint !== frontier.currentFingerprint
+        || researchFingerprint(priorFrontierFacts) !== frontier.previousFingerprint
+        || researchFingerprint(frontierFacts) !== frontier.currentFingerprint || !frontier.reason
+        || frontier.addedSources.length !== 9 || new Set(frontier.addedSources).size !== 9
+        || frontier.addedSources.some(id => !frontierItem.sources.some(s => s.sourceId === id))
+        || frontierIds.size !== 9 || frontier.addedRouteIds.length !== 9
+        || frontier.addedRouteIds.some(id => !frontierFacts.some(r => r.id === id && frontier.addedSources.includes(r.sourceId)))
+        || frontierRoutes.length !== 36 || frontier.reviewKeys.length !== 36 || new Set(frontier.reviewKeys).size !== 36
+        || frontier.reviewKeys.some(key => reviewScopesForFrontier.get(key) !== "regional-enemy-resource")
+        || frontierRoutes.some(r => !frontier.reviewKeys.includes(r.rewardItemId + "|" + r.sourceId))
+        || frontier.listSha256 !== hashText(await readFile("scripts/data/regional-frontier-enemies.v1.json"))
+        || frontier.poolSha256 !== hashText(await readFile("scripts/data/region-resource-pools.v1.json")))
+        throw new Error("Stale Frontier regional review migration");
     const regional = JSON.parse(await readFile("scripts/data/acquisition-overhaul/regional-source-registration-review.v1.json", "utf8")) as {
         schemaVersion: number; itemId: string; previousFingerprint: string; currentFingerprint: string;
         addedSources: string[]; reviewMigrations: Array<{ key: string; from: string; to: string; reason: string }> };

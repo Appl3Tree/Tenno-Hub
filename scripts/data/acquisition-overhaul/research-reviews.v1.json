@@ -83893,6 +83893,1302 @@
       "nextAction": "Review remaining encounter alternatives and item-wide coverage.",
       "reviewedAt": "2026-12-17",
       "fingerprint": "15788e3ef7ba4135c7a579def2ced34f4d3a1fa6330cdec599edb7363d9be263"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/frontier-regulator",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/frontier-regulator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/0a4aee8b095b14ee7e9cbabd\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Regulator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "b85e886470314fbb31a1054aefdba1f93f87cbcdb7d631bd4c63860a973c0328"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/frontier-eviscerator",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/frontier-eviscerator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/0f8d7b9085ac8dbea83a034e\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Eviscerator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "3ebc4a23582d408540605fa14185cd953982b1fa246a53f93e3cd53a4e32f603"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/frontier-lancer",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/frontier-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/12ade80fe120f79bf420694c\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "0843ba07d9e3303589bcaf51655e9c46d0ccc8d35b3a139b31d7e08164ef1123"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/frontier-lancer",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/frontier-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/1ce2c4633342dc6bc805db6e\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "e7af866a30d66eab3fd938e2735e446fb78adcd6168d2606d7f4d7830110d2f5"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/frontier-heavy-gunner",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/frontier-heavy-gunner",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/280f16fc05221cc3fec0124b\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Heavy_Gunner",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "8ab623f31c9c9f59fba8adcb7c556e1bfe10c50b846fa22bac85fa3d4ebb3c15"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/frontier-trooper",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/frontier-trooper",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/313e37326164c96d5349ea50\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Trooper",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "77e12c3335d80a49303392cd374eadab9048969f983d9b4005f7777d41a3b10b"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/frontier-hellion",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/frontier-hellion",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/44f42793cee9b13622d78d72\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hellion",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "9d48edcb8219ef58dedeb11b9d52dc10d1ef034ea7f1df1d743d75c0477d2555"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/frontier-bailiff",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/frontier-bailiff",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/4560a31902ff8b07e41b03a2\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Bailiff",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "8ee9b8fbf56f379ca21828e38846d1648d9d84dc54fb2b3264a35b7b0408845f"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/frontier-butcher",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/frontier-butcher",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/45afeaef8c9f4c91c2a46279\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Butcher",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "8d337c0bc2d4ec986497e6055f36747f2bef6159be5c591b27284b2235248fad"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-regulator",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/frontier-regulator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/501ac7b458171f8fee5a44ad\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Regulator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "a71877c1dde35011a580e90079cb004c072dd7781c61a1daf8c5a18e23e60850"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/frontier-hellion",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/frontier-hellion",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/5155f183d105c21557f350ce\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hellion",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "1c6754c0741c92ac4451eea75b504ab365a7f8ca8b4d201c0e7c6721c2284dca"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-hellion",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/frontier-hellion",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/5438da13a28d256e0864c3fa\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hellion",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "05179dfe957a154749cb1c113927a01682864c14933e51e984313498f008a9ed"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/frontier-regulator",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/frontier-regulator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/546cfe76cc8565c51dfd1a26\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Regulator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "fba3c7c5c75e510f74a79274c24440fc5af854d494ddcebebb775d250e2a8389"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/frontier-butcher",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/frontier-butcher",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/5c6865786e752713d7874848\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Butcher",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "c7c703a5d993ec1616835019b2e556b86a85e54829223284b7af81120c19c0d2"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-lancer",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/frontier-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/5daf3e7ea4b92397ef720c18\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "2ed9266adf63e949e4fc5d4d90bddd7f1fc0b51869d86c6aaae9bd480eca1a2e"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/frontier-trooper",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/frontier-trooper",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/61dd9277bfa8a143ac5056fe\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Trooper",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "9a52c027fe559df60f7e2ae5961b7a7dbd6066fb675a970163a2ea479fc036a0"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-heavy-gunner",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/frontier-heavy-gunner",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/64e1fea647bee330bcf037c7\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Heavy_Gunner",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "56c003bfec6e2b8398929adfdfc00bfa35055c08f671f19c5fe143181c318975"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/frontier-hellion",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/frontier-hellion",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/6c7276b8b3141081f7fbb5e3\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hellion",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "f4764c9a0ef4bc2a64f55ed3125e1972140d7083595c7eb8a09796ceee48796d"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/frontier-eviscerator",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/frontier-eviscerator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/7344ee9534b70d5fe9490814\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Eviscerator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "bc504d923a6646e7e41062f5829199284c8645385fd611e8ed80b9ee1846f47e"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/frontier-lancer",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/frontier-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/7d7c0d17d8a728cdcf2e6a24\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "707fc088419dd51c9017f9f45e17b95d27ac9b6409d4d81a1bb99f35bb5c2437"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/frontier-regulator",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/frontier-regulator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/9aee0bfe8d0c927a8ce0f03a\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Regulator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "d57b73ce3ecafa8bd00b4bb228a1a6bad29cbfe53bb3b662bd8bcda1e678ced7"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/frontier-seeker",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/frontier-seeker",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/9edeae7a1bdf04d518065ef4\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Seeker",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "4bd00d9cfa4f663e8059bac24642726c03c3b01166e9543b5607912c1ea770ce"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/frontier-bailiff",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/frontier-bailiff",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/9ffa6718e0544a60313f21f1\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Bailiff",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "4364d85b7c0842eb7850ced9bd7a49e3ffbd094bf8da996ccd2cf87e983cd10a"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/frontier-butcher",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/frontier-butcher",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/a116637e63876c3fd2c572c2\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Butcher",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "8aece0e452b08e6aebaa63a1b59e4c41c5beb520075347c03be51c0652aeab3f"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-trooper",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/frontier-trooper",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/b21ce15866f83ad94b1cddd2\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Trooper",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "f0b57de2f5de696904e18d624d47f42aa03603a68bcff47063568fcee0fe5771"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-butcher",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/frontier-butcher",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/b3556efa9d48b42d7038a573\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Butcher",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "43b3a7e09d094df93d96a11ae0ae56375468e4b3a2ba0104bc6acaaaa1838dcc"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/frontier-heavy-gunner",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/frontier-heavy-gunner",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/b3bf9e5bf457f9043c8b6dd8\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Heavy_Gunner",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "110570b5a656ea4b36f26a1f39fd069ed6d9254b7c88b2957e93873051fc8df6"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/frontier-bailiff",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/frontier-bailiff",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/b3f039e485ef036d896c045a\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Bailiff",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "0e4956f10968d7dcd7be45c95ac896adc5c26022ecfce9bf9fced65669eabdcd"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/frontier-eviscerator",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/frontier-eviscerator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/ba89b945be30a987a2bb530c\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Eviscerator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "2f2fae34f5afec11362560e036c7780be39dfd05581f591366effada3a762a04"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-eviscerator",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/frontier-eviscerator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/bea142bf580419243f11d882\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Eviscerator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "16ca9af502fba61c15364527d7d96551afd26b20962e5218003ee4b52c28a4ac"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-seeker",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/frontier-seeker",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/bf9e21f7803b3a6e7bb4cda3\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Seeker",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "90905e8fc513aab23f4686323db73c0393940673a4a540a9dc3cfa10efdd1811"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/frontier-seeker",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/frontier-seeker",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/d8286dac02e1c44907424ce1\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Seeker",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "34f3d3803227952b5d64e293873a0ef0054b21a97b91e30f9f2d2ccf44190469"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/frontier-seeker",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/frontier-seeker",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/f0c01467b2aba8b3b3b1d906\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Seeker",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "1ce88d573980e74ccff29bf89fd826a86a97ca22f84ac2bfe30c5ff6e4165efe"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-bailiff",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/frontier-bailiff",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/f7f1ec2f3908b6b4903ace8e\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Bailiff",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "c8c91214fe1b958abacb8cfa8dcd95a2c9ffe5f9311d82e035b9a21d6814568f"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/frontier-trooper",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/frontier-trooper",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/f8790c9001ccbf3f4e2e15a4\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Trooper",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "52460bab172eabd7f4969d7950a0da1d18939e61de5820fdbb78f27299ce3412"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/frontier-heavy-gunner",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/frontier-heavy-gunner",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Frontier enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/fb7917a67d6e5f9bef6802de\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Frontier variant regional roll on Earth where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Heavy_Gunner",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 82d8faab7e83dcf387c6ddeb1af6394a96a4e01db6dc0b8e5c94368aab72854b"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "8e333bbfd2fa7690377b4f42d7afca36975a118c9bfc8e613bbaaccd516e3af2"
     }
   ]
 }

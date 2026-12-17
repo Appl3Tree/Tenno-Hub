@@ -27,7 +27,7 @@ Regenerate normalized routes and audit ledgers, then run the documented validato
 ## Scoped source corrections
 
 Named Riven rewards use exact Wiki internal paths. Narmer bounty routes preserve each published quantity as a separate stage and rotation outcome. Tau Bits are currency payouts against the Credits balance, with their original local name and official equivalence evidence retained. Regional extractor observations remain separate from exact probabilities. Unknown source conditions remain excluded from recommendations.
-Non-item dispositions retain exact upstream Enemy and Node records with no inventory or acquisition graph roles. A pinned source hash guards the reviewed classification. Source-gap reviews preserve blocked records and reject changed source fingerprints. Boss-specific regional drops link a documented assassination location to its regional pool and retain the official outer roll. Höllars share the Credits balance in Höllvania.
+Non-item dispositions retain exact upstream Enemy and Node records with no inventory or acquisition graph roles. A pinned source hash guards the reviewed classification. Source-gap reviews preserve blocked records and reject changed source fingerprints. Boss-specific regional drops link a documented assassination location to its regional pool and retain the official outer roll. HÃ¶llars share the Credits balance in HÃ¶llvania.
 The final reconciliation preserves distinct cache bundle quantities. A full-snapshot audit checks the corresponding published chances. Index currency rewards share one canonical source and expose risk-specific wagers through source aliases. The wager is paid once per match. Regional enemy bit masks produce research leads only, and mission-local pickups receive a source disposition without a catalog item.
 
 Conclave shared reward tables are consolidated only after exact table and reward-context checks. The generated crosswalk retains original source IDs, route fingerprints and canonical targets. Superseded reviews remain in a separate archive. Item-wide checkpoints link every current source to a fingerprinted field review and preserve unresolved questions.
@@ -94,7 +94,7 @@ The generator combines exact official enemy trigger rows with pinned regional en
 
 The regional enemy builder also covers documented Drekar and Kuva variants. Review migrations preserve the earlier Salvage coverage fingerprint and validate the new source keys.
 
-The regional builder records Void level restrictions in route context. The necessary Earth–Mars gate remains partial because Void has four independent entry branches.
+The regional builder records Void level restrictions in route context. The necessary Earthâ€“Mars gate remains partial because Void has four independent entry branches.
 
 The regional builder verifies per-family trigger rates, including the 15% Vapos Ranger roll.
 
@@ -170,3 +170,7 @@ Aya is an exact catalog reward. Each pack purchase is represented as a possible 
 ## Arcane reward projections
 
 The generator compares exact Arcane identity, source and context while ignoring provenance-only table labels. An unclassified legacy projection is collapsed only when a single official slot matches. The canonical route retains the original evidence and a crosswalk marker. Scoped quantity reviews and projection fingerprints are audited and linked to the research queue.
+
+## Frontier regional evidence
+
+The Frontier list pins the official snapshot and links each named variant to its Wiki page. The generator combines the enemy trigger with the separate regional selection. The Ferrite migration reconstructs the prior fingerprint by removing the nine added routes.

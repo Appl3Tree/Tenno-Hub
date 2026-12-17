@@ -1602,7 +1602,7 @@
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
       "status": "in progress",
-      "routeFingerprint": "230976717d60688842ff12959188bc3f450adca322e0bb25bae84ba0ce1f177d",
+      "routeFingerprint": "ab729edd1be8dfe8af6d54b3a2c3b7272056fb6bb074410931b444683c0e4c7f",
       "sources": [
         {
           "sourceId": "data:conclave",
@@ -1913,6 +1913,42 @@
           "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/eviscerator"
         },
         {
+          "sourceId": "data:resourcebyavatar/frontier-bailiff",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-bailiff"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/frontier-butcher",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-butcher"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/frontier-eviscerator",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-eviscerator"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/frontier-heavy-gunner",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-heavy-gunner"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/frontier-hellion",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-hellion"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/frontier-lancer",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-lancer"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/frontier-regulator",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-regulator"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/frontier-seeker",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-seeker"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/frontier-trooper",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/frontier-trooper"
+        },
+        {
           "sourceId": "data:resourcebyavatar/fusion-moa",
           "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/fusion-moa"
         },
@@ -2004,8 +2040,7 @@
         "Verify individual mission access and other special activity alternatives."
       ],
       "nextAction": "Verify remaining access and unrecorded drop fields before certifying the item."
-    }
-,
+    },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
       "status": "in progress",

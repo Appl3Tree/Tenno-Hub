@@ -25,7 +25,7 @@ Qualitative dependency closure finds 594 permanent and 361 conditional paths at 
 
 The exact-key duplicate detector reports zero groups. Semantic review remains open. The enemy resource crosswalk links matching parent and reward IDs. Official mod table fingerprints link complete distributions to exact WFCD parents. The named-mod crosswalk uses pinned names and paths.
 
-Requiem I–IV retain owned opening and Palladino purchase routes. Eterna opening remains unresolved because the published 9.5% entries conflict with Update 42's equal-weight rule. Landing craft drops use consumed blueprint identities from the public export. The Foundry compiler adds recipes for landing craft components, legacy helmets and Eidolon Lenses.
+Requiem Iâ€“IV retain owned opening and Palladino purchase routes. Eterna opening remains unresolved because the published 9.5% entries conflict with Update 42's equal-weight rule. Landing craft drops use consumed blueprint identities from the public export. The Foundry compiler adds recipes for landing craft components, legacy helmets and Eidolon Lenses.
 
 Regional pickups carry tracked gates and retain unknown initial rolls. Pinned regional tables provide conditional selection rates where supported. Extractor methods distinguish observed Titan samples from unpublished exact probabilities. Market bundles, one-time Junction tasks and Conclave rewards are separate methods. Constellations mission and vendor routes retain their actual rewards and costs.
 
@@ -122,7 +122,7 @@ The source coverage report links 118 of 710 official regional enemy source ident
 
 ## Research Dante and Armatus
 
-Eight official Armatus blueprint rewards now retain their exact rotation, probability, quantity and quest gates. Loid offers the eight blueprints, Riven Transmuter, two Captura scenes and Sanctum Simulacrum access at the pinned Vessel Capillaries prices. The one-time Simulacrum unlock remains claim-state dependent. Normal and Steel Path Demolishers yield 2–4 and 5–7 Capillaries respectively, without resource booster effects. Five ambiguous blueprint names were corrected. The 22 scoped reviews cover 24 routes and leave whole-item completeness open.
+Eight official Armatus blueprint rewards now retain their exact rotation, probability, quantity and quest gates. Loid offers the eight blueprints, Riven Transmuter, two Captura scenes and Sanctum Simulacrum access at the pinned Vessel Capillaries prices. The one-time Simulacrum unlock remains claim-state dependent. Normal and Steel Path Demolishers yield 2â€“4 and 5â€“7 Capillaries respectively, without resource booster effects. Five ambiguous blueprint names were corrected. The 22 scoped reviews cover 24 routes and leave whole-item completeness open.
 
 
 ## Relic mission reconciliation
@@ -135,7 +135,7 @@ The crosswalk removes 326 category-only summaries covered by published stage-spe
 
 ## Laboratory and Nano Spores review
 
-Four unsupported legacy Conclave resource entries are excluded against the complete official Variant Team Annihilation rotation. Albrecht’s Laboratories use their own resources; the documented Eximus exception is represented separately with unknown selection and yield. The Nano Spores ledger links 102 current sources, with remaining questions open. Sixteen earlier reviews retain their original facts in a migration.
+Four unsupported legacy Conclave resource entries are excluded against the complete official Variant Team Annihilation rotation. Albrechtâ€™s Laboratories use their own resources; the documented Eximus exception is represented separately with unknown selection and yield. The Nano Spores ledger links 102 current sources, with remaining questions open. Sixteen earlier reviews retain their original facts in a migration.
 
 ## Acquisition source checkpoint
 
@@ -198,3 +198,7 @@ The [Specter page](https://wiki.warframe.com/w/Specter) documents five-unit bund
 ## Arcane reward projections
 
 The official-table Arcane crosswalk links 191 removed legacy projections to their verified canonical routes. Six further exact named reward slots record one Arcane. The crosswalk excludes protected item reviews, ambiguous identities, conflicting evidence, differing contexts and routes with recorded costs or inputs. Item-wide completeness remains open.
+
+## Frontier regional resource rolls
+
+Nine Frontier variants have Earth location evidence on their individual Wiki pages. The official enemy table reports a 7% Region Resource roll. The Earth pool supplies the conditional selection and quantity for Ferrite, Rubedo, Neurodes and Detonite Ampules. The 36 routes remain conditional on the enemy spawning. Mission-specific access remains under review.

@@ -14,7 +14,7 @@ const catalog = Object.fromEntries(Object.values(pools.ids).map(path => ["items:
 describe("regional enemy resource rolls", () => {
     it("uses the exact enemy roll and regional selection separately", () => {
         const routes = buildRegionalEnemyResourceRoutes(official.rows, catalog, SOURCE_INDEX_BASE, official.sha256);
-        expect(routes).toHaveLength(854);
+        expect(routes).toHaveLength(890);
         const drekar = routes.find(r => r.sourceId === "data:resourcebyavatar/drekar-lancer" && r.rewardItemId.endsWith("/PolymerBundle"));
         const kuva = routes.find(r => r.sourceId === "data:resourcebyavatar/kuva-heavy-gunner" && r.rewardItemId.endsWith("/Salvage"));
         expect(drekar?.context.locationLabel).toBe("Uranus");
@@ -28,6 +28,12 @@ describe("regional enemy resource rolls", () => {
         expect(ranger?.chance).toMatchObject({ kind: "conditional", trigger: { kind: "known", value: 0.15 } });
         const ballista = routes.filter(r => r.sourceId === "data:resourcebyavatar/ballista" && r.rewardItemId.endsWith("/Salvage"));
         expect(ballista.map(r => r.context.locationLabel).sort()).toEqual(["Mars", "Sedna"]);
+        const frontier = routes.find(r => r.sourceId === "data:resourcebyavatar/frontier-lancer" && r.rewardItemId.endsWith("/Neurode"));
+        expect(frontier).toMatchObject({ quantityMin: 1, quantityMax: 1, context: { locationLabel: "Earth" },
+            chance: { kind: "conditional", trigger: { kind: "known", value: 0.07 } } });
+        expect(frontier?.chance.kind === "conditional" ? frontier.chance.value : 0).toBeCloseTo(0.0201);
+        expect(frontier?.evidence).toContainEqual(expect.objectContaining({ sourceUrl: "https://wiki.warframe.com/w/Lancer" }));
+        expect(routes.filter(r => r.sourceId === "data:resourcebyavatar/frontier-bailiff")).toHaveLength(4);
         expect(new Set(routes.map(r => r.id)).size).toBe(routes.length);
         expect(routes.filter(r => r.sourceId === "data:resourcebyavatar/butcher" && r.rewardItemId.endsWith("/Salvage")))
             .toHaveLength(1);
