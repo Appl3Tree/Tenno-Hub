@@ -1,3 +1,4 @@
+import { buildNetracellLanthorn, buildNetracellLanthornReviews } from "../lib/netracellLanthorn";
 import { buildVendorIdentityReviews } from "../lib/vendorIdentityReviews";
 import { buildGrandmotherDecorationReviews } from "../lib/grandmotherDecorationReviews";
 import { buildSyndicatePackAya, buildSyndicatePackAyaReviews, buildSyndicatePackPoolResearch } from "../lib/reconcileSyndicatePackAya";
@@ -737,6 +738,7 @@ async function main(): Promise<void> {
         new Set(relicVaultStatus.vaulted), new Set(relicVaultStatus.baro));
     const relicReconciliation = reconcileOfficialRelicLocations(officialRoutes, relicAcquisitionRoutes);
     const coveredRelicKeys = new Set(relicReconciliation.accepted.map(officialRelicRouteKey).filter((key): key is string => key !== null));
+    const netracellLanthorn = buildNetracellLanthorn(officialRows, effectiveCatalog.recordsById, effectiveSourceIndex);
     const regionalBossReport = buildRegionalBossResourceRoutes(officialRows, effectiveCatalog.recordsById);
     const narmerReport = buildNarmerBountyRoutes(officialRows);
     if (narmerReport.routes.length !== 48) throw new Error("Narmer bounty table changed. Review both source tables before replacing routes.");
@@ -757,7 +759,7 @@ async function main(): Promise<void> {
     const unresolvedOfficialGaps = initialUnresolvedOfficialGaps.filter((gap) => {
         if (gap.rowIndex === undefined) return !(gap.reason === "conflicting-official-rows"
             && gap.candidateIds?.length && gap.candidateIds.every(id => narmerOriginalIds.has(id)));
-        if (narmerReport.coveredRowIndexes.has(gap.rowIndex) || regionalBossReport.coveredRowIndexes.has(gap.rowIndex) || currencyReport.coveredRowIndexes.has(gap.rowIndex)) return false;
+        if (gap.rowIndex === netracellLanthorn.coveredRowIndex || narmerReport.coveredRowIndexes.has(gap.rowIndex) || regionalBossReport.coveredRowIndexes.has(gap.rowIndex) || currencyReport.coveredRowIndexes.has(gap.rowIndex)) return false;
         return gap.row.section !== "Missions" || !coveredRelicKeys.has(officialRelicRowKey(gap.row));
     });
     const rowsResolvedByCurrencies = initialUnresolvedOfficialGaps.filter(gap => gap.rowIndex !== undefined
@@ -826,6 +828,7 @@ async function main(): Promise<void> {
     const excludedConclave: UnsupportedConclaveResource[] = [];
     const supportedConclave = reconcileUnsupportedConclaveResources(afterBountySummaries, officialSnapshot.rows, entry => excludedConclave.push(entry));
     const basePublishableRoutes = annotateRefreshedModTables(reconcileConclaveVariantResourceSlots(supportedConclave, officialSnapshot.rows), triggerRefresh.sources, triggerRefresh.sourceSha256, triggerRefresh.rows);
+    basePublishableRoutes.push(netracellLanthorn.route);
     const cellViews = reconcileOrokinCellEnemyViews(basePublishableRoutes, officialSnapshot.rows);
     const fixedCells = reconcileFixedOrokinCellSources(cellViews.routes, officialSnapshot.rows);
     const questCells = reconcileQuestBossCellSources(fixedCells.routes, officialSnapshot.rows);
@@ -908,6 +911,8 @@ async function main(): Promise<void> {
         [...factionSpecters, ...syndicatePackAya, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)],
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
     const publishableRoutes = arcaneProjections.routes;
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/netracell-lanthorn-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildNetracellLanthornReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/vendor-identity-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildVendorIdentityReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/grandmother-decoration-reviews.v1.auto.json.gz"),

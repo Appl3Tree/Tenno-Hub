@@ -211,3 +211,7 @@ Added twelve daily decoration offers and scoped reviews. Recorded the published 
 ## Nightwave and Nightcap identities
 
 Resolved four vendor gaps using exact blueprint and resource paths. Corrected the Nightcap Kuva quantity and weekly limit. Retained the conflicting Vapor Specter rank evidence.
+
+## Netracell Lanthorn
+
+Added the guaranteed coffer reward and its scoped review. Preserved the Wiki’s reported exception to the weekly main reward limit.

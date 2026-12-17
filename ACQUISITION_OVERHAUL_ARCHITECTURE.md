@@ -186,3 +186,7 @@ Grandmother decoration routes preserve the published range and daily rotation in
 ## Vendor identity crosswalk
 
 The vendor crosswalk uses exact Lotus paths and checks each blueprint result against the pinned recipe export. The four scoped reviews preserve source evidence. The disputed Vapor Specter rank is marked partially known.
+
+## Netracell coffer
+
+The coffer has a dedicated route with the exact single-resource identity. Its official row is removed from the unmatched queue after reconciliation. The shared presentation uses the player-facing Netracells title.

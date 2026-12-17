@@ -214,3 +214,7 @@ Twelve exact decoration identities are linked to Grandmother. The published dail
 ## Vendor identity crosswalk
 
 The Nightwave offers resolve to the Equinox Clisthert and Wukong Macak blueprint identities. The Nightcap offers resolve to the Vapor Specter blueprint and the inventory Kuva resource. Exported recipe results distinguish the named blueprints. The current Wiki lists Vapor Specter at rank 2, while [Update 40](https://www.warframe.com/en/patch-notes/pc/40-0-0) listed rank 1. The route records the disagreement and the lower bound. [Update 44.1](https://www.warframe.com/en/patch-notes/pc/44-1-0) establishes 14,000 Kuva for 75 Fergolyte, three times per week.
+
+## Netracell Lanthorn
+
+The official coffer row and [Update 35](https://www.warframe.com/en/patch-notes/pc/35-0-0) establish a guaranteed Lanthorn. The [Lanthorn page](https://wiki.warframe.com/w/Entrati_Lanthorn) reports that it also drops after the weekly main reward cap. The route identifies the single resource and retains this exception as reported. The broader weekly reward restriction remains distinct.

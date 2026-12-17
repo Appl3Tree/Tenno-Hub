@@ -250,3 +250,7 @@ Nine focused tests passed across the vendor and regional suites. The candidate, 
 ## Vendor identity validation
 
 Seven focused vendor tests passed. The candidate, historical and current-main audits passed, as did source, prerequisite, farming availability, obtainability, snapshot, production farming, recommendation, scoped lint and production build checks. Repeated generation reproduced snapshot SHA256 8a1b78639a0a6403c2c0b674f3ed0fd1e3c59b801995353480f3a65eccd02ea8. Full optimizer acceptance, independent review and browser performance comparison remain open.
+
+## Netracell validation
+
+Eleven focused route and presentation tests passed. Candidate, historical and current-main audits, source and prerequisite validation, farming availability and obtainability, snapshot, production farming, recommendation, scoped lint and production build checks passed. The compressed snapshot SHA256 is b333b0a8dafc82c00e12bac1381f911a3f5776afa08af404e34518a172ce1e47. Full optimizer acceptance, independent review and browser performance comparison remain open.

@@ -41,6 +41,7 @@ export function acquisitionRouteGroup(route: AcquisitionRoute): "current" | "own
 
 /** Remove source catalog bookkeeping prefixes from player-facing labels. */
 export function describeAcquisitionSource(id: string): string {
+    if (id === "data:additionalitembyavatar/entrati-netracell-coffer") return "Netracells, Sanctum Anatomica";
     const label = SOURCE_INDEX[id as keyof typeof SOURCE_INDEX]?.label;
     if (!label) return id.split("/").pop()?.replace(/[-_]/g, " ") ?? id;
     return label.replace(/^(?:Resource Drop \(Avatar\)|Additional Item Drop \(Avatar\)|Enemy Mod Drop|Blueprint\/Item Drop):\s*/i, "");
