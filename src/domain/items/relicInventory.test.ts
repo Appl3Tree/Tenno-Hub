@@ -1,3 +1,5 @@
+import { canonicalizeCatalogCounts, getCanonicalCatalogId } from "../catalog/catalogIdentity";
+import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
 import { describe, expect, it } from "vitest";
 import { getOwnedRelicCount, getRelicInventoryIds } from "./relicInventory";
 
@@ -10,6 +12,9 @@ describe("relic inventory identities", () => {
         expect(ids).toContain(first);
         expect(ids).toContain(second);
         expect(getOwnedRelicCount("Lith G12", { [first]: 2, [second]: 3 })).toBe(5);
+        expect(getCanonicalCatalogId(second)).toBe(first);
+        expect(canonicalizeCatalogCounts({ [first]: 2, [second]: 3 })).toEqual({ [first]: 5 });
+        expect(getOwnedCountForCatalogId(second, { counts: { [first]: 2, [second]: 3 } })).toBe(5);
     });
     it("counts owned refinements of the exact relic without counting other relics", () => {
         const ids = getRelicInventoryIds("data:relic/axi/a1");

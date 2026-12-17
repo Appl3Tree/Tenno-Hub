@@ -1,3 +1,11 @@
+import { LITH_G12_PAIRS } from "../../src/domain/items/lithG12Identity";
+/** The pinned relic definitions are checked by reconcileLithG12Views and
+ * buildRelicRefinementRoutes before these aliases are published. */
+export function hasLithG12Alias(alias: string, canonical: string, records: Readonly<Record<string, { displayName?: string | null }>>) {
+    return LITH_G12_PAIRS.some(pair => pair.alternate === alias && pair.primary === canonical)
+        && Boolean(records[alias]?.displayName) && records[alias]?.displayName === records[canonical]?.displayName;
+}
+
 export const FORMA_STORE_ID = "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma";
 export const FORMA_CANONICAL_ID = "items:/Lotus/Types/Items/MiscItems/Forma";
 
@@ -25,6 +33,11 @@ export function buildCatalogAcquisitionAliases(records: Readonly<Record<string, 
         aliases[id] = canonicalId;
     }
     if (hasVerifiedFormaStoreAlias(records)) aliases[FORMA_STORE_ID] = FORMA_CANONICAL_ID;
+    for (const pair of LITH_G12_PAIRS) {
+        if (!records[pair.primary] && !records[pair.alternate]) continue;
+        if (!hasLithG12Alias(pair.alternate, pair.primary, records)) throw new Error("Lith G12 catalog identities changed.");
+        aliases[pair.alternate] = pair.primary;
+    }
     return aliases;
 }
 

@@ -22,6 +22,38 @@ function walk(children: ChildNode[], output: string[] = []): string[] {
 }
 
 describe("canonical shared requirement adapter", () => {
+    it("shares Lith G12 acquisition and stock across its verified paths", () => {
+        const primary = "items:/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeDPlatinum";
+        const alternate = "items:/Lotus/Types/Game/Projections/T1VoidProjectionSevagothPrimeEPlatinum";
+        const plan = buildCatalogSharedRequirementPlan({
+            goals: [{ id: "g12", type: "item", catalogId: alternate, qty: 4, isActive: true }],
+            inventory: { counts: { [primary]: 1, [alternate]: 2 } },
+            completedPrereqs: { segment_void_relic: true }, spoilerProtection: false,
+        });
+        expect(plan.itemNeeds).toContainEqual(expect.objectContaining({ itemId: primary, ownedAllocated: 3, remaining: 1 }));
+        expect(plan.goals[0]?.root.sources).toContainEqual(expect.objectContaining({ sourceId: "data:relic-refinement" }));
+    });
+    it("plans refined relics with exact lower qualities, traces and segment access", () => {
+        const radiant = "items:/Lotus/Types/Game/Projections/T4VoidProjectionEPlatinum";
+        const flawless = "items:/Lotus/Types/Game/Projections/T4VoidProjectionEGold";
+        const traces = "items:/Lotus/Types/Items/MiscItems/VoidTearDrop";
+        const plan = (segment: boolean) => buildCatalogSharedRequirementPlan({
+            goals: [{ id: "relic", type: "item", catalogId: radiant, qty: 1, isActive: true }],
+            inventory: { counts: { [flawless]: 1, [traces]: 50 } },
+            completedPrereqs: { segment_void_relic: segment }, spoilerProtection: false,
+        });
+        expect(plan(false).goals[0]?.root.sources).toContainEqual(expect.objectContaining({
+            sourceId: "data:relic-refinement", state: "progression-locked",
+            missingPrereqs: ["segment_void_relic"],
+        }));
+        expect(plan(true).goals[0]?.root.sources).toContainEqual(expect.objectContaining({
+            sourceId: "data:relic-refinement", state: "available",
+            inputOptions: expect.arrayContaining([{ outputQuantity: 1, inputs: [
+                { itemId: flawless, count: 1 }, { itemId: traces, count: 50 },
+            ] }]),
+        }));
+    });
+
     it("allocates imported Forma store IDs and built Forma goals against one stock", () => {
         const canonical = "items:/Lotus/Types/Items/MiscItems/Forma";
         const store = "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma";

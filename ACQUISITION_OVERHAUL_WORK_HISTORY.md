@@ -145,3 +145,9 @@ Production preview testing exposed and corrected Inventory All omitting resource
 ## Official mod quantities and quest bosses
 
 Reconciled fixed Orokin Cell locations and quest boss gates, separating the retired Jordas Verdict encounter. Official exact enemy and mission mod slots now establish one card per reward for 4,185 routes. A generated per-item and source ledger preserves scoped evidence and fingerprints. Other fields remain open. The candidate contains 48,812 routes and 6,688 scoped reviews.
+
+## Relic refinement and Lith G12 identities
+
+Added six upward refinement paths for each of 835 complete relic families. The source definitions establish exact input and output identities; the Void Relic rules establish the difference in Void Traces and the segment requirement. Four Lith G12 alternate paths share the verified primary identity, with both imported stock counts retained. The shared planner uses an interned family index to avoid expanding thousands of repeated input records.
+
+The refinement ledger covers this action only. Other acquisition methods and full item certification remain open. The next quantity pass can investigate uniquely matched official blueprint and item slots.

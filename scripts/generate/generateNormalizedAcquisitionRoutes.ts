@@ -1,3 +1,4 @@
+import { buildRelicRefinementFamilies, buildRelicRefinementReviewLedger, buildRelicRefinementRoutes } from "../lib/relicRefinementRoutes";
 import { reconcileQuestBossCellSources } from "../lib/reconcileQuestBossCellSources";
 import { buildOfficialModQuantityReviewLedger, fillOfficialEnemyModQuantities, fillOfficialMissionModQuantities } from "../lib/officialEnemyModQuantities";
 import { refreshOfficialModTables, annotateRefreshedModTables } from "../lib/refreshOfficialModTables";
@@ -816,8 +817,12 @@ async function main(): Promise<void> {
     const questCells = reconcileQuestBossCellSources(fixedCells.routes, officialSnapshot.rows);
     const enemyQuantities = fillOfficialEnemyModQuantities(questCells, officialSnapshot.rows,
         effectiveCatalog.recordsById, officialSnapshot.sha256);
-    const publishableRoutes = fillOfficialMissionModQuantities(enemyQuantities, officialSnapshot.rows,
-        effectiveCatalog.recordsById, officialSnapshot.sha256);
+    const publishableRoutes = [
+        ...fillOfficialMissionModQuantities(enemyQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256),
+        ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById),
+    ];
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/relic-refinement-reviews.v1.auto.json.gz"),
+        JSON.stringify(buildRelicRefinementReviewLedger(publishableRoutes, relicBytes)), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-mod-quantity-reviews.v1.auto.json.gz"),
         JSON.stringify(buildOfficialModQuantityReviewLedger(publishableRoutes, officialSnapshot.sha256)), 9);
 
@@ -836,6 +841,8 @@ async function main(): Promise<void> {
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/official-conclave-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256,
             entries: conclaveCrosswalk.sort((a, b) => a.routeId.localeCompare(b.routeId)) }, null, 2) + "\n");
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-relic-refinement-families.v1.auto.json"),
+        JSON.stringify(buildRelicRefinementFamilies(publishableRoutes)));
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-inputs.v1.auto.json"),
         JSON.stringify(buildAcquisitionInputIndex(publishableRoutes)));
     const relicTables = buildReconciledRelicTables(publishableRoutes, effectiveCatalog.recordsById);

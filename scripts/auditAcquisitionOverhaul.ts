@@ -1,3 +1,6 @@
+import { hasLithG12Alias } from "./lib/catalogAcquisitionAliases";
+import { refinementOptionsForFamily, VOID_TRACES_ID } from "../src/domain/items/relicRefinementInputs";
+import { auditRelicRefinementRoutes, buildRelicRefinementFamilies, buildRelicRefinementReviewLedger } from "./lib/relicRefinementRoutes";
 import { auditQuestBossCellSources } from "./lib/reconcileQuestBossCellSources";
 import { buildOfficialModQuantityReviewLedger, auditOfficialEnemyModQuantities, auditOfficialMissionModQuantities } from "./lib/officialEnemyModQuantities";
 import { auditFixedOrokinCellSources } from "./lib/reconcileFixedOrokinCellSources";
@@ -242,6 +245,27 @@ if (candidate) {
 
     auditFixedOrokinCellSources(routes, official.rows);
     auditQuestBossCellSources(routes, official.rows);
+    const relicDefinitionBytes = await readFile("external/warframe-items/raw/Relics.json");
+    auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
+    const refinementFamilies = buildRelicRefinementFamilies(routes);
+    const publishedFamilies = JSON.parse(await readFile(
+        "src/data/_generated/farming-relic-refinement-families.v1.auto.json", "utf8"));
+    if (JSON.stringify(refinementFamilies) !== JSON.stringify(publishedFamilies))
+        throw new Error("Stale relic refinement family index.");
+    const refinementRoutes = new Map(routes.filter(r => r.sourceId === "data:relic-refinement")
+        .map(r => [r.rewardItemId + "|" + r.inputs[0]?.itemId, r]));
+    for (const family of refinementFamilies) for (const target of family.slice(1)) {
+        for (const option of refinementOptionsForFamily(family, target)) {
+            const route = refinementRoutes.get(target + "|" + option.inputs[0]?.itemId);
+            if (!route || route.costs[0]?.currencyId !== VOID_TRACES_ID || route.costs[0]?.amount !== option.inputs[1]?.count)
+                throw new Error("Relic refinement planner inputs differ: " + target);
+        }
+    }
+    const expectedRefinementLedger = buildRelicRefinementReviewLedger(routes, relicDefinitionBytes);
+    const savedRefinementLedger = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/relic-refinement-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(expectedRefinementLedger) !== JSON.stringify(savedRefinementLedger))
+        throw new Error("Stale relic refinement review ledger.");
     const fixedCellCrosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/orokin-cell-fixed-source-crosswalk.v1.auto.json", "utf8")) as {
         schemaVersion: number; sourceSha256: string; entries: Array<{ originalId: string; fingerprint: string; canonicalIds: string[] }>;
     };
@@ -356,7 +380,8 @@ for (const [alias, canonical] of Object.entries(aliasReport.aliases)) {
     const formaAlias = alias === FORMA_STORE_ID && canonical === FORMA_CANONICAL_ID
         && hasVerifiedFormaStoreAlias(catalog);
     const sentinelAlias = sentinelAliases[alias] === canonical;
-    if (!original || !target || (!formaAlias && !sentinelAlias && (alias.slice(alias.indexOf(":") + 1) !== canonical.slice(canonical.indexOf(":") + 1)
+    const relicAlias = hasLithG12Alias(alias, canonical, catalog);
+    if (!original || !target || (!formaAlias && !sentinelAlias && !relicAlias && (alias.slice(alias.indexOf(":") + 1) !== canonical.slice(canonical.indexOf(":") + 1)
         || !canonical.startsWith("mods:"))) || !original.displayName || !target.displayName
         || original.displayName.trim().toLowerCase() !== target.displayName.trim().toLowerCase())
         throw new Error("Invalid catalog acquisition alias: " + alias);
@@ -437,6 +462,10 @@ function transitiveRecipeImpact(id: string): number {
 }
 const reviews = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) : { reviews: [] };
 const modQuantityReviews = candidate ? buildOfficialModQuantityReviewLedger(routes, official.sha256).reviews : [];
+const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
+    await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
+const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
+const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
 const modQuantityByItem = new Map<string, typeof modQuantityReviews>();
 const modQuantityByRoute = new Map<string, string>();
 for (const review of modQuantityReviews) {
@@ -758,6 +787,11 @@ for (const certificate of certifications.items) {
 for (const row of routeRows) {
     const review = reviewsByKey.get(row.itemId + "|" + row.sourceId) as { key: string } | undefined;
     if (review) { row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress"; row.reviewKeys.push(review.key); }
+    const refinementReview = refinementByRoute.get(row.id);
+    if (refinementReview) {
+        row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress";
+        row.reviewKeys.push(refinementReview);
+    }
     const modReview = modQuantityByRoute.get(row.id);
     if (modReview) {
         row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress";
@@ -782,7 +816,7 @@ for (const item of items) {
         r.status === "blocked" && r.scope === "rare-resource-market-excluded")) {
         item.status = "blocked";
         item.disposition = "acquisition evidence blocked";
-    } else if (rows.length || modQuantityByItem.has(item.id)) {
+    } else if (rows.length || modQuantityByItem.has(item.id) || refinementByItem.has(item.id)) {
         item.status = "in progress";
         item.disposition = "field review in progress";
     }
@@ -791,14 +825,15 @@ const queue = candidate ? items.map(item => ({
     id: item.id, name: item.name, displayable: Boolean(catalog[item.id as keyof typeof catalog]?.isDisplayable),
     transitiveRecipeImpact: transitiveRecipeImpact(item.id), status: item.status,
     fieldReviewKeys: [...(reviewsByItem.get(item.id) ?? []).map((review: { key: string }) => review.key),
-        ...(modQuantityByItem.get(item.id) ?? []).map(review => review.key)].sort(),
+        ...(modQuantityByItem.get(item.id) ?? []).map(review => review.key),
+        ...(refinementByItem.has(item.id) ? [refinementByItem.get(item.id)!.key] : [])].sort(),
     nextAction: nonItemIds.has(item.id) ? "Recheck upstream category and graph roles" : certifiedItems.has(item.id) ? "Recheck when source evidence changes"
         : reviewsByItem.get(item.id)?.[0]?.nextAction ?? "Verify identity, all acquisition methods and disposition against authoritative sources",
 })).sort((a, b) => b.transitiveRecipeImpact - a.transitiveRecipeImpact
     || Number(b.displayable) - Number(a.displayable) || a.id.localeCompare(b.id, "en")) : [];
 if (candidate) {
     summary.research = { regionalEnemySourcesWithRoutes: regionalEnemyCoverage.filter(r => r.documentedRegions.length).length,
-        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
+        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length + refinementReviews.length, relicRefinementReviews: refinementReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
         itemStatuses: items.reduce<Record<string, number>>((counts, item) => { counts[item.status] = (counts[item.status] ?? 0) + 1; return counts; }, {}), queuedItems: queue.length,
         firstItem: queue[0]?.id ?? null };
 }

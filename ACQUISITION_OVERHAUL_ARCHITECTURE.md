@@ -130,3 +130,7 @@ Variant Team Annihilation resource slots are reconciled against their own offici
 ## Current-main reconciliation
 
 The current-main reconciliation retains the historical annotated official snapshot and validates the newer official snapshot as a scoped source for changed mod tables. WFCD Market evidence is pinned to the actual synchronized revision. Review migrations reconstruct the prior Market evidence and verify unchanged route facts. Pinned text hashes normalize CRLF to LF.
+
+## Relic refinement
+
+Refinement is an acquisition action separate from opening a relic and from Foundry recipes. Generated routes retain each valid starting quality and its trace cost. The client reads an interned family index and reconstructs the same options on demand. The audit checks the reconstructed options against the published routes. Lith G12 aliases share acquisition lookup while their imported quantities are combined.

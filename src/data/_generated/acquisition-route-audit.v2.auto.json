@@ -219,7 +219,7 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "932dd610b173a9908f9d59f9d9aafc6b86fb41b380b8d6d88670df7f5b570519",
+      "sha256": "6b1b0b19dfe779aca7f1d9cce671926c83f6c380a1f7ecc283e1b93bcce9ddb0",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13514,
     "unmatchedLabels": -7860,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 13423,
-    "allRouteCount": 14428,
-    "routeRewardCatalogIds": 4046,
+    "rawDropRouteCount": 18433,
+    "allRouteCount": 19438,
+    "routeRewardCatalogIds": 6524,
     "displayableCoverage": null
   },
   "current": {
@@ -418,9 +418,9 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 48812,
-    "routeRewardCatalogIds": 6638,
-    "routeRewardCatalogIdsOutsideDisplayable": 3539,
+    "routeCount": 53822,
+    "routeRewardCatalogIds": 9116,
+    "routeRewardCatalogIdsOutsideDisplayable": 6017,
     "displayableCatalogItems": 5997,
     "catalogItemsWithRoutes": 3099,
     "catalogItemsWithoutRoutes": 2898,
@@ -818,6 +818,7 @@
       "alert": 2,
       "circuit": 56,
       "clan": 198,
+      "crafting": 5010,
       "enemy": 8682,
       "event": 146,
       "invasion": 75,
@@ -831,23 +832,23 @@
     },
     "byChanceKnowledge": {
       "conditional": 8728,
-      "known": 33763,
+      "known": 38773,
       "unknown": 6321
     },
     "byCostKnowledge": {
-      "known": 2532,
+      "known": 7542,
       "none": 39642,
       "partially-known": 26,
       "unknown": 6612
     },
     "byPrerequisiteKnowledge": {
-      "known": 421,
+      "known": 5431,
       "none": 5,
       "partially-known": 23349,
       "unknown": 25037
     },
     "byAvailability": {
-      "available": 23417,
+      "available": 28427,
       "retired": 30,
       "temporarily-unavailable": 3,
       "unknown": 25362

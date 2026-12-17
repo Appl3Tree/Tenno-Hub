@@ -10,6 +10,10 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.sourceKind === "crafting" && route.sourceId === "data:relic-refinement"
+        && route.availability === "available" && route.inputs.length === 1 && route.costs.length === 1
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Void Relics"
+            && e.field === "Refinement costs and segment" && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "enemy" && route.availability === "available"
         && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/OrokinCell"
         && /^data:resourcebyavatar\/(jackal|hyena-(th|ng|pb|ln2)|ambulas|councilor-vay-hek|jordas-golem)$/.test(route.sourceId)

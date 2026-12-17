@@ -10,6 +10,7 @@ export type CuratedRawSource = {
 };
 
 export const CURATED_SOURCES: CuratedRawSource[] = [
+    { id: "data:relic-refinement", label: "Void Relic Refinement", type: "crafting", prereqIds: [PR.SEGMENT_VOID_RELIC] },
     { id: "data:alert/wolf-hunt-2019-1", label: "The Wolf Hunt: Tactical Alert #1 (May 2019)", type: "drop" },
     { id: "data:promotion/twitch-december-2018", label: "Limited-Time Twitch Drops (December 2018)", type: "other" },
     { id: "data:openworld/deimos/fass-residue", label: "Collect Fass Residue in Cambion Drift during Vome", type: "other", prereqIds: ["hub_necralisk"] },

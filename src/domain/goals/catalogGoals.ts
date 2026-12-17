@@ -1,3 +1,4 @@
+import { LITH_G12_PAIRS, canonicalLithG12Id } from "../items/lithG12Identity";
 import { getCatalogIdentityIds } from "../catalog/catalogIdentity";
 import { getHighestOwnedArcaneRankWithFallback } from "../logic/arcaneInventory";
 import type { CatalogId } from "../catalog/loadFullCatalog";
@@ -20,7 +21,7 @@ function safeInt(v: unknown, fallback = 0): number {
 export function getGoalCatalogKindForCatalogId(catalogId: CatalogId | string): GoalCatalogKind {
     const rec = FULL_CATALOG.recordsById[String(catalogId) as CatalogId];
     if (String(catalogId).startsWith("mods:")) {
-        const raw: any = rec?.raw ?? null;
+        const raw = (rec?.raw ?? null) as { type?: unknown; data?: { type?: unknown }; category?: unknown } | null;
         const type = String(raw?.type ?? raw?.data?.type ?? "").toLowerCase();
         const category = String(raw?.category ?? "").toLowerCase();
         if (type === "arcane" || category === "arcanes") return "arcane";
@@ -36,7 +37,11 @@ export function getGoalCatalogKind(goal: Pick<UserGoalV1, "type" | "catalogId">)
 
 export function getOwnedCountForCatalogId(catalogId: CatalogId | string, inventory: InventoryLike): number {
     const key = String(catalogId);
-    const flatCount = Math.max(...getCatalogIdentityIds(key).map(id => safeInt(inventory?.counts?.[id] ?? 0, 0)));
+    const relicCanonical = canonicalLithG12Id(key) ?? key;
+    const relicPair = LITH_G12_PAIRS.find(pair => pair.primary === relicCanonical);
+    const flatCount = relicPair
+        ? safeInt(inventory?.counts?.[relicPair.primary] ?? 0, 0) + safeInt(inventory?.counts?.[relicPair.alternate] ?? 0, 0)
+        : Math.max(...getCatalogIdentityIds(key).map(id => safeInt(inventory?.counts?.[id] ?? 0, 0)));
 
     if (getGoalCatalogKindForCatalogId(key) !== "arcane") return flatCount;
     const rawPath = key.startsWith("mods:") ? key.slice("mods:".length) : key;

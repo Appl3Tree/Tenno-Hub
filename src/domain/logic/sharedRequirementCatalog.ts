@@ -1,3 +1,4 @@
+import { getRelicRefinementInputOptions, VOID_TRACES_ID } from "../items/relicRefinementInputs";
 import { canonicalizeCatalogCounts, getCanonicalCatalogId } from "../catalog/catalogIdentity";
 import acquisitionRouteSourcesJson from "../../data/_generated/acquisition-route-sources.v2.auto.json";
 import routeAccessJson from "../../data/_generated/farming-route-access.v2.auto.json";
@@ -68,7 +69,7 @@ let catalogRecipeIndex: CatalogRecipeIndex | null = null;
 const internalRecordIds = new Set(internalFarmingRecords.ids);
 const routeAccess = routeAccessJson as unknown as CompactFarmingRouteAccess;
 const acquisitionInputs = acquisitionInputsJson as unknown as Record<string, Record<string, import("./sharedRequirementEngine").AcquisitionInputOption[]>>;
-const acquisitionInputIds = new Set<string>();
+const acquisitionInputIds = new Set<string>([VOID_TRACES_ID]);
 for (const sources of Object.values(acquisitionInputs)) for (const options of Object.values(sources))
     for (const option of options) for (const part of option.inputs) acquisitionInputIds.add(part.itemId);
 const trackedPrerequisites = new Set<string>([...Object.values(PR), ...PERITA_GARNET_PRECEDING_NODES]);
@@ -156,7 +157,8 @@ function sourceOptionsForCatalogId(
             accessCache.set(accessKey, sourceAccess);
         }
         const ownedRelicId = relicIds.find((id) => (counts[id] ?? 0) > 0);
-        const inputOptions = relic && relicIds[0]
+        const inputOptions = sourceId === "data:relic-refinement" ? getRelicRefinementInputOptions(catalogId)
+            : relic && relicIds[0]
             ? [{ outputQuantity: 1, inputs: [{ itemId: ownedRelicId ?? relicIds[0], count: 1 }] }]
             : acquisitionInputs[catalogId]?.[sourceId];
         output.push({

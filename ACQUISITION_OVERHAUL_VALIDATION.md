@@ -180,3 +180,9 @@ Candidate, historical and current-main audits passed. The farming suite passed 1
 ## Official mod quantities and quest boss validation
 
 Candidate generation and audit passed at 24,550 identities, 48,812 routes, 1,876 recipes, 6,688 scoped reviews and 7,061 reviewed routes. Four focused test files passed with 13 tests. Non-optimizer regression passed in 15 shards, and shard 13 passed on an isolated retry after its initial timeout. The complete optimizer run is in progress. The build and remaining release checks require final verification. Full acceptance and independent review remain open.
+
+## Relic refinement validation
+
+The candidate audit checks all 5,010 refinement paths and the compact planner index. Focused tests cover costs, segment gating, and Lith G12 stock and source lookup. Production build, source and prerequisite checks, farming audits, snapshot validation and both baseline comparisons passed before the final Lith G12 alias changes. After the alias changes, the production build and all data checks passed. The non-optimizer suite passed 15 shards initially. Shard 0 exposed a partial-catalog fixture issue, which was corrected and passed on retry. Types, scoped lint and focused tests passed after the correction.
+
+The optimizer run was stopped after eight completed shards, with five passing and three failing on timeouts or assertions. The assertion in the mixed-defense chained-status case reproduces identically on pinned main, with 5.536461636 seconds against an expected 6.170577045 seconds. The full optimizer gate remains open. Independent review and browser performance comparison remain open.

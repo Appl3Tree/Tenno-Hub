@@ -148,3 +148,7 @@ Current main `c76cedf4` was independently measured with `--current-main`. Its ce
 ## Official mod quantities and quest boss sources
 
 Exact unique mod identities are matched to published source, chance, and trigger or mission rotation before assigning one mod card. The generated quantity ledger links 4,185 routes to 4,132 item and source reviews. The Orokin Cell reconciliation removes the aggregate Hyena view and distinguishes the retired Jordas Verdict from the current quest assassination. Remaining fields and full item certification are open.
+
+## Relic refinement coverage
+
+The candidate adds 5,010 paths for 2,505 refined outputs. Each path consumes one exact lower-quality relic and the documented difference in Void Traces. The family index reconstructs the same inputs and costs for the shared planner. Pinned definitions establish the Lith G12 alternate paths' matching market identity and reward table. Vanguard and unrefinable Eterna records are excluded from this refinement action.
