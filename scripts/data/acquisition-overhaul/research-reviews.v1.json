@@ -28626,11 +28626,11 @@
       "key": "items:/Lotus/Types/Recipes/Components/OrokinCellResourceBlueprint|data:market/platinum",
       "itemId": "items:/Lotus/Types/Recipes/Components/OrokinCellResourceBlueprint",
       "sourceId": "data:market/platinum",
-      "scope": "route",
-      "status": "in progress",
-      "reviewedAt": "2026-12-16",
+      "scope": "market-resource-blueprint",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
       "fingerprint": "11c31a4e7b4cf8bca91f70a692410d0a65deba8a70abbd8957889ac6be9e09c5",
-      "disposition": "documented Market purchase",
+      "disposition": "Documented permanent Market purchase of the reusable blueprint",
       "fields": {
         "quantity": "1 per purchase",
         "cost": "100 Platinum",
@@ -28640,17 +28640,17 @@
       },
       "evidence": [
         {
-          "url": "https://warframe.fandom.com/wiki/Rare_Resource_Blueprint",
-          "scope": "Three reusable blueprints and their Market price",
-          "version": "Live page observed 2026-12-16, revision not pinned"
+          "url": "https://wiki.warframe.com/w/Orokin_Cell",
+          "scope": "Reusable blueprint sold for 100 Platinum",
+          "version": "Observed 2026-12-17"
         },
         {
-          "url": "https://wiki.warframe.com/w/Orokin_Cell",
-          "scope": "Direct resource purchase and reusable blueprint",
-          "version": "Indexed page observed 2026-12-16, revision not pinned"
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact blueprint path, output, price and reusable status",
+          "version": "Pinned external/warframe-public-export-plus/raw/ExportRecipes.json"
         }
       ],
-      "nextAction": "Review other acquisition methods and progression requirements for this exact identity."
+      "nextAction": "Recheck if the Market offer changes."
     },
     {
       "key": "items:/Lotus/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint|data:relic/requiem/i",
@@ -82979,7 +82979,551 @@
       "nextAction": "Verify node access and the initial drop roll.",
       "reviewedAt": "2026-12-17",
       "fingerprint": "439a12eb4a9ad66b72cdf2df9522e2d076d6c8d79ae6c099a0d04bbdf2370c87"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/ceres/ker-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/ceres/ker-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:d385a0f6a024df21e4224bb9\"]",
+        "quantity": "[[300,300]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Ceres - Ker (Caches) (Caches) cache B",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and current cache availability.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "233e542a5968fc270ed2a067f6e4d1561f7b4f180c0fc70d497e8e77b69ae144"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/ceres/thon-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/ceres/thon-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:3385de14d8663728a78716dc\"]",
+        "quantity": "[[300,300]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Ceres - Thon (Caches) (Caches) cache B",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and current cache availability.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "98f01b2b6f210706b6201d02cb2ce8b1d4e8ae3a5747599e96e6d64ab173ff29"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/jupiter/adrastea-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/jupiter/adrastea-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:9fd66e2f888e8ecba8b445e9\"]",
+        "quantity": "[[300,300]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Jupiter - Adrastea (Caches) (Caches) cache B",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and current cache availability.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "e4780511287421a52c9098c895cef8e8e7312491a3f8489a3edeaa900ca4e024"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/jupiter/carpo-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/jupiter/carpo-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:b7d58e695dabde9133c76a90\"]",
+        "quantity": "[[300,300]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Jupiter - Carpo (Caches) (Caches) cache B",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and current cache availability.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "47612ddf6984b9aae9c4b84b89baea36fb08d83be74f5b1efa29b66d628f6ddc"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/lua/plato-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/lua/plato-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:2c9eabd2bdd1e929d3faeacd\"]",
+        "quantity": "[[300,300]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1291,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Lua - Plato (Caches) (Caches) cache A",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and current cache availability.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "6312dabcceb64f8b42dd862fd534216d4f3a28bbbc228fbfe6725583d925584b"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mars/gradivus-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/mars/gradivus-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:a02b519a8295b51d8cecdaa3\"]",
+        "quantity": "[[240,240]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Mars - Gradivus (Caches) (Caches) cache B",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and current cache availability.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "0635740f5ac5a7f6159a5cc1b4946f986e08b0c5363bca459cb12bec0079c14b"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/boethius",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/mercury/boethius",
+      "scope": "regional-resource-mission",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"route:fc245fa023d6a82024b877c3\"]",
+        "quantity": "[[40,75]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.1106,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_mercury_venus\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional quantity and selection",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and the initial drop roll.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "38fcd99993ad01d25c5893182db87c87fa890154e73a104d2b113260e34737ae"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/neruda-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/mercury/neruda-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:5ffd22eae002f54b083f6858\"]",
+        "quantity": "[[240,240]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Mercury - Neruda (Caches) (Caches) cache B",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify whether the event-marked cache remains available.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "dc1f3c9647caa6c298b7ced2561982ccd2e350a762d1e41af6c5059b5a9c3fee"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/terminus",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/mercury/terminus",
+      "scope": "regional-resource-mission",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"route:c39bcebc7ef2a3d5f35e9b94\"]",
+        "quantity": "[[40,75]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.1106,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_mercury_venus\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional quantity and selection",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and the initial drop roll.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "96df932c32b877ce621cb0858abf79497cb7806801a7b7ee2031c3868cb68f0d"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/terminus-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/mercury/terminus-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:6b2c9b9ab60146b0f26d4c56\"]",
+        "quantity": "[[240,240]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Mercury - Terminus (Caches) (Caches) cache B",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and current cache availability.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "a134a5a6241d781532604a50f43b19baeebe772095141003ba558115d5d24363"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/saturn/calypso-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/saturn/calypso-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:ff963236cd051280f032fdb6\"]",
+        "quantity": "[[300,300]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Saturn - Calypso (Caches) (Caches) cache B",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and current cache availability.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "f96bac09b9f7c632c4c7051d2d14f5ed60a0e3dfbf5163ccc8d1320586011037"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/saturn/pallene-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/saturn/pallene-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:34137991e80aaac7b3dd12ed\"]",
+        "quantity": "[[300,300]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Saturn - Pallene (Caches) (Caches) cache B",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify whether the event-marked cache remains available.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "789c9da428716cbce0ac7d4bd96f0e1e97cc4e7e2cc3fbc0a08eb3a6ad1e5058"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/cressida",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/uranus/cressida",
+      "scope": "regional-resource-mission",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"route:d357870767fc18814aa24f7c\"]",
+        "quantity": "[[40,75]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_saturn_uranus\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional quantity and selection",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and the initial drop roll.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "b4ad2b1206fdfb024b0c58207ed8f1a8219eb284365fece555491a871002563c"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/desdemona-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/uranus/desdemona-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:434a5827bd50d9de4bee0b53\"]",
+        "quantity": "[[300,300]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.2,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Uranus - Desdemona (Caches) (Caches) cache A",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and current cache availability.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "075b71082745817fd5588e3059b6c1d0667988f50076353f770bbbafad8098c1"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/prospero-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/uranus/prospero-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:afb6ad5a4e4a004f51f03cb4\"]",
+        "quantity": "[[300,300]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.2,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Uranus - Prospero (Caches) (Caches) cache A",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify whether the event-marked cache remains available.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "c9587ea86980112129cc9fa18fbcfcce3dda4041c781b12d9c1416cf711413f5"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/setebos-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/uranus/setebos-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:b2f6d372c5c889153848cd88\"]",
+        "quantity": "[[300,300]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.2,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Uranus - Setebos (Caches) (Caches) cache A",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify whether the event-marked cache remains available.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "79d7cd7f2906809af657307ea36b531f7b77c426e4cfa4499a583d758379870b"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/aphrodite",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/venus/aphrodite",
+      "scope": "regional-resource-mission",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"route:259ab69a15d78139b00d9e1b\"]",
+        "quantity": "[[40,75]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The published Venus selection table conflicts with the regional resource list.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_venus_earth\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional quantity and selection",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Resolve the conflicting Venus selection table and verify the initial drop roll.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "8e35fd3d113bf0ca5aa7f9b34e7948174dce251db93dd5fde1bb4e2f8ae27347"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/ishtar",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/venus/ishtar",
+      "scope": "regional-resource-mission",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"route:23bb3c0c10522d8840fb83a3\"]",
+        "quantity": "[[40,75]]",
+        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The published Venus selection table conflicts with the regional resource list.\"}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_venus_earth\"}]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional quantity and selection",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Resolve the conflicting Venus selection table and verify the initial drop roll.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "25cce6ca9798643b685358532eb20c769ab48148a5d2b78ddb526bd0a4fa66d0"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/ishtar-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "sourceId": "data:node/venus/ishtar-caches",
+      "scope": "published-resource-reward",
+      "status": "in progress",
+      "disposition": "Documented source fields reviewed",
+      "fields": {
+        "routeIds": "[\"official-route:95b47ec4f3e32f93419fbebc\"]",
+        "quantity": "[[240,240]]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"unknown\",\"costs\":[]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Venus - Ishtar (Caches) (Caches) cache B",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache",
+          "scope": "Cache opening order",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Verify node access and current cache availability.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "d660c882b52c565e2877dcf16f3d9e07481a7681614cf6e956010a377537c2e4"
     }
-
   ]
 }

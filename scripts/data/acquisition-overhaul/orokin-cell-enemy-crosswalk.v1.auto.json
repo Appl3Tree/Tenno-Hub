@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "entries": [
+    {
+      "originalId": "local-route:06c6d54be2b5194180b355bc",
+      "sourceId": "data:enemydrop/kela-de-thaym",
+      "canonicalSourceId": "data:resourcebyavatar/kela-de-thaym",
+      "fingerprint": "7e7258065202e4c369524d2f9df11251da5ab5380c34356c614ba9289ad93ca7",
+      "canonicalIds": [
+        "route:regional-boss-resource/b42468fc13b0c67142488497"
+      ]
+    },
+    {
+      "originalId": "local-route:0d7075e699c3e925ad318cfe",
+      "sourceId": "data:enemydrop/shadow-stalker",
+      "canonicalSourceId": "data:resourcebyavatar/shadow-stalker",
+      "fingerprint": "9eea28057b66b838fd2b74b8b226866e7c2e7b2d78f9637821bad4b2a24cbdbd",
+      "canonicalIds": [
+        "route:79937d8cd08032b6840f2e86"
+      ]
+    },
+    {
+      "originalId": "local-route:22b3e4f0cf2c4a335481202a",
+      "sourceId": "data:enemydrop/dorakk",
+      "canonicalSourceId": "data:resourcebyavatar/dorakk",
+      "fingerprint": "4bcd4efe4db6dfc3a6ce70cbe7e133cd401de8935b3c9a9ad3c13e1bd40526f1",
+      "canonicalIds": [
+        "route:99f0366200f830b8e8fe3b69"
+      ]
+    },
+    {
+      "originalId": "local-route:35e230b9df566594336745db",
+      "sourceId": "data:enemydrop/decaying-conculyst",
+      "canonicalSourceId": "data:resourcebyavatar/decaying-conculyst",
+      "fingerprint": "19cf2f28fb126c15dbeb4a71a2dc18de964481ce65ab4e17eb63bff42253a815",
+      "canonicalIds": [
+        "route:ce3af70b3b21559c3d7f6f5f"
+      ]
+    },
+    {
+      "originalId": "local-route:36bb92943adf4d2f950daba1",
+      "sourceId": "data:enemydrop/captain-vor",
+      "canonicalSourceId": "data:resourcebyavatar/captain-vor",
+      "fingerprint": "ae024c4336dc2fe70411d4888fc4555c5b979e4524c1e1afdd339a6ed71f06c3",
+      "canonicalIds": [
+        "route:regional-boss-resource/b46bde296aec6775890f1340",
+        "route:regional-boss-resource/f2c4fa95e4bdd3937d7eb2c3"
+      ]
+    },
+    {
+      "originalId": "local-route:38d2f63feb96c182447aad03",
+      "sourceId": "data:enemydrop/jackal",
+      "canonicalSourceId": "data:resourcebyavatar/jackal",
+      "fingerprint": "36844bc8369292b30bca58a8a857795cdc8e17aca9efc316bf2b61b2b92f602c",
+      "canonicalIds": [
+        "route:ad9b1468ec3cc8c027cf4c07"
+      ]
+    },
+    {
+      "originalId": "local-route:535f4dbe6aa9ec69788e5ea9",
+      "sourceId": "data:enemydrop/janus-captain-vor",
+      "canonicalSourceId": "data:resourcebyavatar/janus-captain-vor",
+      "fingerprint": "cb03f0532ab0b7db0f89240cf9fab8fa3f9af01e3a6a4d6ed75c651ad2256f74",
+      "canonicalIds": [
+        "route:regional-boss-resource/aeb2723297c094eb4a84bf9b"
+      ]
+    },
+    {
+      "originalId": "local-route:69e660804afa886c985e0cab",
+      "sourceId": "data:enemydrop/summulyst",
+      "canonicalSourceId": "data:resourcebyavatar/summulyst",
+      "fingerprint": "179a94a3eaea5094c695f62c71081b4eb4815dda6c121621244ce6308132797a",
+      "canonicalIds": [
+        "route:dbf3903520ebbab706d339de"
+      ]
+    },
+    {
+      "originalId": "local-route:6bf9877a9b7d0e68995fb0e5",
+      "sourceId": "data:enemydrop/symbilyst",
+      "canonicalSourceId": "data:resourcebyavatar/symbilyst",
+      "fingerprint": "ae8b3bf8961094ce6dd3da2339af7ddecfd6476b833b29ce0cce915ebf932128",
+      "canonicalIds": [
+        "route:0b085045ee59e320aaf1a6db"
+      ]
+    },
+    {
+      "originalId": "local-route:8729388d4547ea95485436d4",
+      "sourceId": "data:enemydrop/ortholyst",
+      "canonicalSourceId": "data:resourcebyavatar/ortholyst",
+      "fingerprint": "55f070ec5e9faa851e39585271a4f2f4913f5dd95c35dd830c7d676ded137a3a",
+      "canonicalIds": [
+        "route:2caf89a5600099be718b837a"
+      ]
+    },
+    {
+      "originalId": "local-route:93f905c74590f1c239e8132e",
+      "sourceId": "data:enemydrop/protector-stalker",
+      "canonicalSourceId": "data:resourcebyavatar/protector-stalker",
+      "fingerprint": "a671eb1c90ca7ab660d33661c80837a6b8558e9592944356b6662a5462749edd",
+      "canonicalIds": [
+        "route:c88dcd3443271294a02c9459"
+      ]
+    },
+    {
+      "originalId": "local-route:956cd2622f65c68e8c0068cb",
+      "sourceId": "data:enemydrop/stalker",
+      "canonicalSourceId": "data:resourcebyavatar/stalker",
+      "fingerprint": "23fd95b1dc1d1669209f550b394a8dd9f5ed1fc97dc5d44fa884147896919c87",
+      "canonicalIds": [
+        "route:8479eefa64c47ada7e8b181f"
+      ]
+    },
+    {
+      "originalId": "local-route:9ade8670ddcfa187a659b59e",
+      "sourceId": "data:enemydrop/typholyst",
+      "canonicalSourceId": "data:resourcebyavatar/typholyst",
+      "fingerprint": "5ba6194a5873ca19dc804b45a5a9c93ad0e8f870fa55665ddd6eea91547086e7",
+      "canonicalIds": [
+        "route:3ef51ffc3abd941b63651c6d"
+      ]
+    },
+    {
+      "originalId": "local-route:de6afc7ee0ed4ce19ca6d05a",
+      "sourceId": "data:enemydrop/conculyst",
+      "canonicalSourceId": "data:resourcebyavatar/conculyst",
+      "fingerprint": "ad4993f3f13de220e652db80bd4f5b67e2d1c5842c7a9ab81469b6d0abb74e3b",
+      "canonicalIds": [
+        "route:1e0ed2d6ff08b15574208467"
+      ]
+    },
+    {
+      "originalId": "local-route:e5f8fd496a4a479739753d52",
+      "sourceId": "data:enemydrop/archimedean-itzam",
+      "canonicalSourceId": "data:resourcebyavatar/archimedean-itzam",
+      "fingerprint": "f75775e6a5ff59017d6f412cc83609a0a7eb13135d5cc54bb779f1f90e83ac0b",
+      "canonicalIds": [
+        "route:dd5b935dce413160cff1b7af"
+      ]
+    },
+    {
+      "originalId": "local-route:f4f7efb942fd29be15af1b3e",
+      "sourceId": "data:enemydrop/aerolyst",
+      "canonicalSourceId": "data:resourcebyavatar/aerolyst",
+      "fingerprint": "ec82a8425b37b12d32bca1423b9d1d0ab313ce4e05fb977d7e474f59d7c3b15b",
+      "canonicalIds": [
+        "route:5605274237b0edfcc6cdd101"
+      ]
+    },
+    {
+      "originalId": "local-route:ff3b62c0cef1eaf0af283a49",
+      "sourceId": "data:enemydrop/hunhow",
+      "canonicalSourceId": "data:resourcebyavatar/hunhow",
+      "fingerprint": "07d4ddfcda36b601cba93a2045e5d1ea691d89be59a7cc0eeb3ab8250bd3953a",
+      "canonicalIds": [
+        "route:e68b3557a26391404c02e61a"
+      ]
+    }
+  ]
+}

@@ -44,15 +44,62 @@ export function describeAcquisitionSource(id: string): string {
     if (!label) return id.split("/").pop()?.replace(/[-_]/g, " ") ?? id;
     return label.replace(/^(?:Resource Drop \(Avatar\)|Additional Item Drop \(Avatar\)|Enemy Mod Drop|Blueprint\/Item Drop):\s*/i, "");
 }
+// The published cache source IDs use base planet names for these Proxima missions.
+ // Mission names and regions follow the Wiki mission data and Empyrean location lists.
+const proximaCacheLocations: Record<string, { region: string; node: string; corpus: boolean }> = {};
+for (const [region, corpus, nodes] of [
+    ["venus", true, [["bifrost-echo", "Bifrost Echo"], ["beacon-shield-ring", "Beacon Shield Ring"], ["orvinhaarc", "Orvin-Haarc"],
+        ["vesper-strait", "Vesper Strait"], ["luckless-expanse", "Luckless Expanse"], ["falling-glory", "Falling Glory"]]],
+    ["neptune", true, [["brom-cluster", "Brom Cluster"], ["enkidu-ice-drifts", "Enkidu Ice Drifts"], ["mammons-prospect", "Mammon's Prospect"],
+        ["nugua-mines", "Nugua Mines"], ["arva-vector", "Arva Vector"], ["sovereign-grasp", "Sovereign Grasp"]]],
+    ["pluto", true, [["khufu-envoy", "Khufu Envoy"], ["fentons-field", "Fenton's Field"], ["seven-sirens", "Seven Sirens"],
+        ["obol-crossing", "Obol Crossing"], ["peregrine-axis", "Peregrine Axis"], ["profit-margin", "Profit Margin"]]],
+    ["earth", false, [["bendar-cluster", "Bendar Cluster"], ["ogal-cluster", "Ogal Cluster"], ["korms-belt", "Korm's Belt"],
+        ["iota-temple", "Iota Temple"], ["sover-strait", "Sover Strait"]]],
+    ["saturn", false, [["lupal-pass", "Lupal Pass"], ["nodo-gap", "Nodo Gap"], ["mordo-cluster", "Mordo Cluster"],
+        ["kasios-rest", "Kasio's Rest"], ["vand-cluster", "Vand Cluster"]]],
+    ["veil-proxima", false, [["nsu-grid", "Nsu Grid"], ["r9-cloud", "R-9 Cloud"], ["h2-cloud", "H-2 Cloud"],
+        ["sabmir-cloud", "Sabmir Cloud"], ["erato", "Erato"], ["luyan", "Lu-yan"], ["arc-silver", "Arc Silver"],
+        ["numina", "Numina"], ["calabash", "Calabash"]]],
+] as const) {
+    for (const [slug, node] of nodes) {
+        const label = region === "veil-proxima" ? "Veil Proxima" : region.charAt(0).toUpperCase() + region.slice(1) + " Proxima";
+        proximaCacheLocations[`data:node/${region}/${slug}-caches`] = { region: label, node, corpus };
+    }
+}
+
+function proximaCacheLocation(context: AcquisitionRoute["context"]) {
+    return context.gameMode === "Caches" && context.nodeId ? proximaCacheLocations[context.nodeId] : undefined;
+}
+
+/** Remove cache bookkeeping suffixes from player-facing mission labels. */
+export function describeAcquisitionRouteTitle(route: Pick<AcquisitionRoute, "sourceId" | "context">): string {
+    const proxima = proximaCacheLocation(route.context);
+    if (proxima) return proxima.region + " / " + proxima.node;
+    const label = describeAcquisitionSource(route.sourceId);
+    return route.context.gameMode === "Caches" ? describeCacheLocation(label) : label;
+}
+
+function describeCacheLocation(label: string): string {
+    return label.replace(/(?:\s*\(Caches\))+(?:,?\s*Rotation [ABC])?$/i, "").trim();
+}
+
 /** Present acquisition context without exposing internal table or item identifiers. */
 export function describeAcquisitionContext(context: AcquisitionRoute["context"]): string[] {
     const node = context.nodeId && !context.locationLabel
         ? context.nodeId.replace(/^data:node\//, "").split("/").map(part => part.split("-")
             .map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")).join(" / ")
         : context.enemyId && context.nodeId ? describeAcquisitionSource(context.nodeId) : undefined;
+    const proxima = proximaCacheLocation(context);
+    if (proxima) {
+        const method = proxima.corpus && context.rotation === "A" ? "Complete a Point of Interest"
+            : proxima.corpus && context.rotation === "B" ? "Activate the Abandoned Derelict terminal"
+                : context.rotation ? "Cache reward · Rotation " + context.rotation : "Railjack cache reward";
+        return [proxima.region + " / " + proxima.node, method];
+    }
     const cacheOrdinal: Record<string, string> = { A: "1st", B: "2nd", C: "3rd" };
     const cache = context.gameMode === "Caches" && context.rotation ? cacheOrdinal[context.rotation] : undefined;
-    const location = cache ? context.locationLabel?.replace(/\s*\(Caches\),?\s*Rotation [ABC]$/i, "") : context.locationLabel;
+    const location = cache ? context.locationLabel ? describeCacheLocation(context.locationLabel) : undefined : context.locationLabel;
     const parts = [location, node, cache ? "Resource caches" : context.gameMode, context.difficulty,
         cache ? cache + " resource cache" : context.rotation ? "Rotation " + context.rotation : undefined,
         context.bountyTier, context.bountyStage === undefined || /^Stage\s+\d+\b/i.test(context.stageLabel ?? "")

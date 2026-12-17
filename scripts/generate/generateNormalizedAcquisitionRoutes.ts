@@ -15,6 +15,7 @@ import { reconcileOperationalSupply } from "../lib/reconcileOperationalSupply";
 import { reconcileFormaMarket } from "../lib/reconcileFormaMarket";
 import { buildNitainHistoricalSources } from "../lib/nitainHistoricalSources";
 import { reconcileNitainMissionSources } from "../lib/reconcileNitainMissionSources";
+import { reconcileOrokinCellEnemyViews } from "../lib/reconcileOrokinCellEnemyViews";
 import { reconcileNitainSources } from "../lib/reconcileNitainSources";
 import { buildNitainCredOffering, NITAIN_ID } from "../lib/nitainCredOffering";
 import { reconcileLithG12Views } from "../lib/reconcileLithG12Views";
@@ -806,7 +807,11 @@ async function main(): Promise<void> {
     const afterBountySummaries = reconcileBountySummaries(laboratoryResources, officialRows, entry => bountyCrosswalk.push(entry));
     const excludedConclave: UnsupportedConclaveResource[] = [];
     const supportedConclave = reconcileUnsupportedConclaveResources(afterBountySummaries, officialSnapshot.rows, entry => excludedConclave.push(entry));
-    const publishableRoutes = annotateRefreshedModTables(reconcileConclaveVariantResourceSlots(supportedConclave, officialSnapshot.rows), triggerRefresh.sources, triggerRefresh.sourceSha256, triggerRefresh.rows);
+    const basePublishableRoutes = annotateRefreshedModTables(reconcileConclaveVariantResourceSlots(supportedConclave, officialSnapshot.rows), triggerRefresh.sources, triggerRefresh.sourceSha256, triggerRefresh.rows);
+    const cellViews = reconcileOrokinCellEnemyViews(basePublishableRoutes, officialSnapshot.rows);
+    const publishableRoutes = cellViews.routes;
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/orokin-cell-enemy-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256, entries: cellViews.crosswalk }, null, 2) + "\n");
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/unsupported-conclave-resources.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256, entries: excludedConclave.sort((a, b) => a.routeId.localeCompare(b.routeId)) }, null, 2) + "\n");
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/bounty-summary-crosswalk.v1.auto.json"),

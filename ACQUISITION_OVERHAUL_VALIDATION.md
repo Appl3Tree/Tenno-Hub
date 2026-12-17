@@ -172,3 +172,7 @@ The candidate and baseline audits, 13 focused tests, scoped lint, 127 farming te
 ## Current-main reconciliation
 
 Current main `c76cedf4` was fetched and reconciled on a new local branch. Clean dependency installation, candidate and both baseline audits, 16 focused tests, focused lint, 127 farming tests, source and prerequisite checks, farming audits and validators, snapshot validation and production build passed. The clean install reports 30 dependency vulnerabilities, inherited from the current-main lockfile. Full optimizer regression, independent review and browser performance comparison remain open.
+
+## Polymer Bundle, Orokin Cell and preview validation
+
+Candidate, historical and current-main audits passed. The farming suite passed 129 tests across 28 files. Source, prerequisite, availability, obtainability, snapshot, production and recommendation checks passed, as did the production build and 14 focused tests. Focused lint passed. The production preview verified Inventory All resource search, the shared cache details and relic method display. The build retains the existing large-chunk warning. Full optimizer regression, independent review and browser performance comparison remain open.

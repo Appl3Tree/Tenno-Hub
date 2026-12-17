@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeAcquisitionSource, describeAcquisitionContext, describeAcquisitionCurrency, describeAcquisitionPrerequisite } from "./acquisitionPresentation";
+import { describeAcquisitionSource, describeAcquisitionRouteTitle, describeAcquisitionContext, describeAcquisitionCurrency, describeAcquisitionPrerequisite } from "./acquisitionPresentation";
 
 describe("acquisition currency labels", () => {
     it("formats currencies and standing without exposing internal identifiers", () => {
@@ -46,4 +46,22 @@ it("explains resource cache rotations as the number of caches opened", () => {
         .toEqual(["Earth/Cervantes", "Resource caches", "2nd resource cache"]);
     expect(describeAcquisitionContext({ gameMode: "Caches", rotation: "C" }))
         .toEqual(["Resource caches", "3rd resource cache"]);
+});
+
+
+it("removes repeated cache suffixes from source titles and context", () => {
+    expect(describeAcquisitionContext({ locationLabel: "Uranus - Desdemona (Caches) (Caches)", gameMode: "Caches", rotation: "A" }))
+        .toEqual(["Uranus - Desdemona", "Resource caches", "1st resource cache"]);
+    expect(describeAcquisitionRouteTitle({ sourceId: "data:node/uranus/desdemona-caches", context: { gameMode: "Caches" } }))
+        .not.toMatch(/\(Caches\)/i);
+});
+
+it("distinguishes Railjack cache objectives from ground resource lockers", () => {
+    const context = { nodeId: "data:node/pluto/fentons-field-caches", gameMode: "Caches", rotation: "B",
+        locationLabel: "Pluto/Fenton's Field (Caches), Rotation B" };
+    expect(describeAcquisitionContext(context)).toEqual(["Pluto Proxima / Fenton's Field", "Activate the Abandoned Derelict terminal"]);
+    expect(describeAcquisitionRouteTitle({ sourceId: context.nodeId, context })).toBe("Pluto Proxima / Fenton's Field");
+    expect(describeAcquisitionContext({ ...context, rotation: "A" })[1]).toBe("Complete a Point of Interest");
+    expect(describeAcquisitionContext({ ...context, nodeId: "data:node/veil-proxima/nsu-grid-caches" })[1])
+        .toBe("Cache reward · Rotation B");
 });

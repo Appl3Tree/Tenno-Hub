@@ -2,7 +2,7 @@ import { groupAcquisitionRoutes } from "./groupAcquisitionRoutes";
 import { useMemo, useState } from "react";
 
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { acquisitionRouteGroup, describeAcquisitionSource, describeAcquisitionContext, describeAcquisitionChance, describeAcquisitionCurrency, describeAcquisitionPrerequisite } from "./acquisitionPresentation";
+import { acquisitionRouteGroup, describeAcquisitionSource, describeAcquisitionRouteTitle, describeAcquisitionContext, describeAcquisitionChance, describeAcquisitionCurrency, describeAcquisitionPrerequisite } from "./acquisitionPresentation";
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
 
 const headings = { current: "Current methods", owned: "Owned relic openings", limited: "Time-limited or rotating methods",
@@ -29,8 +29,9 @@ export function AcquisitionRouteList({ routes, relicMissionStatus }: {
             current: [], owned: [], limited: [], unverified: [], historical: [],
         };
         for (const route of [...routes].sort((a, b) => a.sourceId.localeCompare(b.sourceId) || a.id.localeCompare(b.id))) {
-            const label = describeAcquisitionSource(route.sourceId);
-            if (needle && ![label, ...Object.values(route.context), route.sourceKind].join(" ").toLowerCase().includes(needle)) continue;
+            const labels = [describeAcquisitionRouteTitle(route), ...describeAcquisitionContext(route.context),
+                describeAcquisitionSource(route.sourceId), ...Object.values(route.context), route.sourceKind];
+            if (needle && !labels.join(" ").toLowerCase().includes(needle)) continue;
             const group = route.sourceKind === "mission" && relicMissionStatus && relicMissionStatus !== "available"
                 ? relicMissionStatus === "unavailable" ? "historical" : "unverified"
                 : acquisitionRouteGroup(route);
@@ -76,8 +77,8 @@ export function AcquisitionRouteList({ routes, relicMissionStatus }: {
 }
 
 function RouteCard({ route }: { route: AcquisitionRoute }) {
-    const label = describeAcquisitionSource(route.sourceId);
-    const context = describeAcquisitionContext(route.context).join(" · ");
+    const label = describeAcquisitionRouteTitle(route);
+    const context = describeAcquisitionContext(route.context).filter(part => part !== label).join(" · ");
     return <article className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] p-3 text-xs text-[color:var(--wf-text-muted)]">
         <div className="font-semibold text-[color:var(--wf-text-strong)]">{label}</div>
         {context && <div className="mt-1">{context}</div>}

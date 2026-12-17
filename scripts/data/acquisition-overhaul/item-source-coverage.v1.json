@@ -2005,6 +2005,357 @@
       ],
       "nextAction": "Verify remaining access and unrecorded drop fields before certifying the item."
     }
-
+,
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+      "status": "in progress",
+      "routeFingerprint": "1bb2348d17e2c24b47943f7a1ac3306b279ed30ee7b8326f06af3d8c913b05e1",
+      "sources": [
+        {
+          "sourceId": "data:conclave",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:conclave"
+        },
+        {
+          "sourceId": "data:extractor/mercury",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:extractor/mercury"
+        },
+        {
+          "sourceId": "data:extractor/uranus",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:extractor/uranus"
+        },
+        {
+          "sourceId": "data:extractor/venus",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:extractor/venus"
+        },
+        {
+          "sourceId": "data:market/platinum",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:market/platinum"
+        },
+        {
+          "sourceId": "data:node/ceres/ker-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/ceres/ker-caches"
+        },
+        {
+          "sourceId": "data:node/ceres/thon-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/ceres/thon-caches"
+        },
+        {
+          "sourceId": "data:node/jupiter/adrastea-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/jupiter/adrastea-caches"
+        },
+        {
+          "sourceId": "data:node/jupiter/carpo-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/jupiter/carpo-caches"
+        },
+        {
+          "sourceId": "data:node/lua/plato-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/lua/plato-caches"
+        },
+        {
+          "sourceId": "data:node/mars/gradivus-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mars/gradivus-caches"
+        },
+        {
+          "sourceId": "data:node/mercury/apollodorus",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/apollodorus"
+        },
+        {
+          "sourceId": "data:node/mercury/boethius",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/boethius"
+        },
+        {
+          "sourceId": "data:node/mercury/caloris",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/caloris"
+        },
+        {
+          "sourceId": "data:node/mercury/elion",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/elion"
+        },
+        {
+          "sourceId": "data:node/mercury/lares",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/lares"
+        },
+        {
+          "sourceId": "data:node/mercury/neruda-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/neruda-caches"
+        },
+        {
+          "sourceId": "data:node/mercury/odin",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/odin"
+        },
+        {
+          "sourceId": "data:node/mercury/suisei",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/suisei"
+        },
+        {
+          "sourceId": "data:node/mercury/terminus",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/terminus"
+        },
+        {
+          "sourceId": "data:node/mercury/terminus-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/terminus-caches"
+        },
+        {
+          "sourceId": "data:node/mercury/tolstoj",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/mercury/tolstoj"
+        },
+        {
+          "sourceId": "data:node/saturn/calypso-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/saturn/calypso-caches"
+        },
+        {
+          "sourceId": "data:node/saturn/pallene-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/saturn/pallene-caches"
+        },
+        {
+          "sourceId": "data:node/uranus/ariel",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/ariel"
+        },
+        {
+          "sourceId": "data:node/uranus/assur",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/assur"
+        },
+        {
+          "sourceId": "data:node/uranus/caliban",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/caliban"
+        },
+        {
+          "sourceId": "data:node/uranus/cressida",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/cressida"
+        },
+        {
+          "sourceId": "data:node/uranus/desdemona-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/desdemona-caches"
+        },
+        {
+          "sourceId": "data:node/uranus/ophelia",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/ophelia"
+        },
+        {
+          "sourceId": "data:node/uranus/prospero-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/prospero-caches"
+        },
+        {
+          "sourceId": "data:node/uranus/rosalind",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/rosalind"
+        },
+        {
+          "sourceId": "data:node/uranus/setebos-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/setebos-caches"
+        },
+        {
+          "sourceId": "data:node/uranus/stephano",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/stephano"
+        },
+        {
+          "sourceId": "data:node/uranus/titania",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/titania"
+        },
+        {
+          "sourceId": "data:node/uranus/trinculo",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/trinculo"
+        },
+        {
+          "sourceId": "data:node/uranus/umbriel",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/umbriel"
+        },
+        {
+          "sourceId": "data:node/uranus/ur",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/uranus/ur"
+        },
+        {
+          "sourceId": "data:node/venus/aphrodite",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/aphrodite"
+        },
+        {
+          "sourceId": "data:node/venus/cytherean",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/cytherean"
+        },
+        {
+          "sourceId": "data:node/venus/fossa",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/fossa"
+        },
+        {
+          "sourceId": "data:node/venus/ishtar",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/ishtar"
+        },
+        {
+          "sourceId": "data:node/venus/ishtar-caches",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/ishtar-caches"
+        },
+        {
+          "sourceId": "data:node/venus/kiliken",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/kiliken"
+        },
+        {
+          "sourceId": "data:node/venus/linea",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/linea"
+        },
+        {
+          "sourceId": "data:node/venus/malva",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/malva"
+        },
+        {
+          "sourceId": "data:node/venus/romula",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/romula"
+        },
+        {
+          "sourceId": "data:node/venus/tessera",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/tessera"
+        },
+        {
+          "sourceId": "data:node/venus/unda",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/unda"
+        },
+        {
+          "sourceId": "data:node/venus/v-prime",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/v-prime"
+        },
+        {
+          "sourceId": "data:node/venus/venera",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:node/venus/venera"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/ballista",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/ballista"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/bombard",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/bombard"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/butcher",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/butcher"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/captain-vor",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/captain-vor"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/commander",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/commander"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/drekar-ballista",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/drekar-ballista"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/drekar-butcher",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/drekar-butcher"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/drekar-elite-lancer",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/drekar-elite-lancer"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/drekar-eviscerator",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/drekar-eviscerator"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/drekar-heavy-gunner",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/drekar-heavy-gunner"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/drekar-lancer",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/drekar-lancer"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/drekar-scorpion",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/drekar-scorpion"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/drekar-seeker",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/drekar-seeker"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/drekar-trooper",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/drekar-trooper"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/elite-lancer",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/elite-lancer"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/eviscerator",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/eviscerator"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/flameblade",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/flameblade"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/heavy-gunner",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/heavy-gunner"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/janus-captain-vor",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/janus-captain-vor"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/lancer",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/lancer"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/napalm",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/napalm"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/powerfist",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/powerfist"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/roller",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/roller"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/scorch",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/scorch"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/scorpion",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/scorpion"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/seeker",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/seeker"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/shield-lancer",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/shield-lancer"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/trooper",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/trooper"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tyl-regor",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/PolymerBundle|data:resourcebyavatar/tyl-regor"
+        }
+      ],
+      "findings": [
+        {
+          "url": "https://wiki.warframe.com/w/Polymer_Bundle",
+          "scope": "Regional and market overview"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published cache reward slots"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Extractor",
+          "scope": "Observed extractor yields"
+        }
+      ],
+      "openQuestions": [
+        "Initial regional drop rates and exact extractor probabilities remain unknown.",
+        "The Venus selection table conflicts with the regional list.",
+        "Verify current access to event-marked caches and individual mission prerequisites."
+      ],
+      "nextAction": "Verify remaining access and unrecorded drop fields before certifying the item."
+    }
   ]
 }

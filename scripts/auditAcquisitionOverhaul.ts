@@ -218,6 +218,19 @@ if (candidate) {
                     || route?.rewardItemId !== "items:/Lotus/Types/Items/MiscItems/OrokinCell";
             }))) throw new Error("Invalid direct boss cell crosswalk");
 
+    const cellViews = JSON.parse(await readFile("scripts/data/acquisition-overhaul/orokin-cell-enemy-crosswalk.v1.auto.json", "utf8")) as {
+        schemaVersion: number; sourceSha256: string; entries: Array<{ originalId: string; sourceId: string; canonicalSourceId: string; fingerprint: string; canonicalIds: string[] }>;
+    };
+    if (cellViews.schemaVersion !== 1 || cellViews.sourceSha256 !== official.sha256 || cellViews.entries.length !== 17
+        || new Set(cellViews.entries.map(entry => entry.originalId)).size !== 17
+        || cellViews.entries.some(entry => bossRouteById.has(entry.originalId) || !/^[a-f0-9]{64}$/.test(entry.fingerprint)
+            || entry.canonicalSourceId !== entry.sourceId.replace("data:enemydrop/", "data:resourcebyavatar/")
+            || !official.rows.some(row => row.section === "Resource Drops by Source" && row.sourceId === entry.canonicalSourceId && row.label === "Orokin Cell")
+            || !entry.canonicalIds.length || entry.canonicalIds.some(id => {
+                const route = bossRouteById.get(id);
+                return route?.sourceId !== entry.canonicalSourceId || route.rewardItemId !== "items:/Lotus/Types/Items/MiscItems/OrokinCell";
+            }))) throw new Error("Invalid Orokin Cell enemy crosswalk");
+
     auditOfficialCacheBundles(official.rows, routes);
     auditConclaveResourceTables(routes, official.rows);
     const crosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/official-conclave-crosswalk.v1.auto.json", "utf8")) as {

@@ -3128,18 +3128,8 @@ export default function Inventory() {
       return safeToSellDisplayRows;
     }
 
-    // "All" tab — show warframes, weapons, companions including Plexus synthetic row
-    if (primaryTab === "all") {
-      return rows.filter((r) => {
-        if (r.cls.groups.has("components")) return false;
-        if (r.cls.groups.has("resources")) return false;
-        return (
-          r.cls.groups.has("warframesVehicles") ||
-          r.cls.groups.has("weapons") ||
-          r.cls.groups.has("companions")
-        );
-      });
-    }
+    // All includes every displayable inventory category.
+    if (primaryTab === "all") return rows;
 
     if (primaryTab === "warframesVehicles") {
       return rows.filter((r) => {

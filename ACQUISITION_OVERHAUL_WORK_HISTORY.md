@@ -135,3 +135,9 @@ Alloy Plate and Ferrite now link their current sources to scoped reviews. The se
 ## Current-main reconciliation
 
 Reconciled the overhaul with current main `c76cedf4` while retaining the prior branch through `bc161acc`. The official refresh changes ten mod tables and the WFCD refresh changes Market provenance for 336 reviewed sources. Exact-price comparisons and guarded fingerprint migrations preserve review lineage. Clean-checkout text hashing now handles both line endings.
+
+## Polymer Bundle, Orokin Cell and preview checkpoint
+
+Polymer Bundle now links all 80 current sources to scoped reviews, including 14 cache sources and five regional missions. The reusable Orokin Cell blueprint has a guarded Market certification. Seventeen duplicate Orokin Cell enemy views are reconciled against exact official resource rows and retained in a crosswalk. The candidate contains 48,813 routes.
+
+Production preview testing exposed and corrected Inventory All omitting resources and components, repeated cache labels, and Proxima cache presentation. Railjack cache labels use documented locations and distinguish Corpus points of interest from derelict terminals. Full item certification and source access remain open.

@@ -75,6 +75,26 @@
         }
       ],
       "fingerprint": "8c5d8de2b725a48cd6e242016a9c3e3051df2668e7cc891b9b6afb8a067ef59e"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Components/OrokinCellResourceBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Components/OrokinCellResourceBlueprint|data:market/platinum"
+      ],
+      "scope": "All current acquisition methods for the reusable resource blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Orokin_Cell",
+          "scope": "Reusable blueprint sold for 100 Platinum",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact blueprint path, output, price and reusable status",
+          "version": "Pinned external/warframe-public-export-plus/raw/ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "b41a3033732a335a6633b5cb3c97d3a091d4a42c012c9145f5d96eb807e31158"
     }
   ]
 }
