@@ -144,3 +144,7 @@ Variant Team Annihilation now uses its own published resource quantities and cha
 ## Current-main reconciliation
 
 Current main `c76cedf4` was independently measured with `--current-main`. Its census matches the historical baseline counts in the table. The candidate route snapshot SHA256 is `fb012c135804f1ba82df37c6279bf2b7632b29b204a46afd31687037357f574c`. Updated official data changed 72 slots across ten enemy mod tables. A scoped comparison preserves the older annotated snapshot and applies the newer official rows.
+
+## Official mod quantities and quest boss sources
+
+Exact unique mod identities are matched to published source, chance, and trigger or mission rotation before assigning one mod card. The generated quantity ledger links 4,185 routes to 4,132 item and source reviews. The Orokin Cell reconciliation removes the aggregate Hyena view and distinguishes the retired Jordas Verdict from the current quest assassination. Remaining fields and full item certification are open.

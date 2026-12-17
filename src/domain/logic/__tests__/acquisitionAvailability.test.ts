@@ -20,6 +20,18 @@ function route(fields: Partial<AcquisitionRoute>): AcquisitionRoute {
 }
 
 describe("acquisition availability evidence", () => {
+    it("recognizes verified fixed Cell encounters while retaining retired and unverified access", () => {
+        const encounter = route({ sourceKind: "enemy", sourceId: "data:resourcebyavatar/jackal",
+            rewardItemId: "items:/Lotus/Types/Items/MiscItems/OrokinCell", availability: "available",
+            context: { locationLabel: "Venus" }, prerequisites: [{ kind: "node", id: "junction_venus_earth" }],
+            evidence: [{ source: "official", dataset: "Digital Extremes published drop tables", field: "Orokin Cell resource slot and trigger", confidence: "verified" },
+                { source: "warframe-wiki", dataset: "Warframe Wiki: Jackal", field: "Encounter location and drop eligibility", confidence: "verified" }] });
+        expect(classifyRouteAvailability(encounter)).toBe("permanent");
+        expect(classifyRouteAvailability({ ...encounter, availability: "retired" })).toBe("retired");
+        expect(classifyRouteAvailability({ ...encounter, evidence: [] })).toBe("unknown");
+        expect(classifyRouteAvailability({ ...encounter, sourceId: "data:resourcebyavatar/mutalist-alad-v" })).toBe("unknown");
+    });
+
     it("does not infer permanent access from a mission name alone", () => {
         const mission = route({ sourceKind: "mission", context: { nodeId: "test", isEvent: false } });
         expect(classifyRouteAvailability(mission)).toBe("unknown");

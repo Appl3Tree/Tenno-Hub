@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "entries": [
+    {
+      "originalId": "route:4a12621f8551d2447ed6eb3d",
+      "fingerprint": "44d5c513cc573d7e6350012089f6ce4f18634feefe6b945e8be6b93fd6e384e2",
+      "canonicalIds": [
+        "route:6ee4c2736c7404358a823126",
+        "route:96536b0f3e2dd4dbdba40f47",
+        "route:f06b1bf079e642fce2aa70a8",
+        "route:f90196dac8462bad80b22b51"
+      ]
+    }
+  ]
+}

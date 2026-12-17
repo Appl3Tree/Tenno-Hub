@@ -83524,6 +83524,350 @@
       "nextAction": "Verify node access and current cache availability.",
       "reviewedAt": "2026-12-17",
       "fingerprint": "d660c882b52c565e2877dcf16f3d9e07481a7681614cf6e956010a377537c2e4"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/jackal",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:resourcebyavatar/jackal",
+      "scope": "fixed-enemy-cell",
+      "status": "in progress",
+      "disposition": "Published resource slot and documented encounter reviewed",
+      "fields": {
+        "routeIds": "[\"route:ad9b1468ec3cc8c027cf4c07\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0258,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_venus_earth\"}]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact enemy resource slot and trigger",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Jackal",
+          "scope": "Encounter location and drop eligibility",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Orokin_Cell",
+          "scope": "Pickup quantity",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Review other encounter-specific variants and access.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "244acac8ca6926fe8cb936b6b5568ededc96fd86b7b9331c4b21fbd86393c9dc"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/hyena-th",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:resourcebyavatar/hyena-th",
+      "scope": "fixed-enemy-cell",
+      "status": "in progress",
+      "disposition": "Published resource slot and documented encounter reviewed",
+      "fields": {
+        "routeIds": "[\"route:f06b1bf079e642fce2aa70a8\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0258,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_uranus_neptune\"}]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact enemy resource slot and trigger",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hyena_Pack",
+          "scope": "Encounter location and drop eligibility",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Orokin_Cell",
+          "scope": "Pickup quantity",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Review Razorback and other encounter-specific drop behavior separately.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "94c7921281a24e4d191a8c198789ef3c8e7d609ec37cb79f5af973a2b99ae5c1"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/hyena-ng",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:resourcebyavatar/hyena-ng",
+      "scope": "fixed-enemy-cell",
+      "status": "in progress",
+      "disposition": "Published resource slot and documented encounter reviewed",
+      "fields": {
+        "routeIds": "[\"route:6ee4c2736c7404358a823126\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0258,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_uranus_neptune\"}]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact enemy resource slot and trigger",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hyena_Pack",
+          "scope": "Encounter location and drop eligibility",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Orokin_Cell",
+          "scope": "Pickup quantity",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Review Razorback and other encounter-specific drop behavior separately.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "ed8358b78210c326e7620a8063b14b2b39d31ac2047544f509514958fcc365c8"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/hyena-pb",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:resourcebyavatar/hyena-pb",
+      "scope": "fixed-enemy-cell",
+      "status": "in progress",
+      "disposition": "Published resource slot and documented encounter reviewed",
+      "fields": {
+        "routeIds": "[\"route:96536b0f3e2dd4dbdba40f47\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0258,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_uranus_neptune\"}]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact enemy resource slot and trigger",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hyena_Pack",
+          "scope": "Encounter location and drop eligibility",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Orokin_Cell",
+          "scope": "Pickup quantity",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Review Razorback and other encounter-specific drop behavior separately.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "214ef459a57b205ebebc9f48237b2ec68842f8a9830ae70d969a4784bcafdac6"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/hyena-ln2",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:resourcebyavatar/hyena-ln2",
+      "scope": "fixed-enemy-cell",
+      "status": "in progress",
+      "disposition": "Published resource slot and documented encounter reviewed",
+      "fields": {
+        "routeIds": "[\"route:f90196dac8462bad80b22b51\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0258,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_uranus_neptune\"}]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact enemy resource slot and trigger",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hyena_Pack",
+          "scope": "Encounter location and drop eligibility",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Orokin_Cell",
+          "scope": "Pickup quantity",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Review Razorback and other encounter-specific drop behavior separately.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "77ce4cadc334f78daec3f20d5516ccee8b47249896fc9c4fb23ba4ecd29fee46"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/ambulas",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:resourcebyavatar/ambulas",
+      "scope": "fixed-enemy-cell",
+      "status": "in progress",
+      "disposition": "Published resource slot and documented encounter reviewed",
+      "fields": {
+        "routeIds": "[\"route:a7154d3c60e0e73ddf50ab5b\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0258,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.5,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_neptune_pluto\"}]}]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact enemy resource slot and trigger",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ambulas",
+          "scope": "Encounter location and drop eligibility",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Orokin_Cell",
+          "scope": "Pickup quantity",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Confirm exact deployment spawn and access conditions.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "153149528bd5685a3ded834cb3c6d3983267757f2fe9f3c7ffaf8257bc7055cc"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/councilor-vay-hek",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:resourcebyavatar/councilor-vay-hek",
+      "scope": "quest-boss-cell",
+      "status": "in progress",
+      "disposition": "Documented encounter and access reviewed",
+      "fields": {
+        "routeIds": "[\"route:c2def5bace7b839c2e99b3db\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0258,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_vors_prize\"},{\"kind\":\"mastery\",\"id\":\"mastery_rank_5\",\"minimum\":5}]}]",
+        "availability": "available"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published resource slot",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Councilor_Vay_Hek",
+          "scope": "Encounter identity and access",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Earth",
+          "scope": "Quest, mastery or removed trial access",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Review remaining encounter alternatives and item-wide coverage.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "ba7c442da698c1ff62a6a00aab55b399308aa77700951499a88f88d8aa80dc26"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/jordas-golem",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:resourcebyavatar/jordas-golem",
+      "scope": "quest-boss-cell",
+      "status": "in progress",
+      "disposition": "Documented encounter and access reviewed",
+      "fields": {
+        "routeIds": "[\"route:25f0f7da675d35d08513a8e8\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0258,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_the_jordas_precept\"}]}]",
+        "availability": "available"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published resource slot",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Jordas_Golem",
+          "scope": "Encounter identity and access",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Jordas_Precept",
+          "scope": "Quest, mastery or removed trial access",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Review remaining encounter alternatives and item-wide coverage.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "fe3737297e56bcbd5a37650cc57d7ce42680d743cdcde4dac1bbc976e8ff3857"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/mutalist-alad-v",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:resourcebyavatar/mutalist-alad-v",
+      "scope": "quest-boss-cell",
+      "status": "in progress",
+      "disposition": "Documented encounter and access reviewed",
+      "fields": {
+        "routeIds": "[\"route:237cdb9726adee8ab70e8ff1\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0258,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_patient_zero\"}]}]",
+        "availability": "available"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published resource slot",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mutalist_Alad_V",
+          "scope": "Encounter identity and access",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Patient_Zero",
+          "scope": "Quest, mastery or removed trial access",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Model host key consumption and verify access before recommending.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "36c2f782e093b6271daa5bfd023d38036476b47bd50a04bfea571969bc5923e5"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:resourcebyavatar/j3-jordas-golem",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:resourcebyavatar/j3-jordas-golem",
+      "scope": "quest-boss-cell",
+      "status": "in progress",
+      "disposition": "Removed Trial encounter retained as historical",
+      "fields": {
+        "routeIds": "[\"route:175f7a1013d104c2de89127b\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0258,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+        "availability": "retired"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Published resource slot",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Jordas_Golem",
+          "scope": "Encounter identity and access",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://forums.warframe.com/topic/917480-the-temporary-future-of-warframe-trials/",
+          "scope": "Quest, mastery or removed trial access",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "nextAction": "Review remaining encounter alternatives and item-wide coverage.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "15788e3ef7ba4135c7a579def2ced34f4d3a1fa6330cdec599edb7363d9be263"
     }
   ]
 }

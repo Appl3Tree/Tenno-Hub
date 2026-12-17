@@ -1,3 +1,5 @@
+import { reconcileQuestBossCellSources } from "../lib/reconcileQuestBossCellSources";
+import { buildOfficialModQuantityReviewLedger, fillOfficialEnemyModQuantities, fillOfficialMissionModQuantities } from "../lib/officialEnemyModQuantities";
 import { refreshOfficialModTables, annotateRefreshedModTables } from "../lib/refreshOfficialModTables";
 import { reconcileLaboratoryResources } from "../lib/laboratoryResourceRoutes";
 import { reconcileConclaveVariantResourceSlots, reconcileUnsupportedConclaveResources, type UnsupportedConclaveResource } from "../lib/conclaveResourceRewards";
@@ -15,6 +17,7 @@ import { reconcileOperationalSupply } from "../lib/reconcileOperationalSupply";
 import { reconcileFormaMarket } from "../lib/reconcileFormaMarket";
 import { buildNitainHistoricalSources } from "../lib/nitainHistoricalSources";
 import { reconcileNitainMissionSources } from "../lib/reconcileNitainMissionSources";
+import { reconcileFixedOrokinCellSources } from "../lib/reconcileFixedOrokinCellSources";
 import { reconcileOrokinCellEnemyViews } from "../lib/reconcileOrokinCellEnemyViews";
 import { reconcileNitainSources } from "../lib/reconcileNitainSources";
 import { buildNitainCredOffering, NITAIN_ID } from "../lib/nitainCredOffering";
@@ -809,7 +812,17 @@ async function main(): Promise<void> {
     const supportedConclave = reconcileUnsupportedConclaveResources(afterBountySummaries, officialSnapshot.rows, entry => excludedConclave.push(entry));
     const basePublishableRoutes = annotateRefreshedModTables(reconcileConclaveVariantResourceSlots(supportedConclave, officialSnapshot.rows), triggerRefresh.sources, triggerRefresh.sourceSha256, triggerRefresh.rows);
     const cellViews = reconcileOrokinCellEnemyViews(basePublishableRoutes, officialSnapshot.rows);
-    const publishableRoutes = cellViews.routes;
+    const fixedCells = reconcileFixedOrokinCellSources(cellViews.routes, officialSnapshot.rows);
+    const questCells = reconcileQuestBossCellSources(fixedCells.routes, officialSnapshot.rows);
+    const enemyQuantities = fillOfficialEnemyModQuantities(questCells, officialSnapshot.rows,
+        effectiveCatalog.recordsById, officialSnapshot.sha256);
+    const publishableRoutes = fillOfficialMissionModQuantities(enemyQuantities, officialSnapshot.rows,
+        effectiveCatalog.recordsById, officialSnapshot.sha256);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-mod-quantity-reviews.v1.auto.json.gz"),
+        JSON.stringify(buildOfficialModQuantityReviewLedger(publishableRoutes, officialSnapshot.sha256)), 9);
+
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/orokin-cell-fixed-source-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256, entries: fixedCells.removed }, null, 2) + "\n");
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/orokin-cell-enemy-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256, entries: cellViews.crosswalk }, null, 2) + "\n");
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/unsupported-conclave-resources.v1.auto.json"),

@@ -176,3 +176,7 @@ Current main `c76cedf4` was fetched and reconciled on a new local branch. Clean 
 ## Polymer Bundle, Orokin Cell and preview validation
 
 Candidate, historical and current-main audits passed. The farming suite passed 129 tests across 28 files. Source, prerequisite, availability, obtainability, snapshot, production and recommendation checks passed, as did the production build and 14 focused tests. Focused lint passed. The production preview verified Inventory All resource search, the shared cache details and relic method display. The build retains the existing large-chunk warning. Full optimizer regression, independent review and browser performance comparison remain open.
+
+## Official mod quantities and quest boss validation
+
+Candidate generation and audit passed at 24,550 identities, 48,812 routes, 1,876 recipes, 6,688 scoped reviews and 7,061 reviewed routes. Four focused test files passed with 13 tests. Non-optimizer regression passed in 15 shards, and shard 13 passed on an isolated retry after its initial timeout. The complete optimizer run is in progress. The build and remaining release checks require final verification. Full acceptance and independent review remain open.

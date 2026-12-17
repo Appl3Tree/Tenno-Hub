@@ -10,6 +10,15 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.sourceKind === "enemy" && route.availability === "available"
+        && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/OrokinCell"
+        && /^data:resourcebyavatar\/(jackal|hyena-(th|ng|pb|ln2)|ambulas|councilor-vay-hek|jordas-golem)$/.test(route.sourceId)
+        && route.context.locationLabel && route.prerequisites.length
+        && route.evidence.some(e => e.source === "official" && e.field === "Orokin Cell resource slot and trigger" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+            && (e.field === "Encounter location and drop eligibility" || e.field === "Encounter and access conditions")))
+        return "permanent";
+
     if (route.availability === "temporarily-unavailable") return "currently-inaccessible";
     if (route.context.isEvent === true) return "event-limited";
     if (route.sourceId === "data:vendor/sanctum/loid" && route.context.variant === "Research Dante"

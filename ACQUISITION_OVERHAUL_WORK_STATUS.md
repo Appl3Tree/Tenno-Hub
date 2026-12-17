@@ -4,7 +4,7 @@
 
 The overhaul remains in progress. The isolated worktree now uses `codex/acquisition-data-overhaul-current-main`, based on current main `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. The previous branch `codex/acquisition-data-overhaul` retains the full checkpoint history through `bc161acc`. The original checkout remains untouched.
 
-The candidate has 24,550 identities, 48,813 routes and 1,876 recipes. The ledger has 2,546 scoped reviews covering 2,866 routes. Four acquisition items are certified, 919 non-item entities have verified dispositions, 770 identities are in progress, 22,854 are pending and three are blocked. A scoped review does not certify an item.
+The candidate has 24,550 identities, 48,812 routes and 1,876 recipes. The ledger has 6,688 scoped reviews covering 7,061 routes, including 4,132 published mod quantity reviews. Four acquisition items are certified, 919 non-item entities have verified dispositions, 1,413 identities are in progress, 22,211 are pending and three are blocked. A scoped review does not certify an item. The latest route snapshot SHA256 is c7fd895ad7d166ed631c219331763b9e5311592c25c7a72ed986a7e9deb7c385.
 
 | Milestone | State |
 | --- | --- |
@@ -17,7 +17,7 @@ The candidate has 24,550 identities, 48,813 routes and 1,876 recipes. The ledger
 
 ## Resume
 
-Inspect git status and read the goal. Continue the item queue in `scripts/data/acquisition-overhaul/candidate-research-queue.v1.jsonl.gz`. Salvage, Nano Spores, Alloy Plate, Ferrite and Polymer Bundle have source coverage ledgers. The Orokin Cell blueprint is certified. Continue with Orokin Cell and its remaining source and access fields, preserving evidence and fingerprints. Do not certify an item until its alternatives and access have been checked.
+Inspect git status and read the goal. Continue the item queue in `scripts/data/acquisition-overhaul/candidate-research-queue.v1.jsonl.gz`. Salvage, Nano Spores, Alloy Plate, Ferrite and Polymer Bundle have source coverage ledgers. The Orokin Cell blueprint is certified. Orokin Cell enemy views and quest boss access have been reconciled. Continue remaining source and access fields and the queued item families, preserving evidence and fingerprints. Do not certify an item until its alternatives and access have been checked.
 
 Regenerate with `npx tsx scripts/generate/generateNormalizedAcquisitionRoutes.ts`. Run `npx tsx scripts/auditAcquisitionOverhaul.ts --candidate`, the historical baseline audit and `--current-main` for the pinned current-main comparison. See validation and history records for results and limitations.
 

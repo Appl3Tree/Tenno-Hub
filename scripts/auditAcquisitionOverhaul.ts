@@ -1,3 +1,6 @@
+import { auditQuestBossCellSources } from "./lib/reconcileQuestBossCellSources";
+import { buildOfficialModQuantityReviewLedger, auditOfficialEnemyModQuantities, auditOfficialMissionModQuantities } from "./lib/officialEnemyModQuantities";
+import { auditFixedOrokinCellSources } from "./lib/reconcileFixedOrokinCellSources";
 import { sha256SourceText } from "./lib/sourceTextHash";
 import { auditResearchDante } from "./lib/reconcileResearchDante";
 import { auditOmniFormaSources } from "./lib/auditOmniFormaSources";
@@ -231,6 +234,26 @@ if (candidate) {
                 return route?.sourceId !== entry.canonicalSourceId || route.rewardItemId !== "items:/Lotus/Types/Items/MiscItems/OrokinCell";
             }))) throw new Error("Invalid Orokin Cell enemy crosswalk");
 
+    auditOfficialEnemyModQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256);
+    auditOfficialMissionModQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256);
+    const expectedModLedger = buildOfficialModQuantityReviewLedger(routes, official.sha256);
+    const savedModLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/official-mod-quantity-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(savedModLedger) !== JSON.stringify(expectedModLedger)) throw new Error("Stale official mod quantity review ledger.");
+
+    auditFixedOrokinCellSources(routes, official.rows);
+    auditQuestBossCellSources(routes, official.rows);
+    const fixedCellCrosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/orokin-cell-fixed-source-crosswalk.v1.auto.json", "utf8")) as {
+        schemaVersion: number; sourceSha256: string; entries: Array<{ originalId: string; fingerprint: string; canonicalIds: string[] }>;
+    };
+    const fixedCellById = new Map(routes.map(route => [route.id, route]));
+    if (fixedCellCrosswalk.schemaVersion !== 1 || fixedCellCrosswalk.sourceSha256 !== official.sha256
+        || fixedCellCrosswalk.entries.length !== 1 || fixedCellCrosswalk.entries.some(entry =>
+            fixedCellById.has(entry.originalId) || !/^[a-f0-9]{64}$/.test(entry.fingerprint)
+            || entry.canonicalIds.length !== 4 || new Set(entry.canonicalIds).size !== 4
+            || entry.canonicalIds.some(id => !/^data:resourcebyavatar\/hyena-(th|ng|pb|ln2)$/.test(fixedCellById.get(id)?.sourceId ?? "")
+                || fixedCellById.get(id)?.rewardItemId !== "items:/Lotus/Types/Items/MiscItems/OrokinCell")))
+        throw new Error("Invalid fixed Cell aggregate crosswalk");
+
     auditOfficialCacheBundles(official.rows, routes);
     auditConclaveResourceTables(routes, official.rows);
     const crosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/official-conclave-crosswalk.v1.auto.json", "utf8")) as {
@@ -413,6 +436,16 @@ function transitiveRecipeImpact(id: string): number {
     return seen.size - 1;
 }
 const reviews = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) : { reviews: [] };
+const modQuantityReviews = candidate ? buildOfficialModQuantityReviewLedger(routes, official.sha256).reviews : [];
+const modQuantityByItem = new Map<string, typeof modQuantityReviews>();
+const modQuantityByRoute = new Map<string, string>();
+for (const review of modQuantityReviews) {
+    const group = modQuantityByItem.get(review.itemId) ?? [];
+    group.push(review);
+    modQuantityByItem.set(review.itemId, group);
+    for (const id of review.routeIds) modQuantityByRoute.set(id, review.key);
+}
+
 const marketRefresh = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/market-source-refresh-migration.v1.json", "utf8")) as {
     schemaVersion: number; previousSourceSha256: string; currentSourceSha256: string; previousSourceUrl: string;
     currentSourceUrl: string; reason: string; migrations: Array<{key: string; from: string; to: string}>;
@@ -725,6 +758,12 @@ for (const certificate of certifications.items) {
 for (const row of routeRows) {
     const review = reviewsByKey.get(row.itemId + "|" + row.sourceId) as { key: string } | undefined;
     if (review) { row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress"; row.reviewKeys.push(review.key); }
+    const modReview = modQuantityByRoute.get(row.id);
+    if (modReview) {
+        row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress";
+        row.reviewKeys.push(modReview);
+    }
+
 }
 const reviewsByItem = new Map<string, typeof reviews.reviews>();
 for (const review of reviews.reviews) {
@@ -743,7 +782,7 @@ for (const item of items) {
         r.status === "blocked" && r.scope === "rare-resource-market-excluded")) {
         item.status = "blocked";
         item.disposition = "acquisition evidence blocked";
-    } else if (rows.length) {
+    } else if (rows.length || modQuantityByItem.has(item.id)) {
         item.status = "in progress";
         item.disposition = "field review in progress";
     }
@@ -751,14 +790,15 @@ for (const item of items) {
 const queue = candidate ? items.map(item => ({
     id: item.id, name: item.name, displayable: Boolean(catalog[item.id as keyof typeof catalog]?.isDisplayable),
     transitiveRecipeImpact: transitiveRecipeImpact(item.id), status: item.status,
-    fieldReviewKeys: (reviewsByItem.get(item.id) ?? []).map((review: { key: string }) => review.key).sort(),
+    fieldReviewKeys: [...(reviewsByItem.get(item.id) ?? []).map((review: { key: string }) => review.key),
+        ...(modQuantityByItem.get(item.id) ?? []).map(review => review.key)].sort(),
     nextAction: nonItemIds.has(item.id) ? "Recheck upstream category and graph roles" : certifiedItems.has(item.id) ? "Recheck when source evidence changes"
         : reviewsByItem.get(item.id)?.[0]?.nextAction ?? "Verify identity, all acquisition methods and disposition against authoritative sources",
 })).sort((a, b) => b.transitiveRecipeImpact - a.transitiveRecipeImpact
     || Number(b.displayable) - Number(a.displayable) || a.id.localeCompare(b.id, "en")) : [];
 if (candidate) {
     summary.research = { regionalEnemySourcesWithRoutes: regionalEnemyCoverage.filter(r => r.documentedRegions.length).length,
-        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
+        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
         itemStatuses: items.reduce<Record<string, number>>((counts, item) => { counts[item.status] = (counts[item.status] ?? 0) + 1; return counts; }, {}), queuedItems: queue.length,
         firstItem: queue[0]?.id ?? null };
 }
