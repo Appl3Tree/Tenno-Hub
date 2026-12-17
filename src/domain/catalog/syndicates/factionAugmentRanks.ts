@@ -20,4 +20,12 @@ const rankFourTitles: Record<string, string> = {
 export const FACTION_RANK_FOUR_OFFERS = FACTION_AUGMENT_RANKS.map(faction => ({
     ...faction, rankId: faction.rankId.replace(/5$/, "4"), title: rankFourTitles[faction.slug]!, rank: 4,
 }));
-export const FACTION_OFFER_RANK_IDS = [...FACTION_AUGMENT_RANK_IDS, ...FACTION_RANK_FOUR_OFFERS.map(f => f.rankId)];
+const rankThreeTitles: Record<string, string> = {
+    "steel-meridian": "Defender", "arbiters-of-hexis": "Lawful", "cephalon-suda": "Intelligent",
+    "the-perrin-sequence": "Executive", "red-veil": "Esteemed", "new-loka": "Benevolent",
+};
+export const FACTION_RANK_THREE_OFFERS = FACTION_AUGMENT_RANKS.map(faction => ({
+    ...faction, rankId: faction.rankId.replace(/5$/, "3"), title: rankThreeTitles[faction.slug]!, rank: 3,
+}));
+export const FACTION_OFFER_RANK_IDS = [...FACTION_AUGMENT_RANK_IDS, ...FACTION_RANK_FOUR_OFFERS.map(f => f.rankId),
+    ...FACTION_RANK_THREE_OFFERS.map(f => f.rankId)];

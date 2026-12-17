@@ -40,6 +40,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Weapon Augment Mods"
             && e.field === "Faction weapon augment purchase rank and Standing" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "vendor" && route.availability === "available"
+        && /^items:\/Lotus\/Types\/StoreItems\/Consumables\/Restoratives\/SyndicateTeam(?:Ammo|Energy|Heal|Shield)TenPackBlueprint$/.test(route.rewardItemId)
+        && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Syndicate"
+            && e.field === "Rank-three restore blueprint offer" && e.confidence === "verified")) return "permanent";
     if (route.sourceId === "data:vendor/sanctum/loid" && route.context.variant === "Research Dante"
         && route.context.availabilityWindow === "One-time access unlock") return "unknown";
     if (route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"

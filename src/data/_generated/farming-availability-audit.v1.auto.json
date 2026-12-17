@@ -6,14 +6,14 @@
   "byAvailability": {
     "currently-inaccessible": 3,
     "event-limited": 1638,
-    "permanent": 36067,
+    "permanent": 36073,
     "retired": 30,
     "rotational": 321,
-    "unknown": 14071
+    "unknown": 14065
   },
   "byPrerequisites": {
-    "known": 5843,
-    "partially-known": 17143,
+    "known": 5849,
+    "partially-known": 17137,
     "unknown": 29144
   },
   "bySourceKind": {
@@ -75,9 +75,9 @@
     },
     "vendor": {
       "event-limited": 37,
-      "permanent": 509,
+      "permanent": 515,
       "rotational": 49,
-      "unknown": 2316
+      "unknown": 2310
     }
   },
   "unknownSources": [
@@ -159,7 +159,7 @@
     },
     {
       "sourceId": "data:vendor/syndicate/cephalon-suda",
-      "routes": 68
+      "routes": 67
     },
     {
       "sourceId": "data:bounty/cetus/level-40-60-cetus-bounty",
@@ -167,15 +167,15 @@
     },
     {
       "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
-      "routes": 64
+      "routes": 63
     },
     {
       "sourceId": "data:vendor/syndicate/new-loka",
-      "routes": 64
+      "routes": 63
     },
     {
       "sourceId": "data:vendor/syndicate/steel-meridian",
-      "routes": 64
+      "routes": 63
     },
     {
       "sourceId": "data:conclave/mistral",
@@ -215,7 +215,7 @@
     },
     {
       "sourceId": "data:vendor/syndicate/red-veil",
-      "routes": 62
+      "routes": 61
     },
     {
       "sourceId": "data:bounty/cetus/level-10-30-cetus-bounty",
@@ -234,12 +234,12 @@
       "routes": 57
     },
     {
-      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "sourceId": "data:vendor/syndicate/vox-solaris",
       "routes": 56
     },
     {
-      "sourceId": "data:vendor/syndicate/vox-solaris",
-      "routes": 56
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "routes": 55
     },
     {
       "sourceId": "data:bounty/deimos/level-30-40-cambion-drift-bounty",

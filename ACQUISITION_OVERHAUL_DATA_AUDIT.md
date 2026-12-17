@@ -170,3 +170,7 @@ The pinned [syndicate offerings](https://github.com/WFCD/warframe-drop-data/blob
 ## Rank-four faction offers
 
 The [Weapon Augment Mods](https://wiki.warframe.com/w/Augment_(Weapon)) rules establish rank 4 and 25,000 Standing for the 24 matching offers in the pinned syndicate snapshot. Each route retains its exact mod identity and source evidence. These scoped reviews do not certify all acquisition methods for the item.
+
+## Rank-three restore blueprints
+
+The [Syndicate rank rules](https://wiki.warframe.com/w/Syndicate) and individual [Ammo](https://wiki.warframe.com/w/Squad_Ammo_Restore), [Energy](https://wiki.warframe.com/w/Squad_Energy_Restore), [Health](https://wiki.warframe.com/w/Squad_Health_Restore) and [Shield](https://wiki.warframe.com/w/Squad_Shield_Restore) pages support the six offers. The exact exported recipe identities establish reusable ten-unit crafting yields. The vendor quantity remains one blueprint.

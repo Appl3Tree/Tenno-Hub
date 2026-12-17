@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2071,
   "structuralPaths": {
-    "permanent": 1683,
+    "permanent": 1691,
     "conditional": 493,
-    "unproven": 22374
+    "unproven": 22366
   },
   "plannerObtainability": {
     "total": 5997,
@@ -26,7 +26,7 @@
       "vaulted-relic-required": 562
     }
   },
-  "routeSnapshotSha256": "720c28834f595a30e2268f7d08082ca9f588aa7881feea5726a40afcc5ef7463",
+  "routeSnapshotSha256": "8ed5cabfaffd498c7579079a897399933e4b48a939766b8160892e4b466c1c66",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
@@ -53,13 +53,13 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39187,
-      "unknown": 4215,
+      "known": 39193,
+      "unknown": 4209,
       "conditional": 8728
     },
     "availability": {
-      "available": 28870,
-      "unknown": 23227,
+      "available": 28876,
+      "unknown": 23221,
       "retired": 30,
       "temporarily-unavailable": 3
     },
@@ -71,13 +71,13 @@
     },
     "prerequisites": {
       "partially-known": 23382,
-      "unknown": 22898,
-      "known": 5845,
+      "unknown": 22892,
+      "known": 5851,
       "none": 5
     },
     "quantity": {
-      "unrecorded": 14040,
-      "recorded": 38090
+      "unrecorded": 14034,
+      "recorded": 38096
     },
     "categories": {
       "Skins": 6879,
@@ -1040,16 +1040,17 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10049,
+    "fieldReviews": 10055,
     "factionAugmentReviews": 390,
+    "factionRestoreReviews": 6,
     "factionWeaponAugmentReviews": 24,
     "officialItemQuantityReviews": 442,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4132,
-    "reviewedRoutes": 12950,
+    "reviewedRoutes": 12956,
     "itemStatuses": {
-      "pending": 19322,
-      "in progress": 4302,
+      "pending": 19318,
+      "in progress": 4306,
       "verified": 923,
       "blocked": 3
     },

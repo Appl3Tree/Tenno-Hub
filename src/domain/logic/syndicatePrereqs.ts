@@ -1,4 +1,4 @@
-import { FACTION_AUGMENT_RANKS, FACTION_RANK_FOUR_OFFERS } from "../catalog/syndicates/factionAugmentRanks";
+import { FACTION_AUGMENT_RANKS, FACTION_RANK_FOUR_OFFERS, FACTION_RANK_THREE_OFFERS } from "../catalog/syndicates/factionAugmentRanks";
 // ===== FILE: src/domain/logic/syndicatePrereqs.ts =====
 //
 // Derives automatic prereq completions from syndicate rank state.
@@ -48,7 +48,7 @@ export function deriveCompletedMap(
         const rank = rankBySyndicateId[faction.syndicateId];
         if (rank !== undefined) merged[faction.rankId] = rank >= 5;
     }
-    for (const faction of FACTION_RANK_FOUR_OFFERS) {
+    for (const faction of [...FACTION_RANK_FOUR_OFFERS, ...FACTION_RANK_THREE_OFFERS]) {
         const rank = rankBySyndicateId[faction.syndicateId];
         if (rank !== undefined) merged[faction.rankId] = rank >= faction.rank;
     }

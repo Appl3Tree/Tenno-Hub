@@ -144,3 +144,5 @@ The generator excludes legacy relic-location projections only when the exact pin
 Faction augment offers require exact matching mod paths, unique names, source labels and Standing costs. Rank 5 gates derive from the existing Syndicates state. The New Loka Spellbound Harvest correction retains the original upstream label and cites the item page. Permanent classification requires verified offer evidence.
 
 Rank-four faction offers use the same Syndicates state and shared access evaluation as rank-five offers. The two rank thresholds remain distinct.
+
+Rank-three restore purchases reference the blueprint identity. The production recipe projection separately retains the reusable blueprint and ten-unit output, checked against the pinned recipe export.

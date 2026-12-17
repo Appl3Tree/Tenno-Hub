@@ -202,3 +202,7 @@ Candidate audit verified the 390 offer fingerprints and source revisions. Three 
 ## Rank-four faction offer validation
 
 The candidate audit passed for all 24 offers. Three focused test files passed 15 tests. Production build, focused lint, source and prerequisite checks, farming availability and obtainability audits, snapshot, production and recommendation validators passed. Repeated generation reproduced compressed SHA256 e0326f737b86a9579b458ee8f0e13e599d70d4465f37e9d933cd3447b537e755. Full optimizer acceptance and independent review remain open.
+
+## Rank-three restore validation
+
+The audit checks six offers and four production recipe projections. Four focused test files passed 17 tests. Production build, focused lint, source and prerequisite checks, farming audits, snapshot, production and recommendation validators passed. Repeated generation reproduced compressed SHA256 63855eeb6b754cb78b26b2e9a4123530f902fab96be5ce15a27d4496676b5812. The initial audit caught a collision with Market evidence classification. The restore evidence now has its own scope and the audit passes.

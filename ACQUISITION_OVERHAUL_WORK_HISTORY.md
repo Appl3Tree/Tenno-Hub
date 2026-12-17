@@ -167,3 +167,7 @@ Reconciled 390 vendor routes for 195 exact mod identities across six faction syn
 ## Rank-four faction augment offers
 
 Reconciled 24 exact vendor offers across six factions. The Wiki documents rank 4 and 25,000 Standing, and the pinned mod paths and offering records establish identity and price. Rank 4 and rank 5 are derived independently from the recorded Syndicates state. Other acquisition methods remain under review.
+
+## Rank-three restore blueprint offers
+
+Reconciled six faction offers for four reusable blueprint identities. The pinned recipe export establishes ten crafted restores per run and a reusable blueprint. A projection audit checks the exact inputs, cost, time and yield in the planner. The vendor delivers one blueprint for 25,000 Standing.
