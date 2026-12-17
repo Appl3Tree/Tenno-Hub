@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2071,
   "structuralPaths": {
-    "permanent": 1751,
+    "permanent": 1779,
     "conditional": 493,
-    "unproven": 22306
+    "unproven": 22278
   },
   "plannerObtainability": {
     "total": 5997,
@@ -26,7 +26,7 @@
       "vaulted-relic-required": 562
     }
   },
-  "routeSnapshotSha256": "c3ee19697f37676a271bbc099a788cec50090352157e2817811120bdf07e46ef",
+  "routeSnapshotSha256": "9011da564e43773fd2a1786cb931496fd83c704137cf661de26fed087f3d1a24",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
@@ -53,13 +53,13 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39253,
-      "unknown": 4149,
+      "known": 39281,
+      "unknown": 4121,
       "conditional": 8728
     },
     "availability": {
-      "available": 28936,
-      "unknown": 23161,
+      "available": 28964,
+      "unknown": 23133,
       "retired": 30,
       "temporarily-unavailable": 3
     },
@@ -71,13 +71,13 @@
     },
     "prerequisites": {
       "partially-known": 23382,
-      "unknown": 22832,
-      "known": 5911,
+      "unknown": 22804,
+      "known": 5939,
       "none": 5
     },
     "quantity": {
-      "unrecorded": 13974,
-      "recorded": 38156
+      "unrecorded": 13946,
+      "recorded": 38184
     },
     "categories": {
       "Skins": 6879,
@@ -1040,18 +1040,19 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10115,
+    "fieldReviews": 10143,
     "factionAugmentReviews": 390,
+    "factionCosmeticReviews": 28,
     "factionSigilReviews": 60,
     "factionRestoreReviews": 6,
     "factionWeaponAugmentReviews": 24,
     "officialItemQuantityReviews": 442,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4132,
-    "reviewedRoutes": 13016,
+    "reviewedRoutes": 13044,
     "itemStatuses": {
-      "pending": 19258,
-      "in progress": 4366,
+      "pending": 19230,
+      "in progress": 4394,
       "verified": 923,
       "blocked": 3
     },

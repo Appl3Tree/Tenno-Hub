@@ -6,14 +6,14 @@
   "byAvailability": {
     "currently-inaccessible": 3,
     "event-limited": 1638,
-    "permanent": 36133,
+    "permanent": 36161,
     "retired": 30,
     "rotational": 321,
-    "unknown": 14005
+    "unknown": 13977
   },
   "byPrerequisites": {
-    "known": 5909,
-    "partially-known": 17077,
+    "known": 5937,
+    "partially-known": 17049,
     "unknown": 29144
   },
   "bySourceKind": {
@@ -75,9 +75,9 @@
     },
     "vendor": {
       "event-limited": 37,
-      "permanent": 575,
+      "permanent": 603,
       "rotational": 49,
-      "unknown": 2250
+      "unknown": 2222
     }
   },
   "unknownSources": [
@@ -210,28 +210,12 @@
       "routes": 60
     },
     {
-      "sourceId": "data:vendor/syndicate/cephalon-suda",
-      "routes": 57
-    },
-    {
       "sourceId": "data:vendor/syndicate/ventkids",
       "routes": 57
     },
     {
       "sourceId": "data:vendor/syndicate/vox-solaris",
       "routes": 56
-    },
-    {
-      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
-      "routes": 53
-    },
-    {
-      "sourceId": "data:vendor/syndicate/new-loka",
-      "routes": 53
-    },
-    {
-      "sourceId": "data:vendor/syndicate/steel-meridian",
-      "routes": 53
     },
     {
       "sourceId": "data:bounty/deimos/level-30-40-cambion-drift-bounty",
@@ -250,16 +234,28 @@
       "routes": 51
     },
     {
-      "sourceId": "data:vendor/syndicate/red-veil",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
       "routes": 51
+    },
+    {
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "routes": 48
+    },
+    {
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "routes": 48
+    },
+    {
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "routes": 48
+    },
+    {
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "routes": 47
     },
     {
       "sourceId": "data:vendor/syndicate/necraloid",
       "routes": 46
-    },
-    {
-      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
-      "routes": 45
     },
     {
       "sourceId": "data:vendor/syndicate/the-quills",
@@ -279,6 +275,10 @@
     },
     {
       "sourceId": "data:bounty/solaris/level-100-100-orb-vallis-bounty",
+      "routes": 42
+    },
+    {
+      "sourceId": "data:bounty/solaris/level-30-50-orb-vallis-bounty",
       "routes": 42
     }
   ]

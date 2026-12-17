@@ -1,3 +1,4 @@
+import { auditFactionCosmetics, buildFactionCosmeticReviews } from "./lib/reconcileFactionCosmetics";
 import { auditFactionSigils, buildFactionSigilReviews } from "./lib/reconcileFactionSigils";
 import { auditFactionRestoreBlueprints, auditFactionRestoreRecipeProjection, buildFactionRestoreReviews } from "./lib/reconcileFactionRestoreBlueprints";
 import { auditFactionWeaponAugments, buildFactionWeaponAugmentReviews } from "./lib/reconcileFactionWeaponAugments";
@@ -290,6 +291,13 @@ if (candidate) {
     if (JSON.stringify(sigilLedger) !== JSON.stringify({ schemaVersion: 1, dropCommit: factionDropSync.sourceCommitSha,
         itemCommit: factionModSync.sourceCommitSha, dropsSha256: hashText(factionDropBytes), itemsSha256: hashText(sigilItemBytes),
         reviews: buildFactionSigilReviews(routes) })) throw new Error("Stale faction Sigil reviews.");
+    auditFactionCosmetics(routes, JSON.parse(factionDropBytes.toString("utf8")), JSON.parse(sigilItemBytes.toString("utf8")),
+        factionDropSync.sourceCommitSha, factionModSync.sourceCommitSha);
+    const cosmeticLedger = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/faction-cosmetic-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(cosmeticLedger) !== JSON.stringify({ schemaVersion: 1, dropCommit: factionDropSync.sourceCommitSha,
+        itemCommit: factionModSync.sourceCommitSha, dropsSha256: hashText(factionDropBytes), itemsSha256: hashText(sigilItemBytes),
+        reviews: buildFactionCosmeticReviews(routes) })) throw new Error("Stale faction cosmetic reviews.");
     auditLandingCraftDrops(routes, official.rows);
     const landingDropLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/landing-craft-drop-reviews.v1.auto.json.gz")).toString("utf8"));
@@ -543,7 +551,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes)] : [];
+const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes)] : [];
 const factionByItem = new Map<string, typeof factionReviews>();
 const factionByRoute = new Map<string, string>();
 for (const review of factionReviews) {
@@ -949,7 +957,7 @@ const queue = candidate ? items.map(item => ({
     || Number(b.displayable) - Number(a.displayable) || a.id.localeCompare(b.id, "en")) : [];
 if (candidate) {
     summary.research = { regionalEnemySourcesWithRoutes: regionalEnemyCoverage.filter(r => r.documentedRegions.length).length,
-        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length + refinementReviews.length + itemQuantityReviews.length + factionReviews.length, factionAugmentReviews: factionReviews.filter(r => r.scope === "faction-warframe-augment-offer").length, factionSigilReviews: factionReviews.filter(r => r.scope === "faction-sigil-offer").length, factionRestoreReviews: factionReviews.filter(r => r.scope === "faction-restore-blueprint").length, factionWeaponAugmentReviews: factionReviews.filter(r => r.scope === "faction-weapon-augment-offer").length, officialItemQuantityReviews: itemQuantityReviews.length, relicRefinementReviews: refinementReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
+        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length + refinementReviews.length + itemQuantityReviews.length + factionReviews.length, factionAugmentReviews: factionReviews.filter(r => r.scope === "faction-warframe-augment-offer").length, factionCosmeticReviews: factionReviews.filter(r => r.scope === "faction-cosmetic-offer").length, factionSigilReviews: factionReviews.filter(r => r.scope === "faction-sigil-offer").length, factionRestoreReviews: factionReviews.filter(r => r.scope === "faction-restore-blueprint").length, factionWeaponAugmentReviews: factionReviews.filter(r => r.scope === "faction-weapon-augment-offer").length, officialItemQuantityReviews: itemQuantityReviews.length, relicRefinementReviews: refinementReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
         itemStatuses: items.reduce<Record<string, number>>((counts, item) => { counts[item.status] = (counts[item.status] ?? 0) + 1; return counts; }, {}), queuedItems: queue.length,
         firstItem: queue[0]?.id ?? null };
 }

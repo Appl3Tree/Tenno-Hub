@@ -46,6 +46,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Syndicate"
             && e.field === "Rank-three restore blueprint offer" && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "vendor" && route.availability === "available"
+        && /^(?:items:\/Lotus\/Upgrades\/Skins\/Scarves\/Syndicate[A-Z]+Scarf|items:\/Lotus\/Types\/Items\/Emotes\/Syndicate\/[A-Z]+(?:Combat|Engineering|Gunnery|Piloting|Survivability)Emote)$/.test(route.rewardItemId)
+        && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
+        && route.evidence.some(e => e.source === "warframe-wiki" && ["Warframe Wiki: Syandana", "Warframe Wiki: Emote"].includes(e.dataset)
+            && e.field === "Faction cosmetic purchase rank and Standing" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "vendor" && route.availability === "available"
         && route.rewardItemId.startsWith("items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigil")
         && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Syndicate"

@@ -210,3 +210,7 @@ The audit checks six offers and four production recipe projections. Four focused
 ## Faction Sigil validation
 
 The candidate audit verifies 60 Sigil offers. Four focused test files passed 12 tests. Focused lint, production build, source and prerequisite checks, farming availability and obtainability audits, snapshot, production and recommendation validators passed. Repeated generation reproduced compressed SHA256 e10cac01619381bb363c31e087e1a5124e330eb51b03fd1c40c452862c2d7bad. Full optimizer acceptance and independent review remain open.
+
+## Faction syandanas and emotes
+
+The candidate audit verified 28 cosmetic offers. Three focused test files passed eight tests. Focused lint, production build, source and prerequisite checks, farming audits, snapshot, production and recommendation validators passed. Repeated generation reproduced compressed SHA256 35c5c27b39302e334202b5b3e1951776887a35924bcf67a9015484ebe4bc068a. Full optimizer acceptance and independent review remain open.

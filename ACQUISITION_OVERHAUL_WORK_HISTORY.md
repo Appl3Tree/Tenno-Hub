@@ -175,3 +175,7 @@ Reconciled six faction offers for four reusable blueprint identities. The pinned
 ## Rank-one through rank-five faction Sigils
 
 Reconciled 60 exact Sigil offers using pinned catalog identities, source labels and Standing prices. Rank thresholds derive from the recorded Syndicates state. Initial Sigils are excluded pending resolution of the rank-zero joining behavior and conflicting source labels.
+
+## Faction syandanas and emotes
+
+Reconciled 28 rank-five cosmetic offers, comprising six syandanas and 22 Railjack emotes. The pinned item and offer records establish identity and price. Other cosmetics remain under review.

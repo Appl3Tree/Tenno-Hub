@@ -150,3 +150,7 @@ Rank-three restore purchases reference the blueprint identity. The production re
 ## Faction Sigil access
 
 Sigil purchases use the same rank thresholds and Syndicates state as augment offers. Initial membership needs separate evidence because a saved rank of zero also represents an unjoined faction.
+
+## Faction syandanas and emotes
+
+Rank-five cosmetic purchases use the shared faction rank gates and Standing costs. Only matching exact syandana and Railjack emote identities are classified by this reconciliation.
