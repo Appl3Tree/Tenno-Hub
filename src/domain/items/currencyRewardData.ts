@@ -1,12 +1,12 @@
 import { z } from "zod";
-import { AcquisitionChanceSchema, AcquisitionContextSchema, SourceEvidenceSchema } from "./normalizedFarmingData";
+import { AcquisitionChanceSchema, AcquisitionContextSchema, CurrencyCostSchema, SourceEvidenceSchema } from "./normalizedFarmingData";
 
 export const RewardCurrencyIdSchema = z.enum(["currency:credits", "currency:endo"]);
 export const CurrencyRewardSchema = z.object({
     id: z.string().min(1),
     currencyId: RewardCurrencyIdSchema,
     sourceId: z.string().min(1),
-    sourceKind: z.enum(["mission", "enemy", "other"]),
+    sourceKind: z.enum(["mission", "enemy", "other", "vendor"]),
     context: AcquisitionContextSchema,
     unitsPerBundle: z.number().int().positive(),
     bundleCount: z.number().int().positive(),
@@ -19,7 +19,8 @@ export const CurrencyRewardSchema = z.object({
     }).strict().optional(),
     sourceLabel: z.string().min(1),
     chance: AcquisitionChanceSchema,
-    availability: z.literal("unknown"),
+    availability: z.enum(["unknown", "rotational"]),
+    costs: z.array(CurrencyCostSchema).optional(),
     evidence: z.array(SourceEvidenceSchema).min(1),
 }).strict();
 export type CurrencyReward = z.infer<typeof CurrencyRewardSchema>;

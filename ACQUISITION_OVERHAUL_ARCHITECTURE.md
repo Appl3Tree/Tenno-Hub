@@ -190,3 +190,7 @@ The vendor crosswalk uses exact Lotus paths and checks each blueprint result aga
 ## Netracell coffer
 
 The coffer has a dedicated route with the exact single-resource identity. Its official row is removed from the unmatched queue after reconciliation. The shared presentation uses the player-facing Netracells title.
+
+## Void Surplus source details
+
+The shared acquisition detail exposes the complete official reward table, the 50,000 Credit purchase limit and the separate escalating Signa roll. The generator checks all published table rows before publishing. The Endo outcome uses the currency reward model with vendor context and cost. Timed booster names remain source-table outcomes until exact catalog identities are established. The two Orokin blueprint StoreItems paths resolve to the matching recipe identities for acquisition lookup. A projection crosswalk retains removed route IDs, evidence and fingerprints.

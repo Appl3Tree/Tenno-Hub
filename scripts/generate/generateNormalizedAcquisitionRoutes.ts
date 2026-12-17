@@ -1,3 +1,5 @@
+import { researchFingerprint } from "../lib/researchFingerprint";
+import { buildVoidSurplusReport, reconcileVoidSurplus, buildVoidSurplusReviews } from "../lib/voidSurplus";
 import { buildNetracellLanthorn, buildNetracellLanthornReviews } from "../lib/netracellLanthorn";
 import { buildVendorIdentityReviews } from "../lib/vendorIdentityReviews";
 import { buildGrandmotherDecorationReviews } from "../lib/grandmotherDecorationReviews";
@@ -49,7 +51,7 @@ import { buildJunctionResourceTaskRoutes } from "../lib/junctionResourceTaskRout
 import { buildCommonResourceExtractorRoutes } from "../lib/commonResourceExtractorRoutes";
 import { buildNanoSporesExtractorRoutes } from "../lib/nanoSporesExtractorRoutes";
 import { consolidateConclaveResourceTables, reconcileConclaveResourceRewards, type ConclaveCrosswalkEntry } from "../lib/conclaveResourceRewards";
-import { buildCatalogAcquisitionAliases, canonicalizeAcquisitionRewards, hasVerifiedFormaStoreAlias } from "../lib/catalogAcquisitionAliases";
+import { OROKIN_BLUEPRINT_STORE_ALIASES, buildCatalogAcquisitionAliases, canonicalizeAcquisitionRewards, hasVerifiedFormaStoreAlias } from "../lib/catalogAcquisitionAliases";
 import { reconcileSteelEssence } from "../lib/steelEssenceAcquisition";
 import { reconcileEternaRelic } from "../lib/eternaRelicAcquisition";
 import { reconcileRequiemRelics } from "../lib/requiemRelicAcquisition";
@@ -738,6 +740,7 @@ async function main(): Promise<void> {
         new Set(relicVaultStatus.vaulted), new Set(relicVaultStatus.baro));
     const relicReconciliation = reconcileOfficialRelicLocations(officialRoutes, relicAcquisitionRoutes);
     const coveredRelicKeys = new Set(relicReconciliation.accepted.map(officialRelicRouteKey).filter((key): key is string => key !== null));
+    const voidSurplus = buildVoidSurplusReport(officialRows, effectiveCatalog.recordsById);
     const netracellLanthorn = buildNetracellLanthorn(officialRows, effectiveCatalog.recordsById, effectiveSourceIndex);
     const regionalBossReport = buildRegionalBossResourceRoutes(officialRows, effectiveCatalog.recordsById);
     const narmerReport = buildNarmerBountyRoutes(officialRows);
@@ -759,7 +762,7 @@ async function main(): Promise<void> {
     const unresolvedOfficialGaps = initialUnresolvedOfficialGaps.filter((gap) => {
         if (gap.rowIndex === undefined) return !(gap.reason === "conflicting-official-rows"
             && gap.candidateIds?.length && gap.candidateIds.every(id => narmerOriginalIds.has(id)));
-        if (gap.rowIndex === netracellLanthorn.coveredRowIndex || narmerReport.coveredRowIndexes.has(gap.rowIndex) || regionalBossReport.coveredRowIndexes.has(gap.rowIndex) || currencyReport.coveredRowIndexes.has(gap.rowIndex)) return false;
+        if (voidSurplus.coveredRowIndexes.has(gap.rowIndex) || gap.rowIndex === netracellLanthorn.coveredRowIndex || narmerReport.coveredRowIndexes.has(gap.rowIndex) || regionalBossReport.coveredRowIndexes.has(gap.rowIndex) || currencyReport.coveredRowIndexes.has(gap.rowIndex)) return false;
         return gap.row.section !== "Missions" || !coveredRelicKeys.has(officialRelicRowKey(gap.row));
     });
     const rowsResolvedByCurrencies = initialUnresolvedOfficialGaps.filter(gap => gap.rowIndex !== undefined
@@ -782,8 +785,9 @@ async function main(): Promise<void> {
     if (staleRoutes.length) throw new Error(`Stale route overrides: ${staleRoutes.map((entry) => `${entry.id}: ${entry.message}`).join("; ")}`);
     if (!hasVerifiedFormaStoreAlias(effectiveCatalog.recordsById)) throw new Error("Forma store identity changed; review the alias.");
     const catalogIdentityAliases = buildCatalogAcquisitionAliases(effectiveCatalog.recordsById);
-    const canonicalRoutes = canonicalizeAcquisitionRewards(Object.values(finalRouteOverrides.collections.route ?? {})
-        .map((route) => AcquisitionRouteSchema.parse(route)), catalogIdentityAliases);
+    const preCanonicalRoutes = Object.values(finalRouteOverrides.collections.route ?? {})
+        .map((route) => AcquisitionRouteSchema.parse(route));
+    const canonicalRoutes = canonicalizeAcquisitionRewards(preCanonicalRoutes, catalogIdentityAliases);
     const sentinelAliases = buildSentinelMarketAliases(effectiveCatalog.recordsById);
     Object.assign(catalogIdentityAliases, sentinelAliases);
     const bySemanticKey = new Map<string, typeof canonicalRoutes>();
@@ -794,6 +798,19 @@ async function main(): Promise<void> {
     }
     const uniqueRoutes = [...bySemanticKey.values()].flatMap(group => group.length === 1
         ? group : reconcileSemanticRouteDuplicates(group).acquisitionRoutes);
+    const blueprintAliasIds = new Set(OROKIN_BLUEPRINT_STORE_ALIASES.map(s => s.alias));
+    const originalBlueprintRoutes = new Map(preCanonicalRoutes.filter(r => blueprintAliasIds.has(r.rewardItemId)).map(r => [r.id, r]));
+    const blueprintProjectionCrosswalk = [...bySemanticKey.values()].filter(group => group.length > 1).flatMap(group => {
+        const target = [...group].sort((a, b) => a.id.localeCompare(b.id))[0]!;
+        return group.flatMap(route => {
+            const original = originalBlueprintRoutes.get(route.id);
+            return original && route.id !== target.id ? [{ removedRouteId: route.id, originalItemId: original.rewardItemId,
+                canonicalItemId: route.rewardItemId, targetRouteId: target.id, fingerprint: researchFingerprint(original),
+                evidence: original.evidence, reason: "StoreItems blueprint projection shares the exact canonical recipe and source context" }] : [];
+        });
+    }).sort((a, b) => a.removedRouteId.localeCompare(b.removedRouteId, "en"));
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/orokin-blueprint-projection-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, entries: blueprintProjectionCrosswalk }), 9);
     const bossCells = reconcileBossDirectCellViews(uniqueRoutes, regionalBossReport.routes);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/official-boss-cell-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256, entries: bossCells.crosswalk }, null, 2) + "\n");
@@ -827,8 +844,9 @@ async function main(): Promise<void> {
     const afterBountySummaries = reconcileBountySummaries(laboratoryResources, officialRows, entry => bountyCrosswalk.push(entry));
     const excludedConclave: UnsupportedConclaveResource[] = [];
     const supportedConclave = reconcileUnsupportedConclaveResources(afterBountySummaries, officialSnapshot.rows, entry => excludedConclave.push(entry));
-    const basePublishableRoutes = annotateRefreshedModTables(reconcileConclaveVariantResourceSlots(supportedConclave, officialSnapshot.rows), triggerRefresh.sources, triggerRefresh.sourceSha256, triggerRefresh.rows);
+    let basePublishableRoutes = annotateRefreshedModTables(reconcileConclaveVariantResourceSlots(supportedConclave, officialSnapshot.rows), triggerRefresh.sources, triggerRefresh.sourceSha256, triggerRefresh.rows);
     basePublishableRoutes.push(netracellLanthorn.route);
+    basePublishableRoutes = reconcileVoidSurplus(basePublishableRoutes, officialRows, effectiveCatalog.recordsById);
     const cellViews = reconcileOrokinCellEnemyViews(basePublishableRoutes, officialSnapshot.rows);
     const fixedCells = reconcileFixedOrokinCellSources(cellViews.routes, officialSnapshot.rows);
     const questCells = reconcileQuestBossCellSources(fixedCells.routes, officialSnapshot.rows);
@@ -911,6 +929,8 @@ async function main(): Promise<void> {
         [...factionSpecters, ...syndicatePackAya, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)],
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
     const publishableRoutes = arcaneProjections.routes;
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/void-surplus-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildVoidSurplusReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/netracell-lanthorn-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildNetracellLanthornReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/vendor-identity-reviews.v1.auto.json.gz"),
@@ -1237,7 +1257,7 @@ async function main(): Promise<void> {
     }
     const routeSourceIndex = { sourcePool, byCatalogId: compactSourcesByCatalogId, canonicalByCatalogId };
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/catalog-identity-aliases.v1.auto.json"),
-        JSON.stringify({ schemaVersion: 1, rule: "Identical Lotus path and matching display name across namespaces, or verified Forma StoreItems and sentinel base links.", aliases: catalogIdentityAliases }, null, 2) + "\n");
+        JSON.stringify({ schemaVersion: 1, rule: "Identical Lotus path and matching display name across namespaces, or verified Forma and Orokin blueprint StoreItems and sentinel base links.", aliases: catalogIdentityAliases }, null, 2) + "\n");
     await writeFileAtomically(ROUTE_SOURCE_INDEX_OUTPUT, JSON.stringify(routeSourceIndex));
     await writeFileAtomically(ROUTE_AUDIT_OUTPUT, JSON.stringify(routeAudit, null, 2));
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-gaps.v1.auto.json"), JSON.stringify(coverageReport, null, 2));

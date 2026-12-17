@@ -17,6 +17,25 @@ export function hasVerifiedFormaStoreAlias(records: Readonly<Record<string, { di
         && raw.rawLotus.storeData?.DisplayRecipe === "/Lotus/Types/Recipes/Components/FormaBlueprint";
 }
 
+/** These two StoreItems paths are blueprint projections of the matching
+ * RecipeItem paths. Check the recipe's actual result as well as the names. */
+export const OROKIN_BLUEPRINT_STORE_ALIASES = ["Catalyst", "Reactor"].map(kind => ({
+    alias: "items:/Lotus/StoreItems/Types/Recipes/Components/Orokin" + kind + "Blueprint",
+    canonical: "items:/Lotus/Types/Recipes/Components/Orokin" + kind + "Blueprint",
+    result: "/Lotus/Types/Items/MiscItems/Orokin" + kind,
+}));
+
+export function hasVerifiedOrokinBlueprintAlias(alias: string, canonical: string,
+    records: Readonly<Record<string, { displayName?: string | null; raw?: unknown }>>) {
+    const spec = OROKIN_BLUEPRINT_STORE_ALIASES.find(s => s.alias === alias && s.canonical === canonical);
+    if (!spec) return false;
+    const base = records[canonical], store = records[alias];
+    const raw = base?.raw as { rawLotus?: { data?: { resultItemType?: string } } } | undefined;
+    const normalize = (name: string | null | undefined) => name?.replace(/\s+/g, "").toLowerCase();
+    return Boolean(base?.displayName && store?.displayName && normalize(base.displayName) === normalize(store.displayName)
+        && raw?.rawLotus?.data?.resultItemType === spec.result);
+}
+
 /** A shared Lotus path and display name identify the same game record across
  * catalog namespaces. Keep old IDs as lookup aliases for profiles and UI.
  */
@@ -33,6 +52,10 @@ export function buildCatalogAcquisitionAliases(records: Readonly<Record<string, 
         aliases[id] = canonicalId;
     }
     if (hasVerifiedFormaStoreAlias(records)) aliases[FORMA_STORE_ID] = FORMA_CANONICAL_ID;
+    for (const { alias, canonical } of OROKIN_BLUEPRINT_STORE_ALIASES) {
+        if (!hasVerifiedOrokinBlueprintAlias(alias, canonical, records)) throw new Error("Orokin blueprint alias changed: " + alias);
+        aliases[alias] = canonical;
+    }
     for (const pair of LITH_G12_PAIRS) {
         if (!records[pair.primary] && !records[pair.alternate]) continue;
         if (!hasLithG12Alias(pair.alternate, pair.primary, records)) throw new Error("Lith G12 catalog identities changed.");

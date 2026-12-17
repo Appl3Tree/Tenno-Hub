@@ -218,3 +218,7 @@ The Nightwave offers resolve to the Equinox Clisthert and Wukong Macak blueprint
 ## Netracell Lanthorn
 
 The official coffer row and [Update 35](https://www.warframe.com/en/patch-notes/pc/35-0-0) establish a guaranteed Lanthorn. The [Lanthorn page](https://wiki.warframe.com/w/Entrati_Lanthorn) reports that it also drops after the weekly main reward cap. The route identifies the single resource and retains this exception as reported. The broader weekly reward restriction remains distinct.
+
+## Void Surplus checkpoint
+
+The candidate now contains 52,056 routes and 24,550 identities. Ten scoped Void Surplus item reviews cover the six corrected existing items, three newly mapped items and the separate Signa. The five 24-hour booster source identities remain blocked. The 15,000 Endo outcome is a currency reward. Six duplicate blueprint projections are documented in `orokin-blueprint-projection-crosswalk.v1.auto.json.gz`. The source queue has 967 records, including 13 blocked, 705 pending, 237 in progress and 12 verified. Exact duplicate groups remain zero. The 4 certified acquisition items and 919 verified non-item dispositions are unchanged.

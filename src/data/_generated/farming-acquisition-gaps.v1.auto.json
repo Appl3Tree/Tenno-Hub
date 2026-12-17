@@ -68,9 +68,9 @@
     },
     "component": {
       "total": 1376,
-      "direct": 804,
+      "direct": 805,
       "craftableOnly": 455,
-      "unresolved": 110,
+      "unresolved": 109,
       "internal": 0,
       "inherent": 0,
       "unavailable": 7
@@ -701,16 +701,16 @@
     "alert": 2,
     "circuit": 56,
     "clan": 196,
-    "enemy": 298,
-    "event": 56,
+    "enemy": 291,
+    "event": 54,
     "invasion": 49,
     "market": 604,
-    "mission": 609,
+    "mission": 607,
     "nightwave": 62,
     "other": 204,
     "quest": 62,
     "relic": 607,
-    "vendor": 715
+    "vendor": 722
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
@@ -2360,8 +2360,8 @@
       ]
     },
     {
-      "id": "items:/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser",
-      "name": "Legendary Core",
+      "id": "items:/Lotus/StoreItems/Types/Recipes/Components/OrokinCatalystBlueprint",
+      "name": "Orokincatalystblueprint",
       "categories": [
         "Misc"
       ],
@@ -2371,7 +2371,24 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:additionalitembyavatar/void-surplus",
-        "data:sortie"
+        "data:sortie",
+        "data:transient/the-descendia-rare-rewards-steel-path"
+      ]
+    },
+    {
+      "id": "items:/Lotus/StoreItems/Types/Recipes/Components/OrokinReactorBlueprint",
+      "name": "Orokinreactorblueprint",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:additionalitembyavatar/void-surplus",
+        "data:sortie",
+        "data:transient/the-descendia-rare-rewards-steel-path"
       ]
     },
     {
@@ -12914,21 +12931,6 @@
         "data:node/uranus/prospero-caches",
         "data:node/uranus/setebos-caches",
         "data:node/venus/ishtar-caches"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/PrimeBucks",
-      "name": "Orokin Ducats",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:relics/ducats"
       ]
     },
     {

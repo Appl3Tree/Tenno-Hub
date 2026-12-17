@@ -1,3 +1,4 @@
+import { auditVoidSurplus, buildVoidSurplusReviews } from "./lib/voidSurplus";
 import { auditNetracellLanthorn, buildNetracellLanthornReviews } from "./lib/netracellLanthorn";
 import { auditVendorIdentityOffers, buildVendorIdentityReviews } from "./lib/vendorIdentityReviews";
 import { auditGrandmotherDecorationOffers, buildGrandmotherDecorationReviews } from "./lib/grandmotherDecorationReviews";
@@ -31,7 +32,7 @@ import { auditMarketBlueprints } from "./lib/auditMarketBlueprints";
 import { BARO_FORMA_SOURCE, ARCHON_FORMA_SOURCE } from "./lib/reconcileFormaActivities";
 import { LUA_FORMA_SOURCE } from "./lib/reconcileFormaContainers";
 import { OPERATIONAL_SUPPLY_SOURCE } from "./lib/reconcileOperationalSupply";
-import { FORMA_STORE_ID, FORMA_CANONICAL_ID, hasVerifiedFormaStoreAlias } from "./lib/catalogAcquisitionAliases";
+import { FORMA_STORE_ID, FORMA_CANONICAL_ID, hasVerifiedFormaStoreAlias, hasVerifiedOrokinBlueprintAlias } from "./lib/catalogAcquisitionAliases";
 import { FORMA_ID } from "./lib/reconcileFormaMarket";
 import { auditRareResourceBlueprints } from "./lib/auditRareResourceBlueprints";
 import { buildNitainHistoricalSources } from "./lib/nitainHistoricalSources";
@@ -298,6 +299,25 @@ if (candidate) {
     if (JSON.stringify(sigilLedger) !== JSON.stringify({ schemaVersion: 1, dropCommit: factionDropSync.sourceCommitSha,
         itemCommit: factionModSync.sourceCommitSha, dropsSha256: hashText(factionDropBytes), itemsSha256: hashText(sigilItemBytes),
         reviews: buildFactionSigilReviews(routes) })) throw new Error("Stale faction Sigil reviews.");
+    const blueprintCrosswalk = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/orokin-blueprint-projection-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+        schemaVersion: number; entries: Array<{ removedRouteId: string; originalItemId: string; canonicalItemId: string;
+            targetRouteId: string; fingerprint: string; evidence: unknown[] }>;
+    };
+    const blueprintRouteById = new Map(routes.map(r => [r.id, r]));
+    if (blueprintCrosswalk.schemaVersion !== 1 || !blueprintCrosswalk.entries.length
+        || blueprintCrosswalk.entries.some(e => {
+            const target = blueprintRouteById.get(e.targetRouteId);
+            return blueprintRouteById.has(e.removedRouteId) || !target || target.rewardItemId !== e.canonicalItemId
+                || !hasVerifiedOrokinBlueprintAlias(e.originalItemId, e.canonicalItemId, FULL_CATALOG.recordsById)
+                || !/^[a-f0-9]{64}$/.test(e.fingerprint)
+                || e.evidence.some(proof => !target.evidence.some(actual => researchFingerprint(actual) === researchFingerprint(proof)));
+        })) throw new Error("Invalid Orokin blueprint projection crosswalk.");
+    auditVoidSurplus(routes, official.rows, FULL_CATALOG.recordsById);
+    const voidLedger = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/void-surplus-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(voidLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildVoidSurplusReviews(routes) }))
+        throw new Error("Stale Void Surplus reviews.");
     auditNetracellLanthorn(routes, official.rows, FULL_CATALOG.recordsById, SOURCE_INDEX_BASE);
     const netracellLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/netracell-lanthorn-reviews.v1.auto.json.gz")).toString("utf8"));
@@ -516,11 +536,12 @@ for (const [alias, canonical] of Object.entries(aliasReport.aliases)) {
     const target = catalog[canonical as keyof typeof catalog];
     const formaAlias = alias === FORMA_STORE_ID && canonical === FORMA_CANONICAL_ID
         && hasVerifiedFormaStoreAlias(catalog);
+    const blueprintAlias = hasVerifiedOrokinBlueprintAlias(alias, canonical, catalog);
     const sentinelAlias = sentinelAliases[alias] === canonical;
     const relicAlias = hasLithG12Alias(alias, canonical, catalog);
-    if (!original || !target || (!formaAlias && !sentinelAlias && !relicAlias && (alias.slice(alias.indexOf(":") + 1) !== canonical.slice(canonical.indexOf(":") + 1)
+    if (!original || !target || (!formaAlias && !blueprintAlias && !sentinelAlias && !relicAlias && (alias.slice(alias.indexOf(":") + 1) !== canonical.slice(canonical.indexOf(":") + 1)
         || !canonical.startsWith("mods:"))) || !original.displayName || !target.displayName
-        || original.displayName.trim().toLowerCase() !== target.displayName.trim().toLowerCase())
+        || (!blueprintAlias && original.displayName.trim().toLowerCase() !== target.displayName.trim().toLowerCase()))
         throw new Error("Invalid catalog acquisition alias: " + alias);
     const aliases = aliasesByCanonical.get(canonical) ?? [];
     aliases.push(alias); aliasesByCanonical.set(canonical, aliases);
@@ -612,7 +633,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const factionByItem = new Map<string, typeof factionReviews>();
 const factionByRoute = new Map<string, string>();
 for (const review of factionReviews) {

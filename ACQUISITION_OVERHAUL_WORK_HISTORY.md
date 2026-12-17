@@ -215,3 +215,7 @@ Resolved four vendor gaps using exact blueprint and resource paths. Corrected th
 ## Netracell Lanthorn
 
 Added the guaranteed coffer reward and its scoped review. Preserved the Wiki’s reported exception to the weekly main reward limit.
+
+## Void Surplus and blueprint projections
+
+Reconciled six existing Void Surplus reward routes and added Orokin Ducats, Universal Medallions, Legendary Core and the separate one-time Ki’Teer Nobilis Signa. The Signa has an escalating base chance. Endo is recorded as a paid vendor currency payout. The shared source table displays all 17 published outcomes, including the five 24-hour boosters without verified catalog identities. Those five source rows remain blocked. Six duplicate Orokin blueprint StoreItems projections retain their evidence and fingerprints in the crosswalk. The official table and Update 39 establish the cost, visit limit and reward odds.

@@ -254,3 +254,7 @@ Seven focused vendor tests passed. The candidate, historical and current-main au
 ## Netracell validation
 
 Eleven focused route and presentation tests passed. Candidate, historical and current-main audits, source and prerequisite validation, farming availability and obtainability, snapshot, production farming, recommendation, scoped lint and production build checks passed. The compressed snapshot SHA256 is b333b0a8dafc82c00e12bac1381f911a3f5776afa08af404e34518a172ce1e47. Full optimizer acceptance, independent review and browser performance comparison remain open.
+
+## Void Surplus checkpoint
+
+The focused run passed 21 tests across five files, including source table rendering, payout semantics, alias guards and availability. Scoped ESLint, candidate and both baseline audits, source and prerequisite validation, farming availability and obtainability audits, data snapshot and recommendation/production validators, and the production build passed. The build retains the existing large-chunk warning. Repeat generation produced the same compressed route SHA256 `d9d3acd24240637bdebf9d56f66296b227deb9d7b08c7661d84c4f5c29812288`. The candidate audit also checks the six projection targets and retained evidence. An initial audit failed on a duplicate local variable name, corrected before the successful rerun. Full regression acceptance and independent/browser comparisons remain open.

@@ -10,6 +10,9 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/baro-ki-teer/void-surplus"
+        && route.availability === "available" && route.evidence.some(e => e.source === "official"
+            && e.dataset === "Warframe Update 39: Void Surplus" && e.confidence === "verified")) return "rotational";
     if (route.sourceKind === "crafting" && route.sourceId === "data:relic-refinement"
         && route.availability === "available" && route.inputs.length === 1 && route.costs.length === 1
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Void Relics"

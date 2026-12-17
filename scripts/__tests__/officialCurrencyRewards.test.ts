@@ -7,6 +7,17 @@ const row = { section: "Missions", sourceId: "data:node/mars/ara", label: "3X 1,
 const sources = { [row.sourceId]: { label: "Mars - Ara" } };
 
 describe("official currency rewards", () => {
+    it("records Void Surplus Endo as a paid vendor roll", () => {
+        const voidRow = { section: "Additional Item Drops by Source", sourceId: "data:additionalitembyavatar/void-surplus",
+            label: "15000 Endo", chance: .02, trigger: 1 };
+        const result = buildOfficialCurrencyRewards([voidRow], { [voidRow.sourceId]: { label: "Void Surplus" } });
+        expect(result.rewards[0]).toMatchObject({ sourceId: "data:vendor/baro-ki-teer/void-surplus", sourceKind: "vendor",
+            currencyId: "currency:endo", unitsPerBundle: 15000, availability: "rotational",
+            costs: [{ currencyId: "currency:credits", amount: 50000 }],
+            chance: { kind: "known", value: .02, semantics: "table-slot" } });
+        expect(() => buildOfficialCurrencyRewards([{ ...voidRow, chance: .03 }],
+            { [voidRow.sourceId]: { label: "Void Surplus" } })).toThrow("Void Surplus");
+    });
     it("retains bundle multiplicity and rejects non-currency names", () => {
         expect(parseOfficialCurrencyLabel(row.label)).toEqual({ currencyId: "currency:credits", bundleCount: 3, unitsPerBundle: 1500 });
         expect(parseOfficialCurrencyLabel("400 Endo")).toEqual({ currencyId: "currency:endo", bundleCount: 1, unitsPerBundle: 400 });

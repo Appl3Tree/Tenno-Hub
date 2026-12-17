@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13514,
     "unmatchedLabels": -7860,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 16669,
-    "allRouteCount": 17674,
-    "routeRewardCatalogIds": 6537,
+    "rawDropRouteCount": 16667,
+    "allRouteCount": 17672,
+    "routeRewardCatalogIds": 6540,
     "displayableCoverage": null
   },
   "current": {
@@ -418,19 +418,19 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52058,
-    "routeRewardCatalogIds": 9129,
-    "routeRewardCatalogIdsOutsideDisplayable": 6026,
+    "routeCount": 52056,
+    "routeRewardCatalogIds": 9132,
+    "routeRewardCatalogIdsOutsideDisplayable": 6027,
     "displayableCatalogItems": 5997,
-    "catalogItemsWithRoutes": 3103,
-    "catalogItemsWithoutRoutes": 2894,
+    "catalogItemsWithRoutes": 3105,
+    "catalogItemsWithoutRoutes": 2892,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 27,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 2887
+      "unclassifiedGap": 2885
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -465,8 +465,8 @@
       },
       "component": {
         "total": 1376,
-        "withRoutes": 811,
-        "withoutRoutes": 565
+        "withRoutes": 812,
+        "withoutRoutes": 564
       },
       "Components": {
         "total": 1936,
@@ -640,8 +640,8 @@
       },
       "Misc": {
         "total": 1319,
-        "withRoutes": 405,
-        "withoutRoutes": 914
+        "withRoutes": 407,
+        "withoutRoutes": 912
       },
       "MiscItems": {
         "total": 2,
@@ -819,39 +819,39 @@
       "circuit": 56,
       "clan": 198,
       "crafting": 5010,
-      "enemy": 8768,
-      "event": 146,
+      "enemy": 8760,
+      "event": 144,
       "invasion": 75,
       "market": 609,
-      "mission": 13391,
+      "mission": 13389,
       "nightwave": 141,
       "other": 529,
       "quest": 62,
       "relic": 20144,
-      "vendor": 2927
+      "vendor": 2937
     },
     "byChanceKnowledge": {
-      "conditional": 8816,
-      "known": 39316,
+      "conditional": 8809,
+      "known": 39321,
       "unknown": 3926
     },
     "byCostKnowledge": {
-      "known": 7557,
-      "none": 39768,
+      "known": 7567,
+      "none": 39757,
       "partially-known": 38,
-      "unknown": 4695
+      "unknown": 4694
     },
     "byPrerequisiteKnowledge": {
-      "known": 5971,
+      "known": 5981,
       "none": 5,
       "partially-known": 23485,
-      "unknown": 22597
+      "unknown": 22585
     },
     "byAvailability": {
-      "available": 29099,
+      "available": 29109,
       "retired": 30,
       "temporarily-unavailable": 3,
-      "unknown": 22926
+      "unknown": 22914
     },
     "maintainerOverrides": {
       "schemaVersion": 1,

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { VOID_SURPLUS_SOURCE } from "../../src/domain/items/voidSurplus";
 import { CurrencyRewardSchema, type CurrencyReward } from "../../src/domain/items/currencyRewardData";
 import { officialRowContext, sourceKindForOfficialSection, type OfficialRow } from "./officialDropTables";
 
@@ -101,12 +102,21 @@ export function buildOfficialCurrencyRewards(rows: OfficialRow[], sources: Reado
             entries.delete(key); conflicts.add(key); continue;
         }
         if (previous) { previous.indexes.push(index); continue; }
+        const voidSurplus = row.sourceId === "data:additionalitembyavatar/void-surplus" && row.label === "15000 Endo";
+        if (voidSurplus && (row.chance !== .02 || row.trigger !== 1 || row.section !== "Additional Item Drops by Source"))
+            throw new Error("Void Surplus Endo table changed.");
         const reward = CurrencyRewardSchema.parse({
             id: "currency-reward:" + createHash("sha256").update(key).digest("hex").slice(0, 24),
             ...parsed, ...(matchingSlot ? { matchingSlot } : {}), sourceId: row.sourceId, sourceKind: kind, context, sourceLabel: row.label, chance,
-            availability: "unknown",
+            ...(voidSurplus ? { sourceId: VOID_SURPLUS_SOURCE, sourceKind: "vendor", context: {
+                vendorId: VOID_SURPLUS_SOURCE, locationLabel: "Baro Ki’Teer, Relay", availabilityWindow: "Once per Baro visit" },
+                availability: "rotational", costs: [{ currencyId: "currency:credits", amount: 50000 }],
+                chance: { kind: "known", value: .02, semantics: "table-slot" } } : { availability: "unknown" }),
             evidence: [{ source: "official", dataset: "Digital Extremes published drop tables", field: row.section,
                 sourceUrl: "https://www.warframe.com/droptables", confidence: "verified" },
+                ...(voidSurplus ? [{ source: "official" as const, dataset: "Warframe Update 39: Void Surplus",
+                    field: "Price, visit limit and reward table", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+                    confidence: "verified" as const }] : []),
                 ...(/\bBits Cache$/i.test(row.label) ? [{ source: "official" as const, dataset: "Warframe Update 45: Tau",
                     field: "Credits displayed as Bits in Fornax and Perita at 1:1",
                     sourceUrl: "https://www.warframe.com/en/patch-notes/pc/45-0-0", confidence: "verified" as const }] : []),
