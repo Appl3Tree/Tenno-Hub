@@ -72,7 +72,7 @@ export const NIGHTCAP_VENDOR_ENTRY: SyndicateVendorEntry = {
         { name: "Shooms", rankRequired: 2, costs: [{ kind: "item", name: "Fergolyte", qty: 25 }] },
         { name: "Shooms Poster", rankRequired: 2, costs: [{ kind: "item", name: "Fergolyte", qty: 25 }], notes: "Poster" },
 
-        { name: "Vapor Specter x10 Blueprint", rankRequired: 2, costs: [{ kind: "item", name: "Fergolyte", qty: 50 }], notes: "Blueprint; weekly limit 7" },
+        { name: "Vapor Specter x10 Blueprint", rankRequired: 1, costs: [{ kind: "item", name: "Fergolyte", qty: 50 }], notes: "Blueprint; weekly limit 7; rank disputed" },
 
         // Rank 3 - Seeker
         { name: "Arbucep Blueprint", rankRequired: 3, costs: [{ kind: "item", name: "Fergolyte", qty: 220 }], notes: "Blueprint" },
@@ -88,7 +88,7 @@ export const NIGHTCAP_VENDOR_ENTRY: SyndicateVendorEntry = {
         { name: "Secondary Fortifier", rankRequired: 3, costs: [{ kind: "item", name: "Fergolyte", qty: 10 }] },
 
         { name: "Ayatan Chattraka Sculpture", rankRequired: 3, costs: [{ kind: "item", name: "Fergolyte", qty: 75 }], notes: "Weekly limit 1" },
-        { name: "Kuva", rankRequired: 3, costs: [{ kind: "item", name: "Fergolyte", qty: 75 }], notes: "Weekly limit 6" },
+        { name: "Kuva", rankRequired: 3, costs: [{ kind: "item", name: "Fergolyte", qty: 75 }], notes: "Weekly limit 3" },
 
         // Rank 4 - Gardener
         { name: "Nokko Blueprint", rankRequired: 4, costs: [{ kind: "item", name: "Fergolyte", qty: 240 }], notes: "Blueprint" },

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { SY, type SyndicateId } from "../../src/domain/ids/syndicateIds";
 import { PR } from "../../src/domain/ids/prereqIds";
+import vendorIdentities from "../data/vendor-identity-crosswalk.v1.json";
 import grandmotherDecorations from "../data/grandmother-decoration-offers.v1.json";
 import { SYNDICATE_VENDOR_CATALOG, type SyndicateCostLine } from "../../src/domain/catalog/syndicates/syndicateVendorCatalog";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
@@ -152,7 +153,9 @@ export function buildCuratedSyndicateVendorRoutes(
                 ? "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/" : "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/";
             const decorationId = configuredSource.sourceId === "data:vendor/deimos/grandmother"
                 ? (grandmotherDecorations.items as Record<string, string>)[offering.name] : undefined;
-            let reward = decorationId ? resolveExactCatalogAlias(aliasIndex, offering.name, candidate => candidate.catalogId === decorationId)
+            const vendorIdentity = vendorIdentities.offers.find(entry => entry.sourceId === configuredSource.sourceId && entry.offer === offering.name);
+            let reward = vendorIdentity ? resolveExactCatalogAlias(aliasIndex, vendorIdentity.path)
+                : decorationId ? resolveExactCatalogAlias(aliasIndex, offering.name, candidate => candidate.catalogId === decorationId)
                 : prospecting ? resolveExactCatalogAlias(aliasIndex, `${prospecting[1]} Blueprint`, (candidate) =>
                 candidate.lotusPath.startsWith(prospectingPrefix)
                 && getProductionRecipesForBlueprint(candidate.catalogId).some((recipe) => recipe.blueprintRequirements.some((bp) =>
@@ -213,12 +216,16 @@ export function buildCuratedSyndicateVendorRoutes(
                     ? [{ kind: "syndicate-rank", id: `${configuredSource.syndicateId}_rank${rank}` }]
                     : [{ kind: "syndicate-rank", id: configuredSource.syndicateId, minimum: rank }]
                 : [];
+            if (vendorIdentity) prerequisites.push({ kind: "quest",
+                id: configuredSource.syndicateId === SY.NIGHTWAVE ? PR.THE_TEACHER : PR.NEW_WAR });
             const routeContext: AcquisitionRoute["context"] = {
                 vendorId: configuredSource.sourceId,
                 locationLabel: source.label,
                 ...(decorationId ? { rotation: "Daily", availabilityWindow: "Daily rotation",
                     variant: "Randomized price: 5–20 Entrati Tokens across up to two types" } : {}),
                 ...(rank > 0 ? { variant: `Syndicate rank ${rank}` } : {}),
+                ...(vendorIdentity?.offer === "Vapor Specter x10 Blueprint"
+                    ? { variant: "Nightcap rank disputed: Update 40 lists 1, current Wiki lists 2" } : {}),
                 ...(offering.notes ? { availabilityWindow: offering.notes } : {}),
                 ...(configuredSource.offeringType === "nightwave-alt-helmet" ? { rotation: "Nightwave Cred Offerings" } : {}),
             };
@@ -238,18 +245,31 @@ export function buildCuratedSyndicateVendorRoutes(
                 sourceId: configuredSource.sourceId,
                 sourceKind: configuredSource.offeringType === "nightwave-alt-helmet" ? "nightwave" : "vendor",
                 context: routeContext,
-                quantityMin: decorationId || configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
-                quantityMax: decorationId || configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
+                quantityMin: vendorIdentity?.offer === "Kuva" ? 14000 : vendorIdentity || decorationId || configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
+                quantityMax: vendorIdentity?.offer === "Kuva" ? 14000 : vendorIdentity || decorationId || configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
                 chance: { kind: "known", value: 1, semantics: "guaranteed" },
                 inputDisposition: normalizedInputs.length ? "known" : "none",
                 inputs: normalizedInputs,
                 costsDisposition: decorationId ? "partially-known" : normalizedCosts.length ? "known" : "none",
                 costs: normalizedCosts,
-                prerequisitesDisposition: decorationId ? "partially-known" : rank > 0 && configuredSource.offeringType !== "prospecting-blueprint"
+                prerequisitesDisposition: decorationId || vendorIdentity?.offer === "Vapor Specter x10 Blueprint" ? "partially-known" : rank > 0 && configuredSource.offeringType !== "prospecting-blueprint"
                     && !configuredSource.completeRankedVendor ? "partially-known" : "known",
                 prerequisites,
                 availability: "available",
-                evidence: [evidence, reward.candidate.evidence, ...(decorationId ? [{
+                evidence: [evidence, reward.candidate.evidence, ...(vendorIdentity ? [{
+                    source: "warframe-wiki" as const, dataset: "Warframe Wiki: Vendor identity crosswalk",
+                    recordPath: vendorIdentity.path, field: "Vendor reward identity and offer",
+                    sourceUrl: configuredSource.sourceUrl, confidence: "verified" as const,
+                }, ...(vendorIdentity.result ? [{
+                    source: "public-export" as const, dataset: "Warframe Public Export: Vendor recipe identity",
+                    recordPath: vendorIdentity.path, field: "Recipe result identity",
+                    sourceUrl: "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+                    confidence: "verified" as const,
+                }] : [{
+                    source: "official" as const, dataset: "Warframe Update 44.1.0",
+                    field: "Nightcap Kuva quantity and weekly limit",
+                    sourceUrl: "https://www.warframe.com/en/patch-notes/pc/44-1-0", confidence: "verified" as const,
+                }]) ] : []), ...(decorationId ? [{
                     source: "warframe-wiki" as const, dataset: "Warframe Wiki: Grandmother decorations",
                     field: "Daily rotation and randomized Entrati Token prices",
                     sourceUrl: "https://wiki.warframe.com/w/Entrati", confidence: "verified" as const,

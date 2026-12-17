@@ -210,3 +210,7 @@ The [Plains of Eidolon mission](https://wiki.warframe.com/w/Plains_of_Eidolon) l
 ## Grandmother rotating decorations
 
 Twelve exact decoration identities are linked to Grandmother. The published daily prices range from 5 to 20 Entrati Tokens and may use two token types. The exact daily price remains variable. The source is [Entrati](https://wiki.warframe.com/w/Entrati) and the [vendor listing](https://wiki.warframe.com/w/Module:Vendors/data). These scoped offers do not establish item-wide completeness.
+
+## Vendor identity crosswalk
+
+The Nightwave offers resolve to the Equinox Clisthert and Wukong Macak blueprint identities. The Nightcap offers resolve to the Vapor Specter blueprint and the inventory Kuva resource. Exported recipe results distinguish the named blueprints. The current Wiki lists Vapor Specter at rank 2, while [Update 40](https://www.warframe.com/en/patch-notes/pc/40-0-0) listed rank 1. The route records the disagreement and the lower bound. [Update 44.1](https://www.warframe.com/en/patch-notes/pc/44-1-0) establishes 14,000 Kuva for 75 Fergolyte, three times per week.

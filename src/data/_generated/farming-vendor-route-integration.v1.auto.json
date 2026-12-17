@@ -1,39 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedRoutes": 214,
+  "generatedRoutes": 218,
   "alreadyRepresented": 9,
   "bySource": {
     "data:vendor/syndicate/the-holdfasts": 28,
     "data:vendor/fortuna/smokefinger": 10,
     "data:vendor/deimos/otak": 9,
-    "data:nightwave/cred-offerings": 100,
-    "data:vendor/fortuna/nightcap": 43,
+    "data:nightwave/cred-offerings": 102,
+    "data:vendor/fortuna/nightcap": 45,
     "data:vendor/deimos/grandmother": 33
   },
-  "unresolvedByReason": {
-    "reward-missing": 2,
-    "reward-ambiguous": 2
-  },
-  "unresolvedOffers": [
-    {
-      "sourceId": "data:nightwave/cred-offerings",
-      "offer": "Equinox Clisthert Helm Blueprint",
-      "reason": "reward-missing"
-    },
-    {
-      "sourceId": "data:nightwave/cred-offerings",
-      "offer": "Wukong Macak Helmet Blueprint",
-      "reason": "reward-ambiguous"
-    },
-    {
-      "sourceId": "data:vendor/fortuna/nightcap",
-      "offer": "Vapor Specter x10 Blueprint",
-      "reason": "reward-missing"
-    },
-    {
-      "sourceId": "data:vendor/fortuna/nightcap",
-      "offer": "Kuva",
-      "reason": "reward-ambiguous"
-    }
-  ]
+  "unresolvedByReason": {},
+  "unresolvedOffers": []
 }

@@ -1,3 +1,4 @@
+import { auditVendorIdentityOffers, buildVendorIdentityReviews } from "./lib/vendorIdentityReviews";
 import { auditGrandmotherDecorationOffers, buildGrandmotherDecorationReviews } from "./lib/grandmotherDecorationReviews";
 import { auditSyndicatePackAya, buildSyndicatePackAyaReviews, buildSyndicatePackPoolResearch } from "./lib/reconcileSyndicatePackAya";
 import { auditFactionSpecters, buildFactionSpecterReviews } from "./lib/reconcileFactionSpecters";
@@ -296,6 +297,11 @@ if (candidate) {
     if (JSON.stringify(sigilLedger) !== JSON.stringify({ schemaVersion: 1, dropCommit: factionDropSync.sourceCommitSha,
         itemCommit: factionModSync.sourceCommitSha, dropsSha256: hashText(factionDropBytes), itemsSha256: hashText(sigilItemBytes),
         reviews: buildFactionSigilReviews(routes) })) throw new Error("Stale faction Sigil reviews.");
+    auditVendorIdentityOffers(routes, JSON.parse(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json", "utf8")));
+    const vendorIdentityLedger = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/vendor-identity-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(vendorIdentityLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildVendorIdentityReviews(routes) }))
+        throw new Error("Stale vendor identity reviews.");
     auditGrandmotherDecorationOffers(routes);
     const grandmotherLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/grandmother-decoration-reviews.v1.auto.json.gz")).toString("utf8"));
@@ -600,7 +606,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const factionByItem = new Map<string, typeof factionReviews>();
 const factionByRoute = new Map<string, string>();
 for (const review of factionReviews) {

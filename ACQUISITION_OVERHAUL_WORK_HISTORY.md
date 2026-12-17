@@ -207,3 +207,7 @@ Added 52 scoped reviews for thirteen documented Tusk variants on the Plains. Rec
 ## Grandmother rotating decorations
 
 Added twelve daily decoration offers and scoped reviews. Recorded the published token range and left exact daily prices open. Corrected regional availability classification for the consolidated Tusk Hellion rows.
+
+## Nightwave and Nightcap identities
+
+Resolved four vendor gaps using exact blueprint and resource paths. Corrected the Nightcap Kuva quantity and weekly limit. Retained the conflicting Vapor Specter rank evidence.

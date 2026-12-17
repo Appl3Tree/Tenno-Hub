@@ -246,3 +246,7 @@ Focused regional tests and lint, historical and current-main audits, source and 
 ## Grandmother decoration validation
 
 Nine focused tests passed across the vendor and regional suites. The candidate, historical and current-main audits passed, along with source, prerequisite, farming availability, obtainability, snapshot, production farming, recommendation and scoped lint checks. The production build passed. Repeated generation reproduced snapshot SHA256 e1ad54392758f2f9794f2532b3f68188a672e9ffe24206aeb5a251b1cd55fcae. Full optimizer acceptance, independent review and browser performance comparison remain open.
+
+## Vendor identity validation
+
+Seven focused vendor tests passed. The candidate, historical and current-main audits passed, as did source, prerequisite, farming availability, obtainability, snapshot, production farming, recommendation, scoped lint and production build checks. Repeated generation reproduced snapshot SHA256 8a1b78639a0a6403c2c0b674f3ed0fd1e3c59b801995353480f3a65eccd02ea8. Full optimizer acceptance, independent review and browser performance comparison remain open.

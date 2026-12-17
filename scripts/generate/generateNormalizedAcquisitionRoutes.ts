@@ -1,3 +1,4 @@
+import { buildVendorIdentityReviews } from "../lib/vendorIdentityReviews";
 import { buildGrandmotherDecorationReviews } from "../lib/grandmotherDecorationReviews";
 import { buildSyndicatePackAya, buildSyndicatePackAyaReviews, buildSyndicatePackPoolResearch } from "../lib/reconcileSyndicatePackAya";
 import { reconcileFactionSpecters, buildFactionSpecterReviews } from "../lib/reconcileFactionSpecters";
@@ -907,6 +908,8 @@ async function main(): Promise<void> {
         [...factionSpecters, ...syndicatePackAya, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)],
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
     const publishableRoutes = arcaneProjections.routes;
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/vendor-identity-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildVendorIdentityReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/grandmother-decoration-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildGrandmotherDecorationReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-arcane-projection-crosswalk.v1.auto.json.gz"),

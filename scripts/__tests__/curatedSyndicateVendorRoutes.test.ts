@@ -1,3 +1,5 @@
+import vendorIdentities from "../data/vendor-identity-crosswalk.v1.json";
+import { auditVendorIdentityOffers, buildVendorIdentityReviews } from "../lib/vendorIdentityReviews";
 import grandmotherDecorations from "../data/grandmother-decoration-offers.v1.json";
 import { auditGrandmotherDecorationOffers, buildGrandmotherDecorationReviews } from "../lib/grandmotherDecorationReviews";
 import { describe, expect, it } from "vitest";
@@ -126,6 +128,29 @@ describe("curated syndicate vendor route generation", () => {
             context: { rotation: "Daily" }, quantityMin: 1, quantityMax: 1 });
         expect(classifyRouteAvailability(outcrop!)).toBe("rotational");
         expect(reviews.every(r => r.status === "in progress")).toBe(true);
+    });
+
+    it("joins exact vendor rewards despite generic or duplicate names", () => {
+        const aliases = buildExactCatalogAliasIndex([
+            ...vendorIdentities.offers.map(o => candidate("items:" + o.path, o.path)),
+            candidate("items:/Lotus/Types/Items/MiscItems/Fergolyte", "Fergolyte"),
+            candidate("items:/Lotus/StoreItems/Types/Items/MiscItems/Kuva", "Kuva"),
+            candidate("items:/Lotus/Types/Recipes/Helmets/WukongAltBHelmetBlueprint", "Wukong Macak Helmet Blueprint"),
+        ]);
+        const sources = Object.fromEntries(["data:nightwave/cred-offerings", "data:vendor/fortuna/nightcap"]
+            .map(id => [id, { id, label: id, type: "vendor" }]));
+        const result = buildCuratedSyndicateVendorRoutes(aliases, sources);
+        expect(buildVendorIdentityReviews(result.routes)).toHaveLength(4);
+        for (const offer of vendorIdentities.offers) {
+            const route = result.routes.find(r => r.rewardItemId === "items:" + offer.path && r.sourceId === offer.sourceId);
+            expect(route).toBeDefined();
+            expect(["permanent", "rotational"]).toContain(classifyRouteAvailability(route!));
+        }
+        const kuva = result.routes.find(r => r.rewardAlias.value === "Kuva");
+        expect(kuva).toMatchObject({ quantityMin: 14000, quantityMax: 14000,
+            inputs: [{ itemId: "items:/Lotus/Types/Items/MiscItems/Fergolyte", count: 75 }],
+            context: { availabilityWindow: "Weekly limit 3" } });
+        expect(() => auditVendorIdentityOffers(result.routes, {})).toThrow("Changed vendor recipe");
     });
 
     it("withholds ambiguous rewards and costs instead of choosing a same-name identity", () => {

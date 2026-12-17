@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "offers": [
+    {
+      "sourceId": "data:nightwave/cred-offerings",
+      "offer": "Equinox Clisthert Helmet Blueprint",
+      "path": "/Lotus/Types/Recipes/Helmets/V2AnimaAltHelmetBlueprint",
+      "result": "/Lotus/Upgrades/Skins/Anima/AnimaAltHelmetTwo"
+    },
+    {
+      "sourceId": "data:nightwave/cred-offerings",
+      "offer": "Wukong Macak Helmet Blueprint",
+      "path": "/Lotus/Types/Recipes/Helmets/MonkeyKingAltBHelmetBlueprint",
+      "result": "/Lotus/Upgrades/Skins/MonkeyKing/MonkeyKingAltHelmetB"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/nightcap",
+      "offer": "Vapor Specter x10 Blueprint",
+      "path": "/Lotus/Types/Recipes/Components/BronzeSpectreBlueprint",
+      "result": "/Lotus/Types/Restoratives/Consumable/BronzeSpectre"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/nightcap",
+      "offer": "Kuva",
+      "path": "/Lotus/Types/Items/MiscItems/Kuva",
+      "result": null
+    }
+  ]
+}

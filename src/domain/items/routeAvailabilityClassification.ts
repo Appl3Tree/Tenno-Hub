@@ -112,6 +112,10 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && ["data:activity/requiem/thralls", "data:activity/requiem/hounds", "data:market/platinum", "data:relic/requiem/eterna"].includes(route.sourceId)) return "permanent";
     if (route.sourceKind === "relic" && /^data:relic\/requiem\/(i|ii|iii|iv)$/i.test(route.sourceId)
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 42")) return "permanent";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/fortuna/nightcap"
+        && route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki"
+            && e.dataset === "Warframe Wiki: Vendor identity crosswalk" && e.field === "Vendor reward identity and offer"
+            && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/deimos/grandmother"
         && route.availability === "available" && route.context.rotation === "Daily"
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Grandmother decorations"

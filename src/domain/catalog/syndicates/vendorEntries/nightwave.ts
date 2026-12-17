@@ -107,7 +107,7 @@ export const NIGHTWAVE_VENDOR_ENTRY: SyndicateVendorEntry = {
         { name: "Dante Cantist Helmet Blueprint", rankRequired: 0, costs: [{ kind: "item", name: "Nightwave Cred", qty: 35 }], notes: "Alt Helmet Blueprint (Temporary)" },
         { name: "Ember Backdraft Helmet Blueprint", rankRequired: 0, costs: [{ kind: "item", name: "Nightwave Cred", qty: 35 }], notes: "Alt Helmet Blueprint (Temporary)" },
         { name: "Ember Phoenix Helmet Blueprint", rankRequired: 0, costs: [{ kind: "item", name: "Nightwave Cred", qty: 35 }], notes: "Alt Helmet Blueprint (Temporary)" },
-        { name: "Equinox Clisthert Helm Blueprint", rankRequired: 0, costs: [{ kind: "item", name: "Nightwave Cred", qty: 35 }], notes: "Alt Helmet Blueprint (Temporary)" },
+        { name: "Equinox Clisthert Helmet Blueprint", rankRequired: 0, costs: [{ kind: "item", name: "Nightwave Cred", qty: 35 }], notes: "Alt Helmet Blueprint (Temporary)" },
         { name: "Equinox Solstice Helmet Blueprint", rankRequired: 0, costs: [{ kind: "item", name: "Nightwave Cred", qty: 35 }], notes: "Alt Helmet Blueprint (Temporary)" },
         { name: "Excalibur Avalon Helmet Blueprint", rankRequired: 0, costs: [{ kind: "item", name: "Nightwave Cred", qty: 35 }], notes: "Alt Helmet Blueprint (Temporary)" },
         { name: "Excalibur Mordred Helmet Blueprint", rankRequired: 0, costs: [{ kind: "item", name: "Nightwave Cred", qty: 35 }], notes: "Alt Helmet Blueprint (Temporary)" },

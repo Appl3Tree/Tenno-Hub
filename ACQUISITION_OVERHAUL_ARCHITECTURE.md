@@ -182,3 +182,7 @@ The Tusk list supplies a Plains location label while selecting the documented Ea
 ## Rotating vendor prices
 
 Grandmother decoration routes preserve the published range and daily rotation in their context. They use a partially known cost disposition and omit fixed numeric costs. The review ledger fingerprints each route. Consolidated Tusk Hellion resource rows retain their regional availability classification.
+
+## Vendor identity crosswalk
+
+The vendor crosswalk uses exact Lotus paths and checks each blueprint result against the pinned recipe export. The four scoped reviews preserve source evidence. The disputed Vapor Specter rank is marked partially known.
