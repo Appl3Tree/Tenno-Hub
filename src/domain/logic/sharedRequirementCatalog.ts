@@ -73,7 +73,7 @@ const acquisitionInputs = acquisitionInputsJson as unknown as Record<string, Rec
 const acquisitionInputIds = new Set<string>([VOID_TRACES_ID]);
 for (const sources of Object.values(acquisitionInputs)) for (const options of Object.values(sources))
     for (const option of options) for (const part of option.inputs) acquisitionInputIds.add(part.itemId);
-const trackedPrerequisites = new Set<string>([...Object.values(PR), ...PERITA_GARNET_PRECEDING_NODES, ...FACTION_OFFER_RANK_IDS, ...FACTION_INITIATIONS.flatMap(f => [f.initiationId, f.firstInitiationId])]);
+const trackedPrerequisites = new Set<string>([...Object.values(PR), ...PERITA_GARNET_PRECEDING_NODES, ...FACTION_OFFER_RANK_IDS, ...FACTION_INITIATIONS.flatMap(f => [f.initiationId, f.firstInitiationId, f.disfavorId])]);
 
 type CompactRouteSourceIndex = { sourcePool?: unknown; byCatalogId?: unknown };
 const COMPACT_ROUTE_SOURCE_INDEX = acquisitionRouteSourcesJson as CompactRouteSourceIndex;

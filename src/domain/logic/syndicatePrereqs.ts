@@ -47,6 +47,7 @@ export function deriveCompletedMap(
     for (const faction of FACTION_INITIATIONS) {
         const state = syndicates.find(s => s.id === faction.syndicateId);
         if (!state) continue;
+        merged[faction.disfavorId] = state.rank < 0;
         if (state.rank < 0) {
             merged[faction.initiationId] = false;
             merged[faction.firstInitiationId] = false;

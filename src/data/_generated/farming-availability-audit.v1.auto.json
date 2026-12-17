@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
   "routesWithInheritedGates": 15389,
-  "routeCount": 52132,
+  "routeCount": 52138,
   "byAvailability": {
     "currently-inaccessible": 3,
     "event-limited": 1638,
-    "permanent": 36173,
+    "permanent": 36185,
     "retired": 30,
     "rotational": 321,
-    "unknown": 13967
+    "unknown": 13961
   },
   "byPrerequisites": {
-    "known": 5949,
-    "partially-known": 17039,
+    "known": 5961,
+    "partially-known": 17033,
     "unknown": 29144
   },
   "bySourceKind": {
@@ -32,7 +32,7 @@
       "permanent": 5010
     },
     "enemy": {
-      "permanent": 949,
+      "permanent": 955,
       "retired": 1,
       "unknown": 7732
     },
@@ -75,9 +75,9 @@
     },
     "vendor": {
       "event-limited": 37,
-      "permanent": 609,
+      "permanent": 615,
       "rotational": 49,
-      "unknown": 2212
+      "unknown": 2206
     }
   },
   "unknownSources": [
@@ -235,11 +235,11 @@
     },
     {
       "sourceId": "data:vendor/syndicate/cephalon-suda",
-      "routes": 49
+      "routes": 48
     },
     {
       "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
-      "routes": 47
+      "routes": 46
     },
     {
       "sourceId": "data:vendor/syndicate/necraloid",
@@ -247,15 +247,15 @@
     },
     {
       "sourceId": "data:vendor/syndicate/new-loka",
-      "routes": 46
+      "routes": 45
     },
     {
       "sourceId": "data:vendor/syndicate/red-veil",
-      "routes": 46
+      "routes": 45
     },
     {
       "sourceId": "data:vendor/syndicate/steel-meridian",
-      "routes": 46
+      "routes": 45
     },
     {
       "sourceId": "data:vendor/syndicate/the-quills",

@@ -1,3 +1,4 @@
+import { reconcileFactionSpecters, buildFactionSpecterReviews } from "../lib/reconcileFactionSpecters";
 import { reconcileInitialFactionSigils, buildInitialFactionSigilReviews } from "../lib/reconcileInitialFactionSigils";
 import { reconcileFactionCosmetics, buildFactionCosmeticReviews } from "../lib/reconcileFactionCosmetics";
 import { reconcileFactionSigils, buildFactionSigilReviews } from "../lib/reconcileFactionSigils";
@@ -885,7 +886,13 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, itemCommit: wfcdSync.sourceCommitSha,
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), itemsSha256: sha256SourceText(sigilItemsBytes.toString("utf8")),
             removed: initialSigils.removed, reviews: buildInitialFactionSigilReviews(initialSigils.routes) }), 9);
-    const publishableRoutes = [...initialSigils.routes, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)];
+    const factionSpecters = reconcileFactionSpecters(initialSigils.routes, JSON.parse(factionOffersBytes.toString("utf8")),
+        JSON.parse(restoreRecipeBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, restoreRecipeSha);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/faction-specter-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha,
+            dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), recipesSha256: restoreRecipeSha,
+            reviews: buildFactionSpecterReviews(factionSpecters) }), 9);
+    const publishableRoutes = [...factionSpecters, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)];
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-item-quantity-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             evidence: ["https://www.warframe.com/droptables"], reviews: buildOfficialItemQuantityReviews(publishableRoutes) }), 9);

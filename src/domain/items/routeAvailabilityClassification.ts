@@ -45,6 +45,15 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Syndicate"
             && e.field === "Rank-three restore blueprint offer" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "enemy" && route.availability === "available"
+        && /^data:syndicate\/death-squad\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.field === "Faction death squad Specter blueprint"
+            && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "vendor" && route.availability === "available"
+        && /^items:\/Lotus\/Types\/Restoratives\/Consumable\/(Roller|CorruptedLancer|ShieldDrone|Moa|Charger|AncientHealer)Ball$/.test(route.rewardItemId)
+        && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.field === "Faction Specter bundle and rank"
+            && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "other" && route.availability === "available"
         && /^data:syndicate\/first-initiation\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: Syndicates"

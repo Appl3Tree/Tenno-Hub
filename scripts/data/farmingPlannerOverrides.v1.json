@@ -3023,6 +3023,156 @@
         "label": "New Loka — First initiation",
         "type": "other"
       }
+    },
+    {
+      "id": "source.death-squad.steel-meridian",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/death-squad/steel-meridian",
+      "scope": {
+        "id": "data:syndicate/death-squad/steel-meridian"
+      },
+      "rationale": "A hostile faction sends a distinct Eximus death squad that can drop its Specter blueprint.",
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Warframe Wiki: Syndicate",
+          "recordKey": "steel-meridian",
+          "field": "Death squad identity and blueprint",
+          "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/death-squad/steel-meridian",
+        "label": "Steel Meridian Death Squad",
+        "type": "drop"
+      }
+    },
+    {
+      "id": "source.death-squad.arbiters-of-hexis",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/death-squad/arbiters-of-hexis",
+      "scope": {
+        "id": "data:syndicate/death-squad/arbiters-of-hexis"
+      },
+      "rationale": "A hostile faction sends a distinct Eximus death squad that can drop its Specter blueprint.",
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Warframe Wiki: Syndicate",
+          "recordKey": "arbiters-of-hexis",
+          "field": "Death squad identity and blueprint",
+          "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/death-squad/arbiters-of-hexis",
+        "label": "Arbiters of Hexis Death Squad",
+        "type": "drop"
+      }
+    },
+    {
+      "id": "source.death-squad.cephalon-suda",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/death-squad/cephalon-suda",
+      "scope": {
+        "id": "data:syndicate/death-squad/cephalon-suda"
+      },
+      "rationale": "A hostile faction sends a distinct Eximus death squad that can drop its Specter blueprint.",
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Warframe Wiki: Syndicate",
+          "recordKey": "cephalon-suda",
+          "field": "Death squad identity and blueprint",
+          "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/death-squad/cephalon-suda",
+        "label": "Cephalon Suda Death Squad",
+        "type": "drop"
+      }
+    },
+    {
+      "id": "source.death-squad.the-perrin-sequence",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/death-squad/the-perrin-sequence",
+      "scope": {
+        "id": "data:syndicate/death-squad/the-perrin-sequence"
+      },
+      "rationale": "A hostile faction sends a distinct Eximus death squad that can drop its Specter blueprint.",
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Warframe Wiki: Syndicate",
+          "recordKey": "the-perrin-sequence",
+          "field": "Death squad identity and blueprint",
+          "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/death-squad/the-perrin-sequence",
+        "label": "The Perrin Sequence Death Squad",
+        "type": "drop"
+      }
+    },
+    {
+      "id": "source.death-squad.red-veil",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/death-squad/red-veil",
+      "scope": {
+        "id": "data:syndicate/death-squad/red-veil"
+      },
+      "rationale": "A hostile faction sends a distinct Eximus death squad that can drop its Specter blueprint.",
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Warframe Wiki: Syndicate",
+          "recordKey": "red-veil",
+          "field": "Death squad identity and blueprint",
+          "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/death-squad/red-veil",
+        "label": "Red Veil Death Squad",
+        "type": "drop"
+      }
+    },
+    {
+      "id": "source.death-squad.new-loka",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/death-squad/new-loka",
+      "scope": {
+        "id": "data:syndicate/death-squad/new-loka"
+      },
+      "rationale": "A hostile faction sends a distinct Eximus death squad that can drop its Specter blueprint.",
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Warframe Wiki: Syndicate",
+          "recordKey": "new-loka",
+          "field": "Death squad identity and blueprint",
+          "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/death-squad/new-loka",
+        "label": "New Loka Death Squad",
+        "type": "drop"
+      }
     }
   ]
 }

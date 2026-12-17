@@ -218,3 +218,7 @@ The candidate audit verified 28 cosmetic offers. Three focused test files passed
 ## Initial faction Sigils
 
 The candidate audit checks twelve methods and a fingerprint of the ten superseded projections. Focused tests cover the production access index, grant and purchase costs, unknown rank zero and persistence. Production build, source, prerequisite, availability, obtainability, snapshot, production and recommendation validators passed. Repeated generation reproduced compressed SHA256 7270876139b4ae95d12ac24a4576ac9a0f3cd75dcd3901ef942f7399050ba866. Existing lint errors in three legacy files required excluding their pre-existing any and unused-variable rules for scoped lint. Full optimizer acceptance and independent review remain open.
+
+## Faction Specters
+
+The candidate audit checks six vendor bundles, six blueprint drops and six recipe projections. Focused tests cover negative rank and unpublished chance presentation. Production build, TypeScript, scoped lint, source, prerequisite, availability, obtainability, snapshot, production and recommendation validators passed. Repeated generation reproduced compressed SHA256 aaa90799605d1e6788911043f9b1f92d66fc7cfa84e2c10a0c7c96ecf801f2be. Full optimizer acceptance and independent review remain open.

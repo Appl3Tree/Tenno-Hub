@@ -18,7 +18,7 @@ export function describeAcquisitionCurrency(id: string | null): string | null {
 }
 
 export function describeAcquisitionChance(chance: AcquisitionRoute["chance"]): string {
-    if (chance.kind === "unknown") return `Chance not established · ${chance.reason}`;
+    if (chance.kind === "unknown") return `${chance.reasonCode === "not-published" ? "Chance not published" : "Chance not established"} · ${chance.reason}`;
     if (chance.semantics === "guaranteed" && chance.value === 1) return "Guaranteed reward";
     const percent = (chance.value * 100).toLocaleString(undefined, { maximumFractionDigits: 3 }) + "%";
     const unit = chance.semantics === "table-slot" ? "of this reward table" : "per independent roll";
@@ -117,6 +117,8 @@ export function describeAcquisitionPrerequisite(id: string): string {
     if (id === "currency:judgement-points") return "Judgement Points";
     if (id === "activity/mission-caches/all-three") return "Find all three resource caches in the mission";
     if (id === "activity/assassin-death-mark-or-beacon") return "An eligible assassin encounter through a Death Mark or beacon";
+    const disfavor = FACTION_INITIATIONS.find(entry => entry.disfavorId === id);
+    if (disfavor) return disfavor.name + " rank -1 or -2";
     const firstInitiation = FACTION_INITIATIONS.find(entry => entry.firstInitiationId === id);
     if (firstInitiation) return firstInitiation.name + " first initiation";
     const initiation = FACTION_INITIATIONS.find(entry => entry.initiationId === id);

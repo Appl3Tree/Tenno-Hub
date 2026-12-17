@@ -145,7 +145,8 @@ export const AcquisitionChanceSchema = z.discriminatedUnion("kind", [
             z.object({ kind: z.literal("unknown"), reason: z.string().min(1) }).strict(),
         ]),
     }).strict(),
-    z.object({ kind: z.literal("unknown"), reason: z.string().min(1) }).strict(),
+    z.object({ kind: z.literal("unknown"), reason: z.string().min(1),
+        reasonCode: z.enum(["not-published", "unresolved"]).optional() }).strict(),
 ]);
 
 export const FarmingCurrencyIdSchema = z.union([

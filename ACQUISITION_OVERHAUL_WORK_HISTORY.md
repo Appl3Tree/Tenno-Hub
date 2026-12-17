@@ -183,3 +183,7 @@ Reconciled 28 rank-five cosmetic offers, comprising six syandanas and 22 Railjac
 ## Initial faction Sigils
 
 Reconciled six rank-zero Sigil purchases and six first-initiation grants. Preserved ten superseded listing projections in a fingerprinted crosswalk. Added optional initiation tracking to Syndicates and preserved it across imports and rank changes.
+
+## Faction Specters
+
+Reconciled six rank-one Specter bundle offers and six distinct death-squad blueprint drops. The planner projection retains one consumed blueprint, three resource inputs, 7,500 Credits and eight hours per crafted unit. Disfavor gates derive from recorded faction rank.

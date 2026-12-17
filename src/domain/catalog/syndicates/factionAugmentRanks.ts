@@ -48,4 +48,5 @@ export const FACTION_OFFER_RANK_IDS = FACTION_SIGIL_RANKS.map(f => f.rankId);
 export const FACTION_INITIATIONS = FACTION_AUGMENT_RANKS.map(faction => ({
     ...faction, initiationId: faction.rankId.replace(/rank5$/, "initiated"),
     firstInitiationId: faction.rankId.replace(/rank5$/, "first_initiation"),
+    disfavorId: faction.rankId.replace(/rank5$/, "disfavor"),
 }));

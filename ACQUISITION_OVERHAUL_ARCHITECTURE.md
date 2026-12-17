@@ -158,3 +158,7 @@ Rank-five cosmetic purchases use the shared faction rank gates and Standing cost
 ## Initial faction Sigils
 
 First initiation has a distinct registered source, a one-time access gate, a consumed resource and a credit cost. A later purchase uses the faction vendor, 1,000 Standing and an initiation gate. Rank zero alone cannot establish initiation. Positive rank and a current pledge establish prior initiation; the optional recorded value handles rank zero.
+
+## Faction Specters
+
+Faction Specter purchases and death-squad blueprint drops have distinct source IDs and gates. The chance schema can mark a reviewed rate as not published. The shared presentation distinguishes that field state from unresolved research.
