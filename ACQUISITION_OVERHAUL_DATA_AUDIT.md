@@ -190,3 +190,7 @@ The [Wiki vendor module](https://wiki.warframe.com/w/Module:Vendors/data) specif
 ## Faction Specters
 
 The [Specter page](https://wiki.warframe.com/w/Specter) documents five-unit bundles for 2,500 Standing at the first rank. The [Syndicate death squad rules](https://wiki.warframe.com/w/Syndicate) map each faction to its Eximus blueprint drop and require negative standing. The reviewed sources do not publish the per-Eximus drop or encounter chance. The pinned recipe export establishes one crafted unit per blueprint.
+
+## Syndicate Relic Pack Aya
+
+[Warframe Support](https://support.warframe.com/hc/en-us/articles/4413725645453-Prime-Resurgence-FAQ) confirms Aya can appear in Syndicate Relic Packs. The [Syndicate page](https://wiki.warframe.com/w/Syndicate) documents the 20,000 Standing price, rank two and three relic slots. Exact Aya odds, quantities and individual relic pool membership remain unestablished in the reviewed sources.

@@ -222,3 +222,7 @@ The candidate audit checks twelve methods and a fingerprint of the ten supersede
 ## Faction Specters
 
 The candidate audit checks six vendor bundles, six blueprint drops and six recipe projections. Focused tests cover negative rank and unpublished chance presentation. Production build, TypeScript, scoped lint, source, prerequisite, availability, obtainability, snapshot, production and recommendation validators passed. Repeated generation reproduced compressed SHA256 aaa90799605d1e6788911043f9b1f92d66fc7cfa84e2c10a0c7c96ecf801f2be. Full optimizer acceptance and independent review remain open.
+
+## Syndicate Relic Pack Aya
+
+The candidate audit verifies six Aya methods and six blocked pool records. Focused tests, scoped lint, deterministic generation, production build, source, prerequisite, availability, obtainability, snapshot, production and recommendation checks passed. The compressed snapshot SHA256 is 5ee97269d8daa7f42e8c28ee4dc674dda4cb8f31d9a26df82c40bda46d766689. Full optimizer acceptance and independent review remain open.

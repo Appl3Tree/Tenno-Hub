@@ -187,3 +187,7 @@ Reconciled six rank-zero Sigil purchases and six first-initiation grants. Preser
 ## Faction Specters
 
 Reconciled six rank-one Specter bundle offers and six distinct death-squad blueprint drops. The planner projection retains one consumed blueprint, three resource inputs, 7,500 Credits and eight hours per crafted unit. Disfavor gates derive from recorded faction rank.
+
+## Syndicate Relic Pack Aya
+
+Added six documented Aya outcomes from rank-two Syndicate Relic Packs. The source ledger separately records six blocked individual-relic pool investigations.

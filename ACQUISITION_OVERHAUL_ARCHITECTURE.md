@@ -162,3 +162,7 @@ First initiation has a distinct registered source, a one-time access gate, a con
 ## Faction Specters
 
 Faction Specter purchases and death-squad blueprint drops have distinct source IDs and gates. The chance schema can mark a reviewed rate as not published. The shared presentation distinguishes that field state from unresolved research.
+
+## Syndicate Relic Pack Aya
+
+Aya is an exact catalog reward. Each pack purchase is represented as a possible outcome with a rank gate, Standing cost and unpublished chance. The pack itself has no invented catalog identity. Per-relic pool records remain blocked pending authoritative membership evidence.

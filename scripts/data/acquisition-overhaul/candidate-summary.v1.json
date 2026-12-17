@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2071,
   "structuralPaths": {
-    "permanent": 1797,
+    "permanent": 1798,
     "conditional": 489,
-    "unproven": 22264
+    "unproven": 22263
   },
   "plannerObtainability": {
     "total": 5997,
@@ -26,12 +26,12 @@
       "vaulted-relic-required": 562
     }
   },
-  "routeSnapshotSha256": "866ad5db33d320e01b672a984c944c9261eb9e167bedb090df522c9cfc2e75c5",
+  "routeSnapshotSha256": "72ed39421639870ed6bdd9baad0c1943d0ff31c70b14a93cc3933648485cca26",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
   "missingCatalogReferences": [],
-  "totalRoutes": 52138,
+  "totalRoutes": 52144,
   "recipeCount": 1876,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
@@ -40,7 +40,7 @@
       "mission": 13574,
       "enemy": 8688,
       "relic": 20144,
-      "vendor": 2907,
+      "vendor": 2913,
       "other": 528,
       "market": 609,
       "event": 146,
@@ -54,11 +54,11 @@
     },
     "chance": {
       "known": 39299,
-      "unknown": 4111,
+      "unknown": 4117,
       "conditional": 8728
     },
     "availability": {
-      "available": 28988,
+      "available": 28994,
       "unknown": 23117,
       "retired": 30,
       "temporarily-unavailable": 3
@@ -66,17 +66,17 @@
     "cost": {
       "none": 39677,
       "unknown": 4886,
-      "known": 7549,
+      "known": 7555,
       "partially-known": 26
     },
     "prerequisites": {
       "partially-known": 23382,
       "unknown": 22788,
-      "known": 5963,
+      "known": 5969,
       "none": 5
     },
     "quantity": {
-      "unrecorded": 13936,
+      "unrecorded": 13942,
       "recorded": 38202
     },
     "categories": {
@@ -1040,8 +1040,9 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10167,
+    "fieldReviews": 10173,
     "factionAugmentReviews": 390,
+    "syndicatePackAyaReviews": 6,
     "factionSpecterReviews": 12,
     "initialFactionSigilReviews": 12,
     "factionCosmeticReviews": 28,
@@ -1051,7 +1052,7 @@
     "officialItemQuantityReviews": 442,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4132,
-    "reviewedRoutes": 13068,
+    "reviewedRoutes": 13074,
     "itemStatuses": {
       "pending": 19212,
       "in progress": 4412,

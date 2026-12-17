@@ -45,6 +45,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Syndicate"
             && e.field === "Rank-three restore blueprint offer" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "vendor" && route.availability === "available"
+        && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/SchismKey"
+        && /^route:syndicate-relic-pack-aya\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.id)
+        && route.evidence.some(e => e.source === "official" && e.field === "Aya from Syndicate Relic Packs"
+            && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "enemy" && route.availability === "available"
         && /^data:syndicate\/death-squad\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
         && route.evidence.some(e => e.source === "warframe-wiki" && e.field === "Faction death squad Specter blueprint"
