@@ -6,14 +6,14 @@
   "byAvailability": {
     "currently-inaccessible": 3,
     "event-limited": 1638,
-    "permanent": 35653,
+    "permanent": 36043,
     "retired": 30,
     "rotational": 321,
-    "unknown": 14485
+    "unknown": 14095
   },
   "byPrerequisites": {
-    "known": 5429,
-    "partially-known": 17557,
+    "known": 5819,
+    "partially-known": 17167,
     "unknown": 29144
   },
   "bySourceKind": {
@@ -75,9 +75,9 @@
     },
     "vendor": {
       "event-limited": 37,
-      "permanent": 95,
+      "permanent": 485,
       "rotational": 49,
-      "unknown": 2730
+      "unknown": 2340
     }
   },
   "unknownSources": [
@@ -102,32 +102,8 @@
       "routes": 139
     },
     {
-      "sourceId": "data:vendor/syndicate/steel-meridian",
-      "routes": 137
-    },
-    {
-      "sourceId": "data:vendor/syndicate/new-loka",
-      "routes": 134
-    },
-    {
-      "sourceId": "data:vendor/syndicate/red-veil",
-      "routes": 134
-    },
-    {
       "sourceId": "data:bounty/deimos/level-50-60-arcana-isolation-vault",
       "routes": 133
-    },
-    {
-      "sourceId": "data:vendor/syndicate/cephalon-suda",
-      "routes": 133
-    },
-    {
-      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
-      "routes": 130
-    },
-    {
-      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
-      "routes": 124
     },
     {
       "sourceId": "data:bounty/deimos/level-30-40-arcana-isolation-vault",
@@ -174,12 +150,32 @@
       "routes": 76
     },
     {
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "routes": 72
+    },
+    {
       "sourceId": "data:bounty/cetus/level-20-40-cetus-bounty",
       "routes": 69
     },
     {
       "sourceId": "data:bounty/cetus/level-30-50-cetus-bounty",
       "routes": 69
+    },
+    {
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "routes": 68
+    },
+    {
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "routes": 68
+    },
+    {
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "routes": 68
+    },
+    {
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "routes": 66
     },
     {
       "sourceId": "data:bounty/cetus/level-40-60-cetus-bounty",
@@ -231,6 +227,10 @@
     },
     {
       "sourceId": "data:bounty/cetus/level-5-15-cetus-bounty",
+      "routes": 60
+    },
+    {
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
       "routes": 60
     },
     {

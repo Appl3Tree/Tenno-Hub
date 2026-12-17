@@ -138,3 +138,7 @@ Refinement is an acquisition action separate from opening a relic and from Found
 ## Vaulted relic and landing craft reconciliation
 
 The generator excludes legacy relic-location projections only when the exact pinned relic identity is explicitly vaulted and absent from the official mission snapshot. A compressed crosswalk retains original provenance. Opening and vendor routes are unaffected. Landing craft drops retain the published conditional roll and receive source-specific access information. The shared availability classifier requires both official and Wiki evidence. Prior scoped reviews are reconstructed and checked through the migration ledger.
+
+## Faction rank access
+
+Faction augment offers require exact matching mod paths, unique names, source labels and Standing costs. Rank 5 gates derive from the existing Syndicates state. The New Loka Spellbound Harvest correction retains the original upstream label and cites the item page. Permanent classification requires verified offer evidence.

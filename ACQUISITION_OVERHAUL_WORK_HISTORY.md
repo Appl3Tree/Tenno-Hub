@@ -159,3 +159,7 @@ The exact official source, unique catalog name, chance, and trigger or mission c
 ## Vaulted relic locations and landing craft drops
 
 Excluded 1,692 unverified legacy mission locations for 17 explicitly vaulted relics after checking the pinned vault markers and official mission rows. The crosswalk preserves original evidence and fingerprints. Verified 33 landing craft blueprint drops across Xiphos, Scimitar, Mantis and Parallax. Migrated the 33 existing scoped reviews with original facts retained. Hunhow remains unverified. The candidate has 52,130 routes and 1,876 recipes.
+
+## Faction Warframe augment offers
+
+Reconciled 390 vendor routes for 195 exact mod identities across six faction syndicates. The pinned WFCD offers and mod paths establish the matching identity and price. The Warframe Wiki establishes rank 5 access and a 25,000 Standing purchase. The [Spellbound Harvest page](https://wiki.warframe.com/w/Spellbound_Harvest) corrects the New Loka title from the upstream Exalted label to Flawless. The scoped ledger records the conflict. Rank gates derive from recorded syndicate state and remain unknown without a record. No item-level certifications were added.

@@ -1,3 +1,4 @@
+import { FACTION_AUGMENT_RANKS } from "../catalog/syndicates/factionAugmentRanks";
 // ===== FILE: src/domain/logic/syndicatePrereqs.ts =====
 //
 // Derives automatic prereq completions from syndicate rank state.
@@ -41,6 +42,12 @@ export function deriveCompletedMap(
     }
 
     const merged: Record<string, boolean> = { ...baseCompletedMap };
+    // Faction rank is maintained on the Syndicates page. Preserve unknown ranks
+    // when a profile has no record for a faction.
+    for (const faction of FACTION_AUGMENT_RANKS) {
+        const rank = rankBySyndicateId[faction.syndicateId];
+        if (rank !== undefined) merged[faction.rankId] = rank >= 5;
+    }
     const normalizedMasteryRank = typeof masteryRank === "number" && Number.isFinite(masteryRank)
         ? Math.max(0, Math.floor(masteryRank))
         : -1;

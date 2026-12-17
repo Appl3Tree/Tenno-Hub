@@ -194,3 +194,7 @@ The production build, source and prerequisite checks, farming audits, snapshot a
 ## Vaulted relic and landing craft validation
 
 The candidate audit checks the 1,692 excluded locations and all 33 landing craft review migrations. Twenty focused tests across four files passed, as did focused lint. Production build and source, prerequisite, availability, obtainability, snapshot, production and recommendation checks passed. Both baseline audit modes passed before the landing craft update. Full optimizer acceptance, independent review and browser performance comparison remain open.
+
+## Faction Warframe augment validation
+
+Candidate audit verified the 390 offer fingerprints and source revisions. Three focused test files passed 29 tests. Focused ESLint, production build, source and prerequisite checks, farming availability and obtainability audits, snapshot, production and recommendation validators, and both pinned baseline audit modes passed. Repeated generation reproduced the compressed snapshot SHA256 d4e3d8875e22e80c1b61fa5c01ee00ec48825e82e68bfabfa925b3dc88bd61d9. The uncompressed route SHA256 is 63e1df370216af9885efd1bfa0d010500b28fd48e6333ceaab113fa4c82ec436. Full optimizer acceptance, independent review and browser performance comparison remain open.

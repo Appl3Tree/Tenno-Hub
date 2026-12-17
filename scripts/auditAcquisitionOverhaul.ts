@@ -1,3 +1,4 @@
+import { auditFactionAugmentOffers, buildFactionAugmentReviews } from "./lib/reconcileFactionAugmentOffers";
 import { auditLandingCraftDrops, buildLandingCraftDropReviews, reconcileLandingCraftDrops } from "./lib/reconcileLandingCraftDrops";
 import { auditVaultedRelicLocations, type VaultedLocationEntry } from "./lib/reconcileVaultedRelicLocations";
 import relicVaultStatus from "../src/data/_generated/relic-vault-status.v1.auto.json";
@@ -251,6 +252,17 @@ if (candidate) {
                 return route?.sourceId !== entry.canonicalSourceId || route.rewardItemId !== "items:/Lotus/Types/Items/MiscItems/OrokinCell";
             }))) throw new Error("Invalid Orokin Cell enemy crosswalk");
 
+    const factionDropBytes = await readFile("external/warframe-drop-data/raw/syndicates.json");
+    const factionModBytes = await readFile("external/warframe-items/raw/Mods.json");
+    const factionDropSync = JSON.parse(await readFile("external/warframe-drop-data/raw/.last-sync.json", "utf8")) as { sourceCommitSha: string };
+    const factionModSync = JSON.parse(await readFile("external/warframe-items/raw/.last-sync.json", "utf8")) as { sourceCommitSha: string };
+    auditFactionAugmentOffers(routes, JSON.parse(factionDropBytes.toString("utf8")), JSON.parse(factionModBytes.toString("utf8")),
+        factionDropSync.sourceCommitSha, factionModSync.sourceCommitSha);
+    const factionLedger = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/faction-augment-offer-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(factionLedger) !== JSON.stringify({ schemaVersion: 1, dropCommit: factionDropSync.sourceCommitSha,
+        modCommit: factionModSync.sourceCommitSha, dropsSha256: hashText(factionDropBytes), modsSha256: hashText(factionModBytes),
+        reviews: buildFactionAugmentReviews(routes) })) throw new Error("Stale faction augment reviews.");
     auditLandingCraftDrops(routes, official.rows);
     const landingDropLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/landing-craft-drop-reviews.v1.auto.json.gz")).toString("utf8"));
@@ -504,6 +516,15 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
+const factionReviews = candidate ? buildFactionAugmentReviews(routes) : [];
+const factionByItem = new Map<string, typeof factionReviews>();
+const factionByRoute = new Map<string, string>();
+for (const review of factionReviews) {
+    const group = factionByItem.get(review.itemId) ?? [];
+    group.push(review);
+    factionByItem.set(review.itemId, group);
+    for (const id of review.routeIds) factionByRoute.set(id, review.key);
+}
 const modQuantityByItem = new Map<string, typeof modQuantityReviews>();
 const modQuantityByRoute = new Map<string, string>();
 for (const review of modQuantityReviews) {
@@ -853,6 +874,11 @@ for (const row of routeRows) {
         row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress";
         row.reviewKeys.push(refinementReview);
     }
+    const factionReview = factionByRoute.get(row.id);
+    if (factionReview) {
+        row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress";
+        row.reviewKeys.push(factionReview);
+    }
     const modReview = modQuantityByRoute.get(row.id);
     if (modReview) {
         row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress";
@@ -877,7 +903,7 @@ for (const item of items) {
         r.status === "blocked" && r.scope === "rare-resource-market-excluded")) {
         item.status = "blocked";
         item.disposition = "acquisition evidence blocked";
-    } else if (rows.length || modQuantityByItem.has(item.id) || refinementByItem.has(item.id) || itemQuantityByItem.has(item.id)) {
+    } else if (rows.length || modQuantityByItem.has(item.id) || refinementByItem.has(item.id) || itemQuantityByItem.has(item.id) || factionByItem.has(item.id)) {
         item.status = "in progress";
         item.disposition = "field review in progress";
     }
@@ -887,6 +913,7 @@ const queue = candidate ? items.map(item => ({
     transitiveRecipeImpact: transitiveRecipeImpact(item.id), status: item.status,
     fieldReviewKeys: [...(reviewsByItem.get(item.id) ?? []).map((review: { key: string }) => review.key),
         ...(modQuantityByItem.get(item.id) ?? []).map(review => review.key),
+        ...(factionByItem.get(item.id) ?? []).map(review => review.key),
         ...(itemQuantityByItem.get(item.id) ?? []).map(review => review.key),
         ...(refinementByItem.has(item.id) ? [refinementByItem.get(item.id)!.key] : [])].sort(),
     nextAction: nonItemIds.has(item.id) ? "Recheck upstream category and graph roles" : certifiedItems.has(item.id) ? "Recheck when source evidence changes"
@@ -895,7 +922,7 @@ const queue = candidate ? items.map(item => ({
     || Number(b.displayable) - Number(a.displayable) || a.id.localeCompare(b.id, "en")) : [];
 if (candidate) {
     summary.research = { regionalEnemySourcesWithRoutes: regionalEnemyCoverage.filter(r => r.documentedRegions.length).length,
-        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length + refinementReviews.length + itemQuantityReviews.length, officialItemQuantityReviews: itemQuantityReviews.length, relicRefinementReviews: refinementReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
+        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length + refinementReviews.length + itemQuantityReviews.length + factionReviews.length, factionAugmentReviews: factionReviews.length, officialItemQuantityReviews: itemQuantityReviews.length, relicRefinementReviews: refinementReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
         itemStatuses: items.reduce<Record<string, number>>((counts, item) => { counts[item.status] = (counts[item.status] ?? 0) + 1; return counts; }, {}), queuedItems: queue.length,
         firstItem: queue[0]?.id ?? null };
 }

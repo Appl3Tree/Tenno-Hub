@@ -1,3 +1,4 @@
+import { reconcileFactionAugmentOffers, buildFactionAugmentReviews } from "../lib/reconcileFactionAugmentOffers";
 import { reconcileLandingCraftDrops, buildLandingCraftDropReviews } from "../lib/reconcileLandingCraftDrops";
 import { reconcileVaultedRelicLocations } from "../lib/reconcileVaultedRelicLocations";
 import { fillOfficialItemQuantities, buildOfficialItemQuantityReviews, protectedQuantityItems } from "../lib/officialItemQuantities";
@@ -837,7 +838,16 @@ async function main(): Promise<void> {
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/landing-craft-drop-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             reviews: buildLandingCraftDropReviews(landingDrops.routes) }), 9);
-    const publishableRoutes = [...landingDrops.routes, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)];
+    const factionOffersBytes = await readFile(path.join(ROOT, "external/warframe-drop-data/raw/syndicates.json"));
+    const factionModsBytes = await readFile(path.join(ROOT, "external/warframe-items/raw/Mods.json"));
+    const dropSync = JSON.parse(await readFile(path.join(ROOT, "external/warframe-drop-data/raw/.last-sync.json"), "utf8")) as { sourceCommitSha: string };
+    const factionOffers = reconcileFactionAugmentOffers(landingDrops.routes, JSON.parse(factionOffersBytes.toString("utf8")),
+        JSON.parse(factionModsBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/faction-augment-offer-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, modCommit: wfcdSync.sourceCommitSha,
+            dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), modsSha256: sha256SourceText(factionModsBytes.toString("utf8")),
+            reviews: buildFactionAugmentReviews(factionOffers) }), 9);
+    const publishableRoutes = [...factionOffers, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)];
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-item-quantity-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             evidence: ["https://www.warframe.com/droptables"], reviews: buildOfficialItemQuantityReviews(publishableRoutes) }), 9);

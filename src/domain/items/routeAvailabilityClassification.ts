@@ -30,6 +30,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "official" && e.recordKey === "Blueprint/Item Drops by Source")) return "permanent";
     if (route.availability === "temporarily-unavailable") return "currently-inaccessible";
     if (route.context.isEvent === true) return "event-limited";
+    if (route.sourceKind === "vendor" && route.availability === "available"
+        && route.rewardItemId.startsWith("mods:/Lotus/Powersuits/")
+        && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Warframe Augment Mods"
+            && e.field === "Warframe augment purchase rank and Standing" && e.confidence === "verified")) return "permanent";
     if (route.sourceId === "data:vendor/sanctum/loid" && route.context.variant === "Research Dante"
         && route.context.availabilityWindow === "One-time access unlock") return "unknown";
     if (route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
