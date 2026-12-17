@@ -1,6 +1,6 @@
 # Firebase cloud accounts
 
-Tenno Hub uses email/password or Google sign-in and Cloud Firestore. The public web configuration for the `tenno-hub` project is included in `src/cloud/cloudConfig.ts`. Guest use and Progress Pack import/export remain available. Signing in to a new cloud profile offers to copy the existing guest progress or start fresh. The guest copy stays on the device.
+Tenno Hub uses email/password or Google sign-in and Cloud Firestore. The web configuration is supplied through environment variables. Guest use and Progress Pack import/export remain available. Signing in to a new cloud profile offers to copy the existing guest progress or start fresh. The guest copy stays on the device.
 
 ## Console setup
 
@@ -15,7 +15,7 @@ Tenno Hub uses email/password or Google sign-in and Cloud Firestore. The public 
    ```
 
    The rules restrict access to the authenticated owner's documents. The index exemption prevents indexing the large progress payloads. Never leave Firestore in test mode.
-5. Optionally override the included project configuration in `.env.local` for local development. Use the corresponding values from the Web SDK config.
+5. For local development, put the corresponding Web SDK configuration values in `.env.local`.
 
    ```dotenv
    VITE_FIREBASE_API_KEY=
@@ -24,7 +24,7 @@ Tenno Hub uses email/password or Google sign-in and Cloud Firestore. The public 
    VITE_FIREBASE_APP_ID=
    ```
 
-6. For a different deployment project, set the same four names in GitHub → Settings → Secrets and variables → Actions → Variables. The Pages workflow embeds them at build time. Firebase web configuration is public. Never put service-account keys or other private credentials in Vite variables.
+6. Set the same four names in GitHub → Settings → Secrets and variables → Actions → Secrets. The Pages workflow embeds them at build time. Firebase web configuration is public in the browser bundle. Restrict the API key to the required Firebase APIs and secure data with Firestore rules. Never put service-account keys or other private credentials in Vite variables.
 
 ## Verify
 
