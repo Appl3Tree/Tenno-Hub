@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2071,
   "structuralPaths": {
-    "permanent": 1450,
+    "permanent": 1464,
     "conditional": 493,
-    "unproven": 22607
+    "unproven": 22593
   },
   "plannerObtainability": {
     "total": 5997,
     "candidateDenominator": 5214,
-    "supported": 3373,
+    "supported": 3369,
     "byStatus": {
-      "alternative": 1539,
-      "craftable": 645,
+      "alternative": 1548,
+      "craftable": 647,
       "currently-inaccessible": 1,
       "direct": 962,
-      "event-or-rotation": 227,
+      "event-or-rotation": 212,
       "inherent": 37,
       "internal": 723,
       "missing-blueprint": 94,
@@ -23,21 +23,21 @@
       "unavailable": 23,
       "unknown": 1142,
       "unresolved-recipe": 29,
-      "vaulted-relic-required": 558
+      "vaulted-relic-required": 562
     }
   },
-  "routeSnapshotSha256": "9774c88029b7338b9704524c7409ced414c23071708a39776a7c924b70ee0311",
+  "routeSnapshotSha256": "2c5b73fff9e56b4e2457b70be6f913d7f6a8f88e582f5c1f1eb473d245ac3529",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
   "missingCatalogReferences": [],
-  "totalRoutes": 53822,
+  "totalRoutes": 52130,
   "recipeCount": 1876,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
-      "mission": 15266,
+      "mission": 13574,
       "enemy": 8682,
       "relic": 20144,
       "vendor": 2911,
@@ -54,30 +54,30 @@
     },
     "chance": {
       "known": 38773,
-      "unknown": 6321,
+      "unknown": 4629,
       "conditional": 8728
     },
     "availability": {
-      "available": 28427,
-      "unknown": 25362,
+      "available": 28456,
+      "unknown": 23641,
       "retired": 30,
       "temporarily-unavailable": 3
     },
     "cost": {
-      "none": 39642,
-      "unknown": 6612,
+      "none": 39671,
+      "unknown": 4891,
       "known": 7542,
       "partially-known": 26
     },
     "prerequisites": {
-      "partially-known": 23349,
-      "unknown": 25037,
+      "partially-known": 23382,
+      "unknown": 23312,
       "known": 5431,
       "none": 5
     },
     "quantity": {
-      "unrecorded": 16175,
-      "recorded": 37647
+      "unrecorded": 14454,
+      "recorded": 37676
     },
     "categories": {
       "Skins": 6879,
@@ -171,8 +171,8 @@
       "arcane": 140
     },
     "itemRoutePresence": {
-      "neither": 14126,
-      "direct": 9116,
+      "neither": 14132,
+      "direct": 9110,
       "recipe-only": 1308
     }
   },

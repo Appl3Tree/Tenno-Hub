@@ -190,3 +190,7 @@ The optimizer run was stopped after eight completed shards, with five passing an
 ## Published item quantity validation
 
 The production build, source and prerequisite checks, farming audits, snapshot and recommendation validators, candidate and both baseline audits, scoped lint and two focused tests passed. Candidate generation was repeated after excluding explicit cache bundle quantities. The full optimizer and independent review gates remain open.
+
+## Vaulted relic and landing craft validation
+
+The candidate audit checks the 1,692 excluded locations and all 33 landing craft review migrations. Twenty focused tests across four files passed, as did focused lint. Production build and source, prerequisite, availability, obtainability, snapshot, production and recommendation checks passed. Both baseline audit modes passed before the landing craft update. Full optimizer acceptance, independent review and browser performance comparison remain open.

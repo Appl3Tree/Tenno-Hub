@@ -1,3 +1,5 @@
+import { reconcileLandingCraftDrops, buildLandingCraftDropReviews } from "../lib/reconcileLandingCraftDrops";
+import { reconcileVaultedRelicLocations } from "../lib/reconcileVaultedRelicLocations";
 import { fillOfficialItemQuantities, buildOfficialItemQuantityReviews, protectedQuantityItems } from "../lib/officialItemQuantities";
 import { buildRelicRefinementFamilies, buildRelicRefinementReviewLedger, buildRelicRefinementRoutes } from "../lib/relicRefinementRoutes";
 import { reconcileQuestBossCellSources } from "../lib/reconcileQuestBossCellSources";
@@ -818,13 +820,24 @@ async function main(): Promise<void> {
     const questCells = reconcileQuestBossCellSources(fixedCells.routes, officialSnapshot.rows);
     const enemyQuantities = fillOfficialEnemyModQuantities(questCells, officialSnapshot.rows,
         effectiveCatalog.recordsById, officialSnapshot.sha256);
-    const reviewedItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/research-reviews.v1.json"), "utf8")) as { reviews: Array<{ itemId: string }> };
+    const reviewedItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/research-reviews.v1.json"), "utf8")) as { reviews: Array<{ itemId: string; routeIds?: string[]; scope?: string }> };
     const coveredItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-source-coverage.v1.json"), "utf8")) as { items: Array<{ itemId: string }> };
     const protectedItems = protectedQuantityItems(reviewedItems.reviews, coveredItems.items);
     const itemQuantities = fillOfficialItemQuantities(
         fillOfficialMissionModQuantities(enemyQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256),
         officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256, protectedItems);
-    const publishableRoutes = [...itemQuantities, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)];
+    const vaultedLocations = reconcileVaultedRelicLocations(itemQuantities, officialSnapshot.rows,
+        JSON.parse(relicBytes.toString("utf8")), relicVaultStatus, protectedItems);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/vaulted-relic-location-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, vaultSnapshotSha256: relicVaultStatus.sha256,
+            relicDefinitionsSha256: sha256SourceText(relicBytes.toString("utf8")), vaultSource: relicVaultStatus.source,
+            officialSource: "https://www.warframe.com/droptables", entries: vaultedLocations.entries }), 9);
+    const landingDrops = reconcileLandingCraftDrops(vaultedLocations.routes, officialSnapshot.rows,
+        new Set(reviewedItems.reviews.filter(r => r.scope !== "landing-craft-drop").flatMap(r => r.routeIds ?? [])));
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/landing-craft-drop-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            reviews: buildLandingCraftDropReviews(landingDrops.routes) }), 9);
+    const publishableRoutes = [...landingDrops.routes, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)];
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-item-quantity-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             evidence: ["https://www.warframe.com/droptables"], reviews: buildOfficialItemQuantityReviews(publishableRoutes) }), 9);

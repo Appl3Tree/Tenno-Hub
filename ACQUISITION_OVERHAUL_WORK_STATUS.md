@@ -4,7 +4,7 @@
 
 The overhaul remains in progress. The isolated worktree now uses `codex/acquisition-data-overhaul-current-main`, based on current main `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. The previous branch `codex/acquisition-data-overhaul` retains the full checkpoint history through `bc161acc`. The original checkout remains untouched.
 
-The candidate has 24,550 identities, 53,822 routes and 1,876 recipes. The ledger has 9,635 scoped reviews covering 12,536 routes, including 4,132 published mod quantity reviews, 2,505 relic refinement reviews and 442 published item quantity reviews. Four acquisition items are certified, 919 non-item entities have verified dispositions, 4,083 identities are in progress, 19,541 are pending and three are blocked. A scoped review does not certify an item. The latest route snapshot SHA256 is 9774c88029b7338b9704524c7409ced414c23071708a39776a7c924b70ee0311.
+The candidate has 24,550 identities, 52,130 routes and 1,876 recipes. The ledger has 9,635 scoped reviews covering 12,536 routes, including 4,132 published mod quantity reviews, 2,505 relic refinement reviews and 442 published item quantity reviews. Four acquisition items are certified, 919 non-item entities have verified dispositions, 4,083 identities are in progress, 19,541 are pending and three are blocked. A scoped review does not certify an item. The latest route snapshot SHA256 is 2c5b73fff9e56b4e2457b70be6f913d7f6a8f88e582f5c1f1eb473d245ac3529.
 
 | Milestone | State |
 | --- | --- |
@@ -17,7 +17,7 @@ The candidate has 24,550 identities, 53,822 routes and 1,876 recipes. The ledger
 
 ## Resume
 
-Inspect git status and read the goal. Continue the item queue in `scripts/data/acquisition-overhaul/candidate-research-queue.v1.jsonl.gz`. Salvage, Nano Spores, Alloy Plate, Ferrite and Polymer Bundle have source coverage ledgers. The Orokin Cell blueprint is certified. Orokin Cell enemy views and quest boss access have been reconciled. Relic refinement paths and exact published blueprint/component quantities are indexed and reviewed. Continue the queued item families and source access fields, preserving evidence and fingerprints. Do not certify an item until its alternatives and access have been checked.
+Inspect git status and read the goal. Continue the item queue in `scripts/data/acquisition-overhaul/candidate-research-queue.v1.jsonl.gz`. Salvage, Nano Spores, Alloy Plate, Ferrite and Polymer Bundle have source coverage ledgers. The Orokin Cell blueprint is certified. Orokin Cell enemy views and quest boss access have been reconciled. Relic refinement paths, published blueprint/component quantities and 33 landing craft blueprint drops are indexed and reviewed. The vault crosswalk excludes 1,692 unverified legacy mission locations for 17 explicitly vaulted relics. Continue the queued item families and source access fields, preserving evidence and fingerprints. Do not certify an item until its alternatives and access have been checked.
 
 Regenerate with `npx tsx scripts/generate/generateNormalizedAcquisitionRoutes.ts`. Run `npx tsx scripts/auditAcquisitionOverhaul.ts --candidate`, the historical baseline audit and `--current-main` for the pinned current-main comparison. See validation and history records for results and limitations.
 

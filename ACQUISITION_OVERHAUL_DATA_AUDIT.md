@@ -8,18 +8,18 @@ The baseline is `54eea79a168747c2e6124b9d162d778914f87c82`. The audit unions can
 | --- | ---: | ---: |
 | Canonical identities | 24,550 | 24,550 |
 | Displayable inventory | 5,998 | 5,997 |
-| Routes | 46,588 | 48,830 |
+| Routes | 46,588 | 52,130 |
 | Recipes | 1,829 | 1,876 |
-| Direct route identities | 5,167 | 6,638 |
+| Direct route identities | 5,167 | 9,110 |
 | Recipe-only identities | 1,296 | 1,308 |
-| Neither recorded | 18,087 | 16,604 |
-| Unknown chance routes | 6,940 | 6,338 |
-| Conditional chance routes | 4,704 | 8,729 |
-| Unknown availability routes | 42,346 | 25,390 |
-| Unknown prerequisite routes | 45,155 | 25,064 |
-| Unrecorded quantity routes | 40,554 | 20,853 |
+| Neither recorded | 18,087 | 14,132 |
+| Unknown chance routes | 6,940 | 4,629 |
+| Conditional chance routes | 4,704 | 8,728 |
+| Unknown availability routes | 42,346 | 23,641 |
+| Unknown prerequisite routes | 45,155 | 23,312 |
+| Unrecorded quantity routes | 40,554 | 14,454 |
 
-Qualitative dependency closure finds 594 permanent and 361 conditional paths at baseline, and 1,450 permanent and 493 conditional paths in the candidate. It follows recipe and relic dependencies and excludes unclassified or unavailable routes. It ignores quantities, balances, progression and live windows. These paths do not establish completeness.
+Qualitative dependency closure finds 594 permanent and 361 conditional paths at baseline, and 1,464 permanent and 493 conditional paths in the candidate. It follows recipe and relic dependencies and excludes unclassified or unavailable routes. It ignores quantities, balances, progression and live windows. These paths do not establish completeness.
 
 ## Reconciliation
 
@@ -156,3 +156,9 @@ The candidate adds 5,010 paths for 2,505 refined outputs. Each path consumes one
 ## Published item quantity review
 
 The official blueprint/item and mission tables support one named blueprint or component for 465 exact matching slots. Explicit bundle quantities, ambiguous identities and reviewed items are excluded. The ledger retains route fingerprints and the official snapshot hash.
+
+## Vaulted relic locations and landing craft drops
+
+The explicit vault markers in the pinned [Wiki relic data](https://wiki.warframe.com/w/Module:Void/data) identify 17 relics whose 1,692 legacy location projections have no matching current official mission reward. The crosswalk retains their original fingerprints and evidence. These projections are excluded from current acquisition recommendations. Owned relic opening and vendor routes remain intact. A missing official row alone never establishes vault status. [Prime Resurgence FAQ](https://support.warframe.com/hc/en-us/articles/4413725645453-Prime-Resurgence-FAQ) explains the separate rotating purchase route.
+
+Thirty-three exact landing craft blueprint drops now carry the official chance and trigger, quantity, and source-specific requirements. The sources are [Xiphos](https://wiki.warframe.com/w/Xiphos), [Scimitar](https://wiki.warframe.com/w/Scimitar), [Mantis](https://wiki.warframe.com/w/Mantis), and [Parallax](https://www.warframe.com/en/patch-notes/pc/31-6-0). The Hunhow entry remains unverified because the Scimitar acquisition documentation does not establish a playable encounter. Earlier scoped reviews and their original route facts are preserved in the migration ledger.

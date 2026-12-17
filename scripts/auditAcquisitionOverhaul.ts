@@ -1,3 +1,6 @@
+import { auditLandingCraftDrops, buildLandingCraftDropReviews, reconcileLandingCraftDrops } from "./lib/reconcileLandingCraftDrops";
+import { auditVaultedRelicLocations, type VaultedLocationEntry } from "./lib/reconcileVaultedRelicLocations";
+import relicVaultStatus from "../src/data/_generated/relic-vault-status.v1.auto.json";
 import { auditOfficialItemQuantities, buildOfficialItemQuantityReviews, protectedQuantityItems } from "./lib/officialItemQuantities";
 import { hasLithG12Alias } from "./lib/catalogAcquisitionAliases";
 import { refinementOptionsForFamily, VOID_TRACES_ID } from "../src/domain/items/relicRefinementInputs";
@@ -164,6 +167,16 @@ if (candidate) {
 
     const relicBytes = await readFile("external/warframe-items/raw/Relics.json");
     const relicFacts = reconcileRelicOpeningFacts(formaRoutes, relicBytes);
+    const vaultedCrosswalk = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/vaulted-relic-location-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+        schemaVersion: number; officialSha256: string; vaultSnapshotSha256: string; relicDefinitionsSha256: string;
+        vaultSource: string; officialSource: string; entries: VaultedLocationEntry[];
+    };
+    if (vaultedCrosswalk.schemaVersion !== 1 || vaultedCrosswalk.officialSha256 !== official.sha256
+        || vaultedCrosswalk.vaultSnapshotSha256 !== relicVaultStatus.sha256 || vaultedCrosswalk.vaultSource !== relicVaultStatus.source
+        || vaultedCrosswalk.relicDefinitionsSha256 !== sha256SourceText(relicBytes.toString("utf8"))
+        || vaultedCrosswalk.officialSource !== "https://www.warframe.com/droptables") throw new Error("Stale vaulted relic crosswalk.");
+    auditVaultedRelicLocations(vaultedCrosswalk.entries, routes, official.rows, JSON.parse(relicBytes.toString("utf8")), relicVaultStatus);
     const relicReport = JSON.parse(await readFile("scripts/data/acquisition-overhaul/relic-opening-facts.v1.auto.json", "utf8"));
     if (JSON.stringify(relicFacts.report) !== JSON.stringify(relicReport)
         || JSON.stringify(relicFacts.routes) !== JSON.stringify(routes))
@@ -238,6 +251,11 @@ if (candidate) {
                 return route?.sourceId !== entry.canonicalSourceId || route.rewardItemId !== "items:/Lotus/Types/Items/MiscItems/OrokinCell";
             }))) throw new Error("Invalid Orokin Cell enemy crosswalk");
 
+    auditLandingCraftDrops(routes, official.rows);
+    const landingDropLedger = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/landing-craft-drop-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(landingDropLedger) !== JSON.stringify({ schemaVersion: 1, officialSha256: official.sha256,
+        reviews: buildLandingCraftDropReviews(routes) })) throw new Error("Stale landing craft drop reviews.");
     auditOfficialEnemyModQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256);
     auditOfficialMissionModQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256);
     const quantityReviews = JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) as { reviews: Array<{ itemId: string }> };
@@ -555,6 +573,24 @@ for (const review of reviews.reviews) {
     const facts = review.scope === "recipe" ? recipesById.get(review.sourceId) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);
+    }
+}
+if (candidate) {
+    const migration = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/landing-craft-drop-review-migration.v1.json.gz")).toString("utf8")) as {
+        schemaVersion: number; migrations: Array<{ key: string; from: string; to: string;
+            priorReview: { key: string; fingerprint: string; scope: string }; priorRoutes: typeof routes }>;
+    };
+    const officialRows = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8")).rows;
+    if (migration.schemaVersion !== 1 || migration.migrations.length !== 33
+        || new Set(migration.migrations.map(m => m.key)).size !== 33) throw new Error("Invalid landing craft review migration.");
+    for (const entry of migration.migrations) {
+        const review = reviews.reviews.find(r => r.key === entry.key);
+        const transformed = reconcileLandingCraftDrops(entry.priorRoutes, officialRows, new Set()).routes;
+        if (entry.priorReview.key !== entry.key || entry.priorReview.scope !== "landing-craft-drop"
+            || entry.priorReview.fingerprint !== entry.from || researchFingerprint(entry.priorRoutes) !== entry.from
+            || researchFingerprint(transformed) !== entry.to || researchFingerprint(routeFacts.get(entry.key)) !== entry.to
+            || review?.fingerprint !== entry.to || review.scope !== "landing-craft-drop")
+            throw new Error("Stale landing craft review migration: " + entry.key);
     }
 }
 if (candidate) {

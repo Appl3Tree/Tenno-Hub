@@ -155,3 +155,7 @@ The refinement ledger covers this action only. Other acquisition methods and ful
 ## Published blueprint and component quantities
 
 The exact official source, unique catalog name, chance, and trigger or mission context establish 465 single-item rewards. The pass excludes explicit bundle labels, ambiguous slots and previously reviewed items. The generated ledger links 442 scoped reviews. Other fields and whole-item certification remain open.
+
+## Vaulted relic locations and landing craft drops
+
+Excluded 1,692 unverified legacy mission locations for 17 explicitly vaulted relics after checking the pinned vault markers and official mission rows. The crosswalk preserves original evidence and fingerprints. Verified 33 landing craft blueprint drops across Xiphos, Scimitar, Mantis and Parallax. Migrated the 33 existing scoped reviews with original facts retained. Hunhow remains unverified. The candidate has 52,130 routes and 1,876 recipes.

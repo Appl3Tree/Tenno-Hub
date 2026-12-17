@@ -114,6 +114,8 @@ const prerequisiteLabels = new Map(PREREQ_REGISTRY.map(definition => [definition
 /** Resolve tracked requirements to the same labels used by the progression UI. */
 export function describeAcquisitionPrerequisite(id: string): string {
     if (id === "currency:judgement-points") return "Judgement Points";
+    if (id === "activity/mission-caches/all-three") return "Find all three resource caches in the mission";
+    if (id === "activity/assassin-death-mark-or-beacon") return "An eligible assassin encounter through a Death Mark or beacon";
     const known = prerequisiteLabels.get(id) ?? SOURCE_INDEX[id as keyof typeof SOURCE_INDEX]?.label;
     if (known) return known;
     const readable = id.split("/").pop() ?? id;

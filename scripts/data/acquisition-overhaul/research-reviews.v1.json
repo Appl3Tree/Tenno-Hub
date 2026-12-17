@@ -28806,9 +28806,9 @@
       "fields": {
         "identity": "Scimitar Avionics Blueprint",
         "chance": "Published conditional table chance and trigger",
-        "quantity": "Not established",
-        "prerequisites": "Tau access or source-specific requirements remain partially verified",
-        "cost": "Not independently verified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -28829,7 +28829,7 @@
       ],
       "nextAction": "Verify exact prices, rank gates and remaining acquisition methods where applicable.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "5fb9b51610d667e405136f3ea7eb67521e5bd1500c32137bad810402eada57e5",
+      "fingerprint": "21ae66f06b21111f14a33ac5cc92939e006ddf3cae22bacd8209f30e38d4c777",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
@@ -28910,9 +28910,9 @@
       "fields": {
         "identity": "Scimitar Engines Blueprint",
         "chance": "Published conditional table chance and trigger",
-        "quantity": "Not established",
-        "prerequisites": "Tau access or source-specific requirements remain partially verified",
-        "cost": "Not independently verified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -28933,7 +28933,7 @@
       ],
       "nextAction": "Verify exact prices, rank gates and remaining acquisition methods where applicable.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "e08efbe5d10d0821de4d2d5b2afdad7c2b214e8f8f7fb5b3098ef4f29eb3880d",
+      "fingerprint": "9da413b801ee75909230b72fc1aa0109fab210c97bf3fd08286b8cbbab22fa33",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
@@ -28949,9 +28949,9 @@
       "fields": {
         "identity": "Scimitar Engines Blueprint",
         "chance": "Published conditional table chance and trigger",
-        "quantity": "Not established",
-        "prerequisites": "Tau access or source-specific requirements remain partially verified",
-        "cost": "Not independently verified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -28972,7 +28972,7 @@
       ],
       "nextAction": "Verify exact prices, rank gates and remaining acquisition methods where applicable.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "e4c9855d5ebf8f213f8b86ddc8201cb70466f8a44e50a44567fb6b940ad326a4",
+      "fingerprint": "7e209ad3ef7c7c0e92165e45eb4211cb37dea5893b6af8264371c6ffd7bda5e6",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
@@ -28988,9 +28988,9 @@
       "fields": {
         "identity": "Scimitar Engines Blueprint",
         "chance": "Published conditional table chance and trigger",
-        "quantity": "Not established",
-        "prerequisites": "Tau access or source-specific requirements remain partially verified",
-        "cost": "Not independently verified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29011,7 +29011,7 @@
       ],
       "nextAction": "Verify exact prices, rank gates and remaining acquisition methods where applicable.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "d1fb1a7a03e572a8eab54430f0731c2b0d631f9660e238f83da6658460591c24",
+      "fingerprint": "48d439dcb330dce7468e98dba38ebaa0da1e6f1df603f140d74402bf2ac31ac3",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
@@ -29053,9 +29053,9 @@
       "fields": {
         "identity": "Scimitar Fuselage Blueprint",
         "chance": "Published conditional table chance and trigger",
-        "quantity": "Not established",
-        "prerequisites": "Tau access or source-specific requirements remain partially verified",
-        "cost": "Not independently verified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29076,7 +29076,7 @@
       ],
       "nextAction": "Verify exact prices, rank gates and remaining acquisition methods where applicable.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b31dd00b39b4b342883bda220a24865cdeba7e1cda0d52621e40a1daaafe1dfc",
+      "fingerprint": "e5f449ca24f642f530207faf36af13c5e6b681b8225914630416e92aa8ac3f45",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
@@ -29118,8 +29118,9 @@
       "fields": {
         "identity": "Xiphos Avionics Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29144,7 +29145,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "0afb354256705d8b289874d7672c47195b346ebd7abdfcf0cb0ae2b53675a5b9"
+      "fingerprint": "9402aceca83aac989e94930c7273df01c3fa3beb324d156f5aeacc37583cad09"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint|data:node/neptune/halimede-caches",
@@ -29156,8 +29157,9 @@
       "fields": {
         "identity": "Xiphos Avionics Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29182,7 +29184,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "1e7e678bee0ab96aa44f1c173873dc34c68a7486f899310c98a83ba891f60ecd"
+      "fingerprint": "a5a4a6ea7ec9e3bdd36e1c59d40dbe671e851e659e4c168c4a04e8db79fabea5"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint|data:node/neptune/thalassa-caches",
@@ -29194,8 +29196,9 @@
       "fields": {
         "identity": "Xiphos Avionics Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29220,7 +29223,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "49b71de1fc79a7857f281730dbfb67956a94c8d951c59a585949a58e67515c24"
+      "fingerprint": "71af35f3747803ed77dc0fdec71404f0e8fb2541638e0eac7846a87c025de371"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint|data:node/pluto/charon-caches",
@@ -29232,8 +29235,9 @@
       "fields": {
         "identity": "Xiphos Avionics Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29258,7 +29262,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "90630fc219adc7078c4db3f249094354ae3a3bee2455841df49a02f36e0ce9ef"
+      "fingerprint": "22346971174dd78835c7e67c68265fc91354e864eba539ef06e82daa63e5cda7"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint|data:node/pluto/cypress-caches",
@@ -29270,8 +29274,9 @@
       "fields": {
         "identity": "Xiphos Avionics Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29296,7 +29301,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "8a77a37070cea07dcbdb0f70868045d8506cb0a8d4bea76e162bda74625fe915"
+      "fingerprint": "4c2366724ec3b47355273cb9a8fa3700102bb5f40b2730e36b9ce1fb10902835"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint|data:node/sedna/phithale-caches",
@@ -29308,8 +29313,9 @@
       "fields": {
         "identity": "Xiphos Avionics Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29334,7 +29340,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "1b2e049c194a01bee5b823b2b2576f12541b3c164e856d9d737a8714f0b45ba6"
+      "fingerprint": "3ac99ea9bf4394b6b139d6997d7bf49b9f12f40689cc4334ae7381768c430325"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint|data:node/sedna/rusalka-caches",
@@ -29346,8 +29352,9 @@
       "fields": {
         "identity": "Xiphos Avionics Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29372,7 +29379,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "f5dc8f8e78e34a2ad88ebc6e6159b714c11f88925df354caa309086c20b7c04b"
+      "fingerprint": "8195c29fac8ec8c9f09d0dec55a0d6ba40d2a155f0c01cc6ff710037209d168d"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint|data:node/uranus/portia-caches",
@@ -29384,8 +29391,9 @@
       "fields": {
         "identity": "Xiphos Avionics Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29410,7 +29418,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "d26b0846b1f5f61c1b9333b4f04b2b7ce99977bd17c1693790b143b80040781c"
+      "fingerprint": "f328928f54058cd625c62698dc74d488a9c456350e28f9147d1e1c80e0a93afd"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint|data:node/void/marduk-caches",
@@ -29422,8 +29430,9 @@
       "fields": {
         "identity": "Xiphos Avionics Blueprint",
         "chance": "1.01% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29448,7 +29457,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "a9614602df71ed79c9babd4ea11f9f8ba7fd7c32c96ee0a5f1992ecd499d4e97"
+      "fingerprint": "d969b2d7f454411be649b69d8aa0b450ec192b6be01768b5dd646be345713a25"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint|data:node/void/stribog-caches",
@@ -29460,8 +29469,9 @@
       "fields": {
         "identity": "Xiphos Avionics Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29486,7 +29496,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "e9c8a1924d218ce3b82e1e0ef1fc2c91184ba914a085a5773629a215c17dcfbb"
+      "fingerprint": "ba1c004b1ce847aaa1f76230bf6163cf1f52d42604dd76d2949764fe3c12710f"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsComponent|public-export:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint",
@@ -29524,8 +29534,9 @@
       "fields": {
         "identity": "Xiphos Engines Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29550,7 +29561,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "698d5bdbea175383f37352d7d679662da94f1cb7d77e08cc37f2f0c08b721575"
+      "fingerprint": "fe1148caf54b6954f5d74851a151b0e5d94bf8e57a32691d3aa71c878f422ff8"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint|data:node/ceres/thon-caches",
@@ -29562,8 +29573,9 @@
       "fields": {
         "identity": "Xiphos Engines Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29588,7 +29600,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "f392034a3f33bc354dd9cc7c08fb3c480ff8c3a05c3cd9ae88da950a3ccfc8e9"
+      "fingerprint": "af1003d73e2d49e6d9d10c22cc69e1b8b0803a97aae15ad83931d765bec07fc1"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint|data:node/jupiter/adrastea-caches",
@@ -29600,8 +29612,9 @@
       "fields": {
         "identity": "Xiphos Engines Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29626,7 +29639,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "8b1a6231158091c23030aad4f3bded4f90a8f0129ba11fd1ca13ed914d6a5bbe"
+      "fingerprint": "d11096cf120ff7ecddd31229737d371e2a4730ccf338d1330eaf2f273650c578"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint|data:node/jupiter/carpo-caches",
@@ -29638,8 +29651,9 @@
       "fields": {
         "identity": "Xiphos Engines Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29664,7 +29678,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "5fd1e3f272249b625582a1c656e147523bf8b7ff613cbe42aa0109df9f8683ee"
+      "fingerprint": "09749589b77379508f00b0266f5ceeaf787b820f55f8cbb85f28bb5eda02eeff"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint|data:node/lua/plato-caches",
@@ -29676,8 +29690,9 @@
       "fields": {
         "identity": "Xiphos Engines Blueprint",
         "chance": "1.29% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29702,7 +29717,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "2a684b94ae60db98955f7fb6bdc2525e0abee6b30a932ea42b2e0431a4b832ea"
+      "fingerprint": "00fce2d3ed28ef6bfc01d20264c2281582e7a7e5b87c2d284f1570de762f8671"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint|data:node/saturn/calypso-caches",
@@ -29714,8 +29729,9 @@
       "fields": {
         "identity": "Xiphos Engines Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29740,7 +29756,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "bf5424b37468579f941865dd7691ab181a79a16107ecae46b504e9961c69d85b"
+      "fingerprint": "c8f378f1f9b9ffa61cb444452463edbbd62895f04360176d8f26d1bc40d20006"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint|data:node/saturn/pallene-caches",
@@ -29752,8 +29768,9 @@
       "fields": {
         "identity": "Xiphos Engines Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29778,7 +29795,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "4a4f0f0554f99382b66decd06cc2126a9b2b0a8beb328557c06e7f914d4323bd"
+      "fingerprint": "952b1513021efe5139d4f74206b87c6748da710aae5735760dc1990fbdc58139"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesComponent|public-export:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint",
@@ -29816,8 +29833,9 @@
       "fields": {
         "identity": "Xiphos Fuselage Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29842,7 +29860,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "df3aa00e8ef2c4b134d9b11968d69b8b249950936dc25c67c77d530d8eec151b"
+      "fingerprint": "987a98de60c573c7d6e49e3935f6c0ea2379ed000a70d6e08ef77f9ec223066b"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint|data:node/mercury/neruda-caches",
@@ -29854,8 +29872,9 @@
       "fields": {
         "identity": "Xiphos Fuselage Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29880,7 +29899,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "41a9c9a1bda447de7bd79eb1134a61a379c356aa939a4f4c09697f2779320514"
+      "fingerprint": "004f8686d8bf6ce71deef653499bdd7667040ef86a8939551255edf184083400"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint|data:node/mercury/terminus-caches",
@@ -29892,8 +29911,9 @@
       "fields": {
         "identity": "Xiphos Fuselage Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29918,7 +29938,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "4da27a4fd92f8672b5e1b3681db3b68dbba909609fb6ee0f47448e418ed0a459"
+      "fingerprint": "fd60f83298b6b0550e284d008e80a8f485f145d69c6d6886ce3878a749173009"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint|data:node/venus/ishtar-caches",
@@ -29930,8 +29950,9 @@
       "fields": {
         "identity": "Xiphos Fuselage Blueprint",
         "chance": "0.50% published C rotation",
-        "quantity": "Not established by drop table",
-        "prerequisites": "Mission access and cache completion; further gates unverified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -29956,7 +29977,7 @@
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
       "recipeSourceFingerprint": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
-      "fingerprint": "402e6c766fdcd4eba3512f99e6523aca1b33e16b6480f0bfdad6d15f055dbef6"
+      "fingerprint": "15913389364be44980803975134b4321b1ac650a82db503d50c170cfb7c8bb39"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageComponent|public-export:/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint",
@@ -29993,10 +30014,11 @@
       "fields": {
         "identity": "Mantis Fuselage Blueprint",
         "chance": "{\"kind\":\"conditional\",\"value\":1,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.3,\"semantics\":\"independent-roll\"}}",
-        "quantity": "1 blueprint",
+        "quantity": "One blueprint per successful drop",
         "costs": "none",
-        "prerequisites": "unknown",
-        "availability": "permanent container method"
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "availability": "permanent container method",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -30012,7 +30034,7 @@
       ],
       "nextAction": "Verify remaining item methods and exact progression conditions before item certification.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "64e66acee323274ed455f80d182ef0e876a9e4a8bd4c436f59b7e8b97f044fc7",
+      "fingerprint": "b60c81cf378afbbd96f7bdb1de3f493decb0da11c7b5be522409512d72dc53a9",
       "scope": "landing-craft-drop",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
@@ -30054,10 +30076,11 @@
       "fields": {
         "identity": "Mantis Engines Blueprint",
         "chance": "{\"kind\":\"conditional\",\"value\":1,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.3,\"semantics\":\"independent-roll\"}}",
-        "quantity": "1 blueprint",
+        "quantity": "One blueprint per successful drop",
         "costs": "none",
-        "prerequisites": "unknown",
-        "availability": "permanent container method"
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "availability": "permanent container method",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -30073,7 +30096,7 @@
       ],
       "nextAction": "Verify remaining item methods and exact progression conditions before item certification.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "71f11e0b11eaf1039f71dc9c8c5ced72f28a3214c326e4e9c1f5a079939bc68e",
+      "fingerprint": "803fb4abbf4ba23e5dfc2a997b3c6ff3dbfe2ebd162f925f2e6b9c79ee1b5216",
       "scope": "landing-craft-drop",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
@@ -30089,10 +30112,11 @@
       "fields": {
         "identity": "Mantis Engines Blueprint",
         "chance": "{\"kind\":\"conditional\",\"value\":1,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.3,\"semantics\":\"independent-roll\"}}",
-        "quantity": "1 blueprint",
+        "quantity": "One blueprint per successful drop",
         "costs": "none",
-        "prerequisites": "unknown",
-        "availability": "permanent container method"
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "availability": "permanent container method",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -30108,7 +30132,7 @@
       ],
       "nextAction": "Verify remaining item methods and exact progression conditions before item certification.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "c265a9e3176654fd60f289662be5f41661cbc66e4efea5abc798dc80bb2570c5",
+      "fingerprint": "946c08b9551453dd4697fed82f361805ce9364a7f9df7a23366f96f77cf6fdf1",
       "scope": "landing-craft-drop",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
@@ -30150,10 +30174,11 @@
       "fields": {
         "identity": "Mantis Avionics Blueprint",
         "chance": "{\"kind\":\"conditional\",\"value\":1,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}",
-        "quantity": "1 blueprint",
+        "quantity": "One blueprint per successful drop",
         "costs": "none",
-        "prerequisites": "unknown",
-        "availability": "permanent container method"
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "availability": "permanent container method",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -30169,7 +30194,7 @@
       ],
       "nextAction": "Verify remaining item methods and exact progression conditions before item certification.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "5646f72e778c7dc7ea8b8dc20834ea18345d8daca690d5305ff1523a21a2975c",
+      "fingerprint": "427beb4721a67c0bf69d4087c45f4cf5ea69e622995a7bf8ef04e5bbcc41e07b",
       "scope": "landing-craft-drop",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
@@ -30410,9 +30435,9 @@
       "fields": {
         "identity": "Parallax Avionics Blueprint",
         "chance": "Published conditional table chance and trigger",
-        "quantity": "Not established",
-        "prerequisites": "Tau access or source-specific requirements remain partially verified",
-        "cost": "Not independently verified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -30433,7 +30458,7 @@
       ],
       "nextAction": "Verify exact prices, rank gates and remaining acquisition methods where applicable.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "320e71ec9edf509ae982680d7a971e4b727dfedf66323d5c2912af330dfc493b",
+      "fingerprint": "778179cf522a2425ec2526a8bae819fcb369cdc9c0f0bf16ddfe2c91e6a07ade",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
@@ -30475,9 +30500,9 @@
       "fields": {
         "identity": "Parallax Engines Blueprint",
         "chance": "Published conditional table chance and trigger",
-        "quantity": "Not established",
-        "prerequisites": "Tau access or source-specific requirements remain partially verified",
-        "cost": "Not independently verified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -30498,7 +30523,7 @@
       ],
       "nextAction": "Verify exact prices, rank gates and remaining acquisition methods where applicable.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "342efcaadbca9023cee94b86ce39d435347cc5923189b48f541ea501386923e8",
+      "fingerprint": "2a1c833be3bb0c713ef1e5eded05d922107e904857147d985dfa4431c141db8d",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",
@@ -30540,9 +30565,9 @@
       "fields": {
         "identity": "Parallax Fuselage Blueprint",
         "chance": "Published conditional table chance and trigger",
-        "quantity": "Not established",
-        "prerequisites": "Tau access or source-specific requirements remain partially verified",
-        "cost": "Not independently verified"
+        "quantity": "One blueprint per successful drop",
+        "prerequisites": "Source-specific access recorded; additional gates remain unverified",
+        "cost": "No direct currency or item cost for the drop"
       },
       "evidence": [
         {
@@ -30563,7 +30588,7 @@
       ],
       "nextAction": "Verify exact prices, rank gates and remaining acquisition methods where applicable.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "94099ee704998e42ddf4afd480e617df90984a99edf771953239d0b921a5d088",
+      "fingerprint": "c9780b287cae354f9878fa0d5c89fdfaa3fc38b22cc5e83772de9a38f972a30c",
       "sourceFingerprint": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "previousSourceFingerprint": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
       "sourceRefreshReason": "WFCD refresh preserves the landing craft identity, parent and drop fields.",

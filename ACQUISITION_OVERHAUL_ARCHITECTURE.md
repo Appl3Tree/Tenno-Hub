@@ -134,3 +134,7 @@ The current-main reconciliation retains the historical annotated official snapsh
 ## Relic refinement
 
 Refinement is an acquisition action separate from opening a relic and from Foundry recipes. Generated routes retain each valid starting quality and its trace cost. The client reads an interned family index and reconstructs the same options on demand. The audit checks the reconstructed options against the published routes. Lith G12 aliases share acquisition lookup while their imported quantities are combined.
+
+## Vaulted relic and landing craft reconciliation
+
+The generator excludes legacy relic-location projections only when the exact pinned relic identity is explicitly vaulted and absent from the official mission snapshot. A compressed crosswalk retains original provenance. Opening and vendor routes are unaffected. Landing craft drops retain the published conditional roll and receive source-specific access information. The shared availability classifier requires both official and Wiki evidence. Prior scoped reviews are reconstructed and checked through the migration ledger.

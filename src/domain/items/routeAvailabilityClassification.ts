@@ -23,6 +23,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && (e.field === "Encounter location and drop eligibility" || e.field === "Encounter and access conditions")))
         return "permanent";
 
+    if (route.sourceKind === "enemy" && route.availability === "available" && route.context.isEvent !== true
+        && /^items:\/Lotus\/Types\/Recipes\/LandingCraftRecipes\/(?:BlueSky|ZarimanShip|Mantys)\//.test(route.rewardItemId)
+        && /^data:enemydrop\/(?:zanuka-hunter|stalker|shadow-stalker|protector-stalker|vem-tabook|reinforced-carrypod|rare-orokin-storage-container|forgotten-grineer-storage-container|rare-grineer-storage-container|rare-corpus-storage-container)$/.test(route.sourceId)
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.field === "Landing craft blueprint acquisition and access" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "official" && e.recordKey === "Blueprint/Item Drops by Source")) return "permanent";
     if (route.availability === "temporarily-unavailable") return "currently-inaccessible";
     if (route.context.isEvent === true) return "event-limited";
     if (route.sourceId === "data:vendor/sanctum/loid" && route.context.variant === "Research Dante"
