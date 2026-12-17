@@ -1,3 +1,4 @@
+import { readProgressExtra, writeProgressExtra } from "../../store/progressExtras";
 // Centralized owned-offerings helpers for all syndicate cards and modals.
 // Key format: `wfpt:syndicateOwned:{syndicateId}` → JSON Record<string, boolean>
 
@@ -28,7 +29,7 @@ function canUseLocalStorage(): boolean {
 export function readOwnedMap(syndicateId: string): OwnedMap {
     if (!syndicateId || !canUseLocalStorage()) return {};
     try {
-        const raw = localStorage.getItem(ownedStorageKey(syndicateId));
+        const raw = readProgressExtra(ownedStorageKey(syndicateId));
         if (!raw) return {};
         return JSON.parse(raw) as OwnedMap;
     } catch {
@@ -39,7 +40,7 @@ export function readOwnedMap(syndicateId: string): OwnedMap {
 export function writeOwnedMap(syndicateId: string, map: OwnedMap): void {
     if (!syndicateId || !canUseLocalStorage()) return;
     try {
-        localStorage.setItem(ownedStorageKey(syndicateId), JSON.stringify(map));
+        writeProgressExtra(ownedStorageKey(syndicateId), JSON.stringify(map));
     } catch {
         // ignore write failures (private browsing, storage quota, etc.)
     }

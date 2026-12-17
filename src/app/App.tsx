@@ -3,6 +3,7 @@ import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import Shell from "./layout/Shell";
 import ErrorBoundary from "./ErrorBoundary";
 import { useTrackerStore } from "../store/store";
+import { CloudBoundary } from "../cloud/CloudAccount";
 import type { PageKey } from "../domain/models/userState";
 import { buildSearchDetailHash, parseSearchDetailHash, type SearchDetailRef } from "../domain/search/searchDetailHash";
 import { appendSearchDetailRef, searchDetailRefsEqual, syncSearchDetailStack } from "../domain/search/searchDetailNavigation";
@@ -254,7 +255,7 @@ function SearchDetailPanel(props: { detailRef: SearchDetailRef; onClose: () => v
     );
 }
 
-export default function App() {
+function AppWorkspace() {
     useDevStartupValidation();
     const [searchDetailRef, closeSearchDetail, navigateSearchDetail, canGoBackSearchDetail, goBackSearchDetail] = useSearchDetailState();
     const activePage = useTrackerStore((s) => s.state.ui.activePage);
@@ -282,3 +283,7 @@ export default function App() {
     );
 }
 
+
+export default function App() {
+    return <CloudBoundary><AppWorkspace /></CloudBoundary>;
+}

@@ -6,6 +6,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTrackerStore } from "../../store/store";
+import { CloudAccountControl } from "../../cloud/CloudAccount";
 import {
     alertCompletionKey,
     eventCompletionKey,
@@ -1011,6 +1012,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
 
                     <div className="ml-auto flex shrink-0 items-center justify-end gap-2">
                         <NotificationBell onNavigateWorldState={() => setActivePage("world_state")} />
+                        <CloudAccountControl />
 
                         <button
                             ref={profileToggleRef}
@@ -1332,7 +1334,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                                 </div>
                             </div>
                             <div className="text-[10px] text-slate-600 pt-0.5">
-                                Account ID + Platform are stored locally only. As of update 38.0.8, IDs can no longer be looked up by username.
+                                Account ID and platform are stored with your progress. As of update 38.0.8, IDs can no longer be looked up by username.
                             </div>
                         </div>
                     </div>

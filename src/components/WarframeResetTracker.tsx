@@ -16,6 +16,7 @@
 //      * If 4+ Netracell runs are already spent, Temporal Archimedea is auto-crossed out
 //        because 2 surges are required to run it from the shared pool.
 
+import { readProgressExtra, writeProgressExtra } from "../store/progressExtras";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTrackerStore } from "../store/store";
 import { PR } from "../domain/ids/prereqIds";
@@ -777,7 +778,7 @@ function makeDefault(now: Date): RCState {
 
 function loadState(): RCState {
     try {
-        const raw = localStorage.getItem(LS_KEY);
+        const raw = readProgressExtra(LS_KEY);
         if (raw) {
             const parsed = JSON.parse(raw) as RCState;
             if (!Array.isArray(parsed.hiddenTaskIds)) parsed.hiddenTaskIds = [];
@@ -803,7 +804,7 @@ function loadState(): RCState {
 
 function saveState(s: RCState): void {
     try {
-        localStorage.setItem(LS_KEY, JSON.stringify(s));
+        writeProgressExtra(LS_KEY, JSON.stringify(s));
     } catch {
         // ignore storage write errors
     }

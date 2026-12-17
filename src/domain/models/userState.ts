@@ -115,6 +115,8 @@ export interface UserGoalV1 {
 }
 
 export interface UserStateV2 {
+    /** Progress historically stored in separate browser keys. */
+    progressExtras?: Record<string, string>;
     meta: UserMetaV2;
     player: UserPlayerV2;
     ui: UserUiV2;

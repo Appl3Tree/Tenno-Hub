@@ -127,6 +127,7 @@ export const ProgressPackSchemaV2 = z
             doneEventInstances: z.array(z.string()).optional(),
             doneWorldStateActivityInstances: z.array(z.string()).optional(),
         }).passthrough().optional(),
+        progressExtras: z.record(z.string(), z.string()).optional(),
         modBuilder: z.any().optional()
     })
     .passthrough();
@@ -284,6 +285,8 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
     if (incoming.missions !== undefined) {
         next.missions = incoming.missions;
     }
+
+    if (incoming.progressExtras !== undefined) next.progressExtras = incoming.progressExtras;
 
     if (incoming.challenges !== undefined) {
         next.challenges = incoming.challenges;

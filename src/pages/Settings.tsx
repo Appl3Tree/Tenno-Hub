@@ -246,7 +246,7 @@ export default function Settings() {
                                 <div className="mt-3">
                                     <button
                                         className="rounded-lg border border-slate-700 px-4 py-2 text-slate-100 text-sm hover:bg-slate-900"
-                                        onClick={() => { if (confirm("Reset to Defaults?\n\nContinue?")) { resetToDefaults(); alert("Reset complete."); } }}
+                                        onClick={() => { if (confirm("Reset progress to defaults? If signed in, this also syncs to your cloud account.")) { resetToDefaults(); alert("Reset complete."); } }}
                                     >
                                         Reset to Defaults
                                     </button>
@@ -261,7 +261,7 @@ export default function Settings() {
                                 <div className="mt-3">
                                     <button
                                         className="rounded-lg border border-rose-700 px-4 py-2 text-rose-200 text-sm hover:bg-rose-950/30"
-                                        onClick={() => { if (confirm("Delete all local data? This cannot be undone.")) { resetAllLocalData(); alert("Hard reset complete."); } }}
+                                        onClick={() => { if (confirm("Reset all progress? If signed in, this also replaces your cloud progress.")) { resetAllLocalData(); alert("Hard reset complete."); } }}
                                     >
                                         Reset All Local Data
                                     </button>

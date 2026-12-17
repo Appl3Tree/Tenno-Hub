@@ -1,6 +1,7 @@
 // SyndicateDetailsModal — rank tracker and offerings browser.
 // Extracted from SyndicateDetailsModal.tsx as part of Phase 5 file decomposition.
 
+import { readProgressExtra, writeProgressExtra } from "../../store/progressExtras";
 import { useEffect, useMemo, useState } from "react";
 import type {
     SyndicateCostLine,
@@ -537,7 +538,7 @@ export default function SyndicateDetailsModal(props: {
         }
 
         try {
-            const raw = localStorage.getItem(rankChecklistStorageKey(syndicateId));
+            const raw = readProgressExtra(rankChecklistStorageKey(syndicateId));
             setRankChecklist(safeJsonParse<ChecklistMap>(raw, {}));
         } catch {
             setRankChecklist({});
@@ -551,7 +552,7 @@ export default function SyndicateDetailsModal(props: {
         if (!canUseLocalStorage()) return;
 
         try {
-            localStorage.setItem(rankChecklistStorageKey(syndicateId), JSON.stringify(rankChecklist));
+            writeProgressExtra(rankChecklistStorageKey(syndicateId), JSON.stringify(rankChecklist));
         } catch {
             // ignore
         }

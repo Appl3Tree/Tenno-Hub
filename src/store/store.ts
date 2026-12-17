@@ -8,7 +8,8 @@
 
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { scopedStorage } from "./scopedStorage";
 import { toYMD } from "../domain/ymd";
 import type {
     AlecaFrameProgressSnapshot,
@@ -56,6 +57,7 @@ import {
 } from "./syndicateSlice";
 
 export interface TrackerStore {
+    setProgressExtra: (key: string, value: string) => void;
     state: UserStateV2;
 
     setActivePage: (page: PageKey) => void;
@@ -262,6 +264,14 @@ export const useTrackerStore = create<TrackerStore>()(
     persist(
         immer((set, get) => ({
             state: makeDefaultState(),
+            setProgressExtra: (key, value) => {
+                if (get().state.progressExtras?.[key] === value) return;
+                set(s => {
+                    s.state.progressExtras ??= {};
+                    s.state.progressExtras[key] = value;
+                    s.state.meta.updatedAtIso = nowIso();
+                });
+            },
 
             setActivePage: (page) => {
                 if (page !== "search_detail" && typeof window !== "undefined" && window.location.hash.startsWith("#search-detail")) {
@@ -869,7 +879,7 @@ export const useTrackerStore = create<TrackerStore>()(
 
             resetAllLocalData: () => {
                 try {
-                    localStorage.removeItem(PERSIST_KEY);
+                    scopedStorage.removeItem(PERSIST_KEY);
                 } catch (_e) {
                     // ignore storage errors
                 }
@@ -1255,6 +1265,7 @@ export const useTrackerStore = create<TrackerStore>()(
         })),
         {
             name: PERSIST_KEY,
+            storage: createJSONStorage(() => scopedStorage),
             version: PERSIST_VERSION,
             migrate: (persistedState: any) => {
                 // Snapshot the pre-migration data so it can be recovered if the

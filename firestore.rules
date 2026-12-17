@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function validManifest() {
+      return request.resource.data.keys().hasOnly(['format', 'revision', 'chunkCount'])
+        && request.resource.data.format == 1
+        && request.resource.data.revision is int
+        && request.resource.data.revision >= 1
+        && request.resource.data.chunkCount is int
+        && request.resource.data.chunkCount >= 1
+        && request.resource.data.chunkCount <= 64;
+    }
+    match /tennoProgress/{uid} {
+      allow get: if owns(uid);
+      allow create: if owns(uid) && validManifest() && request.resource.data.revision == 1;
+      allow update: if owns(uid) && validManifest()
+        && request.resource.data.revision == resource.data.revision + 1;
+      allow delete: if owns(uid);
+      match /chunks/{chunk} {
+        allow get, delete: if owns(uid) && chunk.matches('([0-9]|[1-5][0-9]|6[0-3])');
+        allow create, update: if owns(uid)
+          && chunk.matches('([0-9]|[1-5][0-9]|6[0-3])')
+          && request.resource.data.keys().hasOnly(['payload'])
+          && request.resource.data.payload is string
+          && request.resource.data.payload.size() <= 100000;
+      }
+    }
+  }
+}
