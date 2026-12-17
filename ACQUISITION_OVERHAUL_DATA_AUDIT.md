@@ -182,3 +182,7 @@ The pinned WFCD offering and item records agree for 60 rank-one through rank-fiv
 ## Faction syandanas and emotes
 
 The [Syandana](https://wiki.warframe.com/w/Syandana) and [Emote](https://wiki.warframe.com/w/Emote) pages establish rank-five purchases at 100,000 and 70,000 Standing respectively. Twenty-eight exact offers match the pinned identities and vendor drops. Captura scenes and stencils remain separate because their additional requirements or prices need investigation.
+
+## Initial faction Sigils
+
+The [Wiki vendor module](https://wiki.warframe.com/w/Module:Vendors/data) specifies rank-zero initial Sigil purchases for 1,000 Standing. The pinned drop feed and faction offering pages label these rank one. [Warframe Support](https://support.warframe.com/hc/en-us/articles/38802406697229-Syndicates) confirms the separate initial grant. The six faction rank tables document the initial resource sacrifices and 10,000 Credits. The module and grant evidence resolve the access distinction.

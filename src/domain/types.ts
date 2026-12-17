@@ -176,6 +176,9 @@ export interface SyndicateState {
      */
     pledged?: boolean;
 
+    /** Whether the player has completed this relay faction's initial sacrifice. */
+    initiated?: boolean | null;
+
     /**
      * Optional rank-up requirements when defined by embedded ladder data.
      * NOTE: Reserves are derived from this data when it exists.

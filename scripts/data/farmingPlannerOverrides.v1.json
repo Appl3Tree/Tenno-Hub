@@ -2873,6 +2873,156 @@
           }
         }
       }
+    },
+    {
+      "id": "source.first-initiation.steel-meridian",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/first-initiation/steel-meridian",
+      "scope": {
+        "id": "data:syndicate/first-initiation/steel-meridian"
+      },
+      "rationale": "The first faction initiation grants a Sigil after the initial sacrifice.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Support: Syndicates",
+          "recordKey": "steel-meridian",
+          "field": "First initiation reward",
+          "sourceUrl": "https://support.warframe.com/hc/en-us/articles/38802406697229-Syndicates",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/first-initiation/steel-meridian",
+        "label": "Steel Meridian — First initiation",
+        "type": "other"
+      }
+    },
+    {
+      "id": "source.first-initiation.arbiters-of-hexis",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/first-initiation/arbiters-of-hexis",
+      "scope": {
+        "id": "data:syndicate/first-initiation/arbiters-of-hexis"
+      },
+      "rationale": "The first faction initiation grants a Sigil after the initial sacrifice.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Support: Syndicates",
+          "recordKey": "arbiters-of-hexis",
+          "field": "First initiation reward",
+          "sourceUrl": "https://support.warframe.com/hc/en-us/articles/38802406697229-Syndicates",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/first-initiation/arbiters-of-hexis",
+        "label": "Arbiters of Hexis — First initiation",
+        "type": "other"
+      }
+    },
+    {
+      "id": "source.first-initiation.cephalon-suda",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/first-initiation/cephalon-suda",
+      "scope": {
+        "id": "data:syndicate/first-initiation/cephalon-suda"
+      },
+      "rationale": "The first faction initiation grants a Sigil after the initial sacrifice.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Support: Syndicates",
+          "recordKey": "cephalon-suda",
+          "field": "First initiation reward",
+          "sourceUrl": "https://support.warframe.com/hc/en-us/articles/38802406697229-Syndicates",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/first-initiation/cephalon-suda",
+        "label": "Cephalon Suda — First initiation",
+        "type": "other"
+      }
+    },
+    {
+      "id": "source.first-initiation.the-perrin-sequence",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/first-initiation/the-perrin-sequence",
+      "scope": {
+        "id": "data:syndicate/first-initiation/the-perrin-sequence"
+      },
+      "rationale": "The first faction initiation grants a Sigil after the initial sacrifice.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Support: Syndicates",
+          "recordKey": "the-perrin-sequence",
+          "field": "First initiation reward",
+          "sourceUrl": "https://support.warframe.com/hc/en-us/articles/38802406697229-Syndicates",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/first-initiation/the-perrin-sequence",
+        "label": "The Perrin Sequence — First initiation",
+        "type": "other"
+      }
+    },
+    {
+      "id": "source.first-initiation.red-veil",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/first-initiation/red-veil",
+      "scope": {
+        "id": "data:syndicate/first-initiation/red-veil"
+      },
+      "rationale": "The first faction initiation grants a Sigil after the initial sacrifice.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Support: Syndicates",
+          "recordKey": "red-veil",
+          "field": "First initiation reward",
+          "sourceUrl": "https://support.warframe.com/hc/en-us/articles/38802406697229-Syndicates",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/first-initiation/red-veil",
+        "label": "Red Veil — First initiation",
+        "type": "other"
+      }
+    },
+    {
+      "id": "source.first-initiation.new-loka",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:syndicate/first-initiation/new-loka",
+      "scope": {
+        "id": "data:syndicate/first-initiation/new-loka"
+      },
+      "rationale": "The first faction initiation grants a Sigil after the initial sacrifice.",
+      "evidence": [
+        {
+          "source": "official",
+          "dataset": "Warframe Support: Syndicates",
+          "recordKey": "new-loka",
+          "field": "First initiation reward",
+          "sourceUrl": "https://support.warframe.com/hc/en-us/articles/38802406697229-Syndicates",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "data:syndicate/first-initiation/new-loka",
+        "label": "New Loka — First initiation",
+        "type": "other"
+      }
     }
   ]
 }

@@ -180,7 +180,8 @@ function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): vo
         const prev = existingById.get(incoming.id);
         const pledged = typeof prev?.pledged === "boolean" ? prev.pledged : false;
         const standing = typeof prev?.standing === "number" ? prev.standing : (incoming.standing ?? 0);
-        merged.push({ ...incoming, pledged, standing });
+        merged.push({ ...incoming, ...(prev?.initiated !== undefined ? { initiated: prev.initiated } : {}),
+            ...(incoming.rank > 0 || pledged ? { initiated: true } : {}), pledged, standing });
         existingById.delete(incoming.id);
     }
     for (const leftover of existingById.values()) merged.push(leftover);
@@ -752,6 +753,7 @@ export const useTrackerStore = create<TrackerStore>()(
                     }
 
                     target.pledged = next;
+                    if (next) target.initiated = true;
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },

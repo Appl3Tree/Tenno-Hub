@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 15393,
-  "routeCount": 52130,
+  "routesWithInheritedGates": 15389,
+  "routeCount": 52132,
   "byAvailability": {
     "currently-inaccessible": 3,
     "event-limited": 1638,
-    "permanent": 36161,
+    "permanent": 36173,
     "retired": 30,
     "rotational": 321,
-    "unknown": 13977
+    "unknown": 13967
   },
   "byPrerequisites": {
-    "known": 5937,
-    "partially-known": 17049,
+    "known": 5949,
+    "partially-known": 17039,
     "unknown": 29144
   },
   "bySourceKind": {
@@ -62,7 +62,7 @@
       "unknown": 29
     },
     "other": {
-      "permanent": 264,
+      "permanent": 270,
       "retired": 22,
       "rotational": 47,
       "unknown": 189
@@ -75,9 +75,9 @@
     },
     "vendor": {
       "event-limited": 37,
-      "permanent": 603,
+      "permanent": 609,
       "rotational": 49,
-      "unknown": 2222
+      "unknown": 2212
     }
   },
   "unknownSources": [
@@ -235,19 +235,7 @@
     },
     {
       "sourceId": "data:vendor/syndicate/cephalon-suda",
-      "routes": 51
-    },
-    {
-      "sourceId": "data:vendor/syndicate/new-loka",
-      "routes": 48
-    },
-    {
-      "sourceId": "data:vendor/syndicate/red-veil",
-      "routes": 48
-    },
-    {
-      "sourceId": "data:vendor/syndicate/steel-meridian",
-      "routes": 48
+      "routes": 49
     },
     {
       "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
@@ -255,6 +243,18 @@
     },
     {
       "sourceId": "data:vendor/syndicate/necraloid",
+      "routes": 46
+    },
+    {
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "routes": 46
+    },
+    {
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "routes": 46
+    },
+    {
+      "sourceId": "data:vendor/syndicate/steel-meridian",
       "routes": 46
     },
     {

@@ -214,3 +214,7 @@ The candidate audit verifies 60 Sigil offers. Four focused test files passed 12 
 ## Faction syandanas and emotes
 
 The candidate audit verified 28 cosmetic offers. Three focused test files passed eight tests. Focused lint, production build, source and prerequisite checks, farming audits, snapshot, production and recommendation validators passed. Repeated generation reproduced compressed SHA256 35c5c27b39302e334202b5b3e1951776887a35924bcf67a9015484ebe4bc068a. Full optimizer acceptance and independent review remain open.
+
+## Initial faction Sigils
+
+The candidate audit checks twelve methods and a fingerprint of the ten superseded projections. Focused tests cover the production access index, grant and purchase costs, unknown rank zero and persistence. Production build, source, prerequisite, availability, obtainability, snapshot, production and recommendation validators passed. Repeated generation reproduced compressed SHA256 7270876139b4ae95d12ac24a4576ac9a0f3cd75dcd3901ef942f7399050ba866. Existing lint errors in three legacy files required excluding their pre-existing any and unused-variable rules for scoped lint. Full optimizer acceptance and independent review remain open.

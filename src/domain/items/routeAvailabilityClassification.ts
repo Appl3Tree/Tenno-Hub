@@ -45,6 +45,14 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Syndicate"
             && e.field === "Rank-three restore blueprint offer" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "other" && route.availability === "available"
+        && /^data:syndicate\/first-initiation\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: Syndicates"
+            && e.field === "First initiation grants a Sigil" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "vendor" && route.availability === "available"
+        && /^route:initial-faction-sigil\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.id)
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Vendors/data"
+            && e.field === "Initial faction Sigil purchase and initiation" && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "vendor" && route.availability === "available"
         && /^(?:items:\/Lotus\/Upgrades\/Skins\/Scarves\/Syndicate[A-Z]+Scarf|items:\/Lotus\/Types\/Items\/Emotes\/Syndicate\/[A-Z]+(?:Combat|Engineering|Gunnery|Piloting|Survivability)Emote)$/.test(route.rewardItemId)
         && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)

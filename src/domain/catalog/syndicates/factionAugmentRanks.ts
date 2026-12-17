@@ -43,3 +43,9 @@ export const FACTION_SIGIL_RANKS = FACTION_AUGMENT_RANKS.flatMap(faction => [
     { ...faction, rank: 5 },
 ]);
 export const FACTION_OFFER_RANK_IDS = FACTION_SIGIL_RANKS.map(f => f.rankId);
+
+/** Initiation is distinct from rank zero, which also represents an unjoined faction. */
+export const FACTION_INITIATIONS = FACTION_AUGMENT_RANKS.map(faction => ({
+    ...faction, initiationId: faction.rankId.replace(/rank5$/, "initiated"),
+    firstInitiationId: faction.rankId.replace(/rank5$/, "first_initiation"),
+}));

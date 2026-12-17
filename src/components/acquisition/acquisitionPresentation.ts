@@ -1,4 +1,4 @@
-import { FACTION_SIGIL_RANKS } from "../../domain/catalog/syndicates/factionAugmentRanks";
+import { FACTION_INITIATIONS, FACTION_SIGIL_RANKS } from "../../domain/catalog/syndicates/factionAugmentRanks";
 import { PREREQ_REGISTRY } from "../../catalog/prereqs/prereqRegistry";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { classifyRouteAvailability } from "../../domain/items/routeAvailabilityClassification";
@@ -117,6 +117,10 @@ export function describeAcquisitionPrerequisite(id: string): string {
     if (id === "currency:judgement-points") return "Judgement Points";
     if (id === "activity/mission-caches/all-three") return "Find all three resource caches in the mission";
     if (id === "activity/assassin-death-mark-or-beacon") return "An eligible assassin encounter through a Death Mark or beacon";
+    const firstInitiation = FACTION_INITIATIONS.find(entry => entry.firstInitiationId === id);
+    if (firstInitiation) return firstInitiation.name + " first initiation";
+    const initiation = FACTION_INITIATIONS.find(entry => entry.initiationId === id);
+    if (initiation) return initiation.name + " initiation";
     const faction = FACTION_SIGIL_RANKS.find(entry => entry.rankId === id);
     if (faction) return `${faction.name} Rank ${faction.rank} - ${faction.title}`;
     const known = prerequisiteLabels.get(id) ?? SOURCE_INDEX[id as keyof typeof SOURCE_INDEX]?.label;

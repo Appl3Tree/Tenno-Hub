@@ -154,3 +154,7 @@ Sigil purchases use the same rank thresholds and Syndicates state as augment off
 ## Faction syandanas and emotes
 
 Rank-five cosmetic purchases use the shared faction rank gates and Standing costs. Only matching exact syandana and Railjack emote identities are classified by this reconciliation.
+
+## Initial faction Sigils
+
+First initiation has a distinct registered source, a one-time access gate, a consumed resource and a credit cost. A later purchase uses the faction vendor, 1,000 Standing and an initiation gate. Rank zero alone cannot establish initiation. Positive rank and a current pledge establish prior initiation; the optional recorded value handles rank zero.

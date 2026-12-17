@@ -179,3 +179,7 @@ Reconciled 60 exact Sigil offers using pinned catalog identities, source labels 
 ## Faction syandanas and emotes
 
 Reconciled 28 rank-five cosmetic offers, comprising six syandanas and 22 Railjack emotes. The pinned item and offer records establish identity and price. Other cosmetics remain under review.
+
+## Initial faction Sigils
+
+Reconciled six rank-zero Sigil purchases and six first-initiation grants. Preserved ten superseded listing projections in a fingerprinted crosswalk. Added optional initiation tracking to Syndicates and preserved it across imports and rank changes.

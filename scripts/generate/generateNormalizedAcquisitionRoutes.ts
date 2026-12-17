@@ -1,3 +1,4 @@
+import { reconcileInitialFactionSigils, buildInitialFactionSigilReviews } from "../lib/reconcileInitialFactionSigils";
 import { reconcileFactionCosmetics, buildFactionCosmeticReviews } from "../lib/reconcileFactionCosmetics";
 import { reconcileFactionSigils, buildFactionSigilReviews } from "../lib/reconcileFactionSigils";
 import { reconcileFactionRestoreBlueprints, buildFactionRestoreReviews } from "../lib/reconcileFactionRestoreBlueprints";
@@ -878,7 +879,13 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, itemCommit: wfcdSync.sourceCommitSha,
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), itemsSha256: sha256SourceText(sigilItemsBytes.toString("utf8")),
             reviews: buildFactionCosmeticReviews(factionCosmetics) }), 9);
-    const publishableRoutes = [...factionCosmetics, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)];
+    const initialSigils = reconcileInitialFactionSigils(factionCosmetics, JSON.parse(factionOffersBytes.toString("utf8")),
+        JSON.parse(sigilItemsBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/initial-faction-sigil-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, itemCommit: wfcdSync.sourceCommitSha,
+            dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), itemsSha256: sha256SourceText(sigilItemsBytes.toString("utf8")),
+            removed: initialSigils.removed, reviews: buildInitialFactionSigilReviews(initialSigils.routes) }), 9);
+    const publishableRoutes = [...initialSigils.routes, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)];
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-item-quantity-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             evidence: ["https://www.warframe.com/droptables"], reviews: buildOfficialItemQuantityReviews(publishableRoutes) }), 9);

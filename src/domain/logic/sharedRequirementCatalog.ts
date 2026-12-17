@@ -1,4 +1,4 @@
-import { FACTION_OFFER_RANK_IDS } from "../catalog/syndicates/factionAugmentRanks";
+import { FACTION_INITIATIONS, FACTION_OFFER_RANK_IDS } from "../catalog/syndicates/factionAugmentRanks";
 import { getRelicRefinementInputOptions, VOID_TRACES_ID } from "../items/relicRefinementInputs";
 import { canonicalizeCatalogCounts, getCanonicalCatalogId } from "../catalog/catalogIdentity";
 import acquisitionRouteSourcesJson from "../../data/_generated/acquisition-route-sources.v2.auto.json";
@@ -73,7 +73,7 @@ const acquisitionInputs = acquisitionInputsJson as unknown as Record<string, Rec
 const acquisitionInputIds = new Set<string>([VOID_TRACES_ID]);
 for (const sources of Object.values(acquisitionInputs)) for (const options of Object.values(sources))
     for (const option of options) for (const part of option.inputs) acquisitionInputIds.add(part.itemId);
-const trackedPrerequisites = new Set<string>([...Object.values(PR), ...PERITA_GARNET_PRECEDING_NODES, ...FACTION_OFFER_RANK_IDS]);
+const trackedPrerequisites = new Set<string>([...Object.values(PR), ...PERITA_GARNET_PRECEDING_NODES, ...FACTION_OFFER_RANK_IDS, ...FACTION_INITIATIONS.flatMap(f => [f.initiationId, f.firstInitiationId])]);
 
 type CompactRouteSourceIndex = { sourcePool?: unknown; byCatalogId?: unknown };
 const COMPACT_ROUTE_SOURCE_INDEX = acquisitionRouteSourcesJson as CompactRouteSourceIndex;

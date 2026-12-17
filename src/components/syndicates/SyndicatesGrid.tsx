@@ -774,6 +774,19 @@ export default function SyndicatesGrid() {
                                                 </select>
                                             )}
 
+                                            {canon.isFaction && rank === 0 && !pledged && (
+                                                <label className="mt-3 block text-xs">
+                                                    Faction initiation
+                                                    <select className={selectClass()} value={typeof overlay?.initiated === "boolean" ? String(overlay.initiated) : ""}
+                                                        onChange={e => upsertSyndicate({ id: canon.id, name: canon.name,
+                                                            initiated: e.target.value === "" ? null : e.target.value === "true" })}>
+                                                        <option value="">Not recorded</option>
+                                                        <option value="true">Initiated</option>
+                                                        <option value="false">Not initiated</option>
+                                                    </select>
+                                                </label>
+                                            )}
+
                                             {rankTitle && (
                                                 <div className="mt-1 text-sm font-medium opacity-90">{rankTitle}</div>
                                             )}

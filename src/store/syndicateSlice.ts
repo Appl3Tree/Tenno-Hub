@@ -15,6 +15,7 @@ export function normalizeSyndicatePatch(input: any): Partial<SyndicateState> {
     if (typeof input.standing === "number" && Number.isFinite(input.standing)) out.standing = Math.floor(input.standing);
 
     if (typeof input.pledged === "boolean") out.pledged = input.pledged;
+    if (typeof input.initiated === "boolean" || input.initiated === null) out.initiated = input.initiated;
 
     if (typeof input.standingCap === "number" && Number.isFinite(input.standingCap)) out.standingCap = Math.floor(input.standingCap);
     if (typeof input.dailyCap === "number" && Number.isFinite(input.dailyCap)) out.dailyCap = Math.floor(input.dailyCap);
@@ -30,6 +31,8 @@ export function upsertSyndicateIntoList(list: SyndicateState[], patch: Partial<S
     const id = String(patch.id ?? "").trim();
     if (!id) return list;
 
+    // Positive rank and a current pledge both establish prior initiation.
+    if ((patch.rank ?? 0) > 0 || patch.pledged === true) patch = { ...patch, initiated: true };
     const idx = list.findIndex((s) => s.id === id);
     if (idx >= 0) {
         const prev = list[idx];
@@ -48,6 +51,7 @@ export function upsertSyndicateIntoList(list: SyndicateState[], patch: Partial<S
         name,
         rank: typeof patch.rank === "number" ? patch.rank : 0,
         standing: typeof patch.standing === "number" ? patch.standing : 0,
+        ...(patch.initiated !== undefined ? { initiated: patch.initiated } : {}),
         pledged: typeof patch.pledged === "boolean" ? patch.pledged : false
     });
 
