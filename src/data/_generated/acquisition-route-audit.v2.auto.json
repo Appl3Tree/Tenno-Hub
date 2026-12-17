@@ -832,8 +832,8 @@
     },
     "byChanceKnowledge": {
       "conditional": 8728,
-      "known": 39163,
-      "unknown": 4239
+      "known": 39187,
+      "unknown": 4215
     },
     "byCostKnowledge": {
       "known": 7542,
@@ -842,16 +842,16 @@
       "unknown": 4891
     },
     "byPrerequisiteKnowledge": {
-      "known": 5821,
+      "known": 5845,
       "none": 5,
       "partially-known": 23382,
-      "unknown": 22922
+      "unknown": 22898
     },
     "byAvailability": {
-      "available": 28846,
+      "available": 28870,
       "retired": 30,
       "temporarily-unavailable": 3,
-      "unknown": 23251
+      "unknown": 23227
     },
     "maintainerOverrides": {
       "schemaVersion": 1,

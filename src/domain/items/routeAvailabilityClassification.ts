@@ -35,6 +35,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Warframe Augment Mods"
             && e.field === "Warframe augment purchase rank and Standing" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "vendor" && route.availability === "available"
+        && route.rewardItemId.startsWith("mods:/Lotus/Upgrades/Mods/Syndicate/")
+        && /^data:vendor\/syndicate\/(steel-meridian|arbiters-of-hexis|cephalon-suda|the-perrin-sequence|red-veil|new-loka)$/.test(route.sourceId)
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Weapon Augment Mods"
+            && e.field === "Faction weapon augment purchase rank and Standing" && e.confidence === "verified")) return "permanent";
     if (route.sourceId === "data:vendor/sanctum/loid" && route.context.variant === "Research Dante"
         && route.context.availabilityWindow === "One-time access unlock") return "unknown";
     if (route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"

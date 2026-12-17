@@ -1,4 +1,4 @@
-import { FACTION_AUGMENT_RANKS } from "../../domain/catalog/syndicates/factionAugmentRanks";
+import { FACTION_AUGMENT_RANKS, FACTION_RANK_FOUR_OFFERS } from "../../domain/catalog/syndicates/factionAugmentRanks";
 import { PREREQ_REGISTRY } from "../../catalog/prereqs/prereqRegistry";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { classifyRouteAvailability } from "../../domain/items/routeAvailabilityClassification";
@@ -119,6 +119,8 @@ export function describeAcquisitionPrerequisite(id: string): string {
     if (id === "activity/assassin-death-mark-or-beacon") return "An eligible assassin encounter through a Death Mark or beacon";
     const faction = FACTION_AUGMENT_RANKS.find(entry => entry.rankId === id);
     if (faction) return `${faction.name} Rank 5 - ${faction.title}`;
+    const rankFour = FACTION_RANK_FOUR_OFFERS.find(entry => entry.rankId === id);
+    if (rankFour) return `${rankFour.name} Rank 4 - ${rankFour.title}`;
     const known = prerequisiteLabels.get(id) ?? SOURCE_INDEX[id as keyof typeof SOURCE_INDEX]?.label;
     if (known) return known;
     const readable = id.split("/").pop() ?? id;

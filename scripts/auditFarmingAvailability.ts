@@ -1,4 +1,4 @@
-import { FACTION_AUGMENT_RANK_IDS } from "../src/domain/catalog/syndicates/factionAugmentRanks";
+import { FACTION_OFFER_RANK_IDS } from "../src/domain/catalog/syndicates/factionAugmentRanks";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,7 +15,7 @@ import { isTrackedFarmingGate } from "../src/domain/logic/sourcePrerequisiteAcce
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const bytes = await readFile(path.join(root, "public/data/acquisition-routes.v2.auto.json.gz"));
 const data = JSON.parse(gunzipSync(bytes).toString("utf8")) as NormalizedAcquisitionRouteDataset;
-const tracked = new Set<string>([...Object.values(PR), ...FACTION_AUGMENT_RANK_IDS]);
+const tracked = new Set<string>([...Object.values(PR), ...FACTION_OFFER_RANK_IDS]);
 const byAvailability: Record<string, number> = {};
 const byPrerequisites: Record<string, number> = {};
 let routesWithInheritedGates = 0;

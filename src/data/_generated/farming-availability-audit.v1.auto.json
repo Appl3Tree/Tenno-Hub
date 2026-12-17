@@ -6,14 +6,14 @@
   "byAvailability": {
     "currently-inaccessible": 3,
     "event-limited": 1638,
-    "permanent": 36043,
+    "permanent": 36067,
     "retired": 30,
     "rotational": 321,
-    "unknown": 14095
+    "unknown": 14071
   },
   "byPrerequisites": {
-    "known": 5819,
-    "partially-known": 17167,
+    "known": 5843,
+    "partially-known": 17143,
     "unknown": 29144
   },
   "bySourceKind": {
@@ -75,9 +75,9 @@
     },
     "vendor": {
       "event-limited": 37,
-      "permanent": 485,
+      "permanent": 509,
       "rotational": 49,
-      "unknown": 2340
+      "unknown": 2316
     }
   },
   "unknownSources": [
@@ -150,10 +150,6 @@
       "routes": 76
     },
     {
-      "sourceId": "data:vendor/syndicate/cephalon-suda",
-      "routes": 72
-    },
-    {
       "sourceId": "data:bounty/cetus/level-20-40-cetus-bounty",
       "routes": 69
     },
@@ -162,24 +158,24 @@
       "routes": 69
     },
     {
-      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
       "routes": 68
-    },
-    {
-      "sourceId": "data:vendor/syndicate/new-loka",
-      "routes": 68
-    },
-    {
-      "sourceId": "data:vendor/syndicate/steel-meridian",
-      "routes": 68
-    },
-    {
-      "sourceId": "data:vendor/syndicate/red-veil",
-      "routes": 66
     },
     {
       "sourceId": "data:bounty/cetus/level-40-60-cetus-bounty",
       "routes": 65
+    },
+    {
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "routes": 64
+    },
+    {
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "routes": 64
+    },
+    {
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "routes": 64
     },
     {
       "sourceId": "data:conclave/mistral",
@@ -218,6 +214,10 @@
       "routes": 62
     },
     {
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "routes": 62
+    },
+    {
       "sourceId": "data:bounty/cetus/level-10-30-cetus-bounty",
       "routes": 60
     },
@@ -230,12 +230,12 @@
       "routes": 60
     },
     {
-      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
-      "routes": 60
-    },
-    {
       "sourceId": "data:vendor/syndicate/ventkids",
       "routes": 57
+    },
+    {
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "routes": 56
     },
     {
       "sourceId": "data:vendor/syndicate/vox-solaris",

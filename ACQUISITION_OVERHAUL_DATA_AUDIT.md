@@ -166,3 +166,7 @@ Thirty-three exact landing craft blueprint drops now carry the official chance a
 ## Faction Warframe augment offers
 
 The pinned [syndicate offerings](https://github.com/WFCD/warframe-drop-data/blob/470842072676eb07f817a6b46091252268b03a2a/data/syndicates.json) and [mod identities](https://github.com/WFCD/warframe-items/blob/ff575d8d148644a32cb89847d5fa68c0d03b7464/data/json/Mods.json) resolve 390 rank-5 offers for 195 mods. The [Warframe Augment Mods](https://wiki.warframe.com/w/Warframe_Augment_Mods) page establishes the purchase rules. The [Spellbound Harvest](https://wiki.warframe.com/w/Spellbound_Harvest) page resolves one conflicting New Loka rank title. Scoped reviews leave other acquisition methods open.
+
+## Rank-four faction offers
+
+The [Weapon Augment Mods](https://wiki.warframe.com/w/Augment_(Weapon)) rules establish rank 4 and 25,000 Standing for the 24 matching offers in the pinned syndicate snapshot. Each route retains its exact mod identity and source evidence. These scoped reviews do not certify all acquisition methods for the item.

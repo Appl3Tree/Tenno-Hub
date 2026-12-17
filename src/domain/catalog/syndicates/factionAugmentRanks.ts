@@ -11,3 +11,13 @@ export const FACTION_AUGMENT_RANKS: readonly { name: string; slug: string; syndi
 ];
 
 export const FACTION_AUGMENT_RANK_IDS = FACTION_AUGMENT_RANKS.map(faction => faction.rankId);
+
+/** Rank 4 unlocks weapon augments in the same six faction syndicates. */
+const rankFourTitles: Record<string, string> = {
+    "steel-meridian": "Protector", "arbiters-of-hexis": "Crusader", "cephalon-suda": "Wise",
+    "the-perrin-sequence": "Senior Executive", "red-veil": "Revered", "new-loka": "Pure",
+};
+export const FACTION_RANK_FOUR_OFFERS = FACTION_AUGMENT_RANKS.map(faction => ({
+    ...faction, rankId: faction.rankId.replace(/5$/, "4"), title: rankFourTitles[faction.slug]!, rank: 4,
+}));
+export const FACTION_OFFER_RANK_IDS = [...FACTION_AUGMENT_RANK_IDS, ...FACTION_RANK_FOUR_OFFERS.map(f => f.rankId)];

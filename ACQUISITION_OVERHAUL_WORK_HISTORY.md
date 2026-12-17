@@ -163,3 +163,7 @@ Excluded 1,692 unverified legacy mission locations for 17 explicitly vaulted rel
 ## Faction Warframe augment offers
 
 Reconciled 390 vendor routes for 195 exact mod identities across six faction syndicates. The pinned WFCD offers and mod paths establish the matching identity and price. The Warframe Wiki establishes rank 5 access and a 25,000 Standing purchase. The [Spellbound Harvest page](https://wiki.warframe.com/w/Spellbound_Harvest) corrects the New Loka title from the upstream Exalted label to Flawless. The scoped ledger records the conflict. Rank gates derive from recorded syndicate state and remain unknown without a record. No item-level certifications were added.
+
+## Rank-four faction augment offers
+
+Reconciled 24 exact vendor offers across six factions. The Wiki documents rank 4 and 25,000 Standing, and the pinned mod paths and offering records establish identity and price. Rank 4 and rank 5 are derived independently from the recorded Syndicates state. Other acquisition methods remain under review.
