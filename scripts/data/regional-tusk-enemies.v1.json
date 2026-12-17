@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "officialSnapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "observedDate": "2026-12-17",
+  "scope": "Named Tusk variants are listed on the Plains of Eidolon in their Wiki enemy pages. The Plains mission lists the Earth regional resources. Routes apply where the enemy spawns.",
+  "regions": [
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Lancer",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Lancer"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Trooper",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Trooper"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Ballista",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Ballista"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Butcher",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Butcher"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Heavy_Gunner",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Heavy Gunner"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Hellion",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Hellion"
+      ],
+      "officialRowCount": 2
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Napalm",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Napalm"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Eviscerator",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Eviscerator"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Seeker",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Seeker"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Bombard",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Bombard"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Tusk_Reaver",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Reaver"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Nightwatch_Brunt_Lancer",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Shield Lancer"
+      ]
+    },
+    {
+      "pool": "planet:earth",
+      "gate": "earth",
+      "page": "Flameblade",
+      "locationLabel": "Plains of Eidolon",
+      "nonSurvival": false,
+      "enemies": [
+        "Tusk Flameblade"
+      ]
+    }
+  ]
+}

@@ -1602,7 +1602,7 @@
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
       "status": "in progress",
-      "routeFingerprint": "ab729edd1be8dfe8af6d54b3a2c3b7272056fb6bb074410931b444683c0e4c7f",
+      "routeFingerprint": "83ede5e02610c32f9a0d534dc9a95a5712f7a83d53c04f0c9f41de0b34f8ff15",
       "sources": [
         {
           "sourceId": "data:conclave",
@@ -2015,6 +2015,58 @@
         {
           "sourceId": "data:resourcebyavatar/trooper",
           "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/trooper"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-ballista",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-ballista"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-bombard",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-bombard"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-butcher",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-butcher"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-eviscerator",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-eviscerator"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-flameblade",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-flameblade"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-heavy-gunner",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-heavy-gunner"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-hellion",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-hellion"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-lancer",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-lancer"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-napalm",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-napalm"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-reaver",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-reaver"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-seeker",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-seeker"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-shield-lancer",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-shield-lancer"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/tusk-trooper",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-trooper"
         }
       ],
       "findings": [

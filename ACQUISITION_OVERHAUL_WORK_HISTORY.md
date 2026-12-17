@@ -22,7 +22,7 @@ Branch `codex/acquisition-data-overhaul` is based on `54eea79a168747c2e6124b9d16
 
 ## Latest validated batch
 
-Reconciled resource Market bundles, regional extractors, Constellations missions and vendor costs, and the six named Riven reward identities. Preserved unpublished extractor probabilities and event conditions as unverified. Corrected Tau Bits payouts to use the Credits balance with the local display name. Rebuilt Narmer bounty outcomes from the published tables with separate quantities, stages and rotations. The New War gate is recorded on those routes. The HÃ¶llvania HÃ¶llars balance shares Credits at 1:1. Standard mod identities are resolved in key rewards.
+Reconciled resource Market bundles, regional extractors, Constellations missions and vendor costs, and the six named Riven reward identities. Preserved unpublished extractor probabilities and event conditions as unverified. Corrected Tau Bits payouts to use the Credits balance with the local display name. Rebuilt Narmer bounty outcomes from the published tables with separate quantities, stages and rotations. The New War gate is recorded on those routes. The HÃƒÂ¶llvania HÃƒÂ¶llars balance shares Credits at 1:1. Standard mod identities are resolved in key rewards.
 
 Deterministic generation, both acquisition audits, focused tests and lint, source and farming validators, and the production build passed. See the validation record for commands and remaining limitations. The exact-key duplicate check reports zero groups. Independent semantic review remains open.
 
@@ -199,3 +199,7 @@ Removed 191 unclassified legacy Arcane projections that match a single officiall
 ## Frontier regional resource rolls
 
 Added 36 scoped reviews for nine Frontier variants and reconciled the Ferrite coverage fingerprint. Kept enemy spawn conditions under review.
+
+## Plains regional resource rolls
+
+Added 52 scoped reviews for thirteen documented Tusk variants on the Plains. Recorded the duplicate official Hellion rows as one opportunity and preserved the prior Ferrite coverage fingerprint.

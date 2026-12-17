@@ -4,6 +4,7 @@ import pools from "../data/region-resource-pools.v1.json";
 import nativeLists from "../data/regional-enemy-lists.v1.json";
 import existingLists from "../data/regional-enemy-existing-lists.v1.json";
 import frontierLists from "../data/regional-frontier-enemies.v1.json";
+import tuskLists from "../data/regional-tusk-enemies.v1.json";
 import type { OfficialRow } from "./officialDropTables";
 import { regionGates, regionalResourceMissionGates } from "./starChartRegionGates";
 import { sourcePrerequisiteGate } from "./inheritFarmingSourcePrerequisites";
@@ -14,7 +15,7 @@ const names: Record<string, string> = { Fieldron: "Fieldron Sample", Detonite: "
     Alloy: "Alloy Plate", Sensors: "Neural Sensors" };
 type RegionalEnemyList = {
     pool: string; gate: string; page: string; revision?: number; nonSurvival: boolean;
-    enemies: readonly string[]; trigger?: number; level30?: readonly string[];
+    enemies: readonly string[]; trigger?: number; level30?: readonly string[]; locationLabel?: string; officialRowCount?: number;
 };
 const regions: readonly RegionalEnemyList[] = [
     { pool: "planet:mars", gate: "mars", page: "Mars", revision: 2827657, nonSurvival: true,
@@ -48,13 +49,14 @@ const regions: readonly RegionalEnemyList[] = [
     { pool: "planet:jupiter", gate: "jupiter", page: "Jupiter", revision: 2827658, nonSurvival: true, trigger: 0.15,
         enemies: ["Vapos Detron Ranger", "Vapos Tech Ranger", "Vapos Sniper Ranger", "Vapos Nullifier Ranger", "Vapos Elite Ranger"] },
     ...frontierLists.regions,
+    ...tuskLists.regions,
     ...nativeLists.regions,
     ...existingLists.regions,
 ];
 
 export function buildRegionalEnemyResourceRoutes(rows: readonly OfficialRow[], catalog: Readonly<Record<string, unknown>>,
     sources: Readonly<Record<string, unknown>>, officialHash: string): AcquisitionRoute[] {
-    if (officialHash !== nativeLists.officialSnapshotSha256 || officialHash !== existingLists.officialSnapshotSha256 || officialHash !== frontierLists.officialSnapshotSha256) throw new Error("Review native faction lists after an official drop-table refresh.");
+    if (officialHash !== nativeLists.officialSnapshotSha256 || officialHash !== existingLists.officialSnapshotSha256 || officialHash !== frontierLists.officialSnapshotSha256 || officialHash !== tuskLists.officialSnapshotSha256) throw new Error("Review native faction lists after an official drop-table refresh.");
     const routes: AcquisitionRoute[] = [];
     const opportunities = new Set<string>();
     const allPools = pools.pools as Record<string, Array<string | [string, number, number, number]>>;
@@ -68,11 +70,12 @@ export function buildRegionalEnemyResourceRoutes(rows: readonly OfficialRow[], c
             const trigger = region.trigger ?? 0.07;
             const published = rows.filter(r => r.section === "Resource Drops by Source" && r.sourceId === sourceId
                 && r.label === "Region Resource");
-            if (!sources[sourceId] || published.length !== 1 || published[0]!.trigger !== trigger || published[0]!.chance !== 1)
+            if (!sources[sourceId] || published.length !== (region.officialRowCount ?? 1)
+                || published.some(row => row.trigger !== trigger || row.chance !== 1))
                 throw new Error("Review regional enemy table: " + sourceId);
             const official = { source: "official" as const, dataset: "Digital Extremes published drop tables",
                 sourceUrl: "https://www.warframe.com/droptables", recordKey: officialHash,
-                field: "Enemy Region Resource roll", confidence: "verified" as const };
+                field: published.length > 1 ? "Enemy Region Resource roll (identical published rows consolidated)" : "Enemy Region Resource roll", confidence: "verified" as const };
             const location = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: regional enemy list",
                 sourceUrl: region.revision ? "https://wiki.warframe.com/w/index.php?title=" + region.page + "&oldid=" + region.revision
                     : "https://wiki.warframe.com/w/" + region.page,
@@ -94,7 +97,7 @@ export function buildRegionalEnemyResourceRoutes(rows: readonly OfficialRow[], c
                     id: "route:regional-enemy-resource/" + hash, rewardItemId, sourceId, sourceKind: "enemy",
                     rewardAlias: { value: names[key] ?? key, scope: "exact-source", sourceDataset: selection.dataset,
                         rationale: "The enemy rolls the documented regional resource pool where it spawns.", evidence: selection },
-                    context: { enemyId: sourceId, locationLabel: String(pool[0]),
+                    context: { enemyId: sourceId, locationLabel: region.locationLabel ?? String(pool[0]),
                         stageLabel: region.level30?.includes(enemy)
                             ? "Defeat the enemy in a level 30+ Void mission"
                             : region.nonSurvival ? "Defeat the enemy in an applicable non-Survival mission" : "Defeat the enemy where it spawns" },

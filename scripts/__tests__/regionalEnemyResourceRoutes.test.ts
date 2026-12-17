@@ -14,7 +14,7 @@ const catalog = Object.fromEntries(Object.values(pools.ids).map(path => ["items:
 describe("regional enemy resource rolls", () => {
     it("uses the exact enemy roll and regional selection separately", () => {
         const routes = buildRegionalEnemyResourceRoutes(official.rows, catalog, SOURCE_INDEX_BASE, official.sha256);
-        expect(routes).toHaveLength(890);
+        expect(routes).toHaveLength(942);
         const drekar = routes.find(r => r.sourceId === "data:resourcebyavatar/drekar-lancer" && r.rewardItemId.endsWith("/PolymerBundle"));
         const kuva = routes.find(r => r.sourceId === "data:resourcebyavatar/kuva-heavy-gunner" && r.rewardItemId.endsWith("/Salvage"));
         expect(drekar?.context.locationLabel).toBe("Uranus");
@@ -34,6 +34,13 @@ describe("regional enemy resource rolls", () => {
         expect(frontier?.chance.kind === "conditional" ? frontier.chance.value : 0).toBeCloseTo(0.0201);
         expect(frontier?.evidence).toContainEqual(expect.objectContaining({ sourceUrl: "https://wiki.warframe.com/w/Lancer" }));
         expect(routes.filter(r => r.sourceId === "data:resourcebyavatar/frontier-bailiff")).toHaveLength(4);
+        const tusk = routes.find(r => r.sourceId === "data:resourcebyavatar/tusk-lancer" && r.rewardItemId.endsWith("/Ferrite"));
+        expect(tusk).toMatchObject({ quantityMin: 50, quantityMax: 100, context: { locationLabel: "Plains of Eidolon" },
+            chance: { kind: "conditional", trigger: { kind: "known", value: 0.07 } } });
+        expect(tusk?.evidence).toContainEqual(expect.objectContaining({ sourceUrl: "https://wiki.warframe.com/w/Lancer" }));
+        const hellion = routes.filter(r => r.sourceId === "data:resourcebyavatar/tusk-hellion");
+        expect(hellion).toHaveLength(4);
+        expect(hellion[0]?.evidence[0]?.field).toContain("identical published rows consolidated");
         expect(new Set(routes.map(r => r.id)).size).toBe(routes.length);
         expect(routes.filter(r => r.sourceId === "data:resourcebyavatar/butcher" && r.rewardItemId.endsWith("/Salvage")))
             .toHaveLength(1);
@@ -55,6 +62,9 @@ describe("regional enemy resource rolls", () => {
         const changed = official.rows.map(r => r.sourceId === "data:resourcebyavatar/butcher"
             && r.section === "Resource Drops by Source" ? { ...r, trigger: 0.08 } : r);
         expect(() => buildRegionalEnemyResourceRoutes(changed, catalog, SOURCE_INDEX_BASE, official.sha256)).toThrow();
+        const missingDuplicate = official.rows.filter((r, i, all) => r.sourceId !== "data:resourcebyavatar/tusk-hellion"
+            || all.findIndex(x => x.sourceId === r.sourceId && x.section === r.section) === i);
+        expect(() => buildRegionalEnemyResourceRoutes(missingDuplicate, catalog, SOURCE_INDEX_BASE, official.sha256)).toThrow();
         const changedRanger = official.rows.map(r => r.sourceId === "data:resourcebyavatar/vapos-tech-ranger"
             && r.section === "Resource Drops by Source" ? { ...r, trigger: 0.07 } : r);
         expect(() => buildRegionalEnemyResourceRoutes(changedRanger, catalog, SOURCE_INDEX_BASE, official.sha256)).toThrow();

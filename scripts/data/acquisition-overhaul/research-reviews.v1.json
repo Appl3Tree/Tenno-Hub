@@ -85189,6 +85189,1878 @@
       "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
       "reviewedAt": "2026-12-17",
       "fingerprint": "8e333bbfd2fa7690377b4f42d7afca36975a118c9bfc8e613bbaaccd516e3af2"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-butcher",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-butcher",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/0c6564e2f99eb9bdb96415fd\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Butcher",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "7ca513a76719ef8a1bca2498f40cec1666aaffaca7d57bed0bfca525774a0bed"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-hellion",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-hellion",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/0f61166cd5c254453167cb29\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll (identical published rows consolidated)",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hellion",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "084d99d8f4fb1c778632e7963460ad5c20bb128819a915e968e01fbf98d69d6f"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-butcher",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-butcher",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/10c2273d833be7eb45838aea\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Butcher",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "71ae3311623b57fb5a1734b5e8eff81a094bfcf2c5ec74eaf5f6617e882899be"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-ballista",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-ballista",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/14cfcfc3788af3c4ce78867b\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ballista",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "9c4226376b5ac61a3ec3f2c085bfbffdca373bedf9681e4054d9c95ef4d464ae"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-shield-lancer",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-shield-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/1645f0e692428da6a85c1bd3\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nightwatch_Brunt_Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "9995f2c39c9a6b1577e41610ba4d7b59cea6e33385261a02765a7c4da8703a39"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-lancer",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/23aa7ca263ceebbb9c8fd529\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "8094f73b6903eb0b7d2e54b93c0968c6d82becb7173b6c16c10e2b34b686b280"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-ballista",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-ballista",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/24d20fa84c1cf4a17a8b4ae7\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ballista",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "ed3572ccb9a220e6cb171a6aaa08d92e75108ab7b411d411b837b53581d23f08"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-heavy-gunner",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-heavy-gunner",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/27a189f3cb16579649c0430d\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Heavy_Gunner",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "ac554c890929385908a45fe1685dc8be175d266175a2983085b0e2aaf3c8dd35"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-eviscerator",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-eviscerator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/2f51ec4dec682d572084c695\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Eviscerator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "6c7523132f71fe80fca5583d2879e4247b4660b4bc0d5865b5e204f106bc1bc9"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-ballista",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-ballista",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/31490dcfba3a46ffea595bad\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ballista",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "b46feaf97cf05d89e2493753da1ec06bbb172c716051541056d7a10942bd6b39"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-bombard",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-bombard",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/37b54721fbb207785f169704\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Bombard",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "4a531ebb99e45fcfdeb58c849660ab60afd69e614392ef70038c4a76c2420c04"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-seeker",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-seeker",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/38845baf9d6a3ba03ebb9d07\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Seeker",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "647a7c381e10e033f7896d59472654c4e99ce2f697e51e73103d7a30d6f719be"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-bombard",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-bombard",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/3c9fb3fd189068a9943f9488\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Bombard",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "3fa5e5d17086803644425ed3eede4c6b6e9a6f0881ea05cd8de518807b79d651"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-hellion",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-hellion",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/3cf173664823cbc0454c865d\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll (identical published rows consolidated)",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hellion",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "7f062a6be3b5050fd468baf27c0f1397dcb0dce32aafb0117cd5d72ab4631421"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-napalm",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-napalm",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/445604b8165dbfa333b9cdbf\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Napalm",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "539f190ca4d21ae5a908b11790521b47df5670d3205562284108c455e6e56d3a"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-reaver",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-reaver",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/44d34b0ee1be4878f55a321a\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tusk_Reaver",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "0a929fb6064f8a9d9e93cef8a96d848d0a149e937d1fe4b58a2c74f4088879fe"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-hellion",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-hellion",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/4b0bbf11e655673143145308\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll (identical published rows consolidated)",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hellion",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "b33b1fa3918fba7721e45ae4fd67cf29a16bbab7e8e3288c78bbca0864056657"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-shield-lancer",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-shield-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/4ffb1b24093f7828c45e7bc5\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nightwatch_Brunt_Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "3bb207dcb1e4ce2856adeb88f3c86f2c2114c1071fc3fc7f0238585c3a37ac9e"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-eviscerator",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-eviscerator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/540b33fc227f2bda558733c3\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Eviscerator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "22679ac9e473b36243cde46efe629047dbfa515a8e28f087ac9fb03a005edb9f"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-seeker",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-seeker",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/5442120c60bb628bdd872612\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Seeker",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "761600a4890adb43f619417a59ad672d2c537e57dbda6dfbed17a1d8d9ecc3a6"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-lancer",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/566ee50023917dd2a3564e5f\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "11c38fc510bfbd4a7a6a01cfaf99936e2b8527383991262d5d7426a98b7847a5"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-lancer",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/58158691c2e33e0c06c63c9a\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "2c4e4b0bcaacd0fa01656095657449be908c598fc9fe6998826e89a571b5f54b"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-seeker",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-seeker",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/5832b9ade260d46f9eb6f6e2\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Seeker",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "8ba397c330b8ba85229d9bccd2562c0d0b25f1ee3d88d1fe5758d96868c71bc5"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-reaver",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-reaver",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/5cb23bb01dd71fd2039c40c6\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tusk_Reaver",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "2b338a1ef5d19e849bb37a7ebd32d3f9d894478fae26469be9d4439f67bfddec"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-ballista",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-ballista",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/63ed8dc01a4e2a87b414f277\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ballista",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "71c8006cbe7389ed5a1830f463d7366fc45e2e13d669f66864fc6f41c4beca9f"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-napalm",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-napalm",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/6c77365d59d2449eb4457816\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Napalm",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "2530d011ded73ccef1097257fa790a39c4c07b27037ae1242cc328de9f593220"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-napalm",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-napalm",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/72186969e58915118f341e6e\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Napalm",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "f6723b6f6eaaf9f44877fe0fdddc8bbc35939e9f89c264e49fb24cef9734ca13"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-flameblade",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-flameblade",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/742adb2efed90a397390a50d\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Flameblade",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "e16f61679add503b343a1d86b0511f8d887426121eb2535f1b80ff584ae8b897"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-eviscerator",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-eviscerator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/7a9a65bc55dd570eeb3a7361\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Eviscerator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "e87b38f77839cb183b864e14c2a7ec21dbdd1142245d82046aabcd0f648883de"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-hellion",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-hellion",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/7ce69b0b6f1e36af70c3394f\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll (identical published rows consolidated)",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hellion",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "192a2e683927100929462810bbe225a9b4179917cf4905211f1190e8f3cb02f7"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-trooper",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-trooper",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/7d2e109658b66b2f3b388400\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Trooper",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "f3d73adc1daf9026b94662d0f3a055b68ba1847ad961a3561ab8de2f27633a08"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-trooper",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-trooper",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/7f0f7e80860de1b842e962fb\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Trooper",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "78087c4c3cef9eaf0551c2e3f1f0581658e0df3bf1b17bcda9d5169ca799b718"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-shield-lancer",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-shield-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/800ed435451cd112bcacbab3\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nightwatch_Brunt_Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "25752e3ffe1a6f85ac19b00e8ee66de9b165f8dd4160ae614086243626529122"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-heavy-gunner",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-heavy-gunner",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/8e1407222b3faf3618fc2661\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Heavy_Gunner",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "b5f61ff7ae37e640d73110543f91d3399ace9d7fc4e89bee16b92a5ed123c70a"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-flameblade",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-flameblade",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/95b6f848415338f6a649ac40\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Flameblade",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "5937d1c38bfdca248c39a2e04d602c3ee23bfa4c2d3e017655f30cbe9fd8de1d"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-reaver",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-reaver",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/988b1b151574da7ac7b68f0c\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tusk_Reaver",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "253da98a4899021bbb5c30d4fe28a05f5647475539c8277a2916ff8b4aadd83b"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-bombard",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-bombard",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/9ce568032457f6a1313c1d8b\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Bombard",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "0493819b2ebd46a52854968ed839ae870837a1060274bc4247483eb1babe6219"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-bombard",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-bombard",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/9e8d654d436f193477762d27\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Bombard",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "51e95d2a8637ec17052ee3e830b76d180b9d394b6d9adea310d1797779ac4d3d"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-napalm",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-napalm",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/a90bd121838a68a37b99597a\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Napalm",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "66cbf92618f0d1ab98681cf8e1accf6813bb35ba1e108b9ca75d0cedfcd827fa"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-trooper",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-trooper",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/aeb6ad0024f71f34287d14c3\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Trooper",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "e922392bb6887ff52b8fbe51ff5574a54d3850b00b69a799ed6c40f629f882ac"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-eviscerator",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-eviscerator",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/b18ebe0ec5fe0fb6474ae4ab\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Eviscerator",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "770aa8eff5c501aab0d78b9f63ec9a80c19bd9448b41cfb08ae897574002a0da"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-reaver",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-reaver",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/c00c45a6752479ea437ec706\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tusk_Reaver",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "d824c7872078da66eba529afe9b106ef2c50d3e5fefcfd9c57dc3e46cd393fc5"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-butcher",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-butcher",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/c08e9a73e1c61c6f8a8207ee\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Butcher",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "910fe3ceccd4b7243faefdcc09ece600923309575576484e0b12270ccd9b6714"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-butcher",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-butcher",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/c2915e841c9cd6d30537cdb2\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Butcher",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "d52c2b93f53f44e86e9c23471901cdea40b3c5e07e95c27877d2e05ca9e02395"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/tusk-seeker",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/tusk-seeker",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/c2abd09d0dd9d7fcf5f541f7\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Seeker",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "74d6c4e245580648f6b04a581df402237a7f25b42dc2e878bc120fa43f9f118b"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/tusk-heavy-gunner",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/tusk-heavy-gunner",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/c8e42e6ceedc05cc2526972c\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.020099999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Heavy_Gunner",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "21c937cb41ad1c7f00a1c8023bc86f7e51119a7a78b2f02f9555265b4e70f332"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-flameblade",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-flameblade",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/dc85e4a726cf6dabbb2f1c1e\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Flameblade",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "ef05ee482c014b453a21a9f5d646b54bc096399d6434a1861a52c79eb1816c01"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-flameblade",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-flameblade",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/ea218cb47486b53a3e86d0ce\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Flameblade",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "1b83d55964b2ec1feca1c6774d89051c49bce992c44ca3d93cb6b6b66933df18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-shield-lancer",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-shield-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/ea617f7274c1f0353c53eab3\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nightwatch_Brunt_Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "9017c82f69e228fcc904fad0610619da2e33ece6a6ff8a7cb026611833330784"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-lancer",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-lancer",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/f739631ab55faa4289cf1a54\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lancer",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "0ec540db18b213ff49f9d02c1491454197f249348404ffdbfa92885e9f8d3319"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/tusk-trooper",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/tusk-trooper",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/fada1d9050f4c46f6b599562\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Trooper",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "aa52f6c21ade80eb9ba7df078065649d8116350fa1d80c0b147e024bae0584d1"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/tusk-heavy-gunner",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/tusk-heavy-gunner",
+      "scope": "regional-enemy-resource",
+      "status": "in progress",
+      "disposition": "Documented Tusk enemy roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:regional-enemy-resource/fe3504518e5e3a2df576ca9b\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the enemy resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.07,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[]}]",
+        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
+        "scope": "Documented Tusk variant regional roll on the Plains of Eidolon where the enemy spawns. Individual mission access remains under review."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy Region Resource roll",
+          "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Heavy_Gunner",
+          "scope": "Regional enemy list",
+          "version": "Regional research SHA-256 36de5c956231e4062b74da7da3401b291bcaa23053b6284939ea323452c9b621"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Calculated regional selection and quantity",
+          "version": "Regional research SHA-256 f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6"
+        }
+      ],
+      "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "15570de8dd55af459c135485ba6eb03100204b6a2043ea1fc7ccde3de066fa08"
     }
   ]
 }
