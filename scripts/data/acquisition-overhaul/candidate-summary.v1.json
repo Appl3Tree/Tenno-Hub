@@ -26,7 +26,7 @@
       "vaulted-relic-required": 558
     }
   },
-  "routeSnapshotSha256": "b5928d419ef28a532807ec2641d212a928d5d99bd715eaad57ed67f73b85d4a0",
+  "routeSnapshotSha256": "9774c88029b7338b9704524c7409ced414c23071708a39776a7c924b70ee0311",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
@@ -76,8 +76,8 @@
       "none": 5
     },
     "quantity": {
-      "unrecorded": 16640,
-      "recorded": 37182
+      "unrecorded": 16175,
+      "recorded": 37647
     },
     "categories": {
       "Skins": 6879,
@@ -1040,13 +1040,14 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 9193,
+    "fieldReviews": 9635,
+    "officialItemQuantityReviews": 442,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4132,
-    "reviewedRoutes": 12071,
+    "reviewedRoutes": 12536,
     "itemStatuses": {
-      "pending": 19706,
-      "in progress": 3918,
+      "pending": 19541,
+      "in progress": 4083,
       "verified": 923,
       "blocked": 3
     },

@@ -1,3 +1,4 @@
+import { auditOfficialItemQuantities, buildOfficialItemQuantityReviews, protectedQuantityItems } from "./lib/officialItemQuantities";
 import { hasLithG12Alias } from "./lib/catalogAcquisitionAliases";
 import { refinementOptionsForFamily, VOID_TRACES_ID } from "../src/domain/items/relicRefinementInputs";
 import { auditRelicRefinementRoutes, buildRelicRefinementFamilies, buildRelicRefinementReviewLedger } from "./lib/relicRefinementRoutes";
@@ -239,6 +240,16 @@ if (candidate) {
 
     auditOfficialEnemyModQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256);
     auditOfficialMissionModQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256);
+    const quantityReviews = JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) as { reviews: Array<{ itemId: string }> };
+    const quantityCoverage = JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-source-coverage.v1.json", "utf8")) as { items: Array<{ itemId: string }> };
+    auditOfficialItemQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256,
+        protectedQuantityItems(quantityReviews.reviews, quantityCoverage.items));
+    const expectedItemQuantityLedger = { schemaVersion: 1, officialSha256: official.sha256,
+        evidence: ["https://www.warframe.com/droptables"], reviews: buildOfficialItemQuantityReviews(routes) };
+    const savedItemQuantityLedger = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/official-item-quantity-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(expectedItemQuantityLedger) !== JSON.stringify(savedItemQuantityLedger))
+        throw new Error("Stale official item quantity review ledger.");
     const expectedModLedger = buildOfficialModQuantityReviewLedger(routes, official.sha256);
     const savedModLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/official-mod-quantity-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(savedModLedger) !== JSON.stringify(expectedModLedger)) throw new Error("Stale official mod quantity review ledger.");
@@ -462,6 +473,15 @@ function transitiveRecipeImpact(id: string): number {
 }
 const reviews = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) : { reviews: [] };
 const modQuantityReviews = candidate ? buildOfficialModQuantityReviewLedger(routes, official.sha256).reviews : [];
+const itemQuantityReviews = candidate ? buildOfficialItemQuantityReviews(routes) : [];
+const itemQuantityByItem = new Map<string, typeof itemQuantityReviews>();
+const itemQuantityByRoute = new Map<string, string>();
+for (const review of itemQuantityReviews) {
+    const group = itemQuantityByItem.get(review.itemId) ?? [];
+    group.push(review);
+    itemQuantityByItem.set(review.itemId, group);
+    for (const id of review.routeIds) itemQuantityByRoute.set(id, review.key);
+}
 const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
@@ -787,6 +807,11 @@ for (const certificate of certifications.items) {
 for (const row of routeRows) {
     const review = reviewsByKey.get(row.itemId + "|" + row.sourceId) as { key: string } | undefined;
     if (review) { row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress"; row.reviewKeys.push(review.key); }
+    const itemQuantityReview = itemQuantityByRoute.get(row.id);
+    if (itemQuantityReview) {
+        row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress";
+        row.reviewKeys.push(itemQuantityReview);
+    }
     const refinementReview = refinementByRoute.get(row.id);
     if (refinementReview) {
         row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress";
@@ -816,7 +841,7 @@ for (const item of items) {
         r.status === "blocked" && r.scope === "rare-resource-market-excluded")) {
         item.status = "blocked";
         item.disposition = "acquisition evidence blocked";
-    } else if (rows.length || modQuantityByItem.has(item.id) || refinementByItem.has(item.id)) {
+    } else if (rows.length || modQuantityByItem.has(item.id) || refinementByItem.has(item.id) || itemQuantityByItem.has(item.id)) {
         item.status = "in progress";
         item.disposition = "field review in progress";
     }
@@ -826,6 +851,7 @@ const queue = candidate ? items.map(item => ({
     transitiveRecipeImpact: transitiveRecipeImpact(item.id), status: item.status,
     fieldReviewKeys: [...(reviewsByItem.get(item.id) ?? []).map((review: { key: string }) => review.key),
         ...(modQuantityByItem.get(item.id) ?? []).map(review => review.key),
+        ...(itemQuantityByItem.get(item.id) ?? []).map(review => review.key),
         ...(refinementByItem.has(item.id) ? [refinementByItem.get(item.id)!.key] : [])].sort(),
     nextAction: nonItemIds.has(item.id) ? "Recheck upstream category and graph roles" : certifiedItems.has(item.id) ? "Recheck when source evidence changes"
         : reviewsByItem.get(item.id)?.[0]?.nextAction ?? "Verify identity, all acquisition methods and disposition against authoritative sources",
@@ -833,7 +859,7 @@ const queue = candidate ? items.map(item => ({
     || Number(b.displayable) - Number(a.displayable) || a.id.localeCompare(b.id, "en")) : [];
 if (candidate) {
     summary.research = { regionalEnemySourcesWithRoutes: regionalEnemyCoverage.filter(r => r.documentedRegions.length).length,
-        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length + refinementReviews.length, relicRefinementReviews: refinementReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
+        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length + refinementReviews.length + itemQuantityReviews.length, officialItemQuantityReviews: itemQuantityReviews.length, relicRefinementReviews: refinementReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
         itemStatuses: items.reduce<Record<string, number>>((counts, item) => { counts[item.status] = (counts[item.status] ?? 0) + 1; return counts; }, {}), queuedItems: queue.length,
         firstItem: queue[0]?.id ?? null };
 }

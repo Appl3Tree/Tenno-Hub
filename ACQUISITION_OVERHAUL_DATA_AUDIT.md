@@ -152,3 +152,7 @@ Exact unique mod identities are matched to published source, chance, and trigger
 ## Relic refinement coverage
 
 The candidate adds 5,010 paths for 2,505 refined outputs. Each path consumes one exact lower-quality relic and the documented difference in Void Traces. The family index reconstructs the same inputs and costs for the shared planner. Pinned definitions establish the Lith G12 alternate paths' matching market identity and reward table. Vanguard and unrefinable Eterna records are excluded from this refinement action.
+
+## Published item quantity review
+
+The official blueprint/item and mission tables support one named blueprint or component for 465 exact matching slots. Explicit bundle quantities, ambiguous identities and reviewed items are excluded. The ledger retains route fingerprints and the official snapshot hash.

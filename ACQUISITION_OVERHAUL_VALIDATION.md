@@ -186,3 +186,7 @@ Candidate generation and audit passed at 24,550 identities, 48,812 routes, 1,876
 The candidate audit checks all 5,010 refinement paths and the compact planner index. Focused tests cover costs, segment gating, and Lith G12 stock and source lookup. Production build, source and prerequisite checks, farming audits, snapshot validation and both baseline comparisons passed before the final Lith G12 alias changes. After the alias changes, the production build and all data checks passed. The non-optimizer suite passed 15 shards initially. Shard 0 exposed a partial-catalog fixture issue, which was corrected and passed on retry. Types, scoped lint and focused tests passed after the correction.
 
 The optimizer run was stopped after eight completed shards, with five passing and three failing on timeouts or assertions. The assertion in the mixed-defense chained-status case reproduces identically on pinned main, with 5.536461636 seconds against an expected 6.170577045 seconds. The full optimizer gate remains open. Independent review and browser performance comparison remain open.
+
+## Published item quantity validation
+
+The production build, source and prerequisite checks, farming audits, snapshot and recommendation validators, candidate and both baseline audits, scoped lint and two focused tests passed. Candidate generation was repeated after excluding explicit cache bundle quantities. The full optimizer and independent review gates remain open.

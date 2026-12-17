@@ -1,3 +1,4 @@
+import { fillOfficialItemQuantities, buildOfficialItemQuantityReviews, protectedQuantityItems } from "../lib/officialItemQuantities";
 import { buildRelicRefinementFamilies, buildRelicRefinementReviewLedger, buildRelicRefinementRoutes } from "../lib/relicRefinementRoutes";
 import { reconcileQuestBossCellSources } from "../lib/reconcileQuestBossCellSources";
 import { buildOfficialModQuantityReviewLedger, fillOfficialEnemyModQuantities, fillOfficialMissionModQuantities } from "../lib/officialEnemyModQuantities";
@@ -817,10 +818,16 @@ async function main(): Promise<void> {
     const questCells = reconcileQuestBossCellSources(fixedCells.routes, officialSnapshot.rows);
     const enemyQuantities = fillOfficialEnemyModQuantities(questCells, officialSnapshot.rows,
         effectiveCatalog.recordsById, officialSnapshot.sha256);
-    const publishableRoutes = [
-        ...fillOfficialMissionModQuantities(enemyQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256),
-        ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById),
-    ];
+    const reviewedItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/research-reviews.v1.json"), "utf8")) as { reviews: Array<{ itemId: string }> };
+    const coveredItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-source-coverage.v1.json"), "utf8")) as { items: Array<{ itemId: string }> };
+    const protectedItems = protectedQuantityItems(reviewedItems.reviews, coveredItems.items);
+    const itemQuantities = fillOfficialItemQuantities(
+        fillOfficialMissionModQuantities(enemyQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256),
+        officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256, protectedItems);
+    const publishableRoutes = [...itemQuantities, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)];
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-item-quantity-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            evidence: ["https://www.warframe.com/droptables"], reviews: buildOfficialItemQuantityReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/relic-refinement-reviews.v1.auto.json.gz"),
         JSON.stringify(buildRelicRefinementReviewLedger(publishableRoutes, relicBytes)), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-mod-quantity-reviews.v1.auto.json.gz"),

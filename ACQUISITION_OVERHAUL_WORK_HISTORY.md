@@ -151,3 +151,7 @@ Reconciled fixed Orokin Cell locations and quest boss gates, separating the reti
 Added six upward refinement paths for each of 835 complete relic families. The source definitions establish exact input and output identities; the Void Relic rules establish the difference in Void Traces and the segment requirement. Four Lith G12 alternate paths share the verified primary identity, with both imported stock counts retained. The shared planner uses an interned family index to avoid expanding thousands of repeated input records.
 
 The refinement ledger covers this action only. Other acquisition methods and full item certification remain open. The next quantity pass can investigate uniquely matched official blueprint and item slots.
+
+## Published blueprint and component quantities
+
+The exact official source, unique catalog name, chance, and trigger or mission context establish 465 single-item rewards. The pass excludes explicit bundle labels, ambiguous slots and previously reviewed items. The generated ledger links 442 scoped reviews. Other fields and whole-item certification remain open.
