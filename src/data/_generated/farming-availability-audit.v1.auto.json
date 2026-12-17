@@ -6,14 +6,14 @@
   "byAvailability": {
     "currently-inaccessible": 3,
     "event-limited": 1638,
-    "permanent": 36073,
+    "permanent": 36133,
     "retired": 30,
     "rotational": 321,
-    "unknown": 14065
+    "unknown": 14005
   },
   "byPrerequisites": {
-    "known": 5849,
-    "partially-known": 17137,
+    "known": 5909,
+    "partially-known": 17077,
     "unknown": 29144
   },
   "bySourceKind": {
@@ -75,9 +75,9 @@
     },
     "vendor": {
       "event-limited": 37,
-      "permanent": 515,
+      "permanent": 575,
       "rotational": 49,
-      "unknown": 2310
+      "unknown": 2250
     }
   },
   "unknownSources": [
@@ -158,24 +158,8 @@
       "routes": 69
     },
     {
-      "sourceId": "data:vendor/syndicate/cephalon-suda",
-      "routes": 67
-    },
-    {
       "sourceId": "data:bounty/cetus/level-40-60-cetus-bounty",
       "routes": 65
-    },
-    {
-      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
-      "routes": 63
-    },
-    {
-      "sourceId": "data:vendor/syndicate/new-loka",
-      "routes": 63
-    },
-    {
-      "sourceId": "data:vendor/syndicate/steel-meridian",
-      "routes": 63
     },
     {
       "sourceId": "data:conclave/mistral",
@@ -214,10 +198,6 @@
       "routes": 62
     },
     {
-      "sourceId": "data:vendor/syndicate/red-veil",
-      "routes": 61
-    },
-    {
       "sourceId": "data:bounty/cetus/level-10-30-cetus-bounty",
       "routes": 60
     },
@@ -230,6 +210,10 @@
       "routes": 60
     },
     {
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "routes": 57
+    },
+    {
       "sourceId": "data:vendor/syndicate/ventkids",
       "routes": 57
     },
@@ -238,8 +222,16 @@
       "routes": 56
     },
     {
-      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
-      "routes": 55
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "routes": 53
+    },
+    {
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "routes": 53
+    },
+    {
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "routes": 53
     },
     {
       "sourceId": "data:bounty/deimos/level-30-40-cambion-drift-bounty",
@@ -258,8 +250,16 @@
       "routes": 51
     },
     {
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "routes": 51
+    },
+    {
       "sourceId": "data:vendor/syndicate/necraloid",
       "routes": 46
+    },
+    {
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "routes": 45
     },
     {
       "sourceId": "data:vendor/syndicate/the-quills",

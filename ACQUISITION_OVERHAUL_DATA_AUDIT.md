@@ -174,3 +174,7 @@ The [Weapon Augment Mods](https://wiki.warframe.com/w/Augment_(Weapon)) rules es
 ## Rank-three restore blueprints
 
 The [Syndicate rank rules](https://wiki.warframe.com/w/Syndicate) and individual [Ammo](https://wiki.warframe.com/w/Squad_Ammo_Restore), [Energy](https://wiki.warframe.com/w/Squad_Energy_Restore), [Health](https://wiki.warframe.com/w/Squad_Health_Restore) and [Shield](https://wiki.warframe.com/w/Squad_Shield_Restore) pages support the six offers. The exact exported recipe identities establish reusable ten-unit crafting yields. The vendor quantity remains one blueprint.
+
+## Faction Sigil offers
+
+The pinned WFCD offering and item records agree for 60 rank-one through rank-five purchases. [The Wiki vendor module](https://wiki.warframe.com/w/Module:Vendors/data) lists initial Sigils at rank zero, whereas the pinned drop feed places them at rank one. [Warframe Support](https://support.warframe.com/hc/en-us/articles/38802406697229-Syndicates) describes the initial Sigil granted on joining. The six initial Sigils remain unreviewed.

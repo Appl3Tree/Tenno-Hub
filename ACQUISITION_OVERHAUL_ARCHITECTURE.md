@@ -146,3 +146,7 @@ Faction augment offers require exact matching mod paths, unique names, source la
 Rank-four faction offers use the same Syndicates state and shared access evaluation as rank-five offers. The two rank thresholds remain distinct.
 
 Rank-three restore purchases reference the blueprint identity. The production recipe projection separately retains the reusable blueprint and ten-unit output, checked against the pinned recipe export.
+
+## Faction Sigil access
+
+Sigil purchases use the same rank thresholds and Syndicates state as augment offers. Initial membership needs separate evidence because a saved rank of zero also represents an unjoined faction.

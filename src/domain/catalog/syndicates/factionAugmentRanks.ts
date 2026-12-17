@@ -27,5 +27,19 @@ const rankThreeTitles: Record<string, string> = {
 export const FACTION_RANK_THREE_OFFERS = FACTION_AUGMENT_RANKS.map(faction => ({
     ...faction, rankId: faction.rankId.replace(/5$/, "3"), title: rankThreeTitles[faction.slug]!, rank: 3,
 }));
-export const FACTION_OFFER_RANK_IDS = [...FACTION_AUGMENT_RANK_IDS, ...FACTION_RANK_FOUR_OFFERS.map(f => f.rankId),
-    ...FACTION_RANK_THREE_OFFERS.map(f => f.rankId)];
+const rankOneTitles: Record<string, string> = {
+    "steel-meridian": "Brave", "arbiters-of-hexis": "Principled", "cephalon-suda": "Competent",
+    "the-perrin-sequence": "Associate", "red-veil": "Respected", "new-loka": "Humane",
+};
+const rankTwoTitles: Record<string, string> = {
+    "steel-meridian": "Valiant", "arbiters-of-hexis": "Authentic", "cephalon-suda": "Intriguing",
+    "the-perrin-sequence": "Senior Associate", "red-veil": "Honored", "new-loka": "Bountiful",
+};
+export const FACTION_SIGIL_RANKS = FACTION_AUGMENT_RANKS.flatMap(faction => [
+    { ...faction, rankId: faction.rankId.replace(/5$/, "1"), title: rankOneTitles[faction.slug]!, rank: 1 },
+    { ...faction, rankId: faction.rankId.replace(/5$/, "2"), title: rankTwoTitles[faction.slug]!, rank: 2 },
+    ...FACTION_RANK_THREE_OFFERS.filter(f => f.slug === faction.slug),
+    ...FACTION_RANK_FOUR_OFFERS.filter(f => f.slug === faction.slug),
+    { ...faction, rank: 5 },
+]);
+export const FACTION_OFFER_RANK_IDS = FACTION_SIGIL_RANKS.map(f => f.rankId);

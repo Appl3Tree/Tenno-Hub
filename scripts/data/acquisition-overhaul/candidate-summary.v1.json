@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2071,
   "structuralPaths": {
-    "permanent": 1691,
+    "permanent": 1751,
     "conditional": 493,
-    "unproven": 22366
+    "unproven": 22306
   },
   "plannerObtainability": {
     "total": 5997,
@@ -26,7 +26,7 @@
       "vaulted-relic-required": 562
     }
   },
-  "routeSnapshotSha256": "8ed5cabfaffd498c7579079a897399933e4b48a939766b8160892e4b466c1c66",
+  "routeSnapshotSha256": "c3ee19697f37676a271bbc099a788cec50090352157e2817811120bdf07e46ef",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
@@ -53,13 +53,13 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39193,
-      "unknown": 4209,
+      "known": 39253,
+      "unknown": 4149,
       "conditional": 8728
     },
     "availability": {
-      "available": 28876,
-      "unknown": 23221,
+      "available": 28936,
+      "unknown": 23161,
       "retired": 30,
       "temporarily-unavailable": 3
     },
@@ -71,13 +71,13 @@
     },
     "prerequisites": {
       "partially-known": 23382,
-      "unknown": 22892,
-      "known": 5851,
+      "unknown": 22832,
+      "known": 5911,
       "none": 5
     },
     "quantity": {
-      "unrecorded": 14034,
-      "recorded": 38096
+      "unrecorded": 13974,
+      "recorded": 38156
     },
     "categories": {
       "Skins": 6879,
@@ -1040,17 +1040,18 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10055,
+    "fieldReviews": 10115,
     "factionAugmentReviews": 390,
+    "factionSigilReviews": 60,
     "factionRestoreReviews": 6,
     "factionWeaponAugmentReviews": 24,
     "officialItemQuantityReviews": 442,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4132,
-    "reviewedRoutes": 12956,
+    "reviewedRoutes": 13016,
     "itemStatuses": {
-      "pending": 19318,
-      "in progress": 4306,
+      "pending": 19258,
+      "in progress": 4366,
       "verified": 923,
       "blocked": 3
     },

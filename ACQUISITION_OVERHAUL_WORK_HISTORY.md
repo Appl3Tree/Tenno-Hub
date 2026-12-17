@@ -171,3 +171,7 @@ Reconciled 24 exact vendor offers across six factions. The Wiki documents rank 4
 ## Rank-three restore blueprint offers
 
 Reconciled six faction offers for four reusable blueprint identities. The pinned recipe export establishes ten crafted restores per run and a reusable blueprint. A projection audit checks the exact inputs, cost, time and yield in the planner. The vendor delivers one blueprint for 25,000 Standing.
+
+## Rank-one through rank-five faction Sigils
+
+Reconciled 60 exact Sigil offers using pinned catalog identities, source labels and Standing prices. Rank thresholds derive from the recorded Syndicates state. Initial Sigils are excluded pending resolution of the rank-zero joining behavior and conflicting source labels.
