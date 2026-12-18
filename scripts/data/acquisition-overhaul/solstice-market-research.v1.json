@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "seasonalWindow": "Tennobaum Market, when available",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/HolidayTurtleNeckScarf",
+      "name": "Imperator Festive Syandana",
+      "revision": 2768688,
+      "exportPrice": 50,
+      "wikiPrice": 50,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Winter Bundle",
+        "price": 280,
+        "revision": 2797383,
+        "confirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Archer/WinterSolsticeSalix",
+      "name": "Salix Solstice Syandana",
+      "revision": 2768815,
+      "exportPrice": 95,
+      "wikiPrice": 95,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Winter Solstice Skin Bundle",
+        "price": 350,
+        "revision": 2731262,
+        "confirmed": true
+      }
+    }
+  ]
+}

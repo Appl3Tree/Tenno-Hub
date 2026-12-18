@@ -109,6 +109,8 @@ const report = {
         seasonalSyandanaOffers: routes.filter(r => r.id.startsWith("route:seasonal-syandana/")).length,
         factionSyandanaDuplicateProjectionsRemoved: JSON.parse(readFileSync(dir + "faction-syandana-projection-review.v1.json", "utf8")).entries.length,
         seasonalVendorCosmeticOffers: routes.filter(r => r.id.startsWith("route:seasonal-vendor-cosmetic/")).length,
+        solsticeRewardOffers: routes.filter(r => r.id.startsWith("route:solstice-reward/")).length,
+        solsticeMarketOffers: routes.filter(r => r.id.startsWith("route:solstice-market/")).length,
         dayOfDeadMarketOffers: routes.filter(r => r.id.startsWith("route:day-of-dead-market/")).length,
         suparnaMarketOffers: routes.filter(r => r.id.startsWith("route:syandana-suparna/")).length,
         expandedTennoGenPlatformOffers: routes.filter(r => r.id.startsWith("route:syandana-tennogen-expanded/")).length,

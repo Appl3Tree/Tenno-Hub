@@ -627,3 +627,7 @@ Four identities have seven event-limited Market and bundle offers. Four focused 
 ## Seasonal vendor cosmetics checkpoint
 
 Four offers for two identities were validated against pinned Wiki revisions and Update 44. The focused test, candidate audit, availability and obtainability audits, scoped lint and progress check passed. Nightwave and Naberus prices remain separate from the retired rank reward. Full certification and optimizer acceptance remain open.
+
+## Solstice rewards checkpoint
+
+Four seasonal Market offers and six historical or Star Days offers passed focused tests, candidate audit, availability and obtainability audits, catalog search audit, scoped lint, production build and progress check. The build retains the existing Vite chunk-size warning. The current Star Days price is recorded alongside the conflicting historical price.

@@ -1,3 +1,4 @@
+import { buildSolsticeRewards, type SolsticeRewards } from "../lib/solsticeRewards";
 import { buildSeasonalVendorCosmetics, type SeasonalVendorCosmetics } from "../lib/seasonalVendorCosmetics";
 import { buildPrimeSyandanaRoutes, type PrimeSyandanaResearch } from "../lib/primeSyandanaResearch";
 import { buildExpandedSyandanaRoutes, type ExpandedSyandanaResearch } from "../lib/expandedSyandanaMarket";
@@ -1111,12 +1112,17 @@ async function main(): Promise<void> {
     const expandedTennoGen = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/tennogen-syandana-expanded-research.v1.json"), "utf8")) as TennoGenSyandanaResearch;
     publishableRoutes.push(...buildTennoGenSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, expandedTennoGen,
         { count: 43, prefix: "route:syandana-tennogen-expanded/" }));
+    const solsticeMarket = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/solstice-market-research.v1.json"), "utf8")) as ExpandedSyandanaResearch;
+    publishableRoutes.push(...buildExpandedSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, solsticeMarket,
+        { count: 2, prefix: "route:solstice-market/", allowExcluded: true }));
     const deadMarket = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/day-of-dead-market-research.v1.json"), "utf8")) as ExpandedSyandanaResearch;
     publishableRoutes.push(...buildExpandedSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, deadMarket,
         { count: 4, prefix: "route:day-of-dead-market/", allowExcluded: true }));
     const suparnaResearch = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/suparna-syandana-research.v1.json"), "utf8")) as ExpandedSyandanaResearch;
     publishableRoutes.push(...buildExpandedSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, suparnaResearch,
         { count: 1, prefix: "route:syandana-suparna/" }));
+    const solsticeRewards = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/solstice-reward-research.v1.json"), "utf8")) as SolsticeRewards;
+    publishableRoutes.push(...buildSolsticeRewards(publishableRoutes, effectiveCatalog.recordsById, solsticeRewards));
     const seasonalVendors = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/seasonal-vendor-cosmetics.v1.json"), "utf8")) as SeasonalVendorCosmetics;
     publishableRoutes.push(...buildSeasonalVendorCosmetics(publishableRoutes, effectiveCatalog.recordsById, seasonalVendors));
     const primeSyandanaResearch = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/prime-syandana-wiki-research.v1.json"), "utf8")) as PrimeSyandanaResearch;

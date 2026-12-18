@@ -122986,6 +122986,285 @@
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/TnLargeCapeWSolstice|data:event/tennobaum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnLargeCapeWSolstice",
+      "sourceId": "data:event/tennobaum",
+      "routeIds": [
+        "route:solstice-reward/e3804d5f87f343eff4a1bbbf"
+      ],
+      "fingerprint": "a547261973917c1590a73373f0c623015bb011e3672126e2298cb7db6928239e",
+      "scope": "solstice-reward",
+      "status": "in progress",
+      "nextAction": "Check future event returns and any other documented acquisition methods.",
+      "disposition": "Solstice event, Market and vendor offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on claim or purchase",
+        "costs": "[[]]",
+        "prerequisites": "[[]]",
+        "availability": "[{\"isEvent\":true,\"availabilityWindow\":\"Tennobaum 2025 inbox, claim deadline February 6, 2026\"}]",
+        "scope": "Historical grants remain separate from seasonal purchases."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768840",
+          "scope": "Original Solstice reward and availability",
+          "version": "revision:2768840"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennobaum-2025-ozeti",
+          "scope": "2025 inbox reward and February 6 claim deadline",
+          "version": "Official announcement"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeU17TnoCapeScarf|data:event/tennobaum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeU17TnoCapeScarf",
+      "sourceId": "data:event/tennobaum",
+      "routeIds": [
+        "route:solstice-reward/d00b9605e669fe2d99bc19d3"
+      ],
+      "fingerprint": "5a4ca3393c3bc214cbb1f81eca2644bd1f3174cc8ccbd333e6b3a16de0a563bb",
+      "scope": "solstice-reward",
+      "status": "in progress",
+      "nextAction": "Check future event returns and any other documented acquisition methods.",
+      "disposition": "Solstice event, Market and vendor offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on claim or purchase",
+        "costs": "[[]]",
+        "prerequisites": "[[]]",
+        "availability": "[{\"isEvent\":true,\"availabilityWindow\":\"Tennobaum 2017 community goal\"}]",
+        "scope": "Historical grants remain separate from seasonal purchases."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775130",
+          "scope": "Original Solstice reward and availability",
+          "version": "revision:2775130"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2828628",
+          "scope": "Historical Tennobaum reward gallery",
+          "version": "revision:2828628"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeGrnBannerScarf|data:event/tennobaum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeGrnBannerScarf",
+      "sourceId": "data:event/tennobaum",
+      "routeIds": [
+        "route:solstice-reward/1050f26babca120f52c970db"
+      ],
+      "fingerprint": "0479560d905f003397ed1fe131468e52c5b5347558ceeb714e5d9198bf80836c",
+      "scope": "solstice-reward",
+      "status": "in progress",
+      "nextAction": "Check future event returns and any other documented acquisition methods.",
+      "disposition": "Solstice event, Market and vendor offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on claim or purchase",
+        "costs": "[[]]",
+        "prerequisites": "[[]]",
+        "availability": "[{\"isEvent\":true,\"availabilityWindow\":\"Tennobaum 2016 community goal\"}]",
+        "scope": "Historical grants remain separate from seasonal purchases."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775131",
+          "scope": "Original Solstice reward and availability",
+          "version": "revision:2775131"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2828628",
+          "scope": "Historical Tennobaum reward gallery",
+          "version": "revision:2828628"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeCenturionCape|data:event/gift-from-the-lotus",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeCenturionCape",
+      "sourceId": "data:event/gift-from-the-lotus",
+      "routeIds": [
+        "route:solstice-reward/9acb210405f6dfb3e101913b"
+      ],
+      "fingerprint": "b74db079813395dd944cf21a53b25922d872fb7a41628597e7ae17a41d567a65",
+      "scope": "solstice-reward",
+      "status": "in progress",
+      "nextAction": "Check future event returns and any other documented acquisition methods.",
+      "disposition": "Solstice event, Market and vendor offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on claim or purchase",
+        "costs": "[[]]",
+        "prerequisites": "[[]]",
+        "availability": "[{\"isEvent\":true,\"availabilityWindow\":\"Holiday Gift from the Lotus alert, December 20, 2019\"}]",
+        "scope": "Historical grants remain separate from seasonal purchases."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768831",
+          "scope": "Original Solstice reward and availability",
+          "version": "revision:2768831"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeGrnHoodedCape|data:event/tennobaum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeGrnHoodedCape",
+      "sourceId": "data:event/tennobaum",
+      "routeIds": [
+        "route:solstice-reward/b965622ae20960235c4ded98"
+      ],
+      "fingerprint": "a23dbbd2ce03757ad20cea96a349cc1dea0d1b5947c9f3445a2f80a93fdb32fe",
+      "scope": "solstice-reward",
+      "status": "in progress",
+      "nextAction": "Check future event returns and any other documented acquisition methods.",
+      "disposition": "Solstice event, Market and vendor offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on claim or purchase",
+        "costs": "[[]]",
+        "prerequisites": "[[]]",
+        "availability": "[{\"isEvent\":true,\"availabilityWindow\":\"Tennobaum 2020 community goal\"}]",
+        "scope": "Historical grants remain separate from seasonal purchases."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768836",
+          "scope": "Original Solstice reward and availability",
+          "version": "revision:2768836"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2828628",
+          "scope": "Historical Tennobaum reward gallery",
+          "version": "revision:2828628"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeGrnHoodedCape|data:vendor/fortuna/ticker",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeGrnHoodedCape",
+      "sourceId": "data:vendor/fortuna/ticker",
+      "routeIds": [
+        "route:solstice-reward/5a98abb1d2becc6c89c35a95"
+      ],
+      "fingerprint": "1dca9af5ddc9ac013517e3df23b69df2d00bb12a2b5b4cacddb74ff8d3270484",
+      "scope": "solstice-reward",
+      "status": "in progress",
+      "nextAction": "Check future event returns and any other documented acquisition methods.",
+      "disposition": "Solstice event, Market and vendor offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on claim or purchase",
+        "costs": "[[{\"currencyId\":\"items:/Lotus/Types/Items/Solaris/DebtTokenC\",\"amount\":4}]]",
+        "prerequisites": "[[{\"kind\":\"other\",\"id\":\"hub_fortuna\"}]]",
+        "availability": "[{\"isEvent\":true,\"locationLabel\":\"Ticker, Fortuna\",\"availabilityWindow\":\"Star Days\"}]",
+        "scope": "Historical grants remain separate from seasonal purchases."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768836",
+          "scope": "Original Solstice reward and availability",
+          "version": "revision:2768836"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827181",
+          "scope": "Current Star Days table: 4 bonds; earlier dates list 5",
+          "version": "revision:2827181"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Archer/WinterSolsticeSalix|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Archer/WinterSolsticeSalix",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:solstice-market/9265901a6e6ade42a441db5d",
+        "route:solstice-market/df5c04524a797bcfee8a0edc"
+      ],
+      "fingerprint": "2d4b826c64d9347bcdc47b56bcd2143c19d3d67b7928ebe0e0dc0c613f5fb021",
+      "scope": "expanded-syandana-market",
+      "status": "in progress",
+      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
+      "disposition": "Solstice event, Market and vendor offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on claim or purchase",
+        "costs": "[[{\"currencyId\":\"currency:platinum\",\"amount\":95}],[{\"currencyId\":\"currency:platinum\",\"amount\":350}]]",
+        "prerequisites": "[[],[]]",
+        "availability": "[{\"isEvent\":true,\"availabilityWindow\":\"Tennobaum Market, when available\"},{\"isEvent\":true,\"variant\":\"Winter Solstice Skin Bundle (full bundle price)\",\"availabilityWindow\":\"Tennobaum Market, when available\"}]",
+        "scope": "Historical grants remain separate from seasonal purchases."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768815",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2768815"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768815",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2768815"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2731262",
+          "scope": "Bundle membership and full price",
+          "version": "revision:2731262"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/HolidayTurtleNeckScarf|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/HolidayTurtleNeckScarf",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:solstice-market/5e3e3edc08b16861c892cddc",
+        "route:solstice-market/aaf178372e9099adee2d6756"
+      ],
+      "fingerprint": "50bd126bc6e0ab5c744711294a9d41e0936015212dbe42aaf797a1f17b618520",
+      "scope": "expanded-syandana-market",
+      "status": "in progress",
+      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
+      "disposition": "Solstice event, Market and vendor offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on claim or purchase",
+        "costs": "[[{\"currencyId\":\"currency:platinum\",\"amount\":50}],[{\"currencyId\":\"currency:platinum\",\"amount\":280}]]",
+        "prerequisites": "[[],[]]",
+        "availability": "[{\"isEvent\":true,\"availabilityWindow\":\"Tennobaum Market, when available\"},{\"isEvent\":true,\"variant\":\"Winter Bundle (full bundle price)\",\"availabilityWindow\":\"Tennobaum Market, when available\"}]",
+        "scope": "Historical grants remain separate from seasonal purchases."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768688",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2768688"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768688",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2768688"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2797383",
+          "scope": "Bundle membership and full price",
+          "version": "revision:2797383"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }

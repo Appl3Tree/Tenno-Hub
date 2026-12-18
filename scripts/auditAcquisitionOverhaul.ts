@@ -1,3 +1,4 @@
+import { buildSolsticeRewards, buildSolsticeRewardReviews, type SolsticeRewards } from "./lib/solsticeRewards";
 import { buildSeasonalVendorCosmetics, buildSeasonalVendorCosmeticReviews, type SeasonalVendorCosmetics } from "./lib/seasonalVendorCosmetics";
 import { buildPrimeSyandanaRoutes, buildPrimeSyandanaReviews, type PrimeSyandanaResearch } from "./lib/primeSyandanaResearch";
 import { buildExpandedSyandanaRoutes, buildExpandedSyandanaReviews, type ExpandedSyandanaResearch } from "./lib/expandedSyandanaMarket";
@@ -1050,6 +1051,13 @@ if (candidate) {
     const syandanaExpected = buildSyandanaMarketRoutes(routes.filter(r => !syandanaIds.has(r.rewardItemId)), syandanaCatalog,
         syandanaExports, syandanaResearch).sort((a,b) => a.id.localeCompare(b.id));
     if (researchFingerprint(syandanaRoutes) !== researchFingerprint(syandanaExpected)) throw new Error("Stale Syandana Market routes.");
+    const solsticeMarket = JSON.parse(await readFile("scripts/data/acquisition-overhaul/solstice-market-research.v1.json", "utf8")) as ExpandedSyandanaResearch;
+    const solsticeIds = new Set(solsticeMarket.entries.map(e => e.itemId));
+    const solsticeCatalog = Object.fromEntries(solsticeMarket.entries.map(e => [e.itemId, { displayName: e.name }]));
+    const solsticeExpected = buildExpandedSyandanaRoutes(routes.filter(r => !solsticeIds.has(r.rewardItemId)), solsticeCatalog,
+        syandanaExports, solsticeMarket, { count: 2, prefix: "route:solstice-market/", allowExcluded: true }).sort((a,b) => a.id.localeCompare(b.id));
+    const solsticeActual = routes.filter(r => r.id.startsWith("route:solstice-market/")).sort((a,b) => a.id.localeCompare(b.id));
+    if (researchFingerprint(solsticeExpected) !== researchFingerprint(solsticeActual)) throw new Error("Stale Solstice Market offers.");
     const deadMarket = JSON.parse(await readFile("scripts/data/acquisition-overhaul/day-of-dead-market-research.v1.json", "utf8")) as ExpandedSyandanaResearch;
     const deadIds = new Set(deadMarket.entries.map(e => e.itemId));
     const deadCatalog = Object.fromEntries(deadMarket.entries.map(e => [e.itemId, { displayName: e.name }]));
@@ -1064,6 +1072,18 @@ if (candidate) {
         syandanaExports, suparnaResearch, { count: 1, prefix: "route:syandana-suparna/" }).sort((a,b) => a.id.localeCompare(b.id));
     const suparnaActual = routes.filter(r => r.id.startsWith("route:syandana-suparna/")).sort((a,b) => a.id.localeCompare(b.id));
     if (researchFingerprint(suparnaExpected) !== researchFingerprint(suparnaActual)) throw new Error("Stale Suparna routes.");
+    const solsticeRewards = JSON.parse(await readFile("scripts/data/acquisition-overhaul/solstice-reward-research.v1.json", "utf8")) as SolsticeRewards;
+    const solsticeRewardIds = new Set(solsticeRewards.entries.map(e => e.itemId));
+    const solsticeRewardCatalog = Object.fromEntries(solsticeRewards.entries.map(e => [e.itemId, { displayName: e.name }]));
+    const solsticeRewardExpected = buildSolsticeRewards(routes.filter(r => !solsticeRewardIds.has(r.rewardItemId)), solsticeRewardCatalog,
+        solsticeRewards).sort((a,b) => a.id.localeCompare(b.id));
+    const solsticeRewardActual = routes.filter(r => r.id.startsWith("route:solstice-reward/")).sort((a,b) => a.id.localeCompare(b.id));
+    if (researchFingerprint(solsticeRewardExpected) !== researchFingerprint(solsticeRewardActual)) throw new Error("Stale Solstice rewards.");
+    for (const expected of buildSolsticeRewardReviews(routes)) {
+        const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
+        if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)
+            throw new Error("Stale Solstice reward review: " + expected.key);
+    }
     const seasonalVendors = JSON.parse(await readFile("scripts/data/acquisition-overhaul/seasonal-vendor-cosmetics.v1.json", "utf8")) as SeasonalVendorCosmetics;
     const vendorIds = new Set(seasonalVendors.entries.map(e => e.itemId));
     const vendorCatalog = Object.fromEntries(seasonalVendors.entries.map(e => [e.itemId, { displayName: e.name }]));
@@ -1283,7 +1303,7 @@ for (const review of reviews.reviews) {
     }
     if (!review.fingerprint) continue;
     const facts = review.scope === "recipe" ? recipesById.get(review.sourceId)
-        : ["railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana", "expanded-syandana-market", "prime-syandana", "seasonal-vendor-cosmetic"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
+        : ["railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana", "expanded-syandana-market", "prime-syandana", "seasonal-vendor-cosmetic", "solstice-reward"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
             .sort((a,b) => (a as { id: string }).id.localeCompare((b as { id: string }).id)) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);

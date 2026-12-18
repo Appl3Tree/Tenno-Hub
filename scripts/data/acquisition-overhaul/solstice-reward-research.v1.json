@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "tennobaumRevision": 2828628,
+  "starDaysRevision": 2827181,
+  "officialBroca": "https://www.warframe.com/en/news/tennobaum-2025-ozeti",
+  "medicalDebtBond": "items:/Lotus/Types/Items/Solaris/DebtTokenC",
+  "currentBondCost": 4,
+  "conflict": "The item page and previous Star Days dates list 5 bonds; the current Star Days Affections table lists 4.",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnLargeCapeWSolstice",
+      "name": "Broca Solstice Syandana",
+      "revision": 2768840,
+      "source": "tennobaum",
+      "window": "Tennobaum 2025 inbox, claim deadline February 6, 2026",
+      "kind": "broca"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeU17TnoCapeScarf",
+      "name": "Izvara Solstice Syandana",
+      "revision": 2775130,
+      "source": "tennobaum",
+      "window": "Tennobaum 2017 community goal",
+      "kind": "historical"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeGrnBannerScarf",
+      "name": "Solstice Vanquished Banner",
+      "revision": 2775131,
+      "source": "tennobaum",
+      "window": "Tennobaum 2016 community goal",
+      "kind": "historical"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeCenturionCape",
+      "name": "Solstice Centuria Syandana",
+      "revision": 2768831,
+      "source": "gift",
+      "window": "Holiday Gift from the Lotus alert, December 20, 2019",
+      "kind": "historical"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeGrnHoodedCape",
+      "name": "Kuva Solstice Cloak",
+      "revision": 2768836,
+      "source": "tennobaum",
+      "window": "Tennobaum 2020 community goal",
+      "kind": "historical"
+    }
+  ]
+}

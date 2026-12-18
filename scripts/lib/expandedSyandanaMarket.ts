@@ -47,7 +47,7 @@ export function buildExpandedSyandanaRoutes(existing: readonly AcquisitionRoute[
 
 export function buildExpandedSyandanaReviews(routes: readonly AcquisitionRoute[]) {
     const groups = new Map<string, AcquisitionRoute[]>();
-    for (const r of routes.filter(r => r.id.startsWith("route:syandana-expanded/") || r.id.startsWith("route:syandana-suparna/") || r.id.startsWith("route:day-of-dead-market/"))) {
+    for (const r of routes.filter(r => r.id.startsWith("route:syandana-expanded/") || r.id.startsWith("route:syandana-suparna/") || r.id.startsWith("route:day-of-dead-market/") || r.id.startsWith("route:solstice-market/"))) {
         const key = r.rewardItemId + "|" + r.sourceId;
         groups.set(key, [...(groups.get(key) ?? []), r]);
     }
