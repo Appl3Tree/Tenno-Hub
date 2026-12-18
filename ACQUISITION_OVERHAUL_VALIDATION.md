@@ -28,6 +28,10 @@ Five source families now preserve their distinct published source rolls and arch
 
 Six component and weapon blueprints now have verified source reviews and exact route fingerprints. The permanent Ordis exchange is recognized by the shared availability classifier. The mission and exchange methods pass focused classification tests and the full candidate audit. Search, availability, obtainability, production build, scoped lint and progress checks passed. The main Jade blueprint quest reward remains open.
 
+## Jade Shadows first-completion reward
+
+The main Jade blueprint now records its guaranteed first-completion quest reward, The New War prerequisite and repeatable Ordis alternative. Completed quests no longer present the first-completion reward as claimable. The exact blueprint is certified after both routes were reviewed. Eleven focused tests passed across two files. Deterministic generation, candidate and search audits, availability and obtainability audits, production build, scoped lint and progress checks passed.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.

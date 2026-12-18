@@ -5,24 +5,24 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 36,
+    "certifiedAcquisition": 37,
     "verifiedNonItem": 919,
-    "fullyVerifiedIncludingNonItems": 955,
-    "remainingUnverified": 23600,
+    "fullyVerifiedIncludingNonItems": 956,
+    "remainingUnverified": 23599,
     "statuses": {
-      "pending": 19027,
+      "pending": 19026,
       "in progress": 4570,
-      "verified": 955,
+      "verified": 956,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 14094,
-    "unprovenStructuralPath": 22133,
-    "unknownAcquisitionDisposition": 23600,
+    "unprovenStructuralPath": 22132,
+    "unknownAcquisitionDisposition": 23599,
     "noRecordedMethodExcludingNonItems": 13175,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52020,
+    "routes": 52021,
     "recipes": 1890,
     "unknownChanceRoutes": 3720,
     "explicitlyUnpublishedChanceRoutes": 15,
@@ -34,7 +34,7 @@
     "unrecordedQuantityRoutes": 13290
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13444,
+    "addedRouteIds": 13445,
     "removedRouteIds": 8012,
     "changedExistingRouteIds": 30273,
     "peritaSupersededProjections": 40,
@@ -44,6 +44,7 @@
     "hydrolystFurySupersededProjections": 1,
     "bailiffFlowProbabilityCorrections": 1,
     "vayHekProbabilityCorrections": 2,
+    "jadeQuestRewards": 1,
     "jadeWeaponExchanges": 3,
     "jadeExchangeRoutes": 4
   },
@@ -51,13 +52,13 @@
     "itemQueue": 24555,
     "itemStatuses": {
       "in progress": 4570,
-      "verified": 955,
+      "verified": 956,
       "blocked": 3,
-      "pending": 19027
+      "pending": 19026
     },
-    "itemCompletionPercent": 3.889,
-    "scopedFieldReviews": 11017,
-    "reviewedRoutes": 13870,
+    "itemCompletionPercent": 3.893,
+    "scopedFieldReviews": 11019,
+    "reviewedRoutes": 13872,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,

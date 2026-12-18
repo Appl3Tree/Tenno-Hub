@@ -4,7 +4,7 @@ import { auditSyzygyTables, type SyzygyProjection } from "./lib/syzygyModTables"
 import { auditHydrolystFury, buildHydrolystFuryReviews, type FuryCrosswalk } from "./lib/hydrolystFury";
 import { auditBailiffFlow, buildBailiffFlowReviews } from "./lib/bailiffFlow";
 import { auditVayHekMods, buildVayHekModReviews } from "./lib/vayHekModDrops";
-import { auditJadeAscension, auditJadeWeapons, type JadeProjection } from "./lib/jadeAscension";
+import { auditJadeAscension, auditJadeQuest, auditJadeWeapons, type JadeProjection } from "./lib/jadeAscension";
 import { auditPeritaProjections, PERITA_OFFICIAL_SHA256, type PeritaProjection } from "./lib/peritaProjections";
 import { auditRaptorRegionalResources } from "./lib/raptorRegionalResources";
 import { auditQuestBossRegionalResources } from "./lib/questBossRegionalResources";
@@ -128,6 +128,7 @@ if (candidate) {
     if (jade.officialSha256 !== peritaOfficial.sha256) throw new Error("Stale Jade official snapshot");
     auditJadeAscension(jade.entries, routes, peritaOfficial.rows);
     auditJadeWeapons(routes, peritaOfficial.rows);
+    auditJadeQuest(routes);
     auditVayHekMods(routes, peritaOfficial.rows);
     auditBailiffFlow(routes, peritaOfficial.rows);
     const fury = JSON.parse((await readFile("scripts/data/acquisition-overhaul/hydrolyst-fury-crosswalk.v1.auto.json")).toString("utf8")) as FuryCrosswalk & { officialSha256: string };

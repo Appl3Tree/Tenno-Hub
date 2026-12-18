@@ -756,6 +756,27 @@
         }
       ],
       "fingerprint": "0e62aa215e9d811d0fe6421fe2f547b0e95b883523b4bf195dc8918cb92013c2"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirBlueprint|data:quest/jade-shadows",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirBlueprint|data:vendor/earth/ordis/vestigial-motes"
+      ],
+      "scope": "All current in-game methods for the Jade Blueprint",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Quest and permanent exchange",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://progametalk.com/warframe/how-to-get-jade/",
+          "scope": "Exchange price",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "9c1151f4c2b1c8ea858a810a3f0e794e4ddd2ff090a491a0169c6edfe8fcadaf"
     }
   ]
 }

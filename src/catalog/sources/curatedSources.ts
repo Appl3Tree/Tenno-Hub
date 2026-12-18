@@ -264,6 +264,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/tau/catulast/arcanes", label: "Buy Arcanes from Catulast (World-Seeder Oasis)", type: "vendor", prereqIds: ["quest_tau"] },
     { id: "data:vendor/tau/vyathan", label: "Buy from Vyathan (Manifold 90-BF)", type: "vendor", prereqIds: ["quest_tau"] },
     { id: "data:vendor/tau/takkatamma", label: "Buy from Takkatamma (Lastbloom Lounge)", type: "vendor", prereqIds: ["quest_tau"] },
+    { id: "data:quest/jade-shadows", label: "Complete the Jade Shadows quest", type: "other", prereqIds: ["quest_the_new_war"] },
     { id: "data:quest/jade-shadows-constellations", label: "Earn from completing Jade Shadows: Constellations", type: "other", prereqIds: ["quest_jade_shadows_constellations"] },
     { id: "data:activity/kuva-siphon", label: "Harvest Kuva Siphons", type: "other", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
     { id: "data:activity/kuva-flood", label: "Harvest Kuva Floods", type: "other", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },

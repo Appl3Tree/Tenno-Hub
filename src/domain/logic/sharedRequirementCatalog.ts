@@ -14,7 +14,7 @@ import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
 import { FULL_CATALOG, type CatalogId } from "../catalog/loadFullCatalog";
 import { PRODUCTION_CRAFTING_RECIPES } from "../items/productionFarmingRecipes";
 import { isInternalFarmingRecord, isInherentFarmingRecord, isMissionLaunchDescriptor } from "../items/internalFarmingRecord";
-import { evaluateFarmingRouteAccess } from "./sourcePrerequisiteAccess";
+import { evaluateFarmingRouteAccess, isClaimedOneTimeQuestReward } from "./sourcePrerequisiteAccess";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
 import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
 import type { VaultTrader } from "../../lib/worldStateCache";
@@ -146,7 +146,8 @@ function sourceOptionsForCatalogId(
                 state = segment === false ? "progression-locked" : segment === true ? "available" : "unknown";
                 if (segment === false) missingPrereqs.push(PR.JUNCTION_EARTH_MARS);
             }
-            if ((availability === "retired" && !(relic && ownedRelic)) || availability === "currently-inaccessible") state = "unavailable";
+            if (isClaimedOneTimeQuestReward(sourceId, completedPrereqs)) state = "unavailable";
+            else if ((availability === "retired" && !(relic && ownedRelic)) || availability === "currently-inaccessible") state = "unavailable";
             else if (availability === "vaulted") {
                 if (ownedRelic === false) state = "unavailable";
                 else if (ownedRelic === undefined) state = "unknown";

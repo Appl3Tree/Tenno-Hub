@@ -89288,6 +89288,73 @@
         }
       ],
       "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirBlueprint|data:quest/jade-shadows",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirBlueprint",
+      "sourceId": "data:quest/jade-shadows",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2633f1589ace798857ae3daef5a76e081bbcb5ee9f8e875a8095e84e6eb5f187",
+      "disposition": "First completion of Jade Shadows",
+      "fields": {
+        "identity": "Jade Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "Guaranteed",
+        "cost": "None",
+        "availability": "First quest completion only",
+        "prerequisites": "The New War"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Quest reward and Ordis exchange",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://forums.warframe.com/topic/1403271-jade-shadows-hotfix-3604/page/2/",
+          "scope": "Quest replay support",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Quest",
+          "scope": "Primary rewards are not repeated on replay",
+          "version": "Indexed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when quest rewards or Ordis offerings change."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirBlueprint|data:vendor/earth/ordis/vestigial-motes",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirBlueprint",
+      "sourceId": "data:vendor/earth/ordis/vestigial-motes",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7e5cb755247273f6d112f4177e2b6b53ff7f93e5a3608d421a16c532b84a086a",
+      "disposition": "Permanent Ordis exchange",
+      "fields": {
+        "identity": "Jade Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "Guaranteed",
+        "cost": "450 Vestigial Motes",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Quest reward and Ordis exchange",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://progametalk.com/warframe/how-to-get-jade/",
+          "scope": "Exact exchange cost",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when quest rewards or Ordis offerings change."
     }
   ]
 }

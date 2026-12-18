@@ -74,6 +74,7 @@ const report = {
         hydrolystFurySupersededProjections: JSON.parse(readFileSync(dir + "hydrolyst-fury-crosswalk.v1.auto.json", "utf8")).original ? 1 : 0,
         bailiffFlowProbabilityCorrections: routes.filter(r => r.sourceId === "data:enemymod/bailiff" && r.evidence.some(e => e.field === "Bailiff Flow mod slot and source roll")).length,
         vayHekProbabilityCorrections: routes.filter(r => r.sourceId === "data:enemymod/councilor-vay-hek" && r.evidence.some(e => e.field === "Councilor Vay Hek mod slot and source roll")).length,
+        jadeQuestRewards: routes.filter(r => r.sourceId === "data:quest/jade-shadows" && r.rewardItemId.endsWith("/ChoirBlueprint")).length,
         jadeWeaponExchanges: routes.filter(r => r.sourceId === "data:vendor/earth/ordis/vestigial-motes" && r.costs.some(c => c.amount === 300)).length,
         jadeExchangeRoutes: routes.filter(r => r.sourceId === "data:vendor/earth/ordis/vestigial-motes" && r.costs.some(c => c.amount !== 300)).length },
     research: { itemQueue: queue.length, itemStatuses: histogram(queue.map(x => x.status)),

@@ -3,7 +3,7 @@ import { reconcileSyzygyTables } from "../lib/syzygyModTables";
 import { reconcileHydrolystFury } from "../lib/hydrolystFury";
 import { reconcileBailiffFlow } from "../lib/bailiffFlow";
 import { reconcileVayHekMods } from "../lib/vayHekModDrops";
-import { buildJadeExchangeRoutes, buildJadeWeaponExchanges, reconcileJadeAscension, reconcileJadeWeapons } from "../lib/jadeAscension";
+import { buildJadeQuestRoute, buildJadeExchangeRoutes, buildJadeWeaponExchanges, reconcileJadeAscension, reconcileJadeWeapons } from "../lib/jadeAscension";
 import { PERITA_OFFICIAL_SHA256, reconcilePeritaProjections } from "../lib/peritaProjections";
 import { buildRaptorRegionalResources, reconcileRaptorSensorSources } from "../lib/raptorRegionalResources";
 import { buildQuestBossRegionalResources } from "../lib/questBossRegionalResources";
@@ -565,6 +565,7 @@ async function main(): Promise<void> {
         ...buildEntratiTokenExchangeRoutes(effectiveCatalog.recordsById),
         ...buildSpecialWarframeRoutes(effectiveCatalog.recordsById),
         ...buildJadeExchangeRoutes(effectiveCatalog.recordsById),
+        buildJadeQuestRoute(effectiveCatalog.recordsById),
         ...buildJadeWeaponExchanges(effectiveCatalog.recordsById),
         ...buildConstellationTalentRoutes(effectiveCatalog.recordsById),
         ...buildHighImpactResourceRoutes(effectiveCatalog.recordsById),

@@ -99,3 +99,8 @@ export function evaluateFarmingRouteAccess(
     }
     return { state: "unknown", missing: [] };
 }
+
+/** First-completion rewards cannot be earned again by replaying the quest. */
+export function isClaimedOneTimeQuestReward(sourceId: string, completed: Record<string, boolean>): boolean {
+    return sourceId === "data:quest/jade-shadows" && completed.quest_jade_shadows === true;
+}

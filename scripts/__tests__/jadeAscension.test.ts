@@ -1,8 +1,9 @@
+import { isClaimedOneTimeQuestReward } from "../../src/domain/logic/sourcePrerequisiteAccess";
 import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { auditJadeAscension, auditJadeWeapons, reconcileJadeAscension, reconcileJadeWeapons, type JadeProjection } from "../lib/jadeAscension";
+import { auditJadeAscension, auditJadeQuest, auditJadeWeapons, reconcileJadeAscension, reconcileJadeWeapons, type JadeProjection } from "../lib/jadeAscension";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 
 const gzip = (path: string) => JSON.parse(gunzipSync(readFileSync(path)).toString("utf8"));
@@ -53,5 +54,16 @@ describe("Jade blueprint availability", () => {
             expect(methods).toHaveLength(2);
             expect(methods.map(classifyRouteAvailability)).toEqual(["permanent", "permanent"]);
         }
+    });
+});
+
+describe("Jade first-completion reward", () => {
+    it("keeps the quest reward separate from the repeatable exchange", () => {
+        expect(() => auditJadeQuest(routes)).not.toThrow();
+        const quest = routes.find(r => r.sourceId === "data:quest/jade-shadows")!;
+        expect(classifyRouteAvailability(quest)).toBe("permanent");
+        expect(isClaimedOneTimeQuestReward(quest.sourceId, {})).toBe(false);
+        expect(isClaimedOneTimeQuestReward(quest.sourceId, { quest_jade_shadows: true })).toBe(true);
+        expect(isClaimedOneTimeQuestReward("data:vendor/earth/ordis/vestigial-motes", { quest_jade_shadows: true })).toBe(false);
     });
 });

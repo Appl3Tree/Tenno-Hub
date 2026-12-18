@@ -161,3 +161,26 @@ export function auditJadeWeapons(routes: readonly AcquisitionRoute[], rows: read
             || !mission[0]!.prerequisites.some(p => p.id === gate.id)) throw new Error("Invalid Jade weapon acquisition: " + name);
     }
 }
+
+export function buildJadeQuestRoute(catalog: Readonly<Record<string, unknown>>): AcquisitionRoute {
+    const itemId = root + "Blueprint";
+    if (!catalog[itemId]) throw new Error("Missing Jade blueprint identity");
+    const questEvidence: SourceEvidence = { source: "official", dataset: "Warframe Update 36: Jade Shadows",
+        sourceUrl: "https://www.warframe.com/en/patch-notes/pc/36-0-0", field: "Jade Shadows first completion reward and access", confidence: "verified" };
+    return AcquisitionRouteSchema.parse({ id: "route:jade-quest/" + createHash("sha256").update(itemId).digest("hex").slice(0, 24),
+        rewardItemId: itemId, rewardAlias: { value: "Jade Blueprint", scope: "exact-source", sourceDataset: questEvidence.dataset,
+            rationale: "The Jade Shadows quest awards the main Jade blueprint on first completion.", evidence: questEvidence },
+        sourceId: "data:quest/jade-shadows", sourceKind: "quest", context: { locationLabel: "Jade Shadows", variant: "First completion only" },
+        quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
+        inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [], prerequisitesDisposition: "known",
+        prerequisites: [{ kind: "quest", id: PR.NEW_WAR }], availability: "available",
+        evidence: [questEvidence, { source: "warframe-wiki", dataset: "Warframe Wiki: Quest", sourceUrl: "https://wiki.warframe.com/w/Quest",
+            field: "Quest primary rewards are not repeated on replay", confidence: "verified" }] });
+}
+export function auditJadeQuest(routes: readonly AcquisitionRoute[]) {
+    const found = routes.filter(r => r.rewardItemId === root + "Blueprint" && r.sourceId === "data:quest/jade-shadows");
+    const r = found[0];
+    if (found.length !== 1 || !r || r.sourceKind !== "quest" || r.chance.kind !== "known" || r.chance.value !== 1
+        || r.quantityMin !== 1 || r.context.variant !== "First completion only" || !r.prerequisites.some(p => p.id === PR.NEW_WAR))
+        throw new Error("Invalid Jade Shadows quest reward");
+}

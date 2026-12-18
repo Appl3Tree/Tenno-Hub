@@ -358,6 +358,8 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && ((route.sourceId === "data:vendor/fortuna/smokefinger" && e.dataset === "Warframe Wiki: Smokefinger")
             || (route.sourceId === "data:vendor/deimos/otak" && e.dataset === "Warframe Wiki: Otak")
             || (route.sourceId === "data:vendor/syndicate/the-holdfasts" && e.dataset === "Warframe Wiki: Cavalero")))) return "permanent";
+    if (route.sourceKind === "quest" && route.sourceId === "data:quest/jade-shadows" && route.availability === "available"
+        && route.evidence.some(e => e.source === "official" && e.field === "Jade Shadows first completion reward and access")) return "permanent";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/earth/ordis/vestigial-motes"
         && route.availability === "available" && route.evidence.some(e => e.source === "official"
             && e.dataset === "Warframe Update 36: Jade Shadows" && e.confidence === "verified")
