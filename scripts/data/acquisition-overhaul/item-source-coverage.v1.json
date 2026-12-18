@@ -540,7 +540,7 @@
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
       "status": "in progress",
-      "routeFingerprint": "19e0c6e82d305a38ec854360b2a632d09c92788638640b19be3b33d4960492b0",
+      "routeFingerprint": "7d35bb8f936f9dc982d268ddde2db087142ef7211693b5b4f49bf445cd0a51d7",
       "sources": [
         {
           "sourceId": "data:bounty/solaris/level-10-30-orb-vallis-bounty",
@@ -867,6 +867,10 @@
           "reviewKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/isolator-bursa"
         },
         {
+          "sourceId": "data:resourcebyavatar/jordas-golem",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/jordas-golem"
+        },
+        {
           "sourceId": "data:resourcebyavatar/lancer",
           "reviewKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/lancer"
         },
@@ -881,6 +885,10 @@
         {
           "sourceId": "data:resourcebyavatar/moa",
           "reviewKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/moa"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/mutalist-alad-v",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/mutalist-alad-v"
         },
         {
           "sourceId": "data:resourcebyavatar/mutalist-osprey",
@@ -979,7 +987,7 @@
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
       "status": "in progress",
-      "routeFingerprint": "514ff4a838577bd5b46ebb0259d04c9f7125df7c71e74b151ba922f3853fd6a8",
+      "routeFingerprint": "13d6659d0c37493e8fcaded25715a53a11ed0857c184ed282e82c5ae833f3174",
       "sources": [
         {
           "sourceId": "data:conclave",
@@ -1338,6 +1346,10 @@
           "reviewKey": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/alad-v"
         },
         {
+          "sourceId": "data:resourcebyavatar/ambulas",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/ambulas"
+        },
+        {
           "sourceId": "data:resourcebyavatar/ballista",
           "reviewKey": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/ballista"
         },
@@ -1602,7 +1614,7 @@
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
       "status": "in progress",
-      "routeFingerprint": "83ede5e02610c32f9a0d534dc9a95a5712f7a83d53c04f0c9f41de0b34f8ff15",
+      "routeFingerprint": "f31ce731dca4c1c59a0e70e7fba30482e540e6a50f9dd321c021edc545a532ea",
       "sources": [
         {
           "sourceId": "data:conclave",
@@ -1887,6 +1899,10 @@
         {
           "sourceId": "data:resourcebyavatar/corrupted-nullifier",
           "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/corrupted-nullifier"
+        },
+        {
+          "sourceId": "data:resourcebyavatar/councilor-vay-hek",
+          "reviewKey": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/councilor-vay-hek"
         },
         {
           "sourceId": "data:resourcebyavatar/crewman",

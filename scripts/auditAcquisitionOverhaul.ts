@@ -1,3 +1,5 @@
+import { auditQuestBossRegionalResources } from "./lib/questBossRegionalResources";
+import { auditAmbulasRegionalResources } from "./lib/ambulasRegionalResources";
 import { auditIsolationVaultRelicSummaries, type VaultRelicSummary } from "./lib/isolationVaultRelicSummaries";
 import { buildConclaveVariantSlotCrosswalk } from "./lib/conclaveResourceRewards";
 import { buildWeeklyTrackBoosters, buildWeeklyTrackBoosterReviews } from "./lib/weeklyTrackBoosters";
@@ -294,6 +296,8 @@ if (candidate) {
         || researchFingerprint(cipherFacts(actualCipherResearch[0])) !== researchFingerprint(cipherFacts(cipherResearch)))
         throw new Error("Invalid 100x Cipher blueprint research route.");
     auditRegionalBossResourceRoutes(routes, official.rows, FULL_CATALOG.recordsById);
+    auditAmbulasRegionalResources(routes, official.rows, FULL_CATALOG.recordsById);
+    auditQuestBossRegionalResources(routes, official.rows, FULL_CATALOG.recordsById);
     auditRegionalEnemyResourceRoutes(routes, official.rows, FULL_CATALOG.recordsById, SOURCE_INDEX_BASE, official.sha256);
     auditResearchDante(routes, official.rows, official.sha256);
     const bossCellCrosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/official-boss-cell-crosswalk.v1.auto.json", "utf8")) as {
@@ -1199,6 +1203,27 @@ if (candidate) {
         schemaVersion: number; items: Array<{ itemId: string; status: string; routeFingerprint: string;
             sources: Array<{ sourceId: string; reviewKey: string }>; findings: Array<{ url: string }>; openQuestions: string[]; nextAction: string }>;
     };
+    const questRegionalMigration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/quest-regional-coverage-migration.v1.json", "utf8")) as {
+        schemaVersion: number; reason: string; migrations: Array<{ itemId: string; from: string; to: string;
+            addedSources: string[]; addedRouteIds: string[]; reviewKeys: string[] }> };
+    const priorCoverageFingerprint = (item: typeof coverage.items[number]) =>
+        questRegionalMigration.migrations.find(m => m.itemId === item.itemId)?.from ?? item.routeFingerprint;
+    if (questRegionalMigration.schemaVersion !== 1 || !questRegionalMigration.reason || questRegionalMigration.migrations.length !== 3)
+        throw new Error("Invalid quest regional coverage migration.");
+    for (const migration of questRegionalMigration.migrations) {
+        const item = coverage.items.find(i => i.itemId === migration.itemId);
+        const facts = routes.filter(r => r.rewardItemId === migration.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        const added = new Set(migration.addedRouteIds);
+        const sources = [...new Set(facts.filter(r => added.has(r.id)).map(r => r.sourceId))].sort();
+        if (!item || item.routeFingerprint !== migration.to || researchFingerprint(facts) !== migration.to
+            || researchFingerprint(facts.filter(r => !added.has(r.id))) !== migration.from || added.size !== migration.addedRouteIds.length
+            || added.size !== facts.filter(r => added.has(r.id) && (r.id.startsWith("route:ambulas-regional-resource/")
+                || r.id.startsWith("route:quest-boss-regional-resource/"))).length
+            || JSON.stringify(sources) !== JSON.stringify(migration.addedSources)
+            || migration.reviewKeys.length !== sources.length || sources.some((source, index) =>
+                !item.sources.some(s => s.sourceId === source && s.reviewKey === migration.reviewKeys[index])))
+            throw new Error("Stale quest regional coverage migration: " + migration.itemId);
+    }
     if (coverage.schemaVersion !== 1 || new Set(coverage.items.map(item => item.itemId)).size !== coverage.items.length)
         throw new Error("Invalid item source coverage");
     for (const item of coverage.items) {
@@ -1219,8 +1244,9 @@ if (candidate) {
     for (const entry of hallowedCoverage.migrations) {
         const current = routes.filter(r => r.rewardItemId === entry.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
         const covered = coverage.items.find(item => item.itemId === entry.itemId);
-        if (!covered || covered.routeFingerprint !== entry.to || researchFingerprint(entry.priorRoutes) !== entry.from
-            || researchFingerprint(applyHallowedFlameAccess(entry.priorRoutes)) !== entry.to || researchFingerprint(current) !== entry.to)
+        const later = new Set(questRegionalMigration.migrations.find(m => m.itemId === entry.itemId)?.addedRouteIds ?? []);
+        if (!covered || priorCoverageFingerprint(covered) !== entry.to || researchFingerprint(entry.priorRoutes) !== entry.from
+            || researchFingerprint(applyHallowedFlameAccess(entry.priorRoutes)) !== entry.to || researchFingerprint(current.filter(r => !later.has(r.id))) !== entry.to)
             throw new Error("Stale Hallowed Flame coverage migration: " + entry.itemId);
     }
     const tusk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/regional-tusk-review-migration.v1.json", "utf8")) as {
@@ -1231,7 +1257,8 @@ if (candidate) {
         addedSources: string[]; addedRouteIds: string[]; reviewKeys: string[]; listSha256: string; poolSha256: string; reason: string };
     const frontierItem = coverage.items.find(item => item.itemId === frontier.itemId);
     const frontierIds = new Set(frontier.addedRouteIds);
-    const frontierFacts = routes.filter(r => r.rewardItemId === frontier.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    const questAdded = new Set(questRegionalMigration.migrations.flatMap(m => m.addedRouteIds));
+    const frontierFacts = routes.filter(r => r.rewardItemId === frontier.itemId && !questAdded.has(r.id)).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     const tuskIds = new Set(tusk.addedRouteIds);
     const priorFrontierFacts = frontierFacts.filter(r => !frontierIds.has(r.id) && !tuskIds.has(r.id));
     const frontierSnapshot = frontierFacts.filter(r => !tuskIds.has(r.id));
@@ -1253,7 +1280,7 @@ if (candidate) {
         throw new Error("Stale Frontier regional review migration");
     const tuskRoutes = routes.filter(r => r.id.startsWith("route:regional-enemy-resource/") && tusk.addedSources.includes(r.sourceId));
     if (tusk.schemaVersion !== 1 || tusk.itemId !== frontier.itemId || !frontierItem
-        || frontierItem.routeFingerprint !== tusk.currentFingerprint || researchFingerprint(frontierSnapshot) !== tusk.previousFingerprint
+        || priorCoverageFingerprint(frontierItem) !== tusk.currentFingerprint || researchFingerprint(frontierSnapshot) !== tusk.previousFingerprint
         || researchFingerprint(frontierFacts) !== tusk.currentFingerprint || !tusk.reason
         || tusk.addedSources.length !== 13 || new Set(tusk.addedSources).size !== 13
         || tusk.addedSources.some(id => !frontierItem.sources.some(s => s.sourceId === id))
@@ -1308,7 +1335,7 @@ if (candidate) {
             || m.priorReview.key !== m.key || m.priorReview.fingerprint !== m.from || currentReviewFingerprints.get(m.key) !== m.to)
         || contexts.created.some(key => !currentReviewFingerprints.has(key) || reviewScopes.get(key) !== "regional-enemy-resource"))
         throw new Error("Stale regional context review migration");
-    if (regional.schemaVersion !== 1 || !item || item.routeFingerprint !== previousFingerprint
+    if (regional.schemaVersion !== 1 || !item || priorCoverageFingerprint(item) !== previousFingerprint
         || !validHash(regional.previousFingerprint) || regional.previousFingerprint === regional.currentFingerprint
         || regional.addedSources.length !== 12 || new Set(regional.addedSources).size !== 12
         || regional.addedSources.some(id => !item.sources.some(s => s.sourceId === id))

@@ -233,3 +233,7 @@ The fixed-offer table also covers Captura scenes and Seriglass Shard. Exact toke
 ## Isolation Vault summary reconciliation
 
 Category-file names are provenance and do not identify separate bounty rolls. `reconcileBountySummaries` accepts the published Isolation Vault Final Stage without assigning a numeric stage. `isolationVaultRelicSummaries` checks complete source tables, exact relic definitions and published stage targets before archiving unverified location projections. Protected items and independently supported routes remain intact. The crosswalk preserves original evidence and table fingerprints.
+
+## Quest boss regional routes
+
+Dedicated builders validate the official outer roll, exact regional pool and encounter access. The audit rechecks every generated route. Coverage migrations preserve the prior item fingerprints and identify the exact additions.

@@ -366,3 +366,9 @@ The official economy announcement lists resource tiers. Update 24.6 documents Tu
 The complete official Isolation and Arcana Vault tables contain 501 rows across 45 source, rotation and stage distributions. Each sums to 100% within published rounding. The pinned and current official snapshots agree on these rows. Category exports repeated 118 final-stage opportunities, including ten pairs differing only by category file. The bounty crosswalk preserves all superseded IDs and fingerprints.
 
 A further 60 relic-location summaries were checked against exact catalog definitions and the published tables. Twenty-four have exact published stage targets. Thirty-six are absent from the corresponding complete source tables. Their original records and evidence remain in `isolation-vault-relic-crosswalk.v1.auto.json.gz`. No global relic availability disposition follows from this source-specific finding. Digital Extremes described the shared tier rotations in [Update 29.6.5](https://www.warframe.com/fr/patch-notes/switch/29-6-5).
+
+## Quest boss regional resources
+
+Seventeen resource opportunities were added for deployed Ambulas and three quest bosses. The official tables supply the outer roll and regional slot. The pinned regional tables supply selection and quantity. The existing verified Cell routes supply encounter gates. Ambulas drops are scoped to Pluto Corpus Outpost deployments and exclude Hades. Digital Extremes documents the deployment location in [How to Earn Trinity](https://www.warframe.com/en/news/como-obtener-a-trinity-en-warframe).
+
+Five source rows remain in progress. Three previously reviewed item fingerprints were migrated with exact added-route lists. Mutalist Alad V access requires a key, whose cost remains unverified. The prior source detail records the host consumption condition.

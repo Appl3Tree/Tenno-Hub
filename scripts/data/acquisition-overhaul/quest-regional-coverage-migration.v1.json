@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "reason": "Documented Pluto Ambulas and quest boss regional resource rolls. Prior coverage is preserved by excluding only the newly added routes.",
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+      "from": "19e0c6e82d305a38ec854360b2a632d09c92788638640b19be3b33d4960492b0",
+      "to": "7d35bb8f936f9dc982d268ddde2db087142ef7211693b5b4f49bf445cd0a51d7",
+      "addedSources": [
+        "data:resourcebyavatar/jordas-golem",
+        "data:resourcebyavatar/mutalist-alad-v"
+      ],
+      "addedRouteIds": [
+        "route:quest-boss-regional-resource/3b1ce01f81d73c67a5418134",
+        "route:quest-boss-regional-resource/ba0286d5c7e014f8b2c726d5"
+      ],
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/jordas-golem",
+        "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/mutalist-alad-v"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+      "from": "514ff4a838577bd5b46ebb0259d04c9f7125df7c71e74b151ba922f3853fd6a8",
+      "to": "13d6659d0c37493e8fcaded25715a53a11ed0857c184ed282e82c5ae833f3174",
+      "addedSources": [
+        "data:resourcebyavatar/ambulas"
+      ],
+      "addedRouteIds": [
+        "route:ambulas-regional-resource/3e99428f6b09feac4949eda9"
+      ],
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/ambulas"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "from": "83ede5e02610c32f9a0d534dc9a95a5712f7a83d53c04f0c9f41de0b34f8ff15",
+      "to": "f31ce731dca4c1c59a0e70e7fba30482e540e6a50f9dd321c021edc545a532ea",
+      "addedSources": [
+        "data:resourcebyavatar/councilor-vay-hek"
+      ],
+      "addedRouteIds": [
+        "route:quest-boss-regional-resource/3db3e78d63058cbf31a474d1"
+      ],
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/councilor-vay-hek"
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { buildQuestBossRegionalResources } from "../lib/questBossRegionalResources";
+import { buildAmbulasRegionalResources } from "../lib/ambulasRegionalResources";
 import { reconcileIsolationVaultRelicSummaries } from "../lib/isolationVaultRelicSummaries";
 import { normalizeResolvedConclaveVariantSlots, buildConclaveVariantSlotCrosswalk } from "../lib/conclaveResourceRewards";
 import { normalizeWeeklyTrackBoosters, buildWeeklyTrackBoosters, buildWeeklyTrackBoosterReviews } from "../lib/weeklyTrackBoosters";
@@ -909,8 +911,9 @@ async function main(): Promise<void> {
     basePublishableRoutes = reconcileProfitTakerPhases124(basePublishableRoutes, officialRows, entry => otherHeistProjections.push(entry));
     const cellViews = reconcileOrokinCellEnemyViews(basePublishableRoutes, officialSnapshot.rows);
     const fixedCells = reconcileFixedOrokinCellSources(cellViews.routes, officialSnapshot.rows);
-    const questCells = reconcileQuestBossCellSources(fixedCells.routes, officialSnapshot.rows);
-    const enemyQuantities = fillOfficialEnemyModQuantities(questCells, officialSnapshot.rows,
+    const questCells = reconcileQuestBossCellSources([...fixedCells.routes, ...buildAmbulasRegionalResources(officialSnapshot.rows, effectiveCatalog.recordsById)], officialSnapshot.rows);
+    const questResources = buildQuestBossRegionalResources(questCells, officialSnapshot.rows, effectiveCatalog.recordsById);
+    const enemyQuantities = fillOfficialEnemyModQuantities([...questCells, ...questResources], officialSnapshot.rows,
         effectiveCatalog.recordsById, officialSnapshot.sha256);
     const reviewedItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/research-reviews.v1.json"), "utf8")) as { reviews: Array<{ itemId: string; routeIds?: string[]; scope?: string }> };
     const coveredItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-source-coverage.v1.json"), "utf8")) as { items: Array<{ itemId: string }> };

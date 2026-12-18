@@ -9,10 +9,10 @@
   "plannerObtainability": {
     "total": 5996,
     "candidateDenominator": 5213,
-    "supported": 3390,
+    "supported": 3382,
     "byStatus": {
-      "alternative": 1595,
-      "craftable": 647,
+      "alternative": 1589,
+      "craftable": 645,
       "currently-inaccessible": 4,
       "direct": 965,
       "event-or-rotation": 183,
@@ -23,22 +23,22 @@
       "unavailable": 23,
       "unknown": 1120,
       "unresolved-recipe": 29,
-      "vaulted-relic-required": 567
+      "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "5ee44a2ce24ed457d9cc62b0d3bd40776c68450aca751043125db84ef9602500",
+  "routeSnapshotSha256": "5f78da6e6dafdb123d0c41b85cb18adc768e36051fca8e150764bd00d566513d",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 51958,
+  "totalRoutes": 51975,
   "recipeCount": 1890,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
       "mission": 13233,
-      "enemy": 8753,
+      "enemy": 8770,
       "relic": 20144,
       "vendor": 2943,
       "other": 573,
@@ -55,29 +55,29 @@
     "chance": {
       "known": 39311,
       "unknown": 3837,
-      "conditional": 8810
+      "conditional": 8827
     },
     "availability": {
-      "available": 29473,
+      "available": 29490,
       "unknown": 22388,
       "retired": 30,
       "temporarily-unavailable": 67
     },
     "cost": {
-      "none": 39900,
-      "unknown": 4429,
+      "none": 39913,
+      "unknown": 4433,
       "known": 7585,
       "partially-known": 44
     },
     "prerequisites": {
-      "partially-known": 23852,
+      "partially-known": 23869,
       "unknown": 22041,
       "known": 6044,
       "none": 21
     },
     "quantity": {
       "unrecorded": 13413,
-      "recorded": 38545
+      "recorded": 38562
     },
     "categories": {
       "Skins": 6879,
@@ -1027,17 +1027,17 @@
   },
   "note": "Candidate duplicates require context review. Existing evidence is indexed, not independently verified. Categories overlap.",
   "research": {
-    "regionalEnemySourcesWithRoutes": 140,
+    "regionalEnemySourcesWithRoutes": 144,
     "regionalEnemySourceCount": 710,
     "sourceWorkStatuses": {
       "blocked": 15,
-      "in progress": 249,
-      "pending": 562,
+      "in progress": 254,
+      "pending": 557,
       "verified": 14
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 30,
-    "fieldReviews": 10819,
+    "fieldReviews": 10836,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,7 +1053,7 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4130,
-    "reviewedRoutes": 13686,
+    "reviewedRoutes": 13703,
     "itemStatuses": {
       "pending": 19058,
       "in progress": 4545,

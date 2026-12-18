@@ -87832,6 +87832,550 @@
         }
       ],
       "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:resourcebyavatar/ambulas",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+      "sourceId": "data:resourcebyavatar/ambulas",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:ambulas-regional-resource/3e99428f6b09feac4949eda9\"]",
+        "quantity": "[[50,150]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.10774652,\"semantics\":\"table-slot\",\"condition\":\"Pluto regional selection after the Ambulas resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.5,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_neptune_pluto\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/como-obtener-a-trinity-en-warframe",
+          "scope": "Deployed Ambulas spawn in Pluto Corpus Outpost missions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "15b19fcc2c40ba4b62dfd74e47ee52f5ea423e4f6ebf47a7e9733363376ad4a1"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/ambulas",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/ambulas",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:ambulas-regional-resource/9d930b6af73aacb9d5d74253\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.36961147999999994,\"semantics\":\"table-slot\",\"condition\":\"Pluto regional selection after the Ambulas resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.5,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_neptune_pluto\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/como-obtener-a-trinity-en-warframe",
+          "scope": "Deployed Ambulas spawn in Pluto Corpus Outpost missions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6667d51b19d08a1a7fbfba95c4bfb498bddacf7e0810fe2723eead5360c2c935"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Plastids|data:resourcebyavatar/ambulas",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+      "sourceId": "data:resourcebyavatar/ambulas",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:ambulas-regional-resource/0d8eec5eefe0900580a0e32c\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.10774652,\"semantics\":\"table-slot\",\"condition\":\"Pluto regional selection after the Ambulas resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.5,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_neptune_pluto\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/como-obtener-a-trinity-en-warframe",
+          "scope": "Deployed Ambulas spawn in Pluto Corpus Outpost missions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ca0413a244bb48b7da5a5b10f4f117e03e92cc3ea86f5a2c18635861e9dc872b"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Morphic|data:resourcebyavatar/ambulas",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+      "sourceId": "data:resourcebyavatar/ambulas",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:ambulas-regional-resource/a2e0f5b7185a54a8f86e0a67\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.019581419999999995,\"semantics\":\"table-slot\",\"condition\":\"Pluto regional selection after the Ambulas resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.5,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_neptune_pluto\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/como-obtener-a-trinity-en-warframe",
+          "scope": "Deployed Ambulas spawn in Pluto Corpus Outpost missions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "516c545021400d9765ab6a798d0e561fd65d57f926ed0a991628fa00649c721b"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/EnergyFragment|data:resourcebyavatar/ambulas",
+      "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
+      "sourceId": "data:resourcebyavatar/ambulas",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:ambulas-regional-resource/cc92c70347a1a8baf17b52ca\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.36961147999999994,\"semantics\":\"table-slot\",\"condition\":\"Pluto regional selection after the Ambulas resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.5,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_neptune_pluto\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/como-obtener-a-trinity-en-warframe",
+          "scope": "Deployed Ambulas spawn in Pluto Corpus Outpost missions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c381481fee7b1557947744f014cb44b24a3a4ad0901d674e7ff69909dd277c9e"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:resourcebyavatar/councilor-vay-hek",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:resourcebyavatar/councilor-vay-hek",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/3db3e78d63058cbf31a474d1\"]",
+        "quantity": "[[50,100]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.36961147999999994,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_vors_prize\"},{\"kind\":\"mastery\",\"id\":\"mastery_rank_5\",\"minimum\":5}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Councilor_Vay_Hek",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2bbc39ecdc229ae6cc825ee8a4db014cf61fee0728f544f87a9d278321a40813"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/councilor-vay-hek",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/councilor-vay-hek",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/78f67b350936bfb848d0eaf2\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.36961147999999994,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_vors_prize\"},{\"kind\":\"mastery\",\"id\":\"mastery_rank_5\",\"minimum\":5}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Councilor_Vay_Hek",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "1375cf9c318352c132bdebaecb9f1a2d113173d52d80366df4ec46375782aefa"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/councilor-vay-hek",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/councilor-vay-hek",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/b742f7a740516288c3b61c99\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.019581419999999995,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_vors_prize\"},{\"kind\":\"mastery\",\"id\":\"mastery_rank_5\",\"minimum\":5}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Councilor_Vay_Hek",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cb69c58fbecf49f7c14467deb98a09d61d34ccd0e49ac23985df7a416b344631"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/ChemFragment|data:resourcebyavatar/councilor-vay-hek",
+      "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+      "sourceId": "data:resourcebyavatar/councilor-vay-hek",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/8b79815fe2dfe187816dec0d\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.21539562,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_vors_prize\"},{\"kind\":\"mastery\",\"id\":\"mastery_rank_5\",\"minimum\":5}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Councilor_Vay_Hek",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6647b52f0584cf6284b83084f8faed5453e5bdd51025cb1346e06f84abc3f217"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/jordas-golem",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+      "sourceId": "data:resourcebyavatar/jordas-golem",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/3b1ce01f81d73c67a5418134\"]",
+        "quantity": "[[150,200]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.7392229599999999,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_the_jordas_precept\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Jordas_Golem",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7bc797364db453f287e3cd7404f51e3582053819ea06a1c740a97d76fcd9725a"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Plastids|data:resourcebyavatar/jordas-golem",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+      "sourceId": "data:resourcebyavatar/jordas-golem",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/634336406a8d5edcbc572f5d\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.21539562,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_the_jordas_precept\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Jordas_Golem",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f1add82d7a405aa177c6be0f8e2e9bcd6976878d477d640eaa4aa89701dfc4c0"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/jordas-golem",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/jordas-golem",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/b9edfde0f64dc5c72c03cd6b\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.009741999999999999,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_the_jordas_precept\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Jordas_Golem",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "75837401984e634676ab60991ab464a37111a41b62688029e3b2d69ec8b45cc0"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/BioFragment|data:resourcebyavatar/jordas-golem",
+      "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
+      "sourceId": "data:resourcebyavatar/jordas-golem",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/7a2c3ea23af4ab6d12e1e1d9\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.009741999999999999,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_the_jordas_precept\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Jordas_Golem",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d3d5e46f86191b6c02dfb4a8b24b4b3766ac857d1d28bdb07d6baf106702df54"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:resourcebyavatar/mutalist-alad-v",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+      "sourceId": "data:resourcebyavatar/mutalist-alad-v",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/ba0286d5c7e014f8b2c726d5\"]",
+        "quantity": "[[150,200]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.7392229599999999,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_patient_zero\"}]]",
+        "costs": "[[\"unknown\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mutalist_Alad_V",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d507b76452e2a5448cb194d8738c79b292b7c47655c3623c6087024918986615"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Plastids|data:resourcebyavatar/mutalist-alad-v",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+      "sourceId": "data:resourcebyavatar/mutalist-alad-v",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/00d767116cdcabbf4a1ff887\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.21539562,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_patient_zero\"}]]",
+        "costs": "[[\"unknown\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mutalist_Alad_V",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5d2fd3498bdd18ac18d561f7a306866d38a225d8a22a42b6693680f15280c445"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Neurode|data:resourcebyavatar/mutalist-alad-v",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+      "sourceId": "data:resourcebyavatar/mutalist-alad-v",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/08cdda9770c43f7a6ec75fdf\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.009741999999999999,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_patient_zero\"}]]",
+        "costs": "[[\"unknown\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mutalist_Alad_V",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9dfa1e3be0f97a4b13d65f0e82887c5344c01c503ae3effbd468558295fbd601"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/BioFragment|data:resourcebyavatar/mutalist-alad-v",
+      "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
+      "sourceId": "data:resourcebyavatar/mutalist-alad-v",
+      "scope": "quest-regional-resource",
+      "status": "in progress",
+      "disposition": "Documented encounter and regional resource roll",
+      "fields": {
+        "routeIds": "[\"route:quest-boss-regional-resource/934a8e19b42cc3da9facd80f\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.009741999999999999,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the boss resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_patient_zero\"}]]",
+        "costs": "[[\"unknown\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Enemy resource table and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Regional selection and quantities"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mutalist_Alad_V",
+          "scope": "Encounter and access conditions"
+        }
+      ],
+      "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "24d37c8710bba2ed4dab7015f02ca0c2e7e9e3bfc4c428c25ec322cbde30ccb2"
     }
   ]
 }

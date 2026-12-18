@@ -737,6 +737,111 @@
         }
       ],
       "nextAction": "Verify the full Veil resource bundle composition and quantities against game or authoritative source evidence. Map actual resource grants without inventing an inventory item or treating components as independent rolls."
+    },
+    {
+      "key": "official-drop-table:eb67b1909d735245c6737e45d50e9fe24fea163ca6111fa1a9dd177274b0f1e9:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Pluto regional resource roll documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Ambulas regional selection and 50 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/como-obtener-a-trinity-en-warframe",
+          "scope": "Deployed Ambulas spawn in Pluto Corpus Outpost missions"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pluto resource selection and quantities"
+        }
+      ],
+      "nextAction": "Verify any additional Ambulas spawn variants. Hades does not award these drops."
+    },
+    {
+      "key": "official-drop-table:71363d6ba5c0c7232829715ccd20d396abb851083661cb763974afca977ef186:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Earth regional resource roll documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Councilor Vay Hek resource selection and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Councilor_Vay_Hek",
+          "scope": "Encounter and access conditions"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Earth regional resource selection and quantities"
+        }
+      ],
+      "nextAction": "Verify remaining encounter-specific requirements and alternative sources."
+    },
+    {
+      "key": "official-drop-table:689ae14d8c74fae55ea9c4a712b0e58b4504d0419c545ce298d4c8ea5d6886d3:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Earth regional resource roll documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Councilor Vay Hek resource selection and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Councilor_Vay_Hek",
+          "scope": "Encounter and access conditions"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Earth regional resource selection and quantities"
+        }
+      ],
+      "nextAction": "Verify remaining encounter-specific requirements and alternative sources."
+    },
+    {
+      "key": "official-drop-table:cf2e2d092dc8c2c1b898f253fec6c6a675b1ecad155bb357807c7760e89c056c:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Eris regional resource roll documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Jordas Golem resource selection and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Jordas_Golem",
+          "scope": "Encounter and access conditions"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Eris regional resource selection and quantities"
+        }
+      ],
+      "nextAction": "Verify remaining encounter-specific requirements and alternative sources."
+    },
+    {
+      "key": "official-drop-table:ddbc2fdb831cf2ea7df043345f16bd3ef92911ccac55da27943a66da4804f7ff:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Eris regional resource roll documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Mutalist Alad V resource selection and outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mutalist_Alad_V",
+          "scope": "Encounter and access conditions"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Eris regional resource selection and quantities"
+        }
+      ],
+      "nextAction": "Verify remaining encounter-specific requirements and alternative sources."
     }
   ]
 }

@@ -429,3 +429,9 @@ All 231 non-optimizer test files passed across 20 shards, with 1,694 tests. The 
 ## Isolation Vault reconciliation validation
 
 Six focused bounty and relic reconciliation tests pass. The candidate audit validates the 118 bounty summary removals and 60 relic projection dispositions against the pinned official rows and exact target routes. The source, snapshot, prerequisite, availability, obtainability, production and recommendation validators pass. The production build and scoped ESLint pass. Full optimizer regression remains in progress and its failed cases require baseline comparison.
+
+## Quest boss regional validation
+
+Four focused tests pass. The candidate audit, source and snapshot validators, prerequisite, availability, obtainability, production and recommendation checks, build and scoped ESLint pass. The historical Hallowed Flame and Ferrite coverage chains are checked against their original route sets before validating the new additions.
+
+The individually compared optimizer cases reproduced the same timeout and assertion on the clean baseline. The complete optimizer run remains in progress, with additional shard timeouts awaiting comparison. No optimizer assertions were changed.
