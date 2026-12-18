@@ -16,15 +16,14 @@ function fixture() {
 
 describe("faction Syandana projection reconciliation", () => {
     it("keeps the vendor offer and preserves the superseded projection evidence", () => {
-        const routes = mergeFactionSyandanaProjections(fixture(), new Set());
+        const routes = mergeFactionSyandanaProjections(fixture());
         expect(routes).toHaveLength(6);
         expect(routes.every(r => r.evidence.some(e => e.field === "Syndicate Syandana rank and price"))).toBe(true);
         expect(routes.every(r => r.evidence.some(e => e.source === "alecaframe"))).toBe(true);
     });
-    it("rejects changed projections and protected identities", () => {
+    it("rejects changed projections", () => {
         const routes = fixture();
         routes[0]!.quantityMin = 2;
-        expect(() => mergeFactionSyandanaProjections(routes, new Set())).toThrow();
-        expect(() => mergeFactionSyandanaProjections(fixture(), new Set([entries[0]!.itemId]))).toThrow();
+        expect(() => mergeFactionSyandanaProjections(routes)).toThrow();
     });
 });

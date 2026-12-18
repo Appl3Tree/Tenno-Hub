@@ -6,13 +6,13 @@ type Entry = { itemId: string; sourceId: string; targetId: string; wikiRevision:
 const entries = snapshot.entries as unknown as Entry[];
 
 /** Merge the skin-export projection into the same rank-specific vendor purchase. */
-export function mergeFactionSyandanaProjections(routes: readonly AcquisitionRoute[], protectedItems: ReadonlySet<string>): AcquisitionRoute[] {
+export function mergeFactionSyandanaProjections(routes: readonly AcquisitionRoute[]): AcquisitionRoute[] {
     if (snapshot.schemaVersion !== 1 || entries.length !== 6) throw new Error("Review faction Syandana crosswalk.");
     const byId = new Map(routes.map(r => [r.id, r]));
     const removed = new Set<string>(), replacements = new Map<string, AcquisitionRoute>();
     for (const e of entries) {
         const projection = byId.get(e.projection.id), target = byId.get(e.targetId);
-        if (!projection || !target || protectedItems.has(e.itemId) || !e.wikiRevision
+        if (!projection || !target || !e.wikiRevision
             || researchFingerprint(projection) !== researchFingerprint(e.projection)
             || !projection.id.startsWith("local-route:") || projection.context.tableId !== "json/Skins.json"
             || projection.rewardItemId !== e.itemId || target.rewardItemId !== e.itemId

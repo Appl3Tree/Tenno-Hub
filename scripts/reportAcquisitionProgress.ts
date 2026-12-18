@@ -97,6 +97,9 @@ const report = {
         unknownAvailabilityRoutes: routes.filter(r => r.availability === "unknown").length,
         unrecordedQuantityRoutes: routes.filter(r => r.quantityMin === null || r.quantityMax === null).length },
     correctionsAgainstBaseline: { addedRouteIds: added, removedRouteIds: removed, changedExistingRouteIds: changed,
+        radiantMissionIdentityCorrections: routes.filter(r => r.sourceKind === "mission" && r.context.refinement === "radiant"
+            && r.context.baseRelicId && r.rewardItemId !== r.context.baseRelicId
+            && r.sourceId.startsWith("data:node/") && r.evidence.some(e => e.source === "official" && e.recordKey === "Missions")).length,
         peritaSupersededProjections: JSON.parse(readFileSync(dir + "perita-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         jadeSupersededProjections: JSON.parse(readFileSync(dir + "jade-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         distinctEnemyModSlots: routes.filter(r => r.evidence.some(e => e.field === "Distinct enemy mod table distribution")).length,

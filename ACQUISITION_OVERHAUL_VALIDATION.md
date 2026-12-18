@@ -639,3 +639,7 @@ Six exact faction Syandanas passed the item certification gate with permanent ve
 ## Standalone Market Syandana checkpoint
 
 Seven identities passed the pinned acquisition and price certification gate. Four focused tests, candidate audit, scoped lint and progress check passed. Full certification and optimizer acceptance remain open.
+
+## Radiant mission identity checkpoint
+
+Seventeen focused tests passed. Candidate audit, access and obtainability audits, scoped lint, TypeScript and progress check passed. Regeneration initially exposed a certified faction guard; the guarded crosswalk now regenerates the certified offer fields. The regenerated route delta contains only the 29 intended mission corrections.

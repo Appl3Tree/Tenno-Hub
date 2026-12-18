@@ -6,13 +6,13 @@ Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition 
 
 The ledger contains 24,555 identities. 1,006 are fully verified, including 85 acquisition dispositions and 921 non-item dispositions. 23,549 remain unverified with unknown acquisition dispositions. 12,965 lack a recorded direct method or recipe. Ledger completion is 4.097%. The source queue is 14 of 840 verified.
 
-The exact-key duplicate detector reports 0 groups. Six additional cross-source faction Syandana projections were removed with their evidence retained. Cross-source semantic clearance remains open. There are 3,398 unknown-chance routes, including 24 explicitly unpublished chances. The strict documented-probability lead count is 1, with 1 conflicting lead.
+The exact-key duplicate detector reports 0 groups. Six faction Syandana projections and 29 incorrect Intact projections of Radiant Elite Sanctuary Onslaught rewards were removed. Cross-source semantic clearance remains open. There are 3,398 unknown-chance routes, including 24 explicitly unpublished chances. One documented probability lead remains conflicting. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
 
-Seven standalone Market Syandanas are certified against pinned Wiki acquisition sections, exact prices and alternative-method checks. Earlier batches cover faction, Solstice, seasonal vendor, Market, Prime and TennoGen offers.
+The official relic join now preserves quality. All 29 Elite Sanctuary Onslaught Radiant rewards retain the correct identity and published chance, with circular inputs removed and quantity set to one. The faction projection and offer enrichment rules also regenerate certified records successfully.
 
-Against the pinned baseline, 14,202 route IDs were added, 8,061 removed, and 30,417 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+Against the pinned baseline, 14,202 route IDs were added, 8,090 removed, and 30,446 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: inspect the one conflicting documented-probability lead against its published roll context and identity. Continue the full item and source queues. The optimizer queue remains unchanged.
+Next task: reconcile the 45 Void Storm Radiant rewards against official rows, remove circular Intact inputs, and establish source access. Then inspect the eight Profit-Taker Radiant rewards. Continue the full item and source queues. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

@@ -32,7 +32,7 @@ describe("production acquisition source families", () => {
         }
     });
     it("inherits complete node access only for standard official missions", () => {
-        const route = { rewardItemId: "items:reward", sourceId: "data:node/test", sourceKind: "mission",
+        const route = { id: "test:node", rewardItemId: "items:reward", sourceId: "data:node/test", sourceKind: "mission",
             context: { nodeId: "data:node/test", gameMode: "Survival", isEvent: false }, prerequisites: [],
             prerequisitesDisposition: "unknown", availability: "unknown",
             evidence: [{ source: "official", recordKey: "Missions" }] } as unknown as AcquisitionRoute;

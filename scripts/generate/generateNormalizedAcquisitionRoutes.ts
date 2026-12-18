@@ -1044,7 +1044,7 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, itemCommit: wfcdSync.sourceCommitSha,
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), itemsSha256: sha256SourceText(sigilItemsBytes.toString("utf8")),
             reviews: buildFactionSigilReviews(factionSigils) }), 9);
-    const mergedFactionSyandanas = mergeFactionSyandanaProjections(factionSigils, protectedItems);
+    const mergedFactionSyandanas = mergeFactionSyandanaProjections(factionSigils);
     const factionCosmetics = reconcileFactionCosmetics(mergedFactionSyandanas, JSON.parse(factionOffersBytes.toString("utf8")),
         JSON.parse(sigilItemsBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/faction-cosmetic-reviews.v1.auto.json.gz"),

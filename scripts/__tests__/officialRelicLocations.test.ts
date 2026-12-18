@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
-import { reconcileOfficialRelicLocations, officialRelicRouteKey, officialRelicRowKey, removeCircularRelicMissionInputs } from "../lib/officialRelicAcquisition";
+import { buildOfficialRelicAcquisitionRoutes, reconcileOfficialRelicLocations, officialRelicRouteKey, officialRelicRowKey, removeCircularRelicMissionInputs } from "../lib/officialRelicAcquisition";
 
 const official = { id: "official", rewardItemId: "items:relic", sourceId: "data:node/test", sourceKind: "mission",
     context: { nodeId: "data:node/test", rotation: "A", gameMode: "Defense", isEvent: false },
@@ -49,4 +51,47 @@ it("removes self-inputs from mission relic rewards without removing other costs"
     });
     const opening = { ...circular, sourceKind: "relic" } as AcquisitionRoute;
     expect(removeCircularRelicMissionInputs([opening])[0]).toBe(opening);
+});
+
+
+it("preserves the published quality and removes circular mission inputs", () => {
+    const opening = { sourceKind: "relic", context: { refinement: "radiant", variant: "Lith A1 Radiant",
+        baseRelicId: "items:/Lotus/intact", tableId: "relic-opening//Lotus/radiant" },
+        inputs: [{ itemId: "items:/Lotus/radiant", count: 1 }] } as unknown as AcquisitionRoute;
+    const row = { section: "Missions", sourceId: "data:node/test", label: "Lith A1 Relic (Radiant)",
+        chance: 0.2, gameMode: "Defense", rotation: "A", isEvent: false };
+    const result = buildOfficialRelicAcquisitionRoutes([row], [opening], { "data:node/test": {} }, new Set(), new Set());
+    expect(result).toHaveLength(1);
+    expect(result[0]).toMatchObject({ rewardItemId: "items:/Lotus/radiant", inputDisposition: "none", inputs: [],
+        context: { baseRelicId: "items:/Lotus/intact", refinement: "radiant" } });
+    const legacy = { ...result[0]!, id: "legacy", availability: "unknown", inputDisposition: "known",
+        inputs: [{ itemId: "items:/Lotus/intact", count: 1 }],
+        context: { ...result[0]!.context, tableId: "missionRewards/test/A" } } as AcquisitionRoute;
+    const merged = reconcileOfficialRelicLocations([legacy], result);
+    expect(merged.additions).toEqual([]);
+    expect(merged.routes[0]).toMatchObject({ id: "legacy", availability: "available", inputs: [], quantityMin: 1 });
+    expect(buildOfficialRelicAcquisitionRoutes([{ ...row, label: "Lith A1 Relic" }], [opening],
+        { "data:node/test": {} }, new Set(), new Set())).toEqual([]);
+});
+
+
+it("publishes the exact Radiant identity for every Elite Sanctuary Onslaught slot", () => {
+    const read = (path: string) => JSON.parse(gunzipSync(readFileSync(path)).toString("utf8"));
+    const rows = read("scripts/data/official-drop-rows.v1.json.gz").rows as Array<{ sourceId: string; label: string; chance: number }>;
+    const routes = read("public/data/acquisition-routes.v2.auto.json.gz").acquisitionRoutes as AcquisitionRoute[];
+    const source = "data:node/sanctuary/elite-sanctuary-onslaught";
+    const radiant = rows.filter(r => r.sourceId === source && /Relic \(Radiant\)$/.test(r.label));
+    expect(radiant).toHaveLength(29);
+    for (const row of radiant) {
+        const matches = routes.filter(r => r.sourceId === source && r.rewardAlias.value === row.label);
+        expect(matches).toHaveLength(1);
+        const route = matches[0]!;
+        expect(route.context.refinement).toBe("radiant");
+        expect(route.rewardItemId).not.toBe(route.context.baseRelicId);
+        expect(route.inputs).toEqual([]);
+        expect(route.quantityMin).toBe(1);
+        expect(route.chance).toMatchObject({ kind: "known", value: row.chance });
+        expect(route.availability).toBe("available");
+        expect(route.evidence.some(e => e.source === "official")).toBe(true);
+    }
 });

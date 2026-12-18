@@ -22,7 +22,7 @@
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52729,
+    "routes": 52700,
     "recipes": 1889,
     "unknownChanceRoutes": 3398,
     "explicitlyUnpublishedChanceRoutes": 24,
@@ -30,13 +30,14 @@
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22326,
-    "unrecordedQuantityRoutes": 12904
+    "unknownAvailabilityRoutes": 22297,
+    "unrecordedQuantityRoutes": 12875
   },
   "correctionsAgainstBaseline": {
     "addedRouteIds": 14202,
-    "removedRouteIds": 8061,
-    "changedExistingRouteIds": 30417,
+    "removedRouteIds": 8090,
+    "changedExistingRouteIds": 30446,
+    "radiantMissionIdentityCorrections": 29,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
     "distinctEnemyModSlots": 117,
@@ -143,10 +144,10 @@
       "unpublishedChanceRoutes": 24,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12904
+      "unrecordedQuantityRoutes": 12875
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22326,
+      "unknownAvailabilityRoutes": 22297,
       "fullConsumerReview": "open"
     },
     "durability": {

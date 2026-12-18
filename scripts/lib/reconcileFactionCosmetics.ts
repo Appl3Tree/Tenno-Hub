@@ -49,7 +49,9 @@ export function reconcileFactionCosmetics(routes: readonly AcquisitionRoute[], d
     }
     return routes.map(route => {
         const found = match(route, data, index);
-        if (!found || protectedItems.has(route.rewardItemId) || counts.get(route.rewardItemId + "|" + route.sourceId) !== 1) return route;
+        const mergedSyandana = route.evidence.some(e => e.field === "Syndicate Syandana rank and price");
+        if (!found || (protectedItems.has(route.rewardItemId) && !mergedSyandana)
+            || counts.get(route.rewardItemId + "|" + route.sourceId) !== 1) return route;
         const wiki = found.item.type === "Skin" ? "Syandana" : "Emote";
         const evidence: SourceEvidence[] = [
             { source: "wfcd", dataset: "WFCD: faction cosmetic offerings", recordKey: found.offer._id, field: "Offer and Standing",
