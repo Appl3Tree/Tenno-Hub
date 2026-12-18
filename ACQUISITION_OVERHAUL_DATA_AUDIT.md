@@ -230,3 +230,11 @@ The candidate contains 52,047 routes, 24,550 identities and 1,876 recipes. The l
 ## Profit-Taker Phases 1, 2 and 4
 
 The candidate has 51,995 routes, 24,550 identities and 1,876 recipes. The ledger has 10,331 scoped reviews covering 13,232 routes. The item queue has 19,186 pending, 4,438 in progress, four certified and three blocked identities, alongside 919 verified non-item dispositions. The source queue remains at 957 records. The 52 projection removals are recorded separately from the 26 canonical reward slots.
+
+## Galleon of Ghouls and Ghoul drop reconciliation
+
+The [official event schedule](https://www.warframe.com/en/news/galleon-of-ghouls) and [staff announcement](https://forums.warframe.com/topic/1452987-may-weekend-alerts-galleon-of-ghouls/) distinguish the three May 2025 weekend pools and first-completion inbox rewards. The event has ended. The published drop tables retain 10 repeat slots across the three weekends.
+
+[Update 38.6](https://www.warframe.com/en/patch-notes/pc/38-6-0) added blueprint and component drops from Ghouls. The published enemy tables identify Tak & Lug for Auger and Devourer, and Tonkkatt for Expired and Rictus. Each has a 5% outer roll. The [Tonkkatt](https://wiki.warframe.com/w/Tonkkatt) and [Tak & Lug](https://wiki.warframe.com/w/Tak_%26_Lug) pages identify Olympus and Ghoul Purge locations. The earlier forum mapping differs, so the later published tables govern the item mapping.
+
+The candidate now contains 52,002 routes and 10,339 scoped reviews covering 13,245 routes. The source queue has 931 records, with 669 pending, 237 in progress, 13 blocked and 12 verified. Four acquisition items are certified, 919 non-item dispositions are verified, 4,440 identities are in progress, 19,184 pending and three blocked. Scoped reviews do not certify items.

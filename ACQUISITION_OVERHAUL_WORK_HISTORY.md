@@ -243,3 +243,9 @@ Reconciled the complete published resource table for Cannon Battery. The officia
 ## Hallowed Flame cache rotations
 
 Combined the six repeated Kuva reward pairs in the complete cache rotations. Preserved the original slot probabilities in the evidence report. All Hallowed Flame item and currency routes now identify the historical tactical alert and its access requirement. Seven scoped reviews and the Nanospores item-wide coverage were migrated with their prior route facts. The Norg size remains unresolved.
+
+## Galleon of Ghouls and Ghoul drops
+
+The ten flattened event slots are separated into three historical weekend tables. First-completion inbox rewards, the Stratos Emblem and the Volatile Ogris Skin are distinct from repeat rewards. The official announcement and forum schedule supply the event windows and delivery conditions.
+
+Update 38.6 added the component and blueprint drops to Ghouls. Four enemy tables provide 14 slots with a 5% outer trigger. The current published tables and weapon pages agree on the enemy mapping, which differs from the earlier forum announcement. Olympus, Mars supplies a permanent alternative to the recurring Ghoul Purge. The Mars junction is a necessary access condition; remaining node prerequisites are not claimed complete.

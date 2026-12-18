@@ -17,6 +17,8 @@ export type OfficialRow = {
     tableFingerprint?: string;
     sourceTableId?: string;
     suppressedDuplicate?: true;
+    /** Row handled by a verified source-specific reconciliation. */
+    handledCurated?: true;
     /** Published mutually exclusive mission slots combined for this reward. */
     combinedSlotChances?: number[];
     originalSlotChance?: number;
@@ -370,7 +372,7 @@ export function buildOfficialRouteAdditionReport(
     const rowIndexesByRoute = new Map<string, number[]>();
     const conflictingRowIndexes = new Set<number>();
     for (const [rowIndex, row] of official.entries()) {
-        if (row.suppressedDuplicate) continue;
+        if (row.suppressedDuplicate || row.handledCurated) continue;
         if (row.tableFingerprint && !row.sourceTableId) continue;
         if (onlyRowIndexes && !onlyRowIndexes.has(rowIndex)) continue;
         const sourceKind = sourceKindForOfficialSection(row.section);
@@ -500,7 +502,7 @@ export function reconcileOfficialDropTables(
         report.gapCountsByIdentityResolution[gap.identityResolution] = (report.gapCountsByIdentityResolution[gap.identityResolution] ?? 0) + 1;
     };
     for (const [rowIndex, row] of official.entries()) {
-        if (row.suppressedDuplicate) continue;
+        if (row.suppressedDuplicate || row.handledCurated) continue;
         const counts = report.bySection[row.section] ??= { matched: 0, unmatched: 0, ambiguous: 0 };
         if (row.tableFingerprint && !row.sourceTableId) {
             report.ambiguous++; counts.ambiguous++;

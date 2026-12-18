@@ -280,3 +280,7 @@ Two focused tests passed. Candidate and baseline audits, the four-route resource
 ## Hallowed Flame cache checkpoint
 
 Twelve focused tests passed across two files. The candidate audit verifies the six combined Kuva routes, event access and the seven scoped and one item-wide review migrations. Both baseline audits, source and prerequisite checks, farming audits, snapshot and recommendation/production validators, scoped ESLint and the production build passed. Repeat generation reproduced compressed route SHA256 `505474f9047fe056ba286fc42543403786445b919e955fea3e74649f43d5db01`. Full acceptance remains open.
+
+## Galleon of Ghouls and Ghoul drop checkpoint
+
+Thirteen focused tests passed across three files. The candidate audit, both pinned baseline audits, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, scoped ESLint, and the TypeScript/Vite build passed. The existing large-chunk warning remains. Repeat generation reproduced snapshot SHA256 `cbe283cdf4b6f99b02132b47361618d37a8934db0457d5deed46cb130c5b7aff`. Full regression, independent review and browser comparisons remain open.

@@ -1,3 +1,5 @@
+import { reconcileGhoulWeaponDrops, buildGhoulWeaponReviews } from "../lib/ghoulWeaponDrops";
+import { normalizeGalleonRows, reconcileGalleon, buildGalleonReviews } from "../lib/galleonOfGhouls";
 import { applyHallowedFlameAccess } from "../lib/hallowedFlameAccess";
 import { normalizeCannonBatteryResourceRows, reconcileCannonBatteryResources } from "../lib/cannonBatteryResources";
 import { reconcileProfitTakerPhases124, buildProfitTakerPhases124Reviews, type HeistProjection } from "../lib/profitTakerPhases124";
@@ -347,7 +349,7 @@ async function main(): Promise<void> {
         });
     }
 
-    const officialRows = normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"]));
+    const officialRows = normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"])));
     const hallowedSlots = new Map<string, { sourceId: string; rotation?: string; label: string; slotChances: number[]; chance: number }>();
     for (const row of officialRows) {
         if (row.originalSlotChance === undefined || !row.combinedSlotChances) continue;
@@ -868,6 +870,8 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             aliases: OFFICIAL_MOD_TABLE_DUPLICATE_ALIASES, removed: cannonBatteryProjections }, null, 2) + "\n");
     basePublishableRoutes.push(netracellLanthorn.route);
+    basePublishableRoutes = reconcileGhoulWeaponDrops(basePublishableRoutes, officialRows);
+    basePublishableRoutes = reconcileGalleon(basePublishableRoutes, officialRows, effectiveCatalog.recordsById);
     basePublishableRoutes = reconcileVoidSurplus(basePublishableRoutes, officialRows, effectiveCatalog.recordsById);
     const profitTakerProjections: ProfitTakerProjection[] = [];
     basePublishableRoutes = reconcileProfitTakerPhase3(basePublishableRoutes, officialRows, effectiveCatalog.recordsById,
@@ -964,6 +968,10 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, entries: profitTakerProjections.sort((a, b) => a.removedId.localeCompare(b.removedId, "en")) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phase-3-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildProfitTakerPhase3Reviews(publishableRoutes) }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/ghoul-weapon-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildGhoulWeaponReviews(publishableRoutes) }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/galleon-of-ghouls-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildGalleonReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/void-surplus-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildVoidSurplusReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/netracell-lanthorn-reviews.v1.auto.json.gz"),

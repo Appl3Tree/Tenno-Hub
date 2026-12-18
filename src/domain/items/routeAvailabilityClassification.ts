@@ -33,6 +33,12 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && (e.field === "Encounter location and drop eligibility" || e.field === "Encounter and access conditions")))
         return "permanent";
 
+    if (route.sourceKind === "enemy" && route.availability === "available" && route.context.isEvent === false
+        && /^data:enemydrop\/ghoul-(auger|devourer|expired|rictus)$/.test(route.sourceId)
+        && route.context.nodeId === "data:node/mars/olympus"
+        && route.evidence.some(e => e.source === "official" && e.field === "Ghoul weapon blueprint and component drop slots" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 38.6: Yareli Prime" && e.confidence === "verified"))
+        return "permanent";
     if (route.sourceKind === "enemy" && route.availability === "available" && route.context.isEvent !== true
         && /^items:\/Lotus\/Types\/Recipes\/LandingCraftRecipes\/(?:BlueSky|ZarimanShip|Mantys)\//.test(route.rewardItemId)
         && /^data:enemydrop\/(?:zanuka-hunter|stalker|shadow-stalker|protector-stalker|vem-tabook|reinforced-carrypod|rare-orokin-storage-container|forgotten-grineer-storage-container|rare-grineer-storage-container|rare-corpus-storage-container)$/.test(route.sourceId)
