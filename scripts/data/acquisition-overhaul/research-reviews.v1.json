@@ -87127,6 +87127,316 @@
         }
       ],
       "nextAction": "Verify the exact replication cost and remaining clan access requirements."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/CipherBlueprint|data:market/credits",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/CipherBlueprint",
+      "sourceId": "data:market/credits",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "06239ab200f60c56f139c9f31ffe933b935e17cc5336e401e287efadadaec6a6",
+      "disposition": "Documented reusable blueprint Market purchase",
+      "fields": {
+        "quantity": "1 blueprint per purchase",
+        "cost": "500 Credits",
+        "availability": "Market purchase",
+        "chance": "deterministic purchase",
+        "prerequisites": "No special purchase gate documented",
+        "output": "1 per craft"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/cipher-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "nextAction": "Recheck when Market or exported recipe facts change."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint|data:market/credits",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint",
+      "sourceId": "data:market/credits",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "084d546d1134f9f05be26bbd92e6b0619c0890839e69fbb7bf4b998cb10b1662",
+      "disposition": "Documented reusable blueprint Market purchase",
+      "fields": {
+        "quantity": "1 blueprint per purchase",
+        "cost": "250,000 Credits",
+        "availability": "Market purchase",
+        "chance": "deterministic purchase",
+        "prerequisites": "No special purchase gate documented",
+        "output": "10 per craft"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/cipher-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "nextAction": "Recheck when Market or exported recipe facts change."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint|data:market/credits",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint",
+      "sourceId": "data:market/credits",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "60425953795bcfe1a6117b80b748a1ab937292c4fcb40b266f54c7459c923f51",
+      "disposition": "Documented reusable blueprint Market purchase",
+      "fields": {
+        "quantity": "1 blueprint per purchase",
+        "cost": "500 Credits",
+        "availability": "Market purchase",
+        "chance": "deterministic purchase",
+        "prerequisites": "No special purchase gate documented",
+        "output": "1 per craft"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-ammo-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "nextAction": "Recheck when Market or exported recipe facts change."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint|data:market/credits",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint",
+      "sourceId": "data:market/credits",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "55163630525929cb9c10ec752d54e660744b43b9605b35aea0ff8a46d8ac56e9",
+      "disposition": "Documented reusable blueprint Market purchase",
+      "fields": {
+        "quantity": "1 blueprint per purchase",
+        "cost": "250,000 Credits",
+        "availability": "Market purchase",
+        "chance": "deterministic purchase",
+        "prerequisites": "No special purchase gate documented",
+        "output": "10 per craft"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-ammo-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "nextAction": "Recheck when Market or exported recipe facts change."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint|data:market/credits",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint",
+      "sourceId": "data:market/credits",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "deb6b6c02bd65e886868b4a7e5b8b7ff6757db50ac3770a921301ae860acdf76",
+      "disposition": "Documented reusable blueprint Market purchase",
+      "fields": {
+        "quantity": "1 blueprint per purchase",
+        "cost": "500 Credits",
+        "availability": "Market purchase",
+        "chance": "deterministic purchase",
+        "prerequisites": "No special purchase gate documented",
+        "output": "1 per craft"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-energy-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "nextAction": "Recheck when Market or exported recipe facts change."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamEnergyTotemBlueprint|data:market/credits",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamEnergyTotemBlueprint",
+      "sourceId": "data:market/credits",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "d16063b9306bc254aa8178c7254413fc3651d8852cb254772e3e6c72fc7edf0b",
+      "disposition": "Documented reusable blueprint Market purchase",
+      "fields": {
+        "quantity": "1 blueprint per purchase",
+        "cost": "250,000 Credits",
+        "availability": "Market purchase",
+        "chance": "deterministic purchase",
+        "prerequisites": "No special purchase gate documented",
+        "output": "10 per craft"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-energy-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "nextAction": "Recheck when Market or exported recipe facts change."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint|data:market/credits",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint",
+      "sourceId": "data:market/credits",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "5b70db9f48bc284d4963bb9d0fb8bca126355ac69f5028d3414a2d3531ffdad4",
+      "disposition": "Documented reusable blueprint Market purchase",
+      "fields": {
+        "quantity": "1 blueprint per purchase",
+        "cost": "500 Credits",
+        "availability": "Market purchase",
+        "chance": "deterministic purchase",
+        "prerequisites": "No special purchase gate documented",
+        "output": "1 per craft"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-health-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "nextAction": "Recheck when Market or exported recipe facts change."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamHealTotemBlueprint|data:market/credits",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamHealTotemBlueprint",
+      "sourceId": "data:market/credits",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "b32089e87b6e7d7bce768df100bbe8291c02afb08af3c420b7f53e94b11a3a3e",
+      "disposition": "Documented reusable blueprint Market purchase",
+      "fields": {
+        "quantity": "1 blueprint per purchase",
+        "cost": "250,000 Credits",
+        "availability": "Market purchase",
+        "chance": "deterministic purchase",
+        "prerequisites": "No special purchase gate documented",
+        "output": "10 per craft"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-health-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "nextAction": "Recheck when Market or exported recipe facts change."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint|data:market/credits",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint",
+      "sourceId": "data:market/credits",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "b8315215ecef164acb73ecec5491473a769c296b5ffcd09712cad9fdcdee99a1",
+      "disposition": "Documented reusable blueprint Market purchase",
+      "fields": {
+        "quantity": "1 blueprint per purchase",
+        "cost": "500 Credits",
+        "availability": "Market purchase",
+        "chance": "deterministic purchase",
+        "prerequisites": "No special purchase gate documented",
+        "output": "1 per craft"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-shield-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "nextAction": "Recheck when Market or exported recipe facts change."
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamShieldTotemBlueprint|data:market/credits",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamShieldTotemBlueprint",
+      "sourceId": "data:market/credits",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "7e2e10dc8a366c881f51cf1475305365e63b6b9b4d26032c276a0700a06312b1",
+      "disposition": "Documented reusable blueprint Market purchase",
+      "fields": {
+        "quantity": "1 blueprint per purchase",
+        "cost": "250,000 Credits",
+        "availability": "Market purchase",
+        "chance": "deterministic purchase",
+        "prerequisites": "No special purchase gate documented",
+        "output": "10 per craft"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-shield-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "nextAction": "Recheck when Market or exported recipe facts change."
     }
   ]
 }

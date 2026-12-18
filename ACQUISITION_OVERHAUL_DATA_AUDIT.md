@@ -320,3 +320,8 @@ Twelve Clan Dojo blueprint identities now have separate lab routes for 1x and 10
 ## Weekly reward and Conclave reconciliation
 
 Nine published booster slots now retain the three-day effect, weekly tier or Infernum context, and published chance. Three Conclave B-slot diagnostics link to existing exact routes. Six Void Storm regional bundles have published chances but lack verified complete compositions. Source work now has 562 pending, 249 in progress, 15 blocked and 14 verified records.
+
+
+## Market blueprint certifications
+
+Ten exact Market blueprint identities have a single documented purchase route. Output quantity describes the Foundry recipe, while purchase quantity is one reusable blueprint. The certification fingerprints cover the full route sets.

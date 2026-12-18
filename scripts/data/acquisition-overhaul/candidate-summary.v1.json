@@ -1036,8 +1036,8 @@
       "verified": 14
     },
     "verifiedNonItemEntities": 919,
-    "verifiedAcquisitionItems": 7,
-    "fieldReviews": 10593,
+    "verifiedAcquisitionItems": 17,
+    "fieldReviews": 10603,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,11 +1053,11 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4130,
-    "reviewedRoutes": 13473,
+    "reviewedRoutes": 13483,
     "itemStatuses": {
-      "pending": 19123,
+      "pending": 19113,
       "in progress": 4503,
-      "verified": 926,
+      "verified": 936,
       "blocked": 3
     },
     "queuedItems": 24555,

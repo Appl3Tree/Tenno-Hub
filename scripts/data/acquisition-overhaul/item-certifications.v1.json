@@ -165,6 +165,206 @@
         }
       ],
       "fingerprint": "391652d5aec2493c61700bf25c69ade5d1e99bfd5d7382cc0bbb18671afa49c5"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/CipherBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/CipherBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/cipher-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "bfb49fa53a5c9e3b54412673b97c0db457850aa4de92adf73428d0e9caf84e0f"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/cipher-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "83472ca1b7676d0dcf2bc3542dad0b52be0b18a4c872347dbdbe323186cacefd"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-ammo-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "3d502e9088260fba20b3d4a3d1dce15df91e25a03ca264ec33590784568e0872"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-ammo-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "76e4dbb081ba3db12e8bb33a625985b7f82e320f082c7b7b622d6c167742be0b"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-energy-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "6401a79d83397ed1ab5d13c1b0cfdb2cf65b8e28d911b58238f476b6b344879e"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamEnergyTotemBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamEnergyTotemBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-energy-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "21e6def2b92925ea74e5f1d3e7d5a82f330fdd02097197c150672bb279f27db5"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-health-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "b29c16f67a225ee9fdb87bc8e6fc870dc2f2e81e64c5a995f86dcc71ad2fe577"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamHealTotemBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamHealTotemBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-health-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "1cd9810982f2d2421f225c09f9ba44fb299c40550d409f86e88d52be35fbc0bc"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-shield-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "c77c694b0415edd05d08b75916a2c4e543396c837babfddb341d6ad28e9536c3"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamShieldTotemBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamShieldTotemBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/squad-shield-restore-small-blueprint",
+          "scope": "Market purchase of reusable blueprint, with separate single and ten-output prices",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint identity and Foundry output quantity",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "0ca1116024f33ca725cfc24ead745bef7105a640e151b957d3f411b29e074ac9"
     }
   ]
 }

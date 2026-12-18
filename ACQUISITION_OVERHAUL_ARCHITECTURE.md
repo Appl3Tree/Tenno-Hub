@@ -214,3 +214,8 @@ Exact blueprint IDs distinguish Market, Clan and Syndicate variants. The product
 ## Weekly reward slots
 
 Circuit and Descendia booster routes identify weekly reward slots and retain their access requirements. The published chance describes the weekly slot selection. The Conclave crosswalk links already-correct variants without creating duplicate routes. Regional bundle components remain unassigned until their full composition is verified.
+
+
+## Market blueprint certifications
+
+Blueprint ownership and Foundry output quantity are distinct. The exact single and ten-output identities retain separate Market purchase costs, and the 100-output Cipher uses Clan research.

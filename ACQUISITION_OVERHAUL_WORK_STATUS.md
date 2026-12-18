@@ -2,14 +2,14 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was bf70160b. The original checkout contains unrelated changes and remains untouched.
+The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was 773b07c7. The original checkout contains unrelated changes and remains untouched.
 
-The candidate contains 24,555 identities, 52,123 routes and 1,890 recipes. There are 10,593 scoped field reviews covering 13,473 routes. Seven acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,503 identities are in progress, 19,123 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is 4002fb7da6224bf358c9fcb98357d73dc744160a9126038dbe3433958ac3829e and the compressed SHA256 is 91af87253ec367d52cff775332959ff667b78e13e045ab0359ad6665f0187a44.
+The candidate contains 24,555 identities, 52,123 routes and 1,890 recipes. There are 10,603 scoped field reviews covering 13,483 routes. Seventeen acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,503 identities are in progress, 19,113 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is 4002fb7da6224bf358c9fcb98357d73dc744160a9126038dbe3433958ac3829e and the compressed SHA256 is 91af87253ec367d52cff775332959ff667b78e13e045ab0359ad6665f0187a44.
 
 | Milestone | State |
 | --- | --- |
 | M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
-| M1 | In progress. The source queue has 852 records, including 562 pending, 249 in progress, 15 blocked and 14 verified. |
+| M1 | In progress. The source queue has 840 records, including 562 pending, 249 in progress, 15 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
 | M4 | In progress. Shared presentation and source details exist. Broader journey coverage remains open. |

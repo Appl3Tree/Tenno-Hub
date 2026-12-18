@@ -369,3 +369,8 @@ The candidate, baseline and current-main audits passed. Five focused test files 
 ## Weekly reward checkpoint
 
 Three focused test files passed with ten tests. Candidate and historical audits, production build, source, availability, obtainability, snapshot, production and recommendation validators passed. Scoped lint passed. The build retains its existing large-chunk warning. A repeat generation matched the route, source queue, crosswalk, review ledger and summary byte for byte. The first Conclave crosswalk audit caught a fingerprint difference from a processing flag; the fingerprint now covers published fields only.
+
+
+## Market blueprint certification checkpoint
+
+Candidate, baseline and current-main audits passed. Production build, source, prerequisite, availability, obtainability, snapshot, production and recommendation validators passed. Three focused test files passed. No production route changes were needed. The build retains the existing large-chunk warning.

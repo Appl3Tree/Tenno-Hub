@@ -332,3 +332,8 @@ Added 12 exact Clan research routes and distinct labels for batch blueprints. Th
 ## Weekly booster slots and Conclave diagnostics
 
 Reconciled nine three-day booster slots in Steel Path Circuit tiers 6 and 7 and Descendia. Linked three Conclave rotation B diagnostics to their existing exact routes. Six Void Storm regional bundle compositions remain blocked pending complete resource and quantity evidence.
+
+
+## Market blueprint certifications
+
+Certified the single and ten-output Cipher and four small squad restore blueprints. Each exact blueprint has one permanent Market purchase route, with separate 500 and 250,000 Credit prices and reusable exported outputs. The 100-output Cipher remains a separate Clan research identity.
