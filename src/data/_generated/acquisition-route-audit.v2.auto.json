@@ -226,7 +226,7 @@
     {
       "source": "maintainer",
       "dataset": "scripts/data/farmingPlannerOverrides.v1.json",
-      "sha256": "18462b3b25b64f6d41a97cfe27844d64068facf164f369bc92ffd730cb75de7d",
+      "sha256": "755c060636df8164e8fc604b6262f10c518200cc682ee39a7ef84494616af58e",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13514,
     "unmatchedLabels": -7860,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 16699,
-    "allRouteCount": 17704,
-    "routeRewardCatalogIds": 6550,
+    "rawDropRouteCount": 16712,
+    "allRouteCount": 17717,
+    "routeRewardCatalogIds": 6555,
     "displayableCoverage": null
   },
   "current": {
@@ -418,9 +418,9 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52088,
-    "routeRewardCatalogIds": 9142,
-    "routeRewardCatalogIdsOutsideDisplayable": 6033,
+    "routeCount": 52101,
+    "routeRewardCatalogIds": 9147,
+    "routeRewardCatalogIdsOutsideDisplayable": 6038,
     "displayableCatalogItems": 5996,
     "catalogItemsWithRoutes": 3109,
     "catalogItemsWithoutRoutes": 2887,
@@ -823,32 +823,32 @@
       "event": 170,
       "invasion": 47,
       "market": 609,
-      "mission": 13401,
+      "mission": 13405,
       "nightwave": 141,
-      "other": 553,
+      "other": 557,
       "quest": 62,
       "relic": 20144,
-      "vendor": 2938
+      "vendor": 2943
     },
     "byChanceKnowledge": {
       "conditional": 8810,
-      "known": 39420,
+      "known": 39433,
       "unknown": 3858
     },
     "byCostKnowledge": {
-      "known": 7567,
-      "none": 39870,
+      "known": 7572,
+      "none": 39878,
       "partially-known": 44,
       "unknown": 4607
     },
     "byPrerequisiteKnowledge": {
-      "known": 5985,
+      "known": 5990,
       "none": 21,
-      "partially-known": 23749,
+      "partially-known": 23757,
       "unknown": 22333
     },
     "byAvailability": {
-      "available": 29294,
+      "available": 29307,
       "retired": 30,
       "temporarily-unavailable": 67,
       "unknown": 22697
@@ -856,12 +856,12 @@
     "maintainerOverrides": {
       "schemaVersion": 1,
       "revision": "2026-12-17",
-      "configuredCount": 53,
-      "appliedInAcquisitionGenerator": 39,
+      "configuredCount": 58,
+      "appliedInAcquisitionGenerator": 44,
       "staleCount": 0,
       "staleIds": [],
       "byEntity": {
-        "item": 23,
+        "item": 28,
         "alias": 0,
         "recipe": 1,
         "source": 16,

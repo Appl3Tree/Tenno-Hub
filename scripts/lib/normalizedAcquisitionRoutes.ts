@@ -151,6 +151,7 @@ function routeSemanticBaseKey(route: AcquisitionRoute): string {
         context: route.context,
         quantityMin: route.quantityMin,
         quantityMax: route.quantityMax,
+        rewardDurationSeconds: route.rewardDurationSeconds,
         inputDisposition: route.inputDisposition,
         inputs: route.inputs,
     });

@@ -2,20 +2,28 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding Tau specimen checkpoint is `d7f9424f`.
+The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was bb824f19. The original checkout contains unrelated changes and remains untouched.
 
-The candidate contains 24,550 identities, 52,088 routes and 1,876 recipes. There are 10,558 scoped field reviews covering 13,438 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,487 identities are in progress, 19,137 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is b69d4f514a62fc624b43e5fa746589a587f82a25b06dbae5db62765490e5a14d.
+The candidate contains 24,555 identities, 52,101 routes and 1,876 recipes. There are 10,571 scoped field reviews covering 13,451 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,493 identities are in progress, 19,136 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is 7d274c03a33566929e29e0391823b0609d5b034fadddf714256d1f2cdad37711 and the compressed SHA256 is 8a432be8d144a73077ec806af6fc0e335dcce34d0870203026b1a04d361c8058.
 
 | Milestone | State |
 | --- | --- |
 | M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
-| M1 | In progress. The source queue has 865 records, including 580 pending, 249 in progress, 22 blocked and 14 verified. |
+| M1 | In progress. The source queue has 852 records, including 580 pending, 249 in progress, 9 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
-| M4 | In progress. Shared details, grouped regional methods and quantity tables, filters, sorting and the Void Surplus reward table exist. Broader journeys remain open. |
-| M5 | Open. Full regression, independent review, browser comparison and review-ready PR remain outstanding. |
+| M4 | In progress. Shared presentation and source details exist. Broader journey coverage remains open. |
+| M5 | Open. Optimizer regression, independent source review, browser performance comparison and review-ready PR remain outstanding. |
 
 ## Resume
+
+Read the goal and inspect git status in the isolated worktree. Start with the pending source queue in scripts/data/acquisition-overhaul/candidate-research-queue.v1.jsonl.gz and the source-gap ledger. Resolve the remaining source families with evidence, then continue exact-ID item completeness review in transitive-impact order. The three blocked identities are ControlModuleResourceBlueprint, GalliumResourceBlueprint and MorphicsResourceBlueprint. Their exported recipes exist, but current player acquisition remains unverified. Do not infer availability from recipe existence.
+
+The latest batch resolves Void Surplus 24-hour booster effects, Icebind three-day effects, Sortie three-day effects and the Sortie Legendary Core. Sortie duration evidence for Affinity and Resource Drop Chance is secondary and labeled inferred. Review migrations preserve the prior gaps. Applied booster effects are not inventory items.
+
+The candidate and historical audits, production build, source and farming validators, focused tests, scoped lint and repeated snapshot generation passed. Non-optimizer shards 0 and 15 passed on retry after the initial fixture failure and timeout. The matched optimizer comparison remains inconclusive. No PR has been opened, merged or deployed. Do not mark the goal complete until all acceptance gates pass.
+
+## Earlier checkpoints
 
 The latest batch separates Isleweaver chest rewards from guaranteed Scuttler Husks and records The Hex and Steel Path access. Continue the remaining official-source and exact-ID item queues.
 

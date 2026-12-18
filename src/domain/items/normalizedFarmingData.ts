@@ -180,6 +180,7 @@ export const AcquisitionRouteSchema = z.object({
     context: AcquisitionContextSchema,
     quantityMin: z.number().int().positive().nullable(),
     quantityMax: z.number().int().positive().nullable(),
+    rewardDurationSeconds: z.number().int().positive().optional(),
     refinementCostFromIntact: z.number().int().positive().optional(),
     chance: AcquisitionChanceSchema,
     inputDisposition: z.enum(["none", "known", "partially-known", "unknown"]),

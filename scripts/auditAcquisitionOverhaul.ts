@@ -418,6 +418,22 @@ if (candidate) {
     auditSortie(routes, official.rows);
     const sortieLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/sortie-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(sortieLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildSortieReviews(routes) })) throw new Error("Stale Sortie reviews.");
+    const sortieCore = JSON.parse(await readFile(
+        "scripts/data/acquisition-overhaul/sortie-legendary-core-review-migration.v1.json", "utf8")) as {
+            schemaVersion: number; reason: string; itemId: string; routeId: string; previousReview: { key: string } };
+    if (sortieCore.schemaVersion !== 1 || !sortieCore.reason || !sortieCore.previousReview.key
+        || !routes.some(r => r.id === sortieCore.routeId && r.rewardItemId === sortieCore.itemId
+            && r.sourceId === "data:sortie" && r.chance.kind === "known" && r.chance.value === .0019))
+        throw new Error("Stale Sortie Legendary Core review migration.");
+    const sortieBoosters = JSON.parse(await readFile(
+        "scripts/data/acquisition-overhaul/sortie-booster-review-migration.v1.json", "utf8")) as {
+            schemaVersion: number; reason: string; migrations: Array<{ previousReview: { key: string }; effectId: string; routeId: string }>;
+        };
+    if (sortieBoosters.schemaVersion !== 1 || !sortieBoosters.reason || sortieBoosters.migrations.length !== 3
+        || new Set(sortieBoosters.migrations.map(m => m.effectId)).size !== 3
+        || sortieBoosters.migrations.some(m => !routes.some(r => r.id === m.routeId && r.rewardItemId === m.effectId
+            && r.rewardDurationSeconds === 259200 && r.sourceId === "data:sortie")))
+        throw new Error("Stale Sortie booster review migration.");
     const icebindCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/icebind-crosswalk.v1.auto.json.gz")).toString("utf8"));
     if (icebindCrosswalk.schemaVersion !== 1) throw new Error("Invalid Icebind crosswalk version.");
     auditIcebind(routes, official.rows, icebindCrosswalk.removed);
@@ -447,6 +463,24 @@ if (candidate) {
         "scripts/data/acquisition-overhaul/void-surplus-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(voidLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildVoidSurplusReviews(routes) }))
         throw new Error("Stale Void Surplus reviews.");
+    const boosterMigration = JSON.parse(await readFile(
+        "scripts/data/acquisition-overhaul/void-surplus-booster-review-migration.v1.json", "utf8")) as {
+            schemaVersion: number; reason: string; migrations: Array<{ previousReview: { key: string; disposition: string }; effectId: string; routeId: string }>;
+        };
+    if (boosterMigration.schemaVersion !== 1 || !boosterMigration.reason || boosterMigration.migrations.length !== 5
+        || new Set(boosterMigration.migrations.map(m => m.effectId)).size !== 5
+        || boosterMigration.migrations.some(m => m.previousReview.disposition !== "Exact 24-hour booster catalog identity unverified"
+            || !routes.some(r => r.id === m.routeId && r.rewardItemId === m.effectId && r.rewardDurationSeconds === 86400)))
+        throw new Error("Stale Void Surplus booster review migration.");
+    const icebindBoosters = JSON.parse(await readFile(
+        "scripts/data/acquisition-overhaul/icebind-booster-review-migration.v1.json", "utf8")) as {
+            schemaVersion: number; reason: string; migrations: Array<{ previousReview: { key: string }; effectId: string; routeId: string }>;
+        };
+    if (icebindBoosters.schemaVersion !== 1 || !icebindBoosters.reason || icebindBoosters.migrations.length !== 4
+        || new Set(icebindBoosters.migrations.map(m => m.effectId)).size !== 4
+        || icebindBoosters.migrations.some(m => !routes.some(r => r.id === m.routeId
+            && r.rewardItemId === m.effectId && r.rewardDurationSeconds === 259200)))
+        throw new Error("Stale Icebind booster review migration.");
     auditNetracellLanthorn(routes, official.rows, FULL_CATALOG.recordsById, SOURCE_INDEX_BASE);
     const netracellLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/netracell-lanthorn-reviews.v1.auto.json.gz")).toString("utf8"));

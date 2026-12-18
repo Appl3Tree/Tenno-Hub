@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { searchCatalogEntities } from "../globalSearch";
+import { TIMED_BOOSTER_EFFECTS } from "../../items/timedBoosterEffects";
 
 describe("resource catalog search", () => {
+    it.each(TIMED_BOOSTER_EFFECTS)("finds the applied $label effect", ({ label, path }) => {
+        expect(searchCatalogEntities(label, 20).some(result => result.id === path)).toBe(true);
+    });
     it.each([
         ["Salvage", "Salvage"], ["Nano Spores", "Nanospores"], ["Ferrite", "Ferrite"],
         ["Alloy Plate", "AlloyPlate"], ["Polymer Bundle", "PolymerBundle"],

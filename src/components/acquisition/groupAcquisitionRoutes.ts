@@ -13,7 +13,7 @@ export function groupAcquisitionRoutes(routes: readonly AcquisitionRoute[]): Acq
         const context = { ...route.context };
         delete context.nodeId;
         delete context.gameMode;
-        const key = JSON.stringify([route.rewardItemId, context, route.chance, route.quantityMin, route.quantityMax,
+        const key = JSON.stringify([route.rewardItemId, context, route.chance, route.quantityMin, route.quantityMax, route.rewardDurationSeconds,
             route.inputs, route.inputDisposition, route.costs, route.costsDisposition, route.prerequisites,
             route.prerequisitesDisposition, route.availability]);
         const group = regional.get(key);
@@ -37,7 +37,7 @@ export function groupRewardQuantityRoutes(groups: readonly AcquisitionRoute[][])
             || r.chance.semantics !== "table-slot" || r.quantityMin === null || r.quantityMin !== r.quantityMax) continue;
         const key = JSON.stringify([r.rewardItemId, r.sourceId, r.sourceKind, r.context, r.chance.semantics,
             r.inputs, r.inputDisposition, r.costs, r.costsDisposition, r.prerequisites,
-            r.prerequisitesDisposition, r.availability, r.refinementCostFromIntact]);
+            r.prerequisitesDisposition, r.availability, r.refinementCostFromIntact, r.rewardDurationSeconds]);
         keys.set(r.id, key);
         const rows = candidates.get(key) ?? [];
         rows.push(r);

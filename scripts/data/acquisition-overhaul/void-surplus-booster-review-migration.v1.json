@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "reason": "The pinned booster pack identifies exact applied effects and durations. The official patch confirms 24-hour rewards; these are not inventory items.",
+  "migrations": [
+    {
+      "previousReview": {
+        "key": "official-drop-table:5782bbeb8fe77922805a2dbb3c832fae7c96d2505c7f88c85ab8713a60b8752c:1",
+        "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+        "status": "blocked",
+        "disposition": "Exact 24-hour booster catalog identity unverified",
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Resource Booster at 7% in Void Surplus"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+            "scope": "Identifies the reward as a 24-hour booster"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Baro_Ki%27Teer",
+            "scope": "Void Surplus reward context"
+          }
+        ],
+        "nextAction": "Resolve the exact 24-hour Resource Booster identity or establish a supported timed-effect representation. The pinned export provides generic and longer-duration names without a matching 24-hour catalog record."
+      },
+      "effectId": "items:/Lotus/Types/Boosters/ResourceAmountBooster",
+      "routeId": "route:void-surplus/booster-resourceamountbooster"
+    },
+    {
+      "previousReview": {
+        "key": "official-drop-table:6363c7de2e4c36adba26de43f33e0959f0c584e8aab200e7e18a9dd47ebb144b:1",
+        "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+        "status": "blocked",
+        "disposition": "Exact 24-hour booster catalog identity unverified",
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Affinity Booster at 7% in Void Surplus"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+            "scope": "Identifies the reward as a 24-hour booster"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Baro_Ki%27Teer",
+            "scope": "Void Surplus reward context"
+          }
+        ],
+        "nextAction": "Resolve the exact 24-hour Affinity Booster identity or establish a supported timed-effect representation. The pinned export provides generic and longer-duration names without a matching 24-hour catalog record."
+      },
+      "effectId": "items:/Lotus/Types/Boosters/AffinityBooster",
+      "routeId": "route:void-surplus/booster-affinitybooster"
+    },
+    {
+      "previousReview": {
+        "key": "official-drop-table:739df14b72e4d4f0dffa391e2a6a98e4ccab77cd91160f432d81f76adf3b00de:1",
+        "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+        "status": "blocked",
+        "disposition": "Exact 24-hour booster catalog identity unverified",
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Credit Booster at 7% in Void Surplus"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+            "scope": "Identifies the reward as a 24-hour booster"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Baro_Ki%27Teer",
+            "scope": "Void Surplus reward context"
+          }
+        ],
+        "nextAction": "Resolve the exact 24-hour Credit Booster identity or establish a supported timed-effect representation. The pinned export provides generic and longer-duration names without a matching 24-hour catalog record."
+      },
+      "effectId": "items:/Lotus/Types/Boosters/CreditBooster",
+      "routeId": "route:void-surplus/booster-creditbooster"
+    },
+    {
+      "previousReview": {
+        "key": "official-drop-table:7ec13776bbce4942c3585a4d47667cbba6bb7768e86a174dd7d1c6a3874acf16:1",
+        "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+        "status": "blocked",
+        "disposition": "Exact 24-hour booster catalog identity unverified",
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Resource Drop Chance Booster at 7% in Void Surplus"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+            "scope": "Identifies the reward as a 24-hour booster"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Baro_Ki%27Teer",
+            "scope": "Void Surplus reward context"
+          }
+        ],
+        "nextAction": "Resolve the exact 24-hour Resource Drop Chance Booster identity or establish a supported timed-effect representation. The pinned export provides generic and longer-duration names without a matching 24-hour catalog record."
+      },
+      "effectId": "items:/Lotus/Types/Boosters/ResourceDropChanceBooster",
+      "routeId": "route:void-surplus/booster-resourcedropchancebooster"
+    },
+    {
+      "previousReview": {
+        "key": "official-drop-table:8ac21ad77d8c8deb5a0230b89b17d085097fed8a4439d97f944d34fb209949ec:1",
+        "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+        "status": "blocked",
+        "disposition": "Exact 24-hour booster catalog identity unverified",
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Mod Drop Chance Booster at 7% in Void Surplus"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+            "scope": "Identifies the reward as a 24-hour booster"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Baro_Ki%27Teer",
+            "scope": "Void Surplus reward context"
+          }
+        ],
+        "nextAction": "Resolve the exact 24-hour Mod Drop Chance Booster identity or establish a supported timed-effect representation. The pinned export provides generic and longer-duration names without a matching 24-hour catalog record."
+      },
+      "effectId": "items:/Lotus/Types/Boosters/ModDropChanceBooster",
+      "routeId": "route:void-surplus/booster-moddropchancebooster"
+    }
+  ]
+}

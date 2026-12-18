@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 import { buildCatalogAcquisitionAliases, canonicalizeAcquisitionRewards } from "../lib/catalogAcquisitionAliases";
 
 describe("catalog acquisition aliases", () => {
+    it("rejects incomplete Orokin blueprint alias evidence", () => {
+        expect(() => buildCatalogAcquisitionAliases({
+            "items:/Lotus/StoreItems/Types/Recipes/Components/OrokinCatalystBlueprint": { displayName: "Orokin Catalyst Blueprint" },
+        })).toThrow("Orokin blueprint alias changed");
+    });
     it("aliases only exact paths with matching names and preserves distinct records", () => {
         const aliases = buildCatalogAcquisitionAliases({
             "items:/Lotus/A": { displayName: "A" }, "mods:/Lotus/A": { displayName: "A" },

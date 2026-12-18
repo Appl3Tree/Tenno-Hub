@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "reason": "The official Icebind patch names each three-day effect. Route duration is recorded separately from the non-inventory effect identity.",
+  "migrations": [
+    {
+      "previousReview": {
+        "key": "official-drop-table:c355efdde799e2583fbcaa6faf56698d83b9625001471c49b35c76f8a93eb99e:1",
+        "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+        "status": "blocked",
+        "disposition": "Exact catalog identity unverified",
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published Icebind chest slot: 3 Day Affinity Booster"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/44-1-0",
+            "scope": "Icebind chest reward context"
+          }
+        ],
+        "nextAction": "Identify an importable catalog identity for 3 Day Affinity Booster with the published duration or bundle contents. Do not substitute a generic booster or a single Forma."
+      },
+      "effectId": "items:/Lotus/Types/Boosters/AffinityBooster",
+      "routeId": "route:icebind/ddfc11ccd967507b4097d7dd"
+    },
+    {
+      "previousReview": {
+        "key": "official-drop-table:2be6fc99ba53d413d3389dc47fc44dd0272ff5591d100f485f4c445272408490:1",
+        "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+        "status": "blocked",
+        "disposition": "Exact catalog identity unverified",
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published Icebind chest slot: 3 Day Credit Booster"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/44-1-0",
+            "scope": "Icebind chest reward context"
+          }
+        ],
+        "nextAction": "Identify an importable catalog identity for 3 Day Credit Booster with the published duration or bundle contents. Do not substitute a generic booster or a single Forma."
+      },
+      "effectId": "items:/Lotus/Types/Boosters/CreditBooster",
+      "routeId": "route:icebind/e9e9e59ce15beb585b4738c4"
+    },
+    {
+      "previousReview": {
+        "key": "official-drop-table:5773a3aa4efc665aaee43f38e5be25fb94245fcc65b00d97ad55856cf8b910c7:1",
+        "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+        "status": "blocked",
+        "disposition": "Exact catalog identity unverified",
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published Icebind chest slot: 3 Day Resource Booster"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/44-1-0",
+            "scope": "Icebind chest reward context"
+          }
+        ],
+        "nextAction": "Identify an importable catalog identity for 3 Day Resource Booster with the published duration or bundle contents. Do not substitute a generic booster or a single Forma."
+      },
+      "effectId": "items:/Lotus/Types/Boosters/ResourceAmountBooster",
+      "routeId": "route:icebind/498678af0f30d1460ac17f9d"
+    },
+    {
+      "previousReview": {
+        "key": "official-drop-table:44b397aa00d1b3f4ebd517a902e4ef951b1ba0314cc77db1cef1876fa2f02f82:1",
+        "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+        "status": "blocked",
+        "disposition": "Exact catalog identity unverified",
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published Icebind chest slot: 3 Day Resource Drop Chance Booster"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/44-1-0",
+            "scope": "Icebind chest reward context"
+          }
+        ],
+        "nextAction": "Identify an importable catalog identity for 3 Day Resource Drop Chance Booster with the published duration or bundle contents. Do not substitute a generic booster or a single Forma."
+      },
+      "effectId": "items:/Lotus/Types/Boosters/ResourceDropChanceBooster",
+      "routeId": "route:icebind/5cc80b48ff0ac6c150926c42"
+    }
+  ]
+}

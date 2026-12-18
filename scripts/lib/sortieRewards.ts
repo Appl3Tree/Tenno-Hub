@@ -1,4 +1,5 @@
-import { type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { TIMED_BOOSTER_EFFECTS } from "../../src/domain/items/timedBoosterEffects";
 import type { OfficialRow } from "./officialDropTables";
 import { researchFingerprint } from "./researchFingerprint";
 
@@ -19,6 +20,22 @@ const identities: Record<string, { id: string; quantity: number; chance: number 
 };
 const other = { "4000 Endo": .12, "Legendary Core": .0019, "Affinity Booster": .0327,
     "Resource Drop Chance Booster": .0327, "Mod Drop Chance Booster": .0327 };
+const legendaryCoreId = "items:/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser";
+const sortieBoosters = TIMED_BOOSTER_EFFECTS.filter(e =>
+    ["Affinity Booster", "Resource Drop Chance Booster", "Mod Drop Chance Booster"].includes(e.label));
+const boosterDurationEvidence: SourceEvidence[] = [
+    { source: "official", dataset: "Warframe Atlas Prime Update 25.8",
+        sourceUrl: "https://www.warframe.com/en/patch-notes/pc/25-8-0",
+        field: "Three-day Mod Drop Chance Booster replaces the Sortie Credit Booster", confidence: "verified" },
+    { source: "maintainer", dataset: "Warframe Today: Sortie rewards",
+        sourceUrl: "https://warframe.today/warframe-sortie-missions-guide-missions-today/",
+        field: "Three-day Affinity, Mod Drop Chance and Resource Drop Chance boosters", confidence: "inferred" },
+];
+export function normalizeSortieRows(rows: OfficialRow[]) {
+    checkTable(rows);
+    return rows.map(r => r.sourceId === SORTIE_SOURCE && (r.label === "Legendary Core" || sortieBoosters.some(e => e.label === r.label))
+        ? { ...r, handledCurated: true as const } : r);
+}
 export const SORTIE_ACCESS: AcquisitionRoute["prerequisites"] = [
     { kind: "quest", id: "quest_the_war_within" }, { kind: "mastery", id: "mastery_rank_5" },
 ];
@@ -40,7 +57,8 @@ function checkTable(rows: readonly OfficialRow[]) {
 }
 export function reconcileSortie(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
     checkTable(rows);
-    const current = routes.filter(r => r.sourceId === SORTIE_SOURCE);
+    const current = routes.filter(r => r.sourceId === SORTIE_SOURCE
+        && !sortieBoosters.some(e => r.id === "route:sortie/booster-" + e.path.split("/").at(-1)!.toLowerCase()) && r.id !== "route:sortie/legendary-core");
     if (current.length !== Object.keys(identities).length) throw new Error("Sortie item routes changed.");
     const replacements = new Map<string, AcquisitionRoute>();
     for (const [label, spec] of Object.entries(identities)) {
@@ -55,7 +73,33 @@ export function reconcileSortie(routes: readonly AcquisitionRoute[], rows: reado
             prerequisitesDisposition: "partially-known", prerequisites: SORTIE_ACCESS,
             availability: "available", evidence: [...r.evidence.filter(e => !SORTIE_EVIDENCE.some(s => s.dataset === e.dataset)), ...SORTIE_EVIDENCE] });
     }
-    return routes.map(r => replacements.get(r.id) ?? r);
+    const template = current[0];
+    if (!template) throw new Error("Missing Sortie route template.");
+    const boosters = sortieBoosters.map(effect => {
+        const id = "route:sortie/booster-" + effect.path.split("/").at(-1)!.toLowerCase();
+        return AcquisitionRouteSchema.parse({ ...template, id, rewardItemId: "items:" + effect.path,
+            rewardAlias: { value: effect.label, scope: "exact-source", sourceDataset: SORTIE_EVIDENCE[0]!.dataset,
+                rationale: "The daily Sortie table grants this applied booster for three days.", evidence: SORTIE_EVIDENCE[0] },
+            context: { tableId: "sortieRewards", locationLabel: "Sortie", availabilityWindow: "Daily reward",
+                variant: "Complete all three missions with a rank 30 Warframe, or an eligible polarized frame at MR 30." },
+            quantityMin: 1, quantityMax: 1, rewardDurationSeconds: 259200,
+            chance: { kind: "known", value: .0327, semantics: "table-slot" },
+            inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
+            prerequisitesDisposition: "partially-known", prerequisites: SORTIE_ACCESS, availability: "available",
+            evidence: [...SORTIE_EVIDENCE, ...boosterDurationEvidence] });
+    });
+    const core = AcquisitionRouteSchema.parse({ ...template, id: "route:sortie/legendary-core",
+        rewardItemId: legendaryCoreId,
+        rewardAlias: { value: "Legendary Core", scope: "exact-source", sourceDataset: SORTIE_EVIDENCE[0]!.dataset,
+            rationale: "The published Sortie reward is the fully ranked Legendary Core.", evidence: SORTIE_EVIDENCE[0] },
+        context: { tableId: "sortieRewards", locationLabel: "Sortie", availabilityWindow: "Daily reward",
+            variant: "Complete all three missions with a rank 30 Warframe, or an eligible polarized frame at MR 30." },
+        quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: .0019, semantics: "table-slot" },
+        inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
+        prerequisitesDisposition: "partially-known", prerequisites: SORTIE_ACCESS, availability: "available",
+        evidence: SORTIE_EVIDENCE });
+    return routes.filter(r => r.id !== core.id && !boosters.some(b => b.id === r.id))
+        .map(r => replacements.get(r.id) ?? r).concat(boosters, core);
 }
 export function buildSortieReviews(routes: readonly AcquisitionRoute[]) {
     return routes.filter(r => r.sourceId === SORTIE_SOURCE).sort((a,b) => a.id.localeCompare(b.id, "en")).map(r => ({
@@ -67,6 +111,8 @@ export function buildSortieReviews(routes: readonly AcquisitionRoute[]) {
 export function auditSortie(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
     checkTable(rows);
     const rebuilt = reconcileSortie(routes, rows);
+    if (routes.filter(r => r.sourceId === SORTIE_SOURCE).length !== Object.keys(identities).length + sortieBoosters.length + 1)
+        throw new Error("Incomplete Sortie rewards.");
     for (const r of routes.filter(r => r.sourceId === SORTIE_SOURCE)) {
         const match = rebuilt.find(x => x.id === r.id);
         if (!match || researchFingerprint(match) !== researchFingerprint(r)) throw new Error("Invalid Sortie route: " + r.id);

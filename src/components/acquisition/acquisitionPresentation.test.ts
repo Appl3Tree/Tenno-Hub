@@ -84,3 +84,8 @@ it("uses Star Chart names for Perita mission types", () => {
     expect(describeAcquisitionContext({ nodeId: "data:node/perita/ooid", locationLabel: "Perita / Ooid", gameMode: "Survival" }))
         .toEqual(["Perita / Ooid", "Sandstorm Survival"]);
 });
+
+it("names the two Icebind chest sources separately", () => {
+    expect(describeAcquisitionSource("data:transient/the-icebind-frozen-chests")).toBe("The Icebind · Frozen Chest");
+    expect(describeAcquisitionSource("data:transient/the-icebind-crested-frozen-chests")).toBe("The Icebind · Crested Frozen Chest");
+});

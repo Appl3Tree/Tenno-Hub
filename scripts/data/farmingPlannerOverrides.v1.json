@@ -3173,6 +3173,186 @@
         "label": "New Loka Death Squad",
         "type": "drop"
       }
+    },
+    {
+      "id": "item.timed-booster.creditbooster",
+      "entity": "item",
+      "operation": "add",
+      "targetKey": "items:/Lotus/Types/Boosters/CreditBooster",
+      "scope": {
+        "id": "items:/Lotus/Types/Boosters/CreditBooster"
+      },
+      "rationale": "The published booster pack grants this applied effect. Duration is recorded on the reward route, and the effect is not an inventory item.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportBoosterPacks.json",
+          "recordKey": "/Lotus/Types/BoosterPacks/BaroTreasureBox",
+          "field": "components.Item and Amount",
+          "sourceUrl": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/770729f942d238a431d9e75df816730dfaf30c1c/ExportBoosterPacks.json",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "items:/Lotus/Types/Boosters/CreditBooster",
+        "source": "items",
+        "path": "/Lotus/Types/Boosters/CreditBooster",
+        "displayName": "Credit Booster",
+        "isDisplayable": true,
+        "isInventoryItem": false,
+        "categories": [
+          "Timed effects"
+        ],
+        "raw": {
+          "name": "Credit Booster",
+          "category": "Timed effects",
+          "type": "Applied effect"
+        }
+      }
+    },
+    {
+      "id": "item.timed-booster.resourceamountbooster",
+      "entity": "item",
+      "operation": "add",
+      "targetKey": "items:/Lotus/Types/Boosters/ResourceAmountBooster",
+      "scope": {
+        "id": "items:/Lotus/Types/Boosters/ResourceAmountBooster"
+      },
+      "rationale": "The published booster pack grants this applied effect. Duration is recorded on the reward route, and the effect is not an inventory item.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportBoosterPacks.json",
+          "recordKey": "/Lotus/Types/BoosterPacks/BaroTreasureBox",
+          "field": "components.Item and Amount",
+          "sourceUrl": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/770729f942d238a431d9e75df816730dfaf30c1c/ExportBoosterPacks.json",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "items:/Lotus/Types/Boosters/ResourceAmountBooster",
+        "source": "items",
+        "path": "/Lotus/Types/Boosters/ResourceAmountBooster",
+        "displayName": "Resource Booster",
+        "isDisplayable": true,
+        "isInventoryItem": false,
+        "categories": [
+          "Timed effects"
+        ],
+        "raw": {
+          "name": "Resource Booster",
+          "category": "Timed effects",
+          "type": "Applied effect"
+        }
+      }
+    },
+    {
+      "id": "item.timed-booster.resourcedropchancebooster",
+      "entity": "item",
+      "operation": "add",
+      "targetKey": "items:/Lotus/Types/Boosters/ResourceDropChanceBooster",
+      "scope": {
+        "id": "items:/Lotus/Types/Boosters/ResourceDropChanceBooster"
+      },
+      "rationale": "The published booster pack grants this applied effect. Duration is recorded on the reward route, and the effect is not an inventory item.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportBoosterPacks.json",
+          "recordKey": "/Lotus/Types/BoosterPacks/BaroTreasureBox",
+          "field": "components.Item and Amount",
+          "sourceUrl": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/770729f942d238a431d9e75df816730dfaf30c1c/ExportBoosterPacks.json",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "items:/Lotus/Types/Boosters/ResourceDropChanceBooster",
+        "source": "items",
+        "path": "/Lotus/Types/Boosters/ResourceDropChanceBooster",
+        "displayName": "Resource Drop Chance Booster",
+        "isDisplayable": true,
+        "isInventoryItem": false,
+        "categories": [
+          "Timed effects"
+        ],
+        "raw": {
+          "name": "Resource Drop Chance Booster",
+          "category": "Timed effects",
+          "type": "Applied effect"
+        }
+      }
+    },
+    {
+      "id": "item.timed-booster.affinitybooster",
+      "entity": "item",
+      "operation": "add",
+      "targetKey": "items:/Lotus/Types/Boosters/AffinityBooster",
+      "scope": {
+        "id": "items:/Lotus/Types/Boosters/AffinityBooster"
+      },
+      "rationale": "The published booster pack grants this applied effect. Duration is recorded on the reward route, and the effect is not an inventory item.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportBoosterPacks.json",
+          "recordKey": "/Lotus/Types/BoosterPacks/BaroTreasureBox",
+          "field": "components.Item and Amount",
+          "sourceUrl": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/770729f942d238a431d9e75df816730dfaf30c1c/ExportBoosterPacks.json",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "items:/Lotus/Types/Boosters/AffinityBooster",
+        "source": "items",
+        "path": "/Lotus/Types/Boosters/AffinityBooster",
+        "displayName": "Affinity Booster",
+        "isDisplayable": true,
+        "isInventoryItem": false,
+        "categories": [
+          "Timed effects"
+        ],
+        "raw": {
+          "name": "Affinity Booster",
+          "category": "Timed effects",
+          "type": "Applied effect"
+        }
+      }
+    },
+    {
+      "id": "item.timed-booster.moddropchancebooster",
+      "entity": "item",
+      "operation": "add",
+      "targetKey": "items:/Lotus/Types/Boosters/ModDropChanceBooster",
+      "scope": {
+        "id": "items:/Lotus/Types/Boosters/ModDropChanceBooster"
+      },
+      "rationale": "The published booster pack grants this applied effect. Duration is recorded on the reward route, and the effect is not an inventory item.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Warframe Public Export Plus: ExportBoosterPacks.json",
+          "recordKey": "/Lotus/Types/BoosterPacks/BaroTreasureBox",
+          "field": "components.Item and Amount",
+          "sourceUrl": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/770729f942d238a431d9e75df816730dfaf30c1c/ExportBoosterPacks.json",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "items:/Lotus/Types/Boosters/ModDropChanceBooster",
+        "source": "items",
+        "path": "/Lotus/Types/Boosters/ModDropChanceBooster",
+        "displayName": "Mod Drop Chance Booster",
+        "isDisplayable": true,
+        "isInventoryItem": false,
+        "categories": [
+          "Timed effects"
+        ],
+        "raw": {
+          "name": "Mod Drop Chance Booster",
+          "category": "Timed effects",
+          "type": "Applied effect"
+        }
+      }
     }
   ]
 }

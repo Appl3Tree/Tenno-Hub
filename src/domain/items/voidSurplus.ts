@@ -1,5 +1,5 @@
 /** Published Void Surplus table. The generator checks every row against the
- * pinned official table. Timed rewards have no verified inventory identity. */
+ * pinned official table. Timed rewards use applied-effect identities and route durations. */
 export const VOID_SURPLUS_SOURCE = "data:vendor/baro-ki-teer/void-surplus";
 export const VOID_SURPLUS_REWARDS = [
     ["2X Forma", "Built Forma", 2, .10],

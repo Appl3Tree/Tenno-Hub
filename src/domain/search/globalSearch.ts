@@ -1,4 +1,5 @@
 import { getResourceRewardInventoryId } from "../catalog/resourceRewardRecords";
+import { TIMED_BOOSTER_EFFECT_IDS } from "../items/timedBoosterEffects";
 import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
 import { FULL_CATALOG, type CatalogId, type CatalogSource } from "../catalog/loadFullCatalog";
 import { getManualReleaseDateFallback, withManualReleaseDateFallback } from "../../catalog/items/manualReleaseDates";
@@ -220,8 +221,9 @@ function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<strin
     const byKey = new Map(ENTITY_BY_KEY);
     // The upstream search feed omits some player inventory resources. Include
     // displayable catalog items so exact resource searches can reach their methods.
-    for (const catalogId of FULL_CATALOG.displayableInventoryItemIds) {
+    for (const catalogId of [...FULL_CATALOG.displayableInventoryItemIds, ...TIMED_BOOSTER_EFFECT_IDS]) {
         const record = FULL_CATALOG.recordsById[catalogId];
+        if (!record) continue;
         if (getResourceRewardInventoryId(catalogId)) continue;
         const path = record.path;
         if (!record.categories.includes("resource") && (["item", "mod", "arcane"] as const).some(kind => byKey.has(`${kind}:${path}`))) continue;

@@ -143,6 +143,9 @@ function RouteCard({ route }: { route: AcquisitionRoute }) {
         {context && <div className="mt-1">{context}</div>}
         <div className="mt-1">{describeAcquisitionChance(route.chance)}</div>
         {route.quantityMin !== null && <div>Quantity {route.quantityMin}{route.quantityMax !== null && route.quantityMax !== route.quantityMin ? "–" + route.quantityMax : ""}</div>}
+        {route.rewardDurationSeconds !== undefined && <div>Applied effect · {route.rewardDurationSeconds % 3600 === 0
+            ? (route.rewardDurationSeconds / 3600).toLocaleString() + " hours"
+            : route.rewardDurationSeconds.toLocaleString() + " seconds"}</div>}
         {route.sourceKind === "relic" && route.evidence.some(e => e.dataset === "Warframe Wiki: Void Relics") &&
             <div>Equip the relic in a matching Void Fissure, collect 10 Reactant and complete the mission.</div>}
         {route.refinementCostFromIntact != null && <div>Refining from Intact costs {route.refinementCostFromIntact} Void Traces. Already-refined relics can be opened directly.</div>}

@@ -1,3 +1,4 @@
+import { isTimedBoosterEffectId } from "../domain/items/timedBoosterEffects";
 import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
 import type { ReactNode } from "react";
@@ -780,6 +781,7 @@ export default function SearchDetail(props: {
         return getWeaponCatalog().find((candidate) => candidate.uniqueName === detailRef.id) ?? null;
     }, [detailRef]);
     const catalogId = useMemo(() => (detailRef ? getCatalogIdForPath(detailRef.id) : null), [detailRef]);
+    const isAppliedEffect = isTimedBoosterEffectId(catalogId);
     const acquisition = useMemo(() => (catalogId ? getAcquisitionByCatalogId(catalogId) : null), [catalogId]);
     const drops = useMemo(() => asDrops(entry?.drops), [entry]);
     const sourceEntries = useMemo<GroupedSourceEntry[]>(() => {
@@ -992,12 +994,12 @@ export default function SearchDetail(props: {
     return (
         <div ref={rootRef} className="space-y-5">
             <WorkspaceHero
-                eyebrow={detailRef.kind === "item" ? "Item Dossier" : detailRef.kind === "mod" ? "Mod Dossier" : "Arcane Dossier"}
+                eyebrow={isAppliedEffect ? "Booster effect" : detailRef.kind === "item" ? "Item Dossier" : detailRef.kind === "mod" ? "Mod Dossier" : "Arcane Dossier"}
                 title={entity.name}
                 description=""
                 actions={
                     <>
-                        {catalogId ? (
+                        {catalogId && !isAppliedEffect ? (
                             <WorkspaceAction onClick={() => addGoalCatalog(catalogId, 1, detailRef.kind === "item" ? "item" : detailRef.kind)}>
                                 Add Goal
                             </WorkspaceAction>
@@ -1005,9 +1007,9 @@ export default function SearchDetail(props: {
                         {mode === "panel" && props.canGoBack ? (
                             <WorkspaceAction onClick={props.onBack}>Back</WorkspaceAction>
                         ) : null}
-                        <WorkspaceAction onClick={toggleOwnedState}>
+                        {!isAppliedEffect && <WorkspaceAction onClick={toggleOwnedState}>
                             {isOwned ? "Mark Unowned" : "Mark Owned"}
-                        </WorkspaceAction>
+                        </WorkspaceAction>}
                         {wikiUrl ? (
                             <WorkspaceAction onClick={() => window.open(wikiUrl, "_blank", "noopener,noreferrer")}>Wiki</WorkspaceAction>
                         ) : null}
@@ -1016,7 +1018,7 @@ export default function SearchDetail(props: {
                         </WorkspaceAction>
                     </>
                 }
-                stats={
+                stats={isAppliedEffect ? undefined : (
                     <>
                         <WorkspaceStat label="Owned" value={detailRef.kind === "arcane" ? formatBool(isOwned) : ownedCount} hint={cleanCatalogSubtitle(entity.subtitle)} />
                         <WorkspaceStat label="Mastered" value={formatBool(isMastered)} hint="Progress tracker" />
@@ -1027,14 +1029,16 @@ export default function SearchDetail(props: {
                             hint="Highest owned rank"
                         />
                     </>
-                }
+                )}
                 className="overflow-hidden"
             />
             <div className="-mt-1 px-1 text-sm leading-7 text-[color:var(--wf-text-muted)]">
                 {descriptionNode}
             </div>
 
-            <WorkspaceSection
+            {isAppliedEffect ? <div className="px-1 text-sm text-[color:var(--wf-text-muted)]">
+                This reward applies a timed booster effect. Its duration is shown with each acquisition method.
+            </div> : <WorkspaceSection
                 title="Collection"
         subtitle={detailRef.kind === "arcane" ? "Track the highest owned arcane rank directly from the inspector." : detailRef.kind === "mod" ? "Record how many copies you own at each mod rank." : "Update owned state and collection progress without leaving the panel."}
             >
@@ -1123,7 +1127,7 @@ export default function SearchDetail(props: {
                         )}
                     </div>
                 )}
-            </WorkspaceSection>
+            </WorkspaceSection>}
 
             <div className="grid gap-4 xl:grid-cols-[1.35fr_0.65fr]">
                 <WorkspaceSection
@@ -1184,12 +1188,14 @@ export default function SearchDetail(props: {
                     subtitle="Continue from the inspector without breaking your flow."
                 >
                     <div className="grid gap-3">
-                        <WorkspaceAction onClick={() => clearDetailAndGo("inventory")} className="justify-start">
-                            Open Inventory Workspace
-                        </WorkspaceAction>
-                        <WorkspaceAction onClick={() => clearDetailAndGo(weapon ? "mods" : detailRef.kind === "arcane" ? "arcanes" : "mods")} className="justify-start">
-                            {weapon ? "Open Mod Builder Workspace" : detailRef.kind === "arcane" ? "Open Arcanes Workspace" : "Open Mods Workspace"}
-                        </WorkspaceAction>
+                        {!isAppliedEffect && <>
+                            <WorkspaceAction onClick={() => clearDetailAndGo("inventory")} className="justify-start">
+                                Open Inventory Workspace
+                            </WorkspaceAction>
+                            <WorkspaceAction onClick={() => clearDetailAndGo(weapon ? "mods" : detailRef.kind === "arcane" ? "arcanes" : "mods")} className="justify-start">
+                                {weapon ? "Open Mod Builder Workspace" : detailRef.kind === "arcane" ? "Open Arcanes Workspace" : "Open Mods Workspace"}
+                            </WorkspaceAction>
+                        </>}
                         <WorkspaceAction
                             onClick={() => {
                                 navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}${window.location.search}${buildSearchDetailHash(detailRef)}`).catch(() => undefined);
@@ -1304,7 +1310,9 @@ export default function SearchDetail(props: {
             ) : null}
 
             {catalogId ? (
-                <WorkspaceSection title="Acquisition" subtitle="Inspect methods, requirements, and source evidence for this exact item.">
+                <WorkspaceSection title="Acquisition" subtitle={isAppliedEffect
+                    ? "Inspect the sources and durations of this booster effect."
+                    : "Inspect methods, requirements, and source evidence for this exact item."}>
                     <ItemAcquisitionMethods key={catalogId} catalogId={catalogId} />
                 </WorkspaceSection>
             ) : sourceEntries.length > 0 ? (

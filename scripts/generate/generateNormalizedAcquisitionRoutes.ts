@@ -7,7 +7,7 @@ import { normalizeEternaRows, reconcileEterna, buildEternaReviews } from "../lib
 import { reconcileIdentifiedModRewards, buildIdentifiedModReviews } from "../lib/identifiedModRewards";
 import { normalizeAbyssalRows, reconcileAbyssalVainthorn, buildAbyssalReviews } from "../lib/abyssalVainthorn";
 import { normalizeKullervoRows, reconcileKullervoBane, buildKullervoBaneReviews } from "../lib/kullervoBane";
-import { reconcileSortie, buildSortieReviews } from "../lib/sortieRewards";
+import { normalizeSortieRows, reconcileSortie, buildSortieReviews } from "../lib/sortieRewards";
 import { normalizeIcebindRows, reconcileIcebind, buildIcebindReviews } from "../lib/icebindRewards";
 import { normalizeOrphixRows, reconcileOrphix, buildOrphixReviews } from "../lib/orphixVenom";
 import { reconcileGhoulWeaponDrops, buildGhoulWeaponReviews } from "../lib/ghoulWeaponDrops";
@@ -362,7 +362,7 @@ async function main(): Promise<void> {
     }
 
     const baseOfficialRows = normalizeCorpusRamsledRows(normalizeScuttlerRows(normalizeFergolyteRows(normalizeEternaRows(normalizeAbyssalRows(normalizeMesoD1FormaRows(normalizeKullervoRows(normalizeIcebindRows(normalizeOrphixRows(normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"]))))))))))));
-    const officialRows = normalizeFormaContainerRows(baseOfficialRows);
+    const officialRows = normalizeSortieRows(normalizeFormaContainerRows(baseOfficialRows));
     const hallowedSlots = new Map<string, { sourceId: string; rotation?: string; label: string; slotChances: number[]; chance: number }>();
     for (const row of officialRows) {
         if (row.originalSlotChance === undefined || !row.combinedSlotChances) continue;
@@ -652,7 +652,7 @@ async function main(): Promise<void> {
     ]);
     const names = new Map<string, Map<string, typeof effectiveCatalog.recordsById[string]>>();
     for (const record of Object.values(effectiveCatalog.recordsById)) {
-        if (!record.isDisplayable || !["items", "mods"].includes(record.source) || record.path.startsWith("/Lotus/StoreItems/")) continue;
+        if (!record.isDisplayable || !["items", "mods"].includes(record.source) || record.path.startsWith("/Lotus/StoreItems/") || record.categories.includes("Timed effects")) continue;
         const name = record.displayName.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
         const paths = names.get(name) ?? new Map();
         if (!paths.has(record.path) || record.source === "mods") paths.set(record.path, record);

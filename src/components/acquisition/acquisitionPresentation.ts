@@ -51,6 +51,8 @@ export function describeAcquisitionSource(id: string): string {
     if (nokko) return "Nokko: " + ({ "corporate-restructuring": "Corporate Restructuring", "critter-liberation": "Critter Liberation",
         "weed-the-gardens": "Weed the Gardens" } as Record<string, string>)[nokko[1]] + ", Deepmines";
     if (id === "data:vendor/baro-ki-teer/void-surplus") return "Baro Ki’Teer · Void Surplus";
+    if (id === "data:transient/the-icebind-frozen-chests") return "The Icebind · Frozen Chest";
+    if (id === "data:transient/the-icebind-crested-frozen-chests") return "The Icebind · Crested Frozen Chest";
     if (id === "data:additionalitembyavatar/entrati-netracell-coffer") return "Netracells, Sanctum Anatomica";
     const label = SOURCE_INDEX[id as keyof typeof SOURCE_INDEX]?.label;
     if (!label) return id.split("/").pop()?.replace(/[-_]/g, " ") ?? id;

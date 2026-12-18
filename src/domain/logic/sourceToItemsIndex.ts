@@ -1,5 +1,6 @@
 // ===== FILE: src/domain/logic/sourceToItemsIndex.ts =====
 
+import { TIMED_BOOSTER_EFFECT_IDS } from "../items/timedBoosterEffects";
 import type { CatalogId } from "../catalog/loadFullCatalog";
 import { FULL_CATALOG } from "../catalog/loadFullCatalog";
 import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
@@ -26,23 +27,18 @@ function uniqByCatalogId(rows: SourceItemRow[]): SourceItemRow[] {
 export function buildSourceToItemsIndex(): SourceToItemsIndex {
     const out: Record<string, SourceItemRow[]> = Object.create(null);
 
-    const ids = FULL_CATALOG.displayableInventoryItemIds ?? [];
+    const ids = [...FULL_CATALOG.displayableInventoryItemIds, ...TIMED_BOOSTER_EFFECT_IDS];
     for (const cid of ids) {
-        const rec: any = (FULL_CATALOG as any).recordsById?.[String(cid)] ?? null;
-        const name =
-            typeof rec?.displayName === "string"
-                ? rec.displayName
-                : typeof rec?.name === "string"
-                    ? rec.name
-                    : String(cid);
+        const rec = FULL_CATALOG.recordsById[cid];
+        const name = rec?.displayName ?? cid;
 
-        const acq = getAcquisitionByCatalogId(cid as any);
+        const acq = getAcquisitionByCatalogId(cid);
         const sources = Array.isArray(acq?.sources) ? acq!.sources : [];
 
         for (const sid of sources) {
             const key = String(sid);
             if (!out[key]) out[key] = [];
-            out[key].push({ catalogId: cid as any, name });
+            out[key].push({ catalogId: cid, name });
         }
     }
 

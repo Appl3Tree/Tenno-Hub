@@ -20,12 +20,12 @@
   },
   "matched": 34797,
   "unchangedRoutes": 32642,
-  "unmatched": 9173,
+  "unmatched": 9165,
   "ambiguous": 0,
   "correctedRoutes": 1684,
   "conflictingOfficialContexts": 16,
   "gapCountsByReason": {
-    "reward-label-not-mapped": 4352,
+    "reward-label-not-mapped": 4344,
     "reward-route-missing": 3288,
     "context-mismatch": 298,
     "source-route-missing": 1223,
@@ -34,7 +34,7 @@
     "conflicting-official-rows": 16
   },
   "gapCountsByIdentityResolution": {
-    "canonical-missing": 5046,
+    "canonical-missing": 5038,
     "canonical-exact": 4025,
     "source-alias-exact": 115,
     "canonical-ambiguous": 3
@@ -57,12 +57,12 @@
     },
     "Dynamic Location Rewards": {
       "matched": 617,
-      "unmatched": 117,
+      "unmatched": 113,
       "ambiguous": 0
     },
     "Sorties": {
       "matched": 5,
-      "unmatched": 12,
+      "unmatched": 8,
       "ambiguous": 0
     },
     "Cetus Bounty Rewards": {
@@ -125,12 +125,12 @@
   "rowsResolvedByRegionalBosses": 10,
   "ambiguousRelicLocations": 0,
   "rowsCoveredByOfficialEvidence": 43103,
-  "unmatchedAfterOfficialAdditions": 867,
+  "unmatchedAfterOfficialAdditions": 859,
   "unresolvedGapCountsByReason": {
     "ambiguous-reward-identity": 2,
     "conflicting-official-rows": 12,
     "context-mismatch": 3,
-    "reward-label-not-mapped": 261,
+    "reward-label-not-mapped": 248,
     "source-route-missing": 587
   },
   "limitations": [

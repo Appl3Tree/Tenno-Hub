@@ -310,3 +310,9 @@ Eight Exo Tellurium sources and three Nav Coordinate containers retain their pub
 ## Rare Orokin Forma source linkage
 
 The two published Forma rows are linked to the existing distinct container and Lua puzzle routes. Three focused Forma tests, the candidate audit and scoped lint pass. The twelve other published conflicts remain in progress.
+
+## Timed booster and Sortie reconciliation
+
+The candidate now records five 24-hour Void Surplus booster effects from the pinned booster-pack export and four 72-hour Icebind effects from the official patch. Three Sortie boosters and the Legendary Core are linked to exact effect or item identities. Sortie booster duration evidence is official for Mod Drop Chance and corroborated by Warframe Today for the three-booster pool. Each displaced blocked review is preserved in a migration record. Applied effects remain separate from inventory ownership.
+
+A partial-catalog alias fixture exposed an unconditional Orokin identity requirement. The guard now skips the alias reconciliation when neither identity is present and still rejects a partial pair. The timed-out non-optimizer shard passed on retry, including the shared optimizer rank oracle.

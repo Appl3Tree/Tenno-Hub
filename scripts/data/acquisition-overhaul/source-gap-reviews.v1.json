@@ -99,27 +99,6 @@
       "nextAction": "Find an authoritative canonical inventory identity for the fragment. The pinned WFCD catalog and Wiki resource record do not supply one."
     },
     {
-      "key": "official-drop-table:5782bbeb8fe77922805a2dbb3c832fae7c96d2505c7f88c85ab8713a60b8752c:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Exact 24-hour booster catalog identity unverified",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Resource Booster at 7% in Void Surplus"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
-          "scope": "Identifies the reward as a 24-hour booster"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Baro_Ki%27Teer",
-          "scope": "Void Surplus reward context"
-        }
-      ],
-      "nextAction": "Resolve the exact 24-hour Resource Booster identity or establish a supported timed-effect representation. The pinned export provides generic and longer-duration names without a matching 24-hour catalog record."
-    },
-    {
       "key": "official-drop-table:61a294470cafb0f34edf079ec2cf742747d5244438d05025df757a7fe3d71fee:1",
       "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
       "status": "verified",
@@ -135,27 +114,6 @@
         }
       ],
       "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
-    },
-    {
-      "key": "official-drop-table:6363c7de2e4c36adba26de43f33e0959f0c584e8aab200e7e18a9dd47ebb144b:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Exact 24-hour booster catalog identity unverified",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Affinity Booster at 7% in Void Surplus"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
-          "scope": "Identifies the reward as a 24-hour booster"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Baro_Ki%27Teer",
-          "scope": "Void Surplus reward context"
-        }
-      ],
-      "nextAction": "Resolve the exact 24-hour Affinity Booster identity or establish a supported timed-effect representation. The pinned export provides generic and longer-duration names without a matching 24-hour catalog record."
     },
     {
       "key": "official-drop-table:64176bcc83906ff995ee05e15c744f358f29e6a7f246b12f9aa3f1fce015507f:1",
@@ -190,69 +148,6 @@
         }
       ],
       "nextAction": "Recheck if the mission object becomes a persistent inventory item or the source table changes."
-    },
-    {
-      "key": "official-drop-table:739df14b72e4d4f0dffa391e2a6a98e4ccab77cd91160f432d81f76adf3b00de:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Exact 24-hour booster catalog identity unverified",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Credit Booster at 7% in Void Surplus"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
-          "scope": "Identifies the reward as a 24-hour booster"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Baro_Ki%27Teer",
-          "scope": "Void Surplus reward context"
-        }
-      ],
-      "nextAction": "Resolve the exact 24-hour Credit Booster identity or establish a supported timed-effect representation. The pinned export provides generic and longer-duration names without a matching 24-hour catalog record."
-    },
-    {
-      "key": "official-drop-table:7ec13776bbce4942c3585a4d47667cbba6bb7768e86a174dd7d1c6a3874acf16:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Exact 24-hour booster catalog identity unverified",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Resource Drop Chance Booster at 7% in Void Surplus"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
-          "scope": "Identifies the reward as a 24-hour booster"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Baro_Ki%27Teer",
-          "scope": "Void Surplus reward context"
-        }
-      ],
-      "nextAction": "Resolve the exact 24-hour Resource Drop Chance Booster identity or establish a supported timed-effect representation. The pinned export provides generic and longer-duration names without a matching 24-hour catalog record."
-    },
-    {
-      "key": "official-drop-table:8ac21ad77d8c8deb5a0230b89b17d085097fed8a4439d97f944d34fb209949ec:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Exact 24-hour booster catalog identity unverified",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Mod Drop Chance Booster at 7% in Void Surplus"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
-          "scope": "Identifies the reward as a 24-hour booster"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Baro_Ki%27Teer",
-          "scope": "Void Surplus reward context"
-        }
-      ],
-      "nextAction": "Resolve the exact 24-hour Mod Drop Chance Booster identity or establish a supported timed-effect representation. The pinned export provides generic and longer-duration names without a matching 24-hour catalog record."
     },
     {
       "key": "official-drop-table:9072da562c52c25313f08aac71fd45a994531a29edcdb172d08fefa13bc74317:1",
@@ -479,74 +374,6 @@
       "nextAction": "Find an authoritative canonical inventory identity for the fragment. The pinned WFCD catalog and Wiki resource record do not supply one."
     },
     {
-      "key": "official-drop-table:c355efdde799e2583fbcaa6faf56698d83b9625001471c49b35c76f8a93eb99e:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Exact catalog identity unverified",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Published Icebind chest slot: 3 Day Affinity Booster"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/44-1-0",
-          "scope": "Icebind chest reward context"
-        }
-      ],
-      "nextAction": "Identify an importable catalog identity for 3 Day Affinity Booster with the published duration or bundle contents. Do not substitute a generic booster or a single Forma."
-    },
-    {
-      "key": "official-drop-table:2be6fc99ba53d413d3389dc47fc44dd0272ff5591d100f485f4c445272408490:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Exact catalog identity unverified",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Published Icebind chest slot: 3 Day Credit Booster"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/44-1-0",
-          "scope": "Icebind chest reward context"
-        }
-      ],
-      "nextAction": "Identify an importable catalog identity for 3 Day Credit Booster with the published duration or bundle contents. Do not substitute a generic booster or a single Forma."
-    },
-    {
-      "key": "official-drop-table:5773a3aa4efc665aaee43f38e5be25fb94245fcc65b00d97ad55856cf8b910c7:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Exact catalog identity unverified",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Published Icebind chest slot: 3 Day Resource Booster"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/44-1-0",
-          "scope": "Icebind chest reward context"
-        }
-      ],
-      "nextAction": "Identify an importable catalog identity for 3 Day Resource Booster with the published duration or bundle contents. Do not substitute a generic booster or a single Forma."
-    },
-    {
-      "key": "official-drop-table:44b397aa00d1b3f4ebd517a902e4ef951b1ba0314cc77db1cef1876fa2f02f82:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Exact catalog identity unverified",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Published Icebind chest slot: 3 Day Resource Drop Chance Booster"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/44-1-0",
-          "scope": "Icebind chest reward context"
-        }
-      ],
-      "nextAction": "Identify an importable catalog identity for 3 Day Resource Drop Chance Booster with the published duration or bundle contents. Do not substitute a generic booster or a single Forma."
-    },
-    {
       "key": "official-drop-table:269cb9df50bf89be18cecdf5d6e65b0b5500b0aac8510d8cf1275f83b6509b11:1",
       "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
       "status": "blocked",
@@ -562,74 +389,6 @@
         }
       ],
       "nextAction": "Identify an importable catalog identity for Forma Bundle with the published duration or bundle contents. Do not substitute a generic booster or a single Forma."
-    },
-    {
-      "key": "official-drop-table:f42aadd8de7108876043ab2505e43d298a41e66e7cada4fa88c3c9b329b9f7bc:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Published reward lacks an exact importable catalog identity",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Sortie daily reward: Affinity Booster at 3.27%"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
-          "scope": "Sortie access requirements"
-        }
-      ],
-      "nextAction": "Find an authoritative exact catalog identity for Affinity Booster before creating an item route. Do not substitute a generic booster or another core."
-    },
-    {
-      "key": "official-drop-table:6073e93f8998a2cf432325e5e8084d92fc5a7f25ddee2909482f73698a1d82cd:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Published reward lacks an exact importable catalog identity",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Sortie daily reward: Legendary Core at 0.19%"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
-          "scope": "Sortie access requirements"
-        }
-      ],
-      "nextAction": "Find an authoritative exact catalog identity for Legendary Core before creating an item route. Do not substitute a generic booster or another core."
-    },
-    {
-      "key": "official-drop-table:219cf17944279a2eb2ce7396058d311d9a96bdb8d090b912a0bf5c7d76d86c8e:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Published reward lacks an exact importable catalog identity",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Sortie daily reward: Mod Drop Chance Booster at 3.27%"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
-          "scope": "Sortie access requirements"
-        }
-      ],
-      "nextAction": "Find an authoritative exact catalog identity for Mod Drop Chance Booster before creating an item route. Do not substitute a generic booster or another core."
-    },
-    {
-      "key": "official-drop-table:70cd915e263056a8c683793afafffef25dc1f454b79d2c8dc33600a0ae85a8e7:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Published reward lacks an exact importable catalog identity",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Sortie daily reward: Resource Drop Chance Booster at 3.27%"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
-          "scope": "Sortie access requirements"
-        }
-      ],
-      "nextAction": "Find an authoritative exact catalog identity for Resource Drop Chance Booster before creating an item route. Do not substitute a generic booster or another core."
     },
     {
       "key": "official-drop-table:2c41ac54a1179f32a61564ef26a61057a48a7c74579ad285c9c17a14a385caac:1",
@@ -664,7 +423,7 @@
         }
       ],
       "nextAction": "Recheck if Gas Cans become persistent inventory items or the published drop changes."
-    },
+    },
     {
       "key": "official-drop-table:0bfc57d70f66a52a917213b25764ceb418bc0456e35c75c5e8d04c58e8483504:1",
       "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",

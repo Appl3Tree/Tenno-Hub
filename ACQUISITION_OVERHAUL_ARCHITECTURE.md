@@ -202,3 +202,7 @@ The generic official first and subsequent completion rows are linked to the phas
 ## Profit-Taker phase tables
 
 The phase reconciliation checks exact reward identities and official slot chances against the WFCD phase views. Each phase retains its own reward table and rank gate. Duplicate projections preserve their evidence on the canonical route. Unsupported intact-relic projections remain in the audit crosswalk without a false equivalence to radiant rewards.
+
+## Timed booster effects
+
+Applied booster effects use exact Public Export effect paths as catalog identities and are marked non-inventory. Duration is a route fact, so a 24-hour Void Surplus reward and a 72-hour Icebind or Sortie reward can share an effect without collapsing distinct opportunities. The Void Surplus pack export supplies its duration and probability. The Icebind patch names its three-day boosters. Sortie duration evidence is recorded per source, including the inferred secondary corroboration for the full pool. These effects are searchable but do not expose inventory ownership or goals.

@@ -3,7 +3,7 @@
   "canonicalNamespaceAliases": 2074,
   "structuralPaths": {
     "permanent": 1866,
-    "conditional": 484,
+    "conditional": 489,
     "unproven": 22200
   },
   "plannerObtainability": {
@@ -26,22 +26,22 @@
       "vaulted-relic-required": 567
     }
   },
-  "routeSnapshotSha256": "b69d4f514a62fc624b43e5fa746589a587f82a25b06dbae5db62765490e5a14d",
-  "totalIdentities": 24550,
-  "canonicalCatalog": 24550,
+  "routeSnapshotSha256": "7d274c03a33566929e29e0391823b0609d5b034fadddf714256d1f2cdad37711",
+  "totalIdentities": 24555,
+  "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 52088,
+  "totalRoutes": 52101,
   "recipeCount": 1876,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
-      "mission": 13401,
+      "mission": 13405,
       "enemy": 8753,
       "relic": 20144,
-      "vendor": 2938,
-      "other": 553,
+      "vendor": 2943,
+      "other": 557,
       "circuit": 60,
       "market": 609,
       "event": 170,
@@ -53,31 +53,31 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39420,
+      "known": 39433,
       "unknown": 3858,
       "conditional": 8810
     },
     "availability": {
-      "available": 29294,
+      "available": 29307,
       "unknown": 22697,
       "retired": 30,
       "temporarily-unavailable": 67
     },
     "cost": {
-      "none": 39870,
+      "none": 39878,
       "unknown": 4607,
-      "known": 7567,
+      "known": 7572,
       "partially-known": 44
     },
     "prerequisites": {
-      "partially-known": 23749,
+      "partially-known": 23757,
       "unknown": 22333,
-      "known": 5985,
+      "known": 5990,
       "none": 21
     },
     "quantity": {
       "unrecorded": 13569,
-      "recorded": 38519
+      "recorded": 38532
     },
     "categories": {
       "Skins": 6879,
@@ -103,6 +103,7 @@
       "primary-bow": 24,
       "primary-rifle": 119,
       "unique": 23,
+      "Timed effects": 5,
       "archgun": 21,
       "Recipes": 213,
       "blueprint": 925,
@@ -172,7 +173,7 @@
     },
     "itemRoutePresence": {
       "neither": 14100,
-      "direct": 9142,
+      "direct": 9147,
       "recipe-only": 1308
     }
   },
@@ -960,12 +961,12 @@
       },
       "Dynamic Location Rewards": {
         "matched": 617,
-        "unmatched": 117,
+        "unmatched": 113,
         "ambiguous": 0
       },
       "Sorties": {
         "matched": 5,
-        "unmatched": 12,
+        "unmatched": 8,
         "ambiguous": 0
       },
       "Cetus Bounty Rewards": {
@@ -1019,27 +1020,27 @@
         "ambiguous": 0
       }
     },
-    "officialUnmatched": 867,
+    "officialUnmatched": 859,
     "officialConflictingContexts": 16,
     "vendorUnresolved": {},
-    "queuedSourceRecords": 865
+    "queuedSourceRecords": 852
   },
   "note": "Candidate duplicates require context review. Existing evidence is indexed, not independently verified. Categories overlap.",
   "research": {
     "regionalEnemySourcesWithRoutes": 140,
     "regionalEnemySourceCount": 710,
     "sourceWorkStatuses": {
-      "blocked": 22,
+      "blocked": 9,
       "in progress": 249,
       "pending": 580,
       "verified": 14
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10558,
+    "fieldReviews": 10571,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
-    "sortieRewardReviews": 12,
+    "sortieRewardReviews": 16,
     "factionAugmentReviews": 390,
     "syndicatePackAyaReviews": 6,
     "factionSpecterReviews": 12,
@@ -1052,14 +1053,14 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4130,
-    "reviewedRoutes": 13438,
+    "reviewedRoutes": 13451,
     "itemStatuses": {
       "pending": 19136,
-      "in progress": 4488,
+      "in progress": 4493,
       "verified": 923,
       "blocked": 3
     },
-    "queuedItems": 24550,
+    "queuedItems": 24555,
     "firstItem": "items:/Lotus/Types/Items/MiscItems/Salvage"
   }
 }

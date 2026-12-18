@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { TIMED_BOOSTER_EFFECTS } from "../../src/domain/items/timedBoosterEffects";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import type { OfficialRow } from "./officialDropTables";
 import { researchFingerprint } from "./researchFingerprint";
@@ -21,8 +22,9 @@ const access: AcquisitionRoute["prerequisites"] = [
     { kind: "quest", id: "quest_angels_of_the_zariman" }, { kind: "quest", id: "quest_whispers_in_the_walls" }
 ];
 const sources = [ICEBIND_FROZEN, ICEBIND_CRESTED];
-const unrepresented = new Set(["3 Day Affinity Booster", "3 Day Resource Drop Chance Booster",
-    "3 Day Resource Booster", "3 Day Credit Booster", "Forma Bundle"]);
+const unrepresented = new Set(["Forma Bundle"]);
+const icebindBoosters = TIMED_BOOSTER_EFFECTS.filter(effect => effect.label !== "Mod Drop Chance Booster");
+const boosterForLabel = (label: string) => icebindBoosters.find(effect => "3 Day " + effect.label === label);
 
 function published(rows: readonly OfficialRow[]) {
     const selected = rows.filter(r => sources.includes(r.sourceId));
@@ -45,7 +47,7 @@ function published(rows: readonly OfficialRow[]) {
 /** These slots are rebuilt explicitly, so the generic importer must not report them as unresolved. */
 export function normalizeIcebindRows(rows: OfficialRow[]) {
     published(rows);
-    return rows.map(r => sources.includes(r.sourceId) && (r.rotation === "B" || r.label === "Archgun Riven Mod")
+    return rows.map(r => sources.includes(r.sourceId) && (r.rotation === "B" || r.label === "Archgun Riven Mod" || boosterForLabel(r.label))
         ? { ...r, handledCurated: true as const } : r);
 }
 
@@ -72,12 +74,14 @@ export function reconcileIcebind(routes: readonly AcquisitionRoute[], rows: read
         if (unrepresented.has(row.label)) continue;
         const matches = old.filter(r => r.sourceId === row.sourceId && r.rewardAlias.value === row.label);
         const identities = [...new Set(matches.map(r => r.rewardItemId))];
+        const booster = boosterForLabel(row.label);
         let itemId: string, quantity = 1;
         if (row.rotation === "B") {
             const m = row.label.match(/^(\d+)X Kuva$/);
             if (!m) throw new Error("Unexpected Icebind Kuva slot.");
             itemId = kuva; quantity = Number(m[1]);
-        } else if (row.label === "Archgun Riven Mod") itemId = archgun;
+        } else if (booster) itemId = "items:" + booster.path;
+        else if (row.label === "Archgun Riven Mod") itemId = archgun;
         else {
             if (identities.length !== 1) throw new Error("Unresolved Icebind identity: " + row.label);
             itemId = identities[0]!;
@@ -86,13 +90,14 @@ export function reconcileIcebind(routes: readonly AcquisitionRoute[], rows: read
         const template = matches.find(r => r.id.startsWith("route:")) ?? matches[0];
         const chest = row.sourceId === ICEBIND_FROZEN ? "Frozen Chest" : "Crested Frozen Chest";
         const roll = row.rotation === "B" ? "Guaranteed Kuva roll" : "Additional reward roll";
-        additions.push(make(row.sourceId, row.label, itemId, quantity,
+        const route = make(row.sourceId, row.label, itemId, quantity,
             { kind: "known", value: row.chance, semantics: "table-slot" },
             { tableId: "icebind/" + chest.toLowerCase().replaceAll(" ", "-") + "/" + (row.rotation === "B" ? "kuva" : "additional"),
                 locationLabel: "Yuvan Peak, Earth", availabilityWindow: "3 Cryobells weekly, up to 6 stored; spent on successful extraction",
                 variant: chest + ". " + roll + ". " + (row.sourceId === ICEBIND_FROZEN
                     ? "Earn a Frozen Key from a squad side objective." : "Earn a Crested Key by completing the mission.")
-                    + " Requires Elite Deep or Temporal Archimedea access." }, template));
+                    + " Requires Elite Deep or Temporal Archimedea access." }, template);
+        additions.push(booster ? AcquisitionRouteSchema.parse({ ...route, rewardDurationSeconds: 259200 }) : route);
     }
     for (const [label, itemId, first] of [["Riven Splicer", splicer, false], ["Cryobell Sumdali", sumdali, true]] as const) {
         additions.push(make(ICEBIND_COMPLETION, label, itemId, 1, { kind: "known", value: 1, semantics: "guaranteed" },
@@ -126,7 +131,9 @@ export function auditIcebind(routes: readonly AcquisitionRoute[], rows: readonly
     for (const row of slots) {
         const matches = actual.filter(r => r.sourceId === row.sourceId && r.rewardAlias.value === row.label);
         const r = matches[0];
+        const booster = boosterForLabel(row.label);
         if (matches.length !== 1 || !r || r.chance.kind !== "known" || r.chance.value !== row.chance
+            || (booster && (r.rewardItemId !== "items:" + booster.path || r.rewardDurationSeconds !== 259200))
             || !r.context.tableId?.endsWith(row.rotation === "B" ? "/kuva" : "/additional")
             || !r.prerequisites.some(p => p.id === "quest_whispers_in_the_walls"))
             throw new Error("Invalid Icebind reward: " + row.label);

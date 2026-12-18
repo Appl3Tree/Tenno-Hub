@@ -45,6 +45,7 @@ it("keeps independent rolls, duplicate quantities and different tables separate"
         chance: { kind: "known" as const, value: .2, semantics: "table-slot" as const } };
     const duplicate = { ...base, id: "b" };
     const other = { ...base, id: "c", quantityMin: 2, quantityMax: 2, context: { tableId: "table/b" } };
+    const timed = { ...base, id: "timed", quantityMin: 4, quantityMax: 4, rewardDurationSeconds: 86400 };
     const independent = { ...base, id: "d", chance: { kind: "known" as const, value: .2, semantics: "independent-roll" as const } };
-    expect(groupRewardQuantityRoutes([[base], [duplicate], [other], [independent]])).toEqual([[base], [duplicate], [other], [independent]]);
+    expect(groupRewardQuantityRoutes([[base], [duplicate], [other], [independent], [timed]])).toEqual([[base], [duplicate], [other], [independent], [timed]]);
 });

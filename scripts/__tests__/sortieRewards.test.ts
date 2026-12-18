@@ -15,9 +15,16 @@ const routes: AcquisitionRoute[] = readdirSync(directory).filter(f => f.endsWith
 
 describe("Sortie published rewards", () => {
     it("reconciles every catalog reward and keeps quantities and access consistent", () => {
-        expect(routes).toHaveLength(12);
+        expect(routes).toHaveLength(16);
         expect(() => auditSortie(routes, rows)).not.toThrow();
-        expect(buildSortieReviews(routes)).toHaveLength(12);
+        expect(buildSortieReviews(routes)).toHaveLength(16);
+        expect(routes.find(r => r.rewardAlias.value === "Legendary Core")).toMatchObject({
+            rewardItemId: "items:/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser",
+            chance: { kind: "known", value: .0019 }
+        });
+        expect(routes.filter(r => r.rewardDurationSeconds === 259200)).toHaveLength(3);
+        expect(routes.filter(r => r.rewardDurationSeconds === 259200).every(r =>
+            r.chance.kind === "known" && r.chance.value === .0327)).toBe(true);
         for (const route of routes) {
             expect(classifyRouteAvailability(route)).toBe("rotational");
             expect(route.prerequisites.map(p => p.id)).toEqual(["quest_the_war_within", "mastery_rank_5"]);

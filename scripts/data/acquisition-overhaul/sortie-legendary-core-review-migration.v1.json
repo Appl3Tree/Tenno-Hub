@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "reason": "The exact Legendary Core identity is established by the Void Surplus reconciliation and the published Sortie table.",
+  "previousReview": {
+    "key": "official-drop-table:6073e93f8998a2cf432325e5e8084d92fc5a7f25ddee2909482f73698a1d82cd:1",
+    "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+    "status": "blocked",
+    "disposition": "Published reward lacks an exact importable catalog identity",
+    "evidence": [
+      {
+        "url": "https://www.warframe.com/droptables",
+        "scope": "Sortie daily reward: Legendary Core at 0.19%"
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+        "scope": "Sortie access requirements"
+      }
+    ],
+    "nextAction": "Find an authoritative exact catalog identity for Legendary Core before creating an item route. Do not substitute a generic booster or another core."
+  },
+  "itemId": "items:/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser",
+  "routeId": "route:sortie/legendary-core"
+}

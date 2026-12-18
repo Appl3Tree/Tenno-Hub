@@ -60,6 +60,7 @@ export function buildCatalogAcquisitionAliases(records: Readonly<Record<string, 
     }
     if (hasVerifiedFormaStoreAlias(records)) aliases[FORMA_STORE_ID] = FORMA_CANONICAL_ID;
     for (const { alias, canonical } of OROKIN_BLUEPRINT_STORE_ALIASES) {
+        if (!records[alias] && !records[canonical]) continue;
         if (!hasVerifiedOrokinBlueprintAlias(alias, canonical, records)) throw new Error("Orokin blueprint alias changed: " + alias);
         aliases[alias] = canonical;
     }
