@@ -337,3 +337,11 @@ Tau specimen checkpoint: candidate and both historical censuses, production reco
 ## Corpus Ramsled checkpoint
 
 Candidate and both historical audits, two focused tests, scoped ESLint, production build, source and prerequisite validation, availability and obtainability audits, data snapshot and recommendation/production validators passed. The build retains its existing large-chunk warning. Full regression and independent review remain open.
+
+## Conflicting table checkpoint
+
+The candidate audit, two focused tests and scoped ESLint passed. The twelve source records remain in progress pending variant identification or live-rate verification.
+
+## Rare Orokin Forma source linkage
+
+The two published Forma rows are linked to the existing distinct container and Lua puzzle routes. Three focused Forma tests, the candidate audit and scoped lint pass. The twelve other published conflicts remain in progress.

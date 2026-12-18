@@ -664,6 +664,170 @@
         }
       ],
       "nextAction": "Recheck if Gas Cans become persistent inventory items or the published drop changes."
+    },
+    {
+      "key": "official-drop-table:0bfc57d70f66a52a917213b25764ceb418bc0456e35c75c5e8d04c58e8483504:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-7",
+          "scope": "Intended 5% blueprint chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Juggernaut",
+          "scope": "Reported discrepancy between intended and live chance"
+        }
+      ],
+      "nextAction": "Verify the live chance after Hotfix 29.0.7."
+    },
+    {
+      "key": "official-drop-table:893688ec67f5e70e80c14f9f889376a3f9a3945be31345be9bf61bc482d18ecf:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        }
+      ],
+      "nextAction": "Identify the container variant for each published resource table."
+    },
+    {
+      "key": "official-drop-table:8c608c14dbc57bd23fae56d955b1cd34fb810d9960095567d67f98de93b5515b:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        }
+      ],
+      "nextAction": "Identify the enemy variant for each published resource roll."
+    },
+    {
+      "key": "official-drop-table:12f0abaedb1005b7658a3725e4d86bf36184a5e4f0c8606c20664a4125f48f55:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        }
+      ],
+      "nextAction": "Identify the enemy variant for each published resource roll."
+    },
+    {
+      "key": "official-drop-table:521d6c8a1d29a5af3aaad2ba34de46ecebf0a3e91be1989579190780b68f7c68:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        }
+      ],
+      "nextAction": "Identify the enemy variant for each published resource roll."
+    },
+    {
+      "key": "official-drop-table:b2256850a5f2f46fedff5568b1db287dbc3975274c4bf78676bd19ad9d636d16:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        }
+      ],
+      "nextAction": "Identify the enemy variant for each published resource roll."
+    },
+    {
+      "key": "official-drop-table:33df705b0a6592e0807623f699ca54ef0760761c835e491e7968a65ce82a4ade:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        }
+      ],
+      "nextAction": "Identify the enemy variant for each published resource roll."
+    },
+    {
+      "key": "official-drop-table:f7f8d8178adab4d78e0bbe1eabbd8ff13af9126428a25aacc8bbd466a62e2000:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        }
+      ],
+      "nextAction": "Identify the enemy variant for each published resource roll."
+    },
+    {
+      "key": "official-drop-table:9dad05efa6e38f6a5cf8505bc5c9427a9b997d81977cbaf94377c2b7842c233f:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        }
+      ],
+      "nextAction": "Identify the enemy variant for each published resource roll."
+    },
+    {
+      "key": "official-drop-table:71e9b35f779befd648bdd27cd56a64eff1bed04e640aff3dea9e0e5e8d3d3292:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        }
+      ],
+      "nextAction": "Identify the enemy variant for each published resource roll."
+    },
+    {
+      "key": "official-drop-table:a436441140f90ee107629f19e38f12fd41864dd43249f17660bde3623e977796:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        }
+      ],
+      "nextAction": "Identify the container variant for each published resource table."
+    },
+    {
+      "key": "official-drop-table:c3dafa2b55b7d107baeb9dc1dfe673c986c1144b1560705924eec7daccecb1db:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Published table conflict documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Two published tables under the same source heading"
+        }
+      ],
+      "nextAction": "Identify the container variant for each published resource table."
     }
   ]
 }

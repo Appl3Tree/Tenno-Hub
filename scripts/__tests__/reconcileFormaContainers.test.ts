@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { buildSalvageJunctionTaskRoute } from "../lib/salvageJunctionTaskRoute";
 import { FORMA_ID } from "../lib/reconcileFormaMarket";
-import { LUA_FORMA_SOURCE, reconcileFormaContainers } from "../lib/reconcileFormaContainers";
+import { LUA_FORMA_SOURCE, normalizeFormaContainerRows, reconcileFormaContainers } from "../lib/reconcileFormaContainers";
 import type { OfficialRow } from "../lib/officialDropTables";
 
 const slugs = ["rare-orokin-storage-container", "reinforced-orokin-storage-container", "molted-cask", "ancient-molted-cask"];
@@ -24,6 +24,11 @@ describe("Forma container variants", () => {
         expect(puzzle?.prerequisites).toEqual([{ kind: "quest", id: "quest_the_second_dream" }]);
         expect(result.every(r => classifyRouteAvailability(r) === "permanent")).toBe(true);
         expect(result[2]?.prerequisites).toEqual([{ kind: "quest", id: "quest_angels_of_the_zariman" }]);
+    });
+    it("marks both rare-container rows as separately reconciled", () => {
+        const normalized = normalizeFormaContainerRows(official);
+        expect(normalized.filter(r => r.handledCurated)).toHaveLength(2);
+        expect(() => normalizeFormaContainerRows(official.slice(1))).toThrow();
     });
     it("rejects changed official rows or missing routes", () => {
         expect(() => reconcileFormaContainers(routes, official.slice(1), "test")).toThrow();

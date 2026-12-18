@@ -4,12 +4,12 @@
 
 The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding Tau specimen checkpoint is `d7f9424f`.
 
-The candidate contains 24,550 identities, 52,088 routes and 1,876 recipes. There are 10,546 scoped field reviews covering 13,426 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,487 identities are in progress, 19,137 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is 1f7c8f0d8efe4d470cc007cc1ffcade86d0fefebb0c55a1617bf97865f035d05.
+The candidate contains 24,550 identities, 52,088 routes and 1,876 recipes. There are 10,558 scoped field reviews covering 13,438 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,487 identities are in progress, 19,137 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is b69d4f514a62fc624b43e5fa746589a587f82a25b06dbae5db62765490e5a14d.
 
 | Milestone | State |
 | --- | --- |
 | M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
-| M1 | In progress. The source queue has 866 records, including 593 pending, 237 in progress, 22 blocked and 14 verified. |
+| M1 | In progress. The source queue has 865 records, including 580 pending, 249 in progress, 22 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
 | M4 | In progress. Shared details, grouped regional methods and quantity tables, filters, sorting and the Void Surplus reward table exist. Broader journeys remain open. |

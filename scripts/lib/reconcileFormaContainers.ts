@@ -17,6 +17,16 @@ const puzzleWiki = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: 
     sourceUrl: "https://wiki.warframe.com/w/Orokin_Moon", field: "Music puzzle reward container",
     confidence: "verified" as const };
 
+/** The rare-container heading includes the separate Lua puzzle roll.
+ * Both rows are projected to distinct routes by reconcileFormaContainers. */
+export function normalizeFormaContainerRows(rows: OfficialRow[]): OfficialRow[] {
+    const matches = rows.filter(r => r.section === "Resource Drops by Source" && r.sourceId === rareSource && r.label === "Forma");
+    if (matches.length !== 2 || !matches.some(r => r.chance === .5 && r.trigger === .25)
+        || !matches.some(r => r.chance === 1 && r.trigger === 1)) throw new Error("Rare Orokin Forma table changed.");
+    const handled = new Set(matches);
+    return rows.map(r => handled.has(r) ? { ...r, handledCurated: true } : r);
+}
+
 /** The official table uses one label for a guaranteed rare container and the
  * Lua puzzle container. Preserve the two opportunities and their distinct access. */
 export function reconcileFormaContainers(routes: readonly AcquisitionRoute[], official: readonly OfficialRow[], sha256: string): AcquisitionRoute[] {

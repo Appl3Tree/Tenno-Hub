@@ -1,3 +1,4 @@
+import { auditConflictingTables, buildConflictingTableReviews } from "./lib/conflictingPublishedTables";
 import { auditCorpusRamsled, buildCorpusRamsledReviews, type RamsledProjection } from "./lib/corpusRamsledResources";
 import { validateTauSpecimenSource, auditTauSpecimen, buildTauSpecimenReviews } from "./lib/tauSpecimenIdentity";
 import { TAU_COLEOPTERA_ID, TAU_SPECIMEN_BASE_ID } from "../src/domain/items/tauSpecimenIdentity";
@@ -50,7 +51,7 @@ import { auditWikiMarketEvidence } from "./lib/auditWikiMarketEvidence";
 import { auditPlatinumMarket } from "./lib/auditPlatinumMarket";
 import { auditMarketBlueprints } from "./lib/auditMarketBlueprints";
 import { BARO_FORMA_SOURCE, ARCHON_FORMA_SOURCE } from "./lib/reconcileFormaActivities";
-import { LUA_FORMA_SOURCE } from "./lib/reconcileFormaContainers";
+import { LUA_FORMA_SOURCE, normalizeFormaContainerRows } from "./lib/reconcileFormaContainers";
 import { OPERATIONAL_SUPPLY_SOURCE } from "./lib/reconcileOperationalSupply";
 import { FORMA_STORE_ID, FORMA_CANONICAL_ID, hasVerifiedFormaStoreAlias, hasVerifiedOrokinBlueprintAlias } from "./lib/catalogAcquisitionAliases";
 import { FORMA_ID } from "./lib/reconcileFormaMarket";
@@ -168,6 +169,7 @@ if (candidate) {
         throw new Error("Nitain evergreen offering changed.");
 
     const official = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8"));
+    normalizeFormaContainerRows(official.rows);
     auditOmniFormaSources(routes, official.rows);
     const nitainMissions = reconcileNitainMissionSources(routes, official.rows, official.sha256);
     const nitainMissionIds = new Set(nitainMissions.reviewed);
@@ -386,6 +388,9 @@ if (candidate) {
     auditKullervoBane(routes, official.rows);
     const kullervoLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/kullervo-bane-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(kullervoLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildKullervoBaneReviews(routes) })) throw new Error("Stale Kullervo's Bane reviews.");
+    auditConflictingTables(routes, official.rows);
+    const conflictLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/conflicting-table-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(conflictLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildConflictingTableReviews(routes) })) throw new Error("Stale conflicting table reviews.");
     const ramsledCrosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/corpus-ramsled-crosswalk.v1.auto.json", "utf8")) as { officialSha256: string; removed: RamsledProjection[] };
     if (ramsledCrosswalk.officialSha256 !== official.sha256) throw new Error("Stale Corpus Ramsled source fingerprint.");
     auditCorpusRamsled(routes, official.rows, ramsledCrosswalk.removed);
@@ -763,7 +768,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const scopedReviews = candidate ? [...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {

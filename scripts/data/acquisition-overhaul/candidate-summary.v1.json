@@ -26,7 +26,7 @@
       "vaulted-relic-required": 567
     }
   },
-  "routeSnapshotSha256": "1f7c8f0d8efe4d470cc007cc1ffcade86d0fefebb0c55a1617bf97865f035d05",
+  "routeSnapshotSha256": "b69d4f514a62fc624b43e5fa746589a587f82a25b06dbae5db62765490e5a14d",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5996,
@@ -1009,7 +1009,7 @@
         "ambiguous": 0
       },
       "Resource Drops by Source": {
-        "matched": 812,
+        "matched": 810,
         "unmatched": 881,
         "ambiguous": 0
       },
@@ -1020,9 +1020,9 @@
       }
     },
     "officialUnmatched": 867,
-    "officialConflictingContexts": 17,
+    "officialConflictingContexts": 16,
     "vendorUnresolved": {},
-    "queuedSourceRecords": 866
+    "queuedSourceRecords": 865
   },
   "note": "Candidate duplicates require context review. Existing evidence is indexed, not independently verified. Categories overlap.",
   "research": {
@@ -1030,13 +1030,13 @@
     "regionalEnemySourceCount": 710,
     "sourceWorkStatuses": {
       "blocked": 22,
-      "pending": 593,
-      "in progress": 237,
+      "in progress": 249,
+      "pending": 580,
       "verified": 14
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10546,
+    "fieldReviews": 10558,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 12,
@@ -1052,10 +1052,10 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4130,
-    "reviewedRoutes": 13426,
+    "reviewedRoutes": 13438,
     "itemStatuses": {
-      "pending": 19137,
-      "in progress": 4487,
+      "pending": 19136,
+      "in progress": 4488,
       "verified": 923,
       "blocked": 3
     },

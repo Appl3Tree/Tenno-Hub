@@ -302,3 +302,11 @@ Tau specimen checkpoint: matched the named Coleoptera carrier record to six offi
 ## Corpus Ramsled resource tables
 
 The official Corpus Ramsled heading repeats a complete Bloodfrenzy resource table. The four Corpus rewards use the 100% resource roll, with 37.94% Cubic Diodes and Ticor Plate, 22.11% Isos and 2.01% Aucrux Capacitors. Three misattributed routes were removed with a crosswalk to their Bloodfrenzy counterparts. Four scoped reviews remain in progress. [Published drop tables](https://www.warframe.com/droptables).
+
+## Conflicting published tables
+
+Eight Exo Tellurium sources and three Nav Coordinate containers retain their published alternatives without assigning them to unverified variants. The Deimos Juggernaut blueprint records both published rates and the intended 5% change in Hotfix 29.0.7. Twelve scoped reviews remain in progress. [Hotfix 29.0.7](https://www.warframe.com/en/patch-notes/pc/29-0-7).
+
+## Rare Orokin Forma source linkage
+
+The two published Forma rows are linked to the existing distinct container and Lua puzzle routes. Three focused Forma tests, the candidate audit and scoped lint pass. The twelve other published conflicts remain in progress.

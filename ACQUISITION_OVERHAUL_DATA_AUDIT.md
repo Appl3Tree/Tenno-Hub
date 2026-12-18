@@ -290,3 +290,11 @@ Tau specimen reconciliation: 6 formerly ambiguous source rows now resolve to the
 ## Corpus Ramsled resource reconciliation
 
 The Corpus resource table is preserved and three Bloodfrenzy-only projections are removed with a fingerprinted crosswalk. Four scoped reviews do not certify complete item acquisition.
+
+## Published table conflicts
+
+Twelve conflicting source records remain unresolved. Their route details now explain the competing published values, with the Deimos Juggernaut intended change linked to the official hotfix.
+
+## Rare Orokin Forma source linkage
+
+The two published Forma rows are linked to the existing distinct container and Lua puzzle routes. Three focused Forma tests, the candidate audit and scoped lint pass. The twelve other published conflicts remain in progress.
