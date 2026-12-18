@@ -1,0 +1,26 @@
+export type WarframeStatProfile = Record<string, unknown> & { displayName: string };
+
+export async function fetchWarframeStatProfile(
+    accountId: string,
+    fetchFn: typeof fetch = fetch,
+): Promise<WarframeStatProfile> {
+    const id = accountId.trim();
+    if (!id) throw new Error("Account ID is required.");
+
+    const response = await fetchFn(`https://api.warframestat.us/profile/${encodeURIComponent(id)}`);
+    if (!response.ok) throw new Error(`API returned ${response.status} ${response.statusText}`);
+    const profile: unknown = await response.json();
+    if (!profile || typeof profile !== "object" || Array.isArray(profile) ||
+        !("displayName" in profile) || typeof profile.displayName !== "string" || !profile.displayName.trim()) {
+        throw new Error("WarframeStatus returned an invalid profile.");
+    }
+    const record = profile as Record<string, unknown>;
+    const rawId = record.AccountId ?? record.accountId;
+    const returnedId = typeof rawId === "string" ? rawId :
+        rawId && typeof rawId === "object" && "$oid" in rawId && typeof rawId.$oid === "string" ? rawId.$oid : undefined;
+    if (returnedId && returnedId.toLowerCase() !== id.toLowerCase()) {
+        throw new Error("WarframeStatus returned a different account.");
+    }
+    // Bind the response to the requested ID for account-isolation checks on import.
+    return { ...record, accountId: returnedId ?? id } as WarframeStatProfile;
+}
