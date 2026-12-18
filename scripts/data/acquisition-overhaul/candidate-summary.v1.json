@@ -26,7 +26,7 @@
       "vaulted-relic-required": 567
     }
   },
-  "routeSnapshotSha256": "30c257ce7508c286833b366a3550aba0b2365b059d6dac8c674d8589b493533a",
+  "routeSnapshotSha256": "7c3c06c9e0505ec2df99d94b557044a6c29585fff1ac88535e8ab0ab46c14709",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
@@ -950,7 +950,7 @@
       },
       "Relics": {
         "matched": 20032,
-        "unmatched": 8,
+        "unmatched": 0,
         "ambiguous": 0
       },
       "Keys": {
@@ -1019,10 +1019,10 @@
         "ambiguous": 0
       }
     },
-    "officialUnmatched": 881,
+    "officialUnmatched": 873,
     "officialConflictingContexts": 26,
     "vendorUnresolved": {},
-    "queuedSourceRecords": 889
+    "queuedSourceRecords": 881
   },
   "note": "Candidate duplicates require context review. Existing evidence is indexed, not independently verified. Categories overlap.",
   "research": {
@@ -1030,13 +1030,13 @@
     "regionalEnemySourceCount": 710,
     "sourceWorkStatuses": {
       "blocked": 22,
-      "pending": 616,
+      "pending": 608,
       "in progress": 237,
       "verified": 14
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10462,
+    "fieldReviews": 10470,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 12,

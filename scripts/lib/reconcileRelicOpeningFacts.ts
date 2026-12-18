@@ -1,3 +1,4 @@
+import { eternaEvidence } from "./requiemEterna";
 import { createHash } from "node:crypto";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 
@@ -36,13 +37,14 @@ export function reconcileRelicOpeningFacts(routes: readonly AcquisitionRoute[], 
                 || !route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 42")) {
                 return fail("unrefinable relic evidence needs review");
             }
-            const evidence = [...route.evidence.filter(e => e.dataset !== "Warframe Wiki: Void Relics"),
+            const evidence = [...route.evidence.filter(e => e.dataset !== "Warframe Wiki: Void Relics" && e.dataset !== eternaEvidence.dataset),
+                eternaEvidence,
                 { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Void Relics",
                     field: "Opening requirements and optional refinement costs", sourceUrl: "https://wiki.warframe.com/w/Void_Relics", confidence: "verified" as const }];
             const prerequisites = [...route.prerequisites.filter(gate => gate.id !== "activity/void-fissure"),
                 { kind: "other" as const, id: "activity/void-fissure" }];
             matched++;
-            return { ...route, prerequisites, prerequisitesDisposition: "partially-known" as const, evidence };
+            return { ...route, quantityMin: 1, quantityMax: 1, prerequisites, prerequisitesDisposition: "partially-known" as const, evidence };
         }
         if (!refinement || !(refinement in costs)) return fail("unrefinable or unestablished refinement");
         const path = route.context.tableId?.startsWith("relic-opening/") ? route.context.tableId.slice("relic-opening/".length) : undefined;

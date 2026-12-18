@@ -271,3 +271,7 @@ The published Normal Vainthorn slots award 6, 7 or 8 at 33.3%, 33.4% and 33.3%. 
 ## Identified mod rewards and Tyana fragments
 
 Exact-source identity mappings resolve six ambiguous published mod slots. The Otak route requires 60 Belric and 60 Rania Crystal Fragments. Each fragment has a normal rotation reward and conditional normal and Steel Path collection routes. The official patch describes alternating collection rewards of five or seven. Scorch retains the event label and unknown current access. Thirteen scoped reviews preserve these facts without certifying the complete items. [Update 32.3](https://www.warframe.com/en/patch-notes/pc/32-3-0), [Update 33](https://www.warframe.com/en/patch-notes/pc/33-0-0), [Otak](https://wiki.warframe.com/w/Otak).
+
+## Requiem Eterna reward evidence
+
+The eight published 9.5% Intact rows conflict with the Update 42 description of an unrefinable eight-way equal pool. Preserve the original rows as source evidence and use 12.5% for each opening. Eight scoped reviews were migrated without certifying complete item acquisition. [Update 42](https://www.warframe.com/en/patch-notes/pc/42-0-0).

@@ -280,3 +280,7 @@ Reconciled three Normal Vainthorn slots and added three Steel Path outcomes from
 ## Identified mod rewards and Tyana fragments
 
 Resolved six published reward slots to exact Scorch, Seeker, Retribution and Arcane Steadfast identities. Normal Circuit tiers remain weekly randomized; the published Tikoloshe event version of Scorch has unverified current access. Added the Otak exchange and six Belric/Rania rotation and collection routes. The collection reward alternates, and Steel Path collection awards seven fragments. The official Update 32.3 notes specify five per normal rotation. [Update 32.3](https://www.warframe.com/en/patch-notes/pc/32-3-0), [Update 33](https://www.warframe.com/en/patch-notes/pc/33-0-0), [Otak](https://wiki.warframe.com/w/Otak).
+
+## Requiem Eterna reward evidence
+
+Update 42 specifies eight equally likely rewards and no refinement. The published rows label them Intact and list 9.5% each. The opening model already used 12.5%; its evidence now records the official conflict, and eight reviews retain their fingerprint lineage. [Update 42](https://www.warframe.com/en/patch-notes/pc/42-0-0).

@@ -1,3 +1,4 @@
+import { auditEterna, buildEternaReviews } from "./lib/requiemEterna";
 import { currencyRewardBucket, currencyRewardBucketPath } from "../src/domain/items/currencyRewardData";
 import { auditIdentifiedModRewards, buildIdentifiedModReviews } from "./lib/identifiedModRewards";
 import { auditAbyssalVainthorn, buildAbyssalReviews } from "./lib/abyssalVainthorn";
@@ -380,6 +381,9 @@ if (candidate) {
     auditKullervoBane(routes, official.rows);
     const kullervoLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/kullervo-bane-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(kullervoLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildKullervoBaneReviews(routes) })) throw new Error("Stale Kullervo's Bane reviews.");
+    auditEterna(routes, official.rows);
+    const eternaLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/requiem-eterna-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(eternaLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildEternaReviews(routes) })) throw new Error("Stale Eterna reviews.");
     auditIdentifiedModRewards(routes, official.rows);
     const identifiedLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/identified-mod-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(identifiedLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildIdentifiedModReviews(routes) })) throw new Error("Stale identified mod reviews.");
@@ -733,7 +737,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const scopedReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildAbyssalReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {
@@ -965,9 +969,18 @@ if (candidate) {
             || m.from === m.to || !m.reason || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== followMarketRefresh(m.key, m.to)))
         throw new Error("Stale Platinum Market review migration.");
     const reviewByKey = new Map(reviews.reviews.map((r: { key: string; fingerprint?: string }) => [r.key, r]));
+    const eternaMigrations = JSON.parse(await readFile("scripts/data/acquisition-overhaul/eterna-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{ key: string; from: string; to: string; reason: string }> };
+    const eternaByKey = new Map(eternaMigrations.migrations.map(m => [m.key, m]));
+    if (eternaMigrations.schemaVersion !== 1 || eternaByKey.size !== 8 || eternaMigrations.migrations.length !== 8
+        || eternaMigrations.migrations.some(m => !m.key.endsWith("|data:relic/requiem/eterna") || !m.reason
+            || !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to) || m.from === m.to
+            || migrations.migrations.find(prior => prior.key === m.key)?.to !== m.from
+            || (reviewByKey.get(m.key) as { fingerprint?: string } | undefined)?.fingerprint !== m.to))
+        throw new Error("Stale Eterna review migration.");
     if (migrations.schemaVersion !== 1 || new Set(migrations.migrations.map(m => m.key)).size !== migrations.migrations.length
         || migrations.migrations.some(m => !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to)
-            || m.from === m.to || !m.reason || (reviewByKey.get(m.key) as { fingerprint?: string } | undefined)?.fingerprint !== followMarketRefresh(m.key, m.to)))
+            || m.from === m.to || !m.reason || (reviewByKey.get(m.key) as { fingerprint?: string } | undefined)?.fingerprint !== (eternaByKey.get(m.key)?.from === m.to ? eternaByKey.get(m.key)!.to : followMarketRefresh(m.key, m.to))))
         throw new Error("Stale relic review migration.");
 }
 

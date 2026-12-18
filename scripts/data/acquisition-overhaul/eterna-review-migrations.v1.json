@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalEightMod|data:relic/requiem/eterna",
+      "from": "cbf68c2d5378c0d1a5b9a3585657717111d462a12bb5b317612749d858b4149e",
+      "to": "93983c1c45311f64e7e0e3cb1fa5ecb86c643d585ff9a977595aeb4f429f6ae0",
+      "reason": "Official Update 42 establishes unrefinable equal-chance rewards; retain the conflicting published 9.5% rows as evidence."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalFiveMod|data:relic/requiem/eterna",
+      "from": "783edfdd8d5e846b20279a079e89cd168318f7de22b491dd209c5ff0af8e82f5",
+      "to": "73aae6c2ebe64b59759f4237a691bdcd5fc2da713b95e5d72ee0c839c601eba8",
+      "reason": "Official Update 42 establishes unrefinable equal-chance rewards; retain the conflicting published 9.5% rows as evidence."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalFourMod|data:relic/requiem/eterna",
+      "from": "f67974dfeca42e25c3f74c5de56ae310a8f00cc19b89e8dbfdbded9593fff8f6",
+      "to": "bff6ef82bf5da4e0401bc12dabbdc3d3ea15350eedc04aca03162e66268ee7af",
+      "reason": "Official Update 42 establishes unrefinable equal-chance rewards; retain the conflicting published 9.5% rows as evidence."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalOneMod|data:relic/requiem/eterna",
+      "from": "ccb1482cb2f3901150046d9acf14d7e5e19a82867056892e9aaf7bfe63065fce",
+      "to": "e668cca46afbcebebdbc79164d3181101cc7fa93700f10895682f1160d343148",
+      "reason": "Official Update 42 establishes unrefinable equal-chance rewards; retain the conflicting published 9.5% rows as evidence."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalSevenMod|data:relic/requiem/eterna",
+      "from": "56e569c194f72ddc41205b340d53498e1aac2c67c826379d84c8c06bfeeec3c6",
+      "to": "7d19a474351f3fd54c9a76b3a226b4cfa77bb441be2816ec4f9f4066516a9039",
+      "reason": "Official Update 42 establishes unrefinable equal-chance rewards; retain the conflicting published 9.5% rows as evidence."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalSixMod|data:relic/requiem/eterna",
+      "from": "622acc8b2c95c256d0404dd820cf7835ed80170676855b8c1f34b3b2a63fb0ae",
+      "to": "8f4a35bea0e2f0010ade3aa387121c45df63ee0a9ed3a4afdf3453fc5415ea8a",
+      "reason": "Official Update 42 establishes unrefinable equal-chance rewards; retain the conflicting published 9.5% rows as evidence."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalThreeMod|data:relic/requiem/eterna",
+      "from": "31c83dc02c06afa320cd781fa680e3657d9469e490bbd0c6c8fcf16da55824dd",
+      "to": "5944ca7ee822354ac02e1d0c372610648a3bf3bd385722ed3b9a488e4a0c44db",
+      "reason": "Official Update 42 establishes unrefinable equal-chance rewards; retain the conflicting published 9.5% rows as evidence."
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalTwoMod|data:relic/requiem/eterna",
+      "from": "040512fa57c6527181d99d7c11b57f32a4bd16e8ba3ebc2c8661e2c69186f41c",
+      "to": "d7bedbe96a6223fb463b7486568719beaba1ca48225cdb50cc45dddeabe79459",
+      "reason": "Official Update 42 establishes unrefinable equal-chance rewards; retain the conflicting published 9.5% rows as evidence."
+    }
+  ]
+}

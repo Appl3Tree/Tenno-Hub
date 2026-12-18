@@ -315,3 +315,7 @@ Nine focused tests across three files passed. Production build, source and prere
 ## Identified mod rewards and Tyana fragments
 
 Eleven focused tests across four files passed. Production build, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, scoped ESLint, and candidate and both baseline audits passed. Repeat generation reproduced compressed SHA256 3d9abd02b502554b738be2f9d660845a9284128765a5de47d4e041631ea080f8. Full regression and independent/browser acceptance remain open.
+
+## Requiem Eterna checkpoint
+
+Focused Eterna, relic-facts and identified-mod tests passed. Candidate and both baseline audits, build, source and farming audits, snapshot and recommendation/production validators, scoped ESLint, and deterministic regeneration passed. Compressed SHA256 3991931d30ca3ea6b2816ff808006d5f508057f4728f5d5b456eb1128188c53b. The first audit exposed evidence ordering and stale review fingerprints, which were corrected and rechecked. Full regression and independent/browser acceptance remain open.

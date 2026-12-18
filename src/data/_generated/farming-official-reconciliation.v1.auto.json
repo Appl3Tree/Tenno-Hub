@@ -20,14 +20,14 @@
   },
   "matched": 34843,
   "unchangedRoutes": 32642,
-  "unmatched": 9181,
+  "unmatched": 9173,
   "ambiguous": 0,
   "correctedRoutes": 1686,
   "conflictingOfficialContexts": 26,
   "gapCountsByReason": {
     "reward-label-not-mapped": 4352,
     "reward-route-missing": 3282,
-    "context-mismatch": 306,
+    "context-mismatch": 298,
     "source-route-missing": 1223,
     "ambiguous-reward-identity": 8,
     "source-identity-unregistered": 10,
@@ -35,7 +35,7 @@
   },
   "gapCountsByIdentityResolution": {
     "canonical-missing": 5046,
-    "canonical-exact": 4027,
+    "canonical-exact": 4019,
     "source-alias-exact": 125,
     "canonical-ambiguous": 9
   },
@@ -47,7 +47,7 @@
     },
     "Relics": {
       "matched": 20032,
-      "unmatched": 8,
+      "unmatched": 0,
       "ambiguous": 0
     },
     "Keys": {
@@ -125,11 +125,11 @@
   "rowsResolvedByRegionalBosses": 10,
   "ambiguousRelicLocations": 0,
   "rowsCoveredByOfficialEvidence": 43143,
-  "unmatchedAfterOfficialAdditions": 881,
+  "unmatchedAfterOfficialAdditions": 873,
   "unresolvedGapCountsByReason": {
     "ambiguous-reward-identity": 8,
     "conflicting-official-rows": 22,
-    "context-mismatch": 11,
+    "context-mismatch": 3,
     "reward-label-not-mapped": 261,
     "source-route-missing": 587
   },
