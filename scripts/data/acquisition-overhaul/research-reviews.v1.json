@@ -87437,6 +87437,401 @@
         }
       ],
       "nextAction": "Recheck when Market or exported recipe facts change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/ShipDecos/Deimos/DaughterTokenShipDeco|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/DaughterTokenShipDeco",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "57d604e62bd55dc4b3d0ba3ec9de67827251c3d6eec1b09acecea0f07f1313f0",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "5 Grandmother Token + 10 Daughter Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/decorate/daughter-token-ornament",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/ShipDecos/Deimos/FatherTokenShipDeco|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/FatherTokenShipDeco",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "43425326fa28766328d7f55df98899ff9b300b79494aa4476c1ab49a3ebc70d6",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "5 Grandmother Token + 10 Father Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/decorate/father-token-ornament",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/ShipDecos/Deimos/MotherTokenShipDeco|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/MotherTokenShipDeco",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "c2e2ef2d150361cad3989addee2bbdf947633a80629d6d6843a141b477111779",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "5 Grandmother Token + 10 Mother Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/decorate/mother-token-ornament",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/ShipDecos/Deimos/OtakTokenShipDeco|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/OtakTokenShipDeco",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "a20299e2c05f7b658f139441b549f9a6e10f1e13f059723bac2b19a17d409477",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "5 Grandmother Token + 10 Otak Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/decorate/otak-token-ornament",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/ShipDecos/Deimos/SonTokenShipDeco|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/SonTokenShipDeco",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "b136afefe502e571664afa30b0fce874cdd54fd629ceb658df1c68870784dce9",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "5 Grandmother Token + 10 Son Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/decorate/son-token-ornament",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/ShipDecos/Deimos/GrandmotherTokenShipDeco|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/GrandmotherTokenShipDeco",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "1ff796af018663fe647f1fb44a3c36808bc8734a3f896be6fcdf4a9086313ef5",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "10 Grandmother Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/decorate/grandmother-token-ornament",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBouncy|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBouncy",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "05a1b845b4c34ee1c04edfeda37cb1680b13d28ec2299da2f8ab731d3dc38e13",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "50 Grandmother Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/captura/deimos-vault-scene",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBreakthrough|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBreakthrough",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "f538433106598ca877fb4267940f5ffc7214fe164ddb5e8979c0e741e20b0135",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "50 Grandmother Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/captura/deimos-breakthrough-scene",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosCatacombs|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosCatacombs",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "f0a25e3f8fe6b1a6e8e9e4bf841725dc49970aa26e6cec1371199eee1d2d78b8",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "50 Grandmother Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/captura/deimos-catacombs-scene",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosDownfall|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosDownfall",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "85f8e1579dc80024ad16e249a69c4f1149dae3af66646ad6c4164e9e75b4b505",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "50 Grandmother Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/captura/deimos-downfall-scene",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosObsession|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosObsession",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "483d48b3a294280868dbf050d62a5d032056ed57262fce38697291eef5cd8a63",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "50 Grandmother Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/captura/deimos-underground-scene",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosTunnels|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosTunnels",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "8d993a1f003496f61569c6046b9234bbce2eafcc4ae466593085c293e22b850b",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "50 Grandmother Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/captura/deimos-tunnels-scene",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Deimos/SeriglassShard|data:vendor/deimos/grandmother",
+      "itemId": "items:/Lotus/Types/Items/Deimos/SeriglassShard",
+      "sourceId": "data:vendor/deimos/grandmother",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "8abdd3fdf135d120f9632119099d34d440938a94fa7f306f0216d860ad0e21df",
+      "disposition": "Fixed Grandmother exchange",
+      "fields": {
+        "quantity": "1 item per exchange",
+        "chance": "guaranteed exchange",
+        "costs": "10 Grandmother Token",
+        "prerequisites": "Complete Heart of Deimos to access Grandmother",
+        "availability": "Permanent vendor exchange"
+      },
+      "evidence": [
+        {
+          "url": "https://warplantool.com/resources/seriglass-shard",
+          "scope": "Exact Grandmother exchange, cost and item",
+          "version": "Observed 2026-12-17"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+          "scope": "Heart of Deimos unlocks Grandmother and her offerings",
+          "version": "Update 29"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/41-0-0",
+          "scope": "Price reduced to 10 Grandmother Tokens",
+          "version": "Update 41"
+        }
+      ],
+      "nextAction": "Recheck when the vendor listing or access requirements change."
     }
   ]
 }

@@ -335,3 +335,8 @@ Six token ornaments use fixed token exchanges. Eight Requiem glyphs use 15 Grand
 ## Grandmother scenes and Seriglass
 
 Six Deimos Captura scenes cost 50 Grandmother Tokens each. Seriglass costs 10 after Update 41. Each exchange gives one item and requires the Heart of Deimos vendor unlock.
+
+
+## Grandmother item certifications
+
+Thirteen permanent exchanges now have full-route certifications with exact token costs and vendor access evidence. The eight rotating glyphs retain scoped reviews until current rotation availability is established.

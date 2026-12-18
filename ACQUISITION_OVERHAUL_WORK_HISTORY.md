@@ -347,3 +347,8 @@ Corrected purchase quantities and access for six token ornaments and eight Requi
 ## Grandmother scenes and Seriglass
 
 Extended the fixed-exchange projection to six Captura scenes and Seriglass Shard. The official Update 41 price change confirms 10 Grandmother Tokens for the shard. The crosswalk now preserves 21 prior route identities.
+
+
+## Grandmother item certifications
+
+Certified the six permanent token ornaments, six Captura scenes and Seriglass Shard after checking each exact item has one current route and no output recipe. Eight rotating glyphs remain under scoped review.
