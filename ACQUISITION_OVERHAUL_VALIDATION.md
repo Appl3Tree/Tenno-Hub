@@ -553,3 +553,9 @@ Forty duplicate category projections were matched to unique published mission sl
 The pinned official cache crosswalk reconciles 121 additional resource slots and 91 rare-resource slots. Four missing Neurodes quantities were recovered from unique official matches. Three redundant Gallium aggregate projections were removed after verifying the two- and three-unit slots. Twenty previous scoped reviews retain their original fingerprints in the migration record. Unmatched chart nodes remain unavailable for recommendations.
 
 Six focused tests pass. The candidate audit, generated search audit, farming availability and obtainability audits, progress generation, scoped ESLint and production build pass. The build retains the existing large-chunk warning. The optimizer comparison queue is unchanged and final regression acceptance remains open.
+
+## Currency cache and Star Chart validation
+
+The official-to-generated audit reconciles 460 published cache currency rows to 259 payout groups. It verifies quantities and summed chances against all original slots, preserving the slot probabilities. The audit records 68 chart-mapped source IDs and one unconfirmed source. Event access remains unconfirmed. The chart now resolves cache and Proxima aliases and displays the number of caches required when the rotation is published.
+
+Twelve focused currency tests, the candidate audit, progress check, scoped ESLint, TypeScript and production build pass. The build retains the existing large-chunk warning. Currency payouts are tracked separately from catalog identities. The optimizer comparison queue is unchanged.

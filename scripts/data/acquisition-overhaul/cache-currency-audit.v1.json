@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "publishedRows": 460,
+  "payoutGroups": 259,
+  "combinedGroups": 87,
+  "redundantPayoutProjectionsRemoved": 201,
+  "sourceCount": 69,
+  "chartMappedSources": 68,
+  "chartUnconfirmedSources": [
+    "data:node/neptune/nugua-mines-caches"
+  ],
+  "eventSources": [
+    "data:node/eris-mortem/candiru-caches",
+    "data:node/eris-mortem/lepis-caches",
+    "data:node/eris-mortem/psoro-caches",
+    "data:node/eris-mortem/viver-caches",
+    "data:node/mercury/neruda-caches",
+    "data:node/neptune/halimede-caches",
+    "data:node/neptune/thalassa-caches",
+    "data:node/pluto/charon-caches",
+    "data:node/saturn/pallene-caches",
+    "data:node/sedna/phithale-caches",
+    "data:node/uranus/portia-caches",
+    "data:node/uranus/prospero-caches",
+    "data:node/uranus/setebos-caches"
+  ],
+  "evidence": [
+    "https://www.warframe.com/droptables",
+    "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973"
+  ],
+  "scope": "Currency payouts are tracked separately from Lotus catalog identities. Event access remains unconfirmed."
+}

@@ -8,11 +8,13 @@ The ledger contains 24,555 identities. 990 are fully verified, including 69 acqu
 
 The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,404 unknown-chance routes, including 24 explicitly unpublished chances. The strict published-probability lead count is 1, with 1 conflicting lead.
 
-The latest batch reconciles 121 Morphics, Polymer Bundle, Nano Spores, Neurodes, Plastids and Circuits cache slots and 91 Gallium, Argon Crystal and Tellurium slots. Four Neurodes quantities were recovered. Three redundant Gallium projections were removed after matching distinct published quantity slots. Current access remains unconfirmed where the chart lacks a matching node. The earlier review fingerprints and source crosswalks are preserved.
+The latest currency-cache review reconciles 460 official rows into 259 payout groups. It removes 201 redundant projections while retaining the published slot probabilities. The Star Chart now loads cache currency rewards and labels unconfirmed event tables. Of 69 source IDs, 68 map to chart variants, one remains unconfirmed, and event access remains unconfirmed. Currency payouts have no Lotus item identity and do not increase the verified item count.
+
+The preceding batch reconciled 121 additional and 91 rare-resource cache slots. Four Neurodes quantities were recovered and three redundant Gallium projections removed. Earlier review fingerprints and source crosswalks remain preserved.
 
 Against the pinned baseline, 13,759 route IDs were added, 8,055 removed, and 30,414 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: reconcile published Endo and Credit cache rewards against current chart nodes, preserving distinct quantities and rotations. Continue exact-ID completeness reviews in transitive-impact order. The optimizer queue remains unchanged.
+Next task: investigate remaining cache reward families and current node access, starting with Nitain Extract and Railjack equipment; preserve distinct quantities and rotations. Continue exact-ID completeness reviews in transitive-impact order. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

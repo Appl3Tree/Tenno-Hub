@@ -88,12 +88,53 @@ function hallowedFlameCurrencySlots(rows: OfficialRow[]) {
     return slots;
 }
 
+/** A cache rotation is one complete reward roll. Repeated currency labels
+ * within that table describe mutually exclusive slots of the same payout. */
+function missionCacheCurrencySlots(rows: OfficialRow[]) {
+    const tables = new Map<string, number[]>();
+    for (const [index, row] of rows.entries()) {
+        if (row.section !== "Missions" || row.gameMode !== "Caches") continue;
+        const key = JSON.stringify([row.sourceId, row.rotation, row.isEvent ?? false]);
+        const table = tables.get(key) ?? []; table.push(index); tables.set(key, table);
+    }
+    const slots = new Map<number, { indexes: number[]; chances: number[] }>();
+    for (const indexes of tables.values()) {
+        const labels = new Map<string, number[]>();
+        const counted = new Set<string>();
+        let total = 0;
+        for (const index of indexes) {
+            const row = rows[index]!;
+            if (row.trigger !== undefined) throw new Error("Resource cache currency trigger changed.");
+            if (parseOfficialCurrencyLabel(row.label)) {
+                const group = labels.get(row.label) ?? [];
+                group.push(index); labels.set(row.label, group);
+                total += row.chance;
+            } else if (row.combinedSlotChances) {
+                if (!counted.has(row.label)) {
+                    total += row.combinedSlotChances.reduce((sum, chance) => sum + chance, 0);
+                    counted.add(row.label);
+                }
+            } else total += row.chance;
+        }
+        if (labels.size && Math.abs(total - 1) > indexes.length * .00005001)
+            throw new Error("Resource cache currency table changed: " + rows[indexes[0]!]!.sourceId);
+        for (const group of labels.values()) {
+            if (group.length < 2) continue;
+            const chances = group.map(index => rows[index]!.chance);
+            const chance = chances.reduce((sum, value) => sum + value, 0);
+            if (chance > 1) throw new Error("Invalid resource cache currency slots.");
+            group.forEach(index => slots.set(index, { indexes: group, chances }));
+        }
+    }
+    return slots;
+}
+
 /** Currency payouts have no Lotus item identity. Keep their exact published roll
  * contexts in the same source index without manufacturing catalog items. */
 export function buildOfficialCurrencyRewards(rows: OfficialRow[], sources: Readonly<Record<string, { label: string }>>) {
     const indexReport = buildIndexCurrencyRewards(rows, sources);
     const orphix = buildOrphixCurrencyRewards(rows);
-    const cacheSlots = hallowedFlameCurrencySlots(rows);
+    const cacheSlots = new Map([...hallowedFlameCurrencySlots(rows), ...missionCacheCurrencySlots(rows)]);
     const entries = new Map<string, { reward: CurrencyReward; indexes: number[] }>();
     const conflicts = new Set<string>();
     const missionSlots = new Map<string, number>();

@@ -39,7 +39,18 @@ export function currencyRewardBucketPath(bucket: number): string {
 /** Star Chart node IDs preserve the mission path used by the official table. */
 export function currencySourceForStarChartNode(nodeId: string | null): string | null {
     if (!nodeId?.startsWith("node:mr/")) return null;
-    return "data:node/" + nodeId.slice("node:mr/".length).replace(/^eris\//, "eris-mortem/");
+    const path = nodeId.slice("node:mr/".length);
+    const cache = path.endsWith("-(caches)");
+    let [region, node] = (cache ? path.slice(0, -"-(caches)".length) : path).split("/");
+    if (!region || !node) return null;
+    if (region === "eris") region = "eris-mortem";
+    if (region === "veil") region = "veil-proxima";
+    if (cache && region === "veil-proxima") {
+        const aliases: Record<string, string> = { "h-2-cloud": "h2-cloud", "lu-yan": "luyan", "r-9-cloud": "r9-cloud" };
+        node = aliases[node] ?? node;
+    }
+    if (cache && region === "venus" && node === "orvin-haarc") node = "orvinhaarc";
+    return "data:node/" + region + "/" + node + (cache ? "-caches" : "");
 }
 
 /** Preserve the local name for Credits in Tau while keeping one currency balance. */

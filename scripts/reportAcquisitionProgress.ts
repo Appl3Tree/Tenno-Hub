@@ -102,6 +102,8 @@ const report = {
         distinctEnemyModSlots: routes.filter(r => r.evidence.some(e => e.field === "Distinct enemy mod table distribution")).length,
         silverGroveLegacyRecipeOverrides: (JSON.parse(readFileSync("scripts/data/farmingPlannerOverrides.v1.json", "utf8")) as { overrides: { id: string }[] }).overrides.filter(o => o.id === "recipe.silver-grove-legacy-quest-key").length,
         silverGroveInternalIdentities: items.filter(i => ["items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain", "items:/Lotus/Types/Keys/FairyQuestKeyBlueprint"].includes(i.id) && i.disposition === "verified non-item entity").length,
+        currencyCachePublishedRows: (JSON.parse(readFileSync(dir + "cache-currency-audit.v1.json", "utf8")) as { publishedRows: number }).publishedRows,
+        currencyCacheRedundantProjectionsRemoved: (JSON.parse(readFileSync(dir + "cache-currency-audit.v1.json", "utf8")) as { redundantPayoutProjectionsRemoved: number }).redundantPayoutProjectionsRemoved,
         rareResourceCacheSlots: routes.filter(r => ["Gallium", "ArgonCrystal", "Tellurium"].some(path =>
             r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/" + path) && r.context.gameMode === "Caches").length,
         rareResourceCacheDuplicateProjectionsRemoved: (JSON.parse(gunzipSync(readFileSync(dir + "rare-resource-cache-crosswalk.v1.auto.json.gz")).toString("utf8")) as {

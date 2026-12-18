@@ -42,6 +42,8 @@
     "distinctEnemyModSlots": 117,
     "silverGroveLegacyRecipeOverrides": 1,
     "silverGroveInternalIdentities": 2,
+    "currencyCachePublishedRows": 460,
+    "currencyCacheRedundantProjectionsRemoved": 201,
     "rareResourceCacheSlots": 91,
     "rareResourceCacheDuplicateProjectionsRemoved": 3,
     "additionalResourceCacheSlots": 121,

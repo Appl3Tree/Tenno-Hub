@@ -114,3 +114,28 @@ it("combines Hallowed Flame currency slots only within a complete rotation", () 
     expect([...result.coveredRowIndexes]).toEqual([0, 1, 2]);
     expect(() => buildOfficialCurrencyRewards(rows.slice(0, 3), {})).toThrow("cache table changed");
 });
+
+it("combines repeated currency slots in a complete resource cache rotation", () => {
+    const sourceId = "data:node/mercury/terminus-caches";
+    const row = { section: "Missions", sourceId, gameMode: "Caches", rotation: "B", label: "400 Endo", chance: .2 };
+    const result = buildOfficialCurrencyRewards([row, { ...row, chance: .3 }, { ...row, label: "800 Endo", chance: .5 }],
+        { [sourceId]: { label: "Mercury - Terminus (Caches)" } });
+    expect(result.rewards).toHaveLength(2);
+    expect(result.rewards.find(r => r.unitsPerBundle === 400)).toMatchObject({
+        publishedSlotChances: [.2, .3], chance: { kind: "known", value: .5 } });
+    expect([...result.coveredRowIndexes].sort()).toEqual([0, 1, 2]);
+    expect(() => buildOfficialCurrencyRewards([row, row], {})).toThrow("cache currency table changed");
+});
+
+it("resolves chart cache variants to their official source", () => {
+    expect(currencySourceForStarChartNode("node:mr/mercury/terminus-(caches)"))
+        .toBe("data:node/mercury/terminus-caches");
+    expect(currencySourceForStarChartNode("node:mr/eris/naeglar-(caches)"))
+        .toBe("data:node/eris-mortem/naeglar-caches");
+    expect(currencySourceForStarChartNode("node:mr/veil/h-2-cloud-(caches)"))
+        .toBe("data:node/veil-proxima/h2-cloud-caches");
+    expect(currencySourceForStarChartNode("node:mr/venus/orvin-haarc-(caches)"))
+        .toBe("data:node/venus/orvinhaarc-caches");
+    expect(currencySourceForStarChartNode("node:mr/earth/cervantes"))
+        .toBe("data:node/earth/cervantes");
+});

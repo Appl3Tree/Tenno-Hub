@@ -1312,21 +1312,28 @@ export default function StarChartMap(props: {
      * names with quantities (e.g. "400 Endo", "2X Orokin Cell") and include items
      * like Endo / Cyclone Kraken that have no catalog entry.
      */
-    const currencyNodeId = !activeTab || !["all", "base", "mission_rewards"].includes(activeTab.kind) ? null
-        : steelPathMode ? tabsForPanel.find(tab => tab.kind === "extra")?.nodeId ?? null : activeTab.nodeId;
-    const currencySourceId = currencySourceForStarChartNode(currencyNodeId);
-    const [currencyState, setCurrencyState] = useState<{ sourceId: string; rewards: CurrencyReward[]; error?: boolean } | null>(null);
+    const currencySourceIds = useMemo(() => {
+        if (!activeTab || !["all", "base", "mission_rewards", "caches"].includes(activeTab.kind)) return [];
+        const nodeId = activeTab.kind === "caches" ? activeTab.nodeId : steelPathMode ? tabsForPanel.find(tab => tab.kind === "extra")?.nodeId ?? null : activeTab.nodeId;
+        const ids = [currencySourceForStarChartNode(nodeId)];
+        if (activeTab.kind === "all" && !steelPathMode)
+            ids.push(currencySourceForStarChartNode(tabsForPanel.find(tab => tab.kind === "caches")?.nodeId ?? null));
+        return [...new Set(ids.filter((id): id is string => !!id))];
+    }, [activeTab, steelPathMode, tabsForPanel]);
+    const currencySourceKey = JSON.stringify(currencySourceIds);
+    const [currencyState, setCurrencyState] = useState<{ sourceKey: string; rewards: CurrencyReward[]; error?: boolean } | null>(null);
     useEffect(() => {
-        if (!currencySourceId) return;
+        const sourceIds: string[] = JSON.parse(currencySourceKey);
+        if (!sourceIds.length) return;
         let cancelled = false;
-        getCurrencyRewardsForSource(currencySourceId).then(rewards => {
-            if (!cancelled) setCurrencyState({ sourceId: currencySourceId, rewards });
+        Promise.all(sourceIds.map(getCurrencyRewardsForSource)).then(rewards => {
+            if (!cancelled) setCurrencyState({ sourceKey: currencySourceKey, rewards: rewards.flat() });
         }).catch(() => {
-            if (!cancelled) setCurrencyState({ sourceId: currencySourceId, rewards: [], error: true });
+            if (!cancelled) setCurrencyState({ sourceKey: currencySourceKey, rewards: [], error: true });
         });
         return () => { cancelled = true; };
-    }, [currencySourceId]);
-    const currencyRewards = useMemo(() => currencyState?.sourceId === currencySourceId ? currencyState.rewards : [], [currencyState, currencySourceId]);
+    }, [currencySourceKey]);
+    const currencyRewards = useMemo(() => currencyState?.sourceKey === currencySourceKey ? currencyState.rewards : [], [currencyState, currencySourceKey]);
     const indexWagers = currencyRewards.some(reward => !!reward.indexWager);
     const currencyLabels = useMemo(() => new Set(currencyRewards.map(reward =>
         JSON.stringify([reward.sourceLabel.toLowerCase(), reward.indexWager ? "" : reward.context.rotation ?? ""]))), [currencyRewards]);
@@ -1690,7 +1697,7 @@ export default function StarChartMap(props: {
                                                 )}
                                             </div>
 
-                                            {currencyState?.sourceId === currencySourceId && currencyState?.error && (
+                                            {currencyState?.sourceKey === currencySourceKey && currencyState?.error && (
                                                 <p className="mb-3 text-xs text-amber-400">Currency reward data could not be loaded.</p>
                                             )}
                                             {visibleCurrencyRewards.length > 0 && (
@@ -1700,8 +1707,8 @@ export default function StarChartMap(props: {
                                                         {visibleCurrencyRewards.map(reward => (
                                                             <li key={reward.id} className="flex flex-wrap gap-x-2">
                                                                 <span className="font-semibold">{reward.bundleCount > 1 ? reward.bundleCount + " × " : ""}{reward.unitsPerBundle.toLocaleString()} {currencyRewardDisplayName(reward)}</span>
-                                                                <span>{[reward.context.gameMode, reward.context.rotation ? "Rotation " + reward.context.rotation : null,
-                                                                    reward.matchingSlot ? "Entry " + reward.matchingSlot : null, reward.context.isEvent ? "Event" : null].filter(Boolean).join(" · ")}</span>
+                                                                <span>{[reward.context.gameMode === "Caches" && reward.context.rotation ? "Find " + ({ A: 1, B: 2, C: 3 }[reward.context.rotation] ?? "?") + " caches" : reward.context.gameMode, reward.context.rotation ? "Rotation " + reward.context.rotation : null,
+                                                                    reward.matchingSlot && reward.context.gameMode !== "Caches" ? "Entry " + reward.matchingSlot : null, reward.context.isEvent ? "Event table · current availability unconfirmed" : null].filter(Boolean).join(" · ")}</span>
                                                                 {reward.indexWager && <span>{reward.indexWager.risk} risk · {reward.indexWager.entryCredits.toLocaleString()} Credits wager per match · {reward.indexWager.pointTarget} points for full return</span>}
                                                                 <span>{reward.chance.kind === "known" ? formatChance(reward.chance.value * 100)
                                                                     : reward.chance.kind === "conditional" ? formatChance(reward.chance.value * 100) + " when the table rolls"
