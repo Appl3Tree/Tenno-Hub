@@ -1,4 +1,11 @@
 {
+  "abyssal beacon": {
+    "itemName": "Abyssal Beacon",
+    "count": 1,
+    "examples": [
+      "Syndicate Vendor: Red Veil (Red Veil, Honored)"
+    ]
+  },
   "adramal alloy x20 blueprint": {
     "itemName": "Adramal Alloy X20 Blueprint",
     "count": 1,
@@ -163,6 +170,13 @@
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
       "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
       "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
+    ]
+  },
+  "cold front frost": {
+    "itemName": "Cold Front (Frost)",
+    "count": 1,
+    "examples": [
+      "Syndicate Vendor: Steel Meridian (Steel Meridian, General)"
     ]
   },
   "common condroc glyphteasonai": {
@@ -1370,14 +1384,6 @@
   },
   "repelling bastille vauban": {
     "itemName": "Repelling Bastille (Vauban)",
-    "count": 2,
-    "examples": [
-      "Syndicate Vendor: Cephalon Suda (Cephalon Suda, Genius)",
-      "Syndicate Vendor: The Perrin Sequence (The Perrin Sequence, Partner)"
-    ]
-  },
-  "resonating quake banshee": {
-    "itemName": "Resonating Quake (Banshee)",
     "count": 2,
     "examples": [
       "Syndicate Vendor: Cephalon Suda (Cephalon Suda, Genius)",
