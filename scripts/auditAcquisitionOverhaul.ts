@@ -1,3 +1,4 @@
+import { auditVoidTraces, buildVoidTracesReviews } from "./lib/voidTracesAcquisition";
 import { buildRegionalPlantGathering, buildRegionalPlantReviews } from "./lib/regionalPlantGathering";
 import { buildEarthPlantGathering, buildEarthPlantReviews } from "./lib/earthPlantGathering";
 import salvageRegionalLocations from "../src/domain/items/salvageRegionalLocations.v1.json";
@@ -960,7 +961,8 @@ function transitiveRecipeImpact(id: string): number {
 }
 const reviews = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) : { reviews: [] };
 if (candidate) {
-    for (const expected of [...buildEarthPlantReviews(routes), ...buildRegionalPlantReviews(routes)]) {
+    auditVoidTraces(routes);
+    for (const expected of [...buildEarthPlantReviews(routes), ...buildRegionalPlantReviews(routes), ...buildVoidTracesReviews(routes)]) {
         const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope
             || JSON.stringify(saved.routeIds) !== JSON.stringify(expected.routeIds))

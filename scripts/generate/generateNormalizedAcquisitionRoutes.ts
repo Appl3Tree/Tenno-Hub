@@ -92,6 +92,7 @@ import { buildCommonResourceExtractorRoutes } from "../lib/commonResourceExtract
 import { buildNanoSporesExtractorRoutes } from "../lib/nanoSporesExtractorRoutes";
 import { consolidateConclaveResourceTables, reconcileConclaveResourceRewards, type ConclaveCrosswalkEntry } from "../lib/conclaveResourceRewards";
 import { OROKIN_BLUEPRINT_STORE_ALIASES, buildCatalogAcquisitionAliases, canonicalizeAcquisitionRewards, hasVerifiedFormaStoreAlias } from "../lib/catalogAcquisitionAliases";
+import { reconcileVoidTraces } from "../lib/voidTracesAcquisition";
 import { reconcileSteelEssence } from "../lib/steelEssenceAcquisition";
 import { reconcileEternaRelic } from "../lib/eternaRelicAcquisition";
 import { reconcileRequiemRelics } from "../lib/requiemRelicAcquisition";
@@ -855,7 +856,7 @@ async function main(): Promise<void> {
     }, {});
     const finalReconciliation = reconcileProductionAcquisition([...relicReconciliation.routes, ...storeRoutes, ...relicReconciliation.additions], { preserveCacheBundles: true, linkedEnemyTables });
     const finalRouteOverrides = applyFarmingPlannerOverrides({
-        route: Object.fromEntries(reconcileSteelEssence(finalReconciliation.routes, effectiveCatalog.recordsById).map((route) => [route.id, route])),
+        route: Object.fromEntries(reconcileVoidTraces(reconcileSteelEssence(finalReconciliation.routes, effectiveCatalog.recordsById), effectiveCatalog.recordsById, officialSnapshot.rows).map((route) => [route.id, route])),
     }, overrideSet, { onlyEntities: ["route"] });
     const staleRoutes = finalRouteOverrides.diagnostics.filter((entry) => entry.status === "stale");
     if (staleRoutes.length) throw new Error(`Stale route overrides: ${staleRoutes.map((entry) => `${entry.id}: ${entry.message}`).join("; ")}`);

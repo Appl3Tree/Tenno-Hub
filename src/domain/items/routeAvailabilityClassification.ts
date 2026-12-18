@@ -10,6 +10,15 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/VoidTearDrop" && route.availability === "available") {
+        if (["data:activity/void-fissure", "data:activity/void-fissure/relic-selection"].includes(route.sourceId)
+            && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Void Traces")) return "rotational";
+        if ((route.sourceId === "data:container/deimos/isolation-vault"
+            || ["data:transient/granum-void", "data:transient/extended-granum-void", "data:transient/nightmare-granum-void"].includes(route.sourceId))
+            && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset.startsWith("Warframe Wiki: "))) return "permanent";
+        if (route.sourceId === "data:vendor/relay/varzia" && route.evidence.some(e => e.source === "official"
+            && e.dataset === "Warframe: Prime Resurgence" && e.confidence === "verified")) return "permanent";
+    }
     if (route.sourceKind === "other"
         && /^data:plant\/(grineer-settlement|grineer-asteroid|corpus-outpost|grineer-shipyard|orokin-moon)\//.test(route.sourceId)
         && route.availability === "available" && route.evidence.some(e => e.source === "official"

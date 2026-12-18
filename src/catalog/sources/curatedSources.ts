@@ -10,6 +10,9 @@ export type CuratedRawSource = {
 };
 
 export const CURATED_SOURCES: CuratedRawSource[] = [
+    { id: "data:activity/void-fissure", label: "Collect Reactant in Void Fissures and Void Storms", type: "other" },
+    { id: "data:activity/void-fissure/relic-selection", label: "Squad selection of your opened relic", type: "other" },
+    { id: "data:container/deimos/isolation-vault", label: "Break Isolation Vault storage containers (Deimos)", type: "other", prereqIds: [PR.HEART_OF_DEIMOS] },
     { id: "data:plant/grineer-settlement/ruks-claw", label: "Gather Ruk's Claw in Grineer Settlements", type: "other" },
     { id: "data:plant/grineer-asteroid/vestan-moss", label: "Gather Vestan Moss on Grineer Asteroids", type: "other" },
     { id: "data:plant/corpus-outpost/frostleaf", label: "Gather Frostleaf in Corpus Outposts", type: "other" },

@@ -4,6 +4,12 @@
 
 Acceptance remains open. The full catalog and source research, independent review, browser performance comparison and review-ready PR remain outstanding. No merge or deployment has been performed.
 
+## Void Traces acquisition
+
+The three Granum Void rewards retain their published chances and now record Crown access and cumulative rank conditions. Four additional methods distinguish fissure Reactant yields, squad reward selection, Varzia's Aya exchange and Isolation Vault containers. The container rate and quantity remain unpublished. Official patch and support documentation and pinned Wiki revisions support the scoped review.
+
+Two focused tests, candidate audit, search generation and audit, availability and obtainability audits, scoped lint, production build and progress generation passed. The build retains its existing large-chunk warning. The optimizer queue was preserved without new runs.
+
 ## Regional plant gathering
 
 Nine routes cover Ruk's Claw, Vestan Moss, Frostleaf, Dusklight Sarracenia and Lunar Pitcher. Each records the regional access gate and current collection interaction. The Wiki's additional Vestan Moss guidance for Draco is retained as an unconfirmed lead. Plant dependency tests check the documented Apothic and Ephemera quantities.

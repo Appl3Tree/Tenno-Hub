@@ -10,38 +10,40 @@
     "fullyVerifiedIncludingNonItems": 990,
     "remainingUnverified": 23565,
     "statuses": {
-      "pending": 18974,
-      "in progress": 4588,
+      "pending": 18973,
+      "in progress": 4589,
       "verified": 990,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 14082,
-    "unprovenStructuralPath": 22034,
+    "unprovenStructuralPath": 21873,
     "unknownAcquisitionDisposition": 23565,
     "noRecordedMethodExcludingNonItems": 13161,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52291,
+    "routes": 52295,
     "recipes": 1889,
-    "unknownChanceRoutes": 3403,
-    "explicitlyUnpublishedChanceRoutes": 23,
+    "unknownChanceRoutes": 3404,
+    "explicitlyUnpublishedChanceRoutes": 24,
     "missingDocumentedProbabilityLeads": 1,
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22630,
-    "unrecordedQuantityRoutes": 12964
+    "unknownAvailabilityRoutes": 22627,
+    "unrecordedQuantityRoutes": 12965
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13755,
+    "addedRouteIds": 13759,
     "removedRouteIds": 8052,
-    "changedExistingRouteIds": 30291,
+    "changedExistingRouteIds": 30294,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
     "distinctEnemyModSlots": 117,
     "silverGroveLegacyRecipeOverrides": 1,
     "silverGroveInternalIdentities": 2,
+    "voidTracesRoutes": 7,
+    "voidTracesAddedMethods": 4,
     "regionalPlantGatheringRoutes": 9,
     "earthPlantGatheringRoutes": 6,
     "salvageSupersededMissionProjections": 47,
@@ -69,14 +71,14 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4588,
+      "in progress": 4589,
       "verified": 990,
       "blocked": 3,
-      "pending": 18974
+      "pending": 18973
     },
     "itemCompletionPercent": 4.032,
-    "scopedFieldReviews": 11798,
-    "reviewedRoutes": 14479,
+    "scopedFieldReviews": 11805,
+    "reviewedRoutes": 14486,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -97,25 +99,25 @@
       "noRecordedMethod": 13161,
       "exactKeyDuplicateGroups": 0,
       "crossSourceSemanticClearance": "open",
-      "sourceCatalogEntries": 16998,
-      "sourcesUsedByRoutes": 3331,
+      "sourceCatalogEntries": 17001,
+      "sourcesUsedByRoutes": 3334,
       "sourceReviewQueue": 840,
       "verifiedSourceReviews": 14
     },
     "fields": {
-      "unknownChanceRoutes": 3403,
-      "unpublishedChanceRoutes": 23,
+      "unknownChanceRoutes": 3404,
+      "unpublishedChanceRoutes": 24,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12964
+      "unrecordedQuantityRoutes": 12965
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22630,
+      "unknownAvailabilityRoutes": 22627,
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 11798,
-      "reviewedRoutes": 14479,
+      "scopedFieldReviews": 11805,
+      "reviewedRoutes": 14486,
       "deterministicCheck": "required"
     },
     "practicalQuality": {

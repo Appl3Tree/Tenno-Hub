@@ -707,10 +707,10 @@
     "market": 604,
     "mission": 617,
     "nightwave": 62,
-    "other": 224,
+    "other": 225,
     "quest": 63,
     "relic": 607,
-    "vendor": 729
+    "vendor": 730
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,

@@ -91573,6 +91573,331 @@
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop|data:activity/void-fissure",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop",
+      "sourceId": "data:activity/void-fissure",
+      "routeIds": [
+        "route:void-traces/fissure-reactant"
+      ],
+      "fingerprint": "1b571bc2f8e03a4680769486d30e393b97bad461eba78566b4040701e261ae0e",
+      "scope": "void-traces-acquisition",
+      "status": "in progress",
+      "nextAction": "Resolve the unpublished Isolation Vault container rate and check remaining alternative methods before certification.",
+      "disposition": "Void Traces source facts reviewed",
+      "fields": {
+        "routeIds": "[\"route:void-traces/fissure-reactant\"]",
+        "quantity": "6–30",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "costs": "[]",
+        "prerequisites": "Necessary access conditions recorded; node-specific access remains under review",
+        "availability": "Collect 10 Reactant and complete the mission. A relic is optional. Base yield before boosters.",
+        "scope": "Distinct source and trigger for Void Traces."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Void_Traces?oldid=2805256",
+          "scope": "Acquisition methods and quantities",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Fissure?oldid=2834377",
+          "scope": "Dynamic mission access",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/18-16-13",
+          "scope": "Ten Reactant, no relic required, 6–30 Traces",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://support.warframe.com/hc/en-us/articles/38820115630093-Railjack",
+          "scope": "Void Storm relic and Reactant mechanics",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop|data:activity/void-fissure/relic-selection",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop",
+      "sourceId": "data:activity/void-fissure/relic-selection",
+      "routeIds": [
+        "route:void-traces/squad-selection"
+      ],
+      "fingerprint": "5251f558a794e7bf579769d07302bce0aaa0a3d20e1a65cda767263e230dfae7",
+      "scope": "void-traces-acquisition",
+      "status": "in progress",
+      "nextAction": "Resolve the unpublished Isolation Vault container rate and check remaining alternative methods before certification.",
+      "disposition": "Void Traces source facts reviewed",
+      "fields": {
+        "routeIds": "[\"route:void-traces/squad-selection\"]",
+        "quantity": "5–5",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "costs": "[]",
+        "prerequisites": "Necessary access conditions recorded; node-specific access remains under review",
+        "availability": "Receive 5 per squadmate choosing the reward from your opened relic, excluding yourself. Up to 15 per selection screen.",
+        "scope": "Distinct source and trigger for Void Traces."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Void_Traces?oldid=2805256",
+          "scope": "Acquisition methods and quantities",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Fissure?oldid=2834377",
+          "scope": "Dynamic mission access",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/25-0-0",
+          "scope": "Bonus per teammate selecting your relic reward",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop|data:container/deimos/isolation-vault",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop",
+      "sourceId": "data:container/deimos/isolation-vault",
+      "routeIds": [
+        "route:void-traces/isolation-container"
+      ],
+      "fingerprint": "4325fce118590514fc027eaecc384c32795a39ef39f8929ba2f771a107e9c676",
+      "scope": "void-traces-acquisition",
+      "status": "in progress",
+      "nextAction": "Resolve the unpublished Isolation Vault container rate and check remaining alternative methods before certification.",
+      "disposition": "Void Traces source facts reviewed",
+      "fields": {
+        "routeIds": "[\"route:void-traces/isolation-container\"]",
+        "quantity": "Unpublished",
+        "chance": "{\"kind\":\"unknown\",\"reason\":\"The Wiki lists Void Traces among possible container drops without a rate or quantity.\",\"reasonCode\":\"not-published\"}",
+        "costs": "[]",
+        "prerequisites": "Necessary access conditions recorded; node-specific access remains under review",
+        "availability": "Break storage containers inside Isolation Vaults. The Trace chance and quantity are unpublished.",
+        "scope": "Distinct source and trigger for Void Traces."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Isolation_Vault?oldid=2812335",
+          "scope": "Storage container resource list and bounty access",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Traces?oldid=2805256",
+          "scope": "Acquisition methods and quantities",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop|data:transient/extended-granum-void",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop",
+      "sourceId": "data:transient/extended-granum-void",
+      "routeIds": [
+        "route:e698fa5b3ee53b4ab9618200"
+      ],
+      "fingerprint": "ddc0117388c26b06062bca83530d1e0471a8de67916ce9045dab407587e3e137",
+      "scope": "void-traces-acquisition",
+      "status": "in progress",
+      "nextAction": "Resolve the unpublished Isolation Vault container rate and check remaining alternative methods before certification.",
+      "disposition": "Void Traces source facts reviewed",
+      "fields": {
+        "routeIds": "[\"route:e698fa5b3ee53b4ab9618200\"]",
+        "quantity": "10–10",
+        "chance": "{\"kind\":\"known\",\"value\":0.3333,\"semantics\":\"table-slot\"}",
+        "costs": "[{\"currencyId\":\"items:/Lotus/Types/Items/Tokens/GreedTokens/GreedTokenGold\",\"amount\":1}]",
+        "prerequisites": "Necessary access conditions recorded; node-specific access remains under review",
+        "availability": "Reach Rank 1 or higher. The player opening the portal spends one matching Crown; squadmates can enter.",
+        "scope": "Distinct source and trigger for Void Traces."
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Granum_Void?oldid=2795887",
+          "scope": "Crown access and cumulative reward ranks",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Traces?oldid=2805256",
+          "scope": "Acquisition methods and quantities",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop|data:transient/granum-void",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop",
+      "sourceId": "data:transient/granum-void",
+      "routeIds": [
+        "route:d42cc66aa04a3ec377300ff2"
+      ],
+      "fingerprint": "9df9c9a484843c31ba89c2012833882e5dc9421276b4b702a6e8687aef4d6570",
+      "scope": "void-traces-acquisition",
+      "status": "in progress",
+      "nextAction": "Resolve the unpublished Isolation Vault container rate and check remaining alternative methods before certification.",
+      "disposition": "Void Traces source facts reviewed",
+      "fields": {
+        "routeIds": "[\"route:d42cc66aa04a3ec377300ff2\"]",
+        "quantity": "5–5",
+        "chance": "{\"kind\":\"known\",\"value\":0.3333,\"semantics\":\"table-slot\"}",
+        "costs": "[{\"currencyId\":\"items:/Lotus/Types/Items/Tokens/GreedTokens/GreedTokenBlue\",\"amount\":1}]",
+        "prerequisites": "Necessary access conditions recorded; node-specific access remains under review",
+        "availability": "Reach Rank 1 or higher. The player opening the portal spends one matching Crown; squadmates can enter.",
+        "scope": "Distinct source and trigger for Void Traces."
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Granum_Void?oldid=2795887",
+          "scope": "Crown access and cumulative reward ranks",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Traces?oldid=2805256",
+          "scope": "Acquisition methods and quantities",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop|data:transient/nightmare-granum-void",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop",
+      "sourceId": "data:transient/nightmare-granum-void",
+      "routeIds": [
+        "route:e680e0f1fc1fe40feedf5fd1"
+      ],
+      "fingerprint": "7e0b5b8cbf0329277eeed17d26475e9f7edcc479b24199e5c12d2a80f56250d1",
+      "scope": "void-traces-acquisition",
+      "status": "in progress",
+      "nextAction": "Resolve the unpublished Isolation Vault container rate and check remaining alternative methods before certification.",
+      "disposition": "Void Traces source facts reviewed",
+      "fields": {
+        "routeIds": "[\"route:e680e0f1fc1fe40feedf5fd1\"]",
+        "quantity": "15–15",
+        "chance": "{\"kind\":\"known\",\"value\":0.3333,\"semantics\":\"table-slot\"}",
+        "costs": "[{\"currencyId\":\"items:/Lotus/Types/Items/Tokens/GreedTokens/GreedTokenBlack\",\"amount\":1}]",
+        "prerequisites": "Necessary access conditions recorded; node-specific access remains under review",
+        "availability": "Reach Rank 1 or higher. The player opening the portal spends one matching Crown; squadmates can enter.",
+        "scope": "Distinct source and trigger for Void Traces."
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Granum_Void?oldid=2795887",
+          "scope": "Crown access and cumulative reward ranks",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Traces?oldid=2805256",
+          "scope": "Acquisition methods and quantities",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/VoidTearDrop",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:void-traces/varzia-aya"
+      ],
+      "fingerprint": "fb20bafc0a5572cc9084684773531646a822ec8922efed8dea91782a4f082309",
+      "scope": "void-traces-acquisition",
+      "status": "in progress",
+      "nextAction": "Resolve the unpublished Isolation Vault container rate and check remaining alternative methods before certification.",
+      "disposition": "Void Traces source facts reviewed",
+      "fields": {
+        "routeIds": "[\"route:void-traces/varzia-aya\"]",
+        "quantity": "5–5",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "costs": "[{\"currencyId\":\"items:/Lotus/Types/Items/MiscItems/SchismKey\",\"amount\":1}]",
+        "prerequisites": "Necessary access conditions recorded; node-specific access remains under review",
+        "availability": "Exchange 1 Aya for 5 Void Traces.",
+        "scope": "Distinct source and trigger for Void Traces."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Varzia?oldid=2827183",
+          "scope": "Void Traces exchange price and location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-0-3",
+          "scope": "Five Void Traces per Aya",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/en/shop/prime/resurgence",
+          "scope": "Current Aya exchange for Void Traces",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }
