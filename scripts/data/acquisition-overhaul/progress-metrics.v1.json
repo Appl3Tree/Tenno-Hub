@@ -15,28 +15,30 @@
       "verified": 949,
       "blocked": 3
     },
-    "noDirectRouteOrRecipe": 14095,
-    "unprovenStructuralPath": 22142,
+    "noDirectRouteOrRecipe": 14094,
+    "unprovenStructuralPath": 22136,
     "unknownAcquisitionDisposition": 23606,
-    "noRecordedMethodExcludingNonItems": 13176,
+    "noRecordedMethodExcludingNonItems": 13175,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 51947,
+    "routes": 51948,
     "recipes": 1890,
-    "unknownChanceRoutes": 3797,
-    "missingDocumentedProbabilityLeads": 341,
+    "unknownChanceRoutes": 3794,
+    "missingDocumentedProbabilityLeads": 338,
     "conflictingProbabilityLeads": 333,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22345,
-    "unrecordedQuantityRoutes": 13370
+    "unknownAvailabilityRoutes": 22339,
+    "unrecordedQuantityRoutes": 13364
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13367,
-    "removedRouteIds": 8008,
-    "changedExistingRouteIds": 30271,
-    "peritaSupersededProjections": 40
+    "addedRouteIds": 13371,
+    "removedRouteIds": 8011,
+    "changedExistingRouteIds": 30274,
+    "peritaSupersededProjections": 40,
+    "jadeSupersededProjections": 3,
+    "jadeExchangeRoutes": 4
   },
   "research": {
     "itemQueue": 24555,

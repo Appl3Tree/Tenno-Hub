@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5996,
     "legacyItemsWithHints": 4455,
-    "direct": 3095,
-    "craftableOnly": 983,
+    "direct": 3093,
+    "craftableOnly": 986,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1135
+    "unresolved": 1134
   },
   "byCategory": {
     "Arch-Gun": {
@@ -68,8 +68,8 @@
     },
     "component": {
       "total": 1376,
-      "direct": 807,
-      "craftableOnly": 455,
+      "direct": 804,
+      "craftableOnly": 458,
       "unresolved": 107,
       "internal": 0,
       "inherent": 0,
@@ -77,9 +77,9 @@
     },
     "Components": {
       "total": 1936,
-      "direct": 1357,
-      "craftableOnly": 401,
-      "unresolved": 174,
+      "direct": 1355,
+      "craftableOnly": 404,
+      "unresolved": 173,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -705,16 +705,16 @@
     "event": 60,
     "invasion": 35,
     "market": 604,
-    "mission": 620,
+    "mission": 617,
     "nightwave": 62,
     "other": 213,
     "quest": 62,
     "relic": 607,
-    "vendor": 722
+    "vendor": 726
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 538,
+    "legacy-source-without-exact-route": 537,
     "no-source-evidence": 553,
     "unclassified-blueprint": 43
   },
@@ -25778,17 +25778,48 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirBlueprint",
-      "name": "Jade Blueprint",
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisComponent",
+      "name": "Jade Chassis",
       "categories": [
-        "Components"
+        "Components",
+        "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:market/credits"
+        "data:drop:node:uranus:brutus"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetComponent",
+      "name": "Jade Neuroptics",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:node:uranus:brutus"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsComponent",
+      "name": "Jade Systems",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:node:uranus:brutus"
       ]
     },
     {

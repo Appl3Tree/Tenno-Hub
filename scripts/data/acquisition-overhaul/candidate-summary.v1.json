@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2074,
   "structuralPaths": {
-    "permanent": 1918,
+    "permanent": 1924,
     "conditional": 495,
-    "unproven": 22142
+    "unproven": 22136
   },
   "plannerObtainability": {
     "total": 5996,
@@ -26,21 +26,21 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "29d9d46e25df9b3598c52b1354a085e49106e70737d9e24969338e5d29e355ca",
+  "routeSnapshotSha256": "af405092b07ec31063cd1d35e9e67e5b95085f2b15f16f063d5f9509bb35b56c",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 51947,
+  "totalRoutes": 51948,
   "recipeCount": 1890,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
-      "mission": 13193,
+      "mission": 13190,
       "enemy": 8782,
       "relic": 20144,
-      "vendor": 2943,
+      "vendor": 2947,
       "other": 573,
       "circuit": 60,
       "market": 609,
@@ -53,31 +53,31 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39311,
-      "unknown": 3797,
+      "known": 39315,
+      "unknown": 3794,
       "conditional": 8839
     },
     "availability": {
-      "available": 29505,
-      "unknown": 22345,
+      "available": 29512,
+      "unknown": 22339,
       "retired": 30,
       "temporarily-unavailable": 67
     },
     "cost": {
       "none": 39925,
-      "unknown": 4393,
-      "known": 7585,
+      "unknown": 4390,
+      "known": 7589,
       "partially-known": 44
     },
     "prerequisites": {
       "partially-known": 23884,
-      "unknown": 21998,
-      "known": 6044,
+      "unknown": 21992,
+      "known": 6051,
       "none": 21
     },
     "quantity": {
-      "unrecorded": 13370,
-      "recorded": 38577
+      "unrecorded": 13364,
+      "recorded": 38584
     },
     "categories": {
       "Skins": 6879,
@@ -172,9 +172,9 @@
       "arcane": 140
     },
     "itemRoutePresence": {
-      "neither": 14095,
-      "direct": 9152,
-      "recipe-only": 1308
+      "neither": 14094,
+      "direct": 9150,
+      "recipe-only": 1311
     }
   },
   "sourceDiagnostics": {

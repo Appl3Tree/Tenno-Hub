@@ -1,3 +1,4 @@
+import { buildJadeExchangeRoutes, reconcileJadeAscension } from "../lib/jadeAscension";
 import { PERITA_OFFICIAL_SHA256, reconcilePeritaProjections } from "../lib/peritaProjections";
 import { buildRaptorRegionalResources, reconcileRaptorSensorSources } from "../lib/raptorRegionalResources";
 import { buildQuestBossRegionalResources } from "../lib/questBossRegionalResources";
@@ -558,6 +559,7 @@ async function main(): Promise<void> {
         ...buildDeimosSurfaceResourceRoutes(effectiveCatalog.recordsById),
         ...buildEntratiTokenExchangeRoutes(effectiveCatalog.recordsById),
         ...buildSpecialWarframeRoutes(effectiveCatalog.recordsById),
+        ...buildJadeExchangeRoutes(effectiveCatalog.recordsById),
         ...buildConstellationTalentRoutes(effectiveCatalog.recordsById),
         ...buildHighImpactResourceRoutes(effectiveCatalog.recordsById),
         ...buildPriorityResourceRoutes(effectiveCatalog.recordsById),
@@ -1008,7 +1010,10 @@ async function main(): Promise<void> {
     const ramsled = reconcileCorpusRamsled(beforeRamsled);
     const thumperResources = reconcileThumperResourceTables(ramsled.routes);
     if (officialSnapshot.sha256 !== PERITA_OFFICIAL_SHA256) throw new Error("Review Perita projections after official table refresh.");
-    const perita = reconcilePeritaProjections(thumperResources.routes, officialSnapshot.rows);
+    const jade = reconcileJadeAscension(thumperResources.routes, officialSnapshot.rows);
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/jade-projection-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: jade.removed }, null, 2) + "\n");
+    const perita = reconcilePeritaProjections(jade.routes, officialSnapshot.rows);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/perita-projection-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: perita.removed }, null, 2) + "\n");
     const publishableRoutes = [...annotateConflictingTables(perita.routes, officialSnapshot.rows),

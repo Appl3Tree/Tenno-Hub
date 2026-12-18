@@ -1,0 +1,98 @@
+import { createHash } from "node:crypto";
+import { PR } from "../../src/domain/ids/prereqIds";
+import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import type { OfficialRow } from "./officialDropTables";
+import { researchFingerprint } from "./researchFingerprint";
+
+const sourceId = "data:vendor/earth/ordis/vestigial-motes";
+const nodeId = "data:node/uranus/brutus";
+const motes = "items:/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionResourceItem";
+const root = "items:/Lotus/Types/Recipes/WarframeRecipes/Choir";
+const parts = ["Chassis", "Helmet", "Systems"] as const;
+const official: SourceEvidence = { source: "official", dataset: "Warframe Update 36: Jade Shadows",
+    sourceUrl: "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+    field: "Jade acquisition, Ascension access and Ordis exchange", confidence: "verified" };
+const prices: SourceEvidence = { source: "maintainer", dataset: "Prima Games: Jade exchange prices",
+    sourceUrl: "https://primagames.com/tips/how-to-get-jade-in-warframe",
+    field: "Main and component blueprint exchange costs", confidence: "verified" };
+const drops: SourceEvidence = { source: "official", dataset: "Digital Extremes published drop tables",
+    sourceUrl: "https://www.warframe.com/droptables", field: "Brutus Ascension component slots", confidence: "verified" };
+const gate = { kind: "quest" as const, id: PR.JADE_SHADOWS };
+
+export function buildJadeExchangeRoutes(catalog: Readonly<Record<string, unknown>>): AcquisitionRoute[] {
+    if (!catalog[motes]) throw new Error("Missing Vestigial Motes identity");
+    return ["Blueprint", ...parts.map(p => p + "Blueprint")].map(suffix => {
+        const itemId = root + suffix;
+        if (!catalog[itemId]) throw new Error("Missing Jade blueprint: " + itemId);
+        const name = suffix === "Blueprint" ? "Jade Blueprint" : "Jade " + (suffix === "HelmetBlueprint" ? "Neuroptics" : suffix.replace("Blueprint", "")) + " Blueprint";
+        const id = createHash("sha256").update(itemId + "|" + sourceId).digest("hex").slice(0, 24);
+        return AcquisitionRouteSchema.parse({ id: "route:jade-ordis-exchange/" + id, rewardItemId: itemId,
+            rewardAlias: { value: name, scope: "exact-source", sourceDataset: official.dataset,
+                rationale: "Ordis exchanges Vestigial Motes for the named Jade blueprint.", evidence: official },
+            sourceId, sourceKind: "vendor", context: { vendorId: sourceId, locationLabel: "Ordis (Drifter's Camp)" },
+            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
+            inputDisposition: "none", inputs: [], costsDisposition: "known",
+            costs: [{ currencyId: motes, amount: suffix === "Blueprint" ? 450 : 150 }],
+            prerequisitesDisposition: "known", prerequisites: [gate], availability: "available", evidence: [official, prices] });
+    });
+}
+
+export type JadeProjection = { original: AcquisitionRoute; fingerprint: string; targetId: string };
+function blueprintForProjection(route: AcquisitionRoute) {
+    const part = parts.find(p => route.rewardItemId === root + p + "Component"
+        && route.rewardAlias.value === "Jade " + (p === "Helmet" ? "Neuroptics" : p) + " Blueprint");
+    return part ? root + part + "Blueprint" : null;
+}
+function publishedTarget(original: AcquisitionRoute, routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
+    const c = original.context;
+    const blueprint = blueprintForProjection(original);
+    const targetId = blueprint ?? original.rewardItemId;
+    if (!parts.some(p => targetId === root + p + "Blueprint")
+        || original.sourceId !== nodeId || original.sourceKind !== "mission" || c.nodeId !== nodeId
+        || c.gameMode !== "Ascension" || c.isEvent !== false || c.rotation !== undefined) return null;
+    const slots = rows.filter(r => r.section === "Missions" && r.sourceId === nodeId && r.label === original.rewardAlias.value
+        && r.gameMode === "Ascension" && r.isEvent === false && r.rotation === undefined && Math.abs(r.chance - .0463) < 1e-8);
+    if (slots.length !== 1) return null;
+    const matches = routes.filter(r => r.id.startsWith("local-route:") && r.rewardItemId === targetId
+        && r.sourceId === nodeId && r.context.nodeId === nodeId && r.context.gameMode === "Ascension"
+        && r.context.isEvent === false && r.context.tableId === "json/Components.json"
+        && r.chance.kind === "known" && r.chance.semantics === "table-slot" && Math.abs(r.chance.value - .0463) < 1e-8);
+    return matches.length === 1 ? matches[0]! : null;
+}
+
+export function reconcileJadeAscension(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
+    const removed: JadeProjection[] = [];
+    const kept = routes.filter(r => {
+        if (!r.id.startsWith("local-route:") || r.sourceId !== nodeId || r.context.tableId !== "json/Skins.json"
+            || r.chance.kind !== "unknown" || r.availability !== "unknown" || r.inputs.length || r.costs.length
+            || r.prerequisites.length || r.evidence.some(e => e.source !== "alecaframe")) return true;
+        const target = blueprintForProjection(r) ? publishedTarget(r, routes, rows) : null;
+        if (!target) return true;
+        removed.push({ original: r, fingerprint: researchFingerprint(r), targetId: target.id });
+        return false;
+    }).map(r => {
+        if (r.sourceId !== nodeId || r.context.tableId !== "json/Components.json"
+            || !parts.some(p => r.rewardItemId === root + p + "Blueprint") || !publishedTarget(r, routes, rows)) return r;
+        return { ...r, quantityMin: 1, quantityMax: 1, inputDisposition: "none" as const,
+            costsDisposition: "none" as const, prerequisitesDisposition: "known" as const,
+            prerequisites: [gate], availability: "available" as const, evidence: [...r.evidence, official, drops] };
+    });
+    return { routes: kept, removed: removed.sort((a, b) => a.original.id.localeCompare(b.original.id, "en")) };
+}
+
+export function auditJadeAscension(entries: readonly JadeProjection[], routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
+    const ids = new Set(routes.map(r => r.id));
+    if (entries.length !== 3 || new Set(entries.map(e => e.targetId)).size !== 3) throw new Error("Review Jade projection inventory");
+    for (const e of entries) {
+        const target = publishedTarget(e.original, routes, rows);
+        if (!target || target.id !== e.targetId || ids.has(e.original.id) || researchFingerprint(e.original) !== e.fingerprint
+            || target.quantityMin !== 1 || target.quantityMax !== 1 || target.availability !== "available"
+            || !target.prerequisites.some(p => p.id === gate.id)) throw new Error("Stale Jade projection: " + e.original.id);
+    }
+    for (const suffix of ["Blueprint", ...parts.map(p => p + "Blueprint")]) {
+        const matches = routes.filter(r => r.rewardItemId === root + suffix && r.sourceId === sourceId);
+        if (matches.length !== 1 || matches[0]!.costs[0]?.currencyId !== motes
+            || matches[0]!.costs[0]?.amount !== (suffix === "Blueprint" ? 450 : 150)
+            || !matches[0]!.prerequisites.some(p => p.id === gate.id)) throw new Error("Invalid Jade exchange: " + suffix);
+    }
+}

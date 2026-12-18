@@ -4,6 +4,10 @@
 
 Acceptance remains open. The full catalog and source research, independent review, browser performance comparison and review-ready PR remain outstanding. No merge or deployment has been performed.
 
+## Perita and Jade acquisition batches
+
+The Perita crosswalk removed 40 category projections covered by published slots. The Jade crosswalk removed three incorrect crafted-component projections and retained their original fingerprints. Four Ordis exchanges were added with documented costs and quest access. Focused Perita and Jade tests, candidate and search audits, availability and obtainability audits, scoped lint, production build and generated progress checks passed. The exact-key duplicate count does not certify cross-source equivalence. Full acceptance remains open.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.

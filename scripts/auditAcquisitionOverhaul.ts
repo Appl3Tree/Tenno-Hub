@@ -1,3 +1,4 @@
+import { auditJadeAscension, type JadeProjection } from "./lib/jadeAscension";
 import { auditPeritaProjections, PERITA_OFFICIAL_SHA256, type PeritaProjection } from "./lib/peritaProjections";
 import { auditRaptorRegionalResources } from "./lib/raptorRegionalResources";
 import { auditQuestBossRegionalResources } from "./lib/questBossRegionalResources";
@@ -117,6 +118,9 @@ if (candidate) {
     const peritaOfficial = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8"));
     if (perita.officialSha256 !== peritaOfficial.sha256 || peritaOfficial.sha256 !== PERITA_OFFICIAL_SHA256) throw new Error("Stale Perita official snapshot");
     auditPeritaProjections(perita.entries, routes, peritaOfficial.rows);
+    const jade = JSON.parse((await readFile("scripts/data/acquisition-overhaul/jade-projection-crosswalk.v1.auto.json")).toString("utf8")) as { entries: JadeProjection[]; officialSha256: string };
+    if (jade.officialSha256 !== peritaOfficial.sha256) throw new Error("Stale Jade official snapshot");
+    auditJadeAscension(jade.entries, routes, peritaOfficial.rows);
     auditWikiMarketEvidence(routes, await readFile("scripts/data/acquisition-overhaul/wiki-market-evidence.v1.json"));
     auditPlatinumMarket(routes, await readFile("external/warframe-items/raw/All.json"));
     auditMarketBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));

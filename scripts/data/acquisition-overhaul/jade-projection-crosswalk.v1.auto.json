@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "entries": [
+    {
+      "original": {
+        "id": "local-route:6defe2bd7881a67e2c640665",
+        "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetComponent",
+        "rewardAlias": {
+          "value": "Jade Neuroptics Blueprint",
+          "scope": "exact-source",
+          "sourceDataset": "json/Skins.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetComponent",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/uranus/brutus",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Skins.json",
+          "nodeId": "data:node/uranus/brutus",
+          "gameMode": "Ascension",
+          "isEvent": false,
+          "locationLabel": "Uranus/Brutus (Ascension)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[1].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetComponent",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[1].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[1].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[1].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "baa21ff6ab3d33d90b1dfcc9d1651ce11e6e5691178feeb2063a8c02dea06c5f",
+      "targetId": "local-route:69a13fbee16d8f2c6d883a90"
+    },
+    {
+      "original": {
+        "id": "local-route:7f3685abde8210aeddfcca60",
+        "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsComponent",
+        "rewardAlias": {
+          "value": "Jade Systems Blueprint",
+          "scope": "exact-source",
+          "sourceDataset": "json/Skins.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsComponent",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/uranus/brutus",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Skins.json",
+          "nodeId": "data:node/uranus/brutus",
+          "gameMode": "Ascension",
+          "isEvent": false,
+          "locationLabel": "Uranus/Brutus (Ascension)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[2].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsComponent",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[2].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[2].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[2].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "7dfa5a40a9bf00895d07611434be16111e1ac4c02796666383f7568136ad86fe",
+      "targetId": "local-route:908e044ca979dfc30c031685"
+    },
+    {
+      "original": {
+        "id": "local-route:f8eb40031af78dad66c8b11e",
+        "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisComponent",
+        "rewardAlias": {
+          "value": "Jade Chassis Blueprint",
+          "scope": "exact-source",
+          "sourceDataset": "json/Skins.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisComponent",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/uranus/brutus",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Skins.json",
+          "nodeId": "data:node/uranus/brutus",
+          "gameMode": "Ascension",
+          "isEvent": false,
+          "locationLabel": "Uranus/Brutus (Ascension)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisComponent",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerJadeItem",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "5e516a0f2a7aeeeb50a6ee3bdb69d29b4db07dcfbc4b62f158d666cc55dc1d9b",
+      "targetId": "local-route:7fcf5e6c1357f3f9892c45a3"
+    }
+  ]
+}
