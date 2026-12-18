@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 993 are fully verified, including 72 acquisition dispositions and 921 non-item dispositions. 23,562 remain unverified with unknown acquisition dispositions. 13,064 lack a recorded direct method or recipe. Ledger completion is 4.044%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 993 are fully verified, including 72 acquisition dispositions and 921 non-item dispositions. 23,562 remain unverified with unknown acquisition dispositions. 13,022 lack a recorded direct method or recipe. Ledger completion is 4.044%. The source queue is 14 of 840 verified.
 
 The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,404 unknown-chance routes, including 24 explicitly unpublished chances. The strict documented-probability lead count is 1, with 1 conflicting lead.
 
-The first 60 Syandanas yielded 29 individual Market and 26 bundle offers. Three standalone cosmetics were certified. The TennoGen batch records 85 platform-specific offers for 29 identities. The seasonal batch records 5 permanent, seasonal and historical offers. The expanded batch adds 37 individual and 30 bundle offers after checking 81 additional exact IDs. Platform-specific and historical offers are excluded from unconditional recommendations.
+The Prime Syandana batch adds 41 Varzia and 39 Prime Access offers for 42 identities. Seven Varzia cosmetics are evergreen, 34 require rotation, 38 original access offers have ended, and Kullervo Access is recorded with a dated observation. The batch retains scoped reviews pending full alternative-method clearance.
 
-Against the pinned baseline, 13,971 route IDs were added, 8,055 removed, and 30,417 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+Against the pinned baseline, 14,051 route IDs were added, 8,055 removed, and 30,417 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: investigate the 44 remaining price-eligible Syandana exceptions, then the 163 Market-excluded Syandanas, beginning with Prime cosmetics. Record distinct current, vaulted, rotating and historical methods. Continue the exact-ID and source queues. The optimizer queue remains unchanged.
+Next task: review the 44 price-eligible Syandana exceptions in syandana-market-expanded-research.v1.json. Forty-three have pinned TennoGen acquisition sections and one is Suparna Day Of The Dead Syandana. Implement platform-specific offers for corroborated TennoGen entries and investigate the seasonal exception. Continue the remaining Market-excluded identities and the full item/source queues. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

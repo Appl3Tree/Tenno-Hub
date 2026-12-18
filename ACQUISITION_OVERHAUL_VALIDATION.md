@@ -607,3 +607,7 @@ Two focused tests, candidate audit, farming availability and obtainability, sear
 The second exact-ID batch checks 81 unrecorded cosmetics against pinned acquisition revisions. Thirty-seven individual offers and 30 bundle offers match Public Export or Wiki prices. Ten bundle prices were corroborated in the Market bundle list. Remaining exceptions retain their research dispositions.
 
 Two focused tests, the candidate audit, farming availability and obtainability audits, search audit and scoped lint pass. The optimizer queue remains unchanged.
+
+## Prime Syandana acquisition checkpoint
+
+42 exact identities have 80 scoped offers, including seven evergreen Varzia cosmetics, 34 rotating offers, 38 historical Prime Access offers and one current Kullervo offer. Focused tests (2), candidate audit, progress report, catalog search generation and audit, availability and obtainability audits, scoped ESLint, production build and whitespace check passed. The build retains the existing Vite chunk-size warning. Full item certification and optimizer acceptance remain open.

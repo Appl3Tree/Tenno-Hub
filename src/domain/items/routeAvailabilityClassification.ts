@@ -10,6 +10,10 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.id.startsWith("route:prime-syandana/") && route.sourceId === "data:vendor/relay/varzia"
+        && route.availability === "available" && route.evidence.some(e => e.dataset === "Warframe Wiki: Prime Syandana acquisition" && e.confidence === "verified")) {
+        return route.context.availabilityWindow ? "rotational" : "permanent";
+    }
     if (route.sourceKind === "enemy" && route.rewardItemId.startsWith("mods:/Lotus/Upgrades/Mods/Railjack/Abilities/")
         && route.evidence.some(e => e.source === "official" && e.field === "Railjack Battle mod enemy table and independent mod-drop trigger"))
         return route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki"
@@ -353,7 +357,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.id.startsWith("route:syandana-expanded/") && route.evidence.some(e => e.source === "warframe-wiki"
             && e.dataset === "Warframe Wiki: Expanded Syandana Market" && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "market" && route.sourceId === "data:market/platinum" && route.availability === "available"
-        && route.id.startsWith("route:seasonal-syandana/") && route.context.isEvent !== true
+        && route.id.startsWith("route:seasonal-syandana/")
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Seasonal Syandanas" && e.confidence === "verified"))
         return "permanent";
     if (route.sourceKind === "market" && route.sourceId === "data:market/platinum" && route.availability === "available"

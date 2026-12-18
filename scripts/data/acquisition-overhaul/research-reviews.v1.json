@@ -115880,6 +115880,2536 @@
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Characters/Tenno/Accessory/Scarves/PrimeScarfD/Cloth/PrimeScarfDItem|data:market/prime-access",
+      "itemId": "items:/Lotus/Characters/Tenno/Accessory/Scarves/PrimeScarfD/Cloth/PrimeScarfDItem",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/f05635cd41be8480b3357ba5"
+      ],
+      "fingerprint": "891e376d967fc0309577b28371cb045af8da4c8ec7b07b6615968358ce158ce3",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Saryn Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2795398",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2795398"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Characters/Tenno/Accessory/Scarves/PrimeScarfD/Cloth/PrimeScarfDItem|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Characters/Tenno/Accessory/Scarves/PrimeScarfD/Cloth/PrimeScarfDItem",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/26bfb01f422be9e6efbf73b2"
+      ],
+      "fingerprint": "7dbda4f241c3e2d34e4e35eb84b1d80bd21c702bacb777393bbcd6bcfb31ca75",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Saryn Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2795398",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2795398"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/IvaraPrimeCape|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/IvaraPrimeCape",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/5c3da8a7f4fe6255edc230c9"
+      ],
+      "fingerprint": "d60b5df5654dc2c242f9ea1a8b7b04ff1d1486b30af111efddacdc506d2dc7a0",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Ivara Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767492",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767492"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/IvaraPrimeCape|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/IvaraPrimeCape",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/a11d8ff0ebd938c4b6304bc6"
+      ],
+      "fingerprint": "081da10f0ae7cb3e2edbb781182debf0caaa9ad520999e9537085e9536b6683f",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Ivara Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767492",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767492"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/KhoraPrimeSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/KhoraPrimeSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/dd4994e8dd18646780852000"
+      ],
+      "fingerprint": "37b9ffed67775d72d78af9974cadae30a6b92b260a0ac8bc387ef799fc780f19",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Khora Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768783",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768783"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/KhoraPrimeSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/KhoraPrimeSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/0e20e64ccf8e3cb52fd53efa"
+      ],
+      "fingerprint": "3505829e1003e25e397a8c5fc8b1807a5a3898964fb2bd233bb551e315aebd66",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Khora Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768783",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768783"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/KullervoPrimeSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/KullervoPrimeSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/5474774777d9470e18d1f427"
+      ],
+      "fingerprint": "3240006ac92515f1adcfd248f8d1a05f5128c396679624927db979d8f2e7097b",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Kullervo Prime Access · Accessories\",\"availabilityWindow\":\"Kullervo Prime Access, observed 2026-12-18\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2828822",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2828822"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/kullervo-prime-access",
+          "scope": "Laenta included in Kullervo Prime Accessories",
+          "version": "Official announcement"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/NeurovyrePrimeSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/NeurovyrePrimeSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/1c7c786ae24db48a24f69718"
+      ],
+      "fingerprint": "e912ac6f870af1ff9b4a684c3e20d687fa313a53fb5fade6153e441e5cb3d3ae",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Caliban Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768793",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768793"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/NeurovyrePrimeSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/NeurovyrePrimeSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/e84cfd0e2057be2792ad57e2"
+      ],
+      "fingerprint": "233e663bae04ea9d2509cfd69468e61a740f5f1f9640386bfcd5d51456f2bc87",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Caliban Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768793",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768793"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/NidusPrimeSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/NidusPrimeSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/c15ee02072474f9e71c91f1a"
+      ],
+      "fingerprint": "c364fcb2c6128c6adbf7d8c635ac8c7ddb8fd2ee68ee17caf206b9af7ad46a91",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Nidus Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767499",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767499"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/NidusPrimeSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/NidusPrimeSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/91934e46bd439891f99a1483"
+      ],
+      "fingerprint": "1dd9927b8b919c554891a6d08d1f58adbf27ad6457321b21042bdc59c568c7e9",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Nidus Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767499",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767499"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/NoruPrimeScarf|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/NoruPrimeScarf",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/f9371aa2487bdca04c9b7334"
+      ],
+      "fingerprint": "5a808fe0d0ed8ba320dc0aa96fb79b2027f002d8adc78149bf295a10addee524",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Rhino Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767524",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767524"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/NoruPrimeScarf|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/NoruPrimeScarf",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/931fba66c16b426bee39bc10"
+      ],
+      "fingerprint": "025f3977f0fa864e97cd996a7c66abc132b693db30ef349011d5a6f49e5e4e18",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Prime Legends\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767524",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767524"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+          "scope": "Prime Legends accessories available individually from Varzia",
+          "version": "Official announcement"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAkrabuSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAkrabuSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/896ab0072a9740f3115c9053"
+      ],
+      "fingerprint": "150a0ed7e15174a7ce1b0a16f255641fbf04549ca3631276a660b932c9d3fb60",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Baruuk Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767495",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767495"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAkrabuSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAkrabuSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/1a254649160631d9e084204e"
+      ],
+      "fingerprint": "772f48ca78ee7bba594b7f7baed62deab6d2d17a1c17766607df9890e2fe99b4",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Baruuk Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767495",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767495"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAltraScarf|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAltraScarf",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/08f0b9c13b79c8611f3b4ff4"
+      ],
+      "fingerprint": "b0dd304fdf141219612721d51af8fca4c564469c4cd61e7c48e4d2f75da9fe9e",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Gauss Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768683",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768683"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAltraScarf|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAltraScarf",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/6c913f71467c5a80dcc16ff6"
+      ],
+      "fingerprint": "dd1d31326772ba9d1f3b235842efc5f371f70b6a4e1b3c467f01d602f00ea7fd",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Gauss Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768683",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768683"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeArtifexSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeArtifexSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/f0a06fdb46960b2e0ac22526"
+      ],
+      "fingerprint": "4f2801d915fd3ac422d3ca565b815c2d3bba9ec08224648b05b947fa88cd91ee",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Xaku Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768780",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768780"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeArtifexSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeArtifexSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/a53b61266ed2d9c4af3807c6"
+      ],
+      "fingerprint": "05d1c6dc65bbfeaf944e353815b40c25194dea99152ec540d5e391f8aec13462",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Xaku Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768780",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768780"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAviaSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAviaSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/321d21b0858aa049a589caa3"
+      ],
+      "fingerprint": "7f8c8f2213cd9c5bd70dda64c8e0e7ddd18e598fcf1c26eff4f7720b8f9751e2",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Evergreen cosmetic\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2807897",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2807897"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Evergreen cosmetic offering",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCapeEquinox|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCapeEquinox",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/4e092981b7bc503daf68beca"
+      ],
+      "fingerprint": "e5a549e240414bce71c024e0fcbf5fb970c586d92762b77f78fec317336bacdb",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Equinox Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767514",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767514"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCapeEquinox|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCapeEquinox",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/5208ab5c160e6d317505db61"
+      ],
+      "fingerprint": "6e68f4ede7b180495cf9c8cd823a9e5833ae9872f801b479a195c761cccafecd",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Equinox Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767514",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767514"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeChromaCape|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeChromaCape",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/793dcdfd99d07a1233ec774a"
+      ],
+      "fingerprint": "db0079baaf3c24aa5313410b0744fc6a6c2a2bddeef328ebf04770b0ce83eec0",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Chroma Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767512",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767512"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeChromaCape|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeChromaCape",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/221d7d7c84d160b43a9a2c25"
+      ],
+      "fingerprint": "18187c39dba8f2c33be105709ea9bcdec9bc60bb465fe9a0c001346a592b47da",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Chroma Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767512",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767512"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCitrineSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCitrineSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/66c31b66a5863c9754d14e4f"
+      ],
+      "fingerprint": "2adb9598889be8d5bd42dd82b13bf08a474d2e0bd4b1dc26c55f3def7504b17e",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Citrine Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2813301",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2813301"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCitrineSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCitrineSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/47041ad9e1bbda486b109701"
+      ],
+      "fingerprint": "b98af90ba8eccf42ad2334dd3c741eb9b0c82093f171adfe1c217f64d7afe32d",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Citrine Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2813301",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2813301"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeFlameScarf|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeFlameScarf",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/5d3a280be56dc2fc52997426"
+      ],
+      "fingerprint": "1f2021f0a1ae86150f802fcf0f523a9534f674ab95f098b922a0b3675da55135",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Nova Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768795",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768795"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeFlameScarf|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeFlameScarf",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/0aa7db9ae079ea229c6e76ed"
+      ],
+      "fingerprint": "3b3473a4888c2d57cfdefa06ea23d12c9acbe1c4c420cd2c725de8fc6f55263b",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Prime Legends\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768795",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768795"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+          "scope": "Prime Legends accessories available individually from Varzia",
+          "version": "Official announcement"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGrendelSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGrendelSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/3cc5f7ac0c01092bb798e6ff"
+      ],
+      "fingerprint": "aab1f6ae998786612e5b9136c53c4728d99b947606b32314bd9ae678e9d36128",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Grendel Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768851",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768851"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGrendelSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGrendelSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/e4fe9b7b75b7d8e2b3821859"
+      ],
+      "fingerprint": "9b670c0dce7c28d8ecd91b3c00ce1e3c540f03807a7a5bf88a286272a2003c8e",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Grendel Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768851",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768851"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGyreSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGyreSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/81c005a12386c6fb388ec841"
+      ],
+      "fingerprint": "5041e5235ddea8b2d551b3a41e9e65f4d08a17e45b6b73310ff3af3c9d09db47",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Gyre Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768803",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768803"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGyreSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGyreSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/7cdfc3942555e4f07d1484ed"
+      ],
+      "fingerprint": "5a5a7249b8fb7dc8258c9c077cbd056d442b680e785d21facd4f1e002080f0e0",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Gyre Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768803",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768803"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeInarosSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeInarosSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/e4e72ab9eeeca942a17d6a1e"
+      ],
+      "fingerprint": "6deec1deb58fd494619a0e2d26d889ac6615afe3c95599be7e1eb410d568efcf",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Inaros Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767517",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767517"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeInarosSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeInarosSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/d50cdc99bf69ea0a15d6053c"
+      ],
+      "fingerprint": "a2c39ed4ef237337094863b4cdd3281c0f5397d1e32e6a434792d7127e6da515",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Inaros Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767517",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767517"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeLimboCape|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeLimboCape",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/9b098aef21cf9233ef096452"
+      ],
+      "fingerprint": "3a805f6e5403cffe2a514454fd53b54d4392c0bce972a9f22f9c9c8badb298ba",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Limbo Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767525",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767525"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeLimboCape|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeLimboCape",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/241086e0967f7abe734688e4"
+      ],
+      "fingerprint": "c23659a6af05d302d68de56957df94944b1406cbbaadfb0d947454a7ed50e19a",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Limbo Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767525",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767525"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeMerulinaSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeMerulinaSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/ebb6778a11cb9370e3c997f7"
+      ],
+      "fingerprint": "daf651eff7ca72274a5388d56a3bcaeb07af43c6f6d74c70223fa3f97a4f5320",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Yareli Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768786",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768786"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeMerulinaSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeMerulinaSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/b68cd4e99fb361e696b77576"
+      ],
+      "fingerprint": "f37b8c2b07fd8e1329bdb6ad44e11f4303defd307f608803171ee94c2c6aaddd",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Yareli Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768786",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768786"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeNaveScarf|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeNaveScarf",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/a5a2b3abc21ce3e876255ae6"
+      ],
+      "fingerprint": "048a9a523cd8bbcdc7ed7cd2d1dd0a7c38c33f18f106b1c66614c62acd002398",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Harrow Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768791",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768791"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeNaveScarf|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeNaveScarf",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/54fae9870903345c738d2045"
+      ],
+      "fingerprint": "661bbef68b598dd3e242efb86470c00de851f020331ca2f536d8ddf325cca899",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Harrow Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768791",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768791"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOberonCape|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOberonCape",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/9f8a709af9c55fa83b3a770b"
+      ],
+      "fingerprint": "1a1ac149c05a121a07d99952747d4680eb82647bfaf6e6d4a2682372351353e4",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Oberon Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767529",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767529"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOberonCape|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOberonCape",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/435f976f90d755e14b561b05"
+      ],
+      "fingerprint": "1267b9eec92feab73189194aae4f0c00a90c96a6101018ace605c4db5ceab23a",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Oberon Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767529",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767529"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOctaviaSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOctaviaSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/65ae4dcb65881840150f5177"
+      ],
+      "fingerprint": "cc1e8c9cf05ed52a0117c4a55a2c5f6f391ab2675bae7b533f4035974ec24b54",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Octavia Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767528",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767528"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOctaviaSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOctaviaSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/8bc73a202f695fac42a8c7f7"
+      ],
+      "fingerprint": "dc77e13da38c503e912fb549caf45cf3fb05429d0487ad8c37bfebe2b4a2a2ba",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Octavia Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767528",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767528"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRevenantCape|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRevenantCape",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/c24feb996448429d2fdbd218"
+      ],
+      "fingerprint": "d802dae5b7f34d5e87cd42b424dfe6c87ec52c6d07a77d875bdea2ba571f3aa4",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Revenant Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767496",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767496"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRevenantCape|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRevenantCape",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/b9b1f0f361693c8f5d08a30b"
+      ],
+      "fingerprint": "3ca16ce715f79e0f62a4eedd8dd273d9742e8115935f36340966a6741bc73df0",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Revenant Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767496",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767496"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRhoptronSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRhoptronSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/8a8c47a81a056020416a145f"
+      ],
+      "fingerprint": "f0f9abacaabeeff47b6088c0a6d9e3c58ffdb882fd399da2517e81cac434df0d",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Protea Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768798",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768798"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRhoptronSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRhoptronSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/5a0ac9805bc51d256094dfa0"
+      ],
+      "fingerprint": "1d4995f80987836478e14206b060f2e360f0ad751092ced84cb1296c48cbe67d",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Protea Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768798",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768798"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarf|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarf",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/e741fb1d42f719cb1afaa588"
+      ],
+      "fingerprint": "92cffe3e805714b4fada6f45b7fd1435f43a37757e7667a44dfabc9c81957b64",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Ember Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767521",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767521"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarf|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarf",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/4eaaeeebf7c38530a0372ffc"
+      ],
+      "fingerprint": "d5b5dd015e9f2ea645f1674cc273421ad6c3a9cf0601aa9914414ad6a76899c5",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Prime Legends\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767521",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767521"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+          "scope": "Prime Legends accessories available individually from Varzia",
+          "version": "Official announcement"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfAtlas|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfAtlas",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/3ce3a797677832345f4ca1d9"
+      ],
+      "fingerprint": "62a90605c6999dec76e32b25fd379a91f7b26f28d4fe2d10dfd4c7765c958b3d",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Atlas Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767519",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767519"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfAtlas|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfAtlas",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/dd3c15842e8e4a0b6bf9a952"
+      ],
+      "fingerprint": "5025978e7de4227eaf3af62beea08be7556be85f5afaf467137ac495ceb32ad5",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Atlas Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767519",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767519"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfF|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfF",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/38840510a15c73e83c27a3b2"
+      ],
+      "fingerprint": "d7ef7f4d711318a78e2abfe9f32dc0101bbc1ce4a238e8e1c92104002e6be31f",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Banshee Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767497",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767497"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfF|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfF",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/7eca8c2d6e008f3cac4e04dc"
+      ],
+      "fingerprint": "c84b060f6fe1001ddd1d64ee6fe07060762fe24fbacf6217644fb4f7f9929af4",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Banshee Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767497",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767497"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfG|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfG",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/ae2c5f8ffc779872a7353127"
+      ],
+      "fingerprint": "eead1895e33f49372cf8c4fabebe62662d409e9ddec108476286cad943f54dbe",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Mirage Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767490",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767490"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfG|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfG",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/e01c1906d08dd86d423667ce"
+      ],
+      "fingerprint": "7036b50912b0b02e04369b18897b75c40bc24900f72fbb7dc09ce0aa81270dbf",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Mirage Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767490",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767490"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfV|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfV",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/653de6c7689dfe90c6f6cd45"
+      ],
+      "fingerprint": "bdc6e7cafd97cd26a2738705426c4b63f0c669f6884972853984b60833d993bd",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Vauban Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767498",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767498"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfV|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfV",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/bfa8166cce971b381445e428"
+      ],
+      "fingerprint": "4d88a523418b397620b981e5bcc75178e39418882bdfd9a314577cccbc2f6c45",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Vauban Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767498",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767498"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeStyanaxSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeStyanaxSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/753b27c19837fa30e274c0b4"
+      ],
+      "fingerprint": "482e6a468ec050636d5b5db0ca5f99cd9c5f625e76ee4e4780bcef8c6999f07f",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Styanax Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2800544",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2800544"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeStyanaxSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeStyanaxSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/b06ea0bf615573ba532e71d2"
+      ],
+      "fingerprint": "9a8cd6eda29d45e7f0b9bf83e92a42c1e5ef0e2d144c8989b26ab74fb05c213d",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Styanax Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2800544",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2800544"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeSuratorSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeSuratorSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/67c2c93a5b4846fc8002b02d"
+      ],
+      "fingerprint": "da70847172c325ebc25a5a95cb66bacc52dd3dcf539047846e0bcd4e963fb1b5",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Hildryn Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768800",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768800"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeSuratorSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeSuratorSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/b841bd239abecc5b6bb47556"
+      ],
+      "fingerprint": "c0294072dc82d9b7749dcf59ce3aec0641fa599e5fc8feac149db8661d8b72bc",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Hildryn Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768800",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768800"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeTwitchScarf|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeTwitchScarf",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/7347837ca4d0b5c655d63ed9"
+      ],
+      "fingerprint": "2f1fd45fc769c6b16316aceecc4a855c572f6152344eefdf0ae2b43452a90282",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Evergreen cosmetic\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767478",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767478"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Evergreen cosmetic offering",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeVorunaSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeVorunaSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/2c8d7aeaafcea9d50de01470"
+      ],
+      "fingerprint": "ab671d2a84624680005a56a659a966e68f9ff4117af83a58faa2d21926dd6844",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Voruna Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2794773",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2794773"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeVorunaSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeVorunaSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/c3dad28a3853b8e160ca8b91"
+      ],
+      "fingerprint": "7f64090659fb50ca62a1464d55e102409f16a5f593a74c0000204c83ffcf6fe4",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Voruna Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2794773",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2794773"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWispSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWispSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/0d175881533cc6fd70f8fa0f"
+      ],
+      "fingerprint": "f338652aca1d62c745d2e2e42664bc56f04a29787a348ea5d99c92c17d1829d3",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Wisp Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767501",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767501"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWispSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWispSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/c585723682397ad3d733d14b"
+      ],
+      "fingerprint": "43256542db900adb5080330d12ba8a423d0d64704ca6e12213486d017b6146b7",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Wisp Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767501",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767501"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWukongSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWukongSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/875abfcdc9d4bb412c2927d9"
+      ],
+      "fingerprint": "da4307ae83ceb68dea6823e86ec8a91a80e064d438df816fa45e5aea8590d479",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Wukong Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767516",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767516"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWukongSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWukongSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/81fd12ec31c5969f53f00b55"
+      ],
+      "fingerprint": "28fc0e5331daf26279fc6e7528b5de2129a104f173ec0f0d399dab4da16abe3a",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Wukong Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767516",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767516"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeShortSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeShortSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/402940368166c5223d2d13cd"
+      ],
+      "fingerprint": "0a5b67f57ef5e6149c84f22ea393f03aa6b169ac5a9b3ae1d08fec86cf433338",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Titania Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768781",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768781"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeShortSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeShortSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/7b9aba9531cce78bef27f87b"
+      ],
+      "fingerprint": "2c1ab91b3e5b68e820f76f4115fd0f33ce55b5c80de03a5676a0df1b8cebb83c",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Titania Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768781",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768781"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/0f978148fd324c0afe2cfe0e"
+      ],
+      "fingerprint": "0e993ee695987c1f7b893acf740c4e68789e46aabeb3d22b1fd9142b8f9852b5",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Titania Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768782",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768782"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/6307d45ae151ffa918b686ce"
+      ],
+      "fingerprint": "c90be046ac03ed79fd98119d6ac3534ec00ca77c67394dd45f9a7a7ddc816775",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Titania Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768782",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768782"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/TwitchPrimeScarf|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TwitchPrimeScarf",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/915c22c048b59fb703fa3cb9"
+      ],
+      "fingerprint": "b7a1278680ee84337726f7a937cc488ba8a2a79531270476eda53bd87da10bf2",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Evergreen cosmetic\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767481",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2767481"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Evergreen cosmetic offering",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/UruPrimeScarf|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/UruPrimeScarf",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/b1e5dcef2323d0ae02b75e69"
+      ],
+      "fingerprint": "8b039eec80ceaaba9565eef7fd9da1811784c81806ad8ffbacd621db5bec358e",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Nekros Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768805",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768805"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/UruPrimeScarf|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/UruPrimeScarf",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/8cd2882ea6d024d93cd4e88a"
+      ],
+      "fingerprint": "e022e9070f878185a00da356a83fded642d93c3a603d3332897a2192834b40fe",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Nekros Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768805",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/VitamPrimeSyandana|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/VitamPrimeSyandana",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/c5497db631ae1cfd4f6ee6ad"
+      ],
+      "fingerprint": "60194f735d64db009ede072eaa89ed70325a3761f61ef42b7b194627ec352d26",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Lavos Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768807",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768807"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/VitamPrimeSyandana|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/VitamPrimeSyandana",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/c921fb90ba3069073e253a66"
+      ],
+      "fingerprint": "4ce1619ef42bf5515ee36c9aba9fa9eced2eb7c607ea752896717113b8943a93",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Lavos Prime · Prime Resurgence rotation\",\"availabilityWindow\":\"Only while the corresponding Prime is in rotation\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768807",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768807"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827183",
+          "scope": "Prime Resurgence vendor offerings",
+          "version": "revision:2827183"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/YamakoPrimeScarf|data:market/prime-access",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/YamakoPrimeScarf",
+      "sourceId": "data:market/prime-access",
+      "routeIds": [
+        "route:prime-syandana/a7352965a88e000e104f8676"
+      ],
+      "fingerprint": "8c51902fb5ff6471cfcb5ce70c39a7c132685b1a4d626a493fb05173800a270b",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"isEvent\":true,\"variant\":\"Ash Prime Access · Accessories\",\"availabilityWindow\":\"Original Prime Access ended\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768809",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768809"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/YamakoPrimeScarf|data:vendor/relay/varzia",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/YamakoPrimeScarf",
+      "sourceId": "data:vendor/relay/varzia",
+      "routeIds": [
+        "route:prime-syandana/a7c6d6a985981181844afb3f"
+      ],
+      "fingerprint": "59856047f8695c3aa9a4a1b22781e890cc9952ab1ba3d0f3e93a7ccce8ed2631",
+      "scope": "prime-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
+      "disposition": "Prime Access and Varzia cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:regal-aya\",\"amount\":2}]]",
+        "prerequisites": "Relay access for Varzia",
+        "availability": "[{\"locationLabel\":\"Maroo’s Bazaar\",\"variant\":\"Prime Legends\"}]",
+        "scope": "Original access packs, current access and Varzia offers are distinct. Rotation is conditional."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768809",
+          "scope": "Exact Syandana acquisition and Regal Aya price",
+          "version": "revision:2768809"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+          "scope": "Prime Legends accessories available individually from Varzia",
+          "version": "Official announcement"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }

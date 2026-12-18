@@ -153,6 +153,7 @@ export const FarmingCurrencyIdSchema = z.union([
     z.literal("currency:credits"),
     z.literal("currency:endo"),
     z.literal("currency:platinum"),
+    z.literal("currency:regal-aya"),
     z.literal("currency:nightwave-cred"),
     z.literal("currency:judgement-points"),
     z.string().regex(/^currency:standing\/[a-z0-9-]+$/),

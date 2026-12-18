@@ -8,7 +8,7 @@ import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData"
 export function describeAcquisitionCurrency(id: string | null): string | null {
     if (!id) return "Unspecified currency";
     const names: Record<string, string> = { "currency:credits": "Credits", "currency:endo": "Endo",
-        "currency:judgement-points": "Judgement Points", "currency:platinum": "Platinum", "currency:nightwave-cred": "Nightwave Cred",
+        "currency:judgement-points": "Judgement Points", "currency:platinum": "Platinum", "currency:regal-aya": "Regal Aya", "currency:nightwave-cred": "Nightwave Cred",
         "currency:standing/fornax-alliance": "Fornax Alliance Standing",
         "currency:standing/cleaving-glaive": "Cleaving Glaive Standing" };
     if (names[id]) return names[id];
