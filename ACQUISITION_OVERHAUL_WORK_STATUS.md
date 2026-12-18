@@ -8,11 +8,11 @@ The ledger contains 24,555 identities. 1,006 are fully verified, including 85 ac
 
 The exact-key duplicate detector reports 0 groups. Six faction Syandana projections and 29 incorrect Intact projections of Radiant Elite Sanctuary Onslaught rewards were removed. Cross-source semantic clearance remains open. There are 3,398 unknown-chance routes, including 24 explicitly unpublished chances. One documented probability lead remains conflicting. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
 
-The official relic join now preserves quality. All 29 Elite Sanctuary Onslaught Radiant rewards retain the correct identity and published chance, with circular inputs removed and quantity set to one. The faction projection and offer enrichment rules also regenerate certified records successfully.
+The 29 Radiant mission identity corrections and 45 Void Storm Radiant completion rewards now preserve quality and remove circular relic inputs. Void Storm rewards have documented quantities, regional gates and rotational availability. The faction projection and offer enrichment rules regenerate certified records successfully.
 
-Against the pinned baseline, 14,202 route IDs were added, 8,090 removed, and 30,446 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+Against the pinned baseline, 14,202 route IDs were added, 8,090 removed, and 30,491 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: reconcile the 45 Void Storm Radiant rewards against official rows, remove circular Intact inputs, and establish source access. Then inspect the eight Profit-Taker Radiant rewards. Continue the full item and source queues. The optimizer queue remains unchanged.
+Next task: inspect the eight Profit-Taker Radiant bounty rewards, preserving their phase and access conditions. Continue the full item and source queues. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

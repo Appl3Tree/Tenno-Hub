@@ -837,21 +837,21 @@
     },
     "byCostKnowledge": {
       "known": 7790,
-      "none": 40381,
+      "none": 40426,
       "partially-known": 177,
-      "unknown": 4352
+      "unknown": 4307
     },
     "byPrerequisiteKnowledge": {
-      "known": 6552,
+      "known": 6597,
       "none": 60,
       "partially-known": 24163,
-      "unknown": 21925
+      "unknown": 21880
     },
     "byAvailability": {
-      "available": 30261,
+      "available": 30306,
       "retired": 75,
       "temporarily-unavailable": 67,
-      "unknown": 22297
+      "unknown": 22252
     },
     "maintainerOverrides": {
       "schemaVersion": 1,

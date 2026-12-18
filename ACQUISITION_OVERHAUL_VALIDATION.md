@@ -643,3 +643,7 @@ Seven identities passed the pinned acquisition and price certification gate. Fou
 ## Radiant mission identity checkpoint
 
 Seventeen focused tests passed. Candidate audit, access and obtainability audits, scoped lint, TypeScript and progress check passed. Regeneration initially exposed a certified faction guard; the guarded crosswalk now regenerates the certified offer fields. The regenerated route delta contains only the 29 intended mission corrections.
+
+## Void Storm Radiant checkpoint
+
+Eight focused tests passed. Candidate audit, availability and obtainability audits, scoped lint, TypeScript and progress check passed. All 45 published regional rewards were reconciled with exact definitions and access evidence.

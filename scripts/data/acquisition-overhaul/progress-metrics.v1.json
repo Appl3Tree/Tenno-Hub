@@ -30,13 +30,14 @@
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22297,
-    "unrecordedQuantityRoutes": 12875
+    "unknownAvailabilityRoutes": 22252,
+    "unrecordedQuantityRoutes": 12830
   },
   "correctionsAgainstBaseline": {
     "addedRouteIds": 14202,
     "removedRouteIds": 8090,
-    "changedExistingRouteIds": 30446,
+    "changedExistingRouteIds": 30491,
+    "radiantVoidStormRewardsCorrected": 45,
     "radiantMissionIdentityCorrections": 29,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
@@ -144,10 +145,10 @@
       "unpublishedChanceRoutes": 24,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12875
+      "unrecordedQuantityRoutes": 12830
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22297,
+      "unknownAvailabilityRoutes": 22252,
       "fullConsumerReview": "open"
     },
     "durability": {

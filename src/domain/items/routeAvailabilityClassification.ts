@@ -415,6 +415,10 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && e.dataset === "Warframe Update 36: Jade Shadows" && e.confidence === "verified")
         && route.costs.length === 1 && route.costs[0]?.currencyId === "items:/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionResourceItem"
         && [150, 300, 450].includes(route.costs[0]?.amount ?? 0)) return "permanent";
+    if (route.sourceKind === "mission" && route.sourceId.startsWith("data:transient/void-storm-")
+        && route.availability === "available" && route.context.availabilityWindow
+        && route.evidence.some(e => e.source === "official" && e.field === "Void Storm Radiant relic reward and chance")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Empyrean")) return "rotational";
     if (route.sourceKind === "invasion") return "rotational";
     if (route.sourceKind === "circuit" && route.context.rotation && route.context.difficulty === "Steel Path"
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "The Circuit")) return "rotational";
