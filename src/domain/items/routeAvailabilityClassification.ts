@@ -349,6 +349,10 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     }
     // A quest completion inbox can already have been claimed.
     if (route.sourceId === "data:quest/the-hex" && route.evidence.some(e => e.dataset === "Warframe Update 38: The Hex")) return "unknown";
+    if (route.sourceKind === "market" && route.sourceId === "data:market/platinum" && route.availability === "available"
+        && route.id.startsWith("route:syandana-market/") && route.evidence.some(e => e.source === "warframe-wiki"
+            && e.dataset === "Warframe Wiki: Syandana Market" && e.field === "Individual Market price and availability"
+            && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "market" && ["data:market/platinum", "data:market/credits"].includes(route.sourceId)
         && route.availability === "available" && route.evidence.some(e => e.confidence === "verified"
             && ((e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Market revision")

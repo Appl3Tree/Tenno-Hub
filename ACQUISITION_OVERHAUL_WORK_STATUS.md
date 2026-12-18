@@ -4,17 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 990 are fully verified, including 69 acquisition dispositions and 921 non-item dispositions. 23,565 remain unverified with unknown acquisition dispositions. 13,161 lack a recorded direct method or recipe. Ledger completion is 4.032%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 993 are fully verified, including 72 acquisition dispositions and 921 non-item dispositions. 23,562 remain unverified with unknown acquisition dispositions. 13,136 lack a recorded direct method or recipe. Ledger completion is 4.044%. The source queue is 14 of 840 verified.
 
-The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,404 unknown-chance routes, including 24 explicitly unpublished chances. The strict published-probability lead count is 1, with 1 conflicting lead.
+The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,404 unknown-chance routes, including 24 explicitly unpublished chances. The strict documented-probability lead count is 1, with 1 conflicting lead.
 
-The latest batch cross-checks 113 Railjack Battle-mod enemy routes against official rows and six pinned Wiki tables. Forty-two have unique source and probability matches. Seventy-one remain unconfirmed and are excluded from recommendations. Five missing quantities were recovered. The 110 source reviews retain independent trigger probabilities and conflicting table variants.
+The Syandana batch researched 60 exact identities against pinned Wiki revisions and Public Export prices. It added 25 individual Market offers and 19 separately corroborated bundle offers. Three standalone cosmetics were certified after exact-name alternative-source searches. Bundle list prices retain the owned-item discount qualification. Thirty-five identities require further research, including platform-restricted offers. Bundle alternatives with missing corroboration remain open.
 
-The preceding review corrected 84 Railjack cache slots to Points of Interest, including Nu-gua Mines. The currency-cache audit maps all 69 source IDs to chart variants. Event access remains unconfirmed. Currency payouts are tracked separately from catalog identities.
+Against the pinned baseline, 13,803 route IDs were added, 8,055 removed, and 30,417 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Against the pinned baseline, 13,759 route IDs were added, 8,055 removed, and 30,414 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
-
-Next task: investigate the 71 unconfirmed Railjack enemy routes, beginning with the conflicting Elite Exo Flak and Corpus Ramsled tables. Resolve source variants only with current evidence. Continue exact-ID completeness reviews in transitive-impact order. The optimizer queue remains unchanged.
+Next task: review Aculea Syandana's individual offer and Lavos Khymia Collection alternative, then resolve the remaining Syandana platform and bundle exceptions in the pinned research file. Continue the exact-ID completeness queue and the unresolved Railjack enemy variants. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

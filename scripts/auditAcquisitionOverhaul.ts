@@ -1,3 +1,4 @@
+import { buildSyandanaMarketRoutes, buildSyandanaMarketReviews, type SyandanaMarketResearch } from "./lib/syandanaMarketResearch";
 import { reconcileRailjackBattleEnemyDrops, buildRailjackBattleEnemyReviews, type RailjackBattleWiki } from "./lib/railjackBattleModEnemyDrops";
 import { reconcileRailjackPointOfInterestCaches, buildRailjackPointOfInterestReviews } from "./lib/railjackPointOfInterestCaches";
 import { ADDITIONAL_RESOURCE_CACHE_FAMILIES, RARE_RESOURCE_CACHE_FAMILIES, reconcileRareResourceCaches, reconcileResourceCacheFamilies, buildResourceCacheFamilyReviews } from "./lib/resourceCacheFamilies";
@@ -1034,6 +1035,19 @@ if (candidate) {
     if (railjackEnemyCrosswalk.officialSha256 !== familyOfficial.sha256 || railjackEnemyActual.length !== 113
         || researchFingerprint(railjackEnemyExpected) !== researchFingerprint(railjackEnemyActual))
         throw new Error("Stale Railjack Battle mod enemy crosswalk.");
+    const syandanaResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/syandana-market-wiki-research.v1.json", "utf8")) as SyandanaMarketResearch;
+    const syandanaExports = JSON.parse(await readFile("external/warframe-public-export-plus/raw/ExportCustoms.json", "utf8"));
+    const syandanaIds = new Set(syandanaResearch.entries.map(f => f.itemId));
+    const syandanaRoutes = routes.filter(r => r.id.startsWith("route:syandana-market/")).sort((a,b) => a.id.localeCompare(b.id));
+    const syandanaCatalog = Object.fromEntries(syandanaResearch.entries.map(f => [f.itemId, { displayName: f.name }]));
+    const syandanaExpected = buildSyandanaMarketRoutes(routes.filter(r => !syandanaIds.has(r.rewardItemId)), syandanaCatalog,
+        syandanaExports, syandanaResearch).sort((a,b) => a.id.localeCompare(b.id));
+    if (researchFingerprint(syandanaRoutes) !== researchFingerprint(syandanaExpected)) throw new Error("Stale Syandana Market routes.");
+    for (const expected of buildSyandanaMarketReviews(routes)) {
+        const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
+        if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)
+            throw new Error("Stale Syandana Market review: " + expected.key);
+    }
     for (const expected of buildRailjackBattleEnemyReviews(routes)) {
         const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.status !== expected.status || saved.scope !== expected.scope)
@@ -1170,7 +1184,7 @@ for (const review of reviews.reviews) {
     }
     if (!review.fingerprint) continue;
     const facts = review.scope === "recipe" ? recipesById.get(review.sourceId)
-        : review.scope === "railjack-battle-enemy-drop" ? [...(routeFacts.get(review.key) ?? [])]
+        : ["railjack-battle-enemy-drop", "syandana-market"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
             .sort((a,b) => (a as { id: string }).id.localeCompare((b as { id: string }).id)) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);

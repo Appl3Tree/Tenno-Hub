@@ -1481,6 +1481,66 @@
         }
       ],
       "fingerprint": "2b10604ce01a60d9d195917f466443d2d737f414af0fd71653270d0e8a5e6ab1"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/CenturionCape",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Scarves/CenturionCape|data:market/platinum"
+      ],
+      "scope": "All documented acquisition methods for the exact standalone Syandana",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768829",
+          "scope": "Individual Market offer and acquisition section",
+          "version": "revision:2768829"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Exact-name Wiki search and variant review",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "dac7f1bbe621b90f88c8b1084a9514cf14d7bbdefbb18662163629c51f4ad6a9"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/HornSkullScarfDefault",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Scarves/HornSkullScarfDefault|data:market/platinum"
+      ],
+      "scope": "All documented acquisition methods for the exact standalone Syandana",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768844",
+          "scope": "Individual Market offer and acquisition section",
+          "version": "revision:2768844"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Exact-name Wiki search and variant review",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "6661a2056ff5a61bb08421f77aa8672b89d85516f67819defd1a3cf2b9cec86e"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TurtleNeckScarf",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Scarves/TurtleNeckScarf|data:market/platinum"
+      ],
+      "scope": "All documented acquisition methods for the exact standalone Syandana",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768687",
+          "scope": "Individual Market offer and acquisition section",
+          "version": "revision:2768687"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Exact-name Wiki search and variant review",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "531f40645ac72353b47f3e7375f8f59ae0a5bbee8e5f2624c487032b77bca044"
     }
   ]
 }

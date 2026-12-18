@@ -1,3 +1,4 @@
+import { buildSyandanaMarketRoutes, type SyandanaMarketResearch } from "../lib/syandanaMarketResearch";
 import { reconcileRailjackBattleEnemyDrops, type RailjackBattleWiki } from "../lib/railjackBattleModEnemyDrops";
 import { reconcileRailjackPointOfInterestCaches } from "../lib/railjackPointOfInterestCaches";
 import { buildRegionalPlantGathering } from "../lib/regionalPlantGathering";
@@ -1091,6 +1092,9 @@ async function main(): Promise<void> {
     const conclave = reconcileConclaveTempest(publishableRoutes);
     publishableRoutes.splice(0, publishableRoutes.length, ...conclave.routes);
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileSalvageExtractors(publishableRoutes));
+    const syandanaResearch = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/syandana-market-wiki-research.v1.json"), "utf8")) as SyandanaMarketResearch;
+    const cosmeticExports = JSON.parse(await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportCustoms.json"), "utf8"));
+    publishableRoutes.push(...buildSyandanaMarketRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, syandanaResearch));
     const railjackEnemyWiki = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/railjack-battle-mod-wiki-tables.v1.json"), "utf8")) as RailjackBattleWiki;
     const railjackEnemies = reconcileRailjackBattleEnemyDrops(publishableRoutes, officialSnapshot.rows, railjackEnemyWiki, officialSnapshot.sha256);
     publishableRoutes.splice(0, publishableRoutes.length, ...railjackEnemies.routes);

@@ -577,3 +577,9 @@ All 84 cache slots now map to current nodes, and all 69 currency-cache source ID
 The official crosswalk covers 113 enemy routes for six Battle mods. The pinned Wiki tables corroborate 42 unique sources. Seventy-one routes remain unconfirmed, including conflicting enemy tables and sources absent from the Wiki drop list. Five quantities were recovered. The 110 scoped reviews preserve the independent 15% mod-drop trigger and conditional item chance.
 
 The focused tests, candidate audit, farming availability and obtainability audits, search audit, scoped lint, TypeScript and production build pass. The existing large-chunk warning remains. The optimizer queue is unchanged.
+
+## Syandana Market evidence validation
+
+The batch checks 60 exact cosmetic identities against Public Export prices and pinned Wiki revisions. Twenty-five individual offers and 19 separately corroborated bundle offers are published. Three standalone identities are certified after exact-name alternative-source searches. Bundle costs retain the full-price qualification and possible owned-item discounts. Platform-specific and conflicting entries remain open.
+
+Two focused tests, the candidate audit, farming availability and obtainability audits, search generation and audit, scoped ESLint, TypeScript and production build pass. The existing Vite large-chunk warning remains. No optimizer comparisons were repeated.
