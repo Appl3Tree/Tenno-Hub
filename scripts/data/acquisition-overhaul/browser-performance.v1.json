@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "c76cedf4dfbcbff49242c74205b7eb015e7dcf62",
+  "candidateBaseCommit": "6533b6113b71e6db90580b9d82fc3b37401aa0ea",
+  "candidateChanges": "Search index and worker changes in this checkpoint",
+  "method": "Local production builds served on separate localhost origins. Opt-in instrumentation records visible target after two animation frames. Search uses input; details and planner use navigation clicks. Populated planner mounts use one Excalibur goal and a positive items-needed count.",
+  "limitations": [
+    "Desktop in-app browser only",
+    "Samples are sequential and cache state varies",
+    "Main-thread resource timings exclude worker fetches",
+    "Heap is main-thread JS heap only",
+    "Planner samples measure navigation and populated mount, not isolated in-place recomputation",
+    "Source disclosure differs between baseline and candidate",
+    "No controlled network or CPU throttling"
+  ],
+  "samples": {
+    "firstSearchEarlier75msDebounce": {
+      "baselineMs": [
+        729.5
+      ],
+      "candidateMs": [
+        186.9
+      ]
+    },
+    "warmSearchEarlier75msDebounce": {
+      "baselineMs": [
+        82.3,
+        78.1,
+        73.6
+      ],
+      "candidateMs": [
+        121.3,
+        111.5,
+        120.1
+      ]
+    },
+    "warmSearch20msDebounce": {
+      "baselineMs": [
+        141.1,
+        76.9,
+        85.0
+      ],
+      "candidateMs": [
+        140.1,
+        48.3,
+        55.1
+      ]
+    },
+    "details": {
+      "baselineMs": [
+        331.8
+      ],
+      "candidateMs": [
+        354.2
+      ]
+    },
+    "populatedPlannerMount": {
+      "baselineMs": [
+        52.1,
+        38.0,
+        39.7
+      ],
+      "candidateMs": [
+        323.8,
+        53.8,
+        50.2
+      ]
+    },
+    "sourceCandidateWarmMs": [
+      29.6
+    ],
+    "loadEarlierCached": {
+      "baselineMs": 458.8,
+      "candidateMs": 775.7,
+      "baselineFcpMs": 44,
+      "candidateFcpMs": 124
+    }
+  },
+  "interpretation": "The compact index reduces initial search payload. These samples do not establish a full performance gate pass. Compare cold and warm journeys under controlled conditions before release."
+}

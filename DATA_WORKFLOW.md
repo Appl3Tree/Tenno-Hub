@@ -4,6 +4,15 @@ Tenno Hub keeps upstream source files in `external/` and derived application
 data in `src/data/_generated/`. The workflow is designed for Node.js 20 or
 newer and does not require `curl` or `jq`.
 
+## Catalog search index
+
+`npm run generate:data` regenerates the compressed catalog search index after
+the catalog and acquisition inputs. Run `npm run generate:catalog-search` after
+changing search entries or their inputs in isolation, then
+`npm run audit:catalog-search` to verify the content fingerprint. The search
+worker loads this index on demand. Browsers without worker or gzip stream support
+use the same search scoring on the main thread.
+
 ## Upstream synchronization
 
 The updater discovers the current top-level JSON inventory from each WFCD

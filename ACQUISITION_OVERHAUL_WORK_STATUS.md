@@ -51,6 +51,10 @@ The preceding batch reconciles Orphix Venom’s three distinct published distribut
 
 Regenerate with `npx tsx scripts/generate/generateNormalizedAcquisitionRoutes.ts`. Run `npx tsx scripts/auditAcquisitionOverhaul.ts --candidate`, the historical baseline audit and `--current-main` comparison. See validation and history for results. Preserve evidence and fingerprints. Do not certify an item until its alternative methods have been checked.
 
+## Search performance checkpoint
+
+A deterministic compressed search index and a lightweight worker replace the large first-search worker bundle. The index has 22,036 entries and is checked by the new CI audit. The local paired preview measured first search at 729.5 ms on the baseline and 186.9 ms on the candidate before the debounce was reduced. Warm and populated planner samples, limitations and reproduction are recorded in `scripts/data/acquisition-overhaul/browser-performance.v1.json` and `scripts/benchmarkAcquisitionBrowser.mjs`. Browser performance acceptance remains open because cache state varied and the planner samples include mounting.
+
 ## Open gates
 
 The zero-unknown and full-corpus gates remain open. The optimizer comparison is inconclusive. Independent source review, final browser and performance comparisons, and PR delivery remain open. No PR has been opened. No merge or deployment is authorized.

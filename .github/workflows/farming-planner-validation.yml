@@ -30,6 +30,7 @@ jobs:
           npx tsx scripts/generate/generateQuestProfileMap.ts
           npm run generate:normalized-acquisition
           npm run audit:farming-availability
+          npm run audit:catalog-search
           npm run audit:farming-obtainability
           npx tsx scripts/validateGeneratedFarmingDiff.ts
       - name: Validate data and planner

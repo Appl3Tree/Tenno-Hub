@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
+import { createCatalogSearchClient } from "../../domain/search/catalogSearchClient";
 import type { SearchEntityResult } from "../../domain/search/globalSearch";
 import { isCatalogSearchShortcut } from "./keyboardShortcuts";
 
@@ -20,6 +21,7 @@ export default function CatalogSearchPalette() {
     const [isSearching, setIsSearching] = useState(false);
     const containerRef = useRef<HTMLDivElement | null>(null);
     const inputRef = useRef<HTMLInputElement | null>(null);
+    const searchClient = useRef<ReturnType<typeof createCatalogSearchClient> | null>(null);
 
     const selectedResult = results[highlightedIndex] ?? results[0] ?? null;
 
@@ -34,21 +36,24 @@ export default function CatalogSearchPalette() {
         let cancelled = false;
         setResults([]);
         setIsSearching(true);
-        void import("../../domain/search/globalSearch")
-            .then(({ searchCatalogEntities }) => {
-                if (!cancelled) setResults(searchCatalogEntities(normalizedQuery, 12));
-            })
-            .catch(() => {
-                if (!cancelled) setResults([]);
-            })
-            .finally(() => {
-                if (!cancelled) setIsSearching(false);
-            });
+        const timer = window.setTimeout(() => {
+            const client = searchClient.current ??= createCatalogSearchClient();
+            void client.search(normalizedQuery, 12)
+                .then(results => { if (!cancelled) setResults(results); })
+                .catch(() => { if (!cancelled) setResults([]); })
+                .finally(() => { if (!cancelled) setIsSearching(false); });
+        }, 20);
 
         return () => {
             cancelled = true;
+            window.clearTimeout(timer);
         };
     }, [query]);
+
+    useEffect(() => () => {
+        searchClient.current?.dispose();
+        searchClient.current = null;
+    }, []);
 
     useEffect(() => {
         if (!open) return;

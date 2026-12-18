@@ -1,3 +1,4 @@
+import { prepareCatalogSearchIndex, searchPreparedCatalogIndex } from "./catalogSearchIndex";
 import { getResourceRewardInventoryId } from "../catalog/resourceRewardRecords";
 import { TIMED_BOOSTER_EFFECT_IDS } from "../items/timedBoosterEffects";
 import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
@@ -46,15 +47,6 @@ export type SearchEntityRecord = Record<string, unknown> & {
 
 const CATALOG_SOURCES: CatalogSource[] = ["items", "mods", "modsets", "rivens", "moddescriptions"];
 
-function normalizeText(value: string): string {
-    return value
-        .normalize("NFKD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, " ")
-        .trim();
-}
-
 function asStringList(value: unknown): string[] {
     if (!Array.isArray(value)) return [];
     return value
@@ -100,44 +92,6 @@ function buildKeywords(entry: SearchEntityRecord): string[] {
                 .map((part) => part.trim()),
         ),
     );
-}
-
-function scoreEntity(result: SearchEntityResult, normalizedQuery: string, queryTokens: string[]): number {
-    if (!normalizedQuery) return 0;
-    const name = normalizeText(result.name);
-    const subtitle = normalizeText(result.subtitle);
-    const summary = normalizeText(result.summary);
-    const keywords = result.keywords.map(normalizeText);
-    const nameTokens = name.split(" ").filter(Boolean);
-    const keywordTokens = keywords.flatMap(keyword => keyword.split(" ").filter(Boolean));
-
-    let score = 0;
-
-    if (name === normalizedQuery) score += 400;
-    else if (name.startsWith(normalizedQuery)) score += 220;
-    else if (name.includes(normalizedQuery)) score += 140;
-
-    if (subtitle.startsWith(normalizedQuery)) score += 70;
-    else if (subtitle.includes(normalizedQuery)) score += 35;
-
-    if (summary.includes(normalizedQuery)) score += 28;
-
-    for (const keyword of keywords) {
-        if (keyword === normalizedQuery) score += 80;
-        else if (keyword.startsWith(normalizedQuery)) score += 45;
-        else if (keyword.includes(normalizedQuery)) score += 20;
-    }
-
-    for (const token of queryTokens) {
-        if (nameTokens.some((nameToken) => nameToken.startsWith(token))) score += 24;
-        if (keywordTokens.some((keywordToken) => keywordToken.startsWith(token))) score += 14;
-    }
-
-    if (score === 0) return 0;
-    if (result.kind === "mod") score += 6;
-    if (result.kind === "arcane") score += 8;
-
-    return score;
 }
 
 const ALL_ENTITIES: SearchEntityResult[] = (() => {
@@ -376,21 +330,16 @@ function getFallbackSearchEntityData(ref: SearchDetailRef): SearchEntityRecord |
     };
 }
 
-export function searchCatalogEntities(query: string, limit = 10): SearchEntityResult[] {
-    const trimmed = query.trim();
-    if (!trimmed) return [];
+/** Stable entries for the generated worker index. */
+export function getCatalogSearchEntries(): SearchEntityResult[] {
+    return getSearchEntities().entities;
+}
 
-    const normalizedQuery = normalizeText(trimmed);
-    const queryTokens = normalizedQuery.split(" ").filter(Boolean);
-    return getSearchEntities().entities
-        .map((entity) => ({ entity, score: scoreEntity(entity, normalizedQuery, queryTokens) }))
-        .filter((entry) => entry.score > 0)
-        .sort((a, b) => {
-            if (b.score !== a.score) return b.score - a.score;
-            return a.entity.name.localeCompare(b.entity.name);
-        })
-        .slice(0, limit)
-        .map((entry) => entry.entity);
+let preparedSearch: ReturnType<typeof prepareCatalogSearchIndex> | undefined;
+export function searchCatalogEntities(query: string, limit = 10): SearchEntityResult[] {
+    if (!query.trim()) return [];
+    preparedSearch ??= prepareCatalogSearchIndex(getCatalogSearchEntries());
+    return searchPreparedCatalogIndex(preparedSearch, query, limit);
 }
 
 export function getSearchEntity(ref: SearchDetailRef): SearchEntityResult | null {
