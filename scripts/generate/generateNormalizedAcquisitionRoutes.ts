@@ -1,3 +1,4 @@
+import { reconcileDistinctEnemyModTables } from "../lib/distinctEnemyModTables";
 import { reconcileLinkedEnemyMods, reviewedLinkedSources } from "../lib/linkedEnemyModBatches";
 import { reconcileSyzygyTables } from "../lib/syzygyModTables";
 import { reconcileHydrolystFury } from "../lib/hydrolystFury";
@@ -1043,7 +1044,7 @@ async function main(): Promise<void> {
     const perita = reconcilePeritaProjections(jade.routes, officialSnapshot.rows);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/perita-projection-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: perita.removed }, null, 2) + "\n");
-    const publishableRoutes = [...annotateConflictingTables(perita.routes, officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
+    const publishableRoutes = [...annotateConflictingTables(reconcileDistinctEnemyModTables(perita.routes, officialRows), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
         ...buildWeeklyTrackBoosters(officialRows, effectiveCatalog.recordsById)];
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,

@@ -44,6 +44,10 @@ Nineteen Scrofa, Terra and Syzygy source families were checked against full publ
 
 Eight Exo sources retain the published 7% and 1% resource rolls with a 2.58% Tellurium selection. The variant associated with each roll remains unknown, so the routes remain informational. Official rows and pinned WFCD resource entries are checked during generation. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
 
+## Distinct enemy mod tables
+
+Corpus Power Carrier, Hellion Power Carrier, Orm Crewman, Orm Detron Crewman and Orm Tech now retain their separate published mod distributions. Full-table fingerprints link each distribution to its WFCD parent. Variant access remains unknown and informational. Four focused tests passed across the new and conflict suites. Candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.

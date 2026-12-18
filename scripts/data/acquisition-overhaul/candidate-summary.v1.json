@@ -26,19 +26,19 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "36b31c9b5ffc081a516dd1e52fbc73f16f59e78cb204332e362d8acd81b06ec6",
+  "routeSnapshotSha256": "b162cd0db9ac5e54067fab294b2c1610ceaafd6c2d10be879308c35c10af93a6",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 52254,
+  "totalRoutes": 52265,
   "recipeCount": 1890,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
       "mission": 13190,
-      "enemy": 9084,
+      "enemy": 9095,
       "relic": 20144,
       "vendor": 2950,
       "other": 573,
@@ -54,30 +54,30 @@
     },
     "chance": {
       "known": 39319,
-      "unknown": 3487,
-      "conditional": 9448
+      "unknown": 3476,
+      "conditional": 9470
     },
     "availability": {
       "available": 29524,
-      "unknown": 22633,
+      "unknown": 22644,
       "retired": 30,
       "temporarily-unavailable": 67
     },
     "cost": {
-      "none": 40229,
+      "none": 40240,
       "unknown": 4389,
       "known": 7592,
       "partially-known": 44
     },
     "prerequisites": {
       "partially-known": 23888,
-      "unknown": 22287,
+      "unknown": 22298,
       "known": 6058,
       "none": 21
     },
     "quantity": {
-      "unrecorded": 13073,
-      "recorded": 39181
+      "unrecorded": 13038,
+      "recorded": 39227
     },
     "categories": {
       "Skins": 6879,
@@ -1037,7 +1037,7 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 37,
-    "fieldReviews": 11512,
+    "fieldReviews": 11569,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,10 +1053,10 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4177,
-    "reviewedRoutes": 14330,
+    "reviewedRoutes": 14376,
     "itemStatuses": {
-      "pending": 19019,
-      "in progress": 4577,
+      "pending": 19016,
+      "in progress": 4580,
       "verified": 956,
       "blocked": 3
     },
