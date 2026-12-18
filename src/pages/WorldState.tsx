@@ -11,7 +11,6 @@ import {
     archonHuntCompletionKey,
     arbitrationCompletionKey,
     eventCompletionKey,
-    getCurrentWorldActivitySummary,
     getCurrentNightwaveChallenges,
     getInvasionCompletionPercent,
     isWorldStateEntryActive,
@@ -27,6 +26,7 @@ import {
     type WorldStateRecord,
 } from "../lib/worldStateCache";
 import { useWorldStateNow, useWorldStateSnapshot } from "../lib/useWorldStateData";
+import { useVisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySummary";
 
 const EMPTY_COMPLETION_IDS: string[] = [];
 
@@ -1549,7 +1549,7 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
 
 function ActivitiesTab({ data }: { data: WorldStateData }) {
     const now = useWorldStateNow();
-    const activitySummary = getCurrentWorldActivitySummary(data, now);
+    const activitySummary = useVisibleWorldActivitySummary(data, now);
     const currentAlerts = activitySummary.alerts;
     const currentEvents = activitySummary.events;
     const currentNightwaveChallenges = activitySummary.nightwave;
@@ -2156,7 +2156,7 @@ export default function WorldState() {
     const refresh = () => { void fetchWorldState(true).catch(() => {}); };
 
     const activeFissures = data?.fissures.filter((f) => isWorldStateEntryActive(f, now) && !f.isHard).length ?? 0;
-    const activeActivities = getCurrentWorldActivitySummary(data, now).total;
+    const activeActivities = useVisibleWorldActivitySummary(data, now).total;
     const traderInventory = data?.voidTrader && isWorldStateEntryActive(data.voidTrader, now) ? data.voidTrader.inventory.length : 0;
 
     return (

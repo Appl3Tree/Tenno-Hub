@@ -1,4 +1,7 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useTrackerStore } from "../store/store";
+import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
+import { filterWorldStateNodeContent } from "./worldStateVisibility";
 import {
     getWorldStateSnapshot,
     subscribeWorldState,
@@ -6,8 +9,17 @@ import {
     type WorldStateSnapshot,
 } from "./worldStateCache";
 
+const EMPTY_COMPLETIONS: Record<string, boolean> = {};
+
 export function useWorldStateSnapshot(): WorldStateSnapshot {
-    return useSyncExternalStore(subscribeWorldState, getWorldStateSnapshot, getWorldStateSnapshot);
+    const snapshot = useSyncExternalStore(subscribeWorldState, getWorldStateSnapshot, getWorldStateSnapshot);
+    const prereqs = useTrackerStore((s) => s.state.prereqs?.completed ?? EMPTY_COMPLETIONS);
+    const nodes = useTrackerStore((s) => s.state.missions?.nodeCompleted ?? EMPTY_COMPLETIONS);
+    const completed = useMemo(() => deriveCompletedMap(prereqs, [], null, nodes), [prereqs, nodes]);
+    return useMemo(() => ({
+        ...snapshot,
+        data: snapshot.data ? filterWorldStateNodeContent(snapshot.data, completed) : null,
+    }), [snapshot, completed]);
 }
 
 export function useWorldStateData(): WorldStateData | null {

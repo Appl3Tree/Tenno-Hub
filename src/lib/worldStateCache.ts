@@ -4,7 +4,14 @@
 // Used by both the WorldState page and the Topbar notification bell
 // so both components see the same data without double-fetching.
 
-import worldStateNodeNames from "../data/_generated/world-state-node-names.auto.json";
+import {
+    getWorldStateAlertRegion,
+    normalizeWorldStateNodeFields,
+    prepareWorldStateNodeNames,
+    resolveWorldStateFaction,
+    resolveWorldStateNode,
+    type WorldStateNodeRegion,
+} from "./worldStateNodeNames";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -327,14 +334,17 @@ const OFFICIAL_ALERT_MAX_AGE_MS = 15 * 60 * 1000;
 const OFFICIAL_ALERT_CLOCK_SKEW_MS = 60 * 1000;
 
 function normalizeWarframestatAlert(alert: any): WorldStateAlert {
+    const rawNode = alert.mission?.node ?? alert.node ?? "";
+    const nodeKey = alert.mission?.nodeKey ?? alert.nodeKey;
     return {
         id: alert.id ?? "",
         description: alert.mission?.description ?? alert.description ?? "",
         activation: alert.activation ?? "",
         expiry: alert.expiry ?? "",
-        node: alert.mission?.node ?? alert.node ?? "",
+        node: resolveWorldStateNode(rawNode, nodeKey),
+        nodeRegion: getWorldStateAlertRegion(rawNode, nodeKey, alert.mission?.faction ?? alert.faction),
         missionType: alert.mission?.type ?? alert.missionType ?? "",
-        faction: alert.mission?.faction ?? alert.faction ?? "",
+        faction: resolveWorldStateFaction(alert.mission?.faction ?? alert.faction, rawNode, nodeKey),
         minEnemyLevel: typeof alert.mission?.minEnemyLevel === "number" ? alert.mission.minEnemyLevel : undefined,
         maxEnemyLevel: typeof alert.mission?.maxEnemyLevel === "number" ? alert.mission.maxEnemyLevel : undefined,
         reward: (() => {
@@ -395,9 +405,11 @@ function normalizeOfficialAlert(raw: any, knownAlerts: Map<string, WorldStateAle
     const isMoonfleshAlert = raw?.Tag === "RoadToTauEvent"
         || countedItems.some((item: any) => String(item?.ItemType ?? "").endsWith("/RoadToTauEventResource"));
     const factionKey = String(mission.faction ?? "");
-    const faction = factionKey === "FC_INFESTATION" ? "Infested" : humanizeOfficialToken(factionKey);
     const nodeId = String(mission.location ?? "");
-    const node = (worldStateNodeNames as Record<string, string>)[nodeId] ?? nodeId;
+    const faction = factionKey === "FC_INFESTATION" ? "Infested"
+        : factionKey === "FC_TAU_SENTIENT" ? resolveWorldStateFaction(factionKey, nodeId)
+            : humanizeOfficialToken(factionKey);
+    const node = resolveWorldStateNode(nodeId);
 
     return {
         id,
@@ -405,6 +417,7 @@ function normalizeOfficialAlert(raw: any, knownAlerts: Map<string, WorldStateAle
         activation,
         expiry,
         node,
+        nodeRegion: getWorldStateAlertRegion(nodeId, undefined, factionKey),
         missionType: humanizeOfficialToken(mission.missionType),
         faction,
         minEnemyLevel: typeof mission.minEnemyLevel === "number" ? mission.minEnemyLevel : undefined,
@@ -429,6 +442,7 @@ async function fetchFreshOfficialAlerts(
         if (!Array.isArray(raw?.Alerts) || !Number.isFinite(time) || age > OFFICIAL_ALERT_MAX_AGE_MS || age < -OFFICIAL_ALERT_CLOCK_SKEW_MS) {
             return null;
         }
+        await prepareWorldStateNodeNames(raw.Alerts);
         const knownById = new Map(knownAlerts.map((alert) => [alert.id, alert]));
         return {
             timestamp: new Date(time).toISOString(),
@@ -686,6 +700,7 @@ export type WorldStateAlert = {
     activation: string;
     expiry: string;
     node: string;
+    nodeRegion?: WorldStateNodeRegion;
     missionType: string;
     faction: string;
     minEnemyLevel?: number;
@@ -1043,6 +1058,9 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                 throw new DOMException("World state refresh was superseded.", "AbortError");
             }
             if (!j || typeof j !== "object") throw new Error("World state API returned an invalid response");
+            await prepareWorldStateNodeNames(j);
+            if (controller.signal.aborted || requestId !== _requestId) throw new DOMException("World state refresh was superseded.", "AbortError");
+            normalizeWorldStateNodeFields(j);
             const fetchedAt = Date.now();
             const apiTimestamp = typeof j.timestamp === "string" && Number.isFinite(Date.parse(j.timestamp)) ? j.timestamp : "";
             const apiTimestampMs = Date.parse(apiTimestamp);
