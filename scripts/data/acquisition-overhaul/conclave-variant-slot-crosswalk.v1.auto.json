@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "entries": [
+    {
+      "sourceId": "data:node/saturn/variant-team-annihilation",
+      "label": "10X Alloy Plate",
+      "rotation": "B",
+      "chance": 0.0316,
+      "sourceFingerprint": "ab2531e4099fe32d809d7bf0e89caca64916aa017bfba22e574a9c5d5e16a301",
+      "routeId": "local-route:33c3bc5b19edb8e6799f3617",
+      "routeFingerprint": "af402219830d6bdac9d25ad4e569335b96064c3a38278c6e5b3feb3fadc52802"
+    },
+    {
+      "sourceId": "data:node/saturn/variant-team-annihilation",
+      "label": "10X Cryotic",
+      "rotation": "B",
+      "chance": 0.0316,
+      "sourceFingerprint": "ace7840d462159b8ab9f36f2cde3bee3901c2340974bed4ac14ddac27ccc08e7",
+      "routeId": "local-route:3238ccec7a50c7957f3e90a9",
+      "routeFingerprint": "99a67023639d5db64b5d2ccb5a220f00a9b1187664f90d4678930ffc19d608bc"
+    },
+    {
+      "sourceId": "data:node/saturn/variant-team-annihilation",
+      "label": "10X Rubedo",
+      "rotation": "B",
+      "chance": 0.0316,
+      "sourceFingerprint": "3cbae6e8126ed207405e175978048ec24b324b71b423ded88ba8911f86acb5fc",
+      "routeId": "local-route:07db563bb97de70014ac97b9",
+      "routeFingerprint": "fcfb64e38d75cfa80f1a1b133cb0eecf5eba56abbba1f2442460b2170b7a9ec6"
+    }
+  ]
+}

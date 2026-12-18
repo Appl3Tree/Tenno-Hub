@@ -1,3 +1,5 @@
+import { normalizeResolvedConclaveVariantSlots, buildConclaveVariantSlotCrosswalk } from "../lib/conclaveResourceRewards";
+import { normalizeWeeklyTrackBoosters, buildWeeklyTrackBoosters, buildWeeklyTrackBoosterReviews } from "../lib/weeklyTrackBoosters";
 import { annotateConflictingTables, buildConflictingTableReviews } from "../lib/conflictingPublishedTables";
 import { normalizeCorpusRamsledRows, reconcileCorpusRamsled, buildCorpusRamsledReviews } from "../lib/corpusRamsledResources";
 import { validateTauSpecimenSource, buildTauSpecimenReviews, reconcileTauSpecimen } from "../lib/tauSpecimenIdentity";
@@ -364,7 +366,7 @@ async function main(): Promise<void> {
     }
 
     const baseOfficialRows = normalizeCorpusRamsledRows(normalizeScuttlerRows(normalizeFergolyteRows(normalizeEternaRows(normalizeAbyssalRows(normalizeMesoD1FormaRows(normalizeKullervoRows(normalizeIcebindRows(normalizeOrphixRows(normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"]))))))))))));
-    const officialRows = normalizeSortieRows(normalizeFormaContainerRows(baseOfficialRows));
+    const officialRows = normalizeResolvedConclaveVariantSlots(normalizeWeeklyTrackBoosters(normalizeSortieRows(normalizeFormaContainerRows(baseOfficialRows))));
     const hallowedSlots = new Map<string, { sourceId: string; rotation?: string; label: string; slotChances: number[]; chance: number }>();
     for (const row of officialRows) {
         if (row.originalSlotChance === undefined || !row.combinedSlotChances) continue;
@@ -987,7 +989,13 @@ async function main(): Promise<void> {
     const kullervo = reconcileKullervoBane(icebind.routes, officialRows);
     const beforeRamsled = reconcileTauSpecimen(reconcileScuttler(reconcileFergolyte(reconcileEterna(reconcileIdentifiedModRewards(reconcileSortie(reconcileAbyssalVainthorn(kullervo.routes, officialRows), officialRows), officialRows), officialRows), officialRows), officialRows));
     const ramsled = reconcileCorpusRamsled(beforeRamsled);
-    const publishableRoutes = annotateConflictingTables(ramsled.routes, officialSnapshot.rows);
+    const publishableRoutes = [...annotateConflictingTables(ramsled.routes, officialSnapshot.rows),
+        ...buildWeeklyTrackBoosters(officialRows, effectiveCatalog.recordsById)];
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            entries: buildConclaveVariantSlotCrosswalk(publishableRoutes, officialRows) }, null, 2) + "\n");
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/weekly-track-booster-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildWeeklyTrackBoosterReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/conflicting-table-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildConflictingTableReviews(publishableRoutes) }), 9);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/corpus-ramsled-crosswalk.v1.auto.json"),

@@ -222,3 +222,32 @@ export function auditConclaveVariantResourceSlots(routes: readonly AcquisitionRo
             throw new Error("Invalid Conclave variant resource slot: " + row.label + " " + row.rotation);
     }
 }
+
+// These three published B slots already have exact corrected variant routes.
+// Link the original diagnostics to those routes after validating their facts.
+const resolvedVariantSlots: Record<string, string> = {
+    "10X Alloy Plate": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+    "10X Cryotic": "items:/Lotus/Types/Items/MiscItems/Cryotic",
+    "10X Rubedo": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+};
+function isResolvedVariantSlot(row: OfficialRow) {
+    return row.section === "Missions" && row.sourceId === variantSource && row.gameMode === "Conclave"
+        && row.rotation === "B" && Object.hasOwn(resolvedVariantSlots, row.label) && Math.abs(row.chance - .0316) < 1e-9;
+}
+export function normalizeResolvedConclaveVariantSlots(rows: OfficialRow[]) {
+    return rows.map(row => isResolvedVariantSlot(row) ? { ...row, handledCurated: true as const } : row);
+}
+export function buildConclaveVariantSlotCrosswalk(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
+    const slots = rows.filter(isResolvedVariantSlot);
+    if (slots.length !== 3 || new Set(slots.map(r => r.label)).size !== 3)
+        throw new Error("Review Conclave variant B source slots.");
+    return slots.map(row => {
+        const matches = routes.filter(r => r.sourceId === variantSource && r.rewardItemId === resolvedVariantSlots[row.label]
+            && r.context.rotation === "B" && r.context.gameMode === "Conclave" && r.quantityMin === 10 && r.quantityMax === 10
+            && r.chance.kind === "known" && Math.abs(r.chance.value - row.chance) < 1e-9);
+        if (matches.length !== 1 || !matches[0]) throw new Error("Missing Conclave variant B route: " + row.label);
+        return { sourceId: row.sourceId, label: row.label, rotation: row.rotation, chance: row.chance,
+            sourceFingerprint: researchFingerprint({ section: row.section, sourceId: row.sourceId, label: row.label,
+                rotation: row.rotation, gameMode: row.gameMode, isEvent: row.isEvent, chance: row.chance }), routeId: matches[0].id, routeFingerprint: researchFingerprint(matches[0]) };
+    }).sort((a, b) => a.label.localeCompare(b.label, "en"));
+}

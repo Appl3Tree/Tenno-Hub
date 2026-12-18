@@ -587,6 +587,156 @@
         }
       ],
       "nextAction": "Identify the container variant for each published resource table."
+    },
+    {
+      "key": "official-drop-table:47f0292bb15c52585725ecd37a492c3553d12a4a7cfb4d6f9516954e71e4e743:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Regional bundle composition unresolved",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Earth Resource Bundle reward slot and chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Storm",
+          "scope": "Regional resource bundles awarded on Void Storm completion"
+        },
+        {
+          "url": "https://warframe.huijiwiki.com/wiki/Void_Storm",
+          "scope": "Regional resource bundle description without complete quantities"
+        },
+        {
+          "url": "https://warplantool.com/resources/komms",
+          "scope": "Partial resource mapping; does not establish the complete bundle"
+        }
+      ],
+      "nextAction": "Verify the full Earth resource bundle composition and quantities against game or authoritative source evidence. Map actual resource grants without inventing an inventory item or treating components as independent rolls."
+    },
+    {
+      "key": "official-drop-table:80ae475998e7caf7caea07375a566043a1bc3f653a83fd2e30f582b507c40b78:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Regional bundle composition unresolved",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Pluto Resource Bundle reward slot and chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Storm",
+          "scope": "Regional resource bundles awarded on Void Storm completion"
+        },
+        {
+          "url": "https://warframe.huijiwiki.com/wiki/Void_Storm",
+          "scope": "Regional resource bundle description without complete quantities"
+        },
+        {
+          "url": "https://warplantool.com/resources/alloy-plate",
+          "scope": "Partial resource mapping; does not establish the complete bundle"
+        }
+      ],
+      "nextAction": "Verify the full Pluto resource bundle composition and quantities against game or authoritative source evidence. Map actual resource grants without inventing an inventory item or treating components as independent rolls."
+    },
+    {
+      "key": "official-drop-table:2343b9a497884b2e6ac8a6bc4914d03623c59829617c2840c2e43c680a05883d:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Regional bundle composition unresolved",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Venus Resource Bundle reward slot and chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Storm",
+          "scope": "Regional resource bundles awarded on Void Storm completion"
+        },
+        {
+          "url": "https://warframe.huijiwiki.com/wiki/Void_Storm",
+          "scope": "Regional resource bundle description without complete quantities"
+        },
+        {
+          "url": "https://warplantool.com/resources/circuits",
+          "scope": "Partial resource mapping; does not establish the complete bundle"
+        }
+      ],
+      "nextAction": "Verify the full Venus resource bundle composition and quantities against game or authoritative source evidence. Map actual resource grants without inventing an inventory item or treating components as independent rolls."
+    },
+    {
+      "key": "official-drop-table:365edbbdbc49d7c8e243fe1c2c772d04d4a48680a00d77fff7061f0e7e3f6489:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Regional bundle composition unresolved",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Neptune Resource Bundle reward slot and chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Storm",
+          "scope": "Regional resource bundles awarded on Void Storm completion"
+        },
+        {
+          "url": "https://warframe.huijiwiki.com/wiki/Void_Storm",
+          "scope": "Regional resource bundle description without complete quantities"
+        },
+        {
+          "url": "https://warplantool.com/resources/control-module",
+          "scope": "Partial resource mapping; does not establish the complete bundle"
+        }
+      ],
+      "nextAction": "Verify the full Neptune resource bundle composition and quantities against game or authoritative source evidence. Map actual resource grants without inventing an inventory item or treating components as independent rolls."
+    },
+    {
+      "key": "official-drop-table:dcb0645ce73ebbf4ace3bef98ffe2fb99367192905529c55b1b101c958ba0423:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Regional bundle composition unresolved",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Saturn Resource Bundle reward slot and chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Storm",
+          "scope": "Regional resource bundles awarded on Void Storm completion"
+        },
+        {
+          "url": "https://warframe.huijiwiki.com/wiki/Void_Storm",
+          "scope": "Regional resource bundle description without complete quantities"
+        },
+        {
+          "url": "https://warplantool.com/resources/nano-spores",
+          "scope": "Partial resource mapping; does not establish the complete bundle"
+        }
+      ],
+      "nextAction": "Verify the full Saturn resource bundle composition and quantities against game or authoritative source evidence. Map actual resource grants without inventing an inventory item or treating components as independent rolls."
+    },
+    {
+      "key": "official-drop-table:94c90c4f38eba2485e872a25e36fb47060b7cb82467922ee74c2821597a01b10:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Regional bundle composition unresolved",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Veil Resource Bundle reward slot and chance"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Void_Storm",
+          "scope": "Regional resource bundles awarded on Void Storm completion"
+        },
+        {
+          "url": "https://warframe.huijiwiki.com/wiki/Void_Storm",
+          "scope": "Regional resource bundle description without complete quantities"
+        },
+        {
+          "url": "https://warplantool.com/resources/control-module",
+          "scope": "Partial resource mapping; does not establish the complete bundle"
+        }
+      ],
+      "nextAction": "Verify the full Veil resource bundle composition and quantities against game or authoritative source evidence. Map actual resource grants without inventing an inventory item or treating components as independent rolls."
     }
   ]
 }

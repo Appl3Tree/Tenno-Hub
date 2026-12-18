@@ -328,3 +328,7 @@ The official Update 27.2 identifies the Tenno Lab source. The pinned recipe esta
 ## Clan restore blueprint and Cipher batches
 
 Added 12 exact Clan research routes and distinct labels for batch blueprints. The shared crafting compiler now preserves 18 exported reusable batch recipes, including 14 newly projected recipes. The Cipher replication price was corroborated at 15,000 Credits and its prior review was preserved in a fingerprint migration.
+
+## Weekly booster slots and Conclave diagnostics
+
+Reconciled nine three-day booster slots in Steel Path Circuit tiers 6 and 7 and Descendia. Linked three Conclave rotation B diagnostics to their existing exact routes. Six Void Storm regional bundle compositions remain blocked pending complete resource and quantity evidence.

@@ -365,3 +365,7 @@ The candidate audit, two focused tests, TypeScript and scoped lint passed. The c
 ## Clan restore and Cipher batch checkpoint
 
 The candidate, baseline and current-main audits passed. Five focused test files passed with eight tests. Production build, source, prerequisite, availability, obtainability, snapshot, production and recommendation validators passed. Scoped lint passed, with the existing no-explicit-any rule disabled for the catalog file. The build retains the existing large-chunk warning. A settled repeat generation matched the route snapshot, crafting snapshots, Clan review ledger, candidate routes and summary byte for byte. An initial comparison differed before the summary settled; a subsequent full repeat matched. Full independent review and browser performance comparison remain open.
+
+## Weekly reward checkpoint
+
+Three focused test files passed with ten tests. Candidate and historical audits, production build, source, availability, obtainability, snapshot, production and recommendation validators passed. Scoped lint passed. The build retains its existing large-chunk warning. A repeat generation matched the route, source queue, crosswalk, review ledger and summary byte for byte. The first Conclave crosswalk audit caught a fingerprint difference from a processing flag; the fingerprint now covers published fields only.

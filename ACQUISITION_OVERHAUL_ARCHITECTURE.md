@@ -210,3 +210,7 @@ Applied booster effects use exact Public Export effect paths as catalog identiti
 ## Reusable batch blueprints
 
 Exact blueprint IDs distinguish Market, Clan and Syndicate variants. The production crafting compiler projects each supported batch separately with its exported ingredients, output quantity, build cost and reusable blueprint. Replication costs remain acquisition-route costs. Clan research access is partial until individual research dependencies are verified.
+
+## Weekly reward slots
+
+Circuit and Descendia booster routes identify weekly reward slots and retain their access requirements. The published chance describes the weekly slot selection. The Conclave crosswalk links already-correct variants without creating duplicate routes. Regional bundle components remain unassigned until their full composition is verified.

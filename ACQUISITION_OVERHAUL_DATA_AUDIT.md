@@ -316,3 +316,7 @@ The new Tenno Lab route raises the candidate to 52,102 routes and 10,572 scoped 
 ## Clan restore batch reconciliation
 
 Twelve Clan Dojo blueprint identities now have separate lab routes for 1x and 10x medium and 100x large outputs. Research costs are distinct from Foundry build costs. Five 10x Market blueprint labels distinguish them from their single-output counterparts. The 100x Cipher replication price is 15,000 Credits. Individual research dependencies remain partially documented. The candidate has 24,555 identities, 52,114 routes, 1,890 recipes and 10,584 scoped reviews covering 13,464 routes.
+
+## Weekly reward and Conclave reconciliation
+
+Nine published booster slots now retain the three-day effect, weekly tier or Infernum context, and published chance. Three Conclave B-slot diagnostics link to existing exact routes. Six Void Storm regional bundles have published chances but lack verified complete compositions. Source work now has 562 pending, 249 in progress, 15 blocked and 14 verified records.
