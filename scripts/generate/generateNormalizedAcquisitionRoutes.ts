@@ -1,3 +1,4 @@
+import { validateTauSpecimenSource, buildTauSpecimenReviews, reconcileTauSpecimen } from "../lib/tauSpecimenIdentity";
 import { normalizeScuttlerRows, reconcileScuttler, buildScuttlerReviews } from "../lib/scuttlerHuskRewards";
 import { normalizeFergolyteRows, reconcileFergolyte, buildFergolyteReviews } from "../lib/fergolyteRewards";
 import { normalizeEternaRows, reconcileEterna, buildEternaReviews } from "../lib/requiemEterna";
@@ -812,6 +813,7 @@ async function main(): Promise<void> {
     const staleRoutes = finalRouteOverrides.diagnostics.filter((entry) => entry.status === "stale");
     if (staleRoutes.length) throw new Error(`Stale route overrides: ${staleRoutes.map((entry) => `${entry.id}: ${entry.message}`).join("; ")}`);
     if (!hasVerifiedFormaStoreAlias(effectiveCatalog.recordsById)) throw new Error("Forma store identity changed; review the alias.");
+    validateTauSpecimenSource(JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Misc.json"), "utf8")));
     const catalogIdentityAliases = buildCatalogAcquisitionAliases(effectiveCatalog.recordsById);
     const preCanonicalRoutes = Object.values(finalRouteOverrides.collections.route ?? {})
         .map((route) => AcquisitionRouteSchema.parse(route));
@@ -974,7 +976,9 @@ async function main(): Promise<void> {
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
     const icebind = reconcileIcebind(applyHallowedFlameAccess(arcaneProjections.routes), officialRows, effectiveCatalog.recordsById);
     const kullervo = reconcileKullervoBane(icebind.routes, officialRows);
-    const publishableRoutes = reconcileScuttler(reconcileFergolyte(reconcileEterna(reconcileIdentifiedModRewards(reconcileSortie(reconcileAbyssalVainthorn(kullervo.routes, officialRows), officialRows), officialRows), officialRows), officialRows), officialRows);
+    const publishableRoutes = reconcileTauSpecimen(reconcileScuttler(reconcileFergolyte(reconcileEterna(reconcileIdentifiedModRewards(reconcileSortie(reconcileAbyssalVainthorn(kullervo.routes, officialRows), officialRows), officialRows), officialRows), officialRows), officialRows));
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/tau-specimen-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildTauSpecimenReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/scuttler-husk-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildScuttlerReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/fergolyte-reviews.v1.auto.json.gz"),
@@ -1337,7 +1341,7 @@ async function main(): Promise<void> {
     }
     const routeSourceIndex = { sourcePool, byCatalogId: compactSourcesByCatalogId, canonicalByCatalogId };
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/catalog-identity-aliases.v1.auto.json"),
-        JSON.stringify({ schemaVersion: 1, rule: "Identical Lotus path and matching display name across namespaces, or verified Forma and Orokin blueprint StoreItems and sentinel base links.", aliases: catalogIdentityAliases }, null, 2) + "\n");
+        JSON.stringify({ schemaVersion: 1, rule: "Identical Lotus path and matching display name across namespaces, or verified Forma, Orokin blueprint StoreItems, sentinel base links and Tau specimen projections.", aliases: catalogIdentityAliases }, null, 2) + "\n");
     await writeFileAtomically(ROUTE_SOURCE_INDEX_OUTPUT, JSON.stringify(routeSourceIndex));
     await writeFileAtomically(ROUTE_AUDIT_OUTPUT, JSON.stringify(routeAudit, null, 2));
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-gaps.v1.auto.json"), JSON.stringify(coverageReport, null, 2));

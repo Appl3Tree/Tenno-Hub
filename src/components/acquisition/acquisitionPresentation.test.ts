@@ -77,3 +77,10 @@ it("names Nokko bounty sources without internal prefixes", () => {
     expect(describeAcquisitionSource("data:transient/nokko-corporate-restructuring-steel-path")).toBe("Nokko: Corporate Restructuring, Deepmines");
     expect(describeAcquisitionSource("data:transient/nokko-critter-liberation-rewards-steel-path")).toBe("Nokko: Critter Liberation, Deepmines");
 });
+
+it("uses Star Chart names for Perita mission types", () => {
+    expect(describeAcquisitionContext({ nodeId: "data:node/perita/coral", locationLabel: "Perita / Coral", gameMode: "Defense" }))
+        .toEqual(["Perita / Coral", "Harvest"]);
+    expect(describeAcquisitionContext({ nodeId: "data:node/perita/ooid", locationLabel: "Perita / Ooid", gameMode: "Survival" }))
+        .toEqual(["Perita / Ooid", "Sandstorm Survival"]);
+});

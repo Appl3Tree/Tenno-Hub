@@ -112,7 +112,10 @@ export function describeAcquisitionContext(context: AcquisitionRoute["context"])
     const cacheOrdinal: Record<string, string> = { A: "1st", B: "2nd", C: "3rd" };
     const cache = context.gameMode === "Caches" && context.rotation ? cacheOrdinal[context.rotation] : undefined;
     const location = cache ? context.locationLabel ? describeCacheLocation(context.locationLabel) : undefined : context.locationLabel;
-    const parts = [location, node, cache ? "Resource caches" : context.gameMode, context.difficulty,
+    const peritaModes: Record<string, string> = { ooid: "Sandstorm Survival", coral: "Harvest", silica: "Engineer Defense" };
+    const peritaNode = context.nodeId?.match(/^data:node\/perita\/([^/]+)$/)?.[1];
+    const mode = peritaNode ? peritaModes[peritaNode] ?? context.gameMode : context.gameMode;
+    const parts = [location, node, cache ? "Resource caches" : mode, context.difficulty,
         cache ? cache + " resource cache" : context.rotation ? "Rotation " + context.rotation : undefined,
         context.bountyTier, context.bountyStage === undefined || /^Stage\s+\d+\b/i.test(context.stageLabel ?? "")
         ? undefined : "Stage " + context.bountyStage,

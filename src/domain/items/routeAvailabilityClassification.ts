@@ -211,6 +211,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "official" && e.confidence === "verified")
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Bounty" && e.confidence === "verified"))
         return "permanent";
+    if (route.sourceKind === "enemy" && route.sourceId === "data:resourcebyavatar/sandstorm-commander"
+        && route.rewardItemId === "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA"
+        && route.availability === "available" && route.prerequisites.some(p => p.id === "quest_tau")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 45: Tau" && e.confidence === "verified"))
+        return "permanent";
     if (route.sourceKind === "mission" && route.sourceId === "data:node/perita/garnet"
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 45: Tau")) return "permanent";
     if (route.sourceKind === "mission" && route.sourceId.startsWith("data:bounty/tau/")

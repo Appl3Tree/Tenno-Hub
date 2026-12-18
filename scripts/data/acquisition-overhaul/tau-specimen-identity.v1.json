@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-12-17",
+  "sourcePath": "external/warframe-items/raw/Misc.json",
+  "sourceUrl": "https://github.com/WFCD/warframe-items/blob/master/data/json/Misc.json",
+  "sourceSha256": "bc124326ca4ad3a6b0e18165630352fed171ece9ef8a7a82c5cd94b6b6bf5b41",
+  "recordFingerprint": "466496ebb5be3bcf1c8dea72b73b53b04bff478a9140c368779c5d1a217720cd",
+  "canonicalId": "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA",
+  "aliasId": "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionBase",
+  "officialUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+  "rationale": "Both upstream records have the same name, description and six drop contexts. A has the named carrier icon used by the specimen series; Base has the generic base icon. Retain the imported base ID as an alias and review the canonical acquisition separately."
+}

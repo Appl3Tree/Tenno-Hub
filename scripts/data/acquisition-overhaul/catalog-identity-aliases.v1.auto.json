@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rule": "Identical Lotus path and matching display name across namespaces, or verified Forma and Orokin blueprint StoreItems and sentinel base links.",
+  "rule": "Identical Lotus path and matching display name across namespaces, or verified Forma, Orokin blueprint StoreItems, sentinel base links and Tau specimen projections.",
   "aliases": {
     "items:/Lotus/Powersuits/Trinity/LinkAugmentCard": "mods:/Lotus/Powersuits/Trinity/LinkAugmentCard",
     "items:/Lotus/Powersuits/Infestation/InfestPassiveAugmentCard": "mods:/Lotus/Powersuits/Infestation/InfestPassiveAugmentCard",
@@ -2063,6 +2063,7 @@
     "items:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod",
     "items:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod",
     "items:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod",
+    "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionBase": "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA",
     "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma": "items:/Lotus/Types/Items/MiscItems/Forma",
     "items:/Lotus/StoreItems/Types/Recipes/Components/OrokinCatalystBlueprint": "items:/Lotus/Types/Recipes/Components/OrokinCatalystBlueprint",
     "items:/Lotus/StoreItems/Types/Recipes/Components/OrokinReactorBlueprint": "items:/Lotus/Types/Recipes/Components/OrokinReactorBlueprint",

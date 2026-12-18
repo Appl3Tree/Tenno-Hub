@@ -295,3 +295,6 @@ Update 39 distinguishes the final chest from guaranteed completion rewards and r
 
 
 Presentation checkpoint: grouped quantities from the same table, added method filters and chance sorting, and clarified Isleweaver and Nokko source names. Regional and quantity grouping preserve individual evidence.
+
+
+Tau specimen checkpoint: matched the named Coleoptera carrier record to six official reward contexts. The generic base ID remains an imported alias, with pinned WFCD record fingerprints and official Update 45 access evidence. Six route reviews remain in progress.

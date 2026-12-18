@@ -283,3 +283,6 @@ Six collapsed Fergolyte routes are replaced with 30 distinct quantity slots. Nor
 ## Isleweaver rewards
 
 The published Normal and Steel Path B tables give Scuttler Husk quantities 16–20 and 20–24 with weights of 19.5%, 19.5%, 22%, 19.5% and 19.5%. Update 39 establishes the completion reward and distinguishes it from the Oraxia chest table. The 26 chest routes now identify the final chest and The Hex prerequisite. Thirty-six scoped reviews retain the separate route facts. [Update 39](https://www.warframe.com/en/patch-notes/pc/39-0-0) and [published drop tables](https://www.warframe.com/droptables).
+
+
+Tau specimen reconciliation: 6 formerly ambiguous source rows now resolve to the named Coleoptera record. The generic base projection has identical name, description and six drops, with a generic icon. The named record has the carrier icon. See tau-specimen-identity.v1.json for the pinned evidence.

@@ -330,3 +330,6 @@ Focused Isleweaver and Fergolyte tests, candidate and both baseline audits, buil
 
 
 Presentation checkpoint: 16 focused tests, scoped ESLint and production build passed. Preview checked Isleweaver and Fergolyte on desktop and phone, including dark theme. These checks cover the inspected journeys only.
+
+
+Tau specimen checkpoint: candidate and both historical censuses, production recommendation/source validators, focused tests, scoped lint and production build passed. The existing catalog file has 42 pre-existing no-explicit-any lint errors, confirmed against the preceding commit. The scoped check disables that rule for that file only.

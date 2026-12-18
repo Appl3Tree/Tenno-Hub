@@ -1,3 +1,4 @@
+import { TAU_COLEOPTERA_ID, TAU_SPECIMEN_BASE_ID } from "../../src/domain/items/tauSpecimenIdentity";
 import { LITH_G12_PAIRS } from "../../src/domain/items/lithG12Identity";
 /** The pinned relic definitions are checked by reconcileLithG12Views and
  * buildRelicRefinementRoutes before these aliases are published. */
@@ -50,6 +51,12 @@ export function buildCatalogAcquisitionAliases(records: Readonly<Record<string, 
         if (!canonical?.displayName || !record.displayName
             || canonical.displayName.trim().toLowerCase() !== record.displayName.trim().toLowerCase()) continue;
         aliases[id] = canonicalId;
+    }
+    if (records[TAU_SPECIMEN_BASE_ID] || records[TAU_COLEOPTERA_ID]) {
+        if (records[TAU_SPECIMEN_BASE_ID]?.displayName !== "Coleoptera Lashalus"
+            || records[TAU_COLEOPTERA_ID]?.displayName !== "Coleoptera Lashalus")
+            throw new Error("Tau specimen catalog identities changed.");
+        aliases[TAU_SPECIMEN_BASE_ID] = TAU_COLEOPTERA_ID;
     }
     if (hasVerifiedFormaStoreAlias(records)) aliases[FORMA_STORE_ID] = FORMA_CANONICAL_ID;
     for (const { alias, canonical } of OROKIN_BLUEPRINT_STORE_ALIASES) {

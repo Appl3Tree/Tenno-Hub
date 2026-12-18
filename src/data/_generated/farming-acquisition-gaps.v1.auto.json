@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "methodology": "Displayable catalog IDs; direct means a normalized noncrafting route, including paid and unknown availability routes. Exalted weapons are inherent to their Warframe. Craftable only is indirect. Legacy hints are unverified and are not equivalent to direct routes. Categories may overlap; source counts are distinct items per kind.",
   "totals": {
-    "displayable": 5997,
-    "legacyItemsWithHints": 4456,
-    "direct": 3081,
+    "displayable": 5996,
+    "legacyItemsWithHints": 4455,
+    "direct": 3082,
     "craftableOnly": 983,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1150
+    "unresolved": 1148
   },
   "byCategory": {
     "Arch-Gun": {
@@ -382,10 +382,10 @@
       "unavailable": 0
     },
     "Misc": {
-      "total": 1319,
-      "direct": 404,
+      "total": 1318,
+      "direct": 405,
       "craftableOnly": 119,
-      "unresolved": 525,
+      "unresolved": 523,
       "internal": 227,
       "inherent": 36,
       "unavailable": 8
@@ -701,11 +701,11 @@
     "alert": 2,
     "circuit": 56,
     "clan": 196,
-    "enemy": 291,
+    "enemy": 292,
     "event": 60,
     "invasion": 35,
     "market": 604,
-    "mission": 618,
+    "mission": 619,
     "nightwave": 62,
     "other": 210,
     "quest": 62,
@@ -714,7 +714,7 @@
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 552,
+    "legacy-source-without-exact-route": 550,
     "no-source-evidence": 553,
     "unclassified-blueprint": 44
   },
@@ -8639,68 +8639,6 @@
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA",
-      "name": "Coleoptera Lashalus",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:drop:node:perita:basalt",
-        "data:drop:node:perita:coral",
-        "data:drop:node:perita:olivine",
-        "data:drop:node:perita:ooid",
-        "data:drop:node:perita:silica",
-        "data:missionreward/perita/basalt",
-        "data:missionreward/perita/basalt/rotationa",
-        "data:missionreward/perita/coral",
-        "data:missionreward/perita/coral/rotationa",
-        "data:missionreward/perita/ooid",
-        "data:missionreward/perita/ooid/rotationa",
-        "data:node/perita/basalt",
-        "data:node/perita/coral",
-        "data:node/perita/olivine",
-        "data:node/perita/ooid",
-        "data:node/perita/silica",
-        "data:resourcebyavatar/sandstorm-commander",
-        "data:wfitems:loc:sandstorm-commander"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionBase",
-      "name": "Coleoptera Lashalus",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:drop:node:perita:basalt",
-        "data:drop:node:perita:coral",
-        "data:drop:node:perita:olivine",
-        "data:drop:node:perita:ooid",
-        "data:drop:node:perita:silica",
-        "data:missionreward/perita/basalt",
-        "data:missionreward/perita/basalt/rotationa",
-        "data:missionreward/perita/coral",
-        "data:missionreward/perita/coral/rotationa",
-        "data:missionreward/perita/ooid",
-        "data:missionreward/perita/ooid/rotationa",
-        "data:node/perita/basalt",
-        "data:node/perita/coral",
-        "data:node/perita/olivine",
-        "data:node/perita/ooid",
-        "data:node/perita/silica",
-        "data:resourcebyavatar/sandstorm-commander",
-        "data:wfitems:loc:sandstorm-commander"
-      ]
     },
     {
       "id": "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceRare",

@@ -1,3 +1,5 @@
+import { validateTauSpecimenSource, auditTauSpecimen, buildTauSpecimenReviews } from "./lib/tauSpecimenIdentity";
+import { TAU_COLEOPTERA_ID, TAU_SPECIMEN_BASE_ID } from "../src/domain/items/tauSpecimenIdentity";
 import { auditScuttler, buildScuttlerReviews } from "./lib/scuttlerHuskRewards";
 import { auditFergolyte, buildFergolyteReviews } from "./lib/fergolyteRewards";
 import { auditEterna, buildEternaReviews } from "./lib/requiemEterna";
@@ -383,6 +385,10 @@ if (candidate) {
     auditKullervoBane(routes, official.rows);
     const kullervoLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/kullervo-bane-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(kullervoLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildKullervoBaneReviews(routes) })) throw new Error("Stale Kullervo's Bane reviews.");
+    validateTauSpecimenSource(JSON.parse(await readFile("external/warframe-items/raw/Misc.json", "utf8")));
+    auditTauSpecimen(routes, official.rows);
+    const tauLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/tau-specimen-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(tauLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildTauSpecimenReviews(routes) })) throw new Error("Stale Tau specimen reviews.");
     auditScuttler(routes, official.rows);
     const scuttlerLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/scuttler-husk-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(scuttlerLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildScuttlerReviews(routes) })) throw new Error("Stale Scuttler Husk reviews.");
@@ -651,7 +657,10 @@ for (const [alias, canonical] of Object.entries(aliasReport.aliases)) {
     const blueprintAlias = hasVerifiedOrokinBlueprintAlias(alias, canonical, catalog);
     const sentinelAlias = sentinelAliases[alias] === canonical;
     const relicAlias = hasLithG12Alias(alias, canonical, catalog);
-    if (!original || !target || (!formaAlias && !blueprintAlias && !sentinelAlias && !relicAlias && (alias.slice(alias.indexOf(":") + 1) !== canonical.slice(canonical.indexOf(":") + 1)
+    const tauAlias = alias === TAU_SPECIMEN_BASE_ID && canonical === TAU_COLEOPTERA_ID
+        && FULL_CATALOG.recordsById[alias]?.displayAliasOf === canonical
+        && original?.displayName === "Coleoptera Lashalus" && target?.displayName === original.displayName;
+    if (!original || !target || (!formaAlias && !blueprintAlias && !sentinelAlias && !relicAlias && !tauAlias && (alias.slice(alias.indexOf(":") + 1) !== canonical.slice(canonical.indexOf(":") + 1)
         || !canonical.startsWith("mods:"))) || !original.displayName || !target.displayName
         || (!blueprintAlias && original.displayName.trim().toLowerCase() !== target.displayName.trim().toLowerCase()))
         throw new Error("Invalid catalog acquisition alias: " + alias);
@@ -709,7 +718,10 @@ const obtainability = JSON.parse((await snapshot("src/data/_generated/farming-ob
 const structuralPaths = { permanent: 0, conditional: 0, unproven: 0 };
 for (const item of items) structuralPaths[item.structuralPath?.state ?? "unproven"]++;
 const summary = { schemaVersion: 1, canonicalNamespaceAliases: Object.keys(aliasReport.aliases).length, structuralPaths, plannerObtainability: { total: obtainability.total, candidateDenominator: obtainability.candidateDenominator, supported: obtainability.supported, byStatus: obtainability.byStatus }, routeSnapshotSha256: hash(gunzipSync(bytes)), totalIdentities: items.length,
-    canonicalCatalog: Object.keys(catalog).length, displayableInventory: auditCatalog.displayableInventoryItemIds.length,
+    canonicalCatalog: Object.keys(catalog).length,
+    // Historical snapshots predate the Tau alias and displayed its base ID.
+    displayableInventory: auditCatalog.displayableInventoryItemIds.length
+        + (!candidate && auditCatalog.recordsById[TAU_SPECIMEN_BASE_ID]?.displayAliasOf === TAU_COLEOPTERA_ID ? 1 : 0),
     missingCatalogReferences: items.filter(e => !e.inCatalog).map(e => e.id), totalRoutes: routes.length,
     recipeCount: Object.values(auditRecipes).flat().length,
     candidateDuplicateGroups: duplicateCandidates.length, candidateDuplicateExamples: duplicateCandidates.slice(0, 12),
@@ -745,7 +757,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const scopedReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {
@@ -1239,6 +1251,9 @@ for (const item of items) {
         r.status === "blocked" && r.scope === "rare-resource-market-excluded")) {
         item.status = "blocked";
         item.disposition = "acquisition evidence blocked";
+    } else if (candidate && item.id === TAU_SPECIMEN_BASE_ID) {
+        item.status = "in progress";
+        item.disposition = "verified identity alias; acquisition review follows canonical item";
     } else if (rows.length || modQuantityByItem.has(item.id) || refinementByItem.has(item.id) || itemQuantityByItem.has(item.id) || scopedByItem.has(item.id)) {
         item.status = "in progress";
         item.disposition = "field review in progress";
@@ -1253,6 +1268,7 @@ const queue = candidate ? items.map(item => ({
         ...(itemQuantityByItem.get(item.id) ?? []).map(review => review.key),
         ...(refinementByItem.has(item.id) ? [refinementByItem.get(item.id)!.key] : [])].sort(),
     nextAction: nonItemIds.has(item.id) ? "Recheck upstream category and graph roles" : certifiedItems.has(item.id) ? "Recheck when source evidence changes"
+        : item.id === TAU_SPECIMEN_BASE_ID ? "Continue the canonical Coleoptera Lashalus acquisition review"
         : reviewsByItem.get(item.id)?.[0]?.nextAction ?? "Verify identity, all acquisition methods and disposition against authoritative sources",
 })).sort((a, b) => b.transitiveRecipeImpact - a.transitiveRecipeImpact
     || Number(b.displayable) - Number(a.displayable) || a.id.localeCompare(b.id, "en")) : [];

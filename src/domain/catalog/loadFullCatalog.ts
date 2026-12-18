@@ -1,6 +1,7 @@
 // ===== FILE: src/domain/catalog/loadFullCatalog.ts =====
 // src/domain/catalog/loadFullCatalog.ts
 
+import { TAU_COLEOPTERA_ID, TAU_SPECIMEN_BASE_ID } from "../items/tauSpecimenIdentity";
 import wfcdItemsJson from "../../data/_generated/wfcd-items.byCatalogId.auto.json";
 import lotusItemsJson from "../../data/_generated/items-lean.auto.json";
 import publicExportItemsJson from "../../data/_generated/public-export-items.auto.json";
@@ -113,6 +114,14 @@ export function rebuildFullCatalogFromRecords(input: Record<string, unknown>): F
             throw new Error(`Maintainer catalog override ${key} has an invalid catalog record shape.`);
         }
         recordsById[key as CatalogId] = record;
+    }
+
+    const tauBase = recordsById[TAU_SPECIMEN_BASE_ID as CatalogId];
+    const tauSpecimen = recordsById[TAU_COLEOPTERA_ID as CatalogId];
+    if (tauBase) {
+        if (!tauSpecimen || tauBase.displayName !== "Coleoptera Lashalus" || tauSpecimen.displayName !== tauBase.displayName)
+            throw new Error("Tau specimen alias identities changed.");
+        recordsById[tauBase.id] = { ...tauBase, isDisplayable: false, displayAliasOf: tauSpecimen.id };
     }
 
     for (const record of Object.values(recordsById)) {

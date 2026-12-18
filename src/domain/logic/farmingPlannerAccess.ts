@@ -11,6 +11,7 @@ export const TAU_PROLOGUE_PREREQUISITES = [
 ] as const;
 
 export function getSpoilerRegionForSource(sourceId: string, sourceLabel?: string): SpoilerRegion | null {
+    if (sourceId === "data:resourcebyavatar/sandstorm-commander") return "tau";
     const source = SOURCE_INDEX[sourceId as SourceId];
     const id = sourceId.toLowerCase();
     const label = (source?.label ?? sourceLabel ?? "").toLowerCase();
@@ -54,7 +55,7 @@ export function canShowFarmingSource(
 
 export function getSpoilerRegionForCatalogItem(catalogId: string): SpoilerRegion | null {
     const id = catalogId.toLowerCase();
-    if (id.includes("/lotus/types/gameplay/taufornax/") || id.includes("/lotus/types/gameplay/tauperita/")) return "tau";
+    if (id.includes("/lotus/types/gameplay/taufornax/") || id.includes("/lotus/types/gameplay/tauperita/") || id.includes("/lotus/types/gameplay/tauhighmoon/")) return "tau";
     if (id.includes("/lotus/types/gameplay/duviri/")) return "duviri";
     return null;
 }
