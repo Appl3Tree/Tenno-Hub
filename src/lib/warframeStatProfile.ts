@@ -22,5 +22,5 @@ export async function fetchWarframeStatProfile(
         throw new Error("WarframeStatus returned a different account.");
     }
     // Bind the response to the requested ID for account-isolation checks on import.
-    return { ...record, accountId: returnedId ?? id } as WarframeStatProfile;
+    return { ...record, displayName: profile.displayName, accountId: returnedId ?? id };
 }
