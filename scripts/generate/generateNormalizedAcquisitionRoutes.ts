@@ -1,3 +1,4 @@
+import { normalizeScuttlerRows, reconcileScuttler, buildScuttlerReviews } from "../lib/scuttlerHuskRewards";
 import { normalizeFergolyteRows, reconcileFergolyte, buildFergolyteReviews } from "../lib/fergolyteRewards";
 import { normalizeEternaRows, reconcileEterna, buildEternaReviews } from "../lib/requiemEterna";
 import { reconcileIdentifiedModRewards, buildIdentifiedModReviews } from "../lib/identifiedModRewards";
@@ -357,7 +358,7 @@ async function main(): Promise<void> {
         });
     }
 
-    const officialRows = normalizeFergolyteRows(normalizeEternaRows(normalizeAbyssalRows(normalizeMesoD1FormaRows(normalizeKullervoRows(normalizeIcebindRows(normalizeOrphixRows(normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"]))))))))));
+    const officialRows = normalizeScuttlerRows(normalizeFergolyteRows(normalizeEternaRows(normalizeAbyssalRows(normalizeMesoD1FormaRows(normalizeKullervoRows(normalizeIcebindRows(normalizeOrphixRows(normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"])))))))))));
     const hallowedSlots = new Map<string, { sourceId: string; rotation?: string; label: string; slotChances: number[]; chance: number }>();
     for (const row of officialRows) {
         if (row.originalSlotChance === undefined || !row.combinedSlotChances) continue;
@@ -973,7 +974,9 @@ async function main(): Promise<void> {
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
     const icebind = reconcileIcebind(applyHallowedFlameAccess(arcaneProjections.routes), officialRows, effectiveCatalog.recordsById);
     const kullervo = reconcileKullervoBane(icebind.routes, officialRows);
-    const publishableRoutes = reconcileFergolyte(reconcileEterna(reconcileIdentifiedModRewards(reconcileSortie(reconcileAbyssalVainthorn(kullervo.routes, officialRows), officialRows), officialRows), officialRows), officialRows);
+    const publishableRoutes = reconcileScuttler(reconcileFergolyte(reconcileEterna(reconcileIdentifiedModRewards(reconcileSortie(reconcileAbyssalVainthorn(kullervo.routes, officialRows), officialRows), officialRows), officialRows), officialRows), officialRows);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/scuttler-husk-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildScuttlerReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/fergolyte-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildFergolyteReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/requiem-eterna-reviews.v1.auto.json.gz"),

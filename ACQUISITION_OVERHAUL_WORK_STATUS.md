@@ -4,18 +4,20 @@
 
 The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding validated commit is `5d0937b2`.
 
-The candidate contains 24,550 identities, 52,077 routes and 1,876 recipes. There are 10,500 scoped field reviews covering 13,380 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,467 identities are in progress, 19,157 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is 4f6e3d972caeb342a5a7c7a3c8b7706520481f9f6e268ac0a66692619a52abf5; the uncompressed audit SHA256 is 9526cf586c20ae2a4df05c2d0cc9a9c51e5b02c9ae610b1c41f88a2bfd0046ce.
+The candidate contains 24,550 identities, 52,085 routes and 1,876 recipes. There are 10,536 scoped field reviews covering 13,416 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,481 identities are in progress, 19,143 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is 5b630c7571fc9d8175c6fa895b3915fc1bd8fc985c4b625cd4a387f07065deb8; the uncompressed audit SHA256 is fe7435c0ff42e0e025bd2a6336e855abb56434844d7eba2b2974d0e7b6f09c31.
 
 | Milestone | State |
 | --- | --- |
 | M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
-| M1 | In progress. The source queue has 895 records, including 602 pending, 237 in progress, 22 blocked and 14 verified. |
+| M1 | In progress. The source queue has 895 records, including 600 pending, 237 in progress, 22 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
 | M4 | In progress. Shared details, grouped regional methods and the Void Surplus reward table exist. Broader journeys remain open. |
 | M5 | Open. Full regression, independent review, browser comparison and review-ready PR remain outstanding. |
 
 ## Resume
+
+The latest batch separates Isleweaver chest rewards from guaranteed Scuttler Husks and records The Hex and Steel Path access. Continue the remaining official-source and exact-ID item queues.
 
 The latest batch separates 30 Fergolyte quantity slots across six Nokko bounty tables. Continue the Duviri Murmur Invasion Scuttler Husk quantity conflicts.
 

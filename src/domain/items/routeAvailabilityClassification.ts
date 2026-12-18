@@ -12,6 +12,9 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.availability === "retired") return "retired";
     if (route.sourceKind === "circuit" && route.context.difficulty === "Normal" && route.availability === "available"
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 33: Circuit")) return "rotational";
+    if (route.sourceKind === "mission" && ["data:transient/duviri-murmur-invasion-rewards", "data:transient/duviri-murmur-invasion-rewards-steel-path"].includes(route.sourceId)
+        && route.availability === "available" && route.evidence.some(e => e.source === "official"
+            && e.dataset === "Warframe Update 39: Isleweaver" && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "mission" && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/MushroomFood"
         && route.availability === "available" && route.evidence.some(e => e.source === "official"
             && e.dataset === "Warframe Update 40: The Vallis Undermind" && e.confidence === "verified")) {

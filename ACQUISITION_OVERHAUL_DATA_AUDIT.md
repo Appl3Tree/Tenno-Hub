@@ -279,3 +279,7 @@ The eight published 9.5% Intact rows conflict with the Update 42 description of 
 ## Deepmines Fergolyte rewards
 
 Six collapsed Fergolyte routes are replaced with 30 distinct quantity slots. Normal awards 11 through 15 and Steel Path awards 15 through 19, with published weights of 19%, 20%, 22%, 20% and 19%. The A table is the common reward on each bounty completion, alongside an uncommon and rare reward. Thirty scoped reviews retain the exact source facts. [Update 40](https://www.warframe.com/en/patch-notes/pc/40-0-0) and [published drop tables](https://www.warframe.com/droptables).
+
+## Isleweaver rewards
+
+The published Normal and Steel Path B tables give Scuttler Husk quantities 16–20 and 20–24 with weights of 19.5%, 19.5%, 22%, 19.5% and 19.5%. Update 39 establishes the completion reward and distinguishes it from the Oraxia chest table. The 26 chest routes now identify the final chest and The Hex prerequisite. Thirty-six scoped reviews retain the separate route facts. [Update 39](https://www.warframe.com/en/patch-notes/pc/39-0-0) and [published drop tables](https://www.warframe.com/droptables).

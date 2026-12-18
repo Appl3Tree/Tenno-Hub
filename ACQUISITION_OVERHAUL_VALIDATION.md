@@ -323,3 +323,7 @@ Focused Eterna, relic-facts and identified-mod tests passed. Candidate and both 
 ## Deepmines Fergolyte checkpoint
 
 Focused tests, candidate and both baseline audits, build, source and farming audits, snapshot and recommendation/production validators, scoped ESLint and deterministic regeneration passed. Compressed SHA256 4f6e3d972caeb342a5a7c7a3c8b7706520481f9f6e268ac0a66692619a52abf5. The first generation attempt detected differing Steel Path source key formats, which were corrected. Full regression and independent/browser acceptance remain open.
+
+## Isleweaver checkpoint
+
+Focused Isleweaver and Fergolyte tests, candidate and both baseline audits, build, source and farming audits, snapshot and recommendation/production validators, scoped ESLint and deterministic regeneration passed. Compressed SHA256 5b630c7571fc9d8175c6fa895b3915fc1bd8fc985c4b625cd4a387f07065deb8. Full regression and independent/browser acceptance remain open.

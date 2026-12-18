@@ -288,3 +288,7 @@ Update 42 specifies eight equally likely rewards and no refinement. The publishe
 ## Deepmines Fergolyte rewards
 
 The three Deepmines bounties each grant a common, uncommon and rare reward on completion. The six Normal and Steel Path tables contain five Fergolyte quantities each. The New War and the sequential bounty unlocks are recorded, with Steel Path availability rotating every 2.5 hours. [Update 40](https://www.warframe.com/en/patch-notes/pc/40-0-0) and [published drop tables](https://www.warframe.com/droptables).
+
+## Isleweaver rewards
+
+Update 39 distinguishes the final chest from guaranteed completion rewards and requires The Hex. The Normal and Steel Path Scuttler Husk tables now retain their five quantity slots each. Twenty-six chest routes are classified as Isleweaver mission rewards, with separate chest-opening conditions. [Update 39](https://www.warframe.com/en/patch-notes/pc/39-0-0).
