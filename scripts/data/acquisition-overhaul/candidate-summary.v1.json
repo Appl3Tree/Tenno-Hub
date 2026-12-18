@@ -3,8 +3,8 @@
   "canonicalNamespaceAliases": 2074,
   "structuralPaths": {
     "permanent": 2230,
-    "conditional": 574,
-    "unproven": 21751
+    "conditional": 578,
+    "unproven": 21747
   },
   "plannerObtainability": {
     "total": 5996,
@@ -26,12 +26,12 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "3668cab7ff4a7d0f87e060a138a09683b79cb1c5f7f8fb9640f183568fd770da",
+  "routeSnapshotSha256": "85cd1cd7cf4650593e827aadce074a502dfdb97a4210ca5adecccdb200f80d6c",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 52708,
+  "totalRoutes": 52715,
   "recipeCount": 1889,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
@@ -43,7 +43,7 @@
       "vendor": 2959,
       "other": 615,
       "circuit": 93,
-      "market": 989,
+      "market": 996,
       "event": 171,
       "clan": 211,
       "quest": 63,
@@ -53,12 +53,12 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39846,
+      "known": 39853,
       "unknown": 3398,
       "conditional": 9464
     },
     "availability": {
-      "available": 30246,
+      "available": 30253,
       "unknown": 22326,
       "retired": 69,
       "temporarily-unavailable": 67
@@ -66,18 +66,18 @@
     "cost": {
       "none": 40375,
       "unknown": 4381,
-      "known": 7780,
-      "partially-known": 172
+      "known": 7784,
+      "partially-known": 175
     },
     "prerequisites": {
       "partially-known": 24163,
       "unknown": 21954,
-      "known": 6531,
+      "known": 6538,
       "none": 60
     },
     "quantity": {
       "unrecorded": 12904,
-      "recorded": 39804
+      "recorded": 39811
     },
     "categories": {
       "Skins": 6879,
@@ -172,8 +172,8 @@
       "arcane": 140
     },
     "itemRoutePresence": {
-      "neither": 13899,
-      "direct": 9346,
+      "neither": 13895,
+      "direct": 9350,
       "recipe-only": 1310
     }
   },
@@ -1037,7 +1037,7 @@
     },
     "verifiedNonItemEntities": 921,
     "verifiedAcquisitionItems": 72,
-    "fieldReviews": 12384,
+    "fieldReviews": 12388,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,10 +1053,10 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4093,
-    "reviewedRoutes": 15157,
+    "reviewedRoutes": 15164,
     "itemStatuses": {
-      "pending": 18790,
-      "in progress": 4769,
+      "pending": 18786,
+      "in progress": 4773,
       "verified": 993,
       "blocked": 3
     },

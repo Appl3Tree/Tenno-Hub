@@ -1049,6 +1049,13 @@ if (candidate) {
     const syandanaExpected = buildSyandanaMarketRoutes(routes.filter(r => !syandanaIds.has(r.rewardItemId)), syandanaCatalog,
         syandanaExports, syandanaResearch).sort((a,b) => a.id.localeCompare(b.id));
     if (researchFingerprint(syandanaRoutes) !== researchFingerprint(syandanaExpected)) throw new Error("Stale Syandana Market routes.");
+    const deadMarket = JSON.parse(await readFile("scripts/data/acquisition-overhaul/day-of-dead-market-research.v1.json", "utf8")) as ExpandedSyandanaResearch;
+    const deadIds = new Set(deadMarket.entries.map(e => e.itemId));
+    const deadCatalog = Object.fromEntries(deadMarket.entries.map(e => [e.itemId, { displayName: e.name }]));
+    const deadExpected = buildExpandedSyandanaRoutes(routes.filter(r => !deadIds.has(r.rewardItemId)), deadCatalog,
+        syandanaExports, deadMarket, { count: 4, prefix: "route:day-of-dead-market/", allowExcluded: true }).sort((a,b) => a.id.localeCompare(b.id));
+    const deadActual = routes.filter(r => r.id.startsWith("route:day-of-dead-market/")).sort((a,b) => a.id.localeCompare(b.id));
+    if (researchFingerprint(deadExpected) !== researchFingerprint(deadActual)) throw new Error("Stale Day of the Dead offers.");
     const suparnaResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/suparna-syandana-research.v1.json", "utf8")) as ExpandedSyandanaResearch;
     const suparnaIds = new Set(suparnaResearch.entries.map(e => e.itemId));
     const suparnaCatalog = Object.fromEntries(suparnaResearch.entries.map(e => [e.itemId, { displayName: e.name }]));

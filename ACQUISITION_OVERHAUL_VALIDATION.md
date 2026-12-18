@@ -619,3 +619,7 @@ Two focused tests, the candidate audit, farming availability and obtainability a
 ## Faction Syandana deduplication checkpoint
 
 Six duplicate skin projections were merged into the matching Syndicate offers with original evidence retained. The six pinned Wiki pages confirm rank and Standing. The initial guard incorrectly expected the pre-reconciliation target to contain its rank, and was corrected to verify the matching vendor context before the existing rank reconciler runs. Five focused tests, candidate audit, availability and obtainability audits, scoped lint and the progress check passed.
+
+## Day of the Dead Market checkpoint
+
+Four identities have seven event-limited Market and bundle offers. Four focused tests, candidate audit, availability and obtainability audits, scoped lint and progress check passed. Full certification and optimizer acceptance remain open.

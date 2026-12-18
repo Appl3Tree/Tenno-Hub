@@ -1110,6 +1110,9 @@ async function main(): Promise<void> {
     const expandedTennoGen = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/tennogen-syandana-expanded-research.v1.json"), "utf8")) as TennoGenSyandanaResearch;
     publishableRoutes.push(...buildTennoGenSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, expandedTennoGen,
         { count: 43, prefix: "route:syandana-tennogen-expanded/" }));
+    const deadMarket = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/day-of-dead-market-research.v1.json"), "utf8")) as ExpandedSyandanaResearch;
+    publishableRoutes.push(...buildExpandedSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, deadMarket,
+        { count: 4, prefix: "route:day-of-dead-market/", allowExcluded: true }));
     const suparnaResearch = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/suparna-syandana-research.v1.json"), "utf8")) as ExpandedSyandanaResearch;
     publishableRoutes.push(...buildExpandedSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, suparnaResearch,
         { count: 1, prefix: "route:syandana-suparna/" }));

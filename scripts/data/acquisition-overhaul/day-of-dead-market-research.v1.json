@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18",
+  "seasonalWindow": "Day of the Dead Market, when the event offer returns",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenErosionCape",
+      "name": "Abrasys Day Of The Dead Syandana",
+      "revision": 2775102,
+      "exportPrice": 50,
+      "wikiPrice": 50,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Day of the Dead Threads II",
+        "price": 80,
+        "revision": 2675221,
+        "confirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenFireFlyScarf",
+      "name": "Igaro Day Of The Dead Syandana",
+      "revision": 2775105,
+      "exportPrice": 90,
+      "wikiPrice": 90,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Day of the Dead Threads",
+        "price": 130,
+        "revision": 2694071,
+        "confirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenKyropteraScarf",
+      "name": "Kyroptera Day Of The Dead Syandana",
+      "revision": 2775111,
+      "exportPrice": 50,
+      "wikiPrice": 50,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Day of the Dead Threads II",
+        "price": 80,
+        "revision": 2675221,
+        "confirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenGrnBannerScarf",
+      "name": "Vanquished Banner Day Of The Dead",
+      "revision": 2775117,
+      "exportPrice": 75,
+      "wikiPrice": 75,
+      "outcome": "direct-confirmed",
+      "bundle": null
+    }
+  ]
+}

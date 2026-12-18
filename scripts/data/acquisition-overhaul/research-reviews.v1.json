@@ -122696,6 +122696,155 @@
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenErosionCape|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenErosionCape",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:day-of-dead-market/8676c026d67e5da71a89fdda",
+        "route:day-of-dead-market/b06858a12de0411a8922b91b"
+      ],
+      "fingerprint": "5bff1df4289955360f2bb4a6d4bc0d412d17ac284ffb4afb834bca05305126df",
+      "scope": "expanded-syandana-market",
+      "status": "in progress",
+      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
+      "disposition": "Documented cosmetic acquisition offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:platinum\",\"amount\":50}],[{\"currencyId\":\"currency:platinum\",\"amount\":80}]]",
+        "prerequisites": "See platform-specific offers",
+        "availability": "[{\"isEvent\":true,\"availabilityWindow\":\"Day of the Dead Market, when the event offer returns\"},{\"isEvent\":true,\"variant\":\"Day of the Dead Threads II (full bundle price)\",\"availabilityWindow\":\"Day of the Dead Market, when the event offer returns\"}]",
+        "scope": "Only the documented individual and bundle offers are reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775102",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2775102"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775102",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2775102"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2675221",
+          "scope": "Bundle membership and full price",
+          "version": "revision:2675221"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenFireFlyScarf|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenFireFlyScarf",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:day-of-dead-market/aa66f1ede221b7331141b3ab",
+        "route:day-of-dead-market/fc96e11abba943c0f1668569"
+      ],
+      "fingerprint": "b1b497a240582e9890344f8b3a009c292989e395d87812b0a9a4275c06fc475f",
+      "scope": "expanded-syandana-market",
+      "status": "in progress",
+      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
+      "disposition": "Documented cosmetic acquisition offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:platinum\",\"amount\":90}],[{\"currencyId\":\"currency:platinum\",\"amount\":130}]]",
+        "prerequisites": "See platform-specific offers",
+        "availability": "[{\"isEvent\":true,\"availabilityWindow\":\"Day of the Dead Market, when the event offer returns\"},{\"isEvent\":true,\"variant\":\"Day of the Dead Threads (full bundle price)\",\"availabilityWindow\":\"Day of the Dead Market, when the event offer returns\"}]",
+        "scope": "Only the documented individual and bundle offers are reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775105",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2775105"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775105",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2775105"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2694071",
+          "scope": "Bundle membership and full price",
+          "version": "revision:2694071"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenGrnBannerScarf|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenGrnBannerScarf",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:day-of-dead-market/bc90fe58a757791fae13bfc9"
+      ],
+      "fingerprint": "d0940799a20ef03be85344c3846faf2ac17366aa4ce8c046884e54e8beff863a",
+      "scope": "expanded-syandana-market",
+      "status": "in progress",
+      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
+      "disposition": "Documented cosmetic acquisition offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:platinum\",\"amount\":75}]]",
+        "prerequisites": "See platform-specific offers",
+        "availability": "[{\"isEvent\":true,\"availabilityWindow\":\"Day of the Dead Market, when the event offer returns\"}]",
+        "scope": "Only the documented individual and bundle offers are reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775117",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2775117"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenKyropteraScarf|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/HalloweenKyropteraScarf",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:day-of-dead-market/472e29c40e0120837b5ff09c",
+        "route:day-of-dead-market/bdcb8f9921a5dbe2183557a7"
+      ],
+      "fingerprint": "b872f08cab73a0c7ab8e30e223bbd5065d32ce1579c5b86420110846d4bcb0f4",
+      "scope": "expanded-syandana-market",
+      "status": "in progress",
+      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
+      "disposition": "Documented cosmetic acquisition offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:platinum\",\"amount\":50}],[{\"currencyId\":\"currency:platinum\",\"amount\":80}]]",
+        "prerequisites": "See platform-specific offers",
+        "availability": "[{\"isEvent\":true,\"availabilityWindow\":\"Day of the Dead Market, when the event offer returns\"},{\"isEvent\":true,\"variant\":\"Day of the Dead Threads II (full bundle price)\",\"availabilityWindow\":\"Day of the Dead Market, when the event offer returns\"}]",
+        "scope": "Only the documented individual and bundle offers are reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775111",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2775111"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775111",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2775111"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2675221",
+          "scope": "Bundle membership and full price",
+          "version": "revision:2675221"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }
