@@ -12,6 +12,12 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.availability === "retired") return "retired";
     if (route.sourceKind === "circuit" && route.context.difficulty === "Normal" && route.availability === "available"
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 33: Circuit")) return "rotational";
+    if (route.sourceKind === "mission" && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/MushroomFood"
+        && route.availability === "available" && route.evidence.some(e => e.source === "official"
+            && e.dataset === "Warframe Update 40: The Vallis Undermind" && e.confidence === "verified")) {
+        if (route.context.difficulty === "Steel Path") return "rotational";
+        if (route.context.difficulty === "Normal") return "permanent";
+    }
     if (route.sourceKind === "mission" && route.sourceId === "data:node/mars/tyana-pass" && route.availability === "available"
         && route.id.startsWith("route:tyana-fragment/") && route.evidence.some(e => e.source === "official"
             && e.dataset === "Warframe Update 32.3: Tyana Pass" && e.field === "Guaranteed rotation and Citrine Remnant fragment rewards"

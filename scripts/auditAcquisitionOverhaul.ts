@@ -1,3 +1,4 @@
+import { auditFergolyte, buildFergolyteReviews } from "./lib/fergolyteRewards";
 import { auditEterna, buildEternaReviews } from "./lib/requiemEterna";
 import { currencyRewardBucket, currencyRewardBucketPath } from "../src/domain/items/currencyRewardData";
 import { auditIdentifiedModRewards, buildIdentifiedModReviews } from "./lib/identifiedModRewards";
@@ -381,6 +382,9 @@ if (candidate) {
     auditKullervoBane(routes, official.rows);
     const kullervoLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/kullervo-bane-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(kullervoLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildKullervoBaneReviews(routes) })) throw new Error("Stale Kullervo's Bane reviews.");
+    auditFergolyte(routes, official.rows);
+    const fergolyteLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/fergolyte-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(fergolyteLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildFergolyteReviews(routes) })) throw new Error("Stale Fergolyte reviews.");
     auditEterna(routes, official.rows);
     const eternaLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/requiem-eterna-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(eternaLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildEternaReviews(routes) })) throw new Error("Stale Eterna reviews.");
@@ -737,7 +741,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const scopedReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {

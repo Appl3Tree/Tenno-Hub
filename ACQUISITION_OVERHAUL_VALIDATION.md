@@ -319,3 +319,7 @@ Eleven focused tests across four files passed. Production build, source and prer
 ## Requiem Eterna checkpoint
 
 Focused Eterna, relic-facts and identified-mod tests passed. Candidate and both baseline audits, build, source and farming audits, snapshot and recommendation/production validators, scoped ESLint, and deterministic regeneration passed. Compressed SHA256 3991931d30ca3ea6b2816ff808006d5f508057f4728f5d5b456eb1128188c53b. The first audit exposed evidence ordering and stale review fingerprints, which were corrected and rechecked. Full regression and independent/browser acceptance remain open.
+
+## Deepmines Fergolyte checkpoint
+
+Focused tests, candidate and both baseline audits, build, source and farming audits, snapshot and recommendation/production validators, scoped ESLint and deterministic regeneration passed. Compressed SHA256 4f6e3d972caeb342a5a7c7a3c8b7706520481f9f6e268ac0a66692619a52abf5. The first generation attempt detected differing Steel Path source key formats, which were corrected. Full regression and independent/browser acceptance remain open.

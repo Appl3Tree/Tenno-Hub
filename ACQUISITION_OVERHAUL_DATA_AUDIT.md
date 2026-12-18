@@ -275,3 +275,7 @@ Exact-source identity mappings resolve six ambiguous published mod slots. The Ot
 ## Requiem Eterna reward evidence
 
 The eight published 9.5% Intact rows conflict with the Update 42 description of an unrefinable eight-way equal pool. Preserve the original rows as source evidence and use 12.5% for each opening. Eight scoped reviews were migrated without certifying complete item acquisition. [Update 42](https://www.warframe.com/en/patch-notes/pc/42-0-0).
+
+## Deepmines Fergolyte rewards
+
+Six collapsed Fergolyte routes are replaced with 30 distinct quantity slots. Normal awards 11 through 15 and Steel Path awards 15 through 19, with published weights of 19%, 20%, 22%, 20% and 19%. The A table is the common reward on each bounty completion, alongside an uncommon and rare reward. Thirty scoped reviews retain the exact source facts. [Update 40](https://www.warframe.com/en/patch-notes/pc/40-0-0) and [published drop tables](https://www.warframe.com/droptables).

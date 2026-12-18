@@ -284,3 +284,7 @@ Resolved six published reward slots to exact Scorch, Seeker, Retribution and Arc
 ## Requiem Eterna reward evidence
 
 Update 42 specifies eight equally likely rewards and no refinement. The published rows label them Intact and list 9.5% each. The opening model already used 12.5%; its evidence now records the official conflict, and eight reviews retain their fingerprint lineage. [Update 42](https://www.warframe.com/en/patch-notes/pc/42-0-0).
+
+## Deepmines Fergolyte rewards
+
+The three Deepmines bounties each grant a common, uncommon and rare reward on completion. The six Normal and Steel Path tables contain five Fergolyte quantities each. The New War and the sequential bounty unlocks are recorded, with Steel Path availability rotating every 2.5 hours. [Update 40](https://www.warframe.com/en/patch-notes/pc/40-0-0) and [published drop tables](https://www.warframe.com/droptables).

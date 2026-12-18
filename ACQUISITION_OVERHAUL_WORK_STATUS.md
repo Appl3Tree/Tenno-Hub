@@ -4,18 +4,20 @@
 
 The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding validated commit is `5d0937b2`.
 
-The candidate contains 24,550 identities, 52,053 routes and 1,876 recipes. There are 10,470 scoped field reviews covering 13,350 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,466 identities are in progress, 19,158 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is 3991931d30ca3ea6b2816ff808006d5f508057f4728f5d5b456eb1128188c53b; the uncompressed audit SHA256 is 7c3c06c9e0505ec2df99d94b557044a6c29585fff1ac88535e8ab0ab46c14709.
+The candidate contains 24,550 identities, 52,077 routes and 1,876 recipes. There are 10,500 scoped field reviews covering 13,380 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,467 identities are in progress, 19,157 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is 4f6e3d972caeb342a5a7c7a3c8b7706520481f9f6e268ac0a66692619a52abf5; the uncompressed audit SHA256 is 9526cf586c20ae2a4df05c2d0cc9a9c51e5b02c9ae610b1c41f88a2bfd0046ce.
 
 | Milestone | State |
 | --- | --- |
 | M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
-| M1 | In progress. The source queue has 895 records, including 608 pending, 237 in progress, 22 blocked and 14 verified. |
+| M1 | In progress. The source queue has 895 records, including 602 pending, 237 in progress, 22 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
 | M4 | In progress. Shared details, grouped regional methods and the Void Surplus reward table exist. Broader journeys remain open. |
 | M5 | Open. Full regression, independent review, browser comparison and review-ready PR remain outstanding. |
 
 ## Resume
+
+The latest batch separates 30 Fergolyte quantity slots across six Nokko bounty tables. Continue the Duviri Murmur Invasion Scuttler Husk quantity conflicts.
 
 The latest batch reconciles Requiem Eterna as eight unrefinable 12.5% rewards under Update 42. The published 9.5% rows are retained as conflicting evidence. Continue with the dynamic reward-table conflicts for Nokko and Duviri Murmur Invasion.
 
