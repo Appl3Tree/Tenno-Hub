@@ -1,3 +1,4 @@
+import { reconcileRailjackDerelictCaches } from "../lib/railjackDerelictCaches";
 import { buildRegionalPlantGathering } from "../lib/regionalPlantGathering";
 import { buildEarthPlantGathering } from "../lib/earthPlantGathering";
 import { buildSalvageContainerRoutes } from "../lib/salvageContainers";
@@ -878,8 +879,12 @@ async function main(): Promise<void> {
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/orokin-cell-cache-crosswalk.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             previous: orokinCellCaches.previous.sort((a,b) => a.id.localeCompare(b.id)) }), 9);
+    const railjackCaches = reconcileRailjackDerelictCaches(orokinCellCaches.routes, officialSnapshot.rows, officialSnapshot.sha256);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/railjack-derelict-cache-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            previous: railjackCaches.previous.sort((a,b) => a.id.localeCompare(b.id)) }), 9);
     const finalRouteOverrides = applyFarmingPlannerOverrides({
-        route: Object.fromEntries(reconcileVoidTraces(reconcileSteelEssence(orokinCellCaches.routes, effectiveCatalog.recordsById), effectiveCatalog.recordsById, officialSnapshot.rows).map((route) => [route.id, route])),
+        route: Object.fromEntries(reconcileVoidTraces(reconcileSteelEssence(railjackCaches.routes, effectiveCatalog.recordsById), effectiveCatalog.recordsById, officialSnapshot.rows).map((route) => [route.id, route])),
     }, overrideSet, { onlyEntities: ["route"] });
     const staleRoutes = finalRouteOverrides.diagnostics.filter((entry) => entry.status === "stale");
     if (staleRoutes.length) throw new Error(`Stale route overrides: ${staleRoutes.map((entry) => `${entry.id}: ${entry.message}`).join("; ")}`);

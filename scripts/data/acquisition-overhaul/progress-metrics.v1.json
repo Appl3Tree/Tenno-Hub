@@ -16,7 +16,7 @@
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 14082,
-    "unprovenStructuralPath": 21873,
+    "unprovenStructuralPath": 21861,
     "unknownAcquisitionDisposition": 23565,
     "noRecordedMethodExcludingNonItems": 13161,
     "blockedAcquisition": 3
@@ -30,7 +30,7 @@
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22458,
+    "unknownAvailabilityRoutes": 22407,
     "unrecordedQuantityRoutes": 12915
   },
   "correctionsAgainstBaseline": {
@@ -42,6 +42,9 @@
     "distinctEnemyModSlots": 117,
     "silverGroveLegacyRecipeOverrides": 1,
     "silverGroveInternalIdentities": 2,
+    "railjackDerelictCacheSlots": 84,
+    "railjackDerelictUnconfirmedSlots": 33,
+    "railjackDerelictQuantitiesRecovered": 84,
     "currencyCachePublishedRows": 460,
     "currencyCacheRedundantProjectionsRemoved": 201,
     "rareResourceCacheSlots": 91,
@@ -122,7 +125,7 @@
       "unrecordedQuantityRoutes": 12915
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22458,
+      "unknownAvailabilityRoutes": 22407,
       "fullConsumerReview": "open"
     },
     "durability": {

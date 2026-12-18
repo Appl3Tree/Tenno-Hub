@@ -8,13 +8,13 @@ The ledger contains 24,555 identities. 990 are fully verified, including 69 acqu
 
 The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,404 unknown-chance routes, including 24 explicitly unpublished chances. The strict published-probability lead count is 1, with 1 conflicting lead.
 
-The latest currency-cache review reconciles 460 official rows into 259 payout groups. It removes 201 redundant projections while retaining the published slot probabilities. The Star Chart now loads cache currency rewards and labels unconfirmed event tables. Of 69 source IDs, 68 map to chart variants, one remains unconfirmed, and event access remains unconfirmed. Currency payouts have no Lotus item identity and do not increase the verified item count.
+The latest batch reconciles 84 Railjack Battle-mod cache slots and recovers 84 single-mod quantities. Fifty-one Corpus Proxima slots have supported access. Thirty Grineer slots have conflicting spawn evidence, and three slots reference an unmatched Neptune node. These 33 remain excluded from farming recommendations. The Star Chart distinguishes derelict terminals from ordinary Resource Caches.
 
-The preceding batch reconciled 121 additional and 91 rare-resource cache slots. Four Neurodes quantities were recovered and three redundant Gallium projections removed. Earlier review fingerprints and source crosswalks remain preserved.
+The preceding currency-cache review reconciles 460 official rows into 259 payout groups, preserving the published slot probabilities and removing 201 redundant projections. Currency payouts have no Lotus item identity and do not increase the verified item count.
 
 Against the pinned baseline, 13,759 route IDs were added, 8,055 removed, and 30,414 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: investigate remaining cache reward families and current node access, starting with Nitain Extract and Railjack equipment; preserve distinct quantities and rotations. Continue exact-ID completeness reviews in transitive-impact order. The optimizer queue remains unchanged.
+Next task: cross-check the six Railjack Battle mods against their enemy-drop alternatives, including independent trigger probabilities and source identity aliases. Resolve the 33 unconfirmed cache slots only with current evidence. Continue exact-ID completeness reviews in transitive-impact order. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

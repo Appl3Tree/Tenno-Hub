@@ -1,3 +1,4 @@
+import { reconcileRailjackDerelictCaches, buildRailjackDerelictReviews } from "./lib/railjackDerelictCaches";
 import { ADDITIONAL_RESOURCE_CACHE_FAMILIES, RARE_RESOURCE_CACHE_FAMILIES, reconcileRareResourceCaches, reconcileResourceCacheFamilies, buildResourceCacheFamilyReviews } from "./lib/resourceCacheFamilies";
 import { reconcileOrokinCellCaches, buildOrokinCellCacheReviews } from "./lib/orokinCellCaches";
 import { auditVoidTraces, buildVoidTracesReviews } from "./lib/voidTracesAcquisition";
@@ -1023,8 +1024,16 @@ if (candidate) {
         && r.context.gameMode === "Caches").sort((a,b) => a.id.localeCompare(b.id));
     if (cacheCrosswalk.officialSha256 !== cacheOfficial.sha256 || researchFingerprint(expectedCaches) !== researchFingerprint(actualCaches))
         throw new Error("Stale Orokin Cell cache crosswalk.");
+    const railjackCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/railjack-derelict-cache-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+        officialSha256: string; previous: typeof routes };
+    const railjackExpected = reconcileRailjackDerelictCaches(railjackCrosswalk.previous, familyOfficial.rows, familyOfficial.sha256).routes.sort((a,b) => a.id.localeCompare(b.id));
+    const railjackIds = new Set(railjackCrosswalk.previous.map(r => r.id));
+    const railjackActual = routes.filter(r => railjackIds.has(r.id)).sort((a,b) => a.id.localeCompare(b.id));
+    if (railjackCrosswalk.officialSha256 !== familyOfficial.sha256 || railjackActual.length !== 84
+        || researchFingerprint(railjackExpected) !== researchFingerprint(railjackActual))
+        throw new Error("Stale Railjack derelict cache crosswalk.");
     auditVoidTraces(routes);
-    for (const expected of [...buildEarthPlantReviews(routes), ...buildRegionalPlantReviews(routes), ...buildVoidTracesReviews(routes), ...buildOrokinCellCacheReviews(routes), ...buildResourceCacheFamilyReviews(routes), ...buildResourceCacheFamilyReviews(routes, ADDITIONAL_RESOURCE_CACHE_FAMILIES), ...buildResourceCacheFamilyReviews(routes, RARE_RESOURCE_CACHE_FAMILIES)]) {
+    for (const expected of [...buildEarthPlantReviews(routes), ...buildRegionalPlantReviews(routes), ...buildVoidTracesReviews(routes), ...buildOrokinCellCacheReviews(routes), ...buildResourceCacheFamilyReviews(routes), ...buildResourceCacheFamilyReviews(routes, ADDITIONAL_RESOURCE_CACHE_FAMILIES), ...buildResourceCacheFamilyReviews(routes, RARE_RESOURCE_CACHE_FAMILIES), ...buildRailjackDerelictReviews(routes)]) {
         const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope
             || JSON.stringify(saved.routeIds) !== JSON.stringify(expected.routeIds))

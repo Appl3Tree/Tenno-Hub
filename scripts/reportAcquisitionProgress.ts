@@ -102,6 +102,13 @@ const report = {
         distinctEnemyModSlots: routes.filter(r => r.evidence.some(e => e.field === "Distinct enemy mod table distribution")).length,
         silverGroveLegacyRecipeOverrides: (JSON.parse(readFileSync("scripts/data/farmingPlannerOverrides.v1.json", "utf8")) as { overrides: { id: string }[] }).overrides.filter(o => o.id === "recipe.silver-grove-legacy-quest-key").length,
         silverGroveInternalIdentities: items.filter(i => ["items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain", "items:/Lotus/Types/Keys/FairyQuestKeyBlueprint"].includes(i.id) && i.disposition === "verified non-item entity").length,
+        railjackDerelictCacheSlots: routes.filter(r => r.rewardItemId.startsWith("mods:/Lotus/Upgrades/Mods/Railjack/Abilities/")
+            && r.context.gameMode === "Caches" && r.evidence.some(e => e.field === "Abandoned Derelict cache access for Railjack Battle mods")).length,
+        railjackDerelictUnconfirmedSlots: routes.filter(r => r.rewardItemId.startsWith("mods:/Lotus/Upgrades/Mods/Railjack/Abilities/")
+            && r.context.gameMode === "Caches" && r.availability === "unknown"
+            && r.evidence.some(e => e.field === "Abandoned Derelict cache access for Railjack Battle mods")).length,
+        railjackDerelictQuantitiesRecovered: (JSON.parse(gunzipSync(readFileSync(dir + "railjack-derelict-cache-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+            previous: Array<{ quantityMin: number | null }> }).previous.filter(r => r.quantityMin === null).length,
         currencyCachePublishedRows: (JSON.parse(readFileSync(dir + "cache-currency-audit.v1.json", "utf8")) as { publishedRows: number }).publishedRows,
         currencyCacheRedundantProjectionsRemoved: (JSON.parse(readFileSync(dir + "cache-currency-audit.v1.json", "utf8")) as { redundantPayoutProjectionsRemoved: number }).redundantPayoutProjectionsRemoved,
         rareResourceCacheSlots: routes.filter(r => ["Gallium", "ArgonCrystal", "Tellurium"].some(path =>

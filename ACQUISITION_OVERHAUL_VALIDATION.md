@@ -559,3 +559,9 @@ Six focused tests pass. The candidate audit, generated search audit, farming ava
 The official-to-generated audit reconciles 460 published cache currency rows to 259 payout groups. It verifies quantities and summed chances against all original slots, preserving the slot probabilities. The audit records 68 chart-mapped source IDs and one unconfirmed source. Event access remains unconfirmed. The chart now resolves cache and Proxima aliases and displays the number of caches required when the rotation is published.
 
 Twelve focused currency tests, the candidate audit, progress check, scoped ESLint, TypeScript and production build pass. The build retains the existing large-chunk warning. Currency payouts are tracked separately from catalog identities. The optimizer comparison queue is unchanged.
+
+## Railjack derelict cache validation
+
+The official crosswalk covers 84 Battle-mod slots and recovers 84 quantities. The Wiki describes Corpus derelict terminals and restricts Grineer spawn claims to Veil, while the official table also lists Earth and Saturn. Thirty Grineer slots remain unconfirmed, as do three slots for an unmatched Neptune source. The classifier excludes all 33 from recommendations. Host region gates and the squad-access qualification are recorded for the 51 supported slots.
+
+Fourteen focused tests, the candidate and currency crosswalk audits, farming availability and obtainability audits, search generation and audit, scoped ESLint, TypeScript and production build pass. The build retains the existing large-chunk warning. The optimizer comparison queue remains unchanged.

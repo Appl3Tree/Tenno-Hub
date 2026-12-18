@@ -1,3 +1,4 @@
+import { railjackCacheStage } from "./railjackCacheSources";
 import { SORTIE_EVIDENCE } from "./sortieRewards";
 import { buildOrphixCurrencyRewards } from "./orphixVenom";
 import { applyHallowedFlameCurrencyAccess } from "./hallowedFlameAccess";
@@ -164,6 +165,10 @@ export function buildOfficialCurrencyRewards(rows: OfficialRow[], sources: Reado
         }
         const context = officialRowContext(row, source, kind);
         if (!context) { reasons.set(index, "source-context-unresolved"); continue; }
+        if (row.gameMode === "Caches") {
+            const stage = railjackCacheStage(row.sourceId);
+            if (stage) context.stageLabel = stage;
+        }
         if (row.sourceTableId) context.tableId = `official/${row.section}/${row.sourceId}/${row.sourceTableId}`;
         const baseKey = JSON.stringify([parsed, row.sourceId, kind, context]);
         // Repeated entries in one official mission rotation are distinct table slots.
