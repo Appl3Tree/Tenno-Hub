@@ -26,7 +26,7 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "7749c3dac0fed3cfd6c83eb2dcdb6bd787cddc911b3b3451448c59d99e222b8e",
+  "routeSnapshotSha256": "b005ba2be0354380024fb2c233d141b7e20c14051a545eb74e4b8b4c8d4a9259",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
@@ -1036,8 +1036,8 @@
       "verified": 14
     },
     "verifiedNonItemEntities": 919,
-    "verifiedAcquisitionItems": 30,
-    "fieldReviews": 11008,
+    "verifiedAcquisitionItems": 36,
+    "fieldReviews": 11017,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1049,15 +1049,15 @@
     "factionSigilReviews": 60,
     "factionRestoreReviews": 6,
     "factionWeaponAugmentReviews": 24,
-    "officialItemQuantityReviews": 428,
+    "officialItemQuantityReviews": 425,
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4142,
-    "reviewedRoutes": 13861,
+    "reviewedRoutes": 13870,
     "itemStatuses": {
-      "pending": 19030,
-      "in progress": 4573,
-      "verified": 949,
+      "pending": 19027,
+      "in progress": 4570,
+      "verified": 955,
       "blocked": 3
     },
     "queuedItems": 24555,

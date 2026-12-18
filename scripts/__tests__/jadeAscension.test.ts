@@ -1,3 +1,4 @@
+import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
@@ -41,5 +42,16 @@ describe("Jade weapon blueprints", () => {
         const raw = routes.filter(r => r.context.tableId === "json/Components.json" && r.sourceId === "data:node/uranus/brutus")
             .map(r => ({ ...r, prerequisites: [] }));
         expect(() => reconcileJadeWeapons(raw, altered)).toThrow();
+    });
+});
+
+describe("Jade blueprint availability", () => {
+    it("recognizes both permanent methods for the six component and weapon blueprints", () => {
+        const suffixes = ["TnChoirScytheBlueprint", "TnChoirKunaiBlueprint", "TnChoirBowBlueprint", "ChoirChassisBlueprint", "ChoirHelmetBlueprint", "ChoirSystemsBlueprint"];
+        for (const suffix of suffixes) {
+            const methods = routes.filter(r => r.rewardItemId.endsWith("/" + suffix));
+            expect(methods).toHaveLength(2);
+            expect(methods.map(classifyRouteAvailability)).toEqual(["permanent", "permanent"]);
+        }
     });
 });

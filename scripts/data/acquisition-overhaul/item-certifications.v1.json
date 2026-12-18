@@ -630,6 +630,132 @@
         }
       ],
       "fingerprint": "9212950cc87071f27f8a26edb97a3582e3e052d082532f1c1f1e1bcbbbcba676"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnChoirScytheBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/TnChoirScytheBlueprint|data:node/uranus/brutus",
+        "items:/Lotus/Types/Recipes/Weapons/TnChoirScytheBlueprint|data:vendor/earth/ordis/vestigial-motes"
+      ],
+      "scope": "All current in-game methods for this exact Jade blueprint",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Named blueprint sources and permanent exchange",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Ascension reward slot",
+          "version": "Pinned official snapshot"
+        }
+      ],
+      "fingerprint": "31f07e133cf8223a2d9b6c6a8ea741442fd315773c2409239a89a5552e117a50"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnChoirKunaiBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/TnChoirKunaiBlueprint|data:node/uranus/brutus",
+        "items:/Lotus/Types/Recipes/Weapons/TnChoirKunaiBlueprint|data:vendor/earth/ordis/vestigial-motes"
+      ],
+      "scope": "All current in-game methods for this exact Jade blueprint",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Named blueprint sources and permanent exchange",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Ascension reward slot",
+          "version": "Pinned official snapshot"
+        }
+      ],
+      "fingerprint": "2668deaf598e9c903b201953b4982eb9fbd1ac4e260521b6d1e753e41d91dfa0"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnChoirBowBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/TnChoirBowBlueprint|data:node/uranus/brutus",
+        "items:/Lotus/Types/Recipes/Weapons/TnChoirBowBlueprint|data:vendor/earth/ordis/vestigial-motes"
+      ],
+      "scope": "All current in-game methods for this exact Jade blueprint",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Named blueprint sources and permanent exchange",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Ascension reward slot",
+          "version": "Pinned official snapshot"
+        }
+      ],
+      "fingerprint": "201521a4f016dc22dd34078be336cc87b864f34ec9b742c05154a92a4cac030c"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint|data:node/uranus/brutus",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint|data:vendor/earth/ordis/vestigial-motes"
+      ],
+      "scope": "All current in-game methods for this exact Jade blueprint",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Named blueprint sources and permanent exchange",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Ascension reward slot",
+          "version": "Pinned official snapshot"
+        }
+      ],
+      "fingerprint": "e2e46ecfb3deac7426f95ebc148ea93caca5aed3b7c9740dfbc2b3294d2b6dd5"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint|data:node/uranus/brutus",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint|data:vendor/earth/ordis/vestigial-motes"
+      ],
+      "scope": "All current in-game methods for this exact Jade blueprint",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Named blueprint sources and permanent exchange",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Ascension reward slot",
+          "version": "Pinned official snapshot"
+        }
+      ],
+      "fingerprint": "5cae55e8f7d968fef96fd59179e997b93faa2882bdea6f0619355e9ee4e6be6e"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint|data:node/uranus/brutus",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint|data:vendor/earth/ordis/vestigial-motes"
+      ],
+      "scope": "All current in-game methods for this exact Jade blueprint",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Named blueprint sources and permanent exchange",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Ascension reward slot",
+          "version": "Pinned official snapshot"
+        }
+      ],
+      "fingerprint": "0e62aa215e9d811d0fe6421fe2f547b0e95b883523b4bf195dc8918cb92013c2"
     }
   ]
 }

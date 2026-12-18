@@ -88916,6 +88916,378 @@
       "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "8cd359b9c7ac27fcf600892b66297fb796c37124bef6b59dbf34de79f7737542"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnChoirScytheBlueprint|data:node/uranus/brutus",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnChoirScytheBlueprint",
+      "sourceId": "data:node/uranus/brutus",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8a76623348c1ac12d93b8bccc0ca5af1e5b18e8876eb48dc3616701d5bbe66a1",
+      "disposition": "Permanent Brutus Ascension completion reward",
+      "fields": {
+        "identity": "Harmony Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "4.63% per Ascension completion",
+        "cost": "None",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact Ascension reward slot",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnChoirScytheBlueprint|data:vendor/earth/ordis/vestigial-motes",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnChoirScytheBlueprint",
+      "sourceId": "data:vendor/earth/ordis/vestigial-motes",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0553894014c9534fdb2b09b4950a61dd691c4debd54d3c689afe414efb262753",
+      "disposition": "Permanent Ordis exchange for Vestigial Motes",
+      "fields": {
+        "identity": "Harmony Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "Guaranteed exchange",
+        "cost": "300 Vestigial Motes",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://primagames.com/tips/how-to-get-harmony-in-warframe",
+          "scope": "Exact blueprint exchange price",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnChoirKunaiBlueprint|data:node/uranus/brutus",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnChoirKunaiBlueprint",
+      "sourceId": "data:node/uranus/brutus",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8182769f0a2f93d2958f41fa9f7d6f940dc1c99b2b56fec2ee50f1775c91f900",
+      "disposition": "Permanent Brutus Ascension completion reward",
+      "fields": {
+        "identity": "Cantare Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "4.63% per Ascension completion",
+        "cost": "None",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact Ascension reward slot",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnChoirKunaiBlueprint|data:vendor/earth/ordis/vestigial-motes",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnChoirKunaiBlueprint",
+      "sourceId": "data:vendor/earth/ordis/vestigial-motes",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "81958292613340fe6f60d1ce30cb645ef74659871a6895f27d38295c92411e13",
+      "disposition": "Permanent Ordis exchange for Vestigial Motes",
+      "fields": {
+        "identity": "Cantare Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "Guaranteed exchange",
+        "cost": "300 Vestigial Motes",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://primagames.com/tips/how-to-get-cantare-in-warframe",
+          "scope": "Exact blueprint exchange price",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnChoirBowBlueprint|data:node/uranus/brutus",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnChoirBowBlueprint",
+      "sourceId": "data:node/uranus/brutus",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b74f99af78481cbc54cab5ce77a593918a1cda32ec03c360c500643ed6bc7884",
+      "disposition": "Permanent Brutus Ascension completion reward",
+      "fields": {
+        "identity": "Evensong Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "4.63% per Ascension completion",
+        "cost": "None",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact Ascension reward slot",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnChoirBowBlueprint|data:vendor/earth/ordis/vestigial-motes",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnChoirBowBlueprint",
+      "sourceId": "data:vendor/earth/ordis/vestigial-motes",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b24b2b1ea0224dd886a54002247159b27028ca4e485d97cef80a708f0d7e967e",
+      "disposition": "Permanent Ordis exchange for Vestigial Motes",
+      "fields": {
+        "identity": "Evensong Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "Guaranteed exchange",
+        "cost": "300 Vestigial Motes",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://primagames.com/tips/how-to-get-evensong-in-warframe",
+          "scope": "Exact blueprint exchange price",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint|data:node/uranus/brutus",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
+      "sourceId": "data:node/uranus/brutus",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8bbcb2fcd8c5793c47bc651ebd1d2c65e31a479147ef0ea1a4d542da5d7300af",
+      "disposition": "Permanent Brutus Ascension completion reward",
+      "fields": {
+        "identity": "Jade Chassis Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "4.63% per Ascension completion",
+        "cost": "None",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact Ascension reward slot",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint|data:vendor/earth/ordis/vestigial-motes",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
+      "sourceId": "data:vendor/earth/ordis/vestigial-motes",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "26566a1cb9a94a60d5f30f18756b2ff3e32e47ab25182b684e1afda3da3848f9",
+      "disposition": "Permanent Ordis exchange for Vestigial Motes",
+      "fields": {
+        "identity": "Jade Chassis Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "Guaranteed exchange",
+        "cost": "150 Vestigial Motes",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://progametalk.com/warframe/how-to-get-jade/",
+          "scope": "Exact blueprint exchange price",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint|data:node/uranus/brutus",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
+      "sourceId": "data:node/uranus/brutus",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "289c5d6cc7243ab1f0d8e67ae6d551eadc7fe1859b1cfdd7d88d17886fdd93f1",
+      "disposition": "Permanent Brutus Ascension completion reward",
+      "fields": {
+        "identity": "Jade Neuroptics Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "4.63% per Ascension completion",
+        "cost": "None",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact Ascension reward slot",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint|data:vendor/earth/ordis/vestigial-motes",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
+      "sourceId": "data:vendor/earth/ordis/vestigial-motes",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "bb0ae1f53880080b6f670fc9c447b5bb6c9d00e5061cd23943776061339baa4d",
+      "disposition": "Permanent Ordis exchange for Vestigial Motes",
+      "fields": {
+        "identity": "Jade Neuroptics Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "Guaranteed exchange",
+        "cost": "150 Vestigial Motes",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://progametalk.com/warframe/how-to-get-jade/",
+          "scope": "Exact blueprint exchange price",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint|data:node/uranus/brutus",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
+      "sourceId": "data:node/uranus/brutus",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "76b129eba04f8d4c7c1e21579caa6ab3ac8e1ce57653610c4af98ac077c80f76",
+      "disposition": "Permanent Brutus Ascension completion reward",
+      "fields": {
+        "identity": "Jade Systems Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "4.63% per Ascension completion",
+        "cost": "None",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Exact Ascension reward slot",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint|data:vendor/earth/ordis/vestigial-motes",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
+      "sourceId": "data:vendor/earth/ordis/vestigial-motes",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c2656c902fa34d2740c372ed5c5c78b9591ea615fa359fc04bb064a63e6490f5",
+      "disposition": "Permanent Ordis exchange for Vestigial Motes",
+      "fields": {
+        "identity": "Jade Systems Blueprint",
+        "quantity": "1 blueprint",
+        "chance": "Guaranteed exchange",
+        "cost": "150 Vestigial Motes",
+        "availability": "Permanent after Jade Shadows",
+        "prerequisites": "Jade Shadows quest"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+          "scope": "Ascension and permanent Ordis exchange after the operation",
+          "version": "Update 36"
+        },
+        {
+          "url": "https://progametalk.com/warframe/how-to-get-jade/",
+          "scope": "Exact blueprint exchange price",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck when the published table or exchange changes."
     }
   ]
 }

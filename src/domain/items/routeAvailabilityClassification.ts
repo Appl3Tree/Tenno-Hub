@@ -358,6 +358,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && ((route.sourceId === "data:vendor/fortuna/smokefinger" && e.dataset === "Warframe Wiki: Smokefinger")
             || (route.sourceId === "data:vendor/deimos/otak" && e.dataset === "Warframe Wiki: Otak")
             || (route.sourceId === "data:vendor/syndicate/the-holdfasts" && e.dataset === "Warframe Wiki: Cavalero")))) return "permanent";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/earth/ordis/vestigial-motes"
+        && route.availability === "available" && route.evidence.some(e => e.source === "official"
+            && e.dataset === "Warframe Update 36: Jade Shadows" && e.confidence === "verified")
+        && route.costs.length === 1 && route.costs[0]?.currencyId === "items:/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionResourceItem"
+        && [150, 300, 450].includes(route.costs[0]?.amount ?? 0)) return "permanent";
     if (route.sourceKind === "invasion") return "rotational";
     if (route.sourceKind === "circuit" && route.context.rotation && route.context.difficulty === "Steel Path"
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "The Circuit")) return "rotational";

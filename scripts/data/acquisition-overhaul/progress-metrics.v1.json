@@ -5,19 +5,19 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 30,
+    "certifiedAcquisition": 36,
     "verifiedNonItem": 919,
-    "fullyVerifiedIncludingNonItems": 949,
-    "remainingUnverified": 23606,
+    "fullyVerifiedIncludingNonItems": 955,
+    "remainingUnverified": 23600,
     "statuses": {
-      "pending": 19030,
-      "in progress": 4573,
-      "verified": 949,
+      "pending": 19027,
+      "in progress": 4570,
+      "verified": 955,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 14094,
     "unprovenStructuralPath": 22133,
-    "unknownAcquisitionDisposition": 23606,
+    "unknownAcquisitionDisposition": 23600,
     "noRecordedMethodExcludingNonItems": 13175,
     "blockedAcquisition": 3
   },
@@ -50,14 +50,14 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4573,
-      "verified": 949,
+      "in progress": 4570,
+      "verified": 955,
       "blocked": 3,
-      "pending": 19030
+      "pending": 19027
     },
-    "itemCompletionPercent": 3.865,
-    "scopedFieldReviews": 11008,
-    "reviewedRoutes": 13861,
+    "itemCompletionPercent": 3.889,
+    "scopedFieldReviews": 11017,
+    "reviewedRoutes": 13870,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,

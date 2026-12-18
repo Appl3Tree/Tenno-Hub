@@ -24,6 +24,10 @@ Full-table fingerprints link the two Syzygy distributions to exact WFCD table ID
 
 Five source families now preserve their distinct published source rolls and archive 59 redundant projections. The audit independently links the published distributions to the WFCD table identities. A further 140 linked slots, including Syzygy, have scoped research fingerprints. Variant access remains open. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
 
+## Jade blueprint certification
+
+Six component and weapon blueprints now have verified source reviews and exact route fingerprints. The permanent Ordis exchange is recognized by the shared availability classifier. The mission and exchange methods pass focused classification tests and the full candidate audit. Search, availability, obtainability, production build, scoped lint and progress checks passed. The main Jade blueprint quest reward remains open.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.
