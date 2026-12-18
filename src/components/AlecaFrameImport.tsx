@@ -11,6 +11,7 @@ import {
 } from "../utils/alecaFrameImport";
 import {
   buildAlecaFrameReview,
+  countAlecaFrameInventoryChanges,
   reconcileAlecaFrameInventory,
   type AlecaFrameReconciliationMode,
 } from "../utils/alecaFrameReconcile";
@@ -165,19 +166,9 @@ export default function AlecaFrameImport() {
 
   const plannedChanges = useMemo(() => {
     if (!review) return 0;
-    const newRecords = review.newCount + review.newRivenCount;
     const unresolvedReportChanges = review.unresolvedNewCount + review.unresolvedChangedCount + review.unresolvedRemovedCount;
-    const changedRivens = review.rivenRows.filter((row) =>
-      row.changed && !row.isNew && !keepLocalIds.has("riven-instance:" + row.record.id),
-    ).length;
     const progressChanges = Number(importProgression && !!accountProgress.parsed);
-    if (mode === "keep-local") return newRecords + unresolvedReportChanges + Number(weeklyProgressChanged) + progressChanges;
-    if (mode === "overwrite") {
-      return newRecords + review.changedCount + review.changedRivenCount + unresolvedReportChanges + Number(weeklyProgressChanged) + progressChanges;
-    }
-    return newRecords + unresolvedReportChanges + review.rows.filter((row) =>
-      row.changed && !row.isNew && !keepLocalIds.has(row.record.catalogId),
-    ).length + changedRivens + Number(weeklyProgressChanged) + progressChanges;
+    return countAlecaFrameInventoryChanges(review, mode, keepLocalIds) + unresolvedReportChanges + Number(weeklyProgressChanged) + progressChanges;
   }, [keepLocalIds, mode, review, weeklyProgressChanged, importProgression, accountProgress]);
 
   function setModeAndChoices(nextMode: AlecaFrameReconciliationMode): void {
@@ -436,7 +427,7 @@ export default function AlecaFrameImport() {
 
                     : "All supported sections are present, but " + partialCoverageSections.length.toLocaleString() + " contain identities, ranks, or records that need review. Their source data is preserved in the report."}
               {preview.playerLevel !== null
-                ? " Mastery Rank " + preview.playerLevel + " was detected and is not changed by this inventory import."
+                ? " Mastery Rank " + preview.playerLevel + " was detected. Supported progression is applied only when selected below."
                 : ""}
               {" Credits and Platinum are detected separately and are not changed by this inventory import."}
             </div>
@@ -548,7 +539,7 @@ export default function AlecaFrameImport() {
               <h3 className="font-semibold text-[color:var(--wf-text-strong)]">Reconciliation</h3>
               <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
                 Snapshot quantities replace values for the same canonical IDs; this is never added on top of local quantities.
-                IDs absent from the file remain local. No mastery, goals, builds, or other progression is changed.
+                IDs absent from the file remain local. Optional account progression below can update mastery, missions, challenges, intrinsics, quests and syndicates. Goals and saved builds remain unchanged.
               </p>
               <div className="mt-3 grid gap-2 md:grid-cols-3" role="radiogroup" aria-label="Inventory reconciliation mode">
                 {([
@@ -759,7 +750,7 @@ export default function AlecaFrameImport() {
               <section role="dialog" aria-labelledby="alecaframe-confirm-title" className="rounded-lg border border-[color:var(--wf-accent)] bg-[color:var(--wf-surface-1)] p-4">
                 <h3 id="alecaframe-confirm-title" className="font-semibold text-[color:var(--wf-text-strong)]">Confirm AlecaFrame import</h3>
                 <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                  Apply {plannedChanges.toLocaleString()} reviewed inventory changes using “{mode}”. Goals and saved builds remain unchanged.
+                  Apply {plannedChanges.toLocaleString()} reviewed changes using “{mode}”. Goals and saved builds remain unchanged.
                   {importProgression ? " Recognized mastery, missions, challenges, intrinsics, quest completions and syndicate progression may also update." : " Account progression remains unchanged."}
                   {emptyWeeklyImportWouldClearSavedProgress
                     ? " No new Weekly Personal Rewards records were found; your previously saved weekly progress will be kept."

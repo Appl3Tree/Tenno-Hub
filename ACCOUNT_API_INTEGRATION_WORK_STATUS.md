@@ -1,5 +1,15 @@
 # Account API integration work status
 
+## PR #475 upstream reconciliation · 2026-12-18
+
+Integrated main `dae48c722f5d16e776e9ce163cf1d7c8f6576c10` into release `5156a6c2`. Preserved the original workspace. Regenerated acquisition data from the combined sources and corrected prospecting blueprint routing to use the reviewed identity and reusable recipe. Comparison with main found zero lost reward IDs or reward/source pairs and zero material route differences; 145 new IDs were added and 100 Nightwave IDs changed display labels.
+
+Operational Supply previously rejected rank 1 with 1,000 standing and discarded it on restore. It now uses the exported event boundaries, accepts and restores that balance, and limits the UI to rank 3. The standing-model audit covers every registered rank. The official event thresholds are documented in [Hotfix 22.3.4](https://www.warframe.com/uk/patch-notes/pc/22-3-4) and the checked-in syndicate export.
+
+An explicit local zero previously appeared as a new AlecaFrame record, inflating the keep-local preview. Preview and reconciliation now share the same decisions for all modes and individual choices. The synthetic browser check retained zero after importing and reported two other changes. Optional progression is described in the confirmation.
+
+The in-app preview verified standing after reload and the synthetic encrypted import. Full release checks and GitHub validation are recorded below as they complete.
+
 ## PR #475 correctness review
 
 The published `f3c804af` reproduced three failures with synthetic tests. The follow-up rejects cross-account merges and internally conflicting identities, restores Drive backups through full replacement, and preserves legacy identity-less backups through explicit replacement. A pristine state may accept an identified merge. Existing populated identity-less state cannot be safely merged with an identified pack.
@@ -9,6 +19,16 @@ Rank-only changes now invalidate spendable standing and retain the previous bala
 Inventory quantities now retain per-item authority for profile, reviewed AlecaFrame and manual edits. Repeated profile imports update profile-owned rows including zero. Missing or invalid counts and legacy quantities are preserved. Rank distributions and provenance survive packs, migration and cloud serialization.
 
 The [acceptance matrix](docs/account-api-acceptance.md) and [browser record](docs/account-browser-acceptance.md) describe the review checks. The dedicated account CI workflow uses synthetic tests and excludes optimizer execution. Final local validation passed 124 focused tests across 19 files and 1,438 non-optimizer tests across 129 files. TypeScript and production build passed. The audits retained 368 dispositions and 2,423 eligible mappings, with 35 exceptions and 76 unknown rank gates. Repository lint remains at 809 errors and 14 warnings, with zero new diagnostics against the published commit. A synthetic legacy rank fixture was corrected to contain enough copies for its recorded ranks. GitHub checks are tracked on PR #475.
+
+### Final validation
+
+- 130/130 account tests across 20 files and 1,445/1,445 non-optimizer tests across 130 files passed. The initial run identified a stale registry-count assertion, updated for the new 23rd entry, with the full suite rerun afterward.
+- Clean forced TypeScript and production build passed. The local default 4 GB heap exhausted memory, so both CI workflows now allow 6 GB. A clean forced check passed at that limit.
+- Farming generation, generated-data verification, 99 farming-data tests, 14 focused farming tests, source validation, availability, obtainability, production and recommendation checks passed. Two generated audit totals were refreshed after regeneration.
+- Repository lint remained at 809 errors and 14 warnings, with zero additions or removals compared with the previously published commit. The existing lint debt is unchanged.
+- Account audit: 368 dispositions (114 integrated, 30 metadata, 119 excluded, 105 structural). Vendor audit: 2,423 automatic of 2,423 eligible, 2,188 unique canonical identities, 35 documented exceptions and 76 unknown rank gates. Unknown gates remain conservative.
+- Main has 46,596 acquisition routes and the candidate has 46,641. The 100 replaced Nightwave route IDs retain the same reward/source and material semantics. No reward/source pairs were lost.
+- In-app preview verified the event standing after reload and a synthetic keep-local import preserving a manual zero. No live account data was used. GitHub checks and mergeability are tracked on PR #475.
 
 ## Release candidate review
 

@@ -209,7 +209,8 @@ describe("account profile integration", () => {
     it("recognizes all registered tags and keeps seasonal identifiers distinct", () => {
         const rows = PROFILE_SYNDICATES.map(d => ({ Tag: d.tags[0], Title: 0, Standing: 0 }));
         expect(readProfileObservations({ Affiliations: rows }, undefined, "warframe-profile").affiliations?.every(a => a.kind === "syndicate")).toBe(true);
-        expect(PROFILE_SYNDICATES).toHaveLength(22);
+        expect(PROFILE_SYNDICATES).toHaveLength(23);
+        expect(PROFILE_SYNDICATES.some(d => d.id === SY.OPERATIONAL_SUPPLY)).toBe(true);
     });
     it("matches the active World State tag even when a historical season has a higher rank", () => {
         const rows = readProfileObservations(fixture, undefined, "warframe-profile").affiliations;

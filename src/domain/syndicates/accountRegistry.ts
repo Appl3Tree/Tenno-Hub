@@ -6,7 +6,7 @@ type ProfileSyndicateDefinition = {
     tags: string[];
     aliases: string[];
     dailyField?: string;
-    model: "standing" | "rankless" | "special";
+    model: "standing" | "event-standing" | "rankless" | "special";
     minRank: number;
     maxRank: number;
 };
@@ -37,6 +37,7 @@ export const PROFILE_SYNDICATES: ProfileSyndicateDefinition[] = [
     standing(SY.CLEAVING_GLAIVE, "HighMoonSyndicate", ["The Cleaving Glaive", "Cleaving Glaive"], "DailyAffiliationGlaive"),
     { id: SY.CEPHALON_SIMARIS, tags: ["LibrarySyndicate"], aliases: ["Cephalon Simaris"], dailyField: "DailyAffiliationLibrary", model: "rankless", minRank: 0, maxRank: 0 },
     standing(SY.CONCLAVE, "ConclaveSyndicate", ["Conclave"], "DailyAffiliationPvp"),
+    { id: SY.OPERATIONAL_SUPPLY, tags: ["EventSyndicate"], aliases: ["Operational Supply"], model: "event-standing", minRank: 0, maxRank: 3 },
     special(SY.KAHLS_GARRISON, "KahlSyndicate", ["Kahl's Garrison", "Kahls Garrison"]),
     special(SY.NIGHTCAP, "NightcapJournalSyndicate", ["Nightcap"]),
 ];

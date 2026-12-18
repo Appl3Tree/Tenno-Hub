@@ -1,5 +1,11 @@
 # Account integration acceptance matrix
 
+## Upstream reconciliation and review corrections
+
+Operational Supply uses event-specific exported boundaries, including rank 1 with 1,000 standing through migration and pack restoration. All registered standing models have boundary coverage. The AlecaFrame review treats explicit zero as an existing quantity and shares its application decisions with reconciliation. Tests cover keep-local, merge, overwrite, per-item choices and provenance.
+
+Combined-source acquisition regeneration retains all main reward/source pairs and material route semantics. The prospecting identity regression is covered by a route-generation test. See [work status](../ACCOUNT_API_INTEGRATION_WORK_STATUS.md) for current validation.
+
 ## PR #475 correctness review
 
 | Area | Published behavior | Corrected behavior | Evidence |
@@ -9,6 +15,10 @@
 | Inventory | Profile counts remained at their first imported value, including after explicit zero. | Profile-owned counts follow 0 → 1 → 3 → 0. Reviewed and manual counts, including zero, take precedence. Unknown legacy quantities remain untouched. | Synthetic profile, ownership, rank distribution and pack round-trip tests |
 
 The account CI workflow runs synthetic account, syndicate, storage, cloud and AlecaFrame reconciliation tests, disposition and vendor audits, and TypeScript. It omits optimizer tests. Local validation passed 124 focused tests and 1,438 non-optimizer tests, TypeScript, the production build and both coverage audits. Repository lint added zero diagnostics against the published commit. The rank-only legacy fixture was adjusted to reflect its actual number of copies.
+
+### Final upstream validation
+
+The clean forced TypeScript check and production build passed. All 130 account tests and 1,445 non-optimizer tests passed. Farming data and focused checks passed, and regenerated data matches the committed artifacts. Full lint has zero new diagnostics against the prior published commit. Acquisition comparison found zero lost reward/source pairs or changed material route semantics.
 
 ## Release preview follow-up
 

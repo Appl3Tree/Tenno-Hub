@@ -1,5 +1,9 @@
 # Account browser acceptance
 
+## Upstream reconciliation preview · 2026-12-18
+
+The isolated in-app preview retained Operational Supply rank 1 with 1,000 standing after reload. A synthetic encrypted AlecaFrame fixture was selected after setting Hallowed Eruption to an explicit local zero. Keep-local displayed the row as keeping its local value, reported two other planned changes and preserved the zero after confirmation. No personal data or public forwarding was used.
+
 ## Release preview verification
 
 The in-app browser successfully selected and imported a synthetic encrypted AlecaFrame fixture. The preview identified one Mote Amp Blueprint, two Hallowed Eruption copies at ranks 0 and 3, and two Arcane Guardian copies at ranks 2 and 4. After confirmation and reload, both Steel Meridian and New Loka showed quantity two for Hallowed Eruption. The blueprint appeared as a blueprint in Inventory, and the mod and Arcane workspaces showed their rank distributions.

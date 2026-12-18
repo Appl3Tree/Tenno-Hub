@@ -16,7 +16,7 @@ export function spendableStandingRange(id: string, rank: number): { min: number;
     if (!definition || !Number.isSafeInteger(rank) || rank < definition.minRank || rank > definition.maxRank) return undefined;
     if (id === SY.NIGHTCAP) return { min: 0, max: 16 };
     if (definition.model === "rankless") return { min: 0, max: 125_000 };
-    if (definition.model !== "standing") return undefined;
+    if (definition.model !== "standing" && definition.model !== "event-standing") return undefined;
     const titles = (evidence.boundaries as Record<string, { titles: Boundary[] }>)[id]?.titles;
     if (!titles) return undefined;
     if (rank === 0) {

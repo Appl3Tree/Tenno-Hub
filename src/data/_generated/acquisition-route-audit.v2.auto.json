@@ -132,7 +132,7 @@
     {
       "source": "wfcd",
       "dataset": "external/warframe-drop-data/raw/modLocations.json",
-      "sha256": "1831b80b568fdff37099d4694793f05b7fd088ed7156d6a0e644acf26efd3181",
+      "sha256": "6aef4eccd652048f4fc79887f0d6034c6bec7b026649164577eec0e3f210e5e0",
       "observedDate": "2026-12-12",
       "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
       "licenseDisposition": "permitted"
@@ -140,7 +140,7 @@
     {
       "source": "wfcd",
       "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
-      "sha256": "9120393289c541be6655925566417118362b94d60714995108625311e6738385",
+      "sha256": "1868c3d60209f3ce19cadcaa558460dd4929366fa87730a09e3ca065dfc6b7fd",
       "observedDate": "2026-12-12",
       "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
       "licenseDisposition": "permitted"
@@ -148,7 +148,7 @@
     {
       "source": "warframe-wiki",
       "dataset": "external/warframe-drop-data/raw/syndicates.json",
-      "sha256": "2e933bc95035fb25ef24ed33c99032089930c6428a2fdd760985f81d8753b9c2",
+      "sha256": "35906b43055f41947bfa4abec4917fe3c34fc9af60815183eab9e0cb0cbf7af5",
       "observedDate": "2026-12-12",
       "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
       "licenseDisposition": "permitted"
@@ -156,7 +156,7 @@
     {
       "source": "wfcd",
       "dataset": "external/warframe-items/raw/Mods.json",
-      "sha256": "e203cedf4838c349f97f45ef50e52d9513f2aa3c85fc9ddf0c618d5721689031",
+      "sha256": "09299b3246b17ddd780e182eabc1d1c37accbfeba7d288867691c6ce76f6943e",
       "observedDate": "2026-12-13",
       "sourceUrl": "https://github.com/WFCD/warframe-items",
       "licenseDisposition": "permitted"
@@ -164,7 +164,7 @@
     {
       "source": "wfcd",
       "dataset": "external/warframe-items/raw/Arcanes.json",
-      "sha256": "5356b0869e9aedb5a1fb9a78378d63918e38ec57521de531cdc5cb6d83a82ee3",
+      "sha256": "a53a090b53bf5dd296d72fafd4d2fa3ccda40bf8b8a8af175cd405ab609b3f3d",
       "observedDate": "2026-12-13",
       "sourceUrl": "https://github.com/WFCD/warframe-items",
       "licenseDisposition": "permitted"
@@ -172,7 +172,7 @@
     {
       "source": "wfcd",
       "dataset": "external/warframe-items/raw/All.json",
-      "sha256": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
+      "sha256": "0cd42f80ef9f151def9202fc1264f74ca5961296ac8eb2734dbda629f1b0fcb8",
       "observedDate": "2026-12-13",
       "sourceUrl": "https://github.com/WFCD/warframe-items",
       "licenseDisposition": "permitted"
@@ -402,35 +402,35 @@
     "displayableCoverageNote": "The first pass compared all reward IDs to the displayable catalog denominator without checking membership; a comparable subset count is not available."
   },
   "deltaFromBaseline": {
-    "resolvedSourceRows": 7680,
-    "unmatchedLabels": -7943,
+    "resolvedSourceRows": 7688,
+    "unmatchedLabels": -7945,
     "ambiguousLabels": 263,
-    "rawDropRouteCount": 11225,
-    "allRouteCount": 12230,
-    "routeRewardCatalogIds": 2587,
+    "rawDropRouteCount": 11252,
+    "allRouteCount": 12257,
+    "routeRewardCatalogIds": 2593,
     "displayableCoverage": null
   },
   "current": {
-    "rawSourceRows": 55840,
-    "resolvedSourceRows": 42345,
-    "unmatchedLabels": 4810,
+    "rawSourceRows": 55846,
+    "resolvedSourceRows": 42353,
+    "unmatchedLabels": 4808,
     "ambiguousLabels": 8685,
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 511,
-    "routeCount": 46614,
-    "routeRewardCatalogIds": 5179,
-    "routeRewardCatalogIdsOutsideDisplayable": 1570,
+    "routeCount": 46641,
+    "routeRewardCatalogIds": 5185,
+    "routeRewardCatalogIdsOutsideDisplayable": 1575,
     "displayableCatalogItems": 6863,
-    "catalogItemsWithRoutes": 3609,
-    "catalogItemsWithoutRoutes": 3254,
+    "catalogItemsWithRoutes": 3610,
+    "catalogItemsWithoutRoutes": 3253,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 23,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 3247
+      "unclassifiedGap": 3246
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -510,8 +510,8 @@
       },
       "LevelKeys": {
         "total": 513,
-        "withRoutes": 3,
-        "withoutRoutes": 510
+        "withRoutes": 4,
+        "withoutRoutes": 509
       },
       "mech": {
         "total": 2,
@@ -851,30 +851,30 @@
       "other": 319,
       "quest": 61,
       "relic": 20372,
-      "vendor": 2879
+      "vendor": 2906
     },
     "byChanceKnowledge": {
       "conditional": 4704,
-      "known": 34928,
-      "unknown": 6982
+      "known": 34947,
+      "unknown": 6990
     },
     "byCostKnowledge": {
-      "known": 2446,
+      "known": 2473,
       "none": 24417,
       "partially-known": 37,
       "unknown": 19714
     },
     "byPrerequisiteKnowledge": {
-      "known": 341,
+      "known": 360,
       "none": 4,
       "partially-known": 1083,
-      "unknown": 45186
+      "unknown": 45194
     },
     "byAvailability": {
-      "available": 4201,
+      "available": 4220,
       "retired": 23,
       "temporarily-unavailable": 1,
-      "unknown": 42389
+      "unknown": 42397
     },
     "maintainerOverrides": {
       "schemaVersion": 1,
@@ -1751,9 +1751,9 @@
         }
       },
       "external/warframe-drop-data/raw/syndicates.json": {
-        "rows": 2277,
-        "resolved": 2083,
-        "missing": 111,
+        "rows": 2283,
+        "resolved": 2091,
+        "missing": 109,
         "ambiguous": 83,
         "missingLabelCounts": {
           "Syndicate Relic Pack (3 X Random Void Relics)": 3,
@@ -1765,7 +1765,6 @@
           "Syndicate Relic Pack (3 x Random Void Relics)": 3,
           "Hexis Armor Set": 1,
           "Seeker of Truth": 1,
-          "Resonating Quake (Banshee)": 2,
           "Repelling Bastille (Vauban)": 2,
           "Suda Armor Set": 1,
           "Thirst for Knowledge": 1,

@@ -3,13 +3,13 @@
   "methodology": "Displayable catalog IDs; direct means a normalized noncrafting route, including paid and unknown availability routes. Exalted weapons are inherent to their Warframe. Craftable only is indirect. Legacy hints are unverified and are not equivalent to direct routes. Categories may overlap; source counts are distinct items per kind.",
   "totals": {
     "displayable": 6863,
-    "legacyItemsWithHints": 4989,
-    "direct": 3585,
+    "legacyItemsWithHints": 4990,
+    "direct": 3586,
     "craftableOnly": 989,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1506
+    "unresolved": 1505
   },
   "byCategory": {
     "Arch-Gun": {
@@ -149,9 +149,9 @@
     },
     "LevelKeys": {
       "total": 513,
-      "direct": 3,
+      "direct": 4,
       "craftableOnly": 0,
-      "unresolved": 87,
+      "unresolved": 86,
       "internal": 412,
       "inherent": 0,
       "unavailable": 11
@@ -754,12 +754,12 @@
     "other": 172,
     "quest": 61,
     "relic": 607,
-    "vendor": 1135
+    "vendor": 1136
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
     "legacy-source-without-exact-route": 665,
-    "no-source-evidence": 793,
+    "no-source-evidence": 792,
     "unclassified-blueprint": 47
   },
   "gaps": [
@@ -23344,18 +23344,6 @@
     {
       "id": "items:/Lotus/Types/Keys/StalkerHideoutKey",
       "name": "Stalker Hideout",
-      "categories": [
-        "LevelKeys"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Keys/SyndicateCacheHuntBaseKeyItem",
-      "name": "Abyssal Beacon",
       "categories": [
         "LevelKeys"
       ],

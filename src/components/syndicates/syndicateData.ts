@@ -321,7 +321,8 @@ export const CANONICAL_SYNDICATES: CanonicalSyndicate[] = [
         detail: "Limited-time event syndicate run by Operational Supply. Standing is earned during active operations only.",
         iconFile: "120px-OperationSyndicateSigil.png",
         bg: "#6A5574",
-        fg: "#ffffff"
+        fg: "#ffffff",
+        maxRank: 3
     },
     {
         id: SY.NIGHTWAVE,

@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 18199,
-  "routeCount": 46614,
+  "routesWithInheritedGates": 18226,
+  "routeCount": 46641,
   "byAvailability": {
     "currently-inaccessible": 1,
     "event-limited": 1787,
-    "permanent": 11958,
+    "permanent": 11977,
     "retired": 23,
     "rotational": 398,
-    "unknown": 13995,
+    "unknown": 14003,
     "vaulted": 18452
   },
   "byPrerequisites": {
-    "known": 345,
-    "partially-known": 18451,
+    "known": 364,
+    "partially-known": 18459,
     "unknown": 27818
   },
   "bySourceKind": {
@@ -65,9 +65,9 @@
       "vaulted": 18452
     },
     "vendor": {
-      "permanent": 33,
+      "permanent": 52,
       "rotational": 45,
-      "unknown": 2801
+      "unknown": 2809
     }
   },
   "unknownSources": [
@@ -109,19 +109,19 @@
     },
     {
       "sourceId": "data:vendor/syndicate/steel-meridian",
+      "routes": 140
+    },
+    {
+      "sourceId": "data:vendor/syndicate/red-veil",
       "routes": 137
+    },
+    {
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "routes": 134
     },
     {
       "sourceId": "data:vendor/syndicate/new-loka",
       "routes": 134
-    },
-    {
-      "sourceId": "data:vendor/syndicate/red-veil",
-      "routes": 134
-    },
-    {
-      "sourceId": "data:vendor/syndicate/cephalon-suda",
-      "routes": 133
     },
     {
       "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
@@ -129,7 +129,7 @@
     },
     {
       "sourceId": "data:vendor/syndicate/the-perrin-sequence",
-      "routes": 124
+      "routes": 125
     },
     {
       "sourceId": "data:bounty/deimos/level-25-30-cambion-drift-bounty",

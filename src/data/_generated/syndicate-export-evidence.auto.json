@@ -196,6 +196,27 @@
         }
       ]
     },
+    "syndicate_operational_supply": {
+      "bin": "STANDING_LIMIT_BIN_NONE",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 3,
+          "minStanding": 6000,
+          "maxStanding": 500000
+        },
+        {
+          "level": 2,
+          "minStanding": 3000,
+          "maxStanding": 6000
+        },
+        {
+          "level": 1,
+          "minStanding": 1000,
+          "maxStanding": 3000
+        }
+      ]
+    },
     "syndicate_hex_1999": {
       "bin": "STANDING_LIMIT_BIN_HEX",
       "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
@@ -1405,6 +1426,41 @@
       "rank": 5,
       "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Entrati/PhotoboothTileOctopedeArena",
       "tag": "EntratiLabSyndicate"
+    },
+    "syndicate_operational_supply::main::Ghoulsaw Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/GrnGhoulSawBlueprint",
+      "tag": "EventSyndicate"
+    },
+    "syndicate_operational_supply::main::Ghoulsaw Blade Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawBladeBlueprint",
+      "tag": "EventSyndicate"
+    },
+    "syndicate_operational_supply::main::Ghoulsaw Chassis Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint",
+      "tag": "EventSyndicate"
+    },
+    "syndicate_operational_supply::main::Ghoulsaw Engine Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawEngineBlueprint",
+      "tag": "EventSyndicate"
+    },
+    "syndicate_operational_supply::main::Ghoulsaw Grip Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawHandleBlueprint",
+      "tag": "EventSyndicate"
+    },
+    "syndicate_operational_supply::main::Butcher's Revelry": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/SawBladeCmbOneMeleeTree",
+      "tag": "EventSyndicate"
+    },
+    "syndicate_operational_supply::main::Omni Forma": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/FormaAura",
+      "tag": "EventSyndicate"
     },
     "syndicate_hex_1999::aoi::Crash Course": {
       "rank": 5,
