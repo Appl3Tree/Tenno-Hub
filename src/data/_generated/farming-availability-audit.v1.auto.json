@@ -8,8 +8,8 @@
     "event-limited": 1600,
     "permanent": 36196,
     "retired": 30,
-    "rotational": 377,
-    "unknown": 13765
+    "rotational": 388,
+    "unknown": 13754
   },
   "byPrerequisites": {
     "known": 5995,
@@ -52,8 +52,8 @@
     "mission": {
       "event-limited": 1450,
       "permanent": 8492,
-      "rotational": 4,
-      "unknown": 3377
+      "rotational": 15,
+      "unknown": 3366
     },
     "nightwave": {
       "permanent": 6,

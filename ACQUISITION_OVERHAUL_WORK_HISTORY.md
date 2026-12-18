@@ -268,3 +268,7 @@ The six published Kullervo’s Bane rows form two independent difficulty distrib
 ## Meso D1 Forma slots
 
 The official table repeats the 2X label for the common and uncommon Forma Blueprint slots. Update 36.1 confirms that uncommon rewards increased from one blueprint to two. The existing source-specific reconciliation now owns all eight slots, and the generic importer no longer reports four conflicting rows. [Official Update 36.1](https://www.warframe.com/en/patch-notes/pc/36-1-0).
+
+## Sortie daily reward table
+
+Reconciled 12 mapped item rewards and the separate 4,000 Endo payout against all 17 published rows. Seven prior reviews have traceable migrations. The official Update 35 notes establish The War Within and Mastery Rank 5 requirements. No Oro node requirement is established. Three booster labels and Legendary Core remain blocked for exact identity research. See the Sortie review and source-gap ledgers.

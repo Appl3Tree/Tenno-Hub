@@ -1,3 +1,4 @@
+import { SORTIE_EVIDENCE } from "./sortieRewards";
 import { buildOrphixCurrencyRewards } from "./orphixVenom";
 import { applyHallowedFlameCurrencyAccess } from "./hallowedFlameAccess";
 import { createHash } from "node:crypto";
@@ -141,18 +142,23 @@ export function buildOfficialCurrencyRewards(rows: OfficialRow[], sources: Reado
             entries.delete(key); conflicts.add(key); continue;
         }
         if (previous) { previous.indexes.push(index); continue; }
+        const sortie = row.sourceId === "data:sortie" && row.section === "Sorties" && row.label === "4000 Endo";
+        if (sortie && (row.chance !== .12 || parsed.unitsPerBundle !== 4000)) throw new Error("Sortie Endo table changed.");
         const voidSurplus = row.sourceId === "data:additionalitembyavatar/void-surplus" && row.label === "15000 Endo";
         if (voidSurplus && (row.chance !== .02 || row.trigger !== 1 || row.section !== "Additional Item Drops by Source"))
             throw new Error("Void Surplus Endo table changed.");
         const reward = CurrencyRewardSchema.parse({
             id: "currency-reward:" + createHash("sha256").update(key).digest("hex").slice(0, 24),
             ...parsed, ...(matchingSlot ? { matchingSlot } : {}), ...(slots ? { publishedSlotChances: slots.chances } : {}), sourceId: row.sourceId, sourceKind: kind, context, sourceLabel: row.label, chance,
+            ...(sortie ? { availability: "rotational", context: { ...context, locationLabel: "Sortie", availabilityWindow: "Daily reward",
+                variant: "Complete all three missions. Requires The War Within, Mastery Rank 5 and an eligible Warframe." } } : {}),
             ...(voidSurplus ? { sourceId: VOID_SURPLUS_SOURCE, sourceKind: "vendor", context: {
                 vendorId: VOID_SURPLUS_SOURCE, locationLabel: "Baro Ki’Teer, Relay", availabilityWindow: "Once per Baro visit" },
                 availability: "rotational", costs: [{ currencyId: "currency:credits", amount: 50000 }],
-                chance: { kind: "known", value: .02, semantics: "table-slot" } } : { availability: "unknown" }),
+                chance: { kind: "known", value: .02, semantics: "table-slot" } } : { availability: sortie ? "rotational" : "unknown" }),
             evidence: [{ source: "official", dataset: "Digital Extremes published drop tables", field: row.section,
                 sourceUrl: "https://www.warframe.com/droptables", confidence: "verified" },
+                ...(sortie ? SORTIE_EVIDENCE : []),
                 ...(voidSurplus ? [{ source: "official" as const, dataset: "Warframe Update 39: Void Surplus",
                     field: "Price, visit limit and reward table", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/39-0-0",
                     confidence: "verified" as const }] : []),

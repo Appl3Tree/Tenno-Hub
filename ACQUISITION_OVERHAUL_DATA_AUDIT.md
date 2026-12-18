@@ -15,9 +15,9 @@ The baseline is `54eea79a168747c2e6124b9d162d778914f87c82`. The audit unions can
 | Neither recorded | 18,087 | 14,106 |
 | Unknown chance routes | 6,940 | 3,865 |
 | Conditional chance routes | 4,704 | 8,807 |
-| Unknown availability routes | 42,346 | 22,745 |
+| Unknown availability routes | 42,346 | 22,734 |
 | Unknown prerequisite routes | 45,155 | 22,381 |
-| Unrecorded quantity routes | 40,554 | 13,613 |
+| Unrecorded quantity routes | 40,554 | 13,603 |
 
 Qualitative dependency closure finds 594 permanent and 361 conditional paths at baseline, and 1,845 permanent and 491 conditional paths in the candidate. It follows recipe and relic dependencies and excludes unclassified or unavailable routes. It ignores quantities, balances, progression and live windows. These paths do not establish completeness.
 
@@ -259,3 +259,7 @@ The published source omits difficulty headings. Update 33.5 establishes the Norm
 ## Meso D1 slot diagnostics
 
 The common and uncommon Forma Blueprint slots retain their distinct quantities and chances at all four refinements. The official Update 36.1 change supplies quantity evidence. Eight scoped reviews record the slots, and four false conflict diagnostics are removed.
+
+## Sortie reward table
+
+All 17 published rows reconcile to 12 exact item identities, one 4,000 Endo payout and four unresolved identities. The daily completion table totals 100%. The item routes record quantities, eligibility and daily access; the Endo payout is stored separately. Three booster labels and Legendary Core remain blocked until exact importable identities can be established. Seven prior reviews retain their original fingerprints in the migration ledger. [Published drop tables](https://www.warframe.com/droptables) and [Update 35 access changes](https://www.warframe.com/en/patch-notes/pc/35-0-0).

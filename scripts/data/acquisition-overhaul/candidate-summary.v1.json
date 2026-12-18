@@ -3,8 +3,8 @@
   "canonicalNamespaceAliases": 2073,
   "structuralPaths": {
     "permanent": 1845,
-    "conditional": 491,
-    "unproven": 22214
+    "conditional": 492,
+    "unproven": 22213
   },
   "plannerObtainability": {
     "total": 5997,
@@ -14,8 +14,8 @@
       "alternative": 1558,
       "craftable": 645,
       "currently-inaccessible": 4,
-      "direct": 961,
-      "event-or-rotation": 202,
+      "direct": 960,
+      "event-or-rotation": 203,
       "inherent": 37,
       "internal": 723,
       "missing-blueprint": 94,
@@ -26,7 +26,7 @@
       "vaulted-relic-required": 567
     }
   },
-  "routeSnapshotSha256": "26361dba5b97839426483b43dd6ed33834c4ed5cba2daf9a868a5633b5e93b9c",
+  "routeSnapshotSha256": "01eee4411a181244e3ff8aee58c19ed729002e47745acc2f7826359e8578c652",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
@@ -58,8 +58,8 @@
       "conditional": 8807
     },
     "availability": {
-      "available": 29193,
-      "unknown": 22745,
+      "available": 29204,
+      "unknown": 22734,
       "retired": 30,
       "temporarily-unavailable": 67
     },
@@ -70,14 +70,14 @@
       "partially-known": 38
     },
     "prerequisites": {
-      "partially-known": 23652,
-      "unknown": 22381,
+      "partially-known": 23663,
+      "unknown": 22370,
       "known": 5981,
       "none": 21
     },
     "quantity": {
-      "unrecorded": 13613,
-      "recorded": 38422
+      "unrecorded": 13603,
+      "recorded": 38432
     },
     "categories": {
       "Skins": 6879,
@@ -1029,14 +1029,15 @@
     "regionalEnemySourcesWithRoutes": 140,
     "regionalEnemySourceCount": 710,
     "sourceWorkStatuses": {
-      "blocked": 18,
-      "pending": 631,
+      "blocked": 22,
+      "pending": 627,
       "in progress": 237,
       "verified": 12
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10430,
+    "fieldReviews": 10442,
+    "sortieRewardReviews": 12,
     "factionAugmentReviews": 390,
     "syndicatePackAyaReviews": 6,
     "factionSpecterReviews": 12,
@@ -1049,10 +1050,10 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4129,
-    "reviewedRoutes": 13326,
+    "reviewedRoutes": 13331,
     "itemStatuses": {
-      "pending": 19165,
-      "in progress": 4459,
+      "pending": 19164,
+      "in progress": 4460,
       "verified": 923,
       "blocked": 3
     },

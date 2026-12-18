@@ -844,14 +844,14 @@
     "byPrerequisiteKnowledge": {
       "known": 5981,
       "none": 21,
-      "partially-known": 23652,
-      "unknown": 22381
+      "partially-known": 23663,
+      "unknown": 22370
     },
     "byAvailability": {
-      "available": 29193,
+      "available": 29204,
       "retired": 30,
       "temporarily-unavailable": 67,
-      "unknown": 22745
+      "unknown": 22734
     },
     "maintainerOverrides": {
       "schemaVersion": 1,

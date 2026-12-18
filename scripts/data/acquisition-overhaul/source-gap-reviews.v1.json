@@ -562,6 +562,74 @@
         }
       ],
       "nextAction": "Identify an importable catalog identity for Forma Bundle with the published duration or bundle contents. Do not substitute a generic booster or a single Forma."
+    },
+    {
+      "key": "official-drop-table:f42aadd8de7108876043ab2505e43d298a41e66e7cada4fa88c3c9b329b9f7bc:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Published reward lacks an exact importable catalog identity",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Sortie daily reward: Affinity Booster at 3.27%"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Sortie access requirements"
+        }
+      ],
+      "nextAction": "Find an authoritative exact catalog identity for Affinity Booster before creating an item route. Do not substitute a generic booster or another core."
+    },
+    {
+      "key": "official-drop-table:6073e93f8998a2cf432325e5e8084d92fc5a7f25ddee2909482f73698a1d82cd:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Published reward lacks an exact importable catalog identity",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Sortie daily reward: Legendary Core at 0.19%"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Sortie access requirements"
+        }
+      ],
+      "nextAction": "Find an authoritative exact catalog identity for Legendary Core before creating an item route. Do not substitute a generic booster or another core."
+    },
+    {
+      "key": "official-drop-table:219cf17944279a2eb2ce7396058d311d9a96bdb8d090b912a0bf5c7d76d86c8e:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Published reward lacks an exact importable catalog identity",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Sortie daily reward: Mod Drop Chance Booster at 3.27%"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Sortie access requirements"
+        }
+      ],
+      "nextAction": "Find an authoritative exact catalog identity for Mod Drop Chance Booster before creating an item route. Do not substitute a generic booster or another core."
+    },
+    {
+      "key": "official-drop-table:70cd915e263056a8c683793afafffef25dc1f454b79d2c8dc33600a0ae85a8e7:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Published reward lacks an exact importable catalog identity",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Sortie daily reward: Resource Drop Chance Booster at 3.27%"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Sortie access requirements"
+        }
+      ],
+      "nextAction": "Find an authoritative exact catalog identity for Resource Drop Chance Booster before creating an item route. Do not substitute a generic booster or another core."
     }
   ]
 }

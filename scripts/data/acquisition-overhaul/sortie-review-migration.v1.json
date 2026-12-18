@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 1,
+  "reason": "Published Sortie table and access conditions replace incomplete reward fields.",
+  "migrations": [
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare|data:sortie",
+      "from": "7ebbe0cc9c26ac6592f1ac256c0af5c6eadc1f6cf7410aaa06f17038d1b2aebe",
+      "to": "d7bb32dd978c1654274366dcaceb7adb3b2e04a28e73639fe708d2bd52083872",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare|data:sortie",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+        "sourceId": "data:sortie",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Zaw Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "7ebbe0cc9c26ac6592f1ac256c0af5c6eadc1f6cf7410aaa06f17038d1b2aebe"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:561ad1ea54d70e9a4301830a",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+          "rewardAlias": {
+            "value": "Zaw Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:sortie",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "sortieRewards",
+            "locationLabel": "Sortie Rewards"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.01,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Sorties",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare|data:sortie",
+      "from": "be7dd305fc0d49c62ff2d8f3538b3934f9d749af2d3f5406c48b1d7b4a706bfc",
+      "to": "e54846f4f8af0befdd7e1dca58bec42e1a75a5dcf4e9ee25907d241aaf1dff35",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare|data:sortie",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare",
+        "sourceId": "data:sortie",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Kitgun Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "be7dd305fc0d49c62ff2d8f3538b3934f9d749af2d3f5406c48b1d7b4a706bfc"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:0dfb0534556327351412ca85",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare",
+          "rewardAlias": {
+            "value": "Kitgun Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:sortie",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "sortieRewards",
+            "locationLabel": "Sortie Rewards"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.01,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Sorties",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare|data:sortie",
+      "from": "bdf01d282cd8a7ae51dd437b410ab7d3eb98698db4483447ec80cb3842fa6f17",
+      "to": "416e80556bfdab250e2a0c5f69e35a84404b92f06b3454f08b57d38660f03c93",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare|data:sortie",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+        "sourceId": "data:sortie",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Pistol Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "bdf01d282cd8a7ae51dd437b410ab7d3eb98698db4483447ec80cb3842fa6f17"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:663c0be8d9200753f52ff5fe",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+          "rewardAlias": {
+            "value": "Pistol Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:sortie",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "sortieRewards",
+            "locationLabel": "Sortie Rewards"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.07,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Sorties",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare|data:sortie",
+      "from": "b4de536ac79abddeff84d3c30a5d22c0c271fd66398393bf6b3d8de469aa00ea",
+      "to": "ce998cb7be22b24913fdd345667b305031d4f6deb1e846711c7d7ade6035b527",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare|data:sortie",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+        "sourceId": "data:sortie",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Rifle Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "b4de536ac79abddeff84d3c30a5d22c0c271fd66398393bf6b3d8de469aa00ea"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:1473ec6bb90dc387450f95dc",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+          "rewardAlias": {
+            "value": "Rifle Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:sortie",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "sortieRewards",
+            "locationLabel": "Sortie Rewards"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.07,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Sorties",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare|data:sortie",
+      "from": "72d1d1ab1c437e088a07d043ffd4dcc935a77b4bb3cfdfebdaca21e7ff29f010",
+      "to": "9807f7bbcef6d710b481ccb700abc61f498b68b23d69666319d4cce1f0100abd",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare|data:sortie",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+        "sourceId": "data:sortie",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Shotgun Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "72d1d1ab1c437e088a07d043ffd4dcc935a77b4bb3cfdfebdaca21e7ff29f010"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:e0bb3fe79d2662be314edbd7",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+          "rewardAlias": {
+            "value": "Shotgun Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:sortie",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "sortieRewards",
+            "locationLabel": "Sortie Rewards"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.022000000000000002,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Sorties",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare|data:sortie",
+      "from": "e11d5e997b561489a5258f95174b1621f9963773be1e48c3e42ad55c7d2a5725",
+      "to": "d116eb25cdd81d8103e9750313b1c0d8fd5adebe102a0bf043715a88d207527b",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare|data:sortie",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+        "sourceId": "data:sortie",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Melee Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "e11d5e997b561489a5258f95174b1621f9963773be1e48c3e42ad55c7d2a5725"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:38e3e2bfb5224f2906bffa6f",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+          "rewardAlias": {
+            "value": "Melee Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:sortie",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "sortieRewards",
+            "locationLabel": "Sortie Rewards"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.098,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Sorties",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Forma|data:sortie",
+      "from": "bb7714f5176f47c73c3200ce5ae7f17935605916adf2d6363ee1219a9362693c",
+      "to": "45e844ecd22ee712f364d41a30445a49d78c8aceb3532daeedeb72db997d0f34",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Forma|data:sortie",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Forma",
+        "sourceId": "data:sortie",
+        "scope": "forma-activity",
+        "status": "in progress",
+        "disposition": "Source quantity, access and reward reconciled",
+        "fields": {
+          "quantity": "1",
+          "chance": "{\"kind\":\"known\",\"value\":0.025,\"semantics\":\"table-slot\"}",
+          "cost": "[]",
+          "access": "[{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"},{\"kind\":\"mastery\",\"id\":\"mastery_rank_5\"},{\"kind\":\"node\",\"id\":\"node:mr/earth/oro\"}]",
+          "availability": "Daily reward"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "drop chance",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Sorties reward chance",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Sortie",
+            "scope": "Daily completion and access requirements",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Review remaining acquisition alternatives and any untracked access requirements before certification.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "bb7714f5176f47c73c3200ce5ae7f17935605916adf2d6363ee1219a9362693c"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:5575e9f68b9a914d2e546452",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Forma",
+          "rewardAlias": {
+            "value": "Forma",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/sortieRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/Forma",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:sortie",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "sortieRewards",
+            "locationLabel": "Sortie",
+            "availabilityWindow": "Daily reward",
+            "variant": "Rank 30 Warframe or eligible polarized frame at MR 30"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.025,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            },
+            {
+              "kind": "mastery",
+              "id": "mastery_rank_5"
+            },
+            {
+              "kind": "node",
+              "id": "node:mr/earth/oro"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/sortieRewards.json",
+              "recordKey": "90c715a5c05bdf95ec724542dd710fc3",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/sortieRewards.json",
+              "recordKey": "90c715a5c05bdf95ec724542dd710fc3",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/Forma",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Sorties",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Official Forma activity rewards",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "field": "Sorties reward chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Sortie",
+              "sourceUrl": "https://wiki.warframe.com/w/Sortie",
+              "field": "Daily completion and access requirements",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

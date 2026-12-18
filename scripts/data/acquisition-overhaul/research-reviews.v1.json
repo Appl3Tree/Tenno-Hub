@@ -33939,7 +33939,7 @@
       ],
       "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "7ebbe0cc9c26ac6592f1ac256c0af5c6eadc1f6cf7410aaa06f17038d1b2aebe"
+      "fingerprint": "d7bb32dd978c1654274366dcaceb7adb3b2e04a28e73639fe708d2bd52083872"
     },
     {
       "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare|data:transient/the-descendia-uncommon-rewards-steel-path",
@@ -34109,7 +34109,7 @@
       ],
       "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "be7dd305fc0d49c62ff2d8f3538b3934f9d749af2d3f5406c48b1d7b4a706bfc"
+      "fingerprint": "e54846f4f8af0befdd7e1dca58bec42e1a75a5dcf4e9ee25907d241aaf1dff35"
     },
     {
       "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare|data:transient/the-descendia-uncommon-rewards-steel-path",
@@ -34279,7 +34279,7 @@
       ],
       "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "bdf01d282cd8a7ae51dd437b410ab7d3eb98698db4483447ec80cb3842fa6f17"
+      "fingerprint": "416e80556bfdab250e2a0c5f69e35a84404b92f06b3454f08b57d38660f03c93"
     },
     {
       "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare|data:transient/the-descendia-uncommon-rewards-steel-path",
@@ -34519,7 +34519,7 @@
       ],
       "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b4de536ac79abddeff84d3c30a5d22c0c271fd66398393bf6b3d8de469aa00ea"
+      "fingerprint": "ce998cb7be22b24913fdd345667b305031d4f6deb1e846711c7d7ade6035b527"
     },
     {
       "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare|data:transient/the-descendia-uncommon-rewards-steel-path",
@@ -34759,7 +34759,7 @@
       ],
       "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "72d1d1ab1c437e088a07d043ffd4dcc935a77b4bb3cfdfebdaca21e7ff29f010"
+      "fingerprint": "9807f7bbcef6d710b481ccb700abc61f498b68b23d69666319d4cce1f0100abd"
     },
     {
       "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare|data:transient/the-descendia-uncommon-rewards-steel-path",
@@ -34999,7 +34999,7 @@
       ],
       "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "e11d5e997b561489a5258f95174b1621f9963773be1e48c3e42ad55c7d2a5725"
+      "fingerprint": "d116eb25cdd81d8103e9750313b1c0d8fd5adebe102a0bf043715a88d207527b"
     },
     {
       "key": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare|data:transient/the-descendia-uncommon-rewards-steel-path",
@@ -37278,7 +37278,7 @@
       ],
       "nextAction": "Review remaining acquisition alternatives and any untracked access requirements before certification.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "bb7714f5176f47c73c3200ce5ae7f17935605916adf2d6363ee1219a9362693c"
+      "fingerprint": "45e844ecd22ee712f364d41a30445a49d78c8aceb3532daeedeb72db997d0f34"
     },
     {
       "key": "items:/Lotus/Types/Items/MiscItems/Forma|data:transient/the-icebind-frozen-chests",

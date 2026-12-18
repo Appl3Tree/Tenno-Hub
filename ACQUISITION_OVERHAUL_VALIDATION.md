@@ -303,3 +303,7 @@ Four focused tests across two files passed. Candidate and both baseline audits, 
 ## Meso D1 checkpoint
 
 Six focused tests across three files passed. Candidate and both baseline audits, production build, source and prerequisite checks, farming audits, snapshot and recommendation/production validators and scoped ESLint passed. The first audit caught evidence serialization order, which was corrected and rechecked. Repeat generation reproduced compressed SHA256 `b87f270d67483a7685c46d8573eee7825f3ffa592542ae9da7936513ad8304e8`. Full regression and independent/browser reviews remain open.
+
+## Sortie checkpoint
+
+Three Sortie tests and nine availability/recommendation tests passed. The production build, candidate and both baseline audits, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, and scoped ESLint passed. An initial test caught the Endo availability being overwritten; the generator was corrected. A second audit caught an initialization-order error, which was corrected. Full regression and independent/browser acceptance remain open.

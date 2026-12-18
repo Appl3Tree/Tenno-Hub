@@ -1,4 +1,5 @@
 import { normalizeKullervoRows, reconcileKullervoBane, buildKullervoBaneReviews } from "../lib/kullervoBane";
+import { reconcileSortie, buildSortieReviews } from "../lib/sortieRewards";
 import { normalizeIcebindRows, reconcileIcebind, buildIcebindReviews } from "../lib/icebindRewards";
 import { normalizeOrphixRows, reconcileOrphix, buildOrphixReviews } from "../lib/orphixVenom";
 import { reconcileGhoulWeaponDrops, buildGhoulWeaponReviews } from "../lib/ghoulWeaponDrops";
@@ -968,7 +969,9 @@ async function main(): Promise<void> {
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
     const icebind = reconcileIcebind(applyHallowedFlameAccess(arcaneProjections.routes), officialRows, effectiveCatalog.recordsById);
     const kullervo = reconcileKullervoBane(icebind.routes, officialRows);
-    const publishableRoutes = kullervo.routes;
+    const publishableRoutes = reconcileSortie(kullervo.routes, officialRows);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/sortie-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildSortieReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/meso-d1-forma-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildMesoD1FormaReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/kullervo-bane-reviews.v1.auto.json.gz"),

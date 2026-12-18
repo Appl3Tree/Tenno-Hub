@@ -1,4 +1,5 @@
 import { currencyRewardBucket, currencyRewardBucketPath } from "../src/domain/items/currencyRewardData";
+import { auditSortie, buildSortieReviews } from "./lib/sortieRewards";
 import { auditKullervoBane, buildKullervoBaneReviews } from "./lib/kullervoBane";
 import { auditIcebind, buildIcebindReviews } from "./lib/icebindRewards";
 import { auditOrphix, buildOrphixCurrencyRewards, buildOrphixReviews, ORPHIX_VENOM, type OrphixProjection } from "./lib/orphixVenom";
@@ -377,6 +378,9 @@ if (candidate) {
     auditKullervoBane(routes, official.rows);
     const kullervoLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/kullervo-bane-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(kullervoLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildKullervoBaneReviews(routes) })) throw new Error("Stale Kullervo's Bane reviews.");
+    auditSortie(routes, official.rows);
+    const sortieLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/sortie-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(sortieLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildSortieReviews(routes) })) throw new Error("Stale Sortie reviews.");
     const icebindCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/icebind-crosswalk.v1.auto.json.gz")).toString("utf8"));
     if (icebindCrosswalk.schemaVersion !== 1) throw new Error("Invalid Icebind crosswalk version.");
     auditIcebind(routes, official.rows, icebindCrosswalk.removed);
@@ -721,14 +725,14 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
-const factionByItem = new Map<string, typeof factionReviews>();
-const factionByRoute = new Map<string, string>();
-for (const review of factionReviews) {
-    const group = factionByItem.get(review.itemId) ?? [];
+const scopedReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedByItem = new Map<string, typeof scopedReviews>();
+const scopedByRoute = new Map<string, string>();
+for (const review of scopedReviews) {
+    const group = scopedByItem.get(review.itemId) ?? [];
     group.push(review);
-    factionByItem.set(review.itemId, group);
-    for (const id of review.routeIds) factionByRoute.set(id, review.key);
+    scopedByItem.set(review.itemId, group);
+    for (const id of review.routeIds) scopedByRoute.set(id, review.key);
 }
 const modQuantityByItem = new Map<string, typeof modQuantityReviews>();
 const modQuantityByRoute = new Map<string, string>();
@@ -799,6 +803,20 @@ for (const review of reviews.reviews) {
     const facts = review.scope === "recipe" ? recipesById.get(review.sourceId) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);
+    }
+}
+if (candidate) {
+    const sortieMigration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/sortie-review-migration.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{ key: string; from: string; to: string;
+            priorReview: { key: string; fingerprint: string; scope: string }; priorRoutes: typeof routes }> };
+    if (sortieMigration.schemaVersion !== 1 || sortieMigration.migrations.length !== 7
+        || new Set(sortieMigration.migrations.map(m => m.key)).size !== 7) throw new Error("Invalid Sortie review migration.");
+    for (const entry of sortieMigration.migrations) {
+        const review = reviews.reviews.find((r: {key: string}) => r.key === entry.key);
+        if (entry.priorReview.key !== entry.key || entry.priorReview.fingerprint !== entry.from
+            || researchFingerprint(entry.priorRoutes) !== entry.from || entry.from === entry.to
+            || researchFingerprint(routeFacts.get(entry.key)) !== entry.to || review?.fingerprint !== entry.to
+            || review.scope !== entry.priorReview.scope) throw new Error("Stale Sortie review migration: " + entry.key);
     }
 }
 if (candidate) {
@@ -1163,7 +1181,7 @@ for (const row of routeRows) {
         row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress";
         row.reviewKeys.push(refinementReview);
     }
-    const factionReview = factionByRoute.get(row.id);
+    const factionReview = scopedByRoute.get(row.id);
     if (factionReview) {
         row.status = certifiedItems.has(row.itemId) ? "verified" : "in progress";
         row.reviewKeys.push(factionReview);
@@ -1192,7 +1210,7 @@ for (const item of items) {
         r.status === "blocked" && r.scope === "rare-resource-market-excluded")) {
         item.status = "blocked";
         item.disposition = "acquisition evidence blocked";
-    } else if (rows.length || modQuantityByItem.has(item.id) || refinementByItem.has(item.id) || itemQuantityByItem.has(item.id) || factionByItem.has(item.id)) {
+    } else if (rows.length || modQuantityByItem.has(item.id) || refinementByItem.has(item.id) || itemQuantityByItem.has(item.id) || scopedByItem.has(item.id)) {
         item.status = "in progress";
         item.disposition = "field review in progress";
     }
@@ -1202,7 +1220,7 @@ const queue = candidate ? items.map(item => ({
     transitiveRecipeImpact: transitiveRecipeImpact(item.id), status: item.status,
     fieldReviewKeys: [...(reviewsByItem.get(item.id) ?? []).map((review: { key: string }) => review.key),
         ...(modQuantityByItem.get(item.id) ?? []).map(review => review.key),
-        ...(factionByItem.get(item.id) ?? []).map(review => review.key),
+        ...(scopedByItem.get(item.id) ?? []).map(review => review.key),
         ...(itemQuantityByItem.get(item.id) ?? []).map(review => review.key),
         ...(refinementByItem.has(item.id) ? [refinementByItem.get(item.id)!.key] : [])].sort(),
     nextAction: nonItemIds.has(item.id) ? "Recheck upstream category and graph roles" : certifiedItems.has(item.id) ? "Recheck when source evidence changes"
@@ -1211,7 +1229,7 @@ const queue = candidate ? items.map(item => ({
     || Number(b.displayable) - Number(a.displayable) || a.id.localeCompare(b.id, "en")) : [];
 if (candidate) {
     summary.research = { regionalEnemySourcesWithRoutes: regionalEnemyCoverage.filter(r => r.documentedRegions.length).length,
-        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length + refinementReviews.length + itemQuantityReviews.length + factionReviews.length, factionAugmentReviews: factionReviews.filter(r => r.scope === "faction-warframe-augment-offer").length, syndicatePackAyaReviews: factionReviews.filter(r => r.scope === "syndicate-pack-aya").length, factionSpecterReviews: factionReviews.filter(r => r.scope === "faction-specter").length, initialFactionSigilReviews: factionReviews.filter(r => r.scope === "initial-faction-sigil").length, factionCosmeticReviews: factionReviews.filter(r => r.scope === "faction-cosmetic-offer").length, factionSigilReviews: factionReviews.filter(r => r.scope === "faction-sigil-offer").length, factionRestoreReviews: factionReviews.filter(r => r.scope === "faction-restore-blueprint").length, factionWeaponAugmentReviews: factionReviews.filter(r => r.scope === "faction-weapon-augment-offer").length, officialItemQuantityReviews: itemQuantityReviews.filter(r => r.scope === "published-item-quantity").length, officialArcaneQuantityReviews: itemQuantityReviews.filter(r => r.scope === "published-arcane-quantity").length, relicRefinementReviews: refinementReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
+        regionalEnemySourceCount: regionalEnemyCoverage.length, sourceWorkStatuses: sourceQueue.reduce<Record<string, number>>((counts, row) => { counts[row.status] = (counts[row.status] ?? 0) + 1; return counts; }, {}), verifiedNonItemEntities: nonItemDispositions.length, verifiedAcquisitionItems: certifiedItems.size, fieldReviews: reviews.reviews.length + modQuantityReviews.length + refinementReviews.length + itemQuantityReviews.length + scopedReviews.length, sortieRewardReviews: scopedReviews.filter(r => r.scope === "sortie-reward").length, factionAugmentReviews: scopedReviews.filter(r => r.scope === "faction-warframe-augment-offer").length, syndicatePackAyaReviews: scopedReviews.filter(r => r.scope === "syndicate-pack-aya").length, factionSpecterReviews: scopedReviews.filter(r => r.scope === "faction-specter").length, initialFactionSigilReviews: scopedReviews.filter(r => r.scope === "initial-faction-sigil").length, factionCosmeticReviews: scopedReviews.filter(r => r.scope === "faction-cosmetic-offer").length, factionSigilReviews: scopedReviews.filter(r => r.scope === "faction-sigil-offer").length, factionRestoreReviews: scopedReviews.filter(r => r.scope === "faction-restore-blueprint").length, factionWeaponAugmentReviews: scopedReviews.filter(r => r.scope === "faction-weapon-augment-offer").length, officialItemQuantityReviews: itemQuantityReviews.filter(r => r.scope === "published-item-quantity").length, officialArcaneQuantityReviews: itemQuantityReviews.filter(r => r.scope === "published-arcane-quantity").length, relicRefinementReviews: refinementReviews.length, officialModQuantityReviews: modQuantityReviews.length, reviewedRoutes: routeRows.filter(row => row.reviewKeys.length).length,
         itemStatuses: items.reduce<Record<string, number>>((counts, item) => { counts[item.status] = (counts[item.status] ?? 0) + 1; return counts; }, {}), queuedItems: queue.length,
         firstItem: queue[0]?.id ?? null };
 }
