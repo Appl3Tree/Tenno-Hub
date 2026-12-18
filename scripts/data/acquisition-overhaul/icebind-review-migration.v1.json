@@ -1,0 +1,1072 @@
+{
+  "schemaVersion": 1,
+  "reason": "Reconcile independent chest rolls and access",
+  "migrations": [
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare|data:transient/the-icebind-crested-frozen-chests",
+      "from": "619243bc78d2d64d86e8303db12222931d543e0abc04c744b2f299643f614ff1",
+      "to": "91a04ae96e4414bdc5125ce43b6d153906e315e485c59c39036eddea05f7f108",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare|data:transient/the-icebind-crested-frozen-chests",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+        "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Pistol Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "619243bc78d2d64d86e8303db12222931d543e0abc04c744b2f299643f614ff1"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:9d1cfeb2327d306a564a498d",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+          "rewardAlias": {
+            "value": "Pistol Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/the-icebind-crested-frozen-chests",
+            "rotation": "A",
+            "locationLabel": "Transient Reward: The Icebind: Crested Frozen Chests",
+            "variant": "The Icebind: Crested Frozen Chests"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0875,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare|data:transient/the-icebind-frozen-chests",
+      "from": "8aca0a78276ed47cf6146e0abb089852d910fb6c12933cda6a68482bd1138dc5",
+      "to": "a83fc6bed503299b699d9db9728aba95edd0e7d7a364f68049c12b7c1acb0d94",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare|data:transient/the-icebind-frozen-chests",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+        "sourceId": "data:transient/the-icebind-frozen-chests",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Pistol Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "8aca0a78276ed47cf6146e0abb089852d910fb6c12933cda6a68482bd1138dc5"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:dce4710914e48287c1034543",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+          "rewardAlias": {
+            "value": "Pistol Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/the-icebind-frozen-chests",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/the-icebind-frozen-chests",
+            "rotation": "A",
+            "locationLabel": "Transient Reward: The Icebind: Frozen Chests",
+            "variant": "The Icebind: Frozen Chests"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.08439999999999999,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare|data:transient/the-icebind-crested-frozen-chests",
+      "from": "f7ec03e2e777d0e6f6e4ee57dbf5ed683f0d1698aefcfacdd6cf96e389ae47fc",
+      "to": "d2337ef50865d76dcf65986e90335a9d49ebab8676e754d6d079bd82d3503112",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare|data:transient/the-icebind-crested-frozen-chests",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+        "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Rifle Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "f7ec03e2e777d0e6f6e4ee57dbf5ed683f0d1698aefcfacdd6cf96e389ae47fc"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:b948ee94e2788f8bb1e54a3a",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+          "rewardAlias": {
+            "value": "Rifle Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/the-icebind-crested-frozen-chests",
+            "rotation": "A",
+            "locationLabel": "Transient Reward: The Icebind: Crested Frozen Chests",
+            "variant": "The Icebind: Crested Frozen Chests"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0875,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare|data:transient/the-icebind-frozen-chests",
+      "from": "58c7639d0d71e6e692b0b0519b35bd2339b2c7700691521d892e3499b6f267c1",
+      "to": "c26da0f5b42659c36ace926d2fd96451f90b5f8384db5c612b29a3ff4b00cfa9",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare|data:transient/the-icebind-frozen-chests",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+        "sourceId": "data:transient/the-icebind-frozen-chests",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Rifle Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "58c7639d0d71e6e692b0b0519b35bd2339b2c7700691521d892e3499b6f267c1"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:f892549c1dbd5f0862eb2b85",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+          "rewardAlias": {
+            "value": "Rifle Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/the-icebind-frozen-chests",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/the-icebind-frozen-chests",
+            "rotation": "A",
+            "locationLabel": "Transient Reward: The Icebind: Frozen Chests",
+            "variant": "The Icebind: Frozen Chests"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.08439999999999999,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare|data:transient/the-icebind-crested-frozen-chests",
+      "from": "236a004b9cca86dccc5b9c055a3900ae82a84b3a40e679c7e3fbc460215774ae",
+      "to": "6b01277aee4e25cdf0bb3a096916c62c70cbca7849e27a1d96d85a9bbe83e648",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare|data:transient/the-icebind-crested-frozen-chests",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+        "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Shotgun Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "236a004b9cca86dccc5b9c055a3900ae82a84b3a40e679c7e3fbc460215774ae"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:81ef0271d77042118842bd64",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+          "rewardAlias": {
+            "value": "Shotgun Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/the-icebind-crested-frozen-chests",
+            "rotation": "A",
+            "locationLabel": "Transient Reward: The Icebind: Crested Frozen Chests",
+            "variant": "The Icebind: Crested Frozen Chests"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0455,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare|data:transient/the-icebind-frozen-chests",
+      "from": "d0d582c4c176ff3205570a3731a80aed5902504d6f2dd81e71cf067016775ca6",
+      "to": "332ecf312d426777d64ca13c3658e73e18390f9cf17b16fede066c8793945269",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare|data:transient/the-icebind-frozen-chests",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+        "sourceId": "data:transient/the-icebind-frozen-chests",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Shotgun Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "d0d582c4c176ff3205570a3731a80aed5902504d6f2dd81e71cf067016775ca6"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:2d243e743d877d97d081a4c5",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+          "rewardAlias": {
+            "value": "Shotgun Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/the-icebind-frozen-chests",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/the-icebind-frozen-chests",
+            "rotation": "A",
+            "locationLabel": "Transient Reward: The Icebind: Frozen Chests",
+            "variant": "The Icebind: Frozen Chests"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0506,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare|data:transient/the-icebind-crested-frozen-chests",
+      "from": "01288b85ae464565d547a58f26aa700869b46b29190a11d199721bd2f3ac7f0d",
+      "to": "fe9ea4752cd032f8c8b3b1c7e28d9aa655f1d5686ec00cf3e000216d3c8a5bad",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare|data:transient/the-icebind-crested-frozen-chests",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+        "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Melee Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "01288b85ae464565d547a58f26aa700869b46b29190a11d199721bd2f3ac7f0d"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:23d06acfd2ddad8d412562f8",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+          "rewardAlias": {
+            "value": "Melee Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/the-icebind-crested-frozen-chests",
+            "rotation": "A",
+            "locationLabel": "Transient Reward: The Icebind: Crested Frozen Chests",
+            "variant": "The Icebind: Crested Frozen Chests"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.105,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare|data:transient/the-icebind-frozen-chests",
+      "from": "36b8d9b960602bbd418882f3fd383e387af611fc350db7d43081679d9f15bdd3",
+      "to": "0b260e8db77e1be292735600d37f7eb2894b3f43d7d16667231bb9113ba190db",
+      "priorReview": {
+        "key": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare|data:transient/the-icebind-frozen-chests",
+        "itemId": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+        "sourceId": "data:transient/the-icebind-frozen-chests",
+        "scope": "riven-reward-identity",
+        "status": "in progress",
+        "disposition": "Exact reward identity reconciled",
+        "fields": {
+          "identity": "Melee Riven Mod",
+          "chance": "Published table slots retained",
+          "availability": "Unverified",
+          "quantity": "Unestablished"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Named rewards and source table chances",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+            "scope": "Named Riven internal paths",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Riven_Mod",
+            "scope": "Riven acquisition and source conditions",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify each source's access, availability, payout and any additional conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "36b8d9b960602bbd418882f3fd383e387af611fc350db7d43081679d9f15bdd3"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:836262ac0c53fe8389abaab7",
+          "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+          "rewardAlias": {
+            "value": "Melee Riven Mod",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/the-icebind-frozen-chests",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/the-icebind-frozen-chests",
+            "rotation": "A",
+            "locationLabel": "Transient Reward: The Icebind: Frozen Chests",
+            "variant": "The Icebind: Frozen Chests"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.11810000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Module:InternalNames",
+              "recordPath": "/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+              "field": "Riven name and internal path",
+              "sourceUrl": "https://wiki.warframe.com/w/Module:InternalNames/doc",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Forma|data:transient/the-icebind-frozen-chests",
+      "from": "f746f7c8ebe8947a0eb76febb2f7dfe05f2bb79300874ab8a6eae0ce6b4279da",
+      "to": "e2c521a305d7eefd12b4b229fa14c0ebb02746217a512de63d6645138fdae547",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Forma|data:transient/the-icebind-frozen-chests",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Forma",
+        "sourceId": "data:transient/the-icebind-frozen-chests",
+        "scope": "forma-activity",
+        "status": "in progress",
+        "disposition": "Source quantity, access and reward reconciled",
+        "fields": {
+          "quantity": "1",
+          "chance": "{\"kind\":\"known\",\"value\":0.16879999999999998,\"semantics\":\"table-slot\"}",
+          "cost": "[]",
+          "access": "[{\"kind\":\"quest\",\"id\":\"quest_angels_of_the_zariman\"},{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]",
+          "availability": "Weekly Cryobells"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "drop chance",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Dynamic Location Rewards reward chance",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/The_Icebind",
+            "scope": "Frozen Chest reward and Elite Archimedea access",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Review remaining acquisition alternatives and any untracked access requirements before certification.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "f746f7c8ebe8947a0eb76febb2f7dfe05f2bb79300874ab8a6eae0ce6b4279da"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:5e6e8dbcc6a3de058fb95924",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Forma",
+          "rewardAlias": {
+            "value": "Forma",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/Forma",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/the-icebind-frozen-chests",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "transientRewards/The Icebind: Frozen Chests/A",
+            "rotation": "A",
+            "locationLabel": "Yuvan Peak, Earth",
+            "variant": "Frozen Key from a side objective; requires Elite Deep or Temporal Archimedea access",
+            "availabilityWindow": "Weekly Cryobells"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.16879999999999998,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_angels_of_the_zariman"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_whispers_in_the_walls"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "90c715a5c05bdf95ec724542dd710fc3",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "90c715a5c05bdf95ec724542dd710fc3",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/Forma",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Official Forma activity rewards",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Dynamic Location Rewards reward chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: The_Icebind",
+              "field": "Frozen Chest reward and Elite Archimedea access",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Icebind",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/FormaAura|data:transient/the-icebind-crested-frozen-chests",
+      "from": "6e474be7f175d2f6caf9f1c4c3d75a3bd503b818deb5e12bdc6f7bf8a26caf0c",
+      "to": "53e8d4183a2cc2b03320df3cecf4cde18a7196916c8bc071c7357c74a0d7a97b",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/FormaAura|data:transient/the-icebind-crested-frozen-chests",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/FormaAura",
+        "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+        "scope": "omni-forma-rewards",
+        "status": "in progress",
+        "disposition": "Built or blueprint reward and source conditions reconciled",
+        "fields": {
+          "quantity": "[[1,1]]",
+          "chance": "[[\"A\",{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"table-slot\"}]]",
+          "cost": "[]",
+          "access": "[{\"kind\":\"quest\",\"id\":\"quest_angels_of_the_zariman\"},{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}] (partially-known)",
+          "availability": "[[\"available\",\"Weekly Cryobells\"]]"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Digital Extremes published drop tables drop chance",
+            "version": "Dynamic Location Rewards"
+          },
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Official Omni Forma rewards Reward identity and chance",
+            "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/The_Icebind",
+            "scope": "Warframe Wiki: The_Icebind Frozen Key and Archimedea access",
+            "version": "Observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Verify remaining item-wide alternatives and untracked claim conditions.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "6e474be7f175d2f6caf9f1c4c3d75a3bd503b818deb5e12bdc6f7bf8a26caf0c"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:304ad87199354eecd184e7e4",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/FormaAura",
+          "rewardAlias": {
+            "value": "Omni Forma",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/FormaAura",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "transientRewards/The Icebind: Crested Frozen Chests/A",
+            "rotation": "A",
+            "locationLabel": "Yuvan Peak, Earth",
+            "variant": "Frozen Key and Elite Deep or Temporal Archimedea access",
+            "availabilityWindow": "Weekly Cryobells"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.1,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_angels_of_the_zariman"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_whispers_in_the_walls"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "49734533db6099693513800a48b6829d",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "49734533db6099693513800a48b6829d",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/FormaAura",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Official Omni Forma rewards",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Reward identity and chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: The_Icebind",
+              "field": "Frozen Key and Archimedea access",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Icebind",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

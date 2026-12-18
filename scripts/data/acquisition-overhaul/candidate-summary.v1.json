@@ -3,35 +3,35 @@
   "canonicalNamespaceAliases": 2073,
   "structuralPaths": {
     "permanent": 1845,
-    "conditional": 474,
-    "unproven": 22231
+    "conditional": 490,
+    "unproven": 22215
   },
   "plannerObtainability": {
     "total": 5997,
     "candidateDenominator": 5214,
-    "supported": 3365,
+    "supported": 3366,
     "byStatus": {
       "alternative": 1558,
       "craftable": 645,
       "currently-inaccessible": 4,
       "direct": 962,
-      "event-or-rotation": 200,
+      "event-or-rotation": 201,
       "inherent": 37,
       "internal": 723,
       "missing-blueprint": 94,
       "missing-ingredient": 17,
       "unavailable": 23,
-      "unknown": 1138,
+      "unknown": 1137,
       "unresolved-recipe": 29,
       "vaulted-relic-required": 567
     }
   },
-  "routeSnapshotSha256": "53650a856e8c3707ab0ee26aa5982a69befbc9123450dcd76219c5e85e9e1395",
+  "routeSnapshotSha256": "51447cbd96a62e78264f20482bcc00c682400806d12db611ef19883c372f0f3c",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
   "missingCatalogReferences": [],
-  "totalRoutes": 52022,
+  "totalRoutes": 52030,
   "recipeCount": 1876,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
@@ -41,9 +41,9 @@
       "enemy": 8755,
       "relic": 20144,
       "vendor": 2937,
-      "other": 529,
+      "other": 547,
       "market": 609,
-      "event": 180,
+      "event": 170,
       "clan": 198,
       "quest": 62,
       "nightwave": 141,
@@ -53,31 +53,31 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39349,
+      "known": 39357,
       "unknown": 3866,
       "conditional": 8807
     },
     "availability": {
-      "available": 29160,
-      "unknown": 22765,
+      "available": 29187,
+      "unknown": 22746,
       "retired": 30,
       "temporarily-unavailable": 67
     },
     "cost": {
-      "none": 39801,
-      "unknown": 4616,
+      "none": 39818,
+      "unknown": 4607,
       "known": 7567,
       "partially-known": 38
     },
     "prerequisites": {
-      "partially-known": 23619,
-      "unknown": 22401,
+      "partially-known": 23646,
+      "unknown": 22382,
       "known": 5981,
       "none": 21
     },
     "quantity": {
-      "unrecorded": 13632,
-      "recorded": 38390
+      "unrecorded": 13614,
+      "recorded": 38416
     },
     "categories": {
       "Skins": 6879,
@@ -171,8 +171,8 @@
       "arcane": 140
     },
     "itemRoutePresence": {
-      "neither": 14111,
-      "direct": 9131,
+      "neither": 14106,
+      "direct": 9136,
       "recipe-only": 1308
     }
   },
@@ -960,7 +960,7 @@
       },
       "Dynamic Location Rewards": {
         "matched": 657,
-        "unmatched": 124,
+        "unmatched": 117,
         "ambiguous": 0
       },
       "Sorties": {
@@ -1019,24 +1019,24 @@
         "ambiguous": 0
       }
     },
-    "officialUnmatched": 903,
+    "officialUnmatched": 896,
     "officialConflictingContexts": 30,
     "vendorUnresolved": {},
-    "queuedSourceRecords": 915
+    "queuedSourceRecords": 908
   },
   "note": "Candidate duplicates require context review. Existing evidence is indexed, not independently verified. Categories overlap.",
   "research": {
     "regionalEnemySourcesWithRoutes": 140,
     "regionalEnemySourceCount": 710,
     "sourceWorkStatuses": {
-      "blocked": 13,
-      "pending": 653,
+      "blocked": 18,
+      "pending": 641,
       "in progress": 237,
       "verified": 12
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10387,
+    "fieldReviews": 10416,
     "factionAugmentReviews": 390,
     "syndicatePackAyaReviews": 6,
     "factionSpecterReviews": 12,
@@ -1049,10 +1049,10 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4129,
-    "reviewedRoutes": 13293,
+    "reviewedRoutes": 13312,
     "itemStatuses": {
-      "pending": 19175,
-      "in progress": 4449,
+      "pending": 19166,
+      "in progress": 4458,
       "verified": 923,
       "blocked": 3
     },

@@ -1,4 +1,5 @@
 import { currencyRewardBucket, currencyRewardBucketPath } from "../src/domain/items/currencyRewardData";
+import { auditIcebind, buildIcebindReviews } from "./lib/icebindRewards";
 import { auditOrphix, buildOrphixCurrencyRewards, buildOrphixReviews, ORPHIX_VENOM, type OrphixProjection } from "./lib/orphixVenom";
 import { auditGhoulWeaponDrops, buildGhoulWeaponReviews } from "./lib/ghoulWeaponDrops";
 import { auditGalleon, buildGalleonReviews } from "./lib/galleonOfGhouls";
@@ -367,6 +368,11 @@ if (candidate) {
         "scripts/data/acquisition-overhaul/profit-taker-phase-3-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(profitTakerLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildProfitTakerPhase3Reviews(routes) }))
         throw new Error("Stale Profit-Taker Phase 3 reviews.");
+    const icebindCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/icebind-crosswalk.v1.auto.json.gz")).toString("utf8"));
+    if (icebindCrosswalk.schemaVersion !== 1) throw new Error("Invalid Icebind crosswalk version.");
+    auditIcebind(routes, official.rows, icebindCrosswalk.removed);
+    const icebindLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/icebind-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(icebindLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildIcebindReviews(routes) })) throw new Error("Stale Icebind reviews.");
     const orphixCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/orphix-venom-crosswalk.v1.auto.json.gz")).toString("utf8")) as { schemaVersion: number; removed: OrphixProjection[] };
     if (orphixCrosswalk.schemaVersion !== 1) throw new Error("Invalid Orphix crosswalk version.");
     auditOrphix(routes, official.rows, orphixCrosswalk.removed);
@@ -706,7 +712,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const factionByItem = new Map<string, typeof factionReviews>();
 const factionByRoute = new Map<string, string>();
 for (const review of factionReviews) {
@@ -784,6 +790,20 @@ for (const review of reviews.reviews) {
     const facts = review.scope === "recipe" ? recipesById.get(review.sourceId) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);
+    }
+}
+if (candidate) {
+    const migration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/icebind-review-migration.v1.json", "utf8")) as {
+        schemaVersion: number; reason: string; migrations: Array<{ key: string; from: string; to: string;
+            priorReview: { key: string; fingerprint: string; scope: string }; priorRoutes: typeof routes }> };
+    if (migration.schemaVersion !== 1 || !migration.reason || migration.migrations.length !== 10
+        || new Set(migration.migrations.map(m => m.key)).size !== 10) throw new Error("Invalid Icebind review migration.");
+    for (const entry of migration.migrations) {
+        const review = reviews.reviews.find((r: {key: string}) => r.key === entry.key);
+        if (entry.priorReview.key !== entry.key || entry.priorReview.fingerprint !== entry.from
+            || researchFingerprint(entry.priorRoutes) !== entry.from || entry.from === entry.to
+            || researchFingerprint(routeFacts.get(entry.key)) !== entry.to || review?.fingerprint !== entry.to
+            || review.scope !== entry.priorReview.scope) throw new Error("Stale Icebind review migration: " + entry.key);
     }
 }
 if (candidate) {

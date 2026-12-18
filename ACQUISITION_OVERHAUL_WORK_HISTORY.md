@@ -253,3 +253,8 @@ Update 38.6 added the component and blueprint drops to Ghouls. Four enemy tables
 ## Orphix Venom reward distributions
 
 The official heading contains five blocks and three distinct distributions. Preserve the three repeated copies of the second distribution as a recorded multiplicity without assigning an unsupported difficulty. The original event table is corroborated by the Warframe Wiki. Replaced 28 collapsed item projections with 48 scoped item routes and eight Endo outcomes. The crosswalk retains prior IDs, fingerprints and exact-item targets. All event item routes are currently inaccessible, including the preceding Galleon routes.
+
+
+## Icebind chest and completion rewards
+
+The two chest tables contain separate guaranteed Kuva and additional reward rolls. The central chest requires a Crested Key from completion, while optional squad objectives award up to three Frozen Keys. The mission grants a Riven Splicer and the first completion grants the Cryobell Sumdali. The weekly Cryobell limit and the Elite Deep or Temporal Archimedea access requirement are recorded. One duplicate companion Riven projection is crosswalked. Four timed boosters and the Forma Bundle lack a verified exact catalog identity and remain blocked. The ten prior scoped reviews retain their original facts and fingerprints. [Official Update 44.1](https://www.warframe.com/en/patch-notes/pc/44-1-0) and [published drop tables](https://www.warframe.com/droptables).

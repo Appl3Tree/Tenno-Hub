@@ -1,3 +1,4 @@
+import { normalizeIcebindRows, reconcileIcebind, buildIcebindReviews } from "../lib/icebindRewards";
 import { normalizeOrphixRows, reconcileOrphix, buildOrphixReviews } from "../lib/orphixVenom";
 import { reconcileGhoulWeaponDrops, buildGhoulWeaponReviews } from "../lib/ghoulWeaponDrops";
 import { normalizeGalleonRows, reconcileGalleon, buildGalleonReviews } from "../lib/galleonOfGhouls";
@@ -350,7 +351,7 @@ async function main(): Promise<void> {
         });
     }
 
-    const officialRows = normalizeOrphixRows(normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"]))));
+    const officialRows = normalizeIcebindRows(normalizeOrphixRows(normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"])))));
     const hallowedSlots = new Map<string, { sourceId: string; rotation?: string; label: string; slotChances: number[]; chance: number }>();
     for (const row of officialRows) {
         if (row.originalSlotChance === undefined || !row.combinedSlotChances) continue;
@@ -964,7 +965,12 @@ async function main(): Promise<void> {
     const arcaneProjections = reconcileOfficialArcaneProjections(
         [...factionSpecters, ...syndicatePackAya, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)],
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
-    const publishableRoutes = applyHallowedFlameAccess(arcaneProjections.routes);
+    const icebind = reconcileIcebind(applyHallowedFlameAccess(arcaneProjections.routes), officialRows, effectiveCatalog.recordsById);
+    const publishableRoutes = icebind.routes;
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/icebind-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, removed: icebind.removed }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/icebind-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildIcebindReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phases-124-projections.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, entries: otherHeistProjections.sort((a, b) => a.removedId.localeCompare(b.removedId, "en")) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phases-124-reviews.v1.auto.json.gz"),

@@ -219,7 +219,7 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "6b1b0b19dfe779aca7f1d9cce671926c83f6c380a1f7ecc283e1b93bcce9ddb0",
+      "sha256": "0efc1cc6d4e33940f44d11d77e2121f16ebb297d08a77c433e5b89a8d18ddf92",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13514,
     "unmatchedLabels": -7860,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 16633,
-    "allRouteCount": 17638,
-    "routeRewardCatalogIds": 6539,
+    "rawDropRouteCount": 16641,
+    "allRouteCount": 17646,
+    "routeRewardCatalogIds": 6544,
     "displayableCoverage": null
   },
   "current": {
@@ -418,19 +418,19 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52022,
-    "routeRewardCatalogIds": 9131,
-    "routeRewardCatalogIdsOutsideDisplayable": 6026,
+    "routeCount": 52030,
+    "routeRewardCatalogIds": 9136,
+    "routeRewardCatalogIdsOutsideDisplayable": 6030,
     "displayableCatalogItems": 5997,
-    "catalogItemsWithRoutes": 3105,
-    "catalogItemsWithoutRoutes": 2892,
+    "catalogItemsWithRoutes": 3106,
+    "catalogItemsWithoutRoutes": 2891,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 27,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 2885
+      "unclassifiedGap": 2884
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -640,8 +640,8 @@
       },
       "Misc": {
         "total": 1319,
-        "withRoutes": 407,
-        "withoutRoutes": 912
+        "withRoutes": 408,
+        "withoutRoutes": 911
       },
       "MiscItems": {
         "total": 2,
@@ -820,38 +820,38 @@
       "clan": 198,
       "crafting": 5010,
       "enemy": 8755,
-      "event": 180,
+      "event": 170,
       "invasion": 75,
       "market": 609,
       "mission": 13324,
       "nightwave": 141,
-      "other": 529,
+      "other": 547,
       "quest": 62,
       "relic": 20144,
       "vendor": 2937
     },
     "byChanceKnowledge": {
       "conditional": 8807,
-      "known": 39349,
+      "known": 39357,
       "unknown": 3866
     },
     "byCostKnowledge": {
       "known": 7567,
-      "none": 39801,
+      "none": 39818,
       "partially-known": 38,
-      "unknown": 4616
+      "unknown": 4607
     },
     "byPrerequisiteKnowledge": {
       "known": 5981,
       "none": 21,
-      "partially-known": 23619,
-      "unknown": 22401
+      "partially-known": 23646,
+      "unknown": 22382
     },
     "byAvailability": {
-      "available": 29160,
+      "available": 29187,
       "retired": 30,
       "temporarily-unavailable": 67,
-      "unknown": 22765
+      "unknown": 22746
     },
     "maintainerOverrides": {
       "schemaVersion": 1,

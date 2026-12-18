@@ -8,18 +8,18 @@ The baseline is `54eea79a168747c2e6124b9d162d778914f87c82`. The audit unions can
 | --- | ---: | ---: |
 | Canonical identities | 24,550 | 24,550 |
 | Displayable inventory | 5,998 | 5,997 |
-| Routes | 46,588 | 52,130 |
+| Routes | 46,588 | 52,030 |
 | Recipes | 1,829 | 1,876 |
-| Direct route identities | 5,167 | 9,110 |
+| Direct route identities | 5,167 | 9,136 |
 | Recipe-only identities | 1,296 | 1,308 |
-| Neither recorded | 18,087 | 14,132 |
-| Unknown chance routes | 6,940 | 4,629 |
-| Conditional chance routes | 4,704 | 8,728 |
-| Unknown availability routes | 42,346 | 23,641 |
-| Unknown prerequisite routes | 45,155 | 23,312 |
-| Unrecorded quantity routes | 40,554 | 14,454 |
+| Neither recorded | 18,087 | 14,106 |
+| Unknown chance routes | 6,940 | 3,866 |
+| Conditional chance routes | 4,704 | 8,807 |
+| Unknown availability routes | 42,346 | 22,746 |
+| Unknown prerequisite routes | 45,155 | 22,382 |
+| Unrecorded quantity routes | 40,554 | 13,614 |
 
-Qualitative dependency closure finds 594 permanent and 361 conditional paths at baseline, and 1,464 permanent and 493 conditional paths in the candidate. It follows recipe and relic dependencies and excludes unclassified or unavailable routes. It ignores quantities, balances, progression and live windows. These paths do not establish completeness.
+Qualitative dependency closure finds 594 permanent and 361 conditional paths at baseline, and 1,845 permanent and 490 conditional paths in the candidate. It follows recipe and relic dependencies and excludes unclassified or unavailable routes. It ignores quantities, balances, progression and live windows. These paths do not establish completeness.
 
 ## Reconciliation
 
@@ -244,3 +244,8 @@ The candidate now contains 52,002 routes and 10,339 scoped reviews covering 13,2
 The [official operation announcement](https://www.warframe.com/en/patch-notes/switch/29-6-5) establishes historical access and the Heart of Deimos and The War Within requirements. The [Wiki event page](https://wiki.warframe.com/w/Operation:_Orphix_Venom) identifies the original AABC distribution. The official drop export has five same-name blocks, with three distinct complete distributions in a 1/3/1 multiplicity. The two additional distributions have no difficulty labels in the export. Their exact probabilities and uncertain mode are retained for historical inspection. No future availability is inferred.
 
 The candidate has 52,022 item routes, 24,550 identities and 1,876 recipes. The ledger contains 10,387 scoped reviews covering 13,293 routes. The source queue has 915 records, including 653 pending, 237 in progress, 13 blocked and 12 verified. The item queue has 19,175 pending, 4,449 in progress, four certified acquisition items and three blocked, alongside 919 verified non-item dispositions.
+
+
+## Icebind independent rolls
+
+The published A and B headings are separate additional reward and guaranteed Kuva rolls for both chest types. The reconciled routes preserve each Kuva quantity and chance, 200 Vosfor, the exact Archgun Riven identity and the completion grants. First completion remains distinct from repeat completion. Four three-day boosters and the Forma Bundle remain blocked until exact importable identities or bundle contents can be verified. The previous duplicate companion Riven projection has an evidence crosswalk.

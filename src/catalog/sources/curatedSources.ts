@@ -40,6 +40,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:activity/requiem/thralls", label: "Kuva Lich Thralls", type: "drop", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
     { id: "data:activity/requiem/hounds", label: "Sister of Parvos Hounds", type: "drop", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
     { id: "data:activity/requiem/eterna-inbox", label: "Update 42 Requiem Eterna login inbox", type: "other", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
+    { id: "data:activity/the-icebind", label: "Complete The Icebind at Yuvan Peak, Earth", type: "other", prereqIds: ["quest_angels_of_the_zariman", "quest_whispers_in_the_walls"] },
     { id: "data:activity/steel-path/incursions", label: "Steel Path Incursions", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
     { id: "data:activity/steel-path/planet-completion", label: "Steel Path planet completion", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },
     { id: "data:activity/steel-path/void-fissures", label: "Steel Path Void Fissures", type: "other", prereqIds: [PR.ACTIVITY_STEEL_PATH] },

@@ -288,3 +288,8 @@ Thirteen focused tests passed across three files. The candidate audit, both pinn
 ## Orphix Venom checkpoint
 
 Sixteen focused tests across four files passed. Candidate and both baseline audits, production build, source and prerequisite checks, farming audits, snapshot and recommendation/production validators, and scoped ESLint passed. The candidate audit compares the eight generated currency records with the expected published distributions. Repeat generation produced compressed SHA256 `48c3c34481e427ba24c707c548c38a460ba403edbfaeb04280acfd90e755bd26`. Full regression, independent review and browser comparisons remain open.
+
+
+## Icebind checkpoint
+
+Ten focused tests across five files passed. Candidate and both baseline audits, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, scoped ESLint, and TypeScript/Vite build passed. Production validation initially exposed the missing compiled source identity, which was corrected by regenerating the source catalog. Repeat generation reproduced compressed SHA256 `91952b0ce8ed02097f7820ace22768ca011a50b19a244070fc2ca55f4da05779`. Full regression, independent review and browser comparisons remain open.

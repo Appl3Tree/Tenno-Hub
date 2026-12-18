@@ -45,6 +45,10 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "warframe-wiki" && e.field === "Landing craft blueprint acquisition and access" && e.confidence === "verified")
         && route.evidence.some(e => e.source === "official" && e.recordKey === "Blueprint/Item Drops by Source")) return "permanent";
     if (route.availability === "temporarily-unavailable") return "currently-inaccessible";
+    if (route.sourceKind === "other" && route.availability === "available"
+        && ["data:transient/the-icebind-frozen-chests", "data:transient/the-icebind-crested-frozen-chests", "data:activity/the-icebind"].includes(route.sourceId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 44.1: The Icebind" && e.confidence === "verified"))
+        return route.context.stageLabel === "First completion" ? "unknown" : "rotational";
     if (route.context.isEvent === true) return "event-limited";
     if (route.sourceKind === "vendor" && route.availability === "available"
         && route.rewardItemId.startsWith("mods:/Lotus/Powersuits/")

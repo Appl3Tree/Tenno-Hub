@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5997,
     "legacyItemsWithHints": 4456,
-    "direct": 3078,
+    "direct": 3079,
     "craftableOnly": 983,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1153
+    "unresolved": 1152
   },
   "byCategory": {
     "Arch-Gun": {
@@ -383,9 +383,9 @@
     },
     "Misc": {
       "total": 1319,
-      "direct": 401,
+      "direct": 402,
       "craftableOnly": 119,
-      "unresolved": 528,
+      "unresolved": 527,
       "internal": 227,
       "inherent": 36,
       "unavailable": 8
@@ -702,12 +702,12 @@
     "circuit": 56,
     "clan": 196,
     "enemy": 291,
-    "event": 63,
+    "event": 60,
     "invasion": 49,
     "market": 604,
     "mission": 603,
     "nightwave": 62,
-    "other": 203,
+    "other": 209,
     "quest": 62,
     "relic": 607,
     "vendor": 722
@@ -715,7 +715,7 @@
   "unresolvedByCause": {
     "blueprint-without-source": 1,
     "legacy-source-without-exact-route": 552,
-    "no-source-evidence": 556,
+    "no-source-evidence": 555,
     "unclassified-blueprint": 44
   },
   "gaps": [
@@ -12948,18 +12948,6 @@
       "legacyHints": [
         "data:events/razorback-armada"
       ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/RivenSplicer",
-      "name": "Riven Splicer",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
     },
     {
       "id": "items:/Lotus/Types/Items/MiscItems/Salvage1000JunctionReward",
