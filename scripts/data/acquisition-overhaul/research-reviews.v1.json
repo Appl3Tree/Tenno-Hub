@@ -111112,9 +111112,10 @@
       "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DeimosSupporterFireFlyBlueScarf",
       "sourceId": "data:market/platinum",
       "routeIds": [
+        "route:syandana-market/b88c83d16cdf69348d0b4dee",
         "route:syandana-market/ff6fbc71102d690c24a525f8"
       ],
-      "fingerprint": "40eea4f87584c68b76c81e7a4062d2d4c8895c2821d2af34baa4e93ea720e6b5",
+      "fingerprint": "fc9faa1d00c3b67a40b959c21ce3914aa3ecfd0b96bda5cad714431f50b486b4",
       "scope": "syandana-market",
       "status": "in progress",
       "nextAction": "Verify remaining alternative methods and any bundle restrictions.",
@@ -111122,7 +111123,7 @@
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed",
-        "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":95}]}]",
+        "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":95}]},{\"context\":{\"variant\":\"Deimos Tribute Pack (full bundle price; owned items may reduce cost)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":465}]}]",
         "prerequisites": "No specific prerequisite documented for the individual offer",
         "availability": "Market offer documented; bundle prices are full list prices",
         "scope": "Only documented Market offers. Other acquisition methods remain open."
@@ -111132,6 +111133,16 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2767320",
           "scope": "Individual Market price and availability",
           "version": "revision:2767320"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767320",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2767320"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2816000",
+          "scope": "Bundle membership and full Market price",
+          "version": "revision:2816000"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -111330,9 +111341,10 @@
       "itemId": "items:/Lotus/Upgrades/Skins/Scarves/InfestedFinsScarf",
       "sourceId": "data:market/platinum",
       "routeIds": [
+        "route:syandana-market/833b405991560d14b7f2732f",
         "route:syandana-market/fc5a1b01987aae7cdf8cb823"
       ],
-      "fingerprint": "855ef2880c6d6a73e94a369d9bea425064258815e3dcf413dd2ba17507e773d6",
+      "fingerprint": "848513f0228d27ca9395be5e72d6b7f83a69a3d0004c6cb71cca563fecb30d63",
       "scope": "syandana-market",
       "status": "in progress",
       "nextAction": "Verify remaining alternative methods and any bundle restrictions.",
@@ -111340,7 +111352,7 @@
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed",
-        "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":85}]}]",
+        "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":85}]},{\"context\":{\"variant\":\"Iliac Armor Bundle (full bundle price; owned items may reduce cost)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":220}]}]",
         "prerequisites": "No specific prerequisite documented for the individual offer",
         "availability": "Market offer documented; bundle prices are full list prices",
         "scope": "Only documented Market offers. Other acquisition methods remain open."
@@ -111350,6 +111362,16 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2767314",
           "scope": "Individual Market price and availability",
           "version": "revision:2767314"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767314",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2767314"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2769117",
+          "scope": "Bundle membership and full Market price",
+          "version": "revision:2769117"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -111599,9 +111621,10 @@
       "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SapientCape",
       "sourceId": "data:market/platinum",
       "routeIds": [
+        "route:syandana-market/8fe17cab9a055f53d0de9692",
         "route:syandana-market/b4c1308de417ac2a288c2ff1"
       ],
-      "fingerprint": "db9abb2039e7877388cb725cc9cc4b77f49ece9e4744ca6f3f67a67d8563c354",
+      "fingerprint": "e98318af2b35146a5ab99e5fa2b821450387ed8bafb26bed594f50a94af839f7",
       "scope": "syandana-market",
       "status": "in progress",
       "nextAction": "Verify remaining alternative methods and any bundle restrictions.",
@@ -111609,7 +111632,7 @@
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed",
-        "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":100}]}]",
+        "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":100}]},{\"context\":{\"variant\":\"Gauss Collection (full bundle price; owned items may reduce cost)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":775}]}]",
         "prerequisites": "No specific prerequisite documented for the individual offer",
         "availability": "Market offer documented; bundle prices are full list prices",
         "scope": "Only documented Market offers. Other acquisition methods remain open."
@@ -111619,6 +111642,16 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2768682",
           "scope": "Individual Market price and availability",
           "version": "revision:2768682"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768682",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2768682"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2816000",
+          "scope": "Bundle membership and full Market price",
+          "version": "revision:2816000"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -111848,6 +111881,176 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2792641",
           "scope": "Bundle membership and full Market price",
           "version": "revision:2792641"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/LavosDeluxeSyandana|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/LavosDeluxeSyandana",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:syandana-market/169efb1aba85b8aa62364c98",
+        "route:syandana-market/a5ad9f51d988a81e2650c960"
+      ],
+      "fingerprint": "240d0742baa9b598e3d0458d1d4762a45834ba437c6ea373b81d2fec986c6da1",
+      "scope": "syandana-market",
+      "status": "in progress",
+      "nextAction": "Verify remaining alternative methods and any bundle restrictions.",
+      "disposition": "Individual and corroborated bundle Market offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":95}]},{\"context\":{\"variant\":\"Lavos Khymia Collection (full bundle price; owned items may reduce cost)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":425}]}]",
+        "prerequisites": "No specific prerequisite documented for the individual offer",
+        "availability": "Market offer documented; bundle prices are full list prices",
+        "scope": "Only documented Market offers. Other acquisition methods remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2817932",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2817932"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2817932",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2817932"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2793204",
+          "scope": "Bundle membership and full Market price",
+          "version": "revision:2793204"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/DuelistSyandana|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DuelistSyandana",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:syandana-market/92a8ca8a684610b7bdcbdccb",
+        "route:syandana-market/cde0f6bb6e432aed62f4511b"
+      ],
+      "fingerprint": "85d2afc9be61e04c3aef88fd93b27bd444d73b984f304c6d67f1fd25a1e70d92",
+      "scope": "syandana-market",
+      "status": "in progress",
+      "nextAction": "Verify remaining alternative methods and any bundle restrictions.",
+      "disposition": "Individual and corroborated bundle Market offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":100}]},{\"context\":{\"variant\":\"Narin Bundle (full bundle price; owned items may reduce cost)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":990}]}]",
+        "prerequisites": "No specific prerequisite documented for individual purchase",
+        "availability": "Market offers documented; bundle prices are full list prices",
+        "scope": "Only documented Market offers. Other acquisition methods remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2813725",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2813725"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2813725",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2813725"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2816433",
+          "scope": "Bundle membership and full Market price",
+          "version": "revision:2816433"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/QorvexDeluxeSyandana|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/QorvexDeluxeSyandana",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:syandana-market/4aedfd3d9296f94da5f6fc67",
+        "route:syandana-market/af2bb3caa08ab74d0d40da69"
+      ],
+      "fingerprint": "d14fe5295099d4b146c8d765766ae5e5c192f1a6df084f02f87004ad9da646b4",
+      "scope": "syandana-market",
+      "status": "in progress",
+      "nextAction": "Verify remaining alternative methods and any bundle restrictions.",
+      "disposition": "Individual and corroborated bundle Market offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Qorvex Basilica Collection (full bundle price; owned items may reduce cost)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":340}]}]",
+        "prerequisites": "No specific prerequisite documented for individual purchase",
+        "availability": "Market offers documented; bundle prices are full list prices",
+        "scope": "Only documented Market offers. Other acquisition methods remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2813328",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2813328"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2813328",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2813328"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827827",
+          "scope": "Bundle membership and full Market price",
+          "version": "revision:2827827"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/StyanaxDeluxeSyandana|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/StyanaxDeluxeSyandana",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:syandana-market/b7c744b6cd09bd8c3bc4dfce",
+        "route:syandana-market/e618420f64dc578c8ea4d138"
+      ],
+      "fingerprint": "8fe2718f5ccf1700f5ee19bd6ff50e31b60eb2842ec3a71f3c934510483398d8",
+      "scope": "syandana-market",
+      "status": "in progress",
+      "nextAction": "Verify remaining alternative methods and any bundle restrictions.",
+      "disposition": "Individual and corroborated bundle Market offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":95}]},{\"context\":{\"variant\":\"Styanax Tonatiuh Collection (full bundle price; owned items may reduce cost)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":295}]}]",
+        "prerequisites": "No specific prerequisite documented for individual purchase",
+        "availability": "Market offers documented; bundle prices are full list prices",
+        "scope": "Only documented Market offers. Other acquisition methods remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767310",
+          "scope": "Individual Market availability; listed price superseded",
+          "version": "revision:2767310"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2793397",
+          "scope": "Collection component list confirms current individual price",
+          "version": "revision:2793397"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767310",
+          "scope": "Individual Market availability; listed price superseded",
+          "version": "revision:2767310"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2793397",
+          "scope": "Collection component list confirms current individual price",
+          "version": "revision:2793397"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2793397",
+          "scope": "Bundle membership and full Market price",
+          "version": "revision:2793397"
         }
       ],
       "reviewedAt": "2026-12-18"

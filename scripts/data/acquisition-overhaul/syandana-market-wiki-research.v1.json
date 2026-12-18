@@ -25,10 +25,15 @@
       "exportPrice": 95,
       "title": "Aculea Syandana",
       "revision": 2817932,
-      "outcome": "needs-review",
-      "marketPrice": null,
-      "bundle": null,
-      "reason": "Platform, price or acquisition wording requires review"
+      "outcome": "direct-market-confirmed",
+      "marketPrice": 95,
+      "bundle": {
+        "name": "Lavos Khymia Collection",
+        "price": 425,
+        "revision": 2793204,
+        "status": "confirmed"
+      },
+      "reason": null
     },
     {
       "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PaxDuviricusSyandana",
@@ -95,7 +100,8 @@
       "bundle": {
         "name": "Gauss Collection",
         "price": 775,
-        "status": "needs-review"
+        "revision": 2816000,
+        "status": "confirmed"
       },
       "reason": null
     },
@@ -474,10 +480,15 @@
       "exportPrice": 100,
       "title": "Durumi Syandana",
       "revision": 2813725,
-      "outcome": "needs-review",
-      "marketPrice": null,
-      "bundle": null,
-      "reason": "Platform, price or acquisition wording requires review"
+      "outcome": "direct-market-confirmed",
+      "marketPrice": 100,
+      "bundle": {
+        "name": "Narin Bundle",
+        "price": 990,
+        "revision": 2816433,
+        "status": "confirmed"
+      },
+      "reason": null
     },
     {
       "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWEklisSyandana",
@@ -550,10 +561,15 @@
       "exportPrice": 105,
       "title": "Garkulek Syandana",
       "revision": 2813328,
-      "outcome": "needs-review",
-      "marketPrice": null,
-      "bundle": null,
-      "reason": "Platform, price or acquisition wording requires review"
+      "outcome": "direct-market-confirmed",
+      "marketPrice": 105,
+      "bundle": {
+        "name": "Qorvex Basilica Collection",
+        "price": 340,
+        "revision": 2827827,
+        "status": "confirmed"
+      },
+      "reason": null
     },
     {
       "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWGothicaSyandana",
@@ -594,10 +610,17 @@
       "exportPrice": 95,
       "title": "Huitzilin Syandana",
       "revision": 2767310,
-      "outcome": "needs-review",
-      "marketPrice": null,
-      "bundle": null,
-      "reason": "Platform, price or acquisition wording requires review"
+      "outcome": "direct-market-confirmed",
+      "marketPrice": 95,
+      "bundle": {
+        "name": "Styanax Tonatiuh Collection",
+        "price": 295,
+        "revision": 2793397,
+        "status": "confirmed"
+      },
+      "reason": null,
+      "priceRevision": 2793397,
+      "priceNote": "The individual page lists 90; Public Export and the collection component list both show 95."
     },
     {
       "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnGlassSyandana",
@@ -653,7 +676,8 @@
       "bundle": {
         "name": "Iliac Armor Bundle",
         "price": 220,
-        "status": "needs-review"
+        "revision": 2769117,
+        "status": "confirmed"
       },
       "reason": null
     },
@@ -755,7 +779,8 @@
       "bundle": {
         "name": "Deimos Tribute Pack",
         "price": 465,
-        "status": "needs-review"
+        "revision": 2816000,
+        "status": "confirmed"
       },
       "reason": null
     },

@@ -1043,6 +1043,17 @@ if (candidate) {
     const syandanaExpected = buildSyandanaMarketRoutes(routes.filter(r => !syandanaIds.has(r.rewardItemId)), syandanaCatalog,
         syandanaExports, syandanaResearch).sort((a,b) => a.id.localeCompare(b.id));
     if (researchFingerprint(syandanaRoutes) !== researchFingerprint(syandanaExpected)) throw new Error("Stale Syandana Market routes.");
+    const syandanaMigration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/syandana-bundle-review-migration.v1.json", "utf8")) as {
+        schemaVersion: number; reason: string; entries: Array<{ priorReview: { key: string; fingerprint: string };
+            priorRoutes: typeof routes; currentFingerprint: string }> };
+    if (syandanaMigration.schemaVersion !== 1 || !syandanaMigration.reason || syandanaMigration.entries.length !== 3)
+        throw new Error("Invalid Syandana bundle review migration.");
+    for (const entry of syandanaMigration.entries) {
+        const current = syandanaRoutes.filter(r => r.rewardItemId + "|" + r.sourceId === entry.priorReview.key).sort((a,b) => a.id.localeCompare(b.id));
+        if (researchFingerprint(entry.priorRoutes) !== entry.priorReview.fingerprint
+            || researchFingerprint(current) !== entry.currentFingerprint || entry.priorReview.fingerprint === entry.currentFingerprint)
+            throw new Error("Stale Syandana bundle review migration.");
+    }
     for (const expected of buildSyandanaMarketReviews(routes)) {
         const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)

@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "reason": "The Market/Bundles and Iliac Armor Bundle revisions corroborate previously missing bundle offers.",
+  "entries": [
+    {
+      "priorReview": {
+        "key": "items:/Lotus/Upgrades/Skins/Scarves/SapientCape|data:market/platinum",
+        "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SapientCape",
+        "sourceId": "data:market/platinum",
+        "routeIds": [
+          "route:syandana-market/b4c1308de417ac2a288c2ff1"
+        ],
+        "fingerprint": "db9abb2039e7877388cb725cc9cc4b77f49ece9e4744ca6f3f67a67d8563c354",
+        "scope": "syandana-market",
+        "status": "in progress",
+        "nextAction": "Verify remaining alternative methods and any bundle restrictions.",
+        "disposition": "Individual and corroborated bundle Market offers",
+        "fields": {
+          "quantity": "1",
+          "chance": "Guaranteed",
+          "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":100}]}]",
+          "prerequisites": "No specific prerequisite documented for the individual offer",
+          "availability": "Market offer documented; bundle prices are full list prices",
+          "scope": "Only documented Market offers. Other acquisition methods remain open."
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/index.php?oldid=2768682",
+            "scope": "Individual Market price and availability",
+            "version": "revision:2768682"
+          }
+        ],
+        "reviewedAt": "2026-12-18"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:syandana-market/b4c1308de417ac2a288c2ff1",
+          "rewardItemId": "items:/Lotus/Upgrades/Skins/Scarves/SapientCape",
+          "rewardAlias": {
+            "value": "Altra Syandana",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Syandana Market",
+            "rationale": "The exact catalog cosmetic matches the named Wiki acquisition page.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Syandana Market",
+              "recordKey": "revision:2768682",
+              "field": "Individual Market price and availability",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2768682",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/platinum",
+          "sourceKind": "market",
+          "context": {},
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:platinum",
+              "amount": 100
+            }
+          ],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Syandana Market",
+              "recordKey": "revision:2768682",
+              "field": "Individual Market price and availability",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2768682",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Public Export Plus: ExportCustoms",
+              "recordPath": "/Lotus/Upgrades/Skins/Scarves/SapientCape",
+              "field": "platinumCost",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "e98318af2b35146a5ab99e5fa2b821450387ed8bafb26bed594f50a94af839f7"
+    },
+    {
+      "priorReview": {
+        "key": "items:/Lotus/Upgrades/Skins/Scarves/InfestedFinsScarf|data:market/platinum",
+        "itemId": "items:/Lotus/Upgrades/Skins/Scarves/InfestedFinsScarf",
+        "sourceId": "data:market/platinum",
+        "routeIds": [
+          "route:syandana-market/fc5a1b01987aae7cdf8cb823"
+        ],
+        "fingerprint": "855ef2880c6d6a73e94a369d9bea425064258815e3dcf413dd2ba17507e773d6",
+        "scope": "syandana-market",
+        "status": "in progress",
+        "nextAction": "Verify remaining alternative methods and any bundle restrictions.",
+        "disposition": "Individual and corroborated bundle Market offers",
+        "fields": {
+          "quantity": "1",
+          "chance": "Guaranteed",
+          "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":85}]}]",
+          "prerequisites": "No specific prerequisite documented for the individual offer",
+          "availability": "Market offer documented; bundle prices are full list prices",
+          "scope": "Only documented Market offers. Other acquisition methods remain open."
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/index.php?oldid=2767314",
+            "scope": "Individual Market price and availability",
+            "version": "revision:2767314"
+          }
+        ],
+        "reviewedAt": "2026-12-18"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:syandana-market/fc5a1b01987aae7cdf8cb823",
+          "rewardItemId": "items:/Lotus/Upgrades/Skins/Scarves/InfestedFinsScarf",
+          "rewardAlias": {
+            "value": "Iliac Syandana",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Syandana Market",
+            "rationale": "The exact catalog cosmetic matches the named Wiki acquisition page.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Syandana Market",
+              "recordKey": "revision:2767314",
+              "field": "Individual Market price and availability",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2767314",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/platinum",
+          "sourceKind": "market",
+          "context": {},
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:platinum",
+              "amount": 85
+            }
+          ],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Syandana Market",
+              "recordKey": "revision:2767314",
+              "field": "Individual Market price and availability",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2767314",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Public Export Plus: ExportCustoms",
+              "recordPath": "/Lotus/Upgrades/Skins/Scarves/InfestedFinsScarf",
+              "field": "platinumCost",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "848513f0228d27ca9395be5e72d6b7f83a69a3d0004c6cb71cca563fecb30d63"
+    },
+    {
+      "priorReview": {
+        "key": "items:/Lotus/Upgrades/Skins/Scarves/DeimosSupporterFireFlyBlueScarf|data:market/platinum",
+        "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DeimosSupporterFireFlyBlueScarf",
+        "sourceId": "data:market/platinum",
+        "routeIds": [
+          "route:syandana-market/ff6fbc71102d690c24a525f8"
+        ],
+        "fingerprint": "40eea4f87584c68b76c81e7a4062d2d4c8895c2821d2af34baa4e93ea720e6b5",
+        "scope": "syandana-market",
+        "status": "in progress",
+        "nextAction": "Verify remaining alternative methods and any bundle restrictions.",
+        "disposition": "Individual and corroborated bundle Market offers",
+        "fields": {
+          "quantity": "1",
+          "chance": "Guaranteed",
+          "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":95}]}]",
+          "prerequisites": "No specific prerequisite documented for the individual offer",
+          "availability": "Market offer documented; bundle prices are full list prices",
+          "scope": "Only documented Market offers. Other acquisition methods remain open."
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/index.php?oldid=2767320",
+            "scope": "Individual Market price and availability",
+            "version": "revision:2767320"
+          }
+        ],
+        "reviewedAt": "2026-12-18"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:syandana-market/ff6fbc71102d690c24a525f8",
+          "rewardItemId": "items:/Lotus/Upgrades/Skins/Scarves/DeimosSupporterFireFlyBlueScarf",
+          "rewardAlias": {
+            "value": "Khrusos Syandana",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Syandana Market",
+            "rationale": "The exact catalog cosmetic matches the named Wiki acquisition page.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Syandana Market",
+              "recordKey": "revision:2767320",
+              "field": "Individual Market price and availability",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2767320",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/platinum",
+          "sourceKind": "market",
+          "context": {},
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:platinum",
+              "amount": 95
+            }
+          ],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Syandana Market",
+              "recordKey": "revision:2767320",
+              "field": "Individual Market price and availability",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2767320",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Public Export Plus: ExportCustoms",
+              "recordPath": "/Lotus/Upgrades/Skins/Scarves/DeimosSupporterFireFlyBlueScarf",
+              "field": "platinumCost",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "fc9faa1d00c3b67a40b959c21ce3914aa3ecfd0b96bda5cad714431f50b486b4"
+    }
+  ]
+}

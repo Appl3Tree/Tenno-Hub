@@ -583,3 +583,9 @@ The focused tests, candidate audit, farming availability and obtainability audit
 The batch checks 60 exact cosmetic identities against Public Export prices and pinned Wiki revisions. Twenty-five individual offers and 19 separately corroborated bundle offers are published. Three standalone identities are certified after exact-name alternative-source searches. Bundle costs retain the full-price qualification and possible owned-item discounts. Platform-specific and conflicting entries remain open.
 
 Two focused tests, the candidate audit, farming availability and obtainability audits, search generation and audit, scoped ESLint, TypeScript and production build pass. The existing Vite large-chunk warning remains. No optimizer comparisons were repeated.
+
+## Syandana exception validation
+
+Aculea, Durumi, Garkulek and Huitzilin now have documented individual offers. Four previously missing bundle offers were verified. The Huitzilin component price is corroborated at 95 Platinum by its collection and Public Export. Three prior bundle reviews retain their original fingerprints and route facts in the migration record.
+
+Focused tests, candidate audit, farming availability and obtainability, search audit and scoped lint pass. The earlier production build remains the latest build validation. The optimizer queue is unchanged.

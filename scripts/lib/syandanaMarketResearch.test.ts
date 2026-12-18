@@ -11,8 +11,8 @@ const catalog = Object.fromEntries(research.entries.map(f => [f.itemId, { displa
 describe("Syandana Market research", () => {
     it("preserves individual and bundle purchases as distinct offers", () => {
         const routes = buildSyandanaMarketRoutes([], catalog, exports, research);
-        expect(routes.filter(r => !r.context.variant)).toHaveLength(25);
-        expect(routes.filter(r => !!r.context.variant)).toHaveLength(19);
+        expect(routes.filter(r => !r.context.variant)).toHaveLength(29);
+        expect(routes.filter(r => !!r.context.variant)).toHaveLength(26);
         expect(new Set(routes.map(routeSemanticMatchKey)).size).toBe(routes.length);
         expect(routes.every(r => classifyRouteAvailability(r) === "permanent")).toBe(true);
         expect(buildSyandanaMarketReviews(routes).filter(r => r.status === "verified")).toHaveLength(3);

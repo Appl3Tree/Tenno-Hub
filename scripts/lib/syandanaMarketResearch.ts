@@ -3,7 +3,7 @@ import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } fr
 import { researchFingerprint } from "./researchFingerprint";
 
 type Fact = { itemId: string; name: string; exportPrice: number; title: string | null; revision: number | null;
-    outcome: string; marketPrice: number | null; bundle: { name: string; price: number; revision?: number; status?: string } | null };
+    outcome: string; marketPrice: number | null; priceRevision?: number; bundle: { name: string; price: number; revision?: number; status?: string } | null };
 export type SyandanaMarketResearch = { schemaVersion: number; entries: Fact[] };
 type CatalogRecord = { displayName?: string | null };
 type ExportRecord = { platinumCost?: number; excludeFromMarket?: boolean };
@@ -31,7 +31,7 @@ export function buildSyandanaMarketRoutes(existing: readonly AcquisitionRoute[],
         if (f.outcome !== "direct-market-confirmed") continue;
         if (!f.revision || f.title !== f.name || f.marketPrice !== f.exportPrice || !f.marketPrice)
             throw new Error("Invalid Syandana Market evidence: " + f.itemId);
-        const evidence = wiki(f.revision, "Individual Market price and availability");
+        const evidence = wiki(f.revision, f.priceRevision ? "Individual Market availability; listed price superseded" : "Individual Market price and availability");
         const base = {
             rewardItemId: f.itemId,
             rewardAlias: { value: f.name, scope: "exact-source" as const, sourceDataset: evidence.dataset,
@@ -41,7 +41,7 @@ export function buildSyandanaMarketRoutes(existing: readonly AcquisitionRoute[],
             inputDisposition: "none" as const, inputs: [], costsDisposition: "known" as const,
             costs: [{ currencyId: "currency:platinum", amount: f.marketPrice }],
             prerequisitesDisposition: "known" as const, prerequisites: [], availability: "available" as const,
-            evidence: [evidence, { source: "public-export" as const, dataset: "Public Export Plus: ExportCustoms",
+            evidence: [evidence, ...(f.priceRevision ? [wiki(f.priceRevision, "Collection component list confirms current individual price")] : []), { source: "public-export" as const, dataset: "Public Export Plus: ExportCustoms",
                 recordPath: f.itemId.slice("items:".length), field: "platinumCost", confidence: "verified" as const,
                 sourceUrl: "https://github.com/calamity-inc/warframe-public-export-plus" }],
         };
