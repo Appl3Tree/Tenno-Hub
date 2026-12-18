@@ -22,23 +22,24 @@
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52246,
+    "routes": 52254,
     "recipes": 1890,
-    "unknownChanceRoutes": 3495,
+    "unknownChanceRoutes": 3487,
     "explicitlyUnpublishedChanceRoutes": 15,
-    "missingDocumentedProbabilityLeads": 38,
-    "conflictingProbabilityLeads": 38,
+    "missingDocumentedProbabilityLeads": 30,
+    "conflictingProbabilityLeads": 30,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22625,
-    "unrecordedQuantityRoutes": 13065
+    "unknownAvailabilityRoutes": 22633,
+    "unrecordedQuantityRoutes": 13073
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13670,
-    "removedRouteIds": 8012,
-    "changedExistingRouteIds": 30273,
+    "addedRouteIds": 13686,
+    "removedRouteIds": 8020,
+    "changedExistingRouteIds": 30265,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
+    "exoTelluriumPublishedRolls": 16,
     "linkedEnemySupersededProjections": 284,
     "syzygySupersededProjections": 11,
     "hydrolystFurySupersededProjections": 1,
@@ -57,8 +58,8 @@
       "pending": 19019
     },
     "itemCompletionPercent": 3.893,
-    "scopedFieldReviews": 11504,
-    "reviewedRoutes": 14322,
+    "scopedFieldReviews": 11512,
+    "reviewedRoutes": 14330,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,

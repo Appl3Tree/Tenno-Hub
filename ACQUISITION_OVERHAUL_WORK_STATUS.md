@@ -4,13 +4,13 @@
 
 The generated ledger contains 24,555 identities. 956 are fully verified, including 37 acquisition dispositions and 919 non-item dispositions. 23,599 remain unverified, including items with known but incompletely reviewed methods. The item ledger is 3.893% complete and the source queue is 14 of 840 verified (1.667%). 13,175 identities have no recorded direct method or recipe after excluding verified non-items. These signals do not establish unobtainability.
 
-The exact normalized key finds 0 duplicate groups. Cross-source equivalence remains open. The candidate has 3,495 unknown-chance routes, including 15 explicitly unpublished chances. All 38 remaining published-chance leads have conflicting rolls and require table-identity review. The lead count is not a verified count of missing documented probabilities.
+The exact normalized key finds 0 duplicate groups. Cross-source equivalence remains open. The candidate has 3,487 unknown-chance routes, including 15 explicitly unpublished chances. All 30 remaining published-chance leads have conflicting rolls and require table-identity review. The lead count is not a verified count of missing documented probabilities.
 
 The crosswalks removed 40 Perita, 3 Jade, 1 Hydrolyst Fury, 11 Syzygy and 284 other linked-enemy projections. The Vay Hek and Bailiff batches corrected three probability slots. Seven Ordis exchanges and the Jade Shadows first-completion reward were added. Seven Jade blueprints have complete source reviews and certificates. The linked enemy tables preserve distinct source rolls while their enemy variants remain unconfirmed.
 
 Reproduce with `npx tsx scripts/reportAcquisitionProgress.ts --check`. The generated metrics and probability leads are in `scripts/data/acquisition-overhaul/progress-metrics.v1.json` and `missing-probability-leads.v1.json.gz`. Route ID deltas against the pinned base include enrichment and migrations. The optimizer queue remains in `optimizer-work-queue.v1.json` and is independent of this work.
 
-Next task is the eight Exo enemy Tellurium sources with 7% and 1% resource rolls. Compare complete official and WFCD resource tables, preserve distinct source rolls without assigning unverified variants, then continue the remaining conflicting sources.
+Next task is the distinct mod tables for Corpus Power Carrier, Hellion Power Carrier, Orm Crewman, Orm Detron Crewman and Orm Tech. Match each complete published table to its WFCD identity and preserve distinct rolls with unconfirmed variant access.
 
 ## Earlier checkpoint
 

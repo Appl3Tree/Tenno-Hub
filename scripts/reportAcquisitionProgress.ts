@@ -69,6 +69,7 @@ const report = {
     correctionsAgainstBaseline: { addedRouteIds: added, removedRouteIds: removed, changedExistingRouteIds: changed,
         peritaSupersededProjections: JSON.parse(readFileSync(dir + "perita-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         jadeSupersededProjections: JSON.parse(readFileSync(dir + "jade-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
+        exoTelluriumPublishedRolls: routes.filter(r => /^data:resourcebyavatar\/exo-/.test(r.sourceId) && r.id.startsWith("resource-roll:")).length,
         linkedEnemySupersededProjections: readGz(dir + "linked-enemy-mod-crosswalk.v1.auto.json.gz").entries.length,
         syzygySupersededProjections: JSON.parse(readFileSync(dir + "syzygy-mod-table-crosswalk.v1.auto.json", "utf8")).entries.length,
         hydrolystFurySupersededProjections: JSON.parse(readFileSync(dir + "hydrolyst-fury-crosswalk.v1.auto.json", "utf8")).original ? 1 : 0,

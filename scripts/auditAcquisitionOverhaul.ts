@@ -490,7 +490,7 @@ if (candidate) {
     auditKullervoBane(routes, official.rows);
     const kullervoLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/kullervo-bane-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(kullervoLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildKullervoBaneReviews(routes) })) throw new Error("Stale Kullervo's Bane reviews.");
-    auditConflictingTables(routes, official.rows);
+    auditConflictingTables(routes, official.rows, JSON.parse((await readFile("external/warframe-drop-data/raw/resourceByAvatar.json")).toString("utf8")));
     const conflictLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/conflicting-table-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(conflictLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildConflictingTableReviews(routes) })) throw new Error("Stale conflicting table reviews.");
     const ramsledCrosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/corpus-ramsled-crosswalk.v1.auto.json", "utf8")) as { officialSha256: string; removed: RamsledProjection[] };

@@ -7,25 +7,26 @@ import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingD
 import { describeAcquisitionChance } from "../../src/components/acquisition/acquisitionPresentation";
 
 const readGzip = (path: string) => JSON.parse(gunzipSync(readFileSync(path)).toString("utf8"));
+const rawResources = JSON.parse(readFileSync("external/warframe-drop-data/raw/resourceByAvatar.json", "utf8"));
 const rows = (readGzip("scripts/data/official-drop-rows.v1.json.gz") as { rows: OfficialRow[] }).rows;
 const routes = (readGzip("public/data/acquisition-routes.v2.auto.json.gz") as { acquisitionRoutes: AcquisitionRoute[] }).acquisitionRoutes;
 
 describe("conflicting published drop tables", () => {
-    it("keeps the twelve rates unresolved and exposes their published alternatives", () => {
-        auditConflictingTables(routes, rows);
+    it("preserves the published resource rolls and unresolved variant access", () => {
+        auditConflictingTables(routes, rows, rawResources);
         const reviews = buildConflictingTableReviews(routes);
-        expect(reviews).toHaveLength(12);
+        expect(reviews).toHaveLength(20);
         const juggernaut = routes.find(r => r.sourceId === "data:enemydrop/deimos-juggernaut" && r.rewardAlias.value === "Pherliac Pods Blueprint")!;
         expect(describeAcquisitionChance(juggernaut.chance)).toContain("intended chance");
         expect(juggernaut.evidence.some(e => e.dataset === "Warframe Hotfix 29.0.7")).toBe(true);
-        const exo = routes.find(r => r.sourceId === "data:resourcebyavatar/exo-butcher" && r.rewardAlias.value === "Tellurium")!;
-        expect(describeAcquisitionChance(exo.chance)).toContain("7% and 1%");
-        expect(exo.availability).toBe("unknown");
+        const exo = routes.filter(r => r.sourceId === "data:resourcebyavatar/exo-butcher" && r.rewardAlias.value === "Tellurium");
+        expect(exo.map(r => r.chance.kind === "conditional" && r.chance.trigger.kind === "known" ? r.chance.trigger.value : null).sort()).toEqual([.01, .07]);
+        expect(exo.every(r => r.availability === "unknown" && r.context.variant?.includes("unconfirmed"))).toBe(true);
     });
     it("rejects changed source data and duplicate routes", () => {
         const changed = rows.filter(r => !(r.sourceId === "data:enemydrop/deimos-juggernaut" && r.trigger === .05 && r.label === "Pherliac Pods Blueprint"));
-        expect(() => annotateConflictingTables(routes, changed)).toThrow();
+        expect(() => annotateConflictingTables(routes, changed, rawResources)).toThrow();
         const exo = routes.find(r => r.sourceId === "data:resourcebyavatar/exo-butcher" && r.rewardAlias.value === "Tellurium")!;
-        expect(() => annotateConflictingTables([...routes, exo], rows)).toThrow();
+        expect(() => annotateConflictingTables([...routes, exo], rows, rawResources)).toThrow();
     });
 });
