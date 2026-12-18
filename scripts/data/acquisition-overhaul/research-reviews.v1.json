@@ -114607,22 +114607,27 @@
       ],
       "fingerprint": "85c725b91649994c3e49383457624ae5e8aa885c3ebfe0549545410076643766",
       "scope": "expanded-syandana-market",
-      "status": "in progress",
-      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
-      "disposition": "Individual and corroborated bundle Market offers",
+      "status": "verified",
+      "nextAction": "Recheck the pinned acquisition page and alternative-source search when the catalog changes.",
+      "disposition": "Standalone permanent Market purchase",
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed",
         "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":50}]}]",
         "prerequisites": "No specific prerequisite documented for the individual offer",
         "availability": "Market offer documented",
-        "scope": "Documented Market offers only. Remaining acquisition methods stay open."
+        "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
       },
       "evidence": [
         {
           "url": "https://wiki.warframe.com/w/index.php?oldid=2775125",
           "scope": "Individual Market price and availability",
           "version": "revision:2775125"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -114636,22 +114641,27 @@
       ],
       "fingerprint": "0b1253167fe6c10f2cc0406afb66f5a034c1e37b92e6560b6d2372daf8875b7d",
       "scope": "expanded-syandana-market",
-      "status": "in progress",
-      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
-      "disposition": "Individual and corroborated bundle Market offers",
+      "status": "verified",
+      "nextAction": "Recheck the pinned acquisition page and alternative-source search when the catalog changes.",
+      "disposition": "Standalone permanent Market purchase",
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed",
         "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":100}]}]",
         "prerequisites": "No specific prerequisite documented for the individual offer",
         "availability": "Market offer documented",
-        "scope": "Documented Market offers only. Remaining acquisition methods stay open."
+        "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
       },
       "evidence": [
         {
           "url": "https://wiki.warframe.com/w/index.php?oldid=2767349",
           "scope": "Individual Market price and availability",
           "version": "revision:2767349"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -114745,22 +114755,27 @@
       ],
       "fingerprint": "4348afd98b8afb5d18bc6bc03c5e0b53dfcf6ac68d8989c98bdb584758a1b704",
       "scope": "expanded-syandana-market",
-      "status": "in progress",
-      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
-      "disposition": "Individual and corroborated bundle Market offers",
+      "status": "verified",
+      "nextAction": "Recheck the pinned acquisition page and alternative-source search when the catalog changes.",
+      "disposition": "Standalone permanent Market purchase",
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed",
         "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":50}]}]",
         "prerequisites": "No specific prerequisite documented for the individual offer",
         "availability": "Market offer documented",
-        "scope": "Documented Market offers only. Remaining acquisition methods stay open."
+        "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
       },
       "evidence": [
         {
           "url": "https://wiki.warframe.com/w/index.php?oldid=2768810",
           "scope": "Individual Market price and availability",
           "version": "revision:2768810"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -114774,22 +114789,27 @@
       ],
       "fingerprint": "441647ee5345a27bbc3454a557709801173aceb71ebc954473b855c9f77efb22",
       "scope": "expanded-syandana-market",
-      "status": "in progress",
-      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
-      "disposition": "Individual and corroborated bundle Market offers",
+      "status": "verified",
+      "nextAction": "Recheck the pinned acquisition page and alternative-source search when the catalog changes.",
+      "disposition": "Standalone permanent Market purchase",
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed",
         "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":70}]}]",
         "prerequisites": "No specific prerequisite documented for the individual offer",
         "availability": "Market offer documented",
-        "scope": "Documented Market offers only. Remaining acquisition methods stay open."
+        "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
       },
       "evidence": [
         {
           "url": "https://wiki.warframe.com/w/index.php?oldid=2768796",
           "scope": "Individual Market price and availability",
           "version": "revision:2768796"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -115083,22 +115103,27 @@
       ],
       "fingerprint": "7c415e09266cdc711f344559c06e0fa8fc570209daa1ef7994941379f59979ff",
       "scope": "expanded-syandana-market",
-      "status": "in progress",
-      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
-      "disposition": "Individual and corroborated bundle Market offers",
+      "status": "verified",
+      "nextAction": "Recheck the pinned acquisition page and alternative-source search when the catalog changes.",
+      "disposition": "Standalone permanent Market purchase",
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed",
         "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":100}]}]",
         "prerequisites": "No specific prerequisite documented for the individual offer",
         "availability": "Market offer documented",
-        "scope": "Documented Market offers only. Remaining acquisition methods stay open."
+        "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
       },
       "evidence": [
         {
           "url": "https://wiki.warframe.com/w/index.php?oldid=2767337",
           "scope": "Individual Market price and availability",
           "version": "revision:2767337"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -115192,22 +115217,27 @@
       ],
       "fingerprint": "3095a10118811c620b666154eb33589827589f32cbde12601dca0b9b6c9b46ca",
       "scope": "expanded-syandana-market",
-      "status": "in progress",
-      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
-      "disposition": "Individual and corroborated bundle Market offers",
+      "status": "verified",
+      "nextAction": "Recheck the pinned acquisition page and alternative-source search when the catalog changes.",
+      "disposition": "Standalone permanent Market purchase",
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed",
         "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":100}]}]",
         "prerequisites": "No specific prerequisite documented for the individual offer",
         "availability": "Market offer documented",
-        "scope": "Documented Market offers only. Remaining acquisition methods stay open."
+        "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
       },
       "evidence": [
         {
           "url": "https://wiki.warframe.com/w/index.php?oldid=2767328",
           "scope": "Individual Market price and availability",
           "version": "revision:2767328"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -115261,22 +115291,27 @@
       ],
       "fingerprint": "48878ce694bb0af1e67917021a6476c7d45ddc4141b7c92709c7f76a0f7e0bdc",
       "scope": "expanded-syandana-market",
-      "status": "in progress",
-      "nextAction": "Verify alternative methods and platform or seasonal restrictions.",
-      "disposition": "Individual and corroborated bundle Market offers",
+      "status": "verified",
+      "nextAction": "Recheck the pinned acquisition page and alternative-source search when the catalog changes.",
+      "disposition": "Standalone permanent Market purchase",
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed",
         "costs": "[{\"context\":{},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]}]",
         "prerequisites": "No specific prerequisite documented for the individual offer",
         "availability": "Market offer documented",
-        "scope": "Documented Market offers only. Remaining acquisition methods stay open."
+        "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
       },
       "evidence": [
         {
           "url": "https://wiki.warframe.com/w/index.php?oldid=2768794",
           "scope": "Individual Market price and availability",
           "version": "revision:2768794"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
         }
       ],
       "reviewedAt": "2026-12-18"

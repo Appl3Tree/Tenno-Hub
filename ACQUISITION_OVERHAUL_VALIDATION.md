@@ -635,3 +635,7 @@ Four seasonal Market offers and six historical or Star Days offers passed focuse
 ## Faction Syandana certification checkpoint
 
 Six exact faction Syandanas passed the item certification gate with permanent vendor routes, pinned acquisition pages, rank and Standing checks, no recipes, and matching fingerprints. Candidate audit, scoped lint and progress check passed.
+
+## Standalone Market Syandana checkpoint
+
+Seven identities passed the pinned acquisition and price certification gate. Four focused tests, candidate audit, scoped lint and progress check passed. Full certification and optimizer acceptance remain open.

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import { researchFingerprint } from "./researchFingerprint";
+import standalone from "../data/acquisition-overhaul/standalone-syandana-certifications.v1.json";
 
 type Entry = { itemId: string; name: string; revision: number | null; exportPrice: number; wikiPrice: number | null;
     outcome: string; bundle: { name: string; price: number | null; revision?: number; confirmed?: boolean; source?: string } | null };
@@ -53,8 +54,11 @@ export function buildExpandedSyandanaReviews(routes: readonly AcquisitionRoute[]
     }
     return [...groups].sort(([a],[b]) => a.localeCompare(b)).map(([key, group]) => {
         group.sort((a,b) => a.id.localeCompare(b.id));
+        const certified = group.length === 1 && standalone.entries.some(e => e.itemId === group[0]!.rewardItemId
+            && e.price === group[0]!.costs[0]?.amount && group[0]!.evidence.some(x => x.recordKey === "revision:" + e.revision));
         return { key, itemId: group[0]!.rewardItemId, sourceId: group[0]!.sourceId, routeIds: group.map(r => r.id),
-            fingerprint: researchFingerprint(group), scope: "expanded-syandana-market", status: "in progress",
-            nextAction: "Verify alternative methods and platform or seasonal restrictions." };
+            fingerprint: researchFingerprint(group), scope: "expanded-syandana-market", status: certified ? "verified" : "in progress",
+            nextAction: certified ? "Recheck the pinned acquisition page and alternative-source search when the catalog changes."
+                : "Verify alternative methods and platform or seasonal restrictions." };
     });
 }

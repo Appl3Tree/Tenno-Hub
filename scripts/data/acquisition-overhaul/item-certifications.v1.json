@@ -1781,6 +1781,146 @@
         }
       ],
       "fingerprint": "568d997b4bd2101e74879e5467652c1da0eb2fb90b6ca96bab1ded15bbb08eb0"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/April2015Scarf",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Scarves/April2015Scarf|data:market/platinum"
+      ],
+      "scope": "All documented acquisition methods for the exact standalone Syandana",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775125",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2775125"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "e95b87470d7063fc1d5b1d3060c9267148c6960ad4ad2ec59dd591fe5fadd137"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/NefSyandanaScarf",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Scarves/NefSyandanaScarf|data:market/platinum"
+      ],
+      "scope": "All documented acquisition methods for the exact standalone Syandana",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767328",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2767328"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "ad507d3f7470e83d3c71dc2350c82d9554bb4478472ef6735e0ca9b844970b83"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/InfTentacleScarf",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Scarves/InfTentacleScarf|data:market/platinum"
+      ],
+      "scope": "All documented acquisition methods for the exact standalone Syandana",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767337",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2767337"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "6b82f8e2a02ce0512d423e3d45f0f9aad39baf3625d6c12c264140da7ea33eca"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SentSyandanaB",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Scarves/SentSyandanaB|data:market/platinum"
+      ],
+      "scope": "All documented acquisition methods for the exact standalone Syandana",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768794",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2768794"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "962f77021d1b579f7465b6ae3bb5cdf8cee5eef3022f3ebf5cbccab7c3c72515"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/FlameScarf",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Scarves/FlameScarf|data:market/platinum"
+      ],
+      "scope": "All documented acquisition methods for the exact standalone Syandana",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768796",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2768796"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "dbef0264170a4e477fac044f4b8f987077d2374d0b1c859efdff325dd53ad277"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/CrpMBundleSyandana",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Scarves/CrpMBundleSyandana|data:market/platinum"
+      ],
+      "scope": "All documented acquisition methods for the exact standalone Syandana",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767349",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2767349"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "e744e34395da4a652cf4fd05582dd845c4c983182212db25f13bbed2cda8ff8c"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DinoSpikeScarf",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Scarves/DinoSpikeScarf|data:market/platinum"
+      ],
+      "scope": "All documented acquisition methods for the exact standalone Syandana",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768810",
+          "scope": "Individual Market price and availability",
+          "version": "revision:2768810"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Category:Syandana",
+          "scope": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately.",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "7c78c30071455f6278cacfd0aea4a3023b3cad19ea8cc6968f2cd9473e38447b"
     }
   ]
 }

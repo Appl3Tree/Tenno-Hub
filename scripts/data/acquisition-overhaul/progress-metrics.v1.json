@@ -5,19 +5,19 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 78,
+    "certifiedAcquisition": 85,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 999,
-    "remainingUnverified": 23556,
+    "fullyVerifiedIncludingNonItems": 1006,
+    "remainingUnverified": 23549,
     "statuses": {
       "pending": 18777,
-      "in progress": 4776,
-      "verified": 999,
+      "in progress": 4769,
+      "verified": 1006,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13886,
     "unprovenStructuralPath": 21743,
-    "unknownAcquisitionDisposition": 23556,
+    "unknownAcquisitionDisposition": 23549,
     "noRecordedMethodExcludingNonItems": 12965,
     "blockedAcquisition": 3
   },
@@ -105,12 +105,12 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4776,
-      "verified": 999,
+      "in progress": 4769,
+      "verified": 1006,
       "blocked": 3,
       "pending": 18777
     },
-    "itemCompletionPercent": 4.068,
+    "itemCompletionPercent": 4.097,
     "scopedFieldReviews": 12406,
     "reviewedRoutes": 15178,
     "sourceQueue": 840,
@@ -125,8 +125,8 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 999,
-      "unverified": 23556,
+      "verified": 1006,
+      "unverified": 23549,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
@@ -170,8 +170,8 @@
   "categoryProgress": {
     "Skins": {
       "identities": 6879,
-      "verified": 15,
-      "unverified": 6864,
+      "verified": 22,
+      "unverified": 6857,
       "noRecordedMethod": 6034
     },
     "Warframes": {

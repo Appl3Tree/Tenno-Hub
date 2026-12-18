@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/April2015Scarf",
+      "name": "Kyroptera Syandana",
+      "revision": 2775125,
+      "price": 50,
+      "alternativeReview": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/NefSyandanaScarf",
+      "name": "Lucra Syandana",
+      "revision": 2767328,
+      "price": 100,
+      "alternativeReview": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/InfTentacleScarf",
+      "name": "Mucusk Syandana",
+      "revision": 2767337,
+      "price": 100,
+      "alternativeReview": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SentSyandanaB",
+      "name": "Neurovyre Syandana",
+      "revision": 2768794,
+      "price": 105,
+      "alternativeReview": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/FlameScarf",
+      "name": "Pyra Syandana",
+      "revision": 2768796,
+      "price": 70,
+      "alternativeReview": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/CrpMBundleSyandana",
+      "name": "Quaro Syandana",
+      "revision": 2767349,
+      "price": 100,
+      "alternativeReview": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DinoSpikeScarf",
+      "name": "Yamako Syandana",
+      "revision": 2768810,
+      "price": 50,
+      "alternativeReview": "Individual acquisition section and Wiki name search found no additional exact-identity method. Related variants were reviewed separately."
+    }
+  ]
+}
