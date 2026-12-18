@@ -36,6 +36,10 @@ The main Jade blueprint now records its guaranteed first-completion quest reward
 
 Twenty-two redundant projections were archived. The two sources retain 44 linked slots with their distinct 10%/20% and 5%/20% trigger rolls. Full official and WFCD distributions match, while enemy variant access remains open. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
 
+## Linked enemy table expansion
+
+Nineteen Scrofa, Terra and Syzygy source families were checked against full published and WFCD distributions. The batch archived 203 redundant projections and retained 406 distinct table slots. The linked crosswalk now covers 284 projections and 590 scoped slot reviews. Variant access remains unconfirmed. Focused tests, candidate and search audits, availability and obtainability audits, production build, scoped lint and progress checks passed.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.

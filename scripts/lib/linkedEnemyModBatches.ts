@@ -3,6 +3,26 @@ import type { OfficialRow } from "./officialDropTables";
 import { researchFingerprint } from "./researchFingerprint";
 
 const specs = [
+    { source: "data:enemymod/scrofa-provisor", slots: 11, triggers: [.10, .2] },
+    { source: "data:enemymod/scrofa-plasmor-crewman", slots: 11, triggers: [.05, .2] },
+    { source: "data:enemymod/scrofa-legionary", slots: 11, triggers: [.10, .2] },
+    { source: "data:enemymod/terra-provisor", slots: 11, triggers: [.10, .2] },
+    { source: "data:enemymod/terra-sniper-crewman", slots: 11, triggers: [.05, .2] },
+    { source: "data:enemymod/terra-overtaker", slots: 11, triggers: [.10, .2] },
+    { source: "data:enemymod/terra-crewman", slots: 11, triggers: [.05, .2] },
+    { source: "data:enemymod/scrofa-sniper-ranger", slots: 11, triggers: [.05, .2] },
+    { source: "data:enemymod/syzygy-light-trencher", slots: 11, triggers: [.10, .2] },
+    { source: "data:enemymod/scrofa-heavy-trencher", slots: 11, triggers: [.10, .2] },
+    { source: "data:enemymod/scrofa-light-trencher", slots: 11, triggers: [.10, .2] },
+    { source: "data:enemymod/syzygy-prod-crewman", slots: 11, triggers: [.05, .2] },
+    { source: "data:enemymod/scrofa-crewman", slots: 11, triggers: [.05, .2] },
+    { source: "data:enemymod/terra-moa", slots: 10, triggers: [.10, .2] },
+    { source: "data:enemymod/terra-anti-moa", slots: 10, triggers: [.10, .2] },
+    { source: "data:enemymod/scrofa-railgun-moa", slots: 10, triggers: [.10, .2] },
+    { source: "data:enemymod/terra-railgun-moa", slots: 10, triggers: [.10, .2] },
+    { source: "data:enemymod/terra-shockwave-moa", slots: 10, triggers: [.10, .2] },
+    { source: "data:enemymod/scrofa-laser-moa", slots: 10, triggers: [.10, .2] },
+
     { source: "data:enemymod/terra-manker", slots: 11, triggers: [.1, .2] },
     { source: "data:enemymod/terra-plasmor-crewman", slots: 11, triggers: [.05, .2] },
     { source: "data:enemymod/terra-trencher", slots: 11, triggers: [.1, .2] },

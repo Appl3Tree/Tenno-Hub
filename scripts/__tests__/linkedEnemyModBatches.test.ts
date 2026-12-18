@@ -11,8 +11,8 @@ const rows = linkOfficialModTables(official, JSON.parse(readFileSync("external/w
 const entries: LinkedProjection[] = read("scripts/data/acquisition-overhaul/linked-enemy-mod-crosswalk.v1.auto.json.gz").entries;
 describe("linked enemy mod batches", () => {
     it("preserves both published rolls for each exact item and archives projections", () => {
-        expect(entries).toHaveLength(81);
-        expect(buildLinkedEnemyModReviews(routes)).toHaveLength(184);
+        expect(entries).toHaveLength(284);
+        expect(buildLinkedEnemyModReviews(routes)).toHaveLength(590);
         expect(() => auditLinkedEnemyMods(routes, rows, entries)).not.toThrow();
         expect(entries.every(e => e.targetIds.length === 2)).toBe(true);
     });
