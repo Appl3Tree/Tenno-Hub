@@ -831,9 +831,9 @@
       "vendor": 2950
     },
     "byChanceKnowledge": {
-      "conditional": 8839,
+      "conditional": 8841,
       "known": 39318,
-      "unknown": 3794
+      "unknown": 3792
     },
     "byCostKnowledge": {
       "known": 7592,
@@ -844,14 +844,14 @@
     "byPrerequisiteKnowledge": {
       "known": 6057,
       "none": 21,
-      "partially-known": 23884,
-      "unknown": 21989
+      "partially-known": 23886,
+      "unknown": 21987
     },
     "byAvailability": {
-      "available": 29518,
+      "available": 29520,
       "retired": 30,
       "temporarily-unavailable": 67,
-      "unknown": 22336
+      "unknown": 22334
     },
     "maintainerOverrides": {
       "schemaVersion": 1,

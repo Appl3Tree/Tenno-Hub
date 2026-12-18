@@ -10,8 +10,8 @@
     "fullyVerifiedIncludingNonItems": 949,
     "remainingUnverified": 23606,
     "statuses": {
-      "pending": 19058,
-      "in progress": 4545,
+      "pending": 19056,
+      "in progress": 4547,
       "verified": 949,
       "blocked": 3
     },
@@ -24,13 +24,13 @@
   "acquisition": {
     "routes": 51951,
     "recipes": 1890,
-    "unknownChanceRoutes": 3794,
-    "missingDocumentedProbabilityLeads": 338,
+    "unknownChanceRoutes": 3792,
+    "missingDocumentedProbabilityLeads": 336,
     "conflictingProbabilityLeads": 333,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22336,
-    "unrecordedQuantityRoutes": 13364
+    "unknownAvailabilityRoutes": 22334,
+    "unrecordedQuantityRoutes": 13362
   },
   "correctionsAgainstBaseline": {
     "addedRouteIds": 13374,
@@ -38,20 +38,21 @@
     "changedExistingRouteIds": 30274,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
+    "vayHekProbabilityCorrections": 2,
     "jadeWeaponExchanges": 3,
     "jadeExchangeRoutes": 4
   },
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4545,
+      "in progress": 4547,
       "verified": 949,
       "blocked": 3,
-      "pending": 19058
+      "pending": 19056
     },
     "itemCompletionPercent": 3.865,
-    "scopedFieldReviews": 10851,
-    "reviewedRoutes": 13718,
+    "scopedFieldReviews": 10853,
+    "reviewedRoutes": 13720,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,

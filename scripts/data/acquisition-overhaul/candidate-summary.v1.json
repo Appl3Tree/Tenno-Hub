@@ -26,7 +26,7 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "37a3b2060a26116e4716a8255971608ad9ac23944cbdb83de241de2b5c47f3be",
+  "routeSnapshotSha256": "d00fb95ca52adfc17b113770c72b351d9d7b4ce4c687038d2114acbd01160f0e",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
@@ -54,12 +54,12 @@
     },
     "chance": {
       "known": 39318,
-      "unknown": 3794,
-      "conditional": 8839
+      "unknown": 3792,
+      "conditional": 8841
     },
     "availability": {
-      "available": 29518,
-      "unknown": 22336,
+      "available": 29520,
+      "unknown": 22334,
       "retired": 30,
       "temporarily-unavailable": 67
     },
@@ -70,14 +70,14 @@
       "partially-known": 44
     },
     "prerequisites": {
-      "partially-known": 23884,
-      "unknown": 21989,
+      "partially-known": 23886,
+      "unknown": 21987,
       "known": 6057,
       "none": 21
     },
     "quantity": {
-      "unrecorded": 13364,
-      "recorded": 38587
+      "unrecorded": 13362,
+      "recorded": 38589
     },
     "categories": {
       "Skins": 6879,
@@ -1037,7 +1037,7 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 30,
-    "fieldReviews": 10851,
+    "fieldReviews": 10853,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,10 +1053,10 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4130,
-    "reviewedRoutes": 13718,
+    "reviewedRoutes": 13720,
     "itemStatuses": {
-      "pending": 19058,
-      "in progress": 4545,
+      "pending": 19056,
+      "in progress": 4547,
       "verified": 949,
       "blocked": 3
     },

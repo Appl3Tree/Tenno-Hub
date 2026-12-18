@@ -8,6 +8,10 @@ Acceptance remains open. The full catalog and source research, independent revie
 
 The Perita crosswalk removed 40 category projections covered by published slots. The Jade crosswalk removed three incorrect crafted-component projections and retained their original fingerprints. Seven Ordis exchanges were added with documented costs and quest access. The three Jade weapon blueprint mission slots were checked against the published table. Focused Perita and Jade tests, candidate and search audits, availability and obtainability audits, scoped lint, production build and generated progress checks passed. The exact-key duplicate count does not certify cross-source equivalence. Full acceptance remains open.
 
+## Vay Hek probability batch
+
+Two mod slots now retain the published 4.42% conditional chance and 100% source trigger, with Mastery Rank 5 access. Both matching published tables agree on the values. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.
