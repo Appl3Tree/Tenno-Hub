@@ -267,3 +267,7 @@ All 17 published rows reconcile to 12 exact item identities, one 4,000 Endo payo
 ## Abyssal Zone and Scaldra objectives
 
 The published Normal Vainthorn slots award 6, 7 or 8 at 33.3%, 33.4% and 33.3%. Update 34 separately lists Steel Path quantities of 8, 11 and 12 without relative probabilities. The Steel Path routes retain unpublished odds. A Rank 2 pledged Syndicate sells the Beacon for 5,000 Standing, and the host consumes one on completion. Extra Defixios do not increase the reward. The two Scaldra Gas Can drops are mission-local Faceoff objectives. [Update 34](https://www.warframe.com/en/patch-notes/pc/34-0-0), [Update 38](https://www.warframe.com/en/patch-notes/pc/38-0-0), [published drop tables](https://www.warframe.com/droptables).
+
+## Identified mod rewards and Tyana fragments
+
+Exact-source identity mappings resolve six ambiguous published mod slots. The Otak route requires 60 Belric and 60 Rania Crystal Fragments. Each fragment has a normal rotation reward and conditional normal and Steel Path collection routes. The official patch describes alternating collection rewards of five or seven. Scorch retains the event label and unknown current access. Thirteen scoped reviews preserve these facts without certifying the complete items. [Update 32.3](https://www.warframe.com/en/patch-notes/pc/32-3-0), [Update 33](https://www.warframe.com/en/patch-notes/pc/33-0-0), [Otak](https://wiki.warframe.com/w/Otak).

@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5997,
     "legacyItemsWithHints": 4456,
-    "direct": 3079,
+    "direct": 3081,
     "craftableOnly": 983,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1152
+    "unresolved": 1150
   },
   "byCategory": {
     "Arch-Gun": {
@@ -68,9 +68,9 @@
     },
     "component": {
       "total": 1376,
-      "direct": 805,
+      "direct": 807,
       "craftableOnly": 455,
-      "unresolved": 109,
+      "unresolved": 107,
       "internal": 0,
       "inherent": 0,
       "unavailable": 7
@@ -383,9 +383,9 @@
     },
     "Misc": {
       "total": 1319,
-      "direct": 402,
+      "direct": 404,
       "craftableOnly": 119,
-      "unresolved": 527,
+      "unresolved": 525,
       "internal": 227,
       "inherent": 36,
       "unavailable": 8
@@ -705,7 +705,7 @@
     "event": 60,
     "invasion": 49,
     "market": 604,
-    "mission": 602,
+    "mission": 604,
     "nightwave": 62,
     "other": 210,
     "quest": 62,
@@ -715,7 +715,7 @@
   "unresolvedByCause": {
     "blueprint-without-source": 1,
     "legacy-source-without-exact-route": 552,
-    "no-source-evidence": 555,
+    "no-source-evidence": 553,
     "unclassified-blueprint": 44
   },
   "gaps": [
@@ -11615,32 +11615,6 @@
       "name": "Judgement Points",
       "categories": [
         "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/LastWishItems/BlueCrystal",
-      "name": "Belric Crystal Fragment",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/LastWishItems/RedCrystal",
-      "name": "Rania Crystal Fragment",
-      "categories": [
-        "Misc",
-        "component"
       ],
       "cause": "unresolved",
       "rootCause": "no-source-evidence",

@@ -4,18 +4,20 @@
 
 The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding validated commit is `5d0937b2`.
 
-The candidate contains 24,550 identities, 52,040 routes and 1,876 recipes. There are 10,448 scoped field reviews covering 13,337 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,461 identities are in progress, 19,163 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is `1044b072aab3e26c48b848c75f9c596387841fa449dc4d80e7f67a7fc1528b36`; the uncompressed audit SHA256 is `de457af4405c8b0609ccb137b09025b0e4bbde03ec9a087da27b7c4706b3a992`.
+The candidate contains 24,550 identities, 52,053 routes and 1,876 recipes. There are 10,462 scoped field reviews covering 13,350 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,466 identities are in progress, 19,158 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is 3d9abd02b502554b738be2f9d660845a9284128765a5de47d4e041631ea080f8; the uncompressed audit SHA256 is 30c257ce7508c286833b366a3550aba0b2365b059d6dac8c674d8589b493533a.
 
 | Milestone | State |
 | --- | --- |
 | M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
-| M1 | In progress. The source queue has 895 records, including 622 pending, 237 in progress, 22 blocked and 14 verified. |
+| M1 | In progress. The source queue has 895 records, including 616 pending, 237 in progress, 22 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
 | M4 | In progress. Shared details, grouped regional methods and the Void Surplus reward table exist. Broader journeys remain open. |
 | M5 | Open. Full regression, independent review, browser comparison and review-ready PR remain outstanding. |
 
 ## Resume
+
+The latest batch resolves Scorch, Seeker, Retribution and Arcane Steadfast reward identities, the Otak exchange, and Belric and Rania fragment routes. Scorch event access remains unverified. Continue the source and exact-ID item queues.
 
 Inspect git status and read the goal. Continue the pending source queue, then the exact-ID item queue. The Icebind chest and completion rewards are reconciled. The Galleon of Ghouls historical alerts and current Ghoul drops are reconciled. Review remaining conflicting or incomplete source tables against their authoritative context before assigning routes.
 

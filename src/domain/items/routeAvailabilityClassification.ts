@@ -10,6 +10,12 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.sourceKind === "circuit" && route.context.difficulty === "Normal" && route.availability === "available"
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 33: Circuit")) return "rotational";
+    if (route.sourceKind === "mission" && route.sourceId === "data:node/mars/tyana-pass" && route.availability === "available"
+        && route.id.startsWith("route:tyana-fragment/") && route.evidence.some(e => e.source === "official"
+            && e.dataset === "Warframe Update 32.3: Tyana Pass" && e.field === "Guaranteed rotation and Citrine Remnant fragment rewards"
+            && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "mission" && route.sourceId === "data:key/abyssal-beacon" && route.availability === "available"
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 34: Abyss of Dagath" && e.confidence === "verified")
         && route.prerequisites.some(p => p.id === "activity_abyssal_zone")) return "permanent";

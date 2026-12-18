@@ -311,3 +311,7 @@ Three Sortie tests and nine availability/recommendation tests passed. The produc
 ## Abyssal Zone checkpoint
 
 Nine focused tests across three files passed. Production build, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, scoped ESLint, and candidate and both baseline audits passed. Steel Path relative odds remain unpublished in the reviewed sources. Full regression and independent/browser acceptance remain open.
+
+## Identified mod rewards and Tyana fragments
+
+Eleven focused tests across four files passed. Production build, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, scoped ESLint, and candidate and both baseline audits passed. Repeat generation reproduced compressed SHA256 3d9abd02b502554b738be2f9d660845a9284128765a5de47d4e041631ea080f8. Full regression and independent/browser acceptance remain open.

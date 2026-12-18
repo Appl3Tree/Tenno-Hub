@@ -1,3 +1,4 @@
+import { reconcileIdentifiedModRewards, buildIdentifiedModReviews } from "../lib/identifiedModRewards";
 import { normalizeAbyssalRows, reconcileAbyssalVainthorn, buildAbyssalReviews } from "../lib/abyssalVainthorn";
 import { normalizeKullervoRows, reconcileKullervoBane, buildKullervoBaneReviews } from "../lib/kullervoBane";
 import { reconcileSortie, buildSortieReviews } from "../lib/sortieRewards";
@@ -970,7 +971,9 @@ async function main(): Promise<void> {
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
     const icebind = reconcileIcebind(applyHallowedFlameAccess(arcaneProjections.routes), officialRows, effectiveCatalog.recordsById);
     const kullervo = reconcileKullervoBane(icebind.routes, officialRows);
-    const publishableRoutes = reconcileSortie(reconcileAbyssalVainthorn(kullervo.routes, officialRows), officialRows);
+    const publishableRoutes = reconcileIdentifiedModRewards(reconcileSortie(reconcileAbyssalVainthorn(kullervo.routes, officialRows), officialRows), officialRows);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/identified-mod-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildIdentifiedModReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/abyssal-vainthorn-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildAbyssalReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/sortie-reviews.v1.auto.json.gz"),

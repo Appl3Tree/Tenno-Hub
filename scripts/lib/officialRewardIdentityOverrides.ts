@@ -32,6 +32,9 @@ export function resolveNamedModIdentity(name: string, candidates: readonly strin
 // names can omit variant prefixes, so the official table's unprefixed name
 // must not be assigned to Beginner or other variant paths.
 const standardMods: Record<string, string> = {
+    "scorch": "mods:/Lotus/Upgrades/Mods/Pistol/DualStat/FireEventPistolMod",
+    "seeker": "mods:/Lotus/Upgrades/Mods/Pistol/WeaponPunctureDepthMod",
+    "retribution": "mods:/Lotus/Upgrades/Mods/Warframe/AvatarRevengeDamageMelee",
     "magazine warp": "mods:/Lotus/Upgrades/Mods/Rifle/WeaponClipMaxMod",
     "pistol gambit": "mods:/Lotus/Upgrades/Mods/Pistol/WeaponCritChanceMod",
     "deep freeze": "mods:/Lotus/Upgrades/Mods/Pistol/WeaponFreezeDamageMod",
@@ -91,6 +94,15 @@ export function resolveVerifiedStandardModIdentity(name: string, candidates: rea
 
 export function resolveVerifiedOfficialIdentity(name: string, row: OfficialRow, candidates: readonly string[]): { id: string; evidence: SourceEvidence } | null {
     const normalized = name.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+    // Arcane Steadfast has ability-specific listener records with the same name.
+    if (normalized === "arcane steadfast" && row.section === "Missions"
+        && row.sourceId === "data:node/mars/tyana-pass") {
+        const id = "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceOnCast";
+        if (candidates.includes(id)) return { id, evidence: { source: "warframe-wiki",
+            dataset: "Warframe Wiki: Module:Arcane/data", recordPath: id.slice("mods:".length),
+            field: "Arcane Steadfast InternalName", sourceUrl: "https://wiki.warframe.com/w/Module:Arcane/data",
+            confidence: "verified" } };
+    }
     // Sabotage cache quantities are ordinary Polymer Bundle pickups, not the
     // separately named tutorial and raid reward records.
     if (normalized === "polymer bundle" && row.section === "Missions" && row.gameMode === "Caches"

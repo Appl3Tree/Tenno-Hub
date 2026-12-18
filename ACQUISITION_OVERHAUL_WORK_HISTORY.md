@@ -276,3 +276,7 @@ Reconciled 12 mapped item rewards and the separate 4,000 Endo payout against all
 ## Abyssal Zone and Scaldra objectives
 
 Reconciled three Normal Vainthorn slots and added three Steel Path outcomes from the official Update 34 quantities. Steel Path probabilities remain unpublished. The Beacon is a host-consumed access condition with a 5,000 Standing purchase price. Two Scaldra Gas Can rows are verified as mission-local pickups from the official Update 38 Faceoff objective description.
+
+## Identified mod rewards and Tyana fragments
+
+Resolved six published reward slots to exact Scorch, Seeker, Retribution and Arcane Steadfast identities. Normal Circuit tiers remain weekly randomized; the published Tikoloshe event version of Scorch has unverified current access. Added the Otak exchange and six Belric/Rania rotation and collection routes. The collection reward alternates, and Steel Path collection awards seven fragments. The official Update 32.3 notes specify five per normal rotation. [Update 32.3](https://www.warframe.com/en/patch-notes/pc/32-3-0), [Update 33](https://www.warframe.com/en/patch-notes/pc/33-0-0), [Otak](https://wiki.warframe.com/w/Otak).
