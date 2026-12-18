@@ -66,3 +66,7 @@ Added separate Haptic Frond, Vitrific Outcrop and Gravid Blastema routes for Gan
 ## Fortuna gathering checkpoint
 
 Seven exact Orb Vallis resource identities now have separate actionable mining and container routes after Fortuna access. WFCD descriptions identify the vein colors and containers, and the official Fortuna notes list the mining resources. Fourteen scoped reviews preserve unknown yields and selection rates. Full item certification remains open. Continue the next highest-impact pending identity, Pyrol, including its Thumper alternatives.
+
+## Thumper resource tables
+
+The latest candidate has 52,136 routes and 1,890 recipes. Its 152 Thumper resource routes retain unresolved per-defeat probabilities. The source's 144 apparent independent rolls were corrected and eight already-unknown rows retain uncertainty. The queue contains 19,059 pending, 4,544 in progress, 949 verified and three blocked identities. Continue the exact-ID queue and verify Thumper resource membership and yields.

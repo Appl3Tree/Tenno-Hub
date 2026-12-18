@@ -407,3 +407,7 @@ Repeated normalized generation and the candidate audit passed. Focused Deimos an
 ## Fortuna gathering validation
 
 The candidate audit and repeated generation passed. Nine focused source-family tests passed, including shared planner access for seven exact resources. Production build, source, snapshot, availability, obtainability, production and recommendation validators and scoped lint passed. The existing large-chunk warning remains. Resource descriptions come from the pinned WFCD Resources.json and mining names are corroborated by https://www.warframe.com/en/patch-notes/pc/24-0-0. Individual yields and container selection rates remain unresolved.
+
+## Thumper resource validation
+
+Three focused tests passed. The candidate audit, production build, source validation, availability and obtainability checks passed. The candidate route snapshot SHA-256 is 9e522179e652a19efd7f1d638f265d9340ac9dd1eeff448e89fa3d7356858af1. The existing large-chunk build warning remains.

@@ -119,6 +119,7 @@ import { buildCetusFishProcessingRoutes, buildFortunaFishProcessingRoutes, build
 import { buildAcquisitionInputIndex } from "../lib/buildAcquisitionInputIndex";
 import { buildPlanetaryResourceRoutes } from "../lib/planetaryResourceRoutes";
 import { buildZarimanAndDeimosResourceRoutes } from "../lib/zarimanAndDeimosResourceRoutes";
+import { reconcileThumperResourceTables, buildThumperResourceReviews } from "../lib/thumperResourceTables";
 import { buildDeimosSurfaceResourceRoutes, buildDeimosSurfaceResourceReviews } from "../lib/deimosSurfaceResources";
 import { buildFortunaGatheringReviews } from "../lib/openWorldResourceRoutes";
 import { buildEntratiTokenExchangeRoutes } from "../lib/entratiTokenExchangeRoutes";
@@ -992,7 +993,8 @@ async function main(): Promise<void> {
     const kullervo = reconcileKullervoBane(icebind.routes, officialRows);
     const beforeRamsled = reconcileTauSpecimen(reconcileScuttler(reconcileFergolyte(reconcileEterna(reconcileIdentifiedModRewards(reconcileSortie(reconcileAbyssalVainthorn(kullervo.routes, officialRows), officialRows), officialRows), officialRows), officialRows), officialRows));
     const ramsled = reconcileCorpusRamsled(beforeRamsled);
-    const publishableRoutes = [...annotateConflictingTables(ramsled.routes, officialSnapshot.rows),
+    const thumperResources = reconcileThumperResourceTables(ramsled.routes);
+    const publishableRoutes = [...annotateConflictingTables(thumperResources.routes, officialSnapshot.rows),
         ...buildWeeklyTrackBoosters(officialRows, effectiveCatalog.recordsById)];
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
@@ -1047,6 +1049,10 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, reviews: buildNetracellLanthornReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/vendor-identity-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildVendorIdentityReviews(publishableRoutes) }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/thumper-resource-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, entries: thumperResources.crosswalk }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/thumper-resource-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildThumperResourceReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/fortuna-gathering-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildFortunaGatheringReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/deimos-surface-reviews.v1.auto.json.gz"),

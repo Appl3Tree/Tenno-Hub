@@ -832,8 +832,8 @@
     },
     "byChanceKnowledge": {
       "conditional": 8810,
-      "known": 39455,
-      "unknown": 3871
+      "known": 39311,
+      "unknown": 4015
     },
     "byCostKnowledge": {
       "known": 7585,

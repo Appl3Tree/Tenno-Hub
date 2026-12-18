@@ -30,6 +30,7 @@ import { auditNetracellLanthorn, buildNetracellLanthornReviews } from "./lib/net
 import { auditVendorIdentityOffers, buildVendorIdentityReviews } from "./lib/vendorIdentityReviews";
 import { auditGrandmotherFixedOffers, buildGrandmotherFixedReviews } from "./lib/grandmotherFixedOffers";
 import { auditDeimosSurfaceResources, buildDeimosSurfaceResourceReviews } from "./lib/deimosSurfaceResources";
+import { auditThumperResourceTables, buildThumperResourceReviews } from "./lib/thumperResourceTables";
 import { auditFortunaGathering, buildFortunaGatheringReviews } from "./lib/openWorldResourceRoutes";
 import { auditGrandmotherDecorationOffers, buildGrandmotherDecorationReviews } from "./lib/grandmotherDecorationReviews";
 import { auditSyndicatePackAya, buildSyndicatePackAyaReviews, buildSyndicatePackPoolResearch } from "./lib/reconcileSyndicatePackAya";
@@ -371,6 +372,20 @@ if (candidate) {
                 || !/^[a-f0-9]{64}$/.test(e.fingerprint)
                 || e.evidence.some(proof => !target.evidence.some(actual => researchFingerprint(actual) === researchFingerprint(proof)));
         })) throw new Error("Invalid Orokin blueprint projection crosswalk.");
+    const thumperCrosswalk = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/thumper-resource-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+            entries: { routeId: string; sourceId: string; itemId: string; beforeFingerprint: string; beforeChance: { kind: string } }[]
+        };
+    const thumperRouteMap = new Map(routes.map(r => [r.id, r]));
+    if (thumperCrosswalk.entries.length !== 152 || new Set(thumperCrosswalk.entries.map(e => e.routeId)).size !== 152
+        || thumperCrosswalk.entries.filter(e => e.beforeChance.kind === "known").length !== 144
+        || thumperCrosswalk.entries.some(e => !/^[a-f0-9]{64}$/.test(e.beforeFingerprint)
+            || thumperRouteMap.get(e.routeId)?.sourceId !== e.sourceId || thumperRouteMap.get(e.routeId)?.rewardItemId !== e.itemId))
+        throw new Error("Invalid Thumper resource crosswalk.");
+    auditThumperResourceTables(routes);
+    const thumperLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/thumper-resource-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(thumperLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildThumperResourceReviews(routes) }))
+        throw new Error("Stale Thumper resource reviews.");
     auditFortunaGathering(routes);
     const fortunaLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/fortuna-gathering-reviews.v1.auto.json.gz")).toString("utf8"));
@@ -877,7 +892,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const scopedReviews = candidate ? [...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildThumperResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {

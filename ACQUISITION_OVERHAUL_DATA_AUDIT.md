@@ -348,3 +348,7 @@ The earlier table records an earlier checkpoint. The current generated summary r
 ## Fortuna gathering census
 
 The current candidate has 52,136 routes and 1,896 permanent, 497 conditional and 22,162 unproven structural paths. Fourteen scoped vein and container reviews were added. The queue contains 19,082 pending, 4,521 in progress, 949 verified and three blocked identities. Thirty verified acquisition items and 919 verified non-item entities remain distinct.
+
+## Thumper resource table interpretation
+
+The six resource tables have 152 normalized routes. The source's percentages sum to 400%, 600% or 800%, and do not establish independent per-defeat chances. The official [open-world economy announcement](https://forums.warframe.com/topic/1250412-warframe-rebalance-open-world-economies/) describes a tiered multi-resource system. [Update 31.1](https://forums.warframe.com/topic/1299619-update-3110-echoes-of-war/) confirms counterpart tables for Narmer variants. The crosswalk preserves original values and fingerprints. Membership and exact yields remain under review.

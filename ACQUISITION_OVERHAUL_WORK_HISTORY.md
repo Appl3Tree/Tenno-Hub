@@ -364,3 +364,7 @@ Added six routes for three resources, separating each named surface breakable fr
 ## Fortuna gathering
 
 Reconciled seven exact resources with their red or blue mining veins and separate container routes. Added scoped fingerprints and exact-ID availability checks. The shared planner tests verify progression gating for all seven.
+
+## Thumper resource table correction
+
+Digital Extremes announced a multi-resource drop system with tiered tables, and Update 31.1 states that Narmer variants share their counterparts' tables. The flat feed totals 400%, 600% and 800% and does not establish per-defeat probabilities. Corrected 144 independent-roll interpretations and retained uncertainty on eight other rows. The crosswalk preserves prior values and fingerprints. Resource membership and quantities still need current verification.
