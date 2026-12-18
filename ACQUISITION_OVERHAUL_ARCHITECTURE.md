@@ -194,3 +194,7 @@ The coffer has a dedicated route with the exact single-resource identity. Its of
 ## Void Surplus source details
 
 The shared acquisition detail exposes the complete official reward table, the 50,000 Credit purchase limit and the separate escalating Signa roll. The generator checks all published table rows before publishing. The Endo outcome uses the currency reward model with vendor context and cost. Timed booster names remain source-table outcomes until exact catalog identities are established. The two Orokin blueprint StoreItems paths resolve to the matching recipe identities for acquisition lookup. A projection crosswalk retains removed route IDs, evidence and fingerprints.
+
+## Profit-Taker Phase 3
+
+The generic official first and subsequent completion rows are linked to the phase-specific source by exact reward, quantity and chance. The rank gate is shared with other Heists. Direct radiant rewards do not consume an intact relic. One-time first completion and inbox grants remain unverified for recommendation because claim state is untracked. The projection crosswalk preserves removed evidence and distinguishes mismatched relic variants from equivalent category listings.

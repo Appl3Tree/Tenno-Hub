@@ -132,7 +132,6 @@
     "context-mismatch": 16,
     "reward-label-not-mapped": 266,
     "reward-route-missing": 2,
-    "source-identity-unregistered": 10,
     "source-route-missing": 591
   },
   "limitations": [

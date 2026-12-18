@@ -1,3 +1,4 @@
+import { profitTakerPhase3Rows, reconcileProfitTakerPhase3, buildProfitTakerPhase3Reviews, type ProfitTakerProjection } from "../lib/profitTakerPhase3";
 import { researchFingerprint } from "../lib/researchFingerprint";
 import { buildVoidSurplusReport, reconcileVoidSurplus, buildVoidSurplusReviews } from "../lib/voidSurplus";
 import { buildNetracellLanthorn, buildNetracellLanthornReviews } from "../lib/netracellLanthorn";
@@ -740,6 +741,7 @@ async function main(): Promise<void> {
         new Set(relicVaultStatus.vaulted), new Set(relicVaultStatus.baro));
     const relicReconciliation = reconcileOfficialRelicLocations(officialRoutes, relicAcquisitionRoutes);
     const coveredRelicKeys = new Set(relicReconciliation.accepted.map(officialRelicRouteKey).filter((key): key is string => key !== null));
+    const profitTakerRows = profitTakerPhase3Rows(officialRows, effectiveCatalog.recordsById);
     const voidSurplus = buildVoidSurplusReport(officialRows, effectiveCatalog.recordsById);
     const netracellLanthorn = buildNetracellLanthorn(officialRows, effectiveCatalog.recordsById, effectiveSourceIndex);
     const regionalBossReport = buildRegionalBossResourceRoutes(officialRows, effectiveCatalog.recordsById);
@@ -762,7 +764,7 @@ async function main(): Promise<void> {
     const unresolvedOfficialGaps = initialUnresolvedOfficialGaps.filter((gap) => {
         if (gap.rowIndex === undefined) return !(gap.reason === "conflicting-official-rows"
             && gap.candidateIds?.length && gap.candidateIds.every(id => narmerOriginalIds.has(id)));
-        if (voidSurplus.coveredRowIndexes.has(gap.rowIndex) || gap.rowIndex === netracellLanthorn.coveredRowIndex || narmerReport.coveredRowIndexes.has(gap.rowIndex) || regionalBossReport.coveredRowIndexes.has(gap.rowIndex) || currencyReport.coveredRowIndexes.has(gap.rowIndex)) return false;
+        if (profitTakerRows.has(gap.rowIndex) || voidSurplus.coveredRowIndexes.has(gap.rowIndex) || gap.rowIndex === netracellLanthorn.coveredRowIndex || narmerReport.coveredRowIndexes.has(gap.rowIndex) || regionalBossReport.coveredRowIndexes.has(gap.rowIndex) || currencyReport.coveredRowIndexes.has(gap.rowIndex)) return false;
         return gap.row.section !== "Missions" || !coveredRelicKeys.has(officialRelicRowKey(gap.row));
     });
     const rowsResolvedByCurrencies = initialUnresolvedOfficialGaps.filter(gap => gap.rowIndex !== undefined
@@ -847,6 +849,9 @@ async function main(): Promise<void> {
     let basePublishableRoutes = annotateRefreshedModTables(reconcileConclaveVariantResourceSlots(supportedConclave, officialSnapshot.rows), triggerRefresh.sources, triggerRefresh.sourceSha256, triggerRefresh.rows);
     basePublishableRoutes.push(netracellLanthorn.route);
     basePublishableRoutes = reconcileVoidSurplus(basePublishableRoutes, officialRows, effectiveCatalog.recordsById);
+    const profitTakerProjections: ProfitTakerProjection[] = [];
+    basePublishableRoutes = reconcileProfitTakerPhase3(basePublishableRoutes, officialRows, effectiveCatalog.recordsById,
+        entry => profitTakerProjections.push(entry));
     const cellViews = reconcileOrokinCellEnemyViews(basePublishableRoutes, officialSnapshot.rows);
     const fixedCells = reconcileFixedOrokinCellSources(cellViews.routes, officialSnapshot.rows);
     const questCells = reconcileQuestBossCellSources(fixedCells.routes, officialSnapshot.rows);
@@ -929,6 +934,10 @@ async function main(): Promise<void> {
         [...factionSpecters, ...syndicatePackAya, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)],
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
     const publishableRoutes = arcaneProjections.routes;
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phase-3-projections.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, entries: profitTakerProjections.sort((a, b) => a.removedId.localeCompare(b.removedId, "en")) }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phase-3-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildProfitTakerPhase3Reviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/void-surplus-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildVoidSurplusReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/netracell-lanthorn-reviews.v1.auto.json.gz"),

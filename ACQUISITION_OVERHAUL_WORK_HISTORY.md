@@ -219,3 +219,7 @@ Added the guaranteed coffer reward and its scoped review. Preserved the Wiki’s
 ## Void Surplus and blueprint projections
 
 Reconciled six existing Void Surplus reward routes and added Orokin Ducats, Universal Medallions, Legendary Core and the separate one-time Ki’Teer Nobilis Signa. The Signa has an escalating base chance. Endo is recorded as a paid vendor currency payout. The shared source table displays all 17 published outcomes, including the five 24-hour boosters without verified catalog identities. Those five source rows remain blocked. Six duplicate Orokin blueprint StoreItems projections retain their evidence and fingerprints in the crosswalk. The official table and Update 39 establish the cost, visit limit and reward odds.
+
+## Profit-Taker Phase 3
+
+Reconciled the ten first and repeat reward slots with the official table and the Heist documentation. Added the separate Archgun Deployer inbox grant and the Solaris United rank gate. Direct radiant relic rewards no longer require an intact relic or refinement costs. Seven unscoped category projections were linked to their canonical rewards. Two unsupported intact-relic projections were archived without treating them as equivalent rewards. One-time claims remain outside tracked availability.

@@ -222,3 +222,7 @@ The official coffer row and [Update 35](https://www.warframe.com/en/patch-notes/
 ## Void Surplus checkpoint
 
 The candidate now contains 52,056 routes and 24,550 identities. Ten scoped Void Surplus item reviews cover the six corrected existing items, three newly mapped items and the separate Signa. The five 24-hour booster source identities remain blocked. The 15,000 Endo outcome is a currency reward. Six duplicate blueprint projections are documented in `orokin-blueprint-projection-crosswalk.v1.auto.json.gz`. The source queue has 967 records, including 13 blocked, 705 pending, 237 in progress and 12 verified. Exact duplicate groups remain zero. The 4 certified acquisition items and 919 verified non-item dispositions are unchanged.
+
+## Profit-Taker Phase 3 checkpoint
+
+The candidate contains 52,047 routes, 24,550 identities and 1,876 recipes. The ledger has 10,305 scoped reviews covering 13,206 routes. The source queue has 957 records, including 695 pending, 237 in progress, 13 blocked and 12 verified. Ten official first and repeat completion rows resolve to the Phase 3 source. Nine legacy projections were removed, including two unsupported intact-relic projections. The crosswalk retains their IDs, fingerprints and evidence. The candidate still has 19,188 pending items and three blocked items.
