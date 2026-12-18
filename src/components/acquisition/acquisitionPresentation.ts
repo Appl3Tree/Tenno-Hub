@@ -33,7 +33,8 @@ export function describeAcquisitionChance(chance: AcquisitionRoute["chance"]): s
     return `${percent} ${unit}`;
 }
 
-export function acquisitionRouteGroup(route: AcquisitionRoute): "current" | "owned" | "limited" | "historical" | "unverified" {
+export function acquisitionRouteGroup(route: AcquisitionRoute): "current" | "owned" | "limited" | "historical" | "unverified" | "platform" {
+    if (route.id.startsWith("route:syandana-tennogen/") && route.evidence.some(e => e.dataset === "Warframe: TennoGen 101")) return "platform";
     if (route.sourceKind === "relic" && route.context.baseRelicId) return "owned";
     const availability = classifyRouteAvailability(route);
     if (["retired", "currently-inaccessible", "vaulted"].includes(availability)) return "historical";
@@ -43,6 +44,8 @@ export function acquisitionRouteGroup(route: AcquisitionRoute): "current" | "own
 
 /** Remove source catalog bookkeeping prefixes from player-facing labels. */
 export function describeAcquisitionSource(id: string): string {
+    if (id === "data:market/tennogen-steam") return "TennoGen on Steam";
+    if (id === "data:market/tennogen-non-pc") return "TennoGen Market";
     const heist = id.match(/^data:bounty\/solaris\/level-(?:40|50)-60-profittaker-phase-([1-4])$/);
     if (heist) return "Profit-Taker Phase " + heist[1] + ", Orb Vallis";
     if (["data:transient/duviri-murmur-invasion-rewards", "data:transient/duviri-murmur-invasion-rewards-steel-path"].includes(id))
@@ -130,6 +133,9 @@ const prerequisiteLabels = new Map(PREREQ_REGISTRY.map(definition => [definition
 
 /** Resolve tracked requirements to the same labels used by the progression UI. */
 export function describeAcquisitionPrerequisite(id: string): string {
+    if (id === "platform/pc") return "PC";
+    if (id === "account/steam-linked") return "Steam-linked Warframe account";
+    if (id === "platform/licensed-non-pc") return "A licensed non-PC platform";
     if (id === "currency:judgement-points") return "Judgement Points";
     if (id === "activity/mission-caches/all-three") return "Find all three resource caches in the mission";
     if (id === "activity/assassin-death-mark-or-beacon") return "An eligible assassin encounter through a Death Mark or beacon";

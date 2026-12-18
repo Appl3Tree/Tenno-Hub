@@ -112054,6 +112054,2295 @@
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWAkSuraScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWAkSuraScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/61f420adad2a95d3e3462b89",
+        "route:syandana-tennogen/c1b993c8246b3f4c755c17e0"
+      ],
+      "fingerprint": "c3a6e2acf05395c8cc2c7d5de4e3777538037a9f882c7041060d36e8660f5368",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XXVI (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":515}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766488",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766488"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWAkSuraScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWAkSuraScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/4d7971f303e98f8c66755119"
+      ],
+      "fingerprint": "f0db3284636d24d48b3493cc45d54237926b87a096b8873dede584afe4166d21",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766488",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766488"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWAlocanaSyandana|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWAlocanaSyandana",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/8c74bc0cb9af7f36761a301b",
+        "route:syandana-tennogen/c997073e02fdd37fe346fe26"
+      ],
+      "fingerprint": "778183e4fb9ed5a9f6cb9c6019306102a162c914dadc604c4416eed252259ba0",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle LXXIII (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":220}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767753",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2767753"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWAlocanaSyandana|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWAlocanaSyandana",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/084f4a62388b93abdb38ab68"
+      ],
+      "fingerprint": "ed4d3ded4969360aa094a4b39b0b4d41ceff4bd5c9b7ebbdc34539cd7698532e",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767753",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2767753"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWArcturusScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWArcturusScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/8488657db509f9016a9ec6a5",
+        "route:syandana-tennogen/97d82b537732377c00b68665"
+      ],
+      "fingerprint": "2769f73ca6b26a2c2e3454970cadf27c11e6c2824ace058bb37023f863794cc6",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle III (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":1200}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766422",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766422"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWArcturusScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWArcturusScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/e072a003fe6d3432455c0417"
+      ],
+      "fingerprint": "b2407e53b58e9a93bdd034f0fba80173c0519a844eab936525b9ad923a1fa35d",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766422",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766422"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWArmalystSyandana|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWArmalystSyandana",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/5b2357b3511d3f88d621c036",
+        "route:syandana-tennogen/9dee5b768083906f8f978c24"
+      ],
+      "fingerprint": "78f08b4dffae339605b98ce59e7aa3a3253300251b024e87a953952737cacf2c",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XLIX (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":515}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766544",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766544"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWArmalystSyandana|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWArmalystSyandana",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/547f08d67fbeaede804012d1"
+      ],
+      "fingerprint": "0069256a254c755e09ed2d52f4ce5491d2cecb6345d1cbf3675d8608b17ef141",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766544",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766544"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWAropanexSyandana|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWAropanexSyandana",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/6222d929da780b223733a97d",
+        "route:syandana-tennogen/a838834cac890099ae6ebf24"
+      ],
+      "fingerprint": "40a258dc7e10f71d6c97a9e1cb0007d6a488667d15efedb2394114381eef795f",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle LXIII (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":480}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766604",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766604"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWAropanexSyandana|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWAropanexSyandana",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/58e2c55674bd14d7d504aade"
+      ],
+      "fingerprint": "6f18261aa65fc2b3acf9f0d4e06ba037ddcf4ee124382f6981ce9ae13ff16cdc",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766604",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766604"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWBodoScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWBodoScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/a1a2b091b623588399cf6e2d",
+        "route:syandana-tennogen/a30de8e93e8ab03b8517e7c5"
+      ],
+      "fingerprint": "0a090884b296a57ffa1d79e90cd5dbf8ef8737d8dc47a67e1809b5d4c30e8e72",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle III (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":1200}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766423",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766423"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWBodoScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWBodoScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/cc46492d835bbf245b61e962"
+      ],
+      "fingerprint": "d8cecc3b5da7d8d238e54c0819781e415a9e9b1b34108c4d3a47f416e10014a9",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766423",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766423"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWBoltaraScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWBoltaraScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/39f646ec5c9c077a67d56388",
+        "route:syandana-tennogen/e71d6e68bbf7087c15f6d991"
+      ],
+      "fingerprint": "3ce6e571ef53afd155297b0405315cdd046230ddaebf1e4d064b2e06fecc6f86",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle IV (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":600}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766412",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766412"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWBoltaraScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWBoltaraScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/a12a8d7bfc0b861dde0504eb"
+      ],
+      "fingerprint": "bab072e9218078d522ed70c77990afe7aa17dc595924221ed895109362e953ca",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766412",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766412"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWChemtankSyandana|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWChemtankSyandana",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/4ec2271bf96a015f28e5ce63",
+        "route:syandana-tennogen/e2e95230872f0daf5e9fc26b"
+      ],
+      "fingerprint": "f3245cf1d6877a43b3fca1ba145ec99f6645dfea0c9278a4612af6258cb86cd0",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle LXIX (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":430}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767751",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2767751"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWChemtankSyandana|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWChemtankSyandana",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/e6cfd4282927ccbc4ad54b11"
+      ],
+      "fingerprint": "ae1308c555ef57a656e5eca1219bcee7af1f997ac59bca85e5cb2270dccb4a04",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767751",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2767751"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWCoronaScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWCoronaScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/95097735cb23aaf8ffd5b634",
+        "route:syandana-tennogen/98f96f944760ca8ad7a781f8"
+      ],
+      "fingerprint": "489b177cd41e2f97d116bdd87c5d247f23f1fe8dbf904156d22c36367dd6cf46",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XX (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":345}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766467",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766467"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWCoronaScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWCoronaScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/02b6e122d582f7ea2a956d60"
+      ],
+      "fingerprint": "263dbd1cbc4539ed627a08a92951a4fe11642957c393b59be7c5914bf416638e",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766467",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766467"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWCovenantScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWCovenantScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/13c40f0abad0932990327bed",
+        "route:syandana-tennogen/5111cd581f03fabcfdfa5a31"
+      ],
+      "fingerprint": "5e50645d3294c434c7a9ea6c443f868166d66874d0496cf825e6970dd1af8410",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle X (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":775}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766440",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766440"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWCovenantScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWCovenantScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/f31828ef84d82883a3a3c4ac"
+      ],
+      "fingerprint": "964665f84ac249acd33bfe69343b5c21b4039824704a1156006ce5dc8bd950e4",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766440",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766440"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWCryonaScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWCryonaScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/3ddd897e3e5629b5d30b5161",
+        "route:syandana-tennogen/65b44cd59ceead4a94d3c7f0"
+      ],
+      "fingerprint": "3dac663e074b5d33fc10d68df877e024cc47ae2e824d922eee2977e4c6f00398",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XVIII (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":480}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766463",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766463"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWCryonaScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWCryonaScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/6740d9862c9771526a919202"
+      ],
+      "fingerprint": "1fdcbf928dc580b6dc879496c7d36df32a7a1038db93d73ef45faea82323007c",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766463",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766463"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDeruScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDeruScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/1e415941d034a2e2e4581cee",
+        "route:syandana-tennogen/492e6a9508f1d8e8f6afc4d1"
+      ],
+      "fingerprint": "37d517fa52b8163353a75bf889915a93ffdc0590726c375759866f445124906f",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle IV (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":600}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766413",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766413"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDeruScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDeruScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/8e2fe36fb4f62fb005c89466"
+      ],
+      "fingerprint": "1887649b32fd1a6ff0fdf4cf1d69bfa9a03a3778fa6b0256145d897355aafc14",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766413",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766413"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDespotScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDespotScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/80fa1cd71ea69268b1f05c68",
+        "route:syandana-tennogen/a8b5385b9ac99b96876d52fa"
+      ],
+      "fingerprint": "b0e8439029e479aa72dd762674823d3dd4ed13c1e8f8fdd3411da9b2677889a3",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XXVI (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":515}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766489",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766489"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDespotScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDespotScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/2b1ab09df7c18daefc06d684"
+      ],
+      "fingerprint": "a2f0e4ea7bdfecb606575cd2233b912bfb0870579d74f38d327201faef2e84b9",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766489",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766489"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDiablilloSyandana|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDiablilloSyandana",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/8718bce94c3b41a34c29db80",
+        "route:syandana-tennogen/b586ca0a90f4be2af7b5ff02"
+      ],
+      "fingerprint": "a872ee2b3135eeb5a91e5e7920f36cda59e71156d33a305869932948ec8d2ef8",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XLIX (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":515}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766545",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766545"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDiablilloSyandana|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDiablilloSyandana",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/a88743b7a8ebe300f9f59fee"
+      ],
+      "fingerprint": "cf48417d15ab380f2ba0db94ca173d61d4195e621e947fc98125cf8b169b0fae",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766545",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766545"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDisconnectScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDisconnectScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/557ea9692a11e3bcd9f57114",
+        "route:syandana-tennogen/773ab1b14f3bf63423f2daa5"
+      ],
+      "fingerprint": "b7f0b485efd79f92b0c6290a025079be01a3b0bdb2ee07edcf80a8c69c516db2",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle IV (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":600}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766414",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766414"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDisconnectScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDisconnectScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/a8c2b8912eb63207805b784e"
+      ],
+      "fingerprint": "c58d1b4a11e77d5bff3857e8f1bc444aabc3cd22d3dd74a3b17e5b9e9a4e5800",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766414",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766414"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDominusCape|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDominusCape",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/d294396bb0aafd21fe62cba0",
+        "route:syandana-tennogen/fb4a3596496b485612d63f4a"
+      ],
+      "fingerprint": "894f9fabfcd81f401363f3529053ad9613188ef8b3cd7a39d6e80a1299404fc5",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XXXVI (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":575}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766528",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766528"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDominusCape|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDominusCape",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/25548a809c0d8ec8c4367233"
+      ],
+      "fingerprint": "e93abd781807a9b3d85cd99fdd56476ea9c32922e1f0790c271b935c50b41a8d",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766528",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766528"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDraugenSyandana|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDraugenSyandana",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/00cb7c380b756535f852e755",
+        "route:syandana-tennogen/dc4288a3abfbab7b883a2550"
+      ],
+      "fingerprint": "e3ff4e13dfe9df895e7793d2793b1a3488aef5f6b6608681724824949e299509",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle LXIV (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":530}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766611",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766611"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDraugenSyandana|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDraugenSyandana",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/94d25ff1ddb9a85a1dfa0fa9"
+      ],
+      "fingerprint": "f80bd75795f4dce8b9019c5bab63cb80338681db216d82ee4a124dfb8c329797",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766611",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766611"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDueVolpiScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDueVolpiScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/45cc814c706d3ff78127d840",
+        "route:syandana-tennogen/576637742f99c6862845f320"
+      ],
+      "fingerprint": "f881f7340ebebfe244e51f675adc1214636604b5e982afa670ac838de055ad62",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XXVI (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":515}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766490",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766490"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWDueVolpiScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWDueVolpiScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/90918e19f98251bd1aa8f7a2"
+      ],
+      "fingerprint": "f7756f9354949eaaf8b01bfdd264ae4821ff204ba704719c4b2e4b0db7672112",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766490",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766490"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWEklisSyandana|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWEklisSyandana",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/2dd9bf2cd7ff9ea43b8b2a45",
+        "route:syandana-tennogen/fd5e860b994876f4c887cfcf"
+      ],
+      "fingerprint": "a88471a76cd41f2e900643c55916b94aa8501c30bc434e2cb6ebeafca0c3ff36",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle LXIV (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":530}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766610",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766610"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWEklisSyandana|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWEklisSyandana",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/54736c5d09961fc813f7f6bf"
+      ],
+      "fingerprint": "7e6e7ca2a031b88608efeb0931384c63a6619f9bf71c14ae9c9f5ed19437d156",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766610",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766610"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWEzrielSyandana|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWEzrielSyandana",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/0bb268b96ea2c0635c9d9463"
+      ],
+      "fingerprint": "fd3a312755b6907460f444231df40c4bad9954e5428733da2c3640b75d20a661",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767594",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2767594"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWEzrielSyandana|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWEzrielSyandana",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/62cfb15e3bdf8575cdf6cdb6"
+      ],
+      "fingerprint": "d398d048d471a587c2a8642891db9d3212ca63cd132b25a0bdd5247a0f16fd47",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767594",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2767594"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWFeiSyandana|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWFeiSyandana",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/672acd9ccf4c00565e9e0b2e",
+        "route:syandana-tennogen/af910673d509b9a18289bb73"
+      ],
+      "fingerprint": "041d8cb4418956bb952ea53582ab4aee273f3856d8c4153aa69ec802973bec5b",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle LXV (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":485}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766617",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766617"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWFeiSyandana|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWFeiSyandana",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/c50c15303bdcace7bf2597e9"
+      ],
+      "fingerprint": "9e0784985773e20cc1fac4e33ea515fc248328d7bab025fdc79d55c642c3455d",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766617",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766617"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWGothicaSyandana|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWGothicaSyandana",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/92b0070f09614bd537837c5c"
+      ],
+      "fingerprint": "9ad3f5bdab6e2cc7c0b5998de65310b6dfe3ac75f46331432cc2c95c2aa97f30",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2777107",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2777107"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWGothicaSyandana|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWGothicaSyandana",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/a068aaa7a9cd4556bdf5429d"
+      ],
+      "fingerprint": "ff1f59ddb0ca0be78cf0eff5099f517a3b1029e4d792bc25e0f4fa7adc780023",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2777107",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2777107"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWIcariusScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWIcariusScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/ac0a3fc6ee95f34c29c631be",
+        "route:syandana-tennogen/ec6d3f4ea3e4eb0ce8b844a4"
+      ],
+      "fingerprint": "9c5d6cc94c76ae77af4e46eb7bac6088f7ddd24b3406a2e27e73a427ec46e774",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XXXI (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":515}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766499",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766499"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWIcariusScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWIcariusScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/46bc57a7aa9aa69ffbf35b16"
+      ],
+      "fingerprint": "9077d4b18289a3fe13ebaa61b645bff4b5b9fd3b57d6a49e4c8e28ca22ef9ee6",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766499",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766499"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWIncubusScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWIncubusScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/17518b73d14abe928e50c19b",
+        "route:syandana-tennogen/32c54b773387177ef228df97"
+      ],
+      "fingerprint": "7a4be1609ce574b2a8020040825bf1b66c6a69697858b41765d5a025c55fc718",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle X (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":775}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767071",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2767071"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWIncubusScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWIncubusScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/3dab343859c0f4dc941c860a"
+      ],
+      "fingerprint": "4984cd8004eff955450404caaf62da606070552ac658795d91644cf9e48aa6be",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2767071",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2767071"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWJotunheimMusic|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWJotunheimMusic",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/10e87535ed8f05b9cd1be197",
+        "route:syandana-tennogen/b68fe13847ba537d7cf2ce53"
+      ],
+      "fingerprint": "6c206bf05a090c5a0609155a0ea203c572859af4ca75728e9c63c2e61404bb71",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle LVIII (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":485}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766591",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766591"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWJotunheimMusic|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWJotunheimMusic",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/b5fa845b5f8a1e9fc6adc9aa"
+      ],
+      "fingerprint": "fe8ddf84106bb2d568f8847e63b0088e976365492568fb6e1d192929203c7042",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766591",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766591"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWJotunheimScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWJotunheimScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/0dc961b5d9fd2fbfc98a05ee",
+        "route:syandana-tennogen/f6b138f47e79fa6455fdd193"
+      ],
+      "fingerprint": "4b373efa838ccabdbab6006fb7639df600c8c9ed2c6401e7923069b0afe5e7b7",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XLIV (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":655}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766539",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766539"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWJotunheimScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWJotunheimScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/af836ebffdad322767958146"
+      ],
+      "fingerprint": "57b50fa3dc923995834521ba271c113e1b1f8c312efc0f52980dd0248ef0d1bf",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766539",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766539"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWKunshuScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWKunshuScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/0464181a9ff209c81392a081",
+        "route:syandana-tennogen/f46cf3057081df95e87ca080"
+      ],
+      "fingerprint": "bc72236b8b6af29380b1f8c8f54fcf47bb1ab10fa2ed87fed585b0ab135bec1b",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XXXI (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":515}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766500",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766500"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWKunshuScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWKunshuScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/fc158c00a83361ce5d3a7a47"
+      ],
+      "fingerprint": "2bbde4c243b16272250acb357a138061c2baeb5daac048227ba2c7e0780f1901",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766500",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766500"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWRSixSpitefireScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRSixSpitefireScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/1cd53ed6ed2a2c071313c032",
+        "route:syandana-tennogen/d9eeeb9583717c500cc56cee"
+      ],
+      "fingerprint": "7af959760ae99b162ae0370ff972821c475c65541e8895344bcf6cedb8e54ec4",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle VI (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":330}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766430",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766430"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWRSixSpitefireScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRSixSpitefireScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/5b07c26d51b8308a9312bd0a"
+      ],
+      "fingerprint": "771466daf53300695a901909fb4236a1985b3325d7fcdd6e034c86f49d93c181",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766430",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766430"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWRThreeAquirosScarf|data:market/tennogen-non-pc",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRThreeAquirosScarf",
+      "sourceId": "data:market/tennogen-non-pc",
+      "routeIds": [
+        "route:syandana-tennogen/22439b87bf141a09e8701c00",
+        "route:syandana-tennogen/4b8c1afcc99952b1900a4c84"
+      ],
+      "fingerprint": "6a87ea43b0f1e7e2ff62c44b1a38b7ac183cb25795ee22550d3f34d39931fc73",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[{\"context\":{\"variant\":\"Licensed non-PC platforms\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":105}]},{\"context\":{\"variant\":\"Licensed non-PC · TennoGen Bundle XI (full bundle price)\"},\"costs\":[{\"currencyId\":\"currency:platinum\",\"amount\":320}]}]",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/licensed-non-pc\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766446",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766446"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SWRThreeAquirosScarf|data:market/tennogen-steam",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRThreeAquirosScarf",
+      "sourceId": "data:market/tennogen-steam",
+      "routeIds": [
+        "route:syandana-tennogen/f44ae7d107b036dfd3eb9142"
+      ],
+      "fingerprint": "74b4aa9ffc243fe06bfba8a58af83afbdf3f192c37486c42bf8a3bea727f47a6",
+      "scope": "tennogen-syandana-platform",
+      "status": "in progress",
+      "nextAction": "Confirm platform licensing and any additional acquisition methods.",
+      "disposition": "Platform-specific TennoGen purchase",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "Real-money Steam price varies by region",
+        "prerequisites": "[{\"kind\":\"other\",\"id\":\"platform/pc\"},{\"kind\":\"other\",\"id\":\"account/steam-linked\"}]",
+        "availability": "Platform and license restricted",
+        "scope": "Documented PC Steam and licensed non-PC offers. Other methods and platform licensing remain open."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766446",
+          "scope": "TennoGen platform availability",
+          "version": "revision:2766446"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/tennogen-101",
+          "scope": "PC Steam and non-PC Platinum purchases",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/crossprogression",
+          "scope": "Licensed non-PC TennoGen access",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }

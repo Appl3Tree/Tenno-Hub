@@ -73,6 +73,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     // Market (only two useful buckets)
     { id: "data:market/credits", label: "Buy from the Market (Credits)", type: "vendor" },
     { id: "data:market/platinum", label: "Buy from the Market (Platinum)", type: "vendor" },
+    { id: "data:market/tennogen-steam", label: "TennoGen on Steam", type: "vendor" },
+    { id: "data:market/tennogen-non-pc", label: "TennoGen Market", type: "vendor" },
 
     { id: "data:extractor/europa", label: "Resource Extractor on Europa", type: "other" },
     { id: "data:extractor/void", label: "Resource Extractor on the Void", type: "other" },
@@ -305,7 +307,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:activity/deimos/conservation", label: "Earn from conservation in Cambion Drift", type: "drop", prereqIds: ["hub_necralisk"] },
     { id: "data:activity/fortuna/conservation", label: "Earn from conservation in Orb Vallis", type: "drop", prereqIds: ["hub_fortuna"] },
     { id: "data:activity/plants/scanning", label: "Scan plants in missions with a Codex or Synthesis Scanner", type: "drop" },
-    { id: "data:vendor/earth/ordis/vestigial-motes", label: "Exchange Vestigial Motes with Ordis (Drifter’s Camp)", type: "vendor", prereqIds: ["quest_jade_shadows"] },
+    { id: "data:vendor/earth/ordis/vestigial-motes", label: "Exchange Vestigial Motes with Ordis (Drifterï¿½s Camp)", type: "vendor", prereqIds: ["quest_jade_shadows"] },
     { id: "data:activity/ascension", label: "Earn from Ascension missions", type: "drop", prereqIds: ["quest_jade_shadows"] },
     { id: "data:duviri/intrinsics/riding-9", label: "Earn by reaching Riding Intrinsics Rank 9 in Duviri", type: "other", prereqIds: ["quest_the_duviri_paradox"] },
     { id: "data:railjack/intrinsics/command-9", label: "Earn by reaching Command Intrinsics Rank 9 in Railjack", type: "other", prereqIds: ["quest_rising_tide", "system_railjack_intrinsics"] },

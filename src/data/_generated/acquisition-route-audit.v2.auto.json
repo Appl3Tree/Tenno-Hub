@@ -219,7 +219,7 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "5ee03b5219fd2e8fb32990fdec3e84a7e8fc418d5747c855dffe0a5108c021d0",
+      "sha256": "a735d4b212fd8a1bf88edfeaecb6a38012a81f8e354b1d29f19c39bc70069c95",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13514,
     "unmatchedLabels": -7860,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 16958,
-    "allRouteCount": 17963,
-    "routeRewardCatalogIds": 6600,
+    "rawDropRouteCount": 17043,
+    "allRouteCount": 18048,
+    "routeRewardCatalogIds": 6629,
     "displayableCoverage": null
   },
   "current": {
@@ -418,9 +418,9 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52347,
-    "routeRewardCatalogIds": 9192,
-    "routeRewardCatalogIdsOutsideDisplayable": 6061,
+    "routeCount": 52432,
+    "routeRewardCatalogIds": 9221,
+    "routeRewardCatalogIdsOutsideDisplayable": 6090,
     "displayableCatalogItems": 5996,
     "catalogItemsWithRoutes": 3131,
     "catalogItemsWithoutRoutes": 2865,
@@ -822,7 +822,7 @@
       "enemy": 9121,
       "event": 170,
       "invasion": 47,
-      "market": 664,
+      "market": 749,
       "mission": 13142,
       "nightwave": 141,
       "other": 615,
@@ -832,23 +832,23 @@
     },
     "byChanceKnowledge": {
       "conditional": 9464,
-      "known": 39479,
+      "known": 39564,
       "unknown": 3404
     },
     "byCostKnowledge": {
-      "known": 7627,
+      "known": 7656,
       "none": 40375,
-      "partially-known": 70,
-      "unknown": 4275
+      "partially-known": 97,
+      "unknown": 4304
     },
     "byPrerequisiteKnowledge": {
-      "known": 6203,
+      "known": 6288,
       "none": 21,
       "partially-known": 24163,
       "unknown": 21960
     },
     "byAvailability": {
-      "available": 29918,
+      "available": 30003,
       "retired": 30,
       "temporarily-unavailable": 67,
       "unknown": 22332

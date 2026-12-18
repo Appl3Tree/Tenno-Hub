@@ -1,3 +1,4 @@
+import { buildTennoGenSyandanaRoutes, buildTennoGenSyandanaReviews, type TennoGenSyandanaResearch } from "./lib/tennogenSyandanaResearch";
 import { buildSyandanaMarketRoutes, buildSyandanaMarketReviews, type SyandanaMarketResearch } from "./lib/syandanaMarketResearch";
 import { reconcileRailjackBattleEnemyDrops, buildRailjackBattleEnemyReviews, type RailjackBattleWiki } from "./lib/railjackBattleModEnemyDrops";
 import { reconcileRailjackPointOfInterestCaches, buildRailjackPointOfInterestReviews } from "./lib/railjackPointOfInterestCaches";
@@ -1043,6 +1044,18 @@ if (candidate) {
     const syandanaExpected = buildSyandanaMarketRoutes(routes.filter(r => !syandanaIds.has(r.rewardItemId)), syandanaCatalog,
         syandanaExports, syandanaResearch).sort((a,b) => a.id.localeCompare(b.id));
     if (researchFingerprint(syandanaRoutes) !== researchFingerprint(syandanaExpected)) throw new Error("Stale Syandana Market routes.");
+    const tennogenResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/tennogen-syandana-wiki-research.v1.json", "utf8")) as TennoGenSyandanaResearch;
+    const tennogenIds = new Set(tennogenResearch.entries.map(e => e.itemId));
+    const tennogenCatalog = Object.fromEntries(tennogenResearch.entries.map(e => [e.itemId, { displayName: e.name }]));
+    const tennogenExpected = buildTennoGenSyandanaRoutes(routes.filter(r => !tennogenIds.has(r.rewardItemId)), tennogenCatalog,
+        syandanaExports, tennogenResearch).sort((a,b) => a.id.localeCompare(b.id));
+    const tennogenActual = routes.filter(r => r.id.startsWith("route:syandana-tennogen/")).sort((a,b) => a.id.localeCompare(b.id));
+    if (researchFingerprint(tennogenExpected) !== researchFingerprint(tennogenActual)) throw new Error("Stale TennoGen routes.");
+    for (const expected of buildTennoGenSyandanaReviews(routes)) {
+        const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
+        if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)
+            throw new Error("Stale TennoGen review: " + expected.key);
+    }
     const syandanaMigration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/syandana-bundle-review-migration.v1.json", "utf8")) as {
         schemaVersion: number; reason: string; entries: Array<{ priorReview: { key: string; fingerprint: string };
             priorRoutes: typeof routes; currentFingerprint: string }> };
@@ -1195,7 +1208,7 @@ for (const review of reviews.reviews) {
     }
     if (!review.fingerprint) continue;
     const facts = review.scope === "recipe" ? recipesById.get(review.sourceId)
-        : ["railjack-battle-enemy-drop", "syandana-market"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
+        : ["railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
             .sort((a,b) => (a as { id: string }).id.localeCompare((b as { id: string }).id)) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);

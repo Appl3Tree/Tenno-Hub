@@ -102,6 +102,8 @@ const report = {
         distinctEnemyModSlots: routes.filter(r => r.evidence.some(e => e.field === "Distinct enemy mod table distribution")).length,
         silverGroveLegacyRecipeOverrides: (JSON.parse(readFileSync("scripts/data/farmingPlannerOverrides.v1.json", "utf8")) as { overrides: { id: string }[] }).overrides.filter(o => o.id === "recipe.silver-grove-legacy-quest-key").length,
         silverGroveInternalIdentities: items.filter(i => ["items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain", "items:/Lotus/Types/Keys/FairyQuestKeyBlueprint"].includes(i.id) && i.disposition === "verified non-item entity").length,
+        tennoGenPlatformOffers: routes.filter(r => r.id.startsWith("route:syandana-tennogen/")).length,
+        tennoGenPlatformIdentities: new Set(routes.filter(r => r.id.startsWith("route:syandana-tennogen/")).map(r => r.rewardItemId)).size,
         syandanaMarketOffers: routes.filter(r => r.id.startsWith("route:syandana-market/") && !r.context.variant).length,
         syandanaBundleOffers: routes.filter(r => r.id.startsWith("route:syandana-market/") && !!r.context.variant).length,
         railjackBattleEnemyRoutes: routes.filter(r => r.evidence.some(e => e.field === "Railjack Battle mod enemy table and independent mod-drop trigger")).length,

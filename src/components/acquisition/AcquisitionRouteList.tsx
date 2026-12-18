@@ -16,7 +16,7 @@ const methodNames: Record<AcquisitionRoute["sourceKind"], string> = {
 type MethodFilter = "all" | AcquisitionRoute["sourceKind"];
 type RouteSort = "source" | "chance";
 const headings = { current: "Current methods", owned: "Owned relic openings", limited: "Time-limited or rotating methods",
-    unverified: "Availability unverified", historical: "Unavailable methods" };
+    unverified: "Availability unverified", historical: "Unavailable methods", platform: "Platform-specific methods" };
 function itemName(id: string | null): string {
     const currency = describeAcquisitionCurrency(id);
     if (currency) return currency;
@@ -40,7 +40,7 @@ export function AcquisitionRouteList({ routes, relicMissionStatus }: {
     const groups = useMemo(() => {
         const needle = query.trim().toLowerCase();
         const result: Record<ReturnType<typeof acquisitionRouteGroup>, AcquisitionRoute[]> = {
-            current: [], owned: [], limited: [], unverified: [], historical: [],
+            current: [], owned: [], limited: [], unverified: [], historical: [], platform: [],
         };
         const chanceValue = (r: AcquisitionRoute) => r.chance.kind === "known" ? r.chance.value : -1;
         const titles = new Map(routes.map(r => [r.id, describeAcquisitionRouteTitle(r)]));
@@ -95,6 +95,7 @@ export function AcquisitionRouteList({ routes, relicMissionStatus }: {
                 <h4 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{headings[group]} · {rows.length}</h4>
                 {group === "owned" && <p className="text-xs text-[color:var(--wf-text-muted)]">Opening requires the listed relic and a matching Void Fissure. Its acquisition is tracked separately.</p>}
                 {group === "historical" && <p className="text-xs text-[color:var(--wf-text-muted)]">These sources cannot currently be farmed. Owned vaulted relics can still be opened.</p>}
+                {group === "platform" && <p className="text-xs text-[color:var(--wf-text-muted)]">TennoGen purchases depend on the platform and its license. PC and non-PC purchases have separate access.</p>}
                 {group === "limited" && <p className="text-xs text-[color:var(--wf-text-muted)]">Availability depends on the active event or rotation.</p>}
                 {visible.map(rows => rows.length === 1 ? <RouteCard key={rows[0]!.id} route={rows[0]!} /> :
                     isRewardQuantityGroup(rows) ? <QuantityTable key={rows[0]!.id} routes={rows} /> :

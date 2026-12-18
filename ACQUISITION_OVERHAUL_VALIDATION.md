@@ -589,3 +589,9 @@ Two focused tests, the candidate audit, farming availability and obtainability a
 Aculea, Durumi, Garkulek and Huitzilin now have documented individual offers. Four previously missing bundle offers were verified. The Huitzilin component price is corroborated at 95 Platinum by its collection and Public Export. Three prior bundle reviews retain their original fingerprints and route facts in the migration record.
 
 Focused tests, candidate audit, farming availability and obtainability, search audit and scoped lint pass. The earlier production build remains the latest build validation. The optimizer queue is unchanged.
+
+## TennoGen platform validation
+
+Twenty-nine Syandanas have separate PC Steam and licensed non-PC Platinum offers. Twenty-seven bundle offers were corroborated against their own Wiki revisions and component prices. The official TennoGen and cross-progression guides support the platform distinctions. Platform-specific methods are shown in their own section and excluded from unconditional farming recommendations. Regional Steam prices remain unrecorded.
+
+Seventeen focused tests, the candidate audit, farming availability and obtainability, search audit, scoped lint, TypeScript and production build pass. The existing Vite large-chunk warning remains. The optimizer queue is unchanged.

@@ -2,19 +2,19 @@
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
   "routesWithInheritedGates": 15084,
-  "routeCount": 52347,
+  "routeCount": 52432,
   "byAvailability": {
     "currently-inaccessible": 67,
     "event-limited": 1599,
     "permanent": 36433,
     "retired": 30,
     "rotational": 498,
-    "unknown": 13720
+    "unknown": 13805
   },
   "byPrerequisites": {
     "known": 6217,
     "partially-known": 16884,
-    "unknown": 29246
+    "unknown": 29331
   },
   "bySourceKind": {
     "alert": {
@@ -48,7 +48,7 @@
     "market": {
       "permanent": 648,
       "retired": 2,
-      "unknown": 14
+      "unknown": 99
     },
     "mission": {
       "event-limited": 1449,
@@ -205,6 +205,10 @@
       "routes": 57
     },
     {
+      "sourceId": "data:market/tennogen-non-pc",
+      "routes": 56
+    },
+    {
       "sourceId": "data:vendor/syndicate/vox-solaris",
       "routes": 56
     },
@@ -278,10 +282,6 @@
     },
     {
       "sourceId": "data:bounty/solaris/level-100-100-orb-vallis-bounty",
-      "routes": 42
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-30-50-orb-vallis-bounty",
       "routes": 42
     }
   ]
