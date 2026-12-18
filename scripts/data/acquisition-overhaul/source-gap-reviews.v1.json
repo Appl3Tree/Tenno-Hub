@@ -842,6 +842,106 @@
         }
       ],
       "nextAction": "Verify remaining encounter-specific requirements and alternative sources."
+    },
+    {
+      "key": "official-drop-table:02f493b86cbe3273b1308ae3ca2f748dcd8e058e5d29a27d5619ba4880a431ff:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Named Raptor Europa regional roll documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Named variant 10 percent outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Three named encounter variants"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah assassination location"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Europa resource selection and quantities"
+        }
+      ],
+      "nextAction": "Verify any further variant-specific spawn or acquisition alternatives."
+    },
+    {
+      "key": "official-drop-table:3de69e5dd4d2adb5234498c0d32b7b9429e1e9108c371b6042c85bb64b292f3a:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Named Raptor Europa regional roll documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Named variant 10 percent outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Three named encounter variants"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah assassination location"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Europa resource selection and quantities"
+        }
+      ],
+      "nextAction": "Verify any further variant-specific spawn or acquisition alternatives."
+    },
+    {
+      "key": "official-drop-table:59e45d15bced5d2f1ba845d4497b4314102791815d21b91fc67d29a3551ab244:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "in progress",
+      "disposition": "Named Raptor Europa regional roll documented",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Named variant 10 percent outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Three named encounter variants"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah assassination location"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Europa resource selection and quantities"
+        }
+      ],
+      "nextAction": "Verify any further variant-specific spawn or acquisition alternatives."
+    },
+    {
+      "key": "official-drop-table:ea2c185975b7c1da621f86bc794f911ffe9668507095048b04040b6680e33bdd:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "blocked",
+      "disposition": "Generic Raptor spawn unverified",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Generic table has a different outer roll"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Three named encounter variants"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah assassination location"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Europa resource selection and quantities"
+        }
+      ],
+      "nextAction": "Determine whether the generic Raptor table represents a separately obtainable current spawn."
     }
   ]
 }

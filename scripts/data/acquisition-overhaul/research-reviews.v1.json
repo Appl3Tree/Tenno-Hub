@@ -88376,6 +88376,546 @@
       "nextAction": "Verify remaining encounter requirements and alternative acquisition methods.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "24d37c8710bba2ed4dab7015f02ca0c2e7e9e3bfc4c428c25ec322cbde30ccb2"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/NeuralSensor|data:resourcebyavatar/raptor-ns",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+      "sourceId": "data:resourcebyavatar/raptor-ns",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:3ac636484a644077ecbb4ff5\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.5,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Neural_Sensors",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "1930fb340cdafacf55978f5197aea3074b5d1c55cef48060a909219218925d5a"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Morphic|data:resourcebyavatar/raptor-ns",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+      "sourceId": "data:resourcebyavatar/raptor-ns",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/1095ac2e02ddcdf88dcd8344\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.005,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "574e4959bb9d97b9f4fd03c7c223648b90dab08a14b3d4d59e598bc9ed869e27"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/raptor-ns",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/raptor-ns",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/692b77a3e372c5038e1372e2\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7a6c1d57726654329535764e2cf6a668b2d3141c698541b20310af2715cc6f3e"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/EnergyFragment|data:resourcebyavatar/raptor-ns",
+      "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
+      "sourceId": "data:resourcebyavatar/raptor-ns",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/6ec626f71f234cc4fca49bdc\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.11055,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "94d612aab1425e7c1a2abed3d43eaa908cd290a5650a4b19b9b58ddaac9d7e56"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/ControlModule|data:resourcebyavatar/raptor-ns",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
+      "sourceId": "data:resourcebyavatar/raptor-ns",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/44918a00b37425901f87ce12\"]",
+        "quantity": "[[1,3]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.005,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3ce4581233ff85ee04c11cb91ea033e3658aab737d26879269e2da090ab64aea"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/NeuralSensor|data:resourcebyavatar/raptor-mt",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+      "sourceId": "data:resourcebyavatar/raptor-mt",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:8a669fdcd25d8eac068532b1\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.5,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Neural_Sensors",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "18d82a8fbf41809578e0cf25d63741476d85e8bea444c06ce3c71c8f4198a25d"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Morphic|data:resourcebyavatar/raptor-mt",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+      "sourceId": "data:resourcebyavatar/raptor-mt",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/c6c8ba20d8c0d83f33b84a90\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.005,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9a1fce84ec6b5444dd04b6b2289ac6c31bfe78a1f18de4b4a990434c3cf72560"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/raptor-mt",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/raptor-mt",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/ddf39b53bbba3e23b4435052\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "70a9af363575a64933ae8bdf7a0cefcfade68bc64752f2d8e734d4bc2d718fc0"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/EnergyFragment|data:resourcebyavatar/raptor-mt",
+      "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
+      "sourceId": "data:resourcebyavatar/raptor-mt",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/d8256846bbba0d462af48c23\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.11055,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8c86f8b1aed80962d96a65678efb314295e1828a5080c8c6e871bccc3182c9d1"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/ControlModule|data:resourcebyavatar/raptor-mt",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
+      "sourceId": "data:resourcebyavatar/raptor-mt",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/1b76edf50d88e408624eb0b0\"]",
+        "quantity": "[[1,3]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.005,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "30a70eb42cb6455e547b3ac92b94584a5e0634c4d239b6dd8683d7ff2fc7d5ba"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/NeuralSensor|data:resourcebyavatar/raptor-rv",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+      "sourceId": "data:resourcebyavatar/raptor-rv",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:e2d956fe2fbd862ec7c5f9ec\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.5,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Neural_Sensors",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a55bfbac691f8437a64d0a769ca627e0c30d5afa4a6b9e13b22017404874f856"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Morphic|data:resourcebyavatar/raptor-rv",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+      "sourceId": "data:resourcebyavatar/raptor-rv",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/d7402d33f6dcd937d24937e9\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.005,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "81eb9fef8e20b1577bcb0a97cfdf0589f402010dd186c33918aaa92a1681cc44"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:resourcebyavatar/raptor-rv",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:resourcebyavatar/raptor-rv",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/72b07a4f15903df131cf81d9\"]",
+        "quantity": "[[15,25]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.37939999999999996,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b8bcb4714f1e9c70323c3e558e4a7519db3aac8a667f8e7eb6159532e1a01d95"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Research/EnergyFragment|data:resourcebyavatar/raptor-rv",
+      "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
+      "sourceId": "data:resourcebyavatar/raptor-rv",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/471b6d1dbcd9d9ff36b41f63\"]",
+        "quantity": "[[1,1]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.11055,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6b03918ae0fa4b3de8d71837d1aa49af4b657d3a39f5d92e3b56eafb23ea5632"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/ControlModule|data:resourcebyavatar/raptor-rv",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
+      "sourceId": "data:resourcebyavatar/raptor-rv",
+      "scope": "raptor-variant-resource",
+      "status": "in progress",
+      "disposition": "Named Raptor encounter and published resource roll documented",
+      "fields": {
+        "routeIds": "[\"route:raptor-regional-resource/3da412911dbafe25d6e4bc1c\"]",
+        "quantity": "[[1,3]]",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.005,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the Raptor resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1,\"semantics\":\"independent-roll\"}}]",
+        "prerequisites": "[[{\"kind\":\"node\",\"id\":\"junction_jupiter_europa\"}]]",
+        "costs": "[[\"none\",[]]]"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Variant resource table and 10 percent outer roll"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/nova-warframe",
+          "scope": "Naamah and Europa access"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Raptors",
+          "scope": "Named encounter variants"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource",
+          "scope": "Pickup quantity and regional selection where applicable"
+        }
+      ],
+      "nextAction": "Verify alternative acquisition methods and remaining encounter requirements.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8cd359b9c7ac27fcf600892b66297fb796c37124bef6b59dbf34de79f7737542"
     }
   ]
 }

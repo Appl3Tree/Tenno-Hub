@@ -1,3 +1,4 @@
+import { auditRaptorRegionalResources } from "./lib/raptorRegionalResources";
 import { auditQuestBossRegionalResources } from "./lib/questBossRegionalResources";
 import { auditAmbulasRegionalResources } from "./lib/ambulasRegionalResources";
 import { auditIsolationVaultRelicSummaries, type VaultRelicSummary } from "./lib/isolationVaultRelicSummaries";
@@ -298,6 +299,7 @@ if (candidate) {
     auditRegionalBossResourceRoutes(routes, official.rows, FULL_CATALOG.recordsById);
     auditAmbulasRegionalResources(routes, official.rows, FULL_CATALOG.recordsById);
     auditQuestBossRegionalResources(routes, official.rows, FULL_CATALOG.recordsById);
+    auditRaptorRegionalResources(routes, official.rows, FULL_CATALOG.recordsById);
     auditRegionalEnemyResourceRoutes(routes, official.rows, FULL_CATALOG.recordsById, SOURCE_INDEX_BASE, official.sha256);
     auditResearchDante(routes, official.rows, official.sha256);
     const bossCellCrosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/official-boss-cell-crosswalk.v1.auto.json", "utf8")) as {

@@ -10,7 +10,7 @@ export function buildRegionalEnemySourceCoverage(routes: readonly AcquisitionRou
     const researchIds = new Set(research.map(r => r.sourceId));
     for (const route of routes) {
         if (!route.id.startsWith("route:regional-enemy-resource/") && !route.id.startsWith("route:regional-boss-resource/")
-            && !route.id.startsWith("route:ambulas-regional-resource/") && !route.id.startsWith("route:quest-boss-regional-resource/")) continue;
+            && !route.id.startsWith("route:ambulas-regional-resource/") && !route.id.startsWith("route:quest-boss-regional-resource/") && !route.id.startsWith("route:raptor-regional-resource/")) continue;
         if (!researchIds.has(route.sourceId) || route.sourceKind !== "enemy" || !route.context.locationLabel)
             throw new Error("Regional enemy route has no official source or location: " + route.id);
         const rows = bySource.get(route.sourceId) ?? [];

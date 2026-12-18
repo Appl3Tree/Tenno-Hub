@@ -4,12 +4,12 @@
 
 The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. The isolated worktree is `C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub`. The original checkout contains unrelated changes and remains untouched.
 
-The candidate contains 24,555 identities, 51,975 routes and 1,890 recipes. There are 10,836 scoped field reviews covering 13,703 routes. Thirty acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,545 identities are in progress, 19,058 pending and three blocked. Scoped reviews do not certify items. Structural paths are 1,918 permanent, 495 conditional and 22,142 unproven. The uncompressed route snapshot SHA256 is `5f78da6e6dafdb123d0c41b85cb18adc768e36051fca8e150764bd00d566513d` and the compressed SHA256 is `ff17810af32a347d8aa374cc691a46bcfc8c094b7f937659dbf2445d3747615e`.
+The candidate contains 24,555 identities, 51,987 routes and 1,890 recipes. There are 10,851 scoped field reviews covering 13,718 routes. Thirty acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,545 identities are in progress, 19,058 pending and three blocked. Scoped reviews do not certify items. Structural paths are 1,918 permanent, 495 conditional and 22,142 unproven. The uncompressed route snapshot SHA256 is e84301a3c0957562581852dc2cb24b1494c2cc3a0e2dea6c38b2da8428fb41a2 and the compressed SHA256 is 873be258c4548c42e21376f4aad0f09a10f04631c70b732505da412945f44fa6.
 
 | Milestone | State |
 | --- | --- |
 | M0 | In progress. Census and dependency closure exist. Controlled performance and full journey comparison remain open. |
-| M1 | In progress. The source queue has 840 records, including 557 pending, 254 in progress, 15 blocked and 14 verified. |
+| M1 | In progress. The source queue has 840 records, including 553 pending, 257 in progress, 16 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
 | M4 | In progress. Shared presentation and source details exist. Broader journey coverage remains open. |
@@ -23,7 +23,9 @@ The preceding batch removes 118 Isolation Vault category summaries covered by pu
 
 The latest batch adds 17 scoped regional resource routes for deployed Ambulas, Councilor Vay Hek, Jordas Golem and Mutalist Alad V. Five source rows are in progress, with 17 field reviews and three item coverage migrations. The Mutalist entry retains an unverified key cost.
 
-Browser checks covered search, source details and a populated planner at phone, tablet and desktop widths. The non-optimizer regression passed 1,694 tests across 231 files in 20 shards before the latest focused changes. The six focused bounty and relic tests pass. Source, snapshot, prerequisite, availability, obtainability, production, recommendation, build and scoped lint checks pass. The separate optimizer regression is running. Two individually compared failures reproduced on the clean baseline, one timeout and one assertion. Additional shard timeouts require comparison. Controlled browser performance comparison remains open. No PR has been opened, merged or deployed. Do not mark the goal complete until all acceptance gates pass.
+The latest batch documents 12 regional routes and three direct Neural Sensor drops for the named Raptor variants on Naamah. The generic Raptor table has a different trigger and no independently documented spawn, so it remains blocked for source reconciliation. Fifteen scoped reviews and four source dispositions retain the evidence. Focused tests, production build and prerequisite, availability and obtainability audits pass.
+
+Browser checks covered search, source details and a populated planner at phone, tablet and desktop widths. The non-optimizer regression passed 1,694 tests across 231 files in 20 shards before the latest focused changes. The six focused bounty and relic tests pass. Source, snapshot, prerequisite, availability, obtainability, production, recommendation, build and scoped lint checks pass. The optimizer regression was stopped after 44 of 90 shards for isolated browser testing. Forty passed, two failed and two timed out. Shards 34 and 40 reproduced their individual timeout and assertion on the clean baseline. Shards 41 and 51 need baseline comparison. Resume the saved report and investigate all failures before closing this gate. Additional shard timeouts require comparison. Controlled browser performance comparison remains open. No PR has been opened, merged or deployed. Do not mark the goal complete until all acceptance gates pass.
 
 ## Earlier checkpoints
 

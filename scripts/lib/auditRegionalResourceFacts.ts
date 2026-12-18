@@ -16,7 +16,7 @@ export function auditRegionalResourceFacts(routes: readonly AcquisitionRoute[]):
     ]);
     for (const route of routes) {
         if (route.id.startsWith("route:regional-boss-resource/") || route.id.startsWith("route:regional-enemy-resource/")
-            || route.id.startsWith("route:ambulas-regional-resource/") || route.id.startsWith("route:quest-boss-regional-resource/")) continue;
+            || route.id.startsWith("route:ambulas-regional-resource/") || route.id.startsWith("route:quest-boss-regional-resource/") || route.id.startsWith("route:raptor-regional-resource/")) continue;
         if (!route.evidence.some(e => e.dataset === "Warframe Wiki: Region Resource")) continue;
         const key = route.rewardItemId + "|" + route.sourceId;
         if (seen.has(key)) throw new Error("Duplicate regional pickup: " + key);

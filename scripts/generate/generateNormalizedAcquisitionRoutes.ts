@@ -1,3 +1,4 @@
+import { buildRaptorRegionalResources, reconcileRaptorSensorSources } from "../lib/raptorRegionalResources";
 import { buildQuestBossRegionalResources } from "../lib/questBossRegionalResources";
 import { buildAmbulasRegionalResources } from "../lib/ambulasRegionalResources";
 import { reconcileIsolationVaultRelicSummaries } from "../lib/isolationVaultRelicSummaries";
@@ -913,7 +914,8 @@ async function main(): Promise<void> {
     const fixedCells = reconcileFixedOrokinCellSources(cellViews.routes, officialSnapshot.rows);
     const questCells = reconcileQuestBossCellSources([...fixedCells.routes, ...buildAmbulasRegionalResources(officialSnapshot.rows, effectiveCatalog.recordsById)], officialSnapshot.rows);
     const questResources = buildQuestBossRegionalResources(questCells, officialSnapshot.rows, effectiveCatalog.recordsById);
-    const enemyQuantities = fillOfficialEnemyModQuantities([...questCells, ...questResources], officialSnapshot.rows,
+    const raptorRoutes = reconcileRaptorSensorSources([...questCells, ...questResources, ...buildRaptorRegionalResources(officialSnapshot.rows, effectiveCatalog.recordsById)], officialSnapshot.rows);
+    const enemyQuantities = fillOfficialEnemyModQuantities(raptorRoutes, officialSnapshot.rows,
         effectiveCatalog.recordsById, officialSnapshot.sha256);
     const reviewedItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/research-reviews.v1.json"), "utf8")) as { reviews: Array<{ itemId: string; routeIds?: string[]; scope?: string }> };
     const coveredItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-source-coverage.v1.json"), "utf8")) as { items: Array<{ itemId: string }> };
