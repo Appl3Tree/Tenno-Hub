@@ -22,6 +22,6 @@ export function railjackCacheSource(sourceId: string) {
 export function railjackCacheStage(sourceId: string) {
     const source = railjackCacheSource(sourceId);
     if (!source) return undefined;
-    return source.grineer ? "Published Abandoned Derelict cache; current spawn unconfirmed"
-        : "Board the Abandoned Derelict and hack its marked terminal";
+    return source.grineer ? "Complete the assigned Railjack Point of Interest and finish the mission"
+        : "Complete the Railjack Point of Interest and finish the mission";
 }

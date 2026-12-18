@@ -30,7 +30,7 @@
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22407,
+    "unknownAvailabilityRoutes": 22374,
     "unrecordedQuantityRoutes": 12915
   },
   "correctionsAgainstBaseline": {
@@ -42,9 +42,9 @@
     "distinctEnemyModSlots": 117,
     "silverGroveLegacyRecipeOverrides": 1,
     "silverGroveInternalIdentities": 2,
-    "railjackDerelictCacheSlots": 84,
-    "railjackDerelictUnconfirmedSlots": 33,
-    "railjackDerelictQuantitiesRecovered": 84,
+    "railjackPointOfInterestCacheSlots": 84,
+    "railjackPointOfInterestUnconfirmedSlots": 0,
+    "railjackPointOfInterestQuantitiesRecovered": 84,
     "currencyCachePublishedRows": 460,
     "currencyCacheRedundantProjectionsRemoved": 201,
     "rareResourceCacheSlots": 91,
@@ -125,7 +125,7 @@
       "unrecordedQuantityRoutes": 12915
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22407,
+      "unknownAvailabilityRoutes": 22374,
       "fullConsumerReview": "open"
     },
     "durability": {

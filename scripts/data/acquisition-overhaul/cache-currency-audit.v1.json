@@ -6,10 +6,8 @@
   "combinedGroups": 87,
   "redundantPayoutProjectionsRemoved": 201,
   "sourceCount": 69,
-  "chartMappedSources": 68,
-  "chartUnconfirmedSources": [
-    "data:node/neptune/nugua-mines-caches"
-  ],
+  "chartMappedSources": 69,
+  "chartUnconfirmedSources": [],
   "eventSources": [
     "data:node/eris-mortem/candiru-caches",
     "data:node/eris-mortem/lepis-caches",
@@ -27,7 +25,8 @@
   ],
   "evidence": [
     "https://www.warframe.com/droptables",
-    "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973"
+    "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+    "https://wiki.warframe.com/w/Empyrean?oldid=2801308"
   ],
   "scope": "Currency payouts are tracked separately from Lotus catalog identities. Event access remains unconfirmed."
 }

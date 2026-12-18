@@ -12,8 +12,8 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.availability === "retired") return "retired";
     if (route.sourceKind === "mission" && route.context.gameMode === "Caches"
         && route.rewardItemId.startsWith("mods:/Lotus/Upgrades/Mods/Railjack/Abilities/")
-        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Empyrean"
-            && e.field === "Abandoned Derelict cache access for Railjack Battle mods" && e.confidence === "verified"))
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Empyrean Points of Interest"
+            && e.field === "Point of Interest cache access for Railjack Battle mods" && e.confidence === "verified"))
         return route.availability === "available" && !!route.context.nodeId ? "permanent" : "unknown";
     if (route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/VoidTearDrop" && route.availability === "available") {
         if (["data:activity/void-fissure", "data:activity/void-fissure/relic-selection"].includes(route.sourceId)

@@ -565,3 +565,9 @@ Twelve focused currency tests, the candidate audit, progress check, scoped ESLin
 The official crosswalk covers 84 Battle-mod slots and recovers 84 quantities. The Wiki describes Corpus derelict terminals and restricts Grineer spawn claims to Veil, while the official table also lists Earth and Saturn. Thirty Grineer slots remain unconfirmed, as do three slots for an unmatched Neptune source. The classifier excludes all 33 from recommendations. Host region gates and the squad-access qualification are recorded for the 51 supported slots.
 
 Fourteen focused tests, the candidate and currency crosswalk audits, farming availability and obtainability audits, search generation and audit, scoped ESLint, TypeScript and production build pass. The build retains the existing large-chunk warning. The optimizer comparison queue remains unchanged.
+
+## Point of Interest correction
+
+Further review of the six Wiki mod drop tables and the Empyrean mission description confirms that the published tables are Point of Interest rewards. The prior derelict interpretation was incorrect. Grineer missions may assign a POI, and the published payout chance applies when it is completed. The Nu-gua Mines chart entry is resolved through its official source alias.
+
+All 84 cache slots now map to current nodes, and all 69 currency-cache source IDs map to chart variants. The prior 84 reviews and route facts are archived and fingerprinted. The candidate and currency audits, 14 focused tests, farming audits, search audit, scoped lint and production build pass. The optimizer queue remains unchanged.

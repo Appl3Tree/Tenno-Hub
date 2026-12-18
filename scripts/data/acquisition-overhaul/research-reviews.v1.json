@@ -104326,28 +104326,28 @@
       "routeIds": [
         "local-route:02c7539406b636d01a0282d0"
       ],
-      "fingerprint": "1249b275e033a2e3309375cd0d12a6cbb9f517381039c516566f48c709336d57",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "40e2a88ceac9b0389bd4530e5bb9656e8800572ee0bd40d7d7a3f243a5735fe0",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104360,28 +104360,28 @@
       "routeIds": [
         "local-route:03eea4b1a006ae3e2ca50b9f"
       ],
-      "fingerprint": "37fd528778dcf57d0c6dc0c7845a5f3a85aa0f9456a78e7cee25a4b77e3b15c3",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "8bdd06d10b8a247fa1eeebf2ce217b8c4638cd3d89756739d451f1e30fef4698",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104394,28 +104394,28 @@
       "routeIds": [
         "local-route:07825fe78bdca39751dd78af"
       ],
-      "fingerprint": "9c934b04193aaadc42f93ba02e07fdb253866cfed6241d66b4f599556a20e4f0",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "3abfeffbe8f516cf5657e7f141f2933acef62f7ef17e4158c10cbd1ecc510c8f",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104428,28 +104428,28 @@
       "routeIds": [
         "local-route:09f85d633b6d27c1a4917c76"
       ],
-      "fingerprint": "6d715eecae757212f02007468c2e8d022bcc6294b5075aefcc34f630aaf989a4",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "98e3fd4337a174d8b2dd3519b78251b84f5a7826f0309a9c52b1dcf5c62df78f",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104462,28 +104462,28 @@
       "routeIds": [
         "local-route:0e9d17641d660190ebe6301f"
       ],
-      "fingerprint": "3fda4e4321fd1c856aba8820ffbe5b0c26d682646390c36fba6456b4d7f75b64",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "3eb486d8153024016d15ae765edea21fe6c6a1ac9343179528d58b09605d29f6",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104496,28 +104496,28 @@
       "routeIds": [
         "local-route:1064534042d3a4b0404e491d"
       ],
-      "fingerprint": "faacda391db178fa80e4479e74c80955bc36ddc874967bed7a2ed680b13b0b2c",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "d2c3ac4de5d5ed4c3bbb8018745cb8aa716a95df0cdff2f76de332be6404f5d3",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104530,28 +104530,28 @@
       "routeIds": [
         "local-route:1186a775ef4d46e150c65d16"
       ],
-      "fingerprint": "ed5718898314003e5c7dd0352d0aac0c8da301ea25d356b84c79b20b92ba299d",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "6aef24a7ff1e825679a2d5eac9c79e2af9f48ef83170ef22202ca0b49d894d2a",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104564,28 +104564,28 @@
       "routeIds": [
         "local-route:1257ca2bb9b23dac07dad9e4"
       ],
-      "fingerprint": "ce4e01da3b0429ddf03d9360dd15b3d8fddeb8fb04409ffb200730b1c55b7581",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "400871510ab9ddd0da6e202c11e2e4f0df44c24368470f950d6767926549b4cb",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104598,28 +104598,28 @@
       "routeIds": [
         "local-route:1389ec6c0a2b97db76a783fb"
       ],
-      "fingerprint": "11caeedea28067ee3fe0b96cd4fed828b9ca5614c87afcf56c43bd1d359f49c5",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "016bc9df1ac930914b98223a6137630ec8f356841bf15b83a563aa26a8789cfd",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104632,28 +104632,28 @@
       "routeIds": [
         "local-route:14655b90a4f6ac3b6c784b69"
       ],
-      "fingerprint": "9b4d03902b920fc95152697b91887e412ae5ce611582fb8c7ebc559186946ecd",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "5d0245fa4ccd064103df7a0864963d4499f288333d5af6d7ce4969bf5b0ecbea",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104666,28 +104666,28 @@
       "routeIds": [
         "local-route:153c732c5a4a16fe9b981009"
       ],
-      "fingerprint": "93107a20b71eab46a8a12dfdf46d7a5d7fac6b24c616b0d1843a2ed56443c41e",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "13d6b377d7303f75820e1f1559632b74a317cc8c4d13b0992c2ea6dc677d4e4e",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104700,28 +104700,28 @@
       "routeIds": [
         "local-route:17c73a8657027755a66d2191"
       ],
-      "fingerprint": "480781cd9946be1a1f87d4e5ba077d5b8c3a9e2e3449f2cecde2f1bddd165fbe",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "07aab87ac352b3130718127cd9bf45712a3d75cc11790a875a4cf0de7f4e98fc",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104734,28 +104734,28 @@
       "routeIds": [
         "local-route:18474ba8f0edae90c058c1ac"
       ],
-      "fingerprint": "f960ba21a50710cdbd7971e13adbdacfe6bd561469971ae70eaaca3085f18dfe",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "3e6d13a064d53fff9aecebfd0d6d1d753c846512815d985d34748d45a65d52b6",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104768,28 +104768,28 @@
       "routeIds": [
         "local-route:1a498e2ead2b76019f5d7559"
       ],
-      "fingerprint": "3a60c478eb3535ceca41087c52492f17c7837964812cd5fb532b2b17cd765ffd",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "6e800ba976d6a21645d153a88fa211c4d0b497dd676b7bdec55ae7f6778b8b50",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104802,28 +104802,28 @@
       "routeIds": [
         "local-route:1aba2a5755c8e3cfcd8996a6"
       ],
-      "fingerprint": "987c406be8c35dba3527b8d18796e93c361c7bf9272ec07bace1d33c1660a316",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "a60e2d37097d441b3172df0453c5ea3201a5fe7123a220b20a7f59ce46b55269",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104836,28 +104836,28 @@
       "routeIds": [
         "local-route:1b9a5bbf9bf18fc4999f9c85"
       ],
-      "fingerprint": "32cb42487e0e7c7daf809f0e0a7fee7e0fb116cafd2e9526ca8673c5fed7bcb9",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "44a563666e2d91d1f5c16fa3cf88121bd2ae57560cdd130609313c5e7a37c60c",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104870,28 +104870,28 @@
       "routeIds": [
         "local-route:1ea6c4dc4448b52470a08dd7"
       ],
-      "fingerprint": "aa78892b00e3d5e10f03a1edca8a4336631a4a3fd507aafe53d0fea80aad46f6",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "91b939d89e3176d6857a74816628ade475a18383e48ce06c13d616ac8b3c76af",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104904,28 +104904,28 @@
       "routeIds": [
         "local-route:1f602d60379cc96b2031c996"
       ],
-      "fingerprint": "7ba37a5f8fff666aa8cea049790e968f7f80daf3dfe3d589a93964e2644278ca",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "7a13e909a48f13ca8a266f23d4b8b4b4ded50b5f9e74209821f6889d6c559304",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104938,28 +104938,28 @@
       "routeIds": [
         "local-route:201c4ebc5567d904680ea7f2"
       ],
-      "fingerprint": "66f28cd230840065728b7c5125bd90fcfba711e326c7abd95fc1963e62677f55",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "1338caf215594b165f10a26c90eed43f921adffe7b3deb604db4fbebd64217a0",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -104972,28 +104972,28 @@
       "routeIds": [
         "local-route:20931a0ca375fea381df10f0"
       ],
-      "fingerprint": "d2a4599066b5c907bc27a2035bd651b684ac51137ec13bbae25d78195f1ae727",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "3de300e3242623a0002bfbdd03c4631a49229c4d9decb131439874c56bbdffb6",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105006,28 +105006,28 @@
       "routeIds": [
         "local-route:20ec22094b796862e4db726f"
       ],
-      "fingerprint": "35d3b96aaa79d5c497a1dccd44a37d0d4b13bde923f6660fb3c888ab6928f16f",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "d12ec8581c6b975dfcece43c17826566a8978cf14b3d34e8a01c3dbc71a62f77",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105040,28 +105040,28 @@
       "routeIds": [
         "local-route:25021262cf05390b0d800092"
       ],
-      "fingerprint": "6d9a5b1204f6c5c24b311d14ed97ea9a315362312b3c5ab41a2df42dd20d84fb",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "72dd148c25fb67eafc667cbf1c661750cab7749761c39c1f38b9b0a265afa508",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105074,28 +105074,28 @@
       "routeIds": [
         "local-route:287a9d2aa4b6702452993b79"
       ],
-      "fingerprint": "b05d19d99d3a6d0d81f6ac1845ca587e7ed4df51885bce8bb850e7a94b6f5c5a",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "a6cb9191ad89408e4340fd714d217079702dcd4b54fa7b598b81b69f36a496ef",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105108,28 +105108,28 @@
       "routeIds": [
         "local-route:36243e49efe6a9769afd233d"
       ],
-      "fingerprint": "d5d97bd3abed75caa8945b486cb162a58386bd15a2259a61621be5d9c68d8d1b",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "10718562bc43bb801ddb44f6930cae751e089d23cc031d1e15f8b5a1e9beeda0",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105142,28 +105142,28 @@
       "routeIds": [
         "local-route:398f30391ef76b4a03d138eb"
       ],
-      "fingerprint": "2f9b90865efab7c8c726fa57b5cf4d6534013153f96827a92ae878f82d3ecfe8",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "8ac59307a0d581dd1a18d63c32bf5b44e6986f47f8df82f2b25acfc4c28e1a62",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105176,28 +105176,28 @@
       "routeIds": [
         "local-route:3c11e3f8b7fe8fe30bda6b3c"
       ],
-      "fingerprint": "84421805713dd803c69aaa30d5d55db7e27e7c2f7ef9901ad754ee396e648fe3",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "7ee46ca48c8c85b44cf9ffa7890d1bb6ad9092c3cd0a07060298638e942193c9",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105210,28 +105210,28 @@
       "routeIds": [
         "local-route:3c3329cbbbd40452a589e9c0"
       ],
-      "fingerprint": "7fddcc3b7de6b4e7f8bb097c889b440c8d062426f4d4083ae88c5ef39e65ac80",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "4d70f55252942e57e23f7b3cd2afa2dd06da0be2650369fc5366de078cdbd84f",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105244,28 +105244,28 @@
       "routeIds": [
         "local-route:4136089187dd09c750c4bfaa"
       ],
-      "fingerprint": "f0824037c0c529cd203478afb2b0ecb4d6837dd1047f7cf7f409a1966e4e0bf6",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "4566ae1327687d9b20520a03353bc1a83710c6f72a54b50f88f2350ab0eddf52",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105278,28 +105278,28 @@
       "routeIds": [
         "local-route:468ad7c8f3e677b9aaf61cd9"
       ],
-      "fingerprint": "4856a3cf528e15225358d94a4e123eee43b950f22be85b2d1c88bab5d25be56a",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "fafa18102fb7ce72d4f63cfe4760db7d1fb64e21be1996ea9a0a418ced44c002",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105312,28 +105312,28 @@
       "routeIds": [
         "local-route:48f7ac736db13a98a1e11e52"
       ],
-      "fingerprint": "7b3af7e637f843e7af7935df5992b9d10f77ab3c3e75f919950994430f032f9f",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "68ba90c26ed35a5f9d305d2fa5e938c987e8a325dc9d943534c2388bd1ad0a6e",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105346,28 +105346,28 @@
       "routeIds": [
         "local-route:534a050b949db697f5744a79"
       ],
-      "fingerprint": "bc1921746f2ed6ccfb2e5d2fea5d06da7e471496044f210f9201473d0abb9f3d",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "2313875b8b8ec1152ef0cd978cfbd9ce6489ff003319d3061e720b58de6b425b",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105380,28 +105380,28 @@
       "routeIds": [
         "local-route:585538b80b9bf85e94a78f46"
       ],
-      "fingerprint": "7219a81d4dcdd33ca90a7b4f7f4e612d1afdb0d9fab9071db86d2262fd518682",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "c75b2262b6bca2be039d5f76bdc868f27eaaecee9e52706b69fdf217e701f1a5",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105414,28 +105414,28 @@
       "routeIds": [
         "local-route:59bfc468e0072dc1836c3baa"
       ],
-      "fingerprint": "b830bd41468810fe9dfc3205863b3e80c3b9d936190c9fd5255e87f81f5d996a",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "ed52822e4cf0e78fcbee41ff7db789f1fdc28849faea1968756040222d57a68b",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105448,28 +105448,28 @@
       "routeIds": [
         "local-route:5aaccb7163d3fd77b7852d1b"
       ],
-      "fingerprint": "d2980d676e6c6b4755035624b2cd11468cf491673d598bbf886fb58a6df1bfdc",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "b7b226a3be1cd103abaa8a11b4856637897dba2b57864a1d580fdd52b1d88d0f",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105482,28 +105482,28 @@
       "routeIds": [
         "local-route:5cc1617c25b3f9e7d68559ae"
       ],
-      "fingerprint": "8e6a0ba151244edacb1f91e0cb4f493c85ae5630f1b447645e1818d49c439c83",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "52d04aa49b9f58c5f9f63e20535041526be391778ec776a5499581690b666651",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105516,28 +105516,28 @@
       "routeIds": [
         "local-route:5cd69e67bf23c0c5e249504e"
       ],
-      "fingerprint": "fa9895d3a61e85b9629408e67652b2489e411a5814c6187dd82145bc79822606",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "99828ce86d8c5c1d32e793c17d44641b59bf62edc957a022d64a14b71c3e37f5",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105550,28 +105550,28 @@
       "routeIds": [
         "local-route:5e04dd2e3b9af392b17f9ef1"
       ],
-      "fingerprint": "b8633a2b50900d3cb25e24a3c96c179a412c3a0f67e19375a1658d02b01753d4",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "315872fdeaf5e6ee789e27e510cbbda224b8d314633fa455b36cbc988878e325",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105584,28 +105584,28 @@
       "routeIds": [
         "local-route:65591a0e1f83a06f0cefa0c4"
       ],
-      "fingerprint": "cb75ebff8b97f983a54dfc2dcc9023397be71695401c1fbabf551fd6a40f3e21",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "f46ded7cfdc614c8fad54571cd601bb11a2da4a7855ad12ef083f1d605093cfb",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105618,28 +105618,28 @@
       "routeIds": [
         "local-route:67f6102af155087eb91927f5"
       ],
-      "fingerprint": "b930b2bcfb42d98f6d5fc8b0202b904916e6298a460878f2afd3e6f89cbf96fc",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "d3c31513c417a7866fd61d2fc1e94cc834d6b6b518688bca3f5e898bbb090f7b",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105652,28 +105652,28 @@
       "routeIds": [
         "local-route:68050542c3d640bcc0c83b9e"
       ],
-      "fingerprint": "199668d4daed7bfb355be70118be77b8dd543ba6dd3f4e31053f64f4ba041d24",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "d628e47835e6a784a812babf97e7e0be24ff4a9c02c335e53bcccb8c6738ff47",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105686,28 +105686,28 @@
       "routeIds": [
         "local-route:689e40bbd812cd3343f225cb"
       ],
-      "fingerprint": "ba518634a0642fc420d4f0431431445f58a768943d5fdb6700a0231599e36167",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "f3a6c9a774301822d65f34b875296293f867c1c4d535283fac1b6077ed1745b4",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105720,28 +105720,28 @@
       "routeIds": [
         "local-route:68b0b0aa2243e887fffa7d85"
       ],
-      "fingerprint": "529c99205d42d86f48259b0892babc11ea5598389278eedfc7750c8f6e85e7d7",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "9f24fd32754bf603b8491b63828d5433df7b678500aba842d5aff989c3ebfdda",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105754,28 +105754,28 @@
       "routeIds": [
         "local-route:695a37e9b2768d4467d76a79"
       ],
-      "fingerprint": "1a69b8db40a147d2a299797d045257621535dc955fc67a99cd4a5c700b451dbc",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "18d73b72258688880f000d30efcd36aeb6cc31fd8d667d8c09b357cc47a25d7c",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105788,28 +105788,28 @@
       "routeIds": [
         "local-route:6a2c4bf754ffb28deabd4f65"
       ],
-      "fingerprint": "fd2d39222d04b99820508d73fc445bd052ce404de52cae0678efa6e601b97111",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "691b94009ecf4d7cb30185da77f6b53ef19e84014e85596e4bad38647a3fdc26",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105822,28 +105822,28 @@
       "routeIds": [
         "local-route:6b0b63cfe77544bc8c8efd29"
       ],
-      "fingerprint": "0140e7cc2002001861b65fd54ac8fad01d296adec8e43d6363feac25c7f6e859",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "303fb27325834fc3d440bae7cfea4872059cc4435259cd789ed175900c286209",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105856,28 +105856,28 @@
       "routeIds": [
         "local-route:72b64b58bb03625472dd612d"
       ],
-      "fingerprint": "05fc5cfe11486c3a69a1b7146850835db1f16185784342a3b67c1ff5b3d7dd0b",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "dde74e2b9f1e3a477969ad797674c735a66a81b204582170f124e68d3b8f0e09",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105890,28 +105890,28 @@
       "routeIds": [
         "local-route:7320b51bb547ef79818c2e0d"
       ],
-      "fingerprint": "30d12516ff3aa923d53db599d1b4bdeda69c0650ee8464e390a0f3ae2df42380",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "ce83d755a9121e4a4fd9d8fa2dd7f7316f52818044deb889e0905e04675344c0",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105924,28 +105924,28 @@
       "routeIds": [
         "local-route:737b6a1529b13bc04397ff01"
       ],
-      "fingerprint": "65b3c410cdea6d502cf18439314f0d614205576ef1648129ad04f16833fdf1a8",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "0c44f5cf10fe1e9b8c1a2a58d1d24f5ba4023ca0b2eac5000ad7178831ae7490",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105958,28 +105958,28 @@
       "routeIds": [
         "local-route:78c54557022e2b58b5ef4c2c"
       ],
-      "fingerprint": "5496d467e7199a05865f798e736741ca3c382876df8e4b74e3b8577331dcc6f8",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "77bc962f29140b4b4b2055d625d72caed79e9f5f1457e2935dcc269dfe629e52",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -105992,28 +105992,28 @@
       "routeIds": [
         "local-route:7bec905fc36f3ff4cf3c5320"
       ],
-      "fingerprint": "c0b7f07ec9df116d5682a042c8ce2172f3e8daaf5ed2c9fe8ebf03d41ccec332",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "8843b1a6627931077dfbf12394dd44ce597c504c10c7090e10360bbccfc331c9",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106026,28 +106026,28 @@
       "routeIds": [
         "local-route:7ceecb546fe4f8af88fd826c"
       ],
-      "fingerprint": "e4c0f9f929dbd7458276cc3e6f443258b7092467128cff06d7fdcf11aafffe1d",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "804182d1a2674f7206a6d1fea1c399d64a78375f8c622ffc1ecfb42bc2a8b764",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106060,28 +106060,28 @@
       "routeIds": [
         "local-route:86b1d49cf87dfaed60d3fe3d"
       ],
-      "fingerprint": "3aaea2b7b81be9b0f88cab6a518ceb2d576747d7cba95366600351eb2e6ed1fa",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "36fa3c9764a35cc90c5dc1d9a3202cdda8b329f3d44122ed7792edbaa71b9a88",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106094,28 +106094,28 @@
       "routeIds": [
         "local-route:87bfca263a450e8551de98f9"
       ],
-      "fingerprint": "b9ed54269a0d3510f0f68e39fa350e9a10d9c04f8cca45b21c1ef8af849c6493",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "bf7f6384ecb81600d3fa191d72ca2a8d35a88107dc542358c99b089b488d09bc",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106128,28 +106128,28 @@
       "routeIds": [
         "local-route:8bdc6ddcb7efc0d38e7286cc"
       ],
-      "fingerprint": "0bc9dea69d3da8ac9764f430717b37146ce86d247595ec6c140926aacc23848d",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "a834ff516851533a9cd0a745e59e337fb5a880f3b5529b8ea0b12a6e2ca00ea4",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106162,28 +106162,28 @@
       "routeIds": [
         "local-route:8f6783cd3d2a57fd4e890d86"
       ],
-      "fingerprint": "86fb6804248562f4990241fc15e6a7cd1588d978e0695a17613d3d7e6f1fc14a",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "46708ef2b5e9f4fc05111bd52b4aed2dc540440196da6b1ef06305847425bb67",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106196,28 +106196,28 @@
       "routeIds": [
         "local-route:9216cc6bb4a841aa359be6d2"
       ],
-      "fingerprint": "b6b6ad513e6a55ee8b1b09d758382cec8e5025d5e2fb2909d686604eabc96917",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "084715fdde999558499eb0a63dadde09a66728f7bb51135211f8c9bd285d0009",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106230,28 +106230,28 @@
       "routeIds": [
         "local-route:96b5c3ff4481d7c08f5fb425"
       ],
-      "fingerprint": "dbf3efa7d8948d40e3aa2dc0c190dbbf99488cf1367ebd30af545170684c0ab9",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "03adc2fe83a2be2361a29119ea57ea25fd692ba56f6b2254ad402f3869eae9cf",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106264,28 +106264,28 @@
       "routeIds": [
         "local-route:9f1d90ec58aee022d55397d1"
       ],
-      "fingerprint": "b26cc11cfba6f9b79329970b6c96026d6c2626ab6b892820e74ea9fded2b5016",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "9dd5ea40de45bda7b2d6671c0a96ccc1d8269451eef4c93aa7ede85923803861",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106298,28 +106298,28 @@
       "routeIds": [
         "local-route:a7582f2973c3d2a624e72b48"
       ],
-      "fingerprint": "7ef40056aa0bf2461f2acdb75526023917e6243b3186bdc92e9f5e73ee2eacfa",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "feb295124bd07b7c8e75be9095d1d1e447d361de57feeb383ec6001cffacb1f4",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106332,28 +106332,28 @@
       "routeIds": [
         "local-route:a7c1f42f26b6ff19f71185ae"
       ],
-      "fingerprint": "2753d32b19d1772797faabbaa50f2f1f5580b6b57cfeb9835cce4c1c6cfe9454",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "7345023d12cafb79938819955a85398d052388e19e74ac45df74b8bd934ba251",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106366,28 +106366,28 @@
       "routeIds": [
         "local-route:a9a5aa73140d017791e86832"
       ],
-      "fingerprint": "52ab3d6a8100a6714c0ad4f24248cc99e6b976a65f93c876b826b14897ec3cda",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "fddf58168c5f8f366276a4b37abb626e8c8f3bcd281a3064b8a0ca6b55ff0664",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106400,28 +106400,28 @@
       "routeIds": [
         "local-route:aaca50c6ccb4b6ffab74aa39"
       ],
-      "fingerprint": "58173671f1dc1593e2004f2c2478003b7a4539b1595f89375242e8adbec1e5fe",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "6464f8ce0e1829418717472635b5070b3f3199e3948c95c6f00a4ead59ba9d03",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106434,28 +106434,28 @@
       "routeIds": [
         "local-route:ab192c94e0a690ecc0b61c1e"
       ],
-      "fingerprint": "ba4df3cea688ff23c160620d48a7045489170ba4894bd1c9ad8484cefb75e1ed",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "61c949e359098ac79cd0c96c40b8721a3a4b113cabf5ea1d78446609b2db4bd1",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106468,28 +106468,28 @@
       "routeIds": [
         "local-route:adab59ec7619ac290090d85f"
       ],
-      "fingerprint": "5115a0c1f18458a0a5689fb3cbbc307a012dd0f0679c089d509da920c33fc066",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "7d7cb315ba7723a40efe83768365abd5bc0abcfc8b406efc01194ed1e16b4f04",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106502,28 +106502,28 @@
       "routeIds": [
         "local-route:b3030e5bdf37f6d8cf3ac375"
       ],
-      "fingerprint": "99a9f65a02a79d0cbaca6895b8580e17adcc659c77dc7e01295380fe8448a87a",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "0b203482b21b02921e8f63423fea657a094bcd425ce41f2a77baf62b152be4ff",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106536,28 +106536,28 @@
       "routeIds": [
         "local-route:b4e46b073d6e8c6d8d14d283"
       ],
-      "fingerprint": "ab14277c8916e23c3385882d7581f5e2617a41b862f1e7feb64ca96c15e6fa28",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "64c230adffdc38581d97bd79ed5151fe911252d17c4de604403370d796edc63b",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106570,28 +106570,28 @@
       "routeIds": [
         "local-route:bd56e285df67b91f9e017e91"
       ],
-      "fingerprint": "b51d5e0e441eb0a301278a1a9e197acb7e4d54ca2376ab7d3631383ed8fd4c10",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "fe3444f0b9144c1102c7aa3c38cf63e92952e6ddb91549c0b6329bf8fc5bef4e",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106604,28 +106604,28 @@
       "routeIds": [
         "local-route:c2c10898349a72333161df7d"
       ],
-      "fingerprint": "0475c5113a4f28fc9c12d0f30105124adc5cb2bca611b1304d7ccafa755ccda7",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "318fbfbc6e663d8e6dc0e539d9bc9210b45dd3be66df4856e10fb1f31784ed62",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106638,28 +106638,28 @@
       "routeIds": [
         "local-route:c2db25bf36c5698c7eef13e4"
       ],
-      "fingerprint": "4cee240ecba25e4d6061686e1b3d527e7e223af9c3b19f166beacc9cb38e43d4",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "4ac15547859dbed1e9b9a96fdb41733ab7974a6511c5cd79bc5f3e7142c73208",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106672,28 +106672,28 @@
       "routeIds": [
         "local-route:c382855126c1d2c293f33adc"
       ],
-      "fingerprint": "9abd58e5a6c30311f0c3565938996fcd37395436936cb7e86dc839f24cc5589d",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "4ccb079860322995983c2c0df46cd38dd05320543e44429bf40f45bc6bdbbb31",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106706,28 +106706,28 @@
       "routeIds": [
         "local-route:c3cc750d5efd9b189642b4a3"
       ],
-      "fingerprint": "fff072a400995d572be217e630027e7fc29b3f4caae9c5c5bc297c748e29e65a",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "5c238fcd28bc0b12e7b685a155b2bcdc495add92ad1541f5f39b1b0b563737a4",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106740,28 +106740,28 @@
       "routeIds": [
         "local-route:c3d27d6a44509a36bb7fed45"
       ],
-      "fingerprint": "e74172ccd9d49e795b6fea162fc61db68b89849aadaa41c0d00f2c1b3f1d4f4e",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "41cc9787eff76e8a54584463c5c673b5ee70d584a53a2f4a117202a528480e08",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106774,28 +106774,28 @@
       "routeIds": [
         "local-route:c7692465de7e0935a8f4f881"
       ],
-      "fingerprint": "39044217310f81b4a4d36d2d344ce690987d79575833ed7503d973af3dde66cc",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "5cb58f3b481228fb7495caf72e396848bf763aecb632a558aa373995c7921adf",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106808,28 +106808,28 @@
       "routeIds": [
         "local-route:c8c91b66a17bf6ade19dd35a"
       ],
-      "fingerprint": "ec2422c34c4a74718b464b3a07e8fcbf8d0f0dd2bc56fca53e10b5332ca58175",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "8ee5621494cc2a984c4fc012459d57b699d29dead026777a30065549d97605ef",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106842,28 +106842,28 @@
       "routeIds": [
         "local-route:d23c6e315f127f7a156ebff7"
       ],
-      "fingerprint": "555e11552b589d333ed7baa00a1b6a010bfc1e7d00813dfd808ce48db17a9cd3",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "b0f8a7547a2e0dee5ee3cd257d4fe3824a053371575f90757d288e5ba585bec7",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106876,28 +106876,28 @@
       "routeIds": [
         "local-route:db3314698d586d3debb8cbd0"
       ],
-      "fingerprint": "b127c481aa94897b0f376b616d721bce5f4670c5f3467637399a7f8a107b8667",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "53ad227375edc88a939a72633cc87de55c1cf4b6c6ae7e18ae0b432e92b583b1",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106910,28 +106910,28 @@
       "routeIds": [
         "local-route:dec18282a73b9ff71150bc5b"
       ],
-      "fingerprint": "d1147baedbeba309af578421bd2cb189c2a85e59708df9e5828c169336780140",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "3b3be7d8a649f9fc99c695ebdfa76bf9a2818f6a06be82d084199fdaaf1ab76f",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106944,28 +106944,28 @@
       "routeIds": [
         "local-route:e181c4afbd8c1f7864671d0d"
       ],
-      "fingerprint": "dd54094283c26d7b4253b849b85fb95a0e774a9796785228f6a090c0afb1db47",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "71e1c6997d9b4f3ceb123f309051f366a5132dbe48333d602cdc2e6c2064d9ae",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -106978,28 +106978,28 @@
       "routeIds": [
         "local-route:e2573bb32028dd5125502661"
       ],
-      "fingerprint": "d007890f43675b87c3d5ba37da5f8473dfd4a5d1b6766ac71b898dfd0fa88779",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "6a6b1d93b778696e096550663a76b6a706f543c888f3c8278f330f8e36861de1",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -107012,28 +107012,28 @@
       "routeIds": [
         "local-route:e5490a1932fd2d14a06a0f8f"
       ],
-      "fingerprint": "ff0c19da5729fa8451102e2d155572a9e641e5d209306eebdf0e3e5f87f68c38",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "e49cdced4001750fc3871188d517c477f5690552c9d76b65599f6aa1f5bd6f83",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0403,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -107046,28 +107046,28 @@
       "routeIds": [
         "local-route:e67970b609ab081632b2afdd"
       ],
-      "fingerprint": "b4601808e61ca186f094f312055d5292a2c7956b3033068ec4922c254d6156a2",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "fd85edca99ed11cd642465206365f46380f361a6151f64a4731e6928ac511dae",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -107080,28 +107080,28 @@
       "routeIds": [
         "local-route:e9d8ff846691b3c2e76edcdf"
       ],
-      "fingerprint": "4b1a5f3a7d46af779438958848da338141ba92bb0f85316fa0b1b894fe8d6a51",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "2de69c9bc6ab641bc7dc98cb744dfd4c2aeb5d2d59c395518e23ee8944e12516",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.0833,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -107114,28 +107114,28 @@
       "routeIds": [
         "local-route:ef7d2056f55ac3c61288c67a"
       ],
-      "fingerprint": "d272bb245447d99ed65a4894e649cefb467e9e97133e2d2130c9add6314adad0",
-      "scope": "railjack-derelict-cache",
+      "fingerprint": "69aa4ea4b9dca094a5586ae5562facf13a701a630d7997882478675f3f54aee9",
+      "scope": "railjack-point-of-interest-cache",
       "status": "in progress",
       "nextAction": "Verify remaining enemy drops and other acquisition methods.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.087,\"semantics\":\"table-slot\"}",
         "costs": "None",
         "prerequisites": "Regional host access; squad joining may differ",
-        "availability": "Corpus Proxima derelict terminal",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],
@@ -107148,28 +107148,28 @@
       "routeIds": [
         "local-route:efbceabfc350702cdd35d2db"
       ],
-      "fingerprint": "40086b37ad99bf4c2c42eb08849d1bea6d6259bbac4610ed62525e5f8c63b228",
-      "scope": "railjack-derelict-cache",
-      "status": "blocked",
-      "nextAction": "Resolve the derelict spawn or current node conflict for this source.",
-      "disposition": "Published Railjack derelict reward reconciled",
+      "fingerprint": "bab89261bf3e347f64d6199fadd4eee39a4555bf25c1671b062750def0bb43ca",
+      "scope": "railjack-point-of-interest-cache",
+      "status": "in progress",
+      "nextAction": "Verify remaining enemy drops and other acquisition methods.",
+      "disposition": "Published Railjack Point of Interest reward reconciled",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":0.04,\"semantics\":\"table-slot\"}",
         "costs": "None",
-        "prerequisites": "Current spawn or node unconfirmed",
-        "availability": "Unconfirmed; excluded from farming",
-        "scope": "Published Abandoned Derelict reward, after mission completion."
+        "prerequisites": "Regional host access; squad joining may differ",
+        "availability": "Railjack Point of Interest; Grineer objectives may be assigned randomly",
+        "scope": "Point of Interest reward after mission completion."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/droptables",
-          "scope": "Railjack Abandoned Derelict cache reward",
+          "scope": "Railjack Point of Interest cache reward",
           "version": "Pinned source evidence"
         },
         {
           "url": "https://wiki.warframe.com/w/Empyrean?oldid=2801308",
-          "scope": "Abandoned Derelict cache access for Railjack Battle mods",
+          "scope": "Point of Interest cache access for Railjack Battle mods",
           "version": "Pinned source evidence"
         }
       ],

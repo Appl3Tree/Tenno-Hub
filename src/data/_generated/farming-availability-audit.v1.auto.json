@@ -6,10 +6,10 @@
   "byAvailability": {
     "currently-inaccessible": 67,
     "event-limited": 1599,
-    "permanent": 36303,
+    "permanent": 36336,
     "retired": 30,
     "rotational": 498,
-    "unknown": 13795
+    "unknown": 13762
   },
   "byPrerequisites": {
     "known": 6162,
@@ -52,9 +52,9 @@
     },
     "mission": {
       "event-limited": 1449,
-      "permanent": 8447,
+      "permanent": 8480,
       "rotational": 36,
-      "unknown": 3210
+      "unknown": 3177
     },
     "nightwave": {
       "permanent": 6,

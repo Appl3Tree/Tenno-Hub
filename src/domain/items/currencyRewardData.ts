@@ -50,6 +50,7 @@ export function currencySourceForStarChartNode(nodeId: string | null): string | 
         node = aliases[node] ?? node;
     }
     if (cache && region === "venus" && node === "orvin-haarc") node = "orvinhaarc";
+    if (cache && region === "neptune" && node === "nu-gua-mines") node = "nugua-mines";
     return "data:node/" + region + "/" + node + (cache ? "-caches" : "");
 }
 

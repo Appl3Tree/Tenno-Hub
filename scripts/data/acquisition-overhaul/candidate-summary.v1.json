@@ -26,7 +26,7 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "ac64ddf1ea1e425cf5563bd1b3014476df387cb70e3cb8df1a4520dc7dcae95f",
+  "routeSnapshotSha256": "ed14604bfa2400cfb7b19626a8c4d608ea7a8e182ebb5891167367128aa09d6f",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
@@ -58,8 +58,8 @@
       "conditional": 9464
     },
     "availability": {
-      "available": 29788,
-      "unknown": 22407,
+      "available": 29821,
+      "unknown": 22374,
       "retired": 30,
       "temporarily-unavailable": 67
     },
@@ -70,8 +70,8 @@
       "partially-known": 44
     },
     "prerequisites": {
-      "partially-known": 24088,
-      "unknown": 22035,
+      "partially-known": 24121,
+      "unknown": 22002,
       "known": 6148,
       "none": 21
     },

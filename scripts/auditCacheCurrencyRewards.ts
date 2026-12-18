@@ -47,7 +47,7 @@ const report = { schemaVersion: 1, officialSha256: official.sha256, publishedRow
     chartMappedSources: sources.filter(id => chartSources.has(id)).length,
     chartUnconfirmedSources: sources.filter(id => !chartSources.has(id)),
     eventSources: sources.filter(id => [...grouped.values()].some(g => g.row.sourceId === id && g.row.isEvent)),
-    evidence: ["https://www.warframe.com/droptables", "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973"],
+    evidence: ["https://www.warframe.com/droptables", "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973", "https://wiki.warframe.com/w/Empyrean?oldid=2801308"],
     scope: "Currency payouts are tracked separately from Lotus catalog identities. Event access remains unconfirmed." };
 const output = "scripts/data/acquisition-overhaul/cache-currency-audit.v1.json";
 const serialized = JSON.stringify(report, null, 2) + "\n";
