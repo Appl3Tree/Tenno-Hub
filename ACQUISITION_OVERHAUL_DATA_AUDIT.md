@@ -330,3 +330,8 @@ Ten exact Market blueprint identities have a single documented purchase route. O
 ## Grandmother fixed exchanges
 
 Six token ornaments use fixed token exchanges. Eight Requiem glyphs use 15 Grandmother Tokens during their daily rotation. The Heart of Deimos quest unlocks the vendor. The separate daily decorations retain randomized prices. Warplan corroborates individual costs and limits, and the official Update 29 notes establish vendor access.
+
+
+## Grandmother scenes and Seriglass
+
+Six Deimos Captura scenes cost 50 Grandmother Tokens each. Seriglass costs 10 after Update 41. Each exchange gives one item and requires the Heart of Deimos vendor unlock.

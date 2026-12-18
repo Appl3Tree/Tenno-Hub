@@ -72,7 +72,7 @@ describe("curated syndicate vendor route generation", () => {
             candidate("items:/Lotus/Types/Items/MushroomJournal/ColdMushroomJournalItem", "Winter Spear"),
             candidate("items:/Lotus/Types/Items/Deimos/SeriglassShard", "Seriglass Shard"),
             candidate("items:/Lotus/Types/Items/MiscItems/Fergolyte", "Fergolyte"),
-            candidate("items:/Lotus/Types/Items/Deimos/GrandmotherToken", "Grandmother Token"),
+            candidate("items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA", "Grandmother Token"),
         ]);
         const sources = {
             "data:vendor/fortuna/nightcap": {
@@ -102,7 +102,7 @@ describe("curated syndicate vendor route generation", () => {
             sourceId: "data:vendor/deimos/grandmother",
             sourceKind: "vendor",
             context: { vendorId: "data:vendor/deimos/grandmother" },
-            inputs: [{ itemId: "items:/Lotus/Types/Items/Deimos/GrandmotherToken", count: 10 }],
+            inputs: [{ itemId: "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA", count: 10 }],
             availability: "available",
         });
         // The full maintained vendor catalogs include cosmetic and recipe
@@ -159,7 +159,7 @@ describe("curated syndicate vendor route generation", () => {
             candidate("items:/Lotus/Types/Items/MiscItems/WinterSpear", "Winter Spear"),
             candidate(shared, "Fergolyte"),
             candidate("items:/Lotus/Types/Items/MiscItems/Fergolyte", "Fergolyte"),
-            candidate("items:/Lotus/Types/Items/Deimos/GrandmotherToken", "Grandmother Token"),
+            candidate("items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA", "Grandmother Token"),
             candidate("items:/Lotus/Types/Items/Deimos/SeriglassShard", "Seriglass Shard"),
         ]);
         const sources = {

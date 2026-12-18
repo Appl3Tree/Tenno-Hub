@@ -537,8 +537,8 @@ if (candidate) {
         schemaVersion: number; entries: Array<{ previousRoute: AcquisitionRoute; currentRouteId: string; currentFingerprint: string; reason: string }>;
     };
     const fixedById = new Map(routes.map(route => [route.id, route]));
-    if (fixedCrosswalk.schemaVersion !== 1 || fixedCrosswalk.entries.length !== 14
-        || new Set(fixedCrosswalk.entries.map(entry => entry.previousRoute.id)).size !== 14
+    if (fixedCrosswalk.schemaVersion !== 1 || fixedCrosswalk.entries.length !== 21
+        || new Set(fixedCrosswalk.entries.map(entry => entry.previousRoute.id)).size !== 21
         || fixedCrosswalk.entries.some(entry => {
             const current = fixedById.get(entry.currentRouteId);
             return fixedById.has(entry.previousRoute.id) || !current || !entry.reason

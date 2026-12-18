@@ -6,7 +6,7 @@ import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabil
 import { PR } from "../../src/domain/ids/prereqIds";
 
 describe("Grandmother fixed exchanges", () => {
-    it("projects exact quantities, token costs, access and rotation for all fourteen offers", () => {
+    it("projects exact quantities, token costs, access and rotation for all fixed offers", () => {
         const tokenNames: Record<string, string> = {
             CommonA: "Otak", CommonB: "Son", CommonC: "Daughter",
             UncommonA: "Father", UncommonB: "Mother", RareA: "Grandmother",

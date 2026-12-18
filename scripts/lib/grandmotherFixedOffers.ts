@@ -18,6 +18,15 @@ export const GRANDMOTHER_FIXED_OFFERS = [
     })),
     { name: "Grandmother Token Ornament", id: "items:/Lotus/Types/Items/ShipDecos/Deimos/GrandmotherTokenShipDeco",
         inputs: [{ itemId: grandma, count: 10 }], url: "https://warplantool.com/decorate/grandmother-token-ornament", rotating: false },
+    ...Object.entries({ Vault: "Bouncy", Breakthrough: "Breakthrough", Catacombs: "Catacombs",
+        Downfall: "Downfall", Underground: "Obsession", Tunnels: "Tunnels" }).map(([name, leaf]) => ({
+        name: "Deimos " + name + " Scene", id: "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimos" + leaf,
+        inputs: [{ itemId: grandma, count: 50 }], url: "https://warplantool.com/captura/deimos-" + name.toLowerCase() + "-scene",
+        rotating: false, category: "scene" as const,
+    })),
+    { name: "Seriglass Shard", id: "items:/Lotus/Types/Items/Deimos/SeriglassShard",
+        inputs: [{ itemId: grandma, count: 10 }], url: "https://warplantool.com/resources/seriglass-shard",
+        rotating: false, category: "shard" as const },
     ...glyphs.map(name => ({
         name: name + " Glyph", id: "items:/Lotus/Types/StoreItems/AvatarImages/Requiem" + name + "Glyph",
         inputs: [{ itemId: grandma, count: 15 }], url: "https://warplantool.com/codex/" + name.toLowerCase() + "-glyph", rotating: true,
@@ -35,9 +44,15 @@ export function grandmotherFixedOffer(name: string, id: string, inputs: Acquisit
         { source: "official", dataset: "Warframe Update 29: Heart of Deimos",
             field: "Grandmother vendor access", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/29-0-0", confidence: "verified" },
         { source: "maintainer", dataset: "Warplan: Grandmother fixed offers",
-            field: offer.rotating ? "Daily glyph exchange and token cost" : "Token ornament exchange and cost",
+            field: offer.rotating ? "Daily glyph exchange and token cost"
+                : "category" in offer && offer.category === "scene" ? "Fixed scene exchange and cost"
+                    : "category" in offer && offer.category === "shard" ? "Seriglass shard exchange and cost" : "Token ornament exchange and cost",
             sourceUrl: offer.url, confidence: "inferred" },
     ];
+    if ("category" in offer && offer.category === "shard") evidence.push({
+        source: "official", dataset: "Warframe Update 41: The Old Peace", field: "Seriglass Shard price reduced to 10 Grandmother Tokens",
+        sourceUrl: "https://www.warframe.com/en/patch-notes/pc/41-0-0", confidence: "verified",
+    });
     return { ...offer, evidence, prerequisites: [{ kind: "quest" as const, id: PR.HEART_OF_DEIMOS }] };
 }
 

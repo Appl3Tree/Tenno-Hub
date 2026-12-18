@@ -166,7 +166,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/deimos/grandmother"
         && route.availability === "available" && route.evidence.some(e => e.dataset === "Warplan: Grandmother fixed offers"
-            && e.field === "Token ornament exchange and cost")) return "permanent";
+            && ["Token ornament exchange and cost", "Fixed scene exchange and cost", "Seriglass shard exchange and cost"].includes(e.field ?? ""))) return "permanent";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/deimos/grandmother"
         && route.availability === "available" && route.context.rotation === "Daily"
         && route.evidence.some(e => e.dataset === "Warplan: Grandmother fixed offers"

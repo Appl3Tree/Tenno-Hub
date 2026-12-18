@@ -379,3 +379,8 @@ Candidate, baseline and current-main audits passed. Production build, source, pr
 ## Grandmother fixed exchange checkpoint
 
 Candidate, baseline and current-main audits passed. Production build, TypeScript, source, prerequisite, availability, obtainability, snapshot, production and recommendation validators passed. Focused vendor and availability tests and scoped lint passed. Repeated generation and audit matched five snapshots. Fourteen prior route IDs are crosswalked to corrected routes. The build retains the existing large-chunk warning.
+
+
+## Grandmother scenes and Seriglass checkpoint
+
+Candidate, baseline and current-main audits, TypeScript, production build, source, prerequisite, availability, obtainability, snapshot, production and recommendation validators passed. Nine focused tests and scoped lint passed. The first focused run exposed obsolete test token IDs, which were corrected to canonical IDs.

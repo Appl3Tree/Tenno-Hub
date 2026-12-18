@@ -944,6 +944,468 @@
       "currentRouteId": "route:5030b890c9c65260ba1b71d2",
       "currentFingerprint": "4fd006da48922ee86396005377512b12c4f15f50d37e5923d0c91b0eb340b235",
       "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:df2c35f9274e6273f29fbe99",
+        "rewardItemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBouncy",
+        "rewardAlias": {
+          "value": "Deimos Vault Scene",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 50
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBouncy",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:714f352d16270e9760118e2e",
+      "currentFingerprint": "c7a52ca15f451625e4139519b114691d0a6f4acc0cd709b67845401b6d9abdd9",
+      "reason": "Verified fixed purchase quantity, cost and quest access for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:36f282d77dd4a33567560e27",
+        "rewardItemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBreakthrough",
+        "rewardAlias": {
+          "value": "Deimos Breakthrough Scene",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 50
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBreakthrough",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:de559c506a873fea87f6f7cb",
+      "currentFingerprint": "be83d99d70eec4138afc6ccc1caa4440512d765c6e02fb6bc6760cf0042ef987",
+      "reason": "Verified fixed purchase quantity, cost and quest access for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:011045dfd78f4b74fae15743",
+        "rewardItemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosCatacombs",
+        "rewardAlias": {
+          "value": "Deimos Catacombs Scene",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 50
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosCatacombs",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:4573fed8fc78b6f057d00cd1",
+      "currentFingerprint": "d4c8bfebd44221d7a76ab508e4448f13ac9330b60cc6a3a37ff2514c718030dc",
+      "reason": "Verified fixed purchase quantity, cost and quest access for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:a648713b8d819e05a419dfd5",
+        "rewardItemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosDownfall",
+        "rewardAlias": {
+          "value": "Deimos Downfall Scene",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 50
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosDownfall",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:ca21b0440ef5b5ca2d9b1546",
+      "currentFingerprint": "b8e056c6db906cc3150314751979e6a7652672d26a9aafddf53a5e61b30d5a0b",
+      "reason": "Verified fixed purchase quantity, cost and quest access for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:9439bf6a204a18f289545d3c",
+        "rewardItemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosObsession",
+        "rewardAlias": {
+          "value": "Deimos Underground Scene",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 50
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosObsession",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:7d691fef7d6fe8884dbf0d45",
+      "currentFingerprint": "3e33968b2408309cc68510a9ffa0262f75123028e743dc0805ec60503ad0ae8f",
+      "reason": "Verified fixed purchase quantity, cost and quest access for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:09ccc0b431ddd61b5cd7659a",
+        "rewardItemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosTunnels",
+        "rewardAlias": {
+          "value": "Deimos Tunnels Scene",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 50
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosTunnels",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:f25ef360706eeb9e8612b5ab",
+      "currentFingerprint": "63f7f5851770f29846e46866296ae60eb8961e3a271ffc6cc1697d94b421b61b",
+      "reason": "Verified fixed purchase quantity, cost and quest access for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:cc1103948028af7b1d931f80",
+        "rewardItemId": "items:/Lotus/Types/Items/Deimos/SeriglassShard",
+        "rewardAlias": {
+          "value": "Seriglass Shard",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 10
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/Deimos/SeriglassShard",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:11f3238a820a4b47ebde982d",
+      "currentFingerprint": "fbffcc71d7feae158ea82954fae1c252e3e79dd6f3a861ebc33273ff1dba8bd8",
+      "reason": "Verified fixed purchase quantity, cost and quest access for the exact Grandmother offer."
     }
   ]
 }

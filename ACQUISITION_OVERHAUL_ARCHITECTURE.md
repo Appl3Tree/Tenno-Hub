@@ -224,3 +224,8 @@ Blueprint ownership and Foundry output quantity are distinct. The exact single a
 ## Grandmother fixed exchanges
 
 The vendor projection validates exact item and token IDs against the maintained fixed-offer table. The shared availability classifier distinguishes permanent ornaments from rotating glyphs. Route identity changes are preserved in a versioned crosswalk.
+
+
+## Fixed Grandmother exchanges
+
+The fixed-offer table also covers Captura scenes and Seriglass Shard. Exact token IDs and quantities are checked before route projection. The shard retains official price evidence.

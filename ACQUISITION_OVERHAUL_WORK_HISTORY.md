@@ -342,3 +342,8 @@ Certified the single and ten-output Cipher and four small squad restore blueprin
 ## Grandmother fixed exchanges
 
 Corrected purchase quantities and access for six token ornaments and eight Requiem glyphs. Glyphs rotate daily and have a one-per-day limit. Exact prior and current route identities are preserved in the fixed-offer crosswalk.
+
+
+## Grandmother scenes and Seriglass
+
+Extended the fixed-exchange projection to six Captura scenes and Seriglass Shard. The official Update 41 price change confirms 10 Grandmother Tokens for the shard. The crosswalk now preserves 21 prior route identities.
