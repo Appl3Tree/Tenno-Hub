@@ -1,0 +1,77 @@
+[
+  {
+    "shard": 118,
+    "originalShard": 41,
+    "name": "build optimizer scoring keeps saturated Galvanized stacks exact in the realistic Expected TTK feedback loop",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 310 skipped (311)"
+    ],
+    "failedTests": [],
+    "failureTypes": [],
+    "assertionMessages": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 310 skipped (311)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    }
+  },
+  {
+    "shard": 119,
+    "originalShard": 41,
+    "name": "build optimizer scoring keeps single-target Blast score independent of a target-specific cap",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 310 skipped (311)"
+    ],
+    "failedTests": [],
+    "failureTypes": [],
+    "assertionMessages": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 310 skipped (311)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    }
+  },
+  {
+    "shard": 121,
+    "originalShard": 41,
+    "name": "build optimizer scoring keeps standard sniper mods visible beside flawed variants for Perigale Prime",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 310 skipped (311)"
+    ],
+    "failedTests": [],
+    "failureTypes": [],
+    "assertionMessages": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 310 skipped (311)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    }
+  }
+]

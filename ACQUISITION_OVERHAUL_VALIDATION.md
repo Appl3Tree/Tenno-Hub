@@ -439,3 +439,7 @@ The individually compared optimizer cases reproduced the same timeout and assert
 ## Search and full non-optimizer regression checkpoint
 
 The compact search index audit, focused ESLint, production build and focused search tests passed. The full non-optimizer regression passed 1,709 tests across 237 files in 20 shards. The exact shard results are in `scripts/data/acquisition-overhaul/non-optimizer-regression.v2.json`. Browser measurements and limitations are in `scripts/data/acquisition-overhaul/browser-performance.v1.json`. The optimizer comparison remains open.
+
+## Optimizer comparison continuation
+
+The timed-out optimizer shards are being retried individually on the candidate and clean baseline. Partial results are recorded in `scripts/data/acquisition-overhaul/optimizer-timedout-comparison.partial.v1.json`. To continue, run `node scripts/runFarmingRegressionShards.mjs --retry-report <original-optimizer-report> --compare-workdir <clean-baseline-worktree> --jobs 2 --timeout-ms 600000 --test-timeout-ms 480000 --resume-report scripts/data/acquisition-overhaul/optimizer-timedout-comparison.partial.v1.json --report <new-report>`. The original report is the first 44 optimizer shards from the prior checkpoint. Compare failures individually and resume the original optimizer run after the comparisons. Timeouts and failures remain open.

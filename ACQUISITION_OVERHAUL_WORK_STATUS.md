@@ -15,6 +15,10 @@ The candidate contains 24,555 identities, 51,987 routes and 1,890 recipes. There
 | M4 | In progress. Shared presentation and source details exist. Broader journey coverage remains open. |
 | M5 | Open. Optimizer regression, independent source review, browser performance comparison and review-ready PR remain outstanding. |
 
+## Validation checkpoint
+
+The non-optimizer suite passed 1,709 tests across 237 files. The search performance checkpoint is committed as 886c9911. Individual optimizer comparisons for timed-out shards 41 and 51 are running with a 480-second test timeout. The persisted partial comparison contains 3 completed cases. Continue with the original `--retry-report` and `--compare-workdir` command recorded in the validation notes, using this partial report with `--resume-report`. Complete all remaining optimizer shards and compare failures. The goal remains open with no pull request, merge or deployment.
+
 ## Resume
 
 Continue the source queue in `scripts/data/acquisition-overhaul/candidate-source-gaps.v1.jsonl.gz` and its review ledger, then exact-ID item completeness reviews in transitive-impact order. Preserve field evidence and fingerprints. Do not certify an item until alternative methods have been checked. The three blocked identities are ControlModuleResourceBlueprint, GalliumResourceBlueprint and MorphicsResourceBlueprint. Their exported recipes exist, but current player acquisition remains unverified.
