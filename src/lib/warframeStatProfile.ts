@@ -1,5 +1,10 @@
 export type WarframeStatProfile = Record<string, unknown> & { displayName: string };
 
+export function getWarframeStatProfileUrl(accountId: string): string {
+    const id = accountId.trim();
+    return id ? `https://api.warframestat.us/profile/${encodeURIComponent(id)}` : "";
+}
+
 export async function fetchWarframeStatProfile(
     accountId: string,
     fetchFn: typeof fetch = fetch,
@@ -7,7 +12,7 @@ export async function fetchWarframeStatProfile(
     const id = accountId.trim();
     if (!id) throw new Error("Account ID is required.");
 
-    const response = await fetchFn(`https://api.warframestat.us/profile/${encodeURIComponent(id)}`);
+    const response = await fetchFn(getWarframeStatProfileUrl(id));
     if (!response.ok) throw new Error(`API returned ${response.status} ${response.statusText}`);
     const profile: unknown = await response.json();
     if (!profile || typeof profile !== "object" || Array.isArray(profile) ||
