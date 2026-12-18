@@ -631,3 +631,7 @@ Four offers for two identities were validated against pinned Wiki revisions and 
 ## Solstice rewards checkpoint
 
 Four seasonal Market offers and six historical or Star Days offers passed focused tests, candidate audit, availability and obtainability audits, catalog search audit, scoped lint, production build and progress check. The build retains the existing Vite chunk-size warning. The current Star Days price is recorded alongside the conflicting historical price.
+
+## Faction Syandana certification checkpoint
+
+Six exact faction Syandanas passed the item certification gate with permanent vendor routes, pinned acquisition pages, rank and Standing checks, no recipes, and matching fingerprints. Candidate audit, scoped lint and progress check passed.

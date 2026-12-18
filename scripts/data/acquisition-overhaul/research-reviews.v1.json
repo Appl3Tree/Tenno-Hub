@@ -123265,6 +123265,312 @@
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateRVScarf|data:vendor/syndicate/red-veil",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateRVScarf",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "scope": "faction-syandana-complete",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "be8ab95bb45c80907e082314877be1720bd62490aed984fd61dec2b188d6a28b",
+      "disposition": "Rank-five Syndicate purchase; individual acquisition section and vendor table agree",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed purchase",
+        "costs": "100,000 faction Standing",
+        "prerequisites": "Rank 5 with the named Syndicate",
+        "availability": "Permanent vendor offering",
+        "scope": "Exact item Wiki acquisition section, vendor table and identity checked; no recipe or other documented method."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "item",
+          "version": "0d0b6ca6b5f0d1ff91be8567aa6bb02e"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "standing",
+          "version": "0d0b6ca6b5f0d1ff91be8567aa6bb02e"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766508",
+          "scope": "Syndicate Syandana rank and price",
+          "version": "revision:2766508"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data/blob/470842072676eb07f817a6b46091252268b03a2a/data/syndicates.json",
+          "scope": "Offer and Standing",
+          "version": "0d0b6ca6b5f0d1ff91be8567aa6bb02e"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/ff575d8d148644a32cb89847d5fa68c0d03b7464/data/json/All.json",
+          "scope": "Identity and vendor",
+          "version": "Pinned source"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syandana",
+          "scope": "Faction cosmetic purchase rank and Standing",
+          "version": "Pinned source"
+        }
+      ],
+      "nextAction": "Recheck the item acquisition page and vendor evidence when either source changes."
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateNLScarf|data:vendor/syndicate/new-loka",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateNLScarf",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "scope": "faction-syandana-complete",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "af52784d6526aad3f6327266b1e3d6ac204c840373f83f1970ae9296e4a2987e",
+      "disposition": "Rank-five Syndicate purchase; individual acquisition section and vendor table agree",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed purchase",
+        "costs": "100,000 faction Standing",
+        "prerequisites": "Rank 5 with the named Syndicate",
+        "availability": "Permanent vendor offering",
+        "scope": "Exact item Wiki acquisition section, vendor table and identity checked; no recipe or other documented method."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "item",
+          "version": "dcaace8dc91cc35d61b6dc1a7d7af798"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "standing",
+          "version": "dcaace8dc91cc35d61b6dc1a7d7af798"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766509",
+          "scope": "Syndicate Syandana rank and price",
+          "version": "revision:2766509"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data/blob/470842072676eb07f817a6b46091252268b03a2a/data/syndicates.json",
+          "scope": "Offer and Standing",
+          "version": "dcaace8dc91cc35d61b6dc1a7d7af798"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/ff575d8d148644a32cb89847d5fa68c0d03b7464/data/json/All.json",
+          "scope": "Identity and vendor",
+          "version": "Pinned source"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syandana",
+          "scope": "Faction cosmetic purchase rank and Standing",
+          "version": "Pinned source"
+        }
+      ],
+      "nextAction": "Recheck the item acquisition page and vendor evidence when either source changes."
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SyndicatePSScarf|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicatePSScarf",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "faction-syandana-complete",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "91fe7ea2896765e364727521fe68afeb0419420b691cd6ea0796bcb038744e80",
+      "disposition": "Rank-five Syndicate purchase; individual acquisition section and vendor table agree",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed purchase",
+        "costs": "100,000 faction Standing",
+        "prerequisites": "Rank 5 with the named Syndicate",
+        "availability": "Permanent vendor offering",
+        "scope": "Exact item Wiki acquisition section, vendor table and identity checked; no recipe or other documented method."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "item",
+          "version": "b9392ff5e5496f1b5e24631cacd7c728"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "standing",
+          "version": "b9392ff5e5496f1b5e24631cacd7c728"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766510",
+          "scope": "Syndicate Syandana rank and price",
+          "version": "revision:2766510"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data/blob/470842072676eb07f817a6b46091252268b03a2a/data/syndicates.json",
+          "scope": "Offer and Standing",
+          "version": "b9392ff5e5496f1b5e24631cacd7c728"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/ff575d8d148644a32cb89847d5fa68c0d03b7464/data/json/All.json",
+          "scope": "Identity and vendor",
+          "version": "Pinned source"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syandana",
+          "scope": "Faction cosmetic purchase rank and Standing",
+          "version": "Pinned source"
+        }
+      ],
+      "nextAction": "Recheck the item acquisition page and vendor evidence when either source changes."
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateCSScarf|data:vendor/syndicate/cephalon-suda",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateCSScarf",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "faction-syandana-complete",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "60cbfcd6584d3df3230974780defc07c76e8a1b839f6d84f0ecea0d82408f06b",
+      "disposition": "Rank-five Syndicate purchase; individual acquisition section and vendor table agree",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed purchase",
+        "costs": "100,000 faction Standing",
+        "prerequisites": "Rank 5 with the named Syndicate",
+        "availability": "Permanent vendor offering",
+        "scope": "Exact item Wiki acquisition section, vendor table and identity checked; no recipe or other documented method."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "item",
+          "version": "629df0a03f5697c54c69345f97f21878"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "standing",
+          "version": "629df0a03f5697c54c69345f97f21878"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766511",
+          "scope": "Syndicate Syandana rank and price",
+          "version": "revision:2766511"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data/blob/470842072676eb07f817a6b46091252268b03a2a/data/syndicates.json",
+          "scope": "Offer and Standing",
+          "version": "629df0a03f5697c54c69345f97f21878"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/ff575d8d148644a32cb89847d5fa68c0d03b7464/data/json/All.json",
+          "scope": "Identity and vendor",
+          "version": "Pinned source"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syandana",
+          "scope": "Faction cosmetic purchase rank and Standing",
+          "version": "Pinned source"
+        }
+      ],
+      "nextAction": "Recheck the item acquisition page and vendor evidence when either source changes."
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateAHScarf|data:vendor/syndicate/arbiters-of-hexis",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateAHScarf",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "scope": "faction-syandana-complete",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ff0f976d795c05419b8fdca0be592549551e9f432899ab4ff1d50e99a191a96a",
+      "disposition": "Rank-five Syndicate purchase; individual acquisition section and vendor table agree",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed purchase",
+        "costs": "100,000 faction Standing",
+        "prerequisites": "Rank 5 with the named Syndicate",
+        "availability": "Permanent vendor offering",
+        "scope": "Exact item Wiki acquisition section, vendor table and identity checked; no recipe or other documented method."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "item",
+          "version": "2b68f4c5c854dc455db67ba5b7854e93"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "standing",
+          "version": "2b68f4c5c854dc455db67ba5b7854e93"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766512",
+          "scope": "Syndicate Syandana rank and price",
+          "version": "revision:2766512"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data/blob/470842072676eb07f817a6b46091252268b03a2a/data/syndicates.json",
+          "scope": "Offer and Standing",
+          "version": "2b68f4c5c854dc455db67ba5b7854e93"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/ff575d8d148644a32cb89847d5fa68c0d03b7464/data/json/All.json",
+          "scope": "Identity and vendor",
+          "version": "Pinned source"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syandana",
+          "scope": "Faction cosmetic purchase rank and Standing",
+          "version": "Pinned source"
+        }
+      ],
+      "nextAction": "Recheck the item acquisition page and vendor evidence when either source changes."
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateSMScarf|data:vendor/syndicate/steel-meridian",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateSMScarf",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "faction-syandana-complete",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f79bc11c673505e7063b3b20a810bcd465f7614f59c7f0c332aee29a7f31a85c",
+      "disposition": "Rank-five Syndicate purchase; individual acquisition section and vendor table agree",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed purchase",
+        "costs": "100,000 faction Standing",
+        "prerequisites": "Rank 5 with the named Syndicate",
+        "availability": "Permanent vendor offering",
+        "scope": "Exact item Wiki acquisition section, vendor table and identity checked; no recipe or other documented method."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "item",
+          "version": "43b5146980c572d7eb2c15116e006eb5"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "standing",
+          "version": "43b5146980c572d7eb2c15116e006eb5"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2766513",
+          "scope": "Syndicate Syandana rank and price",
+          "version": "revision:2766513"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data/blob/470842072676eb07f817a6b46091252268b03a2a/data/syndicates.json",
+          "scope": "Offer and Standing",
+          "version": "43b5146980c572d7eb2c15116e006eb5"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/ff575d8d148644a32cb89847d5fa68c0d03b7464/data/json/All.json",
+          "scope": "Identity and vendor",
+          "version": "Pinned source"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syandana",
+          "scope": "Faction cosmetic purchase rank and Standing",
+          "version": "Pinned source"
+        }
+      ],
+      "nextAction": "Recheck the item acquisition page and vendor evidence when either source changes."
     }
   ]
 }

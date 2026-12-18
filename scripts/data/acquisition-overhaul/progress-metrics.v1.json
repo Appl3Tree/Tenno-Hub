@@ -5,19 +5,19 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 72,
+    "certifiedAcquisition": 78,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 993,
-    "remainingUnverified": 23562,
+    "fullyVerifiedIncludingNonItems": 999,
+    "remainingUnverified": 23556,
     "statuses": {
       "pending": 18777,
-      "in progress": 4782,
-      "verified": 993,
+      "in progress": 4776,
+      "verified": 999,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13886,
     "unprovenStructuralPath": 21743,
-    "unknownAcquisitionDisposition": 23562,
+    "unknownAcquisitionDisposition": 23556,
     "noRecordedMethodExcludingNonItems": 12965,
     "blockedAcquisition": 3
   },
@@ -105,13 +105,13 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4782,
-      "verified": 993,
+      "in progress": 4776,
+      "verified": 999,
       "blocked": 3,
       "pending": 18777
     },
-    "itemCompletionPercent": 4.044,
-    "scopedFieldReviews": 12400,
+    "itemCompletionPercent": 4.068,
+    "scopedFieldReviews": 12406,
     "reviewedRoutes": 15178,
     "sourceQueue": 840,
     "sourceStatuses": {
@@ -125,8 +125,8 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 993,
-      "unverified": 23562,
+      "verified": 999,
+      "unverified": 23556,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
@@ -150,7 +150,7 @@
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 12400,
+      "scopedFieldReviews": 12406,
       "reviewedRoutes": 15178,
       "deterministicCheck": "required"
     },
@@ -170,8 +170,8 @@
   "categoryProgress": {
     "Skins": {
       "identities": 6879,
-      "verified": 9,
-      "unverified": 6870,
+      "verified": 15,
+      "unverified": 6864,
       "noRecordedMethod": 6034
     },
     "Warframes": {
