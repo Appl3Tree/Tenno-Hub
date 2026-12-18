@@ -402,35 +402,35 @@
     "displayableCoverageNote": "The first pass compared all reward IDs to the displayable catalog denominator without checking membership; a comparable subset count is not available."
   },
   "deltaFromBaseline": {
-    "resolvedSourceRows": 7597,
-    "unmatchedLabels": -7860,
+    "resolvedSourceRows": 7680,
+    "unmatchedLabels": -7943,
     "ambiguousLabels": 263,
-    "rawDropRouteCount": 11199,
-    "allRouteCount": 12204,
-    "routeRewardCatalogIds": 2575,
+    "rawDropRouteCount": 11225,
+    "allRouteCount": 12230,
+    "routeRewardCatalogIds": 2587,
     "displayableCoverage": null
   },
   "current": {
     "rawSourceRows": 55840,
-    "resolvedSourceRows": 42262,
-    "unmatchedLabels": 4893,
+    "resolvedSourceRows": 42345,
+    "unmatchedLabels": 4810,
     "ambiguousLabels": 8685,
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 511,
-    "routeCount": 46588,
-    "routeRewardCatalogIds": 5167,
-    "routeRewardCatalogIdsOutsideDisplayable": 2108,
-    "displayableCatalogItems": 5998,
-    "catalogItemsWithRoutes": 3059,
-    "catalogItemsWithoutRoutes": 2939,
+    "routeCount": 46614,
+    "routeRewardCatalogIds": 5179,
+    "routeRewardCatalogIdsOutsideDisplayable": 1570,
+    "displayableCatalogItems": 6863,
+    "catalogItemsWithRoutes": 3609,
+    "catalogItemsWithoutRoutes": 3254,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 23,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 2932
+      "unclassifiedGap": 3247
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -459,9 +459,9 @@
         "withoutRoutes": 2
       },
       "blueprint": {
-        "total": 565,
-        "withRoutes": 260,
-        "withoutRoutes": 305
+        "total": 749,
+        "withRoutes": 372,
+        "withoutRoutes": 377
       },
       "component": {
         "total": 1376,
@@ -469,9 +469,9 @@
         "withoutRoutes": 564
       },
       "Components": {
-        "total": 1936,
-        "withRoutes": 1343,
-        "withoutRoutes": 593
+        "total": 2120,
+        "withRoutes": 1465,
+        "withoutRoutes": 655
       },
       "CrewShipWeapons": {
         "total": 12,
@@ -492,6 +492,16 @@
         "total": 184,
         "withRoutes": 106,
         "withoutRoutes": 78
+      },
+      "Glyphs": {
+        "total": 36,
+        "withRoutes": 17,
+        "withoutRoutes": 19
+      },
+      "Honoria": {
+        "total": 4,
+        "withRoutes": 0,
+        "withoutRoutes": 4
       },
       "kitgun": {
         "total": 6,
@@ -733,6 +743,11 @@
         "withRoutes": 37,
         "withoutRoutes": 176
       },
+      "Relics": {
+        "total": 22,
+        "withRoutes": 22,
+        "withoutRoutes": 0
+      },
       "resource": {
         "total": 323,
         "withRoutes": 212,
@@ -763,6 +778,16 @@
         "withRoutes": 9,
         "withoutRoutes": 8
       },
+      "Sigils": {
+        "total": 138,
+        "withRoutes": 116,
+        "withoutRoutes": 22
+      },
+      "Skins": {
+        "total": 481,
+        "withRoutes": 272,
+        "withoutRoutes": 209
+      },
       "speargun": {
         "total": 6,
         "withRoutes": 4,
@@ -780,8 +805,8 @@
       },
       "unclassified": {
         "total": 444,
-        "withRoutes": 401,
-        "withoutRoutes": 43
+        "withRoutes": 402,
+        "withoutRoutes": 42
       },
       "unique": {
         "total": 22,
@@ -821,35 +846,35 @@
       "event": 147,
       "invasion": 75,
       "market": 592,
-      "mission": 16635,
-      "nightwave": 136,
+      "mission": 16636,
+      "nightwave": 137,
       "other": 319,
       "quest": 61,
       "relic": 20372,
-      "vendor": 2855
+      "vendor": 2879
     },
     "byChanceKnowledge": {
       "conditional": 4704,
-      "known": 34944,
-      "unknown": 6940
+      "known": 34928,
+      "unknown": 6982
     },
     "byCostKnowledge": {
-      "known": 2423,
-      "none": 24415,
-      "partially-known": 36,
+      "known": 2446,
+      "none": 24417,
+      "partially-known": 37,
       "unknown": 19714
     },
     "byPrerequisiteKnowledge": {
-      "known": 359,
+      "known": 341,
       "none": 4,
-      "partially-known": 1070,
-      "unknown": 45155
+      "partially-known": 1083,
+      "unknown": 45186
     },
     "byAvailability": {
-      "available": 4218,
+      "available": 4201,
       "retired": 23,
       "temporarily-unavailable": 1,
-      "unknown": 42346
+      "unknown": 42389
     },
     "maintainerOverrides": {
       "schemaVersion": 1,
@@ -880,8 +905,8 @@
     "unresolvedByDataset": {
       "external/warframe-drop-data/raw/missionRewards.json": {
         "rows": 11186,
-        "resolved": 7804,
-        "missing": 1198,
+        "resolved": 7805,
+        "missing": 1197,
         "ambiguous": 2184,
         "missingLabelCounts": {
           "2,000 Credits Cache": 38,
@@ -918,7 +943,6 @@
           "900 Endo": 8,
           "7,500 Credits Cache": 6,
           "1200 Endo": 10,
-          "Ruvox Glove Blueprint": 1,
           "750 Endo": 1,
           "Clashing Forest": 2,
           "500 Endo": 5,
@@ -1728,8 +1752,8 @@
       },
       "external/warframe-drop-data/raw/syndicates.json": {
         "rows": 2277,
-        "resolved": 2001,
-        "missing": 193,
+        "resolved": 2083,
+        "missing": 111,
         "ambiguous": 83,
         "missingLabelCounts": {
           "Syndicate Relic Pack (3 X Random Void Relics)": 3,
@@ -1757,40 +1781,20 @@
           "Simaris Offerings Console": 1,
           "Simaris Research Console": 1,
           "Ostron Armor Set": 1,
-          "Tear Azurite x10 Blueprint": 2,
-          "Pyrotic Alloy x20 Blueprint": 2,
-          "Esher Devar x10 Blueprint": 2,
-          "Coprite Alloy x20 Blueprint": 2,
-          "Marquise Veridos x10 Blueprint": 2,
-          "Fersteel Alloy x20 Blueprint": 2,
           "Relic Pack (3 x Random Void Relics)": 4,
-          "Star Crimzian x6 Blueprint": 2,
-          "Auroxium Alloy x20 Blueprint": 2,
-          "Radian Sentirum x3 Blueprint": 2,
-          "Heart Nyth x3 Blueprint": 2,
-          "Tear Azurite x10 Blueprint(Old Man Suumbaat)": 4,
-          "Pyrotic Alloy x20 Blueprint(Old Man Suumbaat)": 4,
           "Mawfish Trophy Blueprint(Hai-Luk)": 4,
           "Khut-Khut Trophy Blueprint(Hai-Luk)": 4,
           "Yogwun Trophy Blueprint(Hai-Luk)": 4,
           "Charc Eel Trophy Blueprint(Hai-Luk)": 4,
           "Goopolla Trophy Blueprint(Hai-Luk)": 4,
-          "Esher Devar x10 Blueprint(Old Man Suumbaat)": 4,
-          "Coprite Alloy x20 Blueprint(Old Man Suumbaat)": 4,
           "Tralok Trophy Blueprint(Hai-Luk)": 4,
           "Mortus Lungfish Trophy Blueprint(Hai-Luk)": 4,
-          "Marquise Veridos x10 Blueprint(Old Man Suumbaat)": 4,
-          "Fersteel Alloy x20 Blueprint(Old Man Suumbaat)": 4,
           "Sharrac Trophy Blueprint(Hai-Luk)": 4,
           "Karkina Trophy Blueprint(Hai-Luk)": 4,
-          "Star Crimzian x6 Blueprint(Old Man Suumbaat)": 4,
-          "Auroxium Alloy x20 Blueprint(Old Man Suumbaat)": 4,
           "Murkray Trophy Blueprint(Hai-Luk)": 4,
           "Norg Trophy Blueprint(Hai-Luk)": 4,
           "Cuthol Trophy Blueprint(Hai-Luk)": 4,
           "Boot Trophy Blueprint(Hai-Luk)": 4,
-          "Radian Sentirum x3 Blueprint(Old Man Suumbaat)": 4,
-          "Heart Nyth x3 Blueprint(Old Man Suumbaat)": 4,
           "Glappid Trophy Blueprint(Hai-Luk)": 4,
           "Mote Amp Blueprint": 1,
           "Exceptional Sentient Core Conversion": 1,
@@ -1800,32 +1804,10 @@
           "Hood Display Grey": 1,
           "Solaris Armor Set": 1,
           "AstralBond (companion)": 1,
-          "Smooth Phasmin X10 Blueprint": 1,
-          "Travocyte Alloy X20 Blueprint": 1,
-          "Heart Noctrul X10 Blueprint": 1,
-          "Axidrol Alloy X20 Blueprint": 1,
-          "Goblite Tears X10 Blueprint": 1,
-          "Venerdo Alloy X20 Blueprint": 1,
-          "Star Amarast X6 Blueprint": 1,
-          "Hespazym Alloy X20 Blueprint": 1,
-          "Radiant Zodian X3 Blueprint": 1,
-          "Marquise Thyst X3 Blueprint": 1,
-          "Keratinos Blade Blueprint": 1,
-          "Faceted Tiametrite X10 Blueprint": 1,
-          "Purged Dagonic X10 Blueprint": 1,
-          "Adramal Alloy X20 Blueprint": 1,
-          "Tempered Bapholite X20 Blueprint": 1,
-          "Purified Heciphron X10 Blueprint": 1,
-          "Devolved Namalon X20 Blueprint": 1,
-          "Stellated Necrathene X10 Blueprint": 1,
-          "Thaumic Distillate X20 Blueprint": 1,
-          "Trapezium Xenorhast X3 Blueprint": 1,
-          "Cabochon Embolos X3 Blueprint": 1,
           "Voidrig Necramech Blueprint": 1,
           "Fosfor Blau (x20) Blueprint": 1,
           "Fosfor Rahd (x20) Blueprint": 1,
           "Eidolon Phylaxis (x5) Blueprint": 1,
-          "Ghoulsaw Engine Blueprint": 1,
           "Omni Forma*": 1,
           "Umbra Forma*": 1
         },

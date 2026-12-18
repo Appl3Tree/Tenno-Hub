@@ -1,35 +1,123 @@
 {
   "schemaVersion": 1,
-  "generatedRoutes": 202,
+  "generatedRoutes": 185,
   "alreadyRepresented": 9,
   "bySource": {
     "data:vendor/syndicate/the-holdfasts": 28,
-    "data:vendor/fortuna/smokefinger": 10,
-    "data:vendor/deimos/otak": 9,
-    "data:nightwave/cred-offerings": 100,
-    "data:vendor/fortuna/nightcap": 43,
+    "data:nightwave/cred-offerings": 101,
+    "data:vendor/fortuna/nightcap": 44,
     "data:vendor/deimos/grandmother": 21
   },
   "unresolvedByReason": {
-    "reward-missing": 2,
+    "reward-missing": 20,
     "reward-ambiguous": 2,
     "unsupported-cost": 11
   },
   "unresolvedOffers": [
     {
-      "sourceId": "data:nightwave/cred-offerings",
-      "offer": "Equinox Clisthert Helm Blueprint",
+      "sourceId": "data:vendor/fortuna/smokefinger",
+      "offer": "Smooth Phasmin X10 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/smokefinger",
+      "offer": "Travocyte Alloy X20 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/smokefinger",
+      "offer": "Heart Noctrul X10 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/smokefinger",
+      "offer": "Axidrol Alloy X20 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/smokefinger",
+      "offer": "Goblite Tears X10 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/smokefinger",
+      "offer": "Venerdo Alloy X20 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/smokefinger",
+      "offer": "Star Amarast X6 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/smokefinger",
+      "offer": "Hespazym Alloy X20 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/smokefinger",
+      "offer": "Radiant Zodian X3 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/smokefinger",
+      "offer": "Marquise Thyst X3 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/deimos/otak",
+      "offer": "Faceted Tiametrite X10 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/deimos/otak",
+      "offer": "Purged Dagonic X10 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/deimos/otak",
+      "offer": "Adramal Alloy X20 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/deimos/otak",
+      "offer": "Tempered Bapholite X20 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/deimos/otak",
+      "offer": "Purified Heciphron X10 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/deimos/otak",
+      "offer": "Devolved Namalon X20 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/deimos/otak",
+      "offer": "Stellated Necrathene X10 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/deimos/otak",
+      "offer": "Thaumic Distillate X20 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/deimos/otak",
+      "offer": "Trapezium Xenorhast X3 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/deimos/otak",
+      "offer": "Cabochon Embolos X3 Blueprint",
       "reason": "reward-missing"
     },
     {
       "sourceId": "data:nightwave/cred-offerings",
       "offer": "Wukong Macak Helmet Blueprint",
       "reason": "reward-ambiguous"
-    },
-    {
-      "sourceId": "data:vendor/fortuna/nightcap",
-      "offer": "Vapor Specter x10 Blueprint",
-      "reason": "reward-missing"
     },
     {
       "sourceId": "data:vendor/fortuna/nightcap",
