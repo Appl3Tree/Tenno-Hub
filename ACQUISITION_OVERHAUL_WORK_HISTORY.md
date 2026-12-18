@@ -223,3 +223,7 @@ Reconciled six existing Void Surplus reward routes and added Orokin Ducats, Univ
 ## Profit-Taker Phase 3
 
 Reconciled the ten first and repeat reward slots with the official table and the Heist documentation. Added the separate Archgun Deployer inbox grant and the Solaris United rank gate. Direct radiant relic rewards no longer require an intact relic or refinement costs. Seven unscoped category projections were linked to their canonical rewards. Two unsupported intact-relic projections were archived without treating them as equivalent rewards. One-time claims remain outside tracked availability.
+
+## Profit-Taker Phases 1, 2 and 4
+
+Reconciled 26 published reward slots with their exact phase identities and rank requirements. Removed 52 duplicate or unsupported projections, retaining the evidence for 46 exact links and six unsupported intact-relic listings. Direct radiant rewards require no owned relic or refinement cost.

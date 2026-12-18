@@ -262,3 +262,7 @@ The focused run passed 21 tests across five files, including source table render
 ## Profit-Taker Phase 3 checkpoint
 
 The candidate and both baseline audits, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, and production build passed. The focused run passed 17 tests across three files and scoped ESLint passed. The candidate audit checks the nine removed projections and retained evidence for the seven exact links. The build retains the existing large-chunk warning. Generation initially rejected a misspelled Kullervo Prime relic path, which was corrected against the catalog before the successful run. The compressed route snapshot SHA256 is `52472cf5fbf3532124c895479287de85bdf7d939b0bd693ce4156c47ea016652`. Full regression acceptance and independent/browser comparisons remain open.
+
+## Profit-Taker Phases 1, 2 and 4
+
+The focused run passed 19 tests across four files. Scoped ESLint, candidate and both baseline audits, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, and the production build passed. The build retains the existing large-chunk warning. The compressed route SHA256 is f5422e014586c9bf0f228a79b464bbc3dc959d859b79a1125e8e08fa4dd51ebe. Full regression acceptance and independent/browser comparisons remain open.

@@ -41,7 +41,8 @@ export function acquisitionRouteGroup(route: AcquisitionRoute): "current" | "own
 
 /** Remove source catalog bookkeeping prefixes from player-facing labels. */
 export function describeAcquisitionSource(id: string): string {
-    if (id === "data:bounty/solaris/level-40-60-profittaker-phase-3") return "Profit-Taker Phase 3, Orb Vallis";
+    const heist = id.match(/^data:bounty\/solaris\/level-(?:40|50)-60-profittaker-phase-([1-4])$/);
+    if (heist) return "Profit-Taker Phase " + heist[1] + ", Orb Vallis";
     if (id === "data:vendor/baro-ki-teer/void-surplus") return "Baro Ki’Teer · Void Surplus";
     if (id === "data:additionalitembyavatar/entrati-netracell-coffer") return "Netracells, Sanctum Anatomica";
     const label = SOURCE_INDEX[id as keyof typeof SOURCE_INDEX]?.label;

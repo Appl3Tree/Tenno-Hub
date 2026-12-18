@@ -198,3 +198,7 @@ The shared acquisition detail exposes the complete official reward table, the 50
 ## Profit-Taker Phase 3
 
 The generic official first and subsequent completion rows are linked to the phase-specific source by exact reward, quantity and chance. The rank gate is shared with other Heists. Direct radiant rewards do not consume an intact relic. One-time first completion and inbox grants remain unverified for recommendation because claim state is untracked. The projection crosswalk preserves removed evidence and distinguishes mismatched relic variants from equivalent category listings.
+
+## Profit-Taker phase tables
+
+The phase reconciliation checks exact reward identities and official slot chances against the WFCD phase views. Each phase retains its own reward table and rank gate. Duplicate projections preserve their evidence on the canonical route. Unsupported intact-relic projections remain in the audit crosswalk without a false equivalence to radiant rewards.

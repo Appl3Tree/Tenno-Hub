@@ -226,3 +226,7 @@ The candidate now contains 52,056 routes and 24,550 identities. Ten scoped Void 
 ## Profit-Taker Phase 3 checkpoint
 
 The candidate contains 52,047 routes, 24,550 identities and 1,876 recipes. The ledger has 10,305 scoped reviews covering 13,206 routes. The source queue has 957 records, including 695 pending, 237 in progress, 13 blocked and 12 verified. Ten official first and repeat completion rows resolve to the Phase 3 source. Nine legacy projections were removed, including two unsupported intact-relic projections. The crosswalk retains their IDs, fingerprints and evidence. The candidate still has 19,188 pending items and three blocked items.
+
+## Profit-Taker Phases 1, 2 and 4
+
+The candidate has 51,995 routes, 24,550 identities and 1,876 recipes. The ledger has 10,331 scoped reviews covering 13,232 routes. The item queue has 19,186 pending, 4,438 in progress, four certified and three blocked identities, alongside 919 verified non-item dispositions. The source queue remains at 957 records. The 52 projection removals are recorded separately from the 26 canonical reward slots.

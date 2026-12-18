@@ -10,6 +10,9 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.sourceKind === "mission" && /^data:bounty\/solaris\/level-(40|50)-60-profittaker-phase-[124]$/.test(route.sourceId)
+        && route.availability === "available" && route.evidence.some(e => e.source === "official" && e.field === "Profit-Taker phase reward table")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Heist")) return "permanent";
     if (route.sourceKind === "mission" && route.sourceId === "data:bounty/solaris/level-40-60-profittaker-phase-3"
         && route.availability === "available" && route.context.stageLabel === "Subsequent Completions"
         && route.evidence.some(e => e.source === "official" && e.field === "Profit-Taker Phase 3 first and subsequent completion rewards")

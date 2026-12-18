@@ -1,3 +1,4 @@
+import { reconcileProfitTakerPhases124, buildProfitTakerPhases124Reviews, type HeistProjection } from "../lib/profitTakerPhases124";
 import { profitTakerPhase3Rows, reconcileProfitTakerPhase3, buildProfitTakerPhase3Reviews, type ProfitTakerProjection } from "../lib/profitTakerPhase3";
 import { researchFingerprint } from "../lib/researchFingerprint";
 import { buildVoidSurplusReport, reconcileVoidSurplus, buildVoidSurplusReviews } from "../lib/voidSurplus";
@@ -852,6 +853,8 @@ async function main(): Promise<void> {
     const profitTakerProjections: ProfitTakerProjection[] = [];
     basePublishableRoutes = reconcileProfitTakerPhase3(basePublishableRoutes, officialRows, effectiveCatalog.recordsById,
         entry => profitTakerProjections.push(entry));
+    const otherHeistProjections: HeistProjection[] = [];
+    basePublishableRoutes = reconcileProfitTakerPhases124(basePublishableRoutes, officialRows, entry => otherHeistProjections.push(entry));
     const cellViews = reconcileOrokinCellEnemyViews(basePublishableRoutes, officialSnapshot.rows);
     const fixedCells = reconcileFixedOrokinCellSources(cellViews.routes, officialSnapshot.rows);
     const questCells = reconcileQuestBossCellSources(fixedCells.routes, officialSnapshot.rows);
@@ -934,6 +937,10 @@ async function main(): Promise<void> {
         [...factionSpecters, ...syndicatePackAya, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)],
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
     const publishableRoutes = arcaneProjections.routes;
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phases-124-projections.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, entries: otherHeistProjections.sort((a, b) => a.removedId.localeCompare(b.removedId, "en")) }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phases-124-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildProfitTakerPhases124Reviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phase-3-projections.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, entries: profitTakerProjections.sort((a, b) => a.removedId.localeCompare(b.removedId, "en")) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phase-3-reviews.v1.auto.json.gz"),

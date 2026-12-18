@@ -1,3 +1,4 @@
+import { auditProfitTakerPhases124, buildProfitTakerPhases124Reviews } from "./lib/profitTakerPhases124";
 import { auditProfitTakerPhase3, buildProfitTakerPhase3Reviews } from "./lib/profitTakerPhase3";
 import { auditVoidSurplus, buildVoidSurplusReviews } from "./lib/voidSurplus";
 import { auditNetracellLanthorn, buildNetracellLanthornReviews } from "./lib/netracellLanthorn";
@@ -314,6 +315,21 @@ if (candidate) {
                 || !/^[a-f0-9]{64}$/.test(e.fingerprint)
                 || e.evidence.some(proof => !target.evidence.some(actual => researchFingerprint(actual) === researchFingerprint(proof)));
         })) throw new Error("Invalid Orokin blueprint projection crosswalk.");
+    auditProfitTakerPhases124(routes, official.rows);
+    const heistReviews = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/profit-taker-phases-124-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(heistReviews) !== JSON.stringify({ schemaVersion: 1, reviews: buildProfitTakerPhases124Reviews(routes) }))
+        throw new Error("Stale Profit-Taker phase reviews.");
+    const heistProjections = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/profit-taker-phases-124-projections.v1.auto.json.gz")).toString("utf8")) as {
+        schemaVersion: number; entries: Array<{ removedId: string; itemId: string; fingerprint: string; targetId: string | null; evidence: unknown[] }>;
+    };
+    const heistRoutes = new Map(routes.map(r => [r.id, r]));
+    if (heistProjections.schemaVersion !== 1 || !heistProjections.entries.length || heistProjections.entries.some(e =>
+        heistRoutes.has(e.removedId) || !/^[a-f0-9]{64}$/.test(e.fingerprint)
+        || (e.targetId && (heistRoutes.get(e.targetId)?.rewardItemId !== e.itemId
+            || e.evidence.some(proof => !heistRoutes.get(e.targetId!)?.evidence.some(actual => researchFingerprint(actual) === researchFingerprint(proof)))))))
+        throw new Error("Invalid Profit-Taker phase projections.");
     const profitProjections = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/profit-taker-phase-3-projections.v1.auto.json.gz")).toString("utf8")) as {
         schemaVersion: number; entries: Array<{ removedId: string; itemId: string; fingerprint: string; targetId: string | null; evidence: unknown[] }>;
@@ -649,7 +665,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const factionByItem = new Map<string, typeof factionReviews>();
 const factionByRoute = new Map<string, string>();
 for (const review of factionReviews) {
