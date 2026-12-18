@@ -10,19 +10,19 @@
     "fullyVerifiedIncludingNonItems": 993,
     "remainingUnverified": 23562,
     "statuses": {
-      "pending": 18915,
-      "in progress": 4644,
+      "pending": 18913,
+      "in progress": 4646,
       "verified": 993,
       "blocked": 3
     },
-    "noDirectRouteOrRecipe": 14024,
-    "unprovenStructuralPath": 21832,
+    "noDirectRouteOrRecipe": 14022,
+    "unprovenStructuralPath": 21830,
     "unknownAcquisitionDisposition": 23562,
-    "noRecordedMethodExcludingNonItems": 13103,
+    "noRecordedMethodExcludingNonItems": 13101,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52432,
+    "routes": 52437,
     "recipes": 1889,
     "unknownChanceRoutes": 3404,
     "explicitlyUnpublishedChanceRoutes": 24,
@@ -34,7 +34,7 @@
     "unrecordedQuantityRoutes": 12910
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13899,
+    "addedRouteIds": 13904,
     "removedRouteIds": 8055,
     "changedExistingRouteIds": 30417,
     "peritaSupersededProjections": 40,
@@ -42,6 +42,7 @@
     "distinctEnemyModSlots": 117,
     "silverGroveLegacyRecipeOverrides": 1,
     "silverGroveInternalIdentities": 2,
+    "seasonalSyandanaOffers": 5,
     "tennoGenPlatformOffers": 85,
     "tennoGenPlatformIdentities": 29,
     "syandanaMarketOffers": 29,
@@ -92,14 +93,14 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4644,
+      "in progress": 4646,
       "verified": 993,
       "blocked": 3,
-      "pending": 18915
+      "pending": 18913
     },
     "itemCompletionPercent": 4.044,
-    "scopedFieldReviews": 12177,
-    "reviewedRoutes": 14875,
+    "scopedFieldReviews": 12180,
+    "reviewedRoutes": 14880,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -117,11 +118,11 @@
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
-      "noRecordedMethod": 13103,
+      "noRecordedMethod": 13101,
       "exactKeyDuplicateGroups": 0,
       "crossSourceSemanticClearance": "open",
-      "sourceCatalogEntries": 17003,
-      "sourcesUsedByRoutes": 3336,
+      "sourceCatalogEntries": 17004,
+      "sourcesUsedByRoutes": 3337,
       "sourceReviewQueue": 840,
       "verifiedSourceReviews": 14
     },
@@ -137,8 +138,8 @@
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 12177,
-      "reviewedRoutes": 14875,
+      "scopedFieldReviews": 12180,
+      "reviewedRoutes": 14880,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
@@ -159,7 +160,7 @@
       "identities": 6879,
       "verified": 9,
       "unverified": 6870,
-      "noRecordedMethod": 6172
+      "noRecordedMethod": 6170
     },
     "Warframes": {
       "identities": 125,

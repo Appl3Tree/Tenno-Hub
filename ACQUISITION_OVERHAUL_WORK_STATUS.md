@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 993 are fully verified, including 72 acquisition dispositions and 921 non-item dispositions. 23,562 remain unverified with unknown acquisition dispositions. 13,103 lack a recorded direct method or recipe. Ledger completion is 4.044%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 993 are fully verified, including 72 acquisition dispositions and 921 non-item dispositions. 23,562 remain unverified with unknown acquisition dispositions. 13,101 lack a recorded direct method or recipe. Ledger completion is 4.044%. The source queue is 14 of 840 verified.
 
 The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,404 unknown-chance routes, including 24 explicitly unpublished chances. The strict documented-probability lead count is 1, with 1 conflicting lead.
 
-The Syandana research added 29 individual Market and 26 bundle offers, including a corrected Huitzilin price. Three standalone cosmetics were certified. The TennoGen batch records 85 platform-specific offers for 29 identities. PC Steam prices vary by region. Licensed non-PC Platinum offers and bundles remain platform-specific and are excluded from unconditional recommendations. Two seasonal entries remain open.
+The Syandana research added 29 individual Market and 26 bundle offers, including a corrected Huitzilin price. Three standalone cosmetics were certified. The TennoGen batch records 85 platform-specific offers for 29 identities. The 5 seasonal and historical offers distinguish Bombyx's permanent Market options, ended charity campaign, and Izvara's limited-time Day of the Dead options. Platform-specific and historical offers are excluded from unconditional recommendations.
 
-Against the pinned baseline, 13,899 route IDs were added, 8,055 removed, and 30,417 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+Against the pinned baseline, 13,904 route IDs were added, 8,055 removed, and 30,417 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: investigate Bombyx Syandana and Izvara Day Of The Dead Syandana for seasonal availability and bundle alternatives. Continue the exact-ID and source queues, including unresolved Railjack enemy variants. The optimizer queue remains unchanged.
+Next task: extend the exact-ID Syandana research to the remaining unrecorded cosmetic identities, then the broader Market cosmetic families. Retain platform and event conditions. Continue the exact-ID and source queues, including unresolved Railjack enemy variants. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

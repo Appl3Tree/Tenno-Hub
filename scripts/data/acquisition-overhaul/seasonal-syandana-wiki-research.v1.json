@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TennoAngleCapeScarf",
+      "name": "Bombyx Syandana",
+      "revision": 2805615,
+      "individualPrice": 90,
+      "kind": "permanent-with-historical-campaign",
+      "bundle": {
+        "name": "Moth Syandana Pack",
+        "price": 195,
+        "revision": 2573781
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/Halloween2024U17TnoCapeScarf",
+      "name": "Izvara Day Of The Dead Syandana",
+      "revision": 2775108,
+      "individualPrice": 90,
+      "kind": "seasonal",
+      "bundle": {
+        "name": "Day of the Dead VI: Complete Collection",
+        "price": 215,
+        "revision": 2792669
+      }
+    }
+  ],
+  "officialSources": {
+    "bombyx": "https://www.warframe.com/en/news/ring-fire-update-now-live",
+    "izvara": "https://www.warframe.com/en/patch-notes/pc/37-0-0",
+    "campaign": "https://www.youtube.com/watch?v=93WjpKKR5B0"
+  }
+}

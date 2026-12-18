@@ -73,6 +73,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     // Market (only two useful buckets)
     { id: "data:market/credits", label: "Buy from the Market (Credits)", type: "vendor" },
     { id: "data:market/platinum", label: "Buy from the Market (Platinum)", type: "vendor" },
+    { id: "data:event/level-up-for-st-jude-2026", label: "Level Up for St. Jude 2026", type: "other" },
     { id: "data:market/tennogen-steam", label: "TennoGen on Steam", type: "vendor" },
     { id: "data:market/tennogen-non-pc", label: "TennoGen Market", type: "vendor" },
 

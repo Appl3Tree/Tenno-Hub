@@ -595,3 +595,9 @@ Focused tests, candidate audit, farming availability and obtainability, search a
 Twenty-nine Syandanas have separate PC Steam and licensed non-PC Platinum offers. Twenty-seven bundle offers were corroborated against their own Wiki revisions and component prices. The official TennoGen and cross-progression guides support the platform distinctions. Platform-specific methods are shown in their own section and excluded from unconditional farming recommendations. Regional Steam prices remain unrecorded.
 
 Seventeen focused tests, the candidate audit, farming availability and obtainability, search audit, scoped lint, TypeScript and production build pass. The existing Vite large-chunk warning remains. The optimizer queue is unchanged.
+
+## Seasonal Syandana validation
+
+Bombyx has individual and Moth pack Market offers plus a retired 2026 charity campaign. Izvara's individual and Day of the Dead collection offers are limited-time. Update 37 explicitly identifies the seasonal restriction. The source pages and official announcements are recorded with the routes.
+
+Two focused tests, candidate audit, farming availability and obtainability, search audit and scoped lint pass. The preceding production build passed. The optimizer queue remains unchanged.

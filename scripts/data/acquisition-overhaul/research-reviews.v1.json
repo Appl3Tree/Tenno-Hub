@@ -114343,6 +114343,140 @@
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/Halloween2024U17TnoCapeScarf|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/Halloween2024U17TnoCapeScarf",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:seasonal-syandana/61569f3b8ec5ff72c98b695d",
+        "route:seasonal-syandana/f9b79a33775354da18f5fad6"
+      ],
+      "fingerprint": "954e884c87128a8f2e59db0ff052dd36e14104c611b2e81543db8d75c5e1ea6a",
+      "scope": "seasonal-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck current seasonal dates and remaining acquisition alternatives.",
+      "disposition": "Seasonal and historical cosmetic Market offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:platinum\",\"amount\":90}],[{\"currencyId\":\"currency:platinum\",\"amount\":215}]]",
+        "prerequisites": "Seasonal Market availability where applicable",
+        "availability": "See individual and bundle availability",
+        "scope": "Individual, bundle and historical campaign offers remain distinct."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775108",
+          "scope": "Individual Market price and bundle alternative",
+          "version": "revision:2775108"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/37-0-0",
+          "scope": "Limited-time Day of the Dead Market collection",
+          "version": "Official announcement"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775108",
+          "scope": "Individual Market price and bundle alternative",
+          "version": "revision:2775108"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/37-0-0",
+          "scope": "Limited-time Day of the Dead Market collection",
+          "version": "Official announcement"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2792669",
+          "scope": "Bundle membership and full price",
+          "version": "revision:2792669"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/TennoAngleCapeScarf|data:event/level-up-for-st-jude-2026",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TennoAngleCapeScarf",
+      "sourceId": "data:event/level-up-for-st-jude-2026",
+      "routeIds": [
+        "route:seasonal-syandana/9ecb6385350502898dce1791"
+      ],
+      "fingerprint": "d66f1f1fa54c0b4eb791d3bed2218e138bbea1ab25b0b63b8d1d0b3293493fff",
+      "scope": "seasonal-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck current seasonal dates and remaining acquisition alternatives.",
+      "disposition": "Seasonal and historical cosmetic Market offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[]]",
+        "prerequisites": "Seasonal Market availability where applicable",
+        "availability": "Ended 2026 campaign",
+        "scope": "Individual, bundle and historical campaign offers remain distinct."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2805615",
+          "scope": "Limited 2026 St. Jude campaign",
+          "version": "revision:2805615"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=93WjpKKR5B0",
+          "scope": "September 2026 campaign window",
+          "version": "Official announcement"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/TennoAngleCapeScarf|data:market/platinum",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TennoAngleCapeScarf",
+      "sourceId": "data:market/platinum",
+      "routeIds": [
+        "route:seasonal-syandana/39ff41883c24fe16b78fccf7",
+        "route:seasonal-syandana/4998c8b4504649831d62e372"
+      ],
+      "fingerprint": "b8b755d95045e1ea3691a35c2d4b2ea7807ad378e7c47336819cdde54d7ae484",
+      "scope": "seasonal-syandana",
+      "status": "in progress",
+      "nextAction": "Recheck current seasonal dates and remaining acquisition alternatives.",
+      "disposition": "Seasonal and historical cosmetic Market offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase",
+        "costs": "[[{\"currencyId\":\"currency:platinum\",\"amount\":90}],[{\"currencyId\":\"currency:platinum\",\"amount\":195}]]",
+        "prerequisites": "Seasonal Market availability where applicable",
+        "availability": "See individual and bundle availability",
+        "scope": "Individual, bundle and historical campaign offers remain distinct."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2805615",
+          "scope": "Individual Market price and bundle alternative",
+          "version": "revision:2805615"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/ring-fire-update-now-live",
+          "scope": "Individual and Moth pack Market release",
+          "version": "Official announcement"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2805615",
+          "scope": "Individual Market price and bundle alternative",
+          "version": "revision:2805615"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/ring-fire-update-now-live",
+          "scope": "Individual and Moth pack Market release",
+          "version": "Official announcement"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2573781",
+          "scope": "Bundle membership and full price",
+          "version": "revision:2573781"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }

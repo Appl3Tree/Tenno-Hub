@@ -219,7 +219,7 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "a735d4b212fd8a1bf88edfeaecb6a38012a81f8e354b1d29f19c39bc70069c95",
+      "sha256": "61b7938b7d15978a02b1062888a3ad559d366264b18ba30dbc260b97572c82b6",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13514,
     "unmatchedLabels": -7860,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 17043,
-    "allRouteCount": 18048,
-    "routeRewardCatalogIds": 6629,
+    "rawDropRouteCount": 17048,
+    "allRouteCount": 18053,
+    "routeRewardCatalogIds": 6631,
     "displayableCoverage": null
   },
   "current": {
@@ -418,14 +418,14 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52432,
-    "routeRewardCatalogIds": 9221,
-    "routeRewardCatalogIdsOutsideDisplayable": 6090,
+    "routeCount": 52437,
+    "routeRewardCatalogIds": 9223,
+    "routeRewardCatalogIdsOutsideDisplayable": 6092,
     "displayableCatalogItems": 5996,
     "catalogItemsWithRoutes": 3131,
     "catalogItemsWithoutRoutes": 2865,
     "explicitlyUnavailableCatalogItems": 14,
-    "catalogItemsWithRetiredRoutes": 27,
+    "catalogItemsWithRetiredRoutes": 28,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
@@ -820,9 +820,9 @@
       "clan": 211,
       "crafting": 5010,
       "enemy": 9121,
-      "event": 170,
+      "event": 171,
       "invasion": 47,
-      "market": 749,
+      "market": 753,
       "mission": 13142,
       "nightwave": 141,
       "other": 615,
@@ -832,24 +832,24 @@
     },
     "byChanceKnowledge": {
       "conditional": 9464,
-      "known": 39564,
+      "known": 39569,
       "unknown": 3404
     },
     "byCostKnowledge": {
-      "known": 7656,
+      "known": 7658,
       "none": 40375,
-      "partially-known": 97,
-      "unknown": 4304
+      "partially-known": 99,
+      "unknown": 4305
     },
     "byPrerequisiteKnowledge": {
-      "known": 6288,
+      "known": 6293,
       "none": 21,
       "partially-known": 24163,
       "unknown": 21960
     },
     "byAvailability": {
-      "available": 30003,
-      "retired": 30,
+      "available": 30007,
+      "retired": 31,
       "temporarily-unavailable": 67,
       "unknown": 22332
     },
