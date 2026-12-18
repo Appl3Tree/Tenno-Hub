@@ -4,13 +4,13 @@
 
 The generated ledger contains 24,555 identities. 956 are fully verified, including 37 acquisition dispositions and 919 non-item dispositions. 23,599 remain unverified, including items with known but incompletely reviewed methods. The item ledger is 3.893% complete and the source queue is 14 of 840 verified (1.667%). 13,175 identities have no recorded direct method or recipe after excluding verified non-items. These signals do not establish unobtainability.
 
-The exact normalized key finds 0 duplicate groups. Cross-source equivalence remains open. The candidate has 3,476 unknown-chance routes, including 15 explicitly unpublished chances. All 19 remaining published-chance leads have conflicting rolls and require table-identity review. The lead count is not a verified count of missing documented probabilities.
+The exact normalized key finds 0 duplicate groups. Cross-source equivalence remains open. The candidate has 3,461 unknown-chance routes, including 15 explicitly unpublished chances. All 4 remaining published-chance leads have conflicting rolls and require table-identity review. The lead count is not a verified count of missing documented probabilities.
 
 The crosswalks removed 40 Perita, 3 Jade, 1 Hydrolyst Fury, 11 Syzygy and 284 other linked-enemy projections. The Vay Hek and Bailiff batches corrected three probability slots. Seven Ordis exchanges and the Jade Shadows first-completion reward were added. Seven Jade blueprints have complete source reviews and certificates. The linked enemy tables preserve distinct source rolls while their enemy variants remain unconfirmed.
 
 Reproduce with `npx tsx scripts/reportAcquisitionProgress.ts --check`. The generated metrics and probability leads are in `scripts/data/acquisition-overhaul/progress-metrics.v1.json` and `missing-probability-leads.v1.json.gz`. Route ID deltas against the pinned base include enrichment and migrations. The optimizer queue remains in `optimizer-work-queue.v1.json` and is independent of this work.
 
-Next task is the remaining Elite Exo Flak, Elite Orm Weaver and Orm Weaver mod-table conflicts. Compare their complete published distributions with exact WFCD identities and preserve distinct rolls. The existing Corpus Ramsled resource reconciliation remains separate. Then investigate container Nav Coordinates and Deimos Juggernaut.
+Next task is the three container Nav Coordinate tables. Compare the complete published and WFCD resource distributions and preserve their distinct selection chances with unconfirmed container variants. Then investigate the Deimos Juggernaut blueprint conflict.
 
 ## Earlier checkpoint
 

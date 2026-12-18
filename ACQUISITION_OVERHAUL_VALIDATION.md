@@ -48,6 +48,10 @@ Eight Exo sources retain the published 7% and 1% resource rolls with a 2.58% Tel
 
 Corpus Power Carrier, Hellion Power Carrier, Orm Crewman, Orm Detron Crewman and Orm Tech now retain their separate published mod distributions. Full-table fingerprints link each distribution to its WFCD parent. Variant access remains unknown and informational. Four focused tests passed across the new and conflict suites. Candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
 
+## Flak, Weaver, Ramsled and Bailiff mod tables
+
+Four additional source families retain their distinct published mod tables. The separately verified Bailiff Flow route remains unchanged. Full-table fingerprints and exact slot audits pass, along with focused tests, search, availability, obtainability, production build, scoped lint and progress checks.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.

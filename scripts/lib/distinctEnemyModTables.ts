@@ -5,6 +5,11 @@ import { researchFingerprint } from "./researchFingerprint";
 // Full-table fingerprints link each published distribution to its exact WFCD parent.
 // The published names do not identify the enemy variants that use each table.
 const specs = [
+    ["Bailiff", "bailiff", "d13c223e3e2f1c7b9425b841aae7b837", "eaa6c005b910b9357f2d34deb044d2c171c7ff2f16531db1335c03669ecadeda", "f92c05cf71695913edcd0144682a28a9", "8373e1f6b2426cdbe4ed8a49dbe50f753708b9e71c50a27055748d70ae794875"],
+    ["Elite Exo Flak", "elite-exo-flak", "f8dc81bf693ec69b41c49562883fa155", "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18", "3d8f5fba1479f19ae32b13a541cde179", "4a420d5f894ee2899a1dd796f48edaa87fedd1baf36e5da02c3995ca656121ac"],
+    ["Elite Orm Weaver", "elite-orm-weaver", "52b93713f7e9434e0e2027540825fac4", "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18", "420b2910f8f8b922079eaa5318f5c622", "3cb4390307841eeb5926c395c75930afb49af2896a38171cf85d7086cb240ac0"],
+    ["Orm Weaver", "orm-weaver", "584d5e2b97d9e7fea865722f98792b83", "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18", "fb5e18d7a8b3fb0206d5c9089f32e2df", "ea4568f80adab2b98b6bf617c6d61f7232e240174d569107011fd1458fb4e7a2"],
+    ["Corpus Ramsled", "corpus-ramsled", "fdf517284be5c465bed4268ee6116a7f", "4537af65cbcb264a58a0b06f0561d5d279bc774ba716dc651c76f0d2276cfbbf", "38bc0c5d34d2f6aaf7618da8e192ba46", "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18"],
     ["Corpus Power Carrier", "corpus-power-carrier", "2a355e007e324558e65ac311d29c0ed8", "40f35d56f33fdf25a2bb0585e93b369f85a1c376f993b9895d0bdbe9c93676ac", "78957b137c71f657dd5da3c15e470634", "59fe67bcbedcf553382c3336eb0adcd54a17aec24168b28e945395dd151bb9ea"],
     ["Hellion Power Carrier", "hellion-power-carrier", "443c9430cd2af5f4c475bfd6cbdfc012", "40f35d56f33fdf25a2bb0585e93b369f85a1c376f993b9895d0bdbe9c93676ac", "92b75243112e517a92e235a08ff5f36c", "ebfb077ba284db598b6bb3d701dc20dd7e6a6860ed28c5a3dea1039e359f9e9a"],
     ["Orm Crewman", "orm-crewman", "1b5addd57ce4aecea6ae9745d97a47ff", "40f35d56f33fdf25a2bb0585e93b369f85a1c376f993b9895d0bdbe9c93676ac", "affee1bf5bd02107f1673f9e2a4a4af5", "cec5e1e11d0aca2b003c259e7a1910189564ad646c86bf4e344f1f285901ef12"],
@@ -15,6 +20,8 @@ const evidence: SourceEvidence[] = [
     { source: "official", dataset: "Digital Extremes published drop tables", sourceUrl: "https://www.warframe.com/droptables", field: "Distinct enemy mod table distribution", confidence: "verified" },
     { source: "wfcd", dataset: "external/warframe-drop-data/raw/enemyModTables.json", sourceUrl: "https://github.com/WFCD/warframe-drop-data", field: "Distinct enemy mod table identity", confidence: "verified" },
 ];
+// Flow has a separately verified effective chance shared by both Bailiff tables.
+const separatelyReviewed = (slug: string, label: string) => slug === "bailiff" && label === "Flow";
 function tables(spec: typeof specs[number], rows: readonly OfficialRow[]) {
     const source = "data:enemymod/" + spec[1];
     const all = rows.filter(r => r.sourceId === source && r.section === "Mod Drops by Source");
@@ -31,12 +38,12 @@ export function reconcileDistinctEnemyModTables(routes: readonly AcquisitionRout
     const replacements = new Map<string, AcquisitionRoute[]>();
     for (const spec of specs) {
         const source = "data:enemymod/" + spec[1], groups = tables(spec, rows);
-        const original = routes.filter(r => r.sourceId === source);
-        const labels = new Set(groups.flatMap(g => g.slots.filter(s => !/^[\d,]+ Endo$/.test(s.label)).map(s => s.label)));
+        const original = routes.filter(r => r.sourceId === source && !separatelyReviewed(spec[1], r.rewardAlias.value));
+        const labels = new Set(groups.flatMap(g => g.slots.filter(s => !/^[\d,]+ Endo$/.test(s.label) && !separatelyReviewed(spec[1], s.label)).map(s => s.label)));
         if (original.length !== labels.size || original.some(r => !labels.has(r.rewardAlias.value))
             || new Set(original.map(r => r.rewardAlias.value)).size !== labels.size) throw new Error("Changed mod projections: " + source);
         for (const route of original) {
-            if (route.availability !== "unknown" || !route.context.tableId?.startsWith("enemyModTables/")) throw new Error("Review mod access: " + route.id);
+            if (route.availability !== "unknown" || !(route.context.tableId?.startsWith("enemyModTables/") || route.context.tableId === "json/Mods.json")) throw new Error("Review mod access: " + route.id);
             const matches = groups.flatMap(g => g.slots.filter(s => s.label === route.rewardAlias.value).map(slot => ({ group: g, slot })));
             if (!matches.length) throw new Error("Missing mod slot: " + route.id);
             replacements.set(route.id, matches.map(({ group, slot }, index) => ({ ...route,
@@ -61,8 +68,8 @@ export function buildDistinctEnemyModReviews(routes: readonly AcquisitionRoute[]
 export function auditDistinctEnemyModTables(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
     for (const spec of specs) {
         const groups = tables(spec, rows), source = "data:enemymod/" + spec[1];
-        const expected = groups.flatMap(g => g.slots.filter(s => !/^[\d,]+ Endo$/.test(s.label)).map(s => ({ id: g.id, slot: s })));
-        const actual = routes.filter(r => r.sourceId === source);
+        const expected = groups.flatMap(g => g.slots.filter(s => !/^[\d,]+ Endo$/.test(s.label) && !separatelyReviewed(spec[1], s.label)).map(s => ({ id: g.id, slot: s })));
+        const actual = routes.filter(r => r.sourceId === source && !separatelyReviewed(spec[1], r.rewardAlias.value));
         if (actual.length !== expected.length) throw new Error("Missing distinct mod routes: " + source);
         for (const { id, slot } of expected) {
             const matches = actual.filter(r => r.rewardAlias.value === slot.label && r.context.tableId?.endsWith("/" + id));

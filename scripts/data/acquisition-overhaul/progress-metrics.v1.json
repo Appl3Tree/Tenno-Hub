@@ -10,8 +10,8 @@
     "fullyVerifiedIncludingNonItems": 956,
     "remainingUnverified": 23599,
     "statuses": {
-      "pending": 19016,
-      "in progress": 4580,
+      "pending": 19013,
+      "in progress": 4583,
       "verified": 956,
       "blocked": 3
     },
@@ -22,24 +22,24 @@
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52265,
+    "routes": 52280,
     "recipes": 1890,
-    "unknownChanceRoutes": 3476,
+    "unknownChanceRoutes": 3461,
     "explicitlyUnpublishedChanceRoutes": 15,
-    "missingDocumentedProbabilityLeads": 19,
-    "conflictingProbabilityLeads": 19,
+    "missingDocumentedProbabilityLeads": 4,
+    "conflictingProbabilityLeads": 4,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22644,
-    "unrecordedQuantityRoutes": 13038
+    "unknownAvailabilityRoutes": 22659,
+    "unrecordedQuantityRoutes": 13019
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13697,
+    "addedRouteIds": 13712,
     "removedRouteIds": 8020,
     "changedExistingRouteIds": 30265,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
-    "distinctEnemyModSlots": 57,
+    "distinctEnemyModSlots": 117,
     "exoTelluriumPublishedRolls": 16,
     "linkedEnemySupersededProjections": 284,
     "syzygySupersededProjections": 11,
@@ -53,14 +53,14 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4580,
+      "in progress": 4583,
       "verified": 956,
       "blocked": 3,
-      "pending": 19016
+      "pending": 19013
     },
     "itemCompletionPercent": 3.893,
-    "scopedFieldReviews": 11569,
-    "reviewedRoutes": 14376,
+    "scopedFieldReviews": 11629,
+    "reviewedRoutes": 14410,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
