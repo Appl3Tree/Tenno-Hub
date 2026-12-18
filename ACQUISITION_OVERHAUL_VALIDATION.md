@@ -272,3 +272,7 @@ The focused run passed 19 tests across four files. Scoped ESLint, candidate and 
 Sixteen focused tests passed across two files. Candidate and both baseline audits, scoped ESLint, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, and the production build passed. The candidate audit checks the three removed Cannon Battery projections and their Mutalist targets. The build retains the existing large-chunk warning.
 
 Repeat generation reproduced compressed route SHA256 `1a1f8338704a5e27036c69ded48be42af962f38edebce7f85e96538473efe5a7`. The official currency report has zero withheld rows. The full regression and independent/browser comparisons remain open.
+
+## Cannon Battery resource checkpoint
+
+Two focused tests passed. Candidate and baseline audits, the four-route resource audit, source and prerequisite checks, farming audits, snapshot and recommendation/production validators, scoped ESLint and the production build passed. Repeat generation reproduced compressed route SHA256 `6c97030932bf4a6a84144c12460240a37603baee42075f307506310c8428dadf`. Full acceptance remains open.

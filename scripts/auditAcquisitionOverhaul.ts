@@ -1,3 +1,4 @@
+import { auditCannonBatteryResources, type CannonResourceProjection } from "./lib/cannonBatteryResources";
 import { auditProfitTakerPhases124, buildProfitTakerPhases124Reviews } from "./lib/profitTakerPhases124";
 import { auditProfitTakerPhase3, buildProfitTakerPhase3Reviews } from "./lib/profitTakerPhase3";
 import { auditVoidSurplus, buildVoidSurplusReviews } from "./lib/voidSurplus";
@@ -315,6 +316,11 @@ if (candidate) {
                 || !/^[a-f0-9]{64}$/.test(e.fingerprint)
                 || e.evidence.some(proof => !target.evidence.some(actual => researchFingerprint(actual) === researchFingerprint(proof)));
         })) throw new Error("Invalid Orokin blueprint projection crosswalk.");
+    const cannonResourceProjection = JSON.parse(await readFile("scripts/data/acquisition-overhaul/cannon-battery-resource-crosswalk.v1.auto.json", "utf8")) as {
+        schemaVersion: number; officialSha256: string; removed: CannonResourceProjection[] };
+    if (cannonResourceProjection.schemaVersion !== 1 || cannonResourceProjection.officialSha256 !== official.sha256)
+        throw new Error("Stale Cannon Battery resource crosswalk.");
+    auditCannonBatteryResources(routes, official.rows, cannonResourceProjection.removed);
     const cannonProjection = JSON.parse(await readFile("scripts/data/acquisition-overhaul/cannon-battery-projection-crosswalk.v1.auto.json", "utf8")) as {
         schemaVersion: number; officialSha256: string; removed: Array<{ removedId: string; targetId: string; itemId: string; fingerprint: string }> };
     const cannonRoutes = new Map(routes.map(r => [r.id, r]));

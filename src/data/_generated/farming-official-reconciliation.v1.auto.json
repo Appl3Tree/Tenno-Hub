@@ -18,26 +18,26 @@
     "Resource Drops by Source": 1711,
     "Additional Item Drops by Source": 76
   },
-  "matched": 34940,
-  "unchangedRoutes": 32650,
-  "unmatched": 9224,
+  "matched": 34931,
+  "unchangedRoutes": 32654,
+  "unmatched": 9219,
   "ambiguous": 0,
-  "correctedRoutes": 1689,
-  "conflictingOfficialContexts": 49,
+  "correctedRoutes": 1686,
+  "conflictingOfficialContexts": 46,
   "gapCountsByReason": {
-    "reward-label-not-mapped": 4366,
-    "reward-route-missing": 3285,
+    "reward-label-not-mapped": 4364,
+    "reward-route-missing": 3282,
     "context-mismatch": 325,
     "ambiguous-reward-identity": 15,
     "source-route-missing": 1223,
     "source-identity-unregistered": 10,
-    "conflicting-official-rows": 49
+    "conflicting-official-rows": 46
   },
   "gapCountsByIdentityResolution": {
-    "canonical-missing": 5060,
-    "canonical-exact": 4047,
+    "canonical-missing": 5058,
+    "canonical-exact": 4044,
     "canonical-ambiguous": 16,
-    "source-alias-exact": 150
+    "source-alias-exact": 147
   },
   "bySection": {
     "Missions": {
@@ -106,8 +106,8 @@
       "ambiguous": 0
     },
     "Resource Drops by Source": {
-      "matched": 825,
-      "unmatched": 886,
+      "matched": 816,
+      "unmatched": 881,
       "ambiguous": 0
     },
     "Additional Item Drops by Source": {
@@ -117,20 +117,20 @@
     }
   },
   "addedRoutes": 4020,
-  "additionsWithheldForOfficialConflicts": 22,
-  "rowsResolvedByOfficialAdditions": 4082,
+  "additionsWithheldForOfficialConflicts": 20,
+  "rowsResolvedByOfficialAdditions": 4081,
   "rowsResolvedByRelicReconciliation": 1534,
   "rowsResolvedByCurrencyPayouts": 2661,
   "rowsResolvedByNarmerBounties": 18,
   "rowsResolvedByRegionalBosses": 10,
   "ambiguousRelicLocations": 0,
-  "rowsCoveredByOfficialEvidence": 43245,
-  "unmatchedAfterOfficialAdditions": 919,
+  "rowsCoveredByOfficialEvidence": 43235,
+  "unmatchedAfterOfficialAdditions": 915,
   "unresolvedGapCountsByReason": {
     "ambiguous-reward-identity": 15,
-    "conflicting-official-rows": 67,
+    "conflicting-official-rows": 62,
     "context-mismatch": 16,
-    "reward-label-not-mapped": 263,
+    "reward-label-not-mapped": 261,
     "reward-route-missing": 2,
     "source-route-missing": 587
   },

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "removed": [
+    {
+      "removedId": "route:4f49cd7f7e7e8609f6995bd0",
+      "targetId": "route:3390be5273db86a3f35c6bb1",
+      "itemId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+      "fingerprint": "dec4110412152140f252c7357a36b8f73f3bf7ceb62b351fcd3b31c1b61a004c"
+    },
+    {
+      "removedId": "route:428b0d1bf1509805bda31668",
+      "targetId": "route:ca246e2cfd6638cedc70cbfb",
+      "itemId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
+      "fingerprint": "00b130ad74a79825c2e3bf20702f93387092e1b432201840db04da35fd6436a6"
+    },
+    {
+      "removedId": "route:4544fa5c4463ad8753adda62",
+      "targetId": "route:685410a96f76270d6d387e3c",
+      "itemId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+      "fingerprint": "eb6b21ed917f83ae15adb38eaf771b70eb10e8b70dc9799f50d3abb91fe365f7"
+    }
+  ]
+}

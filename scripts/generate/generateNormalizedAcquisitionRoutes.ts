@@ -1,3 +1,4 @@
+import { normalizeCannonBatteryResourceRows, reconcileCannonBatteryResources } from "../lib/cannonBatteryResources";
 import { reconcileProfitTakerPhases124, buildProfitTakerPhases124Reviews, type HeistProjection } from "../lib/profitTakerPhases124";
 import { profitTakerPhase3Rows, reconcileProfitTakerPhase3, buildProfitTakerPhase3Reviews, type ProfitTakerProjection } from "../lib/profitTakerPhase3";
 import { researchFingerprint } from "../lib/researchFingerprint";
@@ -345,7 +346,7 @@ async function main(): Promise<void> {
         });
     }
 
-    const officialRows = linkOfficialModTables(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows)), rawFiles["enemyModTables.json"]);
+    const officialRows = normalizeCannonBatteryResourceRows(linkOfficialModTables(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows)), rawFiles["enemyModTables.json"]));
     const combinedSlots = new Map<string, { sourceId: string; gameMode?: string; isEvent?: boolean; rotation?: string; label: string; slotChances: number[]; chance: number }>();
     for (const row of officialRows) {
         if (!row.combinedSlotChances) continue;
@@ -701,11 +702,14 @@ async function main(): Promise<void> {
                 ? { status: "ambiguous" as const, candidateIds: resolution.candidateIds }
                 : { status: "missing" as const };
     };
-    const officialCheck = reconcileOfficialDropTables(productionReconciliation.routes, officialRows, resolveOfficialIdentity,
+    const cannonResources = reconcileCannonBatteryResources(productionReconciliation.routes, effectiveCatalog.recordsById);
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/cannon-battery-resource-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, removed: cannonResources.removed }, null, 2) + "\n");
+    const officialCheck = reconcileOfficialDropTables(cannonResources.routes, officialRows, resolveOfficialIdentity,
         (sourceId) => Boolean(effectiveSourceIndex[sourceId]));
     const officialConflicts = new Set(officialCheck.gaps.filter((gap) => gap.reason === "conflicting-official-rows")
         .flatMap((gap) => gap.candidateIds ?? []));
-    const verifiedRoutes = applyOfficialDropPatches(productionReconciliation.routes, officialCheck.patches, officialCheck.verified)
+    const verifiedRoutes = applyOfficialDropPatches(cannonResources.routes, officialCheck.patches, officialCheck.verified)
         .map((route) => officialConflicts.has(route.id) ? {
             ...route, chance: { kind: "unknown" as const, reason: "Official rows disagree for this exact context." },
             evidence: [...route.evidence, { source: "official" as const, dataset: "Digital Extremes published drop tables",

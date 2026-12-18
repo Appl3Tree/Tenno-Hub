@@ -235,3 +235,7 @@ Compared the complete official mod distributions with the named WFCD parents. Th
 Combined repeated currency slots in the six complete Hallowed Flame cache rotations. The currency records retain the individual published slot chances. The last three withheld official currency rows are now represented.
 
 Validation passed for the focused tests, acquisition audits, production checks and scoped lint. Repeat generation reproduced the checkpoint route hash recorded in the validation document. Full acceptance remains open.
+
+## Cannon Battery resource variants
+
+Reconciled the complete published resource table for Cannon Battery. The official heading repeats the Dreg and Bladeswarm distributions and two regional rolls. The named source tables retain those outcomes. Four Cannon Battery resource routes now use the 80% trigger, and three misattributed projections retain their canonical target crosswalk.
