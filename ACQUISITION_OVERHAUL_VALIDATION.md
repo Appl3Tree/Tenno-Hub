@@ -601,3 +601,9 @@ Seventeen focused tests, the candidate audit, farming availability and obtainabi
 Bombyx has individual and Moth pack Market offers plus a retired 2026 charity campaign. Izvara's individual and Day of the Dead collection offers are limited-time. Update 37 explicitly identifies the seasonal restriction. The source pages and official announcements are recorded with the routes.
 
 Two focused tests, candidate audit, farming availability and obtainability, search audit and scoped lint pass. The preceding production build passed. The optimizer queue remains unchanged.
+
+## Expanded Syandana Market validation
+
+The second exact-ID batch checks 81 unrecorded cosmetics against pinned acquisition revisions. Thirty-seven individual offers and 30 bundle offers match Public Export or Wiki prices. Ten bundle prices were corroborated in the Market bundle list. Remaining exceptions retain their research dispositions.
+
+Two focused tests, the candidate audit, farming availability and obtainability audits, search audit and scoped lint pass. The optimizer queue remains unchanged.

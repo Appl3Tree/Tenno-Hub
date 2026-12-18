@@ -1,3 +1,4 @@
+import { buildExpandedSyandanaRoutes, type ExpandedSyandanaResearch } from "../lib/expandedSyandanaMarket";
 import { buildSeasonalSyandanaRoutes, type SeasonalSyandanaResearch } from "../lib/seasonalSyandanaResearch";
 import { buildTennoGenSyandanaRoutes, type TennoGenSyandanaResearch } from "../lib/tennogenSyandanaResearch";
 import { buildSyandanaMarketRoutes, type SyandanaMarketResearch } from "../lib/syandanaMarketResearch";
@@ -1101,6 +1102,8 @@ async function main(): Promise<void> {
     publishableRoutes.push(...buildTennoGenSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, tennogenResearch));
     const seasonalResearch = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/seasonal-syandana-wiki-research.v1.json"), "utf8")) as SeasonalSyandanaResearch;
     publishableRoutes.push(...buildSeasonalSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, seasonalResearch));
+    const expandedResearch = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/syandana-market-expanded-research.v1.json"), "utf8")) as ExpandedSyandanaResearch;
+    publishableRoutes.push(...buildExpandedSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, expandedResearch));
     const railjackEnemyWiki = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/railjack-battle-mod-wiki-tables.v1.json"), "utf8")) as RailjackBattleWiki;
     const railjackEnemies = reconcileRailjackBattleEnemyDrops(publishableRoutes, officialSnapshot.rows, railjackEnemyWiki, officialSnapshot.sha256);
     publishableRoutes.splice(0, publishableRoutes.length, ...railjackEnemies.routes);

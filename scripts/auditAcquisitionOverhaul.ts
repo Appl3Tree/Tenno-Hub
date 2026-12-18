@@ -1,3 +1,4 @@
+import { buildExpandedSyandanaRoutes, buildExpandedSyandanaReviews, type ExpandedSyandanaResearch } from "./lib/expandedSyandanaMarket";
 import { buildSeasonalSyandanaRoutes, buildSeasonalSyandanaReviews, type SeasonalSyandanaResearch } from "./lib/seasonalSyandanaResearch";
 import { buildTennoGenSyandanaRoutes, buildTennoGenSyandanaReviews, type TennoGenSyandanaResearch } from "./lib/tennogenSyandanaResearch";
 import { buildSyandanaMarketRoutes, buildSyandanaMarketReviews, type SyandanaMarketResearch } from "./lib/syandanaMarketResearch";
@@ -1045,6 +1046,18 @@ if (candidate) {
     const syandanaExpected = buildSyandanaMarketRoutes(routes.filter(r => !syandanaIds.has(r.rewardItemId)), syandanaCatalog,
         syandanaExports, syandanaResearch).sort((a,b) => a.id.localeCompare(b.id));
     if (researchFingerprint(syandanaRoutes) !== researchFingerprint(syandanaExpected)) throw new Error("Stale Syandana Market routes.");
+    const expandedResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/syandana-market-expanded-research.v1.json", "utf8")) as ExpandedSyandanaResearch;
+    const expandedIds = new Set(expandedResearch.entries.map(e => e.itemId));
+    const expandedCatalog = Object.fromEntries(expandedResearch.entries.map(e => [e.itemId, { displayName: e.name }]));
+    const expandedExpected = buildExpandedSyandanaRoutes(routes.filter(r => !expandedIds.has(r.rewardItemId)), expandedCatalog,
+        syandanaExports, expandedResearch).sort((a,b) => a.id.localeCompare(b.id));
+    const expandedActual = routes.filter(r => r.id.startsWith("route:syandana-expanded/")).sort((a,b) => a.id.localeCompare(b.id));
+    if (researchFingerprint(expandedExpected) !== researchFingerprint(expandedActual)) throw new Error("Stale expanded Syandana routes.");
+    for (const expected of buildExpandedSyandanaReviews(routes)) {
+        const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
+        if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)
+            throw new Error("Stale expanded Syandana review: " + expected.key);
+    }
     const seasonalResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/seasonal-syandana-wiki-research.v1.json", "utf8")) as SeasonalSyandanaResearch;
     const seasonalIds = new Set(seasonalResearch.entries.map(e => e.itemId));
     const seasonalCatalog = Object.fromEntries(seasonalResearch.entries.map(e => [e.itemId, { displayName: e.name }]));
@@ -1221,7 +1234,7 @@ for (const review of reviews.reviews) {
     }
     if (!review.fingerprint) continue;
     const facts = review.scope === "recipe" ? recipesById.get(review.sourceId)
-        : ["railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
+        : ["railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana", "expanded-syandana-market"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
             .sort((a,b) => (a as { id: string }).id.localeCompare((b as { id: string }).id)) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);

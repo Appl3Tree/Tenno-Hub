@@ -1,0 +1,980 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18",
+  "scope": "Unrecorded Syandanas with a nonexcluded positive Public Export Platinum price after the first batch. Only matching Wiki prices and unrestricted acquisition wording are accepted.",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/April2015Scarf",
+      "name": "Kyroptera Syandana",
+      "revision": 2775125,
+      "exportPrice": 50,
+      "wikiPrice": 50,
+      "outcome": "direct-confirmed",
+      "bundle": null,
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnStyanaxSyandana",
+      "name": "Lanex Syandana",
+      "revision": 2794949,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Styanax Gallantry Collection",
+        "price": 275,
+        "revision": 2816000,
+        "confirmed": true,
+        "source": "market-bundles"
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWLaprosysSyandana",
+      "name": "Laprosys Syandana",
+      "revision": 2766609,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/NefSyandanaScarf",
+      "name": "Lucra Syandana",
+      "revision": 2767328,
+      "exportPrice": 100,
+      "wikiPrice": 100,
+      "outcome": "direct-confirmed",
+      "bundle": null,
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/GrendelDeluxeIISyandana",
+      "name": "Lumbox Tactical Syandana",
+      "revision": 2767329,
+      "exportPrice": 100,
+      "wikiPrice": 100,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Grendel Turbis Collection",
+        "price": 485,
+        "revision": 2777084,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWLunariusSyandana",
+      "name": "Lunarius Syandana",
+      "revision": 2794890,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DaxSquareCape",
+      "name": "Lustratus Conquest Syandana",
+      "revision": 2768811,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "War Stories Bundle",
+        "price": 485,
+        "revision": 2792478,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DaxTwoTailsCape",
+      "name": "Lustratus Warbanner Syandana",
+      "revision": 2768812,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "War Stories Bundle",
+        "price": 485,
+        "revision": 2792478,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/InfGrnWolfCape",
+      "name": "Lycanblight Syandana",
+      "revision": 2767332,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Lycanblight Bundle",
+        "price": 125,
+        "revision": 2819228,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/GrnVhCape",
+      "name": "Maggor Syandana",
+      "revision": 2768813,
+      "exportPrice": 80,
+      "wikiPrice": 80,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Maggor Assault Pack",
+        "price": 470,
+        "revision": 2278247,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SummerSolsticeMaggorCape",
+      "name": "Maggor Towsun Syandana",
+      "revision": 2768814,
+      "exportPrice": 70,
+      "wikiPrice": 70,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Towsun Skin Collection II",
+        "price": 180,
+        "revision": 2773621,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWMaharliqaScarf",
+      "name": "Maharliqa Syandana",
+      "revision": 2766415,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/YareliCape",
+      "name": "Merulina Syandana",
+      "revision": 2768787,
+      "exportPrice": 100,
+      "wikiPrice": 100,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Waverider Collection",
+        "price": 595,
+        "revision": 2816000,
+        "confirmed": true,
+        "source": "market-bundles"
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWMithraScarf",
+      "name": "Mithra Syandana",
+      "revision": 2766491,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnGuandaoScarf",
+      "name": "Mozi Syandana",
+      "revision": 2767336,
+      "exportPrice": 90,
+      "wikiPrice": 90,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Guandao Collection",
+        "price": 345,
+        "revision": 2588639,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/InfTentacleScarf",
+      "name": "Mucusk Syandana",
+      "revision": 2767337,
+      "exportPrice": 100,
+      "wikiPrice": 100,
+      "outcome": "direct-confirmed",
+      "bundle": null,
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWMushussuScarf",
+      "name": "Mushussu Syandana",
+      "revision": 2766493,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWNaruScarf",
+      "name": "Naru Syandana",
+      "revision": 2766456,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/PriestScarf",
+      "name": "Nave Syandana",
+      "revision": 2768792,
+      "exportPrice": 90,
+      "wikiPrice": 90,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Harrow Collection",
+        "price": 675,
+        "revision": 2704624,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Characters/Tenno/Accessory/Scarves/U17TnoCape/LotusCapeItem",
+      "name": "Nelumbo Syandana",
+      "revision": 2767339,
+      "exportPrice": 90,
+      "wikiPrice": 90,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Echoes Syandana Pack",
+        "price": 300,
+        "revision": 2792627,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SentSyandanaB",
+      "name": "Neurovyre Syandana",
+      "revision": 2768794,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": null,
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWNighthunterSyandana",
+      "name": "Night Hunter Syandana",
+      "revision": 2766572,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRThreeNsaruScarf",
+      "name": "Nsaru Syandana",
+      "revision": 2772089,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWOfficiumScarf",
+      "name": "Officium Syandana",
+      "revision": 2766416,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnNewPlayerSyandana",
+      "name": "Oscira Syandana",
+      "revision": 2767342,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Oscira Collection",
+        "price": 795,
+        "revision": 2273183,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWPaxisScarf",
+      "name": "Paxis Syandana",
+      "revision": 2766549,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWPistrisScarf",
+      "name": "Pistris Syandana",
+      "revision": 2766464,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnConcreteSyandana",
+      "name": "Portcull Syandana",
+      "revision": 2767343,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Qorvex Collection",
+        "price": 590,
+        "revision": 2816000,
+        "confirmed": true,
+        "source": "market-bundles"
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/NarmerEvolvingSyandanaACape",
+      "name": "Protovyre Syandana",
+      "revision": 2775682,
+      "exportPrice": 130,
+      "wikiPrice": 130,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Protovyre Evolved Collection",
+        "price": 310,
+        "revision": 2816000,
+        "confirmed": true,
+        "source": "market-bundles"
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/FlameScarf",
+      "name": "Pyra Syandana",
+      "revision": 2768796,
+      "exportPrice": 70,
+      "wikiPrice": 70,
+      "outcome": "direct-confirmed",
+      "bundle": null,
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/CrpMBundleSyandana",
+      "name": "Quaro Syandana",
+      "revision": 2767349,
+      "exportPrice": 100,
+      "wikiPrice": 100,
+      "outcome": "direct-confirmed",
+      "bundle": null,
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRaijiScarf",
+      "name": "Raiji Syandana",
+      "revision": 2766442,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRanulystSyandana",
+      "name": "Ranulyst Syandana",
+      "revision": 2766573,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRauSyandana",
+      "name": "Rau Syandana",
+      "revision": 2794891,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWReliquiaSyandana",
+      "name": "Reliquia Syandana",
+      "revision": 2821050,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": {
+        "name": "TennoGen Iceblade Bundle 1",
+        "price": 185
+      },
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnPagemasterSyandana",
+      "name": "Rencowl Syandana",
+      "revision": 2767351,
+      "exportPrice": 110,
+      "wikiPrice": 110,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Dante Collection",
+        "price": 750,
+        "revision": 2704610,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRepalaScarf",
+      "name": "Repala Syandana",
+      "revision": 2766443,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRetrorolystSyandana",
+      "name": "Retrorolyst Syandana",
+      "revision": 2767752,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRhodoraSyandana",
+      "name": "Rhodora Syandana",
+      "revision": 2794892,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnOdaliskSyandana",
+      "name": "Rhoptron Syandana",
+      "revision": 2767352,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Protea Collection",
+        "price": 585,
+        "revision": 2816000,
+        "confirmed": true,
+        "source": "market-bundles"
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Tennogen/SWROneSyandanaItem",
+      "name": "Rota Syandana",
+      "revision": 2766421,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Archer/ArcherCape",
+      "name": "Salix Syandana",
+      "revision": 2768816,
+      "exportPrice": 95,
+      "wikiPrice": 95,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Huntress Bundle",
+        "price": 835,
+        "revision": 2704625,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TennoLeafDotCapeScarf",
+      "name": "Samia Syandana",
+      "revision": 2768817,
+      "exportPrice": 90,
+      "wikiPrice": 90,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Moth Syandana Pack",
+        "price": 195,
+        "revision": 2573781,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRSixSariScarf",
+      "name": "Sari Syandana",
+      "revision": 2766428,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSarvaHarnessScarf",
+      "name": "Sarva Harness Syandana",
+      "revision": 2766471,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWScapulisScarf",
+      "name": "Scapulis Syandana",
+      "revision": 2766457,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSciathinScarf",
+      "name": "Sciathin Syandana",
+      "revision": 2766417,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWScyllaScarf",
+      "name": "Scylla Syandana",
+      "revision": 2766589,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSenvictisSyandana",
+      "name": "Senvictis Syandana",
+      "revision": 2766550,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSeraphimScarf",
+      "name": "Seraphim Syandana",
+      "revision": 2766501,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSetharSyandana",
+      "name": "Sethar Syandana",
+      "revision": 2766553,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSetkaScarf",
+      "name": "Setka Syandana",
+      "revision": 2766429,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWShirokuSyandana",
+      "name": "Shiroku Syandana",
+      "revision": 2766598,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWShurihoshiScarf",
+      "name": "Shurihoshi Syandana",
+      "revision": 2766502,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnRailjackSyandana",
+      "name": "Sigma Series Syandana",
+      "revision": 2767356,
+      "exportPrice": 100,
+      "wikiPrice": 100,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Empyrean Grand Bundle",
+        "price": 820,
+        "revision": 2750595,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSildargScarf",
+      "name": "Sildarg Syandana",
+      "revision": 2766503,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSolidaScarf",
+      "name": "Solida Syandana",
+      "revision": 2766472,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/InfCoralSyandana",
+      "name": "Sordario Syandana",
+      "revision": 2767357,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Deimos Infested Bundle",
+        "price": 362,
+        "revision": 2159196,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSovereignScarf",
+      "name": "Sovereign Syandana",
+      "revision": 2766487,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWStyxSyandana",
+      "name": "Styx Syandana",
+      "revision": 2766530,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnOniSyandana",
+      "name": "Sumbha Syandana",
+      "revision": 2768850,
+      "exportPrice": 100,
+      "wikiPrice": 100,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Grendel Collection",
+        "price": 565,
+        "revision": 2816000,
+        "confirmed": true,
+        "source": "market-bundles"
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Promo/Seasonal/Halloween2023DOTDSuparna",
+      "name": "Suparna Day Of The Dead Syandana",
+      "revision": 2775113,
+      "exportPrice": 80,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Price or wording conflict"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/GarudaCape",
+      "name": "Suparna Syandana",
+      "revision": 2775126,
+      "exportPrice": 80,
+      "wikiPrice": 80,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Garuda Collection",
+        "price": 565,
+        "revision": 2704621,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/ShieldFrameCape",
+      "name": "Surator Syandana",
+      "revision": 2768802,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Hildryn Collection",
+        "price": 575,
+        "revision": 2816000,
+        "confirmed": true,
+        "source": "market-bundles"
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSydekoScarf",
+      "name": "Sydeko Syandana",
+      "revision": 2766504,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/GaussDeluxeIISyandana",
+      "name": "Tailfin Syandana",
+      "revision": 2767362,
+      "exportPrice": 100,
+      "wikiPrice": 100,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Gauss Moto Collection",
+        "price": 390,
+        "revision": 2777085,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWTenuiSyandana",
+      "name": "Tenui Syandana",
+      "revision": 2766531,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWTeploScarf",
+      "name": "Teplo Syandana",
+      "revision": 2766418,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/InfScarfRibCage",
+      "name": "Thorac Syandana",
+      "revision": 2767363,
+      "exportPrice": 85,
+      "wikiPrice": 85,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Nidus Collection",
+        "price": 660,
+        "revision": 2704637,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWTonacaScarf",
+      "name": "Tonaca Syandana",
+      "revision": 2766468,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnGyreCape",
+      "name": "Triodic Syandana",
+      "revision": 2768804,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Gyre Collection",
+        "price": 575,
+        "revision": 2816000,
+        "confirmed": true,
+        "source": "market-bundles"
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWTsujinasaSyandana",
+      "name": "Tsujinasa Syandana",
+      "revision": 2766574,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Characters/Tenno/Accessory/Scarves/U17IntermScarf/U17IntermScarfItem",
+      "name": "Udyat Syandana",
+      "revision": 2768821,
+      "exportPrice": 90,
+      "wikiPrice": 90,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Echoes Syandana Pack",
+        "price": 300,
+        "revision": 2792627,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWValestiScarf",
+      "name": "Valesti Syandana",
+      "revision": 2766588,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/MagDeluxeScarf",
+      "name": "Vasa Syandana",
+      "revision": 2767369,
+      "exportPrice": 100,
+      "wikiPrice": 100,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Mag Pneuma Collection",
+        "price": 225,
+        "revision": 2793221,
+        "confirmed": true
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnAlchemistSyandana",
+      "name": "Vitam Syandana",
+      "revision": 2768808,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Lavos Collection",
+        "price": 645,
+        "revision": 2816000,
+        "confirmed": true,
+        "source": "market-bundles"
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnWraitheSyandana",
+      "name": "Vithil Syandana",
+      "revision": 2767372,
+      "exportPrice": 105,
+      "wikiPrice": 105,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Sevagoth Collection",
+        "price": 589,
+        "revision": 2816000,
+        "confirmed": true,
+        "source": "market-bundles"
+      },
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWXikonosSyandana",
+      "name": "Xikonos Syandana",
+      "revision": 2794894,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DinoSpikeScarf",
+      "name": "Yamako Syandana",
+      "revision": 2768810,
+      "exportPrice": 50,
+      "wikiPrice": 50,
+      "outcome": "direct-confirmed",
+      "bundle": null,
+      "reason": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWZaikhyaScarf",
+      "name": "Zaikhya Syandana",
+      "revision": 2766444,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWZamariuSyandana",
+      "name": "Zamariu Syandana",
+      "revision": 2766555,
+      "exportPrice": 105,
+      "wikiPrice": null,
+      "outcome": "needs-review",
+      "bundle": null,
+      "reason": "Restricted or nonstandard acquisition"
+    }
+  ]
+}
