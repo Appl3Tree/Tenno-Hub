@@ -20,6 +20,10 @@ The Flow slot preserves its 1.01% conditional probability and 3% source trigger.
 
 Full-table fingerprints link the two Syzygy distributions to exact WFCD table IDs. Eleven redundant item projections were archived and 22 table-specific slots retained. The source rolls are 5% and 20%; enemy variant access remains unconfirmed. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
 
+## Terra and Scrofa linked tables
+
+Five source families now preserve their distinct published source rolls and archive 59 redundant projections. The audit independently links the published distributions to the WFCD table identities. A further 140 linked slots, including Syzygy, have scoped research fingerprints. Variant access remains open. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.

@@ -1,3 +1,4 @@
+import { reconcileLinkedEnemyMods, reviewedLinkedSources } from "../lib/linkedEnemyModBatches";
 import { reconcileSyzygyTables } from "../lib/syzygyModTables";
 import { reconcileHydrolystFury } from "../lib/hydrolystFury";
 import { reconcileBailiffFlow } from "../lib/bailiffFlow";
@@ -676,7 +677,7 @@ async function main(): Promise<void> {
     }
     // Enable table separation only for reviewed source families. Extend this list
     // after checking each source's full published and WFCD distributions.
-    const reviewedTableSources = new Set(["data:enemymod/syzygy-sniper-ranger"]);
+    const reviewedTableSources = new Set(["data:enemymod/syzygy-sniper-ranger", ...reviewedLinkedSources]);
     const linkedEnemyTables = new Set([...linkedModRolls].filter(([key, rolls]) => rolls.size > 1
         && reviewedTableSources.has(key.split("|")[0]!)).map(([key]) => key));
     const productionReconciliation = reconcileProductionAcquisition([
@@ -1026,7 +1027,10 @@ async function main(): Promise<void> {
     const ramsled = reconcileCorpusRamsled(beforeRamsled);
     const thumperResources = reconcileThumperResourceTables(ramsled.routes);
     if (officialSnapshot.sha256 !== PERITA_OFFICIAL_SHA256) throw new Error("Review Perita projections after official table refresh.");
-    const syzygy = reconcileSyzygyTables(thumperResources.routes, officialRows);
+    const linked = reconcileLinkedEnemyMods(thumperResources.routes, officialRows);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/linked-enemy-mod-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: linked.removed }), 9);
+    const syzygy = reconcileSyzygyTables(linked.routes, officialRows);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/syzygy-mod-table-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: syzygy.removed }, null, 2) + "\n");
     const fury = reconcileHydrolystFury(syzygy.routes, officialSnapshot.rows);

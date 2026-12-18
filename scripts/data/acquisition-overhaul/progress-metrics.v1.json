@@ -10,8 +10,8 @@
     "fullyVerifiedIncludingNonItems": 949,
     "remainingUnverified": 23606,
     "statuses": {
-      "pending": 19055,
-      "in progress": 4548,
+      "pending": 19030,
+      "in progress": 4573,
       "verified": 949,
       "blocked": 3
     },
@@ -22,23 +22,24 @@
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 51961,
+    "routes": 52020,
     "recipes": 1890,
-    "unknownChanceRoutes": 3779,
+    "unknownChanceRoutes": 3720,
     "explicitlyUnpublishedChanceRoutes": 15,
-    "missingDocumentedProbabilityLeads": 322,
-    "conflictingProbabilityLeads": 322,
+    "missingDocumentedProbabilityLeads": 263,
+    "conflictingProbabilityLeads": 263,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22341,
-    "unrecordedQuantityRoutes": 13349
+    "unknownAvailabilityRoutes": 22400,
+    "unrecordedQuantityRoutes": 13290
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13385,
+    "addedRouteIds": 13444,
     "removedRouteIds": 8012,
     "changedExistingRouteIds": 30273,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
+    "linkedEnemySupersededProjections": 59,
     "syzygySupersededProjections": 11,
     "hydrolystFurySupersededProjections": 1,
     "bailiffFlowProbabilityCorrections": 1,
@@ -49,14 +50,14 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4548,
+      "in progress": 4573,
       "verified": 949,
       "blocked": 3,
-      "pending": 19055
+      "pending": 19030
     },
     "itemCompletionPercent": 3.865,
-    "scopedFieldReviews": 10859,
-    "reviewedRoutes": 13727,
+    "scopedFieldReviews": 11008,
+    "reviewedRoutes": 13861,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
