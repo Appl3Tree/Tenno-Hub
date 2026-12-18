@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { fetchWarframeStatProfile } from "../warframeStatProfile";
+import { fetchWarframeStatProfile, getWarframeStatProfileUrl } from "../warframeStatProfile";
 
 describe("fetchWarframeStatProfile", () => {
+    it("opens the same service URL used by import", () => {
+        expect(getWarframeStatProfileUrl(" test/id ")).toBe("https://api.warframestat.us/profile/test%2Fid");
+        expect(getWarframeStatProfileUrl(" ")).toBe("");
+    });
     it("requests the previous profile endpoint and returns its payload", async () => {
         const profile = { displayName: "Test Pilot", masteryRank: 3 };
         const fetchFn = vi.fn(async () => new Response(JSON.stringify(profile)));

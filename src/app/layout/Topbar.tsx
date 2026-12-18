@@ -15,6 +15,7 @@ import {
     isWorldStateEntryActive,
 } from "../../lib/worldStateCache";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
+import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
 import PageJumpPalette from "../../components/search/PageJumpPalette";
 
@@ -968,13 +969,13 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
         setProfileStatus("");
     }
 
-    function handleOpenProfileViewingDataPage() {
-        if (!profileViewingDataUrl) {
+    function handleOpenWarframeStatProfilePage() {
+        if (!getWarframeStatProfileUrl(accountId)) {
             setProfileStatus("Enter your Account ID above before opening the profile data page.");
             activate("accountId");
             return;
         }
-        window.open(profileViewingDataUrl, "_blank", "noopener,noreferrer");
+        window.open(getWarframeStatProfileUrl(accountId), "_blank", "noopener,noreferrer");
         setProfileStatus("");
     }
 
@@ -1321,16 +1322,24 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                                 <div>
                                     <span className="text-slate-300 font-medium">Console / manual: </span>
                                     Use <span className="text-slate-300">Paste JSON</span> or{" "}
-                                    <span className="text-slate-300">Import File</span> with data from the official profile data page.
+                                    <span className="text-slate-300">Import File</span> with JSON from either profile page.
                                 </div>
                                 <div className="pt-1">
                                     <button
                                         type="button"
                                         className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-100 transition-colors hover:bg-slate-800"
-                                        onClick={handleOpenProfileViewingDataPage}
-                                        title={profileViewingDataUrl || "Enter your Account ID above first"}
+                                        onClick={handleOpenWarframeStatProfilePage}
+                                        title={getWarframeStatProfileUrl(accountId) || "Enter your Account ID above first"}
                                     >
-                                        Open profile data page in new tab
+                                        Open WarframeStatus profile in new tab
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="ml-2 inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-100 transition-colors hover:bg-slate-800"
+                                        onClick={() => profileViewingDataUrl && window.open(profileViewingDataUrl, "_blank", "noopener,noreferrer")}
+                                        disabled={!profileViewingDataUrl}
+                                    >
+                                        Open official profile JSON
                                     </button>
                                 </div>
                             </div>
