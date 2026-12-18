@@ -23,6 +23,7 @@ import {
     VENTKIDS_VENDOR_ENTRY,
     VOX_SOLARIS_VENDOR_ENTRY
 } from "./vendorEntries";
+import { FORNAX_ENTRY, CLEAVING_GLAIVE_ENTRY } from "./vendorEntries/tau";
 
 export type SyndicateCostLine =
     | { kind: "credits"; amount: number }
@@ -32,6 +33,7 @@ export type SyndicateCostLine =
     | { kind: "other"; label: string; amount?: number };
 
 export type SyndicateRankUpRequirement = {
+    incomplete?: boolean;
     // The rank you are ranking UP TO (supports negative ranks too for faction syndicates).
     rank: number;
     // Optional: the minimum standing bound shown for that rank band.
@@ -40,6 +42,16 @@ export type SyndicateRankUpRequirement = {
 };
 
 export type SyndicateOffering = {
+    /** Stable vendor offering identifier where supplied by the source. */
+    id?: string;
+    catalogId?: string;
+    /** Rank the user wants to own, when a collection goal explicitly specifies one. */
+    collectionRank?: number;
+    quantityGranted?: number;
+    /** The item is documented, but its price or unlock rank is not yet verified. */
+    detailsUnverified?: boolean;
+    sourceUrl?: string;
+    repeatable?: boolean;
     name: string;
     // Minimum rank required to purchase.
     rankRequired?: number;
@@ -64,11 +76,14 @@ export type SyndicateVendorEntry = {
     vendors?: {
         id: string;
         name: string;
+        rankRequired?: number;
         offerings: SyndicateOffering[];
     }[];
 };
 
 export const SYNDICATE_VENDOR_CATALOG: SyndicateVendorEntry[] = [
+    FORNAX_ENTRY,
+    CLEAVING_GLAIVE_ENTRY,
     // Primary
     STEEL_MERIDIAN_VENDOR_ENTRY,
     ARBITERS_OF_HEXIS_VENDOR_ENTRY,

@@ -23,7 +23,8 @@ import type {
 import type { PageKey, PlatformKey, UserGoalV1, UserStateV2 } from "../domain/models/userState";
 import { migrateToUserStateV2, normalizeWorldStateProgress } from "./migrations";
 import type { ProfileImportResult } from "../utils/profileImport";
-import type { ExplicitAlecaFrameProgression } from "../utils/alecaFrameProgression";
+import { mergeAccountObservations } from "../domain/account/profileObservations";
+
 import { SY } from "../domain/ids/syndicateIds";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { PERSIST_KEY, PERSIST_VERSION } from "./persistence";
@@ -58,6 +59,9 @@ import {
 
 export interface TrackerStore {
     setProgressExtra: (key: string, value: string) => void;
+    setVendorEvidence: (key: string, value: boolean) => void;
+    migrateVendorEvidence: (evidence: Record<string, boolean>) => void;
+
     state: UserStateV2;
 
     setActivePage: (page: PageKey) => void;
@@ -105,7 +109,10 @@ export interface TrackerStore {
     exportProgressPackJson: () => string;
     importProgressPackJson: (json: string) => { ok: boolean; error?: string };
     restoreProgressPackJson: (json: string) => { ok: boolean; error?: string };
-    applyAlecaFrameInventory: (inventory: Inventory, progress?: AlecaFrameProgressSnapshot, progression?: ExplicitAlecaFrameProgression) => { ok: boolean; error?: string };
+    applyAlecaFrameInventory: (inventory: Inventory, progress?: AlecaFrameProgressSnapshot, account?: {
+        accountId?: string; progression?: ProfileImportResult; completedQuestIds?: string[]
+    }) => { ok: boolean; error?: string };
+
 
     resetToDefaults: () => void;
     resetAllLocalData: () => void;
@@ -162,6 +169,15 @@ export interface TrackerStore {
  * which differ only in their parsing step.
  */
 function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): void {
+    // Check identity before changing any part of the draft.
+    if (parsed.accountObservations) {
+        const incomingId = parsed.accountObservations.accountId;
+        if (incomingId && state.player.accountId && incomingId.toLowerCase() !== state.player.accountId.toLowerCase()) {
+            throw new Error("This profile belongs to a different account. Use a separate profile or reset the current account first.");
+        }
+        state.accountObservations = mergeAccountObservations(state.accountObservations, parsed.accountObservations);
+        if (incomingId && !state.player.accountId) state.player.accountId = incomingId;
+    }
     state.player.displayName = parsed.displayName || state.player.displayName;
     if (parsed.masteryRank !== null) state.player.masteryRank = parsed.masteryRank;
 
@@ -179,8 +195,15 @@ function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): vo
     for (const incoming of parsed.syndicates ?? []) {
         const prev = existingById.get(incoming.id);
         const pledged = typeof prev?.pledged === "boolean" ? prev.pledged : false;
-        const standing = typeof prev?.standing === "number" ? prev.standing : (incoming.standing ?? 0);
-        merged.push({ ...incoming, pledged, standing });
+        const localBalance = typeof prev?.standing === "number" &&
+            (prev.standingSource === "manual" || prev.rawStanding === undefined);
+        const priorKnown = localBalance && prev?.rank === incoming.rank && prev.standingKnown !== false;
+        const standing = incoming.standingKnown ? incoming.standing : priorKnown ? prev?.standing : undefined;
+        const previousStanding = !priorKnown && typeof prev?.standing === "number"
+            ? { rank: prev.rank, amount: prev.standing } : prev?.previousStanding;
+        merged.push({ ...prev, ...incoming, pledged, standing,
+            standingSource: incoming.standingKnown ? incoming.standingSource : priorKnown ? prev?.standingSource : undefined, previousStanding,
+            standingKnown: Boolean(incoming.standingKnown || priorKnown) });
         existingById.delete(incoming.id);
     }
     for (const leftover of existingById.values()) merged.push(leftover);
@@ -201,9 +224,20 @@ function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): vo
     }
     // Preserve manually set overLevelMastered across imports.
     const prevOverLevel = state.mastery?.overLevelMastered ?? {};
-    state.mastery = { xpByItem: normalizedXp, mastered: normalizedMastered, overLevelMastered: prevOverLevel };
+    const mergedXp = { ...state.mastery.xpByItem };
+    for (const [key, value] of Object.entries(normalizedXp)) mergedXp[key] = Math.max(mergedXp[key] ?? 0, value);
+    const mergedMastered = { ...state.mastery.mastered };
+    for (const [key, value] of Object.entries(normalizedMastered)) {
+        if (value || mergedMastered[key] === undefined) mergedMastered[key] = value;
+    }
+    state.mastery = { xpByItem: mergedXp, mastered: mergedMastered, overLevelMastered: prevOverLevel };
 
-    state.missions = parsed.missions;
+    if (parsed.accountObservations?.missions) {
+        state.missions = {
+            ...state.missions,
+            completesByTag: { ...state.missions?.completesByTag, ...parsed.missions.completesByTag }
+        };
+    }
     if (parsed.completedNodeIds.length > 0) {
         if (!state.missions.nodeCompleted) state.missions.nodeCompleted = {};
         for (const id of parsed.completedNodeIds) {
@@ -211,47 +245,23 @@ function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): vo
         }
     }
 
-    if (parsed.challenges) state.challenges = parsed.challenges;
-    if (parsed.intrinsics) state.intrinsics = parsed.intrinsics;
+    if (parsed.challenges) state.challenges = {
+        progress: { ...state.challenges?.progress, ...parsed.challenges.progress },
+        completed: { ...state.challenges?.completed, ...parsed.challenges.completed }
+    };
+    if (parsed.intrinsics) state.intrinsics = {
+        railjack: { ...state.intrinsics?.railjack, ...parsed.intrinsics.railjack },
+        duviri: { ...state.intrinsics?.duviri, ...parsed.intrinsics.duviri }
+    };
 
     // Merge mod counts into inventory (keyed as "mods:<LotusPath>").
-    // Overwrite existing counts for mods present in the import; leave
-    // manually-entered counts for mods not in the export intact.
+    // Profile counts are a fallback. Existing inventory may come from a reviewed
+    // AlecaFrame import or a manual edit and takes precedence over this snapshot.
     if (parsed.modCounts && Object.keys(parsed.modCounts).length > 0) {
         if (!state.inventory.counts) state.inventory.counts = {};
         for (const [key, count] of Object.entries(parsed.modCounts)) {
-            state.inventory.counts[key] = count;
+            if (state.inventory.counts[key] === undefined) state.inventory.counts[key] = count;
         }
-    }
-
-    // Mark standing tasks done in the WarframeResetTracker when the daily cap
-    // is fully spent. parseProfileViewingData returns empty arrays so this
-    // block is skipped for that source.
-    const { primary_daily: pdIds, conclave_daily: cdIds } = parsed.completedResetTaskIds;
-    if (pdIds.length > 0 || cdIds.length > 0) {
-        try {
-            const now = new Date();
-            const primaryKey = now.toISOString().slice(0, 10);
-            const th16 = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 16));
-            const conclaveDayKey = now >= th16
-                ? th16.toISOString().slice(0, 10)
-                : new Date(th16.getTime() - 86_400_000).toISOString().slice(0, 10);
-
-            let rc: Record<string, any> = {};
-            try { rc = JSON.parse(localStorage.getItem("wfpt:resetChecklist") ?? "{}") ?? {}; } catch { /* */ }
-
-            if (pdIds.length > 0) {
-                const prev: string[] = Array.isArray(rc.completedPrimaryDailyTaskIds) ? rc.completedPrimaryDailyTaskIds : [];
-                rc = { ...rc, primaryDailyResetKey: primaryKey, completedPrimaryDailyTaskIds: [...new Set([...prev, ...pdIds])] };
-            }
-            if (cdIds.length > 0) {
-                const prev: string[] = Array.isArray(rc.completedConclaveDailyTaskIds) ? rc.completedConclaveDailyTaskIds : [];
-                rc = { ...rc, conclaveDailyResetKey: conclaveDayKey, completedConclaveDailyTaskIds: [...new Set([...prev, ...cdIds])] };
-            }
-
-            localStorage.setItem("wfpt:resetChecklist", JSON.stringify(rc));
-            window.dispatchEvent(new CustomEvent("wfpt:resetChecklist:external-update"));
-        } catch { /* ignore storage errors */ }
     }
 
     ensureGoalsArray(state);
@@ -272,6 +282,21 @@ export const useTrackerStore = create<TrackerStore>()(
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },
+            setVendorEvidence: (key, value) => {
+                set(s => {
+                    s.state.vendorAcquisitionEvidence ??= {};
+                    s.state.vendorAcquisitionEvidence[key] = value;
+                    s.state.meta.updatedAtIso = nowIso();
+                });
+            },
+            migrateVendorEvidence: (evidence) => {
+                set(s => {
+                    if (s.state.vendorEvidenceMigrated) return;
+                    s.state.vendorAcquisitionEvidence = { ...evidence, ...s.state.vendorAcquisitionEvidence };
+                    s.state.vendorEvidenceMigrated = true;
+                });
+            },
+
 
             setActivePage: (page) => {
                 if (page !== "search_detail" && typeof window !== "undefined" && window.location.hash.startsWith("#search-detail")) {
@@ -816,7 +841,12 @@ export const useTrackerStore = create<TrackerStore>()(
                 }
             },
 
-            applyAlecaFrameInventory: (inventory, progress, progression) => {
+            applyAlecaFrameInventory: (inventory, progress, account) => {
+                const existingId = get().state.player.accountId || get().state.accountObservations?.accountId;
+                if (account?.accountId && existingId && account.accountId.toLowerCase() !== existingId.toLowerCase()) {
+                    return { ok: false, error: "This snapshot belongs to a different account. Use a separate profile or reset the current account first." };
+                }
+
                 const previous = get().state.inventory;
                 const previousProgress = get().state.alecaFrameProgress;
                 const previousPrereqs = get().state.prereqs;
@@ -845,16 +875,10 @@ export const useTrackerStore = create<TrackerStore>()(
                     set((s) => {
                         s.state.inventory = nextInventory;
                         if (nextProgress) s.state.alecaFrameProgress = nextProgress;
-                        if (progression) {
-                            for (const id of progression.completedQuestIds) s.state.prereqs.completed[id] = true;
-                            for (const { id, rank } of progression.syndicateRanks) {
-                                const existing = s.state.syndicates.find((entry) => entry.id === id);
-                                if (existing) {
-                                    if (existing.rank !== rank) existing.standing = 0;
-                                    existing.rank = rank;
-                                } else s.state.syndicates.push({ id, name: id, rank, standing: 0 });
-                            }
-                        }
+                        if (account?.progression) applyParsedProfile(s.state, account.progression);
+                        else if (account?.accountId && !s.state.player.accountId) s.state.player.accountId = account.accountId;
+
+                        for (const id of account?.completedQuestIds ?? []) s.state.prereqs.completed[id] = true;
                         s.state.meta.updatedAtIso = updatedAtIso;
                     });
                     return { ok: true };

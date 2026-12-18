@@ -1,0 +1,8 @@
+{
+  "files": [
+    "ExportSyndicates.json",
+    "ExportEnemies.json",
+    "ExportCodex.json"
+  ],
+  "sourceCommitSha": "770729f942d238a431d9e75df816730dfaf30c1c"
+}

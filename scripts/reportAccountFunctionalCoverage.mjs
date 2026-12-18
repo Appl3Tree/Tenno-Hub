@@ -1,0 +1,84 @@
+import { readFileSync, writeFileSync } from "node:fs";
+
+// This review is separate from the structural disposition in account-api-coverage.md.
+// A displayed raw value is metadata until it has a verified feature interpretation.
+const flows = {
+    Identity: ["Integrated", "profileImport.ts → store identity guard → player/account ID", "accountIntegration.test.ts"],
+    Alliance: ["Integrated", "profileObservations → mergeAccountObservations → AccountProfile membership indicator", "accountIntegration.test.ts"],
+    Affiliations: ["Integrated", "profileObservations → store syndicates → Syndicates, requirements and active Nightwave", "accountIntegration.test.ts"],
+    Daily: ["Integrated", "profileObservations → merged dailyAllowances → dailyAllowances selector → Dashboard and Daily Reset", "accountIntegration.test.ts"],
+    Missions: ["Integrated", "profileImport → store missions → Star Chart and prerequisite selectors", "profileImport.test.ts; crossFeatureAccount.test.ts"],
+    Challenges: ["Integrated", "profileImport → store challenges → Challenges and Achievements", "accountIntegration.test.ts"],
+    Mastery: ["Integrated", "profileImport → store mastery → mastery selectors and views", "profileImport.test.ts; masteryEngine.test.ts"],
+    Intrinsics: ["Integrated", "profileImport → store intrinsics → Intrinsics", "profileImport.test.ts"],
+    Player: ["Integrated", "profileImport → player state → profile header and AccountProfile", "accountIntegration.test.ts"],
+    Statistics: ["Integrated", "profileObservations → merged statistics → AccountProfile statistics and verified Codex scan progress", "accountIntegration.test.ts; wikiResearch.test.ts"],
+    Totals: ["Integrated", "profileObservations → merged totals → AccountProfile statistics", "accountIntegration.test.ts"],
+    Races: ["Integrated", "profileObservations → merged races → AccountProfile statistics", "accountIntegration.test.ts"],
+    Metadata: ["Metadata only", "profileObservations → merged metadata → Progress Pack", "accountIntegration.test.ts"],
+    Pools: ["Metadata only", "profileObservations → merged intrinsicPools → reported values in AccountProfile", "accountIntegration.test.ts"],
+    Equipped: ["Metadata only", "equippedObservations → merged equipped → reported preset details in AccountProfile", "accountIntegration.test.ts"],
+    FocusSelection: ["Integrated", "profileObservations → merged focusSchool → AccountProfile reported school", "accountIntegration.test.ts"],
+    Loadout: ["Intentionally excluded", "Cosmetic and configuration fields have no verified progression or build mapping", "None"],
+    Internal: ["Intentionally excluded", "Server and cache fields have no progression consumer", "None"],
+    Excluded: ["Intentionally excluded", "No verified progression consumer or appropriate privacy scope", "None"],
+    Unresolved: ["Metadata only", "Reported title type retained without inferred semantics", "accountIntegration.test.ts"],
+    Envelope: ["Structural", "Profile parser selects the response root", "profileImport.test.ts"]
+};
+
+function classify(path, type, group) {
+    if (type === "dict" || type === "list") return "Structural";
+    if (/\.(GuildId\.\$oid|PlatformNames\[\]|DeathMarks\[\]|DeathSquadable|Harvestable|TitleType|Stats\.GuildName)$/.test(path)) return "Integrated";
+    if (/\.Polarity\[\]\.(Slot|Value)$/.test(path)) return "Integrated";
+    if (path.endsWith(".WeaponSkins[].ItemType")) return "Intentionally excluded";
+    if (path.endsWith(".Missions[].Tier")) return "Metadata only";
+    if (path.endsWith(".Affiliations[].Standing")) return "Integrated";
+    if (/\.DailyAffiliation(Kahl|Pvp|Library|Necraloid)$/.test(path)) return "Metadata only";
+    if (/\.Stats\.(PvpGamesPendingMask|PvpPveGamesPendingMask|PlayerLevel|Rank)$/.test(path)) return "Metadata only";
+    if (group === "Metadata" && path.endsWith(".$numberLong")) return "Integrated";
+    if (group === "Metadata" && path.endsWith(".Created")) return "Integrated";
+    if (group === "Metadata" && path.includes(".Created.")) return "Integrated";
+    return flows[group][0];
+}
+
+const input = readFileSync("docs/account-api-coverage.md", "utf8");
+const rows = [...input.matchAll(/^\| `([^`]+)` \| ([^|\r\n]+) \| (\w+) \| (\w+) \|/gm)]
+    .map(([, path, rawType, group]) => {
+        const type = rawType.trim();
+        if (!flows[group]) throw new Error(`Unknown group ${group}`);
+        const status = classify(path, type, group);
+        const flow = flows[group];
+        return { path, type, group, status, flow };
+    });
+if (rows.length !== 368 || new Set(rows.map(row => row.path)).size !== rows.length)
+    throw new Error("Expected 368 unique observed paths.");
+const counts = Object.fromEntries([...new Set(rows.map(row => row.status))].sort()
+    .map(status => [status, rows.filter(row => row.status === status).length]));
+const lines = [
+    "# Functional account API coverage", "",
+    "Generated by `node scripts/reportAccountFunctionalCoverage.mjs` from the structural path inventory. Counts describe the reviewed code path, not independent live-game or browser verification. A container is counted as structural even when its children have consumers.", "",
+    ...Object.entries(counts).map(([status, count]) => `- ${status} · ${count}`), "",
+    "Integrated includes conditional mappings and reported displays. Standing, identity resolution, mission tiers, season semantics and daily caps retain the limitations in the acceptance matrix. Metadata only means retained values lack a verified progression interpretation. Excluded containers and their children remain excluded from progression.", "",
+    "| Path | Functional disposition | Flow and consumer | Automated evidence |",
+    "| --- | --- | --- | --- |",
+    ...rows.map(({ path, group, status, flow }) => {
+        const detail = path.endsWith(".WeaponSkins[].ItemType") ? "Cosmetic identity has no mastery or ownership consumer" :
+            path.endsWith(".Missions[].Tier") ? "Reported tier retained in observations without applying an unverified mode" :
+            /\.DailyAffiliation(Kahl|Pvp|Library|Necraloid)$/.test(path) ? "Reported value retained without a verified allowance cap" :
+            path.endsWith(".Affiliations[].Standing") ? "Raw standing retained with provenance; validated rank coordinates feed standing selectors, inconsistent values remain unknown" :
+            /\.(GuildId\.\$oid|PlatformNames\[\]|DeathMarks\[\]|DeathSquadable|Harvestable|TitleType|Stats\.GuildName)$/.test(path) ? "Reported account metadata → AccountProfile and Progress Pack, without inferred mechanics" :
+            /\.Polarity\[\]\.(Slot|Value)$/.test(path) ? "Unique equipped instance → validated slot polarities → Progress Pack → optional Build Planner application" :
+            status === "Intentionally excluded" && /(?:attcol|pricol|syancol|eyecol|facial|cloth|sigcol|Skins|PresetIcon|Favorite|\.cus|\.hide)/.test(path) ? "Cosmetic appearance or preset presentation has no progression consumer" :
+            status === "Intentionally excluded" && /(?:Features|UpgradeVer|XpCacheExpiryDate|MigratedToConsole|InfestationDate)/.test(path) ? "Internal flags, cache or lifecycle metadata lack a verified progression interpretation" :
+            status === "Metadata only" && group === "Totals" ? "Reported counter retained and displayed without inferred semantics" :
+            status === "Structural" ? "Container or wrapper for the paths below" : flow[1];
+        const pipeline = status === "Integrated" || status === "Metadata only"
+            ? `Profile validation → normalization → reconciliation → persisted store → ${detail}` : detail;
+        const test = /\.Polarity\[\]\.(Slot|Value)$/.test(path) ? "standingBoundaries.test.ts" :
+            status === "Integrated" && flow[0] === "Intentionally excluded" ? "standingBoundaries.test.ts" :
+                status === "Structural" ? "See child paths" : status === "Intentionally excluded" ? "None" : flow[2];
+        return `| \`${path}\` | ${status} | ${pipeline} | ${test} |`;
+    }), ""
+];
+writeFileSync("docs/account-api-functional-coverage.md", lines.join("\n"));
+console.log(JSON.stringify({ paths: rows.length, counts }, null, 2));

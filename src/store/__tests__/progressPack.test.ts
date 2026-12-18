@@ -373,5 +373,14 @@ describe("progress pack inventory serialization", () => {
             reason: "No exact canonical catalog match.",
         }]);
     });
+    it("preserves sparse inventory fields and rank quantities on a full restore", () => {
+        const source = makeDefaultState();
+        source.inventory = {
+            credits: 20, platinum: 0,
+            counts: { "items:/Lotus/Types/Items/MiscItems/TestItem": 2 },
+            arcaneRankCounts: { "/Lotus/Upgrades/Mods/TestArcane": { "2": 1 } }
+        };
+        const parsed = ProgressPackSchemaV2.parse(JSON.parse(JSON.stringify(source)));
+        expect(replaceProgressPackState(parsed).inventory).toEqual(source.inventory);
+    });
 });
-

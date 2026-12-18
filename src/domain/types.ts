@@ -158,7 +158,14 @@ export interface SyndicateState {
      * Current standing into the rank.
      * For negative ranks, standing is typically negative and approaches 0.
      */
-    standing: number;
+    standing?: number;
+    /** False when the profile's coordinate cannot be converted safely. */
+    standingKnown?: boolean;
+    /** Origin of the rank-local standing value. */
+    standingSource?: "manual" | "profile-coordinate" | "wiki-coordinate" | "rankless-wiki";
+    /** Previous balance retained for review when its rank or source is uncertain. */
+    previousStanding?: { rank: number; amount: number };
+    rawStanding?: number;
 
     /**
      * Computed in UI (based on rank), but kept optional for forward-compat.

@@ -9,6 +9,10 @@ import legacyUpgradesJson from "../../data/_generated/legacy-upgrades.auto.json"
 import farmingItemOverrides from "../../data/_generated/farming-item-overrides.v1.auto.json";
 import approvedFarmingItems from "../../data/_generated/farming-items.v1.auto.json";
 
+import syndicateInventoryPaths from "../../data/_generated/syndicate-inventory-paths.auto.json";
+import syndicateBlueprintLabels from "../../data/_generated/syndicate-blueprint-labels.auto.json";
+import syndicateRecipeItems from "../../data/_generated/syndicate-recipe-items.auto.json";
+import syndicateExportItems from "../../data/_generated/syndicate-export-items.auto.json";
 import modsJson from "../../data/_generated/mods-lean.auto.json";
 
 // External raw sources replacing former src/data/ files
@@ -613,6 +617,12 @@ export function buildFullCatalog(includeApproved = true): FullCatalog {
         inventoryAllow.add(pathKey);
     }
 
+    for (const [path, item] of [...Object.entries(syndicateRecipeItems), ...Object.entries(syndicateExportItems)]) {
+        if (!Object.prototype.hasOwnProperty.call(itemsMap, path)) itemsMap[path] = item;
+    }
+    for (const path of syndicateInventoryPaths) {
+        if (Object.prototype.hasOwnProperty.call(itemsMap, path)) inventoryAllow.add(path);
+    }
     const modsMap = parseJsonMap("mods", modsJson);
     // The generated Overframe list is intentionally curated and omits valid
     // inventory mods such as some Plexus and newer WFCD records. Keep it as the
@@ -689,7 +699,7 @@ export function buildFullCatalog(includeApproved = true): FullCatalog {
         for (const [pathKey, rec] of Object.entries(map)) {
             const id = toCatalogId(source, pathKey);
 
-            const displayName = getDisplayName(pathKey, rec);
+            const displayName = (source === "items" && (syndicateBlueprintLabels as Record<string, string>)[pathKey]) || getDisplayName(pathKey, rec);
             const isDisplayable = displayName !== pathKey;
 
             if (!isDisplayable) {

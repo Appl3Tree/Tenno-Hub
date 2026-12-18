@@ -15,10 +15,10 @@ import {
   type AlecaFrameReconciliationMode,
 } from "../utils/alecaFrameReconcile";
 import { exactAlecaFrameCatalogMatch } from "../utils/alecaFrameCatalogMatch";
-import { parseExplicitAlecaFrameProgression, type ExplicitAlecaFrameProgression } from "../utils/alecaFrameProgression";
 import { parseAlecaFrameRiven } from "../domain/rivenFingerprint";
 import { formatRivenStatValue, getCustomRivenStatDef } from "../domain/rivens";
 import { WorkspacePanel } from "./workspace/WorkspaceChrome";
+import { readAlecaFrameProgression } from "../utils/alecaFrameProgression";
 
 function downloadJson(filename: string, data: unknown): void {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -80,8 +80,9 @@ export default function AlecaFrameImport() {
   const [keepLocalIds, setKeepLocalIds] = useState<Set<string>>(new Set());
   const [unresolvedAcknowledged, setUnresolvedAcknowledged] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [explicitProgression, setExplicitProgression] = useState<ExplicitAlecaFrameProgression | null>(null);
+  const [accountProgress, setAccountProgress] = useState<ReturnType<typeof readAlecaFrameProgression>>({ sections: [] });
   const [importProgression, setImportProgression] = useState(false);
+
   const [downloadBackupBeforeImport, setDownloadBackupBeforeImport] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -101,8 +102,9 @@ export default function AlecaFrameImport() {
 
   async function readFile(file: File): Promise<void> {
     setPreview(null);
-    setExplicitProgression(null);
+    setAccountProgress({ sections: [] });
     setImportProgression(false);
+
     setFileName(file.name);
     setQuery("");
     setPage(0);
@@ -119,7 +121,8 @@ export default function AlecaFrameImport() {
     }
     try {
       const decrypted = await decryptAlecaFrameDat(await file.arrayBuffer());
-      setExplicitProgression(parseExplicitAlecaFrameProgression(decrypted));
+      setAccountProgress(readAlecaFrameProgression(decrypted));
+
       const result = await parseAlecaFrameInventory(
         decrypted,
         exactAlecaFrameCatalogMatch,
@@ -167,14 +170,15 @@ export default function AlecaFrameImport() {
     const changedRivens = review.rivenRows.filter((row) =>
       row.changed && !row.isNew && !keepLocalIds.has("riven-instance:" + row.record.id),
     ).length;
-    if (mode === "keep-local") return newRecords + unresolvedReportChanges + Number(weeklyProgressChanged);
+    const progressChanges = Number(importProgression && !!accountProgress.parsed);
+    if (mode === "keep-local") return newRecords + unresolvedReportChanges + Number(weeklyProgressChanged) + progressChanges;
     if (mode === "overwrite") {
-      return newRecords + review.changedCount + review.changedRivenCount + unresolvedReportChanges + Number(weeklyProgressChanged);
+      return newRecords + review.changedCount + review.changedRivenCount + unresolvedReportChanges + Number(weeklyProgressChanged) + progressChanges;
     }
     return newRecords + unresolvedReportChanges + review.rows.filter((row) =>
       row.changed && !row.isNew && !keepLocalIds.has(row.record.catalogId),
-    ).length + changedRivens + Number(weeklyProgressChanged);
-  }, [keepLocalIds, mode, review, weeklyProgressChanged]);
+    ).length + changedRivens + Number(weeklyProgressChanged) + progressChanges;
+  }, [keepLocalIds, mode, review, weeklyProgressChanged, importProgression, accountProgress]);
 
   function setModeAndChoices(nextMode: AlecaFrameReconciliationMode): void {
     setMode(nextMode);
@@ -195,13 +199,13 @@ export default function AlecaFrameImport() {
   }
 
   function openImportConfirmation(): void {
-    if (!preview || !preview.importable || !plannedChanges || preview.issues.length > 0) return;
+    if (!preview || !(preview.importable || (importProgression && accountProgress.parsed)) || !plannedChanges || preview.issues.length > 0) return;
     if (preview.unresolvedRecords.length > 0 && !unresolvedAcknowledged) return;
     setConfirmOpen(true);
   }
 
   function applyImport(): void {
-    if (!preview || !preview.importable || !plannedChanges) return;
+    if (!preview || !(preview.importable || (importProgression && accountProgress.parsed)) || !plannedChanges) return;
     if (preview.issues.length > 0) return;
     if (preview.unresolvedRecords.length > 0 && !unresolvedAcknowledged) return;
     if (!confirmOpen) return;
@@ -234,7 +238,12 @@ export default function AlecaFrameImport() {
     const progress: AlecaFrameProgressSnapshot | undefined = preview.weeklyGuildVaultBonusInfo !== undefined
       ? { importedAtIso, weeklyGuildVaultBonusInfo: preview.weeklyGuildVaultBonusInfo }
       : undefined;
-    const result = applyAlecaFrameInventory(reconciled, progress, importProgression ? explicitProgression ?? undefined : undefined);
+    const result = applyAlecaFrameInventory(reconciled, progress, {
+      accountId: accountProgress.accountId,
+      completedQuestIds: importProgression ? accountProgress.completedQuestIds : undefined,
+      progression: importProgression ? accountProgress.parsed : undefined,
+    });
+
     setConfirmOpen(false);
     setMessage(result.ok
       ? "Applied " + plannedChanges.toLocaleString() + " reviewed changes. Local-only records and unrelated progress were preserved."
@@ -367,7 +376,8 @@ export default function AlecaFrameImport() {
                 ["Total copies", preview.totalCopies.toLocaleString(), "Matched and unresolved stack quantities plus individual instances"],
                 ["Personalized Riven instances", preview.rivenRecords.length.toLocaleString(), "Unique Riven records; incomplete fields remain marked unknown"],
                 ["Unresolved identities", preview.unresolvedRecords.length.toLocaleString(), unresolvedCopies.toLocaleString() + " copies kept in the unresolved report"],
-                ["Validation issues", preview.issues.length.toLocaleString(), "Malformed recognized data that blocks import"],
+                ["Validation issues", preview.issues.length.toLocaleString(), "Malformed supported data that blocks import; unclassified sections are warnings"],
+
                 ["New ownership", ((review?.newCount ?? 0) + (review?.newRivenCount ?? 0)).toLocaleString(), "Canonical items and unique Rivens absent locally"],
                 ["Changed records", ((review?.changedCount ?? 0) + (review?.changedRivenCount ?? 0)).toLocaleString(), "Quantity, rank distribution, or same Riven instance differs"],
                 ["Preserved local records", ((review?.localOnlyCount ?? 0) + (review?.localOnlyRivenCount ?? 0)).toLocaleString(), (review?.localOnlyCopies ?? 0).toLocaleString() + " copies and " + (review?.localOnlyRivenCount ?? 0).toLocaleString() + " Rivens absent from this snapshot"],
@@ -381,20 +391,18 @@ export default function AlecaFrameImport() {
               ))}
             </section>
 
-            {explicitProgression && (explicitProgression.completedQuestIds.length > 0 || explicitProgression.syndicateRanks.length > 0) && (
-              <section className="rounded-lg border border-[color:var(--wf-border-subtle)] p-3">
-                <h3 className="font-semibold">Explicit progression</h3>
-                <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                  {explicitProgression.completedQuestIds.length} completed quests and {explicitProgression.syndicateRanks.length} syndicate ranks match the tracker.
-                  Node introductions and junction reward claims do not establish completion. Use Star Chart to mark nodes and junctions, and Prerequisites for Steel Path access.
-                </p>
-                <label className="mt-2 flex gap-2 text-sm">
-                  <input type="checkbox" checked={importProgression} onChange={(event) => setImportProgression(event.currentTarget.checked)} />
-                  Apply these quest completions and replace matching syndicate ranks
-                </label>
-                <p className="text-xs text-[color:var(--wf-text-muted)]">Standing within a changed rank is reset to zero. Other progress is preserved.</p>
-              </section>
-            )}
+            <section className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
+              <h3 className="font-semibold text-[color:var(--wf-text-strong)]">Account progression</h3>
+              <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                {accountProgress.accountId ? "The account identity will be checked before applying this snapshot."
+                  : "This file has no recognized account identity. Confirm it belongs to your current account before importing."}
+              </p>
+              {accountProgress.parsed ? <label className="mt-2 flex items-start gap-2 text-sm">
+                <input type="checkbox" checked={importProgression} onChange={e => setImportProgression(e.target.checked)} />
+                Apply recognized progression sections ({accountProgress.sections.join(", ")}). Reported values may update local progression.
+              </label> : <p className="mt-2 text-xs text-[color:var(--wf-text-muted)]">No compatible progression sections were found.</p>}
+            </section>
+
             {preview.weeklyGuildVaultBonusInfo !== undefined ? (
               <section className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
                 <h3 className="font-semibold text-[color:var(--wf-text-strong)]">Weekly Personal Rewards</h3>
@@ -425,6 +433,7 @@ export default function AlecaFrameImport() {
                   ? "Supported sections absent from this file: " + missingCoverageSections.join(", ") + ". Missing sections are unknown, never zero ownership."
                   : invalidCoverageSections.length > 0
                     ? "Unclassified source sections: " + invalidCoverageSections.join(", ") + ". Their records are left out of owned counts; recognized inventory sections can still be imported. Review the non-blocking warnings below."
+
                     : "All supported sections are present, but " + partialCoverageSections.length.toLocaleString() + " contain identities, ranks, or records that need review. Their source data is preserved in the report."}
               {preview.playerLevel !== null
                 ? " Mastery Rank " + preview.playerLevel + " was detected and is not changed by this inventory import."
@@ -691,6 +700,7 @@ export default function AlecaFrameImport() {
                 </h3>
                 <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
                   These recognized records have invalid structure. Correct the source data before applying any inventory changes.
+
                 </p>
                 <details className="mt-2">
                   <summary className="cursor-pointer text-sm text-[color:var(--wf-text-strong)]">Inspect issues</summary>
@@ -739,7 +749,7 @@ export default function AlecaFrameImport() {
                 Download inventory audit
               </button>
               <button type="button" onClick={openImportConfirmation}
-                disabled={!preview.importable || !!preview.issues.length || !plannedChanges || busy ||
+                disabled={!(preview.importable || (importProgression && accountProgress.parsed)) || !!preview.issues.length || !plannedChanges || busy ||
                   (preview.unresolvedRecords.length > 0 && !unresolvedAcknowledged)}
                 className="rounded-lg bg-[color:var(--wf-accent)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-accent-contrast)] disabled:opacity-40">
                 Review {plannedChanges.toLocaleString()} planned changes

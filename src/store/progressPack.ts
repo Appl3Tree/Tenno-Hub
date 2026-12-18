@@ -76,6 +76,58 @@ const AlecaFrameProgressSchema = z.object({
     message: "AlecaFrame Weekly Initiative data exceeds the supported size limit.",
 });
 
+const integerMap = z.record(z.string(), z.number().int());
+const numericMap = z.record(z.string(), z.number());
+const statisticRow = z.object({ type: z.string(), values: numericMap });
+const statisticRows = z.array(statisticRow).max(100_000);
+const AccountObservationsSchema = z.object({
+    source: z.enum(["warframe-profile", "warframestat", "alecaframe"]),
+    importedAt: z.string().datetime({ offset: true }),
+    provenance: z.record(z.string(), z.object({
+        source: z.enum(["warframe-profile", "warframestat", "alecaframe", "unknown"]),
+        importedAt: z.string().datetime({ offset: true }).optional(),
+    })).optional(),
+    accountId: z.string().optional(),
+    focusSchool: z.enum(["AP_ATTACK", "AP_DEFENSE", "AP_POWER", "AP_TACTIC", "AP_WARD"]).optional(),
+    metadata: z.object({
+        createdAt: z.string().datetime({ offset: true }).optional(),
+        allianceId: z.string().min(1).nullable().optional(),
+        unlockedOperator: z.boolean().optional(), unlockedAlignment: z.boolean().optional(),
+        alignmentValue: z.number().optional(), wisdom: z.number().int().optional(),
+        guildId: z.string().optional(), platformNames: z.array(z.string()).max(1000).optional(),
+        deathMarks: z.array(z.string()).max(1000).optional(), deathSquadable: z.boolean().optional(),
+        harvestable: z.boolean().optional(), titleType: z.string().optional(), statisticsGuildName: z.string().optional()
+    }).optional(),
+    affiliations: z.array(z.object({
+        tag: z.string(), syndicateId: z.string().optional(), rank: z.number().int().optional(),
+        rawStanding: z.number().int().optional(), kind: z.enum(["syndicate", "nightwave", "unknown"])
+    })).max(100_000).optional(),
+    dailyAllowances: integerMap.optional(),
+    dailyAllowancesImportedAt: z.record(z.string(), z.string().datetime({ offset: true })).optional(),
+    missions: z.array(z.object({
+        tag: z.string(), completes: z.number().int().optional(), tier: z.number().int().optional()
+    })).max(100_000).optional(),
+    challenges: z.array(z.object({
+        name: z.string(), id: z.string().optional(), progress: z.number().int().optional(), completed: z.boolean().optional()
+    })).max(100_000).optional(),
+    intrinsicPools: integerMap.optional(),
+    equipped: z.array(z.object({
+        slot: z.enum(["suit", "primary", "secondary", "melee"]),
+        itemType: z.string().regex(/^\/Lotus\/[^\s]+$/),
+        xp: z.number().int().nonnegative().optional(),
+        polarized: z.number().int().nonnegative().optional(),
+        configurationIndex: z.number().int().min(0).max(2).optional(),
+        slotPolarities: z.array(z.object({ slot: z.number().int().min(0).max(11),
+            polarity: z.enum(["madurai", "vazarin", "naramon", "zenurik", "omni"]) })).max(12).optional(),
+        focusLens: z.string().regex(/^\/Lotus\/[^\s]+$/).optional(),
+    })).optional(),
+    statisticsPresent: z.array(z.enum(["totals", "equipment", "enemies", "scans", "abilities", "missions", "pvp", "races"])).optional(),
+    statistics: z.object({
+        totals: numericMap, equipment: statisticRows, enemies: statisticRows, scans: statisticRows,
+        abilities: statisticRows, missions: statisticRows, pvp: statisticRows, races: statisticRows
+    }).optional()
+});
+
 export const ProgressPackSchemaV2 = z
     .object({
         meta: z
@@ -112,6 +164,10 @@ export const ProgressPackSchemaV2 = z
             .optional(),
         inventory: InventorySchema.optional(),
         alecaFrameProgress: AlecaFrameProgressSchema.optional(),
+        accountObservations: AccountObservationsSchema.optional(),
+        vendorAcquisitionEvidence: z.record(z.string(), z.boolean()).optional(),
+        vendorEvidenceMigrated: z.boolean().optional(),
+        progressExtras: z.record(z.string(), z.string()).optional(),
         syndicates: z.any().optional(),
         dailyTasks: z.any().optional(),
         resetChecklist: z.any().optional(),
@@ -127,7 +183,6 @@ export const ProgressPackSchemaV2 = z
             doneEventInstances: z.array(z.string()).optional(),
             doneWorldStateActivityInstances: z.array(z.string()).optional(),
         }).passthrough().optional(),
-        progressExtras: z.record(z.string(), z.string()).optional(),
         modBuilder: z.any().optional()
     })
     .passthrough();
@@ -261,6 +316,11 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
             weeklyGuildVaultBonusInfo: incoming.alecaFrameProgress.weeklyGuildVaultBonusInfo,
         };
     }
+    if (incoming.accountObservations) {
+        next.accountObservations = incoming.accountObservations;
+    }
+    if (incoming.vendorAcquisitionEvidence) next.vendorAcquisitionEvidence = incoming.vendorAcquisitionEvidence;
+    if (incoming.vendorEvidenceMigrated !== undefined) next.vendorEvidenceMigrated = incoming.vendorEvidenceMigrated;
 
     if (incoming.syndicates !== undefined) {
         next.syndicates = incoming.syndicates;
@@ -322,6 +382,16 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
 /** Restore a pack as the complete local state, defaulting fields omitted by older packs. */
 export function replaceProgressPackState(incoming: z.infer<typeof ProgressPackSchemaV2>): UserStateV2 {
     const restored = mergeProgressPackIntoState(makeDefaultState(), incoming);
+    // A full restore preserves sparse inventory fields and exact counts from the
+    // backup. The merge operation intentionally fills optional maps for partial imports.
+    if (incoming.inventory) {
+        restored.inventory = {
+            ...incoming.inventory,
+            ...(incoming.inventory.arcaneRanks === undefined ? {} : {
+                arcaneRanks: normalizeArcaneRanksMap(incoming.inventory.arcaneRanks)
+            })
+        };
+    }
     if (typeof incoming?.meta?.createdAtIso === "string") {
         restored.meta.createdAtIso = incoming.meta.createdAtIso;
     }

@@ -9,6 +9,8 @@ import { SY } from "../../ids/syndicateIds";
 export type RankTitleMap = Partial<Record<number, string>>;
 
 export const SYNDICATE_RANK_TITLES: Partial<Record<SyndicateId, RankTitleMap>> = {
+    [SY.FORNAX_ALLIANCE]: { 0: "Neutral", 1: "Curiosity", 2: "Feature", 3: "Headliner", 4: "Celebrity", 5: "Blockbuster" },
+    [SY.CLEAVING_GLAIVE]: { 0: "Neutral", 1: "Ancient Foe", 2: "Distrusted", 3: "Tolerated", 4: "Sump-Killer", 5: "Glaive-Friend" },
     // ── Relay / faction syndicates (ranks −2..5) ──────────────────────────────
     [SY.ARBITERS_OF_HEXIS]: {
         [-2]: "Nemesis",

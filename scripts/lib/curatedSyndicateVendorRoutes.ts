@@ -140,7 +140,7 @@ export function buildCuratedSyndicateVendorRoutes(
         const evidence = sourceEvidence(configuredSource);
         for (const offering of selected.offerings) {
             if (configuredSource.offeringType === "nightwave-alt-helmet"
-                && (offering.notes !== "Alt Helmet Blueprint (Temporary)" || offering.costs.length !== 1
+                && (!["Alt Helmet Blueprint (Temporary)", "Alternate Helmets Blueprints · Rotating"].includes(offering.notes ?? "") || offering.costs.length !== 1
                     || offering.costs[0].kind !== "item" || offering.costs[0].name !== "Nightwave Cred"
                     || offering.costs[0].qty !== 35)) continue;
             const prospecting = configuredSource.offeringType === "prospecting-blueprint"

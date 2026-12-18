@@ -174,7 +174,7 @@ export const SOLARIS_UNITED_VENDOR_ENTRY: SyndicateVendorEntry = {
 
                 // Rank 1: Outworlder
                 { name: "Virmink Echo-Lure", rankRequired: 1, costs: [{ kind: "standing", amount: 1_000 }] },
-                { name: "Virmink Pheromone Synthesizer", rankRequired: 1, costs: [{ kind: "standing", amount: 100 }] },
+                { name: "Virmink Pheromone Synthesizer", rankRequired: 1, sourceUrl: "https://wiki.warframe.com/w/The_Business", costs: [{ kind: "standing", amount: 100 }] },
                 { name: "Kriller Bait", rankRequired: 1, costs: [{ kind: "standing", amount: 100 }] },
                 { name: "Narrow-Spectrum Bait", rankRequired: 1, costs: [{ kind: "standing", amount: 100 }] },
 

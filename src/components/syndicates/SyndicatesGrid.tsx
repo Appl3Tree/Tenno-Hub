@@ -1,16 +1,19 @@
 // SyndicatesGrid — main syndicate overview grid component.
 // Extracted from SyndicatesGrid.tsx as part of Phase 5 file decomposition.
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useTrackerStore } from "../../store/store";
 import { SY } from "../../domain/ids/syndicateIds";
+import { PR } from "../../domain/ids/prereqIds";
 import type { SyndicateId } from "../../domain/ids/syndicateIds";
 import type { SyndicateState } from "../../domain/types";
 import SyndicateDetailsModal from "./SyndicateDetailsModal";
 import SimarisSynthesisModal from "./SimarisSynthesisModal";
 import { getSyndicateVendorEntry } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
-import { readOwnedMap, countOwned } from "../../domain/syndicates/ownedOfferings";
+import { getOfferingOwnership, readLegacyVendorEvidence } from "../../domain/syndicates/offeringOwnership";
 import { getRankTitle } from "../../domain/catalog/syndicates/rankTitles";
+import { normalizeProfileStanding } from "../../domain/account/profileObservations";
+import { canShowTauSyndicate } from "../../domain/syndicates/visibility";
 import {
     TABS,
     CANONICAL_SYNDICATES,
@@ -45,10 +48,23 @@ import {
     collectCurrencyNames,
 } from "./syndicateGridHelpers";
 
+const EMPTY_SYNDICATES: SyndicateState[] = [];
+
 export default function SyndicatesGrid() {
+    const tauQuestComplete = useTrackerStore(s => s.state.prereqs.completed[PR.TAU_QUEST] === true);
+    const affiliations = useTrackerStore(s => s.state.accountObservations?.affiliations);
+    const tauUnlocked = canShowTauSyndicate(SY.FORNAX_ALLIANCE, tauQuestComplete, affiliations)
+        || canShowTauSyndicate(SY.CLEAVING_GLAIVE, tauQuestComplete, affiliations);
+    const inventory = useTrackerStore(s => s.state.inventory);
+    const evidence = useTrackerStore(s => s.state.vendorAcquisitionEvidence);
+    const migrated = useTrackerStore(s => s.state.vendorEvidenceMigrated);
+    const migrateEvidence = useTrackerStore(s => s.migrateVendorEvidence);
+    useEffect(() => {
+        if (!migrated) migrateEvidence(readLegacyVendorEvidence(Object.values(SY)));
+    }, [migrated, migrateEvidence]);
     const masteryRank = useTrackerStore((s) => s.state.player.masteryRank);
 
-    const playerSyndicates = useTrackerStore((s) => s.state.syndicates) ?? [];
+    const playerSyndicates = useTrackerStore((s) => s.state.syndicates) ?? EMPTY_SYNDICATES;
     const upsertSyndicate = useTrackerStore((s) => s.upsertSyndicate);
 
     const [activeTab, setActiveTab] = useState<TabKey>("primary");
@@ -62,7 +78,6 @@ export default function SyndicatesGrid() {
     const [synthesisOpen, setSynthesisOpen] = useState(false);
 
     // Bump this when the modal closes to force re-read of localStorage for missing counts
-    const [ownedRefreshKey, setOwnedRefreshKey] = useState(0);
 
     const [standingDraftById, setStandingDraftById] = useState<Record<string, string>>({});
 
@@ -83,14 +98,13 @@ export default function SyndicatesGrid() {
 
     function closeDetails() {
         setDetailsOpen(false);
-        setOwnedRefreshKey((k) => k + 1);
     }
 
     const overlayById = useMemo(() => {
         const m = new Map<string, SyndicateState>();
         for (const s of playerSyndicates ?? []) {
-            if (s && typeof (s as any).id === "string") {
-                m.set((s as any).id, s as any);
+            if (s && typeof s.id === "string") {
+                m.set(s.id, s);
             }
         }
         return m;
@@ -172,12 +186,13 @@ export default function SyndicatesGrid() {
         if (activeTab === "all") list = [...CANONICAL_SYNDICATES];
         else list = CANONICAL_SYNDICATES.filter((c) => c.tab === activeTab);
 
+        if (!tauQuestComplete) list = list.filter(c => c.tab !== "tau" || canShowTauSyndicate(c.id, false, affiliations));
         if (activeTab === "primary") return list;
 
         const copy = [...list];
         copy.sort((a, b) => a.name.localeCompare(b.name));
         return copy;
-    }, [activeTab]);
+    }, [activeTab, tauQuestComplete, affiliations]);
 
     const { cap: dailyCapComputed, isEstimated: mrMissing } = computeDailyStandingCap(masteryRank);
 
@@ -192,7 +207,9 @@ export default function SyndicatesGrid() {
         const patch: Parameters<typeof upsertSyndicate>[0] = {
             id: canon.id,
             name: canon.name,
-            standing: clamped
+            standing: clamped,
+            standingKnown: true,
+            standingSource: "manual"
         };
         // Nightcap rank is auto-derived from mushrooms analyzed
         if (canon.id === SY.NIGHTCAP) {
@@ -211,7 +228,7 @@ export default function SyndicatesGrid() {
         <div className="flex flex-col gap-4">
             <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-3">
                 <div className="flex flex-wrap gap-2">
-                    {TABS.map((t) => (
+                    {TABS.filter(t => t.key !== "tau" || tauUnlocked).map((t) => (
                         <button
                             key={t.key}
                             className={pillClass(t.key === activeTab)}
@@ -516,7 +533,9 @@ export default function SyndicatesGrid() {
                     const maxRank = canon.maxRank ?? 5;
                     const rank = canon.isFaction
                         ? clamp(rawRank, -2, 5)
-                        : canon.id === SY.NIGHTCAP
+                        : canon.id === SY.NIGHTCAP && overlay?.standingKnown === false
+                            ? clamp(rawRank, 0, maxRank)
+                            : canon.id === SY.NIGHTCAP && overlay?.standing !== undefined
                             ? nightcapRankFromMushrooms(
                                 overlay && typeof overlay.standing === "number" ? clamp(overlay.standing, 0, 16) : 0
                               )
@@ -526,6 +545,10 @@ export default function SyndicatesGrid() {
 
                     const rawStanding = overlay && typeof overlay.standing === "number" ? overlay.standing : 0;
                     const standing = range ? clamp(rawStanding, range.min, range.max) : Math.max(0, rawStanding);
+                    const observation = affiliations?.find(row => row.syndicateId === canon.id
+                        && row.rank === overlay?.rank && row.rawStanding === overlay?.rawStanding);
+                    const predictedCoordinate = observation && observation.rank !== undefined
+                        ? normalizeProfileStanding(canon.id, observation.rank, observation.rawStanding) : undefined;
 
                     const pledged = canon.isFaction ? Boolean(overlay?.pledged) : false;
 
@@ -542,25 +565,25 @@ export default function SyndicatesGrid() {
                     };
 
                     const standingDraft = standingDraftById[canon.id];
-                    const standingInputValue = typeof standingDraft === "string" ? standingDraft : String(standing);
+                    const standingInputValue = typeof standingDraft === "string" ? standingDraft : overlay?.standingKnown === false ? "" : String(standing);
 
                     const canShowRanksButton = hasRanksForSyndicate(canon);
 
-                    // Missing offerings count (read from localStorage, refreshes after modal closes)
+                    // Collection counts follow the current inventory, including imported changes.
                     const vendorEntry = getSyndicateVendorEntry(canon.id);
                     const flatOfferings = flattenOfferings(vendorEntry);
-                    const ownedMapForCard = flatOfferings.length > 0
-                        // eslint-disable-next-line react-hooks/exhaustive-deps
-                        ? (() => { void ownedRefreshKey; return readOwnedMap(canon.id); })()
-                        : {};
-                    const { owned: ownedCount, total: totalOfferings } = countOwned(flatOfferings, ownedMapForCard);
-                    const missingCount = totalOfferings - ownedCount;
+                    const collection = flatOfferings.map(o => getOfferingOwnership(o, o.vendorId, canon.id, inventory, evidence))
+                        .filter(o => !o.repeatable);
+                    const ownedCount = collection.filter(o => o.status === "owned").length;
+                    const totalOfferings = collection.length;
+                    const missingCount = collection.filter(o => o.status === "missing").length;
+                    const unknownCount = collection.filter(o => o.status === "unknown").length;
 
                     // Currency reminder
                     const currencyNames = collectCurrencyNames(vendorEntry);
 
                     // Estimate to max rank (all standard standing-based syndicates)
-                    const showEstimate = showCaps && rank < maxRank;
+                    const showEstimate = showCaps && rank < maxRank && overlay?.standingKnown !== false;
                     const standingToMax = showEstimate ? estimateStandingToMaxRank(rank, standing, maxRank) : 0;
                     const daysToMax = showEstimate && dailyCapComputed > 0
                         ? Math.ceil(standingToMax / dailyCapComputed)
@@ -670,7 +693,7 @@ export default function SyndicatesGrid() {
                                             onClick={() => openDetails(canon.id, `${canon.name} - Missing`, "offerings", "unowned")}
                                             title={`${missingCount} unowned of ${totalOfferings} offerings`}
                                         >
-                                            Missing: {missingCount}/{totalOfferings}
+                                            Owned: {ownedCount}/{totalOfferings}{unknownCount ? ` · ${unknownCount} unknown` : ""}
                                         </button>
                                     ) : null}
                                 </div>
@@ -805,6 +828,7 @@ export default function SyndicatesGrid() {
                                             <input
                                                 className={inputClass()}
                                                 value={standingInputValue}
+                                                placeholder="Unknown"
                                                 inputMode="numeric"
                                                 onChange={(e) => {
                                                     setStandingDraftById((prev) => ({
@@ -825,6 +849,18 @@ export default function SyndicatesGrid() {
                                                     (e.target as HTMLInputElement).blur();
                                                 }}
                                             />
+                                            {overlay?.standingSource && overlay.standingSource !== "manual" && <div className="mt-1 text-xs opacity-75">
+                                                {overlay.standingSource === "rankless-wiki" ? "Wiki rankless standing capacity" :
+                                                    overlay.standingSource === "wiki-coordinate" ? "Wiki rank boundaries" : "Public export rank boundaries"}
+                                                {overlay.rawStanding !== undefined && <> · Raw profile value {overlay.rawStanding.toLocaleString()}</>}
+                                            </div>}
+                                            {overlay?.standingKnown === false && <div className="mt-1 text-xs opacity-75">
+                                                Standing could not be normalized from the available rank boundaries.
+                                                {observation?.rawStanding !== undefined && <> Raw profile value {observation.rawStanding.toLocaleString()}.</>}
+                                                {predictedCoordinate !== undefined && <> Predicted rank coordinate {predictedCoordinate.toLocaleString()} (unverified).</>}
+                                                {overlay.previousStanding && <> Previous recorded balance at rank {overlay.previousStanding.rank}
+                                                    {" · "}{overlay.previousStanding.amount.toLocaleString()}.</>}
+                                            </div>}
 
                                             {range ? (
                                                 <div className="mt-1 text-[11px] opacity-90">

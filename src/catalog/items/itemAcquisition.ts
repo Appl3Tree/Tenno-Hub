@@ -1,3 +1,4 @@
+import { getSyndicateAcquisitionRoutes } from "../../domain/syndicates/vendorAcquisition";
 // ===== FILE: src/catalog/items/itemAcquisition.ts =====
 
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
@@ -105,7 +106,9 @@ async function loadAcquisitionBucket(bucket: number): Promise<Map<string, Acquis
 }
 
 export function getAcquisitionByCatalogId(catalogId: CatalogId): AcquisitionDef | null {
-    return ACQUISITION_BY_CATALOG_ID[String(catalogId)] ?? null;
+    const existing = ACQUISITION_BY_CATALOG_ID[String(catalogId)];
+    const sources = normalizeSources([...(existing?.sources ?? []), ...getSyndicateAcquisitionRoutes(catalogId).map(route => route.sourceId)]);
+    return sources.length ? { sources, routes: existing?.routes ?? [] } : null;
 }
 
 export async function getAcquisitionRoutesByCatalogId(catalogId: CatalogId): Promise<readonly AcquisitionRoute[]> {

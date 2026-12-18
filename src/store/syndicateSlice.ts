@@ -13,6 +13,9 @@ export function normalizeSyndicatePatch(input: any): Partial<SyndicateState> {
 
     if (typeof input.rank === "number" && Number.isFinite(input.rank)) out.rank = Math.floor(input.rank);
     if (typeof input.standing === "number" && Number.isFinite(input.standing)) out.standing = Math.floor(input.standing);
+    if (typeof input.standingKnown === "boolean") out.standingKnown = input.standingKnown;
+    if (["manual", "profile-coordinate", "wiki-coordinate", "rankless-wiki"].includes(input.standingSource)) out.standingSource = input.standingSource;
+    if (typeof input.rawStanding === "number" && Number.isSafeInteger(input.rawStanding)) out.rawStanding = input.rawStanding;
 
     if (typeof input.pledged === "boolean") out.pledged = input.pledged;
 
@@ -47,7 +50,10 @@ export function upsertSyndicateIntoList(list: SyndicateState[], patch: Partial<S
         id,
         name,
         rank: typeof patch.rank === "number" ? patch.rank : 0,
-        standing: typeof patch.standing === "number" ? patch.standing : 0,
+        standing: patch.standing,
+        standingKnown: patch.standingKnown ?? (typeof patch.standing === "number" ? true : false),
+        standingSource: patch.standingSource,
+        rawStanding: patch.rawStanding,
         pledged: typeof patch.pledged === "boolean" ? patch.pledged : false
     });
 

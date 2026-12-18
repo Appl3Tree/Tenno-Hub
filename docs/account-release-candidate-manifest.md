@@ -1,0 +1,158 @@
+# Account release candidate manifest
+
+Release review reconciled the original 126-file manifest. Two account coverage generators were added after verifying they reproduce the published reports from sanitized structural data. The release contains 128 files.
+
+The isolated candidate is an uncommitted checkout of `c76cedf4dfbcbff49242c74205b7eb015e7dcf62` at `account-release-candidate worktree`. Its source is the account-specific overlay from the preserved workspace, reconciled with main's Farming Planner and cloud implementation. No branch merge, push or deployment was performed.
+
+The optimizer, damage engine, capacity calculation and optimizer worker files are unchanged from main. Catalog additions, source registration and shared requirement evaluation can affect import/startup and acquisition planning. The account integration does not add encounter simulations or optimizer candidate scoring. Existing optimizer source is identical, although runtime comparisons remain subject to machine load.
+
+The original workspace contains unrelated accumulated changes. The isolated candidate is the comparison artifact and should be reviewed as a whole before any authorized publication. The release branch contains the reviewed candidate with local paths removed from the documentation. Personal account files are excluded.
+
+## User interface and integration
+
+- `ACCOUNT_API_INTEGRATION_WORK_STATUS.md` (new)
+- `BUILD_PLANNER_PERFORMANCE_OVERHAUL.md` (new)
+- `docs/account-api-acceptance.md` (new)
+- `docs/account-api-coverage.md` (new)
+- `docs/account-api-functional-coverage.md` (new)
+- `docs/account-browser-acceptance.md` (new)
+- `docs/account-data-reconciliation.md` (new)
+- `docs/account-final-evidence.md` (new)
+- `docs/account-lint-baseline.md` (new)
+- `docs/account-main-optimizer-comparison.md` (new)
+- `docs/account-optimizer-case-details.md` (new)
+- `docs/account-optimizer-diagnostics.md` (new)
+- `docs/account-optimizer-final-results.md` (new)
+- `docs/account-optimizer-regression.md` (new)
+- `docs/account-production-benchmark-comparison.md` (new)
+- `docs/account-regression-baseline.md` (new)
+- `docs/account-release-candidate-manifest.md` (new)
+- `docs/account-release-issues.md` (new)
+- `docs/account-validation-reconciliation.md` (new)
+- `src/app/App.tsx` (modified)
+- `src/app/layout/Sidebar.tsx` (modified)
+- `src/app/routes.ts` (modified)
+- `src/components/WarframeResetTracker.tsx` (modified)
+- `src/components/account/DailyAllowanceSummary.tsx` (new)
+- `src/components/search/AcquisitionSearchInput.tsx` (new)
+- `src/domain/catalog/loadFullCatalog.ts` (modified)
+- `src/domain/catalog/masteryEquipment.ts` (new)
+- `src/domain/ids/prereqIds.ts` (modified)
+- `src/domain/models/userState.ts` (modified)
+- `src/domain/search/acquisitionSearch.ts` (new)
+- `src/domain/types.ts` (modified)
+- `src/pages/Challenges.tsx` (modified)
+- `src/pages/Dashboard.tsx` (modified)
+- `src/pages/Handbook.tsx` (modified)
+- `src/pages/StarChart.tsx` (modified)
+- `src/testUtils/memoryStorage.ts` (new)
+
+## Syndicates and ownership
+
+- `docs/syndicate-ownership-audit.md` (new)
+- `docs/syndicate-ownership-exceptions.md` (new)
+- `docs/syndicate-rank-gate-groups.md` (new)
+- `external/warframe-public-export-plus/raw/ExportSyndicates.json` (new)
+- `scripts/auditSyndicateIntegration.ts` (new)
+- `scripts/data/syndicate-reviewed-wiki-identities.json` (new)
+- `scripts/data/syndicate-wiki-standing.json` (new)
+- `scripts/generate/generateSyndicateExportEvidence.ts` (new)
+- `scripts/generate/generateSyndicateExportItems.mjs` (new)
+- `scripts/generate/generateSyndicateOfferingIdentities.ts` (new)
+- `scripts/lib/curatedSyndicateVendorRoutes.ts` (modified)
+- `src/components/syndicates/SyndicateDetailsModal.tsx` (modified)
+- `src/components/syndicates/SyndicatesGrid.tsx` (modified)
+- `src/components/syndicates/syndicateData.ts` (modified)
+- `src/components/syndicates/syndicateGridHelpers.tsx` (modified)
+- `src/data/_generated/syndicate-blueprint-labels.auto.json` (new)
+- `src/data/_generated/syndicate-export-evidence.auto.json` (new)
+- `src/data/_generated/syndicate-export-items.auto.json` (new)
+- `src/data/_generated/syndicate-inventory-paths.auto.json` (new)
+- `src/data/_generated/syndicate-offering-identities.auto.json` (new)
+- `src/data/_generated/syndicate-offering-identity-evidence.auto.json` (new)
+- `src/data/_generated/syndicate-recipe-items.auto.json` (new)
+- `src/domain/catalog/syndicates/rankTitles.ts` (modified)
+- `src/domain/catalog/syndicates/syndicateVendorCatalog.ts` (modified)
+- `src/domain/catalog/syndicates/vendorEntries/arbitersOfHexis.ts` (modified)
+- `src/domain/catalog/syndicates/vendorEntries/cephalonSimaris.ts` (modified)
+- `src/domain/catalog/syndicates/vendorEntries/cephalonSuda.ts` (modified)
+- `src/domain/catalog/syndicates/vendorEntries/newLoka.ts` (modified)
+- `src/domain/catalog/syndicates/vendorEntries/nightwave.ts` (modified)
+- `src/domain/catalog/syndicates/vendorEntries/redVeil.ts` (modified)
+- `src/domain/catalog/syndicates/vendorEntries/solarisUnited.ts` (modified)
+- `src/domain/catalog/syndicates/vendorEntries/steelMeridian.ts` (modified)
+- `src/domain/catalog/syndicates/vendorEntries/tau.ts` (new)
+- `src/domain/catalog/syndicates/vendorEntries/thePerrinSequence.ts` (modified)
+- `src/domain/ids/syndicateIds.ts` (modified)
+- `src/domain/logic/__tests__/syndicateEngine.test.ts` (modified)
+- `src/domain/logic/syndicateEngine.ts` (modified)
+- `src/domain/syndicates/__tests__/accountPlannerIntegration.test.ts` (new)
+- `src/domain/syndicates/__tests__/offeringOwnership.test.ts` (new)
+- `src/domain/syndicates/__tests__/vendorAcquisition.test.ts` (new)
+- `src/domain/syndicates/__tests__/visibility.test.ts` (new)
+- `src/domain/syndicates/accountRegistry.ts` (new)
+- `src/domain/syndicates/offeringIdentityCandidates.ts` (new)
+- `src/domain/syndicates/offeringOwnership.ts` (new)
+- `src/domain/syndicates/offeringRankGate.ts` (new)
+- `src/domain/syndicates/vendorAcquisition.ts` (new)
+- `src/domain/syndicates/visibility.ts` (new)
+- `src/store/syndicateSlice.ts` (modified)
+
+## Data and pipeline
+
+- `external/warframe-public-export-plus/raw/.account-export-sync.json` (new)
+- `external/warframe-public-export-plus/raw/ExportCodex.json` (new)
+- `external/warframe-public-export-plus/raw/ExportEnemies.json` (new)
+- `package.json` (modified)
+- `scripts/__tests__/accountMetadataIntegrity.test.ts` (new)
+- `scripts/generate/generateAccountStatisticIdentities.mjs` (new)
+- `scripts/generate/generateCodexScanIdentities.ts` (new)
+- `scripts/measureAccountIntegration.ts` (new)
+- `scripts/updateExternalRawData.ts` (modified)
+- `src/data/_generated/account-statistic-identities.auto.json` (new)
+- `src/data/_generated/acquisition-search-sources.auto.json` (new)
+- `src/data/_generated/codex-scan-identities.auto.json` (new)
+
+## Account import and progression
+
+- `scripts/auditAccountProfile.ts` (new)
+- `src/components/AlecaFrameImport.tsx` (modified)
+- `src/domain/account/__tests__/accountIntegration.test.ts` (new)
+- `src/domain/account/__tests__/crossFeatureAccount.test.ts` (new)
+- `src/domain/account/__tests__/standingBoundaries.test.ts` (new)
+- `src/domain/account/__tests__/statisticIdentities.test.ts` (new)
+- `src/domain/account/__tests__/wikiResearch.test.ts` (new)
+- `src/domain/account/challengeIdentity.ts` (new)
+- `src/domain/account/codexRequirements.ts` (new)
+- `src/domain/account/dailyAllowances.ts` (new)
+- `src/domain/account/equippedObservations.ts` (new)
+- `src/domain/account/nightwaveProgress.ts` (new)
+- `src/domain/account/profileObservations.ts` (new)
+- `src/domain/account/publicExportProvenance.ts` (new)
+- `src/domain/account/statisticIdentities.ts` (new)
+- `src/pages/AccountProfile.tsx` (new)
+- `src/utils/__tests__/alecaFrameImport.test.ts` (modified)
+- `src/utils/__tests__/alecaFrameProgression.test.ts` (modified)
+- `src/utils/alecaFrameCatalogMatch.ts` (modified)
+- `src/utils/alecaFrameProgression.ts` (modified)
+- `src/utils/profileImport.ts` (modified)
+
+## Shared acquisition
+
+- `src/catalog/items/itemAcquisition.ts` (modified)
+- `src/catalog/sources/sourceCatalog.ts` (modified)
+- `src/domain/logic/requirementEngine.ts` (modified)
+- `src/domain/logic/sharedRequirementCatalog.ts` (modified)
+
+## Persistence and isolation
+
+- `src/cloud/__tests__/accountIsolation.test.ts` (new)
+- `src/store/__tests__/progressPack.test.ts` (modified)
+- `src/store/__tests__/scopedStorage.test.ts` (new)
+- `src/store/progressPack.ts` (modified)
+- `src/store/store.ts` (modified)
+
+## Coverage report generators added during release review
+
+- `scripts/generateAccountCoverage.mjs` (new)
+- `scripts/reportAccountFunctionalCoverage.mjs` (new)

@@ -9,6 +9,7 @@ const EMPTY_NODE_COMPLETED: Record<string, boolean> = {};
 const EMPTY_INVENTORY_COUNTS: Record<string, number> = {};
 const EMPTY_INTRINSICS: Record<string, number> = {};
 import WarframeResetTracker from "../components/WarframeResetTracker";
+import DailyAllowanceSummary from "../components/account/DailyAllowanceSummary";
 import DashboardWorldState from "../components/DashboardWorldState";
 import DashboardWeeklyInitiative from "../components/DashboardWeeklyInitiative";
 import ProgressionNextStepsPanel from "../components/ProgressionNextStepsPanel";
@@ -157,6 +158,7 @@ export default function Dashboard() {
             <DashboardWorldState onOpen={() => setActivePage("world_state")} />
 
             <WorkspacePanel className="p-1">
+                <DailyAllowanceSummary />
                 <WarframeResetTracker />
             </WorkspacePanel>
         </div>

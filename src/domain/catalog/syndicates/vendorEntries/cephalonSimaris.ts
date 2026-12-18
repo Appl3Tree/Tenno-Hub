@@ -8,8 +8,8 @@ export const CEPHALON_SIMARIS_VENDOR_ENTRY: SyndicateVendorEntry = {
     rankUps: [],
     offerings: [
         // Core items
-        { name: "Synthesis Scanner x 25", costs: [{ kind: "standing", amount: 5_000 }] },
-        { name: "Kinetic Siphon Trap x 10", costs: [{ kind: "standing", amount: 5_000 }] },
+        { name: "Synthesis Scanner x 25", quantityGranted: 25, repeatable: true, costs: [{ kind: "standing", amount: 5_000 }] },
+        { name: "Kinetic Siphon Trap x 10", quantityGranted: 10, repeatable: true, costs: [{ kind: "standing", amount: 5_000 }] },
         { name: "Cephalon Simaris Sigil", costs: [{ kind: "standing", amount: 25_000 }] },
 
         // Transmute cores
@@ -68,7 +68,7 @@ export const CEPHALON_SIMARIS_VENDOR_ENTRY: SyndicateVendorEntry = {
         { name: "Simaris Research Console", costs: [{ kind: "standing", amount: 20_000 }] },
 
         // Rivens
-        { name: "Companion Weapon Riven Mod", costs: [{ kind: "standing", amount: 100_000 }] },
+        { name: "Companion Weapon Riven Mod", repeatable: true, costs: [{ kind: "standing", amount: 100_000 }] },
 
         // Warframes / components / exclusives
         { name: "Gara Blueprint", costs: [{ kind: "standing", amount: 50_000 }], notes: "Blueprint; Complete Saya's Vigil" },
@@ -158,10 +158,10 @@ export const CEPHALON_SIMARIS_VENDOR_ENTRY: SyndicateVendorEntry = {
         { name: "Rumblejack", costs: [{ kind: "standing", amount: 100_000 }], notes: "Complete The New War" },
 
         // Duviri / Cave
-        { name: "Sun & Moon", costs: [{ kind: "standing", amount: 100_000 }], notes: "Blueprint; Complete The Duviri Paradox" },
-        { name: "Syam", costs: [{ kind: "standing", amount: 100_000 }], notes: "Blueprint; Unlock through Teshin's Cave" },
-        { name: "Sampotes", costs: [{ kind: "standing", amount: 100_000 }], notes: "Blueprint; Unlock through Teshin's Cave" },
-        { name: "Edun", costs: [{ kind: "standing", amount: 100_000 }], notes: "Blueprint; Unlock through Teshin's Cave" },
-        { name: "Azothane", costs: [{ kind: "standing", amount: 100_000 }], notes: "Blueprint; Unlock through Teshin's Cave" }
+        { name: "Sun & Moon Blueprint", costs: [{ kind: "standing", amount: 100_000 }], notes: "Complete The Duviri Paradox" },
+        { name: "Syam Blueprint", costs: [{ kind: "standing", amount: 100_000 }], notes: "Unlock through Teshin's Cave" },
+        { name: "Sampotes Blueprint", costs: [{ kind: "standing", amount: 100_000 }], notes: "Unlock through Teshin's Cave" },
+        { name: "Edun Blueprint", costs: [{ kind: "standing", amount: 100_000 }], notes: "Unlock through Teshin's Cave" },
+        { name: "Azothane Blueprint", costs: [{ kind: "standing", amount: 100_000 }], notes: "Unlock through Teshin's Cave" }
     ]
 };

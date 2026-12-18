@@ -1,36 +1,51 @@
 import questMap from "../data/_generated/quest-profile-map.auto.json";
-import {
-  AFFILIATION_TAG_TO_SYNDICATE_ID, SYNDICATE_MAX_RANK, SYNDICATE_MIN_RANK,
-} from "./profileImport";
+import { parseProfileImportText, type ProfileImportResult } from "./profileImport";
+import { unwrapAlecaFrameInventory } from "./alecaFrameImport";
 
-export interface ExplicitAlecaFrameProgression {
-  completedQuestIds: string[];
-  syndicateRanks: Array<{ id: string; rank: number }>;
-}
+const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
-/** Only explicit completion flags and ranks are evidence. Node introductions,
- * junction reward claims and owned items do not establish completion. */
-export function parseExplicitAlecaFrameProgression(value: unknown): ExplicitAlecaFrameProgression {
-  const result: ExplicitAlecaFrameProgression = { completedQuestIds: [], syndicateRanks: [] };
-  if (!value || typeof value !== "object" || Array.isArray(value)) return result;
-  const root = value as Record<string, unknown>;
-  const paths = questMap as Record<string, string>;
-  const quests = new Set<string>();
-  for (const entry of Array.isArray(root.QuestKeys) ? root.QuestKeys : []) {
-    if (!entry || typeof entry !== "object" || entry.Completed !== true || typeof entry.ItemType !== "string") continue;
-    if (Object.hasOwn(paths, entry.ItemType)) quests.add(paths[entry.ItemType]!);
-  }
-  const ranks = new Map<string, number>();
-  for (const entry of Array.isArray(root.Affiliations) ? root.Affiliations : []) {
-    if (!entry || typeof entry !== "object" || typeof entry.Tag !== "string" ||
-        !Object.hasOwn(AFFILIATION_TAG_TO_SYNDICATE_ID, entry.Tag) || !Number.isInteger(entry.Title) ||
-        (entry.Initiated !== true && entry.Title === 0)) continue;
-    const id = AFFILIATION_TAG_TO_SYNDICATE_ID[entry.Tag];
-    if (!id || entry.Title < (SYNDICATE_MIN_RANK[id] ?? 0) || entry.Title > (SYNDICATE_MAX_RANK[id] ?? 5)) continue;
-    // Multiple Nightwave seasons share an identity; retain the highest rank.
-    ranks.set(id, Math.max(ranks.get(id) ?? -Infinity, entry.Title));
-  }
-  result.completedQuestIds = [...quests].sort();
-  result.syndicateRanks = [...ranks].sort(([a], [b]) => a.localeCompare(b)).map(([id, rank]) => ({ id, rank }));
-  return result;
+/**
+ * Only adapt sections with the same documented record shapes as profile viewing data.
+ * The caller reviews and opts in to progression separately from inventory.
+ */
+export function readAlecaFrameProgression(input: unknown): { accountId?: string; parsed?: ProfileImportResult; completedQuestIds?: string[]; sections: string[] } {
+    const root = unwrapAlecaFrameInventory(input);
+    if (!object(root)) return { sections: [] };
+    const accountId = object(root.AccountId) ? root.AccountId.$oid : root.AccountId ?? root.accountId;
+    const id = typeof accountId === "string" && accountId.trim() ? accountId : undefined;
+    const adapted: Record<string, unknown> = id ? { AccountId: { $oid: id } } : {};
+    const sections: string[] = [];
+    for (const [key, required] of [["Affiliations", "Tag"], ["Missions", "Tag"], ["ChallengeProgress", "Name"]] as const) {
+        if (Array.isArray(root[key]) && root[key].some(entry => object(entry) && typeof entry[required] === "string")) {
+            adapted[key] = root[key];
+            sections.push(key);
+        }
+    }
+    if (object(root.PlayerSkills) && Object.entries(root.PlayerSkills).some(([key, value]) =>
+        /^LP[PS]_/.test(key) && typeof value === "number" && Number.isSafeInteger(value))) {
+        adapted.PlayerSkills = root.PlayerSkills;
+        sections.push("PlayerSkills");
+    }
+    if (Array.isArray(root.XPInfo) && root.XPInfo.some(entry => object(entry) &&
+        typeof entry.ItemType === "string" && typeof entry.XP === "number")) {
+        adapted.LoadOutInventory = { XPInfo: root.XPInfo };
+        sections.push("XPInfo");
+    }
+    const questPaths = questMap as Record<string, string>;
+    const completedQuestIds = [...new Set((Array.isArray(root.QuestKeys) ? root.QuestKeys : []).flatMap(entry =>
+        object(entry) && entry.Completed === true && typeof entry.ItemType === "string" && Object.hasOwn(questPaths, entry.ItemType)
+            ? [questPaths[entry.ItemType]!] : []))].sort();
+    if (completedQuestIds.length) sections.push("QuestKeys");
+    if (!sections.length) return { accountId: id, sections };
+    const parsed = parseProfileImportText(JSON.stringify(adapted));
+    if (parsed.accountObservations) {
+        parsed.accountObservations.source = "alecaframe";
+        // Matching field names do not establish the same standing coordinate semantics.
+        // The optional AlecaFrame adapter has no documented standing-coordinate contract.
+        // Keep its raw values and rank until its source format establishes that contract.
+        parsed.syndicates = parsed.syndicates.map(row => ({
+            ...row, standing: undefined, standingKnown: false, standingSource: undefined
+        }));
+    }
+    return { accountId: id, parsed, completedQuestIds, sections };
 }

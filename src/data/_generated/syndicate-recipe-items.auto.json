@@ -1,0 +1,1526 @@
+{
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridRareABlueprint": {
+    "name": "Aquapulmo Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridRareABlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyHybridRareA"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridUncommonABlueprint": {
+    "name": "Ostimyr Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridUncommonABlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyHybridUncommonA"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridUncommonBBlueprint": {
+    "name": "Vitreospina Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridUncommonBBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyHybridUncommonB"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonABlueprint": {
+    "name": "Cryptosuctus Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonABlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedCommonA"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonBBlueprint": {
+    "name": "Barbisteo Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonBBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedCommonB"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonCBlueprint": {
+    "name": "Kymaeros Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonCBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedCommonC"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonDBlueprint": {
+    "name": "Amniophysi Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonDBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedCommonD"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonEBlueprint": {
+    "name": "Lobotriscid Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonEBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedCommonE"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedRareABlueprint": {
+    "name": "Flagellocanth Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedRareABlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedRareA"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedUncommonABlueprint": {
+    "name": "Glutinox Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedUncommonABlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedUncommonA"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinLegendaryABlueprint": {
+    "name": "Myxostomata Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinLegendaryABlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyOrokinLegendaryA"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinRareABlueprint": {
+    "name": "Duroid Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinRareABlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyOrokinRareA"
+  },
+  "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinUncommonABlueprint": {
+    "name": "Chondricord Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinUncommonABlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyOrokinUncommonA"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishATrophyBlueprint": {
+    "name": "Charc Eel Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/BothCommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishBTrophyBlueprint": {
+    "name": "Goopolla Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishBTrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/BothCommonFishBTrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothRareBootTrophyBlueprint": {
+    "name": "Boot Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothRareBootTrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/BothRareBootTrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothRareFishATrophyBlueprint": {
+    "name": "Murkray Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothRareFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/BothRareFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothUncommonFishATrophyBlueprint": {
+    "name": "Sharrac Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothUncommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/BothUncommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothUncommonFishBTrophyBlueprint": {
+    "name": "Karkina Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothUncommonFishBTrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/BothUncommonFishBTrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishATrophyBlueprint": {
+    "name": "Mawfish Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/DayCommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishBTrophyBlueprint": {
+    "name": "Khut-Khut Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishBTrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/DayCommonFishBTrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishCTrophyBlueprint": {
+    "name": "Yogwun Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishCTrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/DayCommonFishCTrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayUncommonFishATrophyBlueprint": {
+    "name": "Tralok Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayUncommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/DayUncommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayUncommonFishBTrophyBlueprint": {
+    "name": "Mortus Lungfish Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayUncommonFishBTrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/DayUncommonFishBTrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightLegendaryFishATrophyBlueprint": {
+    "name": "Glappid Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightLegendaryFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/NightLegendaryFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightRareFishATrophyBlueprint": {
+    "name": "Norg Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightRareFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/NightRareFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightRareFishBTrophyBlueprint": {
+    "name": "Cuthol Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightRareFishBTrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/NightRareFishBTrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusBothUncommonFishATrophyBlueprint": {
+    "name": "Mirewinder Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusBothUncommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/CorpusBothUncommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusCoolCommonFishATrophyBlueprint": {
+    "name": "Sapcaddy Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusCoolCommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/CorpusCoolCommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusCoolUncommonFishATrophyBlueprint": {
+    "name": "Eye-Eye Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusCoolUncommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/CorpusCoolUncommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmCommonFishATrophyBlueprint": {
+    "name": "Echowinder Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmCommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/CorpusWarmCommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmCommonFishBTrophyBlueprint": {
+    "name": "Brickie Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmCommonFishBTrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/CorpusWarmCommonFishBTrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmUncommonFishATrophyBlueprint": {
+    "name": "Kriller Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmUncommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/CorpusWarmUncommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CrewmanBootTrophyBlueprint": {
+    "name": "Crewman's Boot Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CrewmanBootTrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/CrewmanBootTrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinBothLegendaryFishATrophyBlueprint": {
+    "name": "Synathid Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinBothLegendaryFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/OrokinBothLegendaryFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinBothRareFishATrophyBlueprint": {
+    "name": "Charamote Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinBothRareFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/OrokinBothRareFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinCoolRareFishATrophyBlueprint": {
+    "name": "Tromyzon Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinCoolRareFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/OrokinCoolRareFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisBothCommonFishATrophyBlueprint": {
+    "name": "Scrubber Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisBothCommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/SolarisBothCommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisCoolCommonFishATrophyBlueprint": {
+    "name": "Tink Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisCoolCommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/SolarisCoolCommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisCoolUncommonFishATrophyBlueprint": {
+    "name": "Recaster Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisCoolUncommonFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/SolarisCoolUncommonFishATrophy"
+  },
+  "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisWarmRareFishATrophyBlueprint": {
+    "name": "Longwinder Trophy Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisWarmRareFishATrophyBlueprint",
+    "resultType": "/Lotus/Types/Items/ShipDecos/Venus/SolarisWarmRareFishATrophy"
+  },
+  "/Lotus/Types/Recipes/Components/BronzeSpectreBlueprint": {
+    "name": "Vapor Specter x10 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Components/BronzeSpectreBlueprint",
+    "resultType": "/Lotus/Types/Restoratives/Consumable/BronzeSpectre"
+  },
+  "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonGemACutBlueprint": {
+    "name": "Faceted Tiametrite X10 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonGemACutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Deimos/DeimosCommonGemACutItem"
+  },
+  "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonGemBCutBlueprint": {
+    "name": "Purged Dagonic X10 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonGemBCutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Deimos/DeimosCommonGemBCutItem"
+  },
+  "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonOreAAlloyBlueprint": {
+    "name": "Adramal Alloy X20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonOreAAlloyBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Deimos/DeimosCommonOreAAlloyItem"
+  },
+  "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonOreBAlloyBlueprint": {
+    "name": "Tempered Bapholite X20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonOreBAlloyBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Deimos/DeimosCommonOreBAlloyItem"
+  },
+  "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosEidolonGemACutBlueprint": {
+    "name": "Trapezium Xenorhast X3 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosEidolonGemACutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Deimos/DeimosEidolonGemACutItem"
+  },
+  "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosEidolonGemBCutBlueprint": {
+    "name": "Cabochon Embolos X3 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosEidolonGemBCutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Deimos/DeimosEidolonGemBCutItem"
+  },
+  "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosRareGemACutBlueprint": {
+    "name": "Stellated Necrathene X10 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosRareGemACutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Deimos/DeimosRareGemACutItem"
+  },
+  "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosRareOreAAlloyBlueprint": {
+    "name": "Thaumic Distillate X20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosRareOreAAlloyBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Deimos/DeimosRareOreAAlloyItem"
+  },
+  "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosUncommonGemACutBlueprint": {
+    "name": "Purified Heciphron X10 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosUncommonGemACutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Deimos/DeimosUncommonGemACutItem"
+  },
+  "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosUncommonOreAAlloyBlueprint": {
+    "name": "Devolved Namalon X20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosUncommonOreAAlloyBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Deimos/DeimosUncommonOreAAlloyItem"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonGemACutABlueprint": {
+    "name": "Tear Azurite x10 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonGemACutABlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Eidolon/CommonGemACutAItem"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonGemBCutABlueprint": {
+    "name": "Esher Devar x10 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonGemBCutABlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Eidolon/CommonGemBCutAItem"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonOreAAlloyABlueprint": {
+    "name": "Pyrotic Alloy x20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonOreAAlloyABlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonOreBAlloyABlueprint": {
+    "name": "Coprite Alloy x20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonOreBAlloyABlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Eidolon/CommonOreBAlloyBItem"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/EidolonGemACutABlueprint": {
+    "name": "Radian Sentirum x3 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/EidolonGemACutABlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Eidolon/EidolonGemACutAItem"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/EidolonGemBCutABlueprint": {
+    "name": "Heart Nyth x3 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/EidolonGemBCutABlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Eidolon/EidolonGemBCutAItem"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/RareGemACutABlueprint": {
+    "name": "Star Crimzian x6 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/RareGemACutABlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Eidolon/RareGemACutAItem"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/RareOreAAlloyABlueprint": {
+    "name": "Auroxium Alloy x20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/RareOreAAlloyABlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Eidolon/RareOreAAlloyAItem"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/UncommonGemACutABlueprint": {
+    "name": "Marquise Veridos x10 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/UncommonGemACutABlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/UncommonOreAAlloyABlueprint": {
+    "name": "Fersteel Alloy x20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/UncommonOreAAlloyABlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Eidolon/UncommonOreAAlloyAItem"
+  },
+  "/Lotus/Types/Recipes/Helmets/AlchemistAltHelmetBlueprint": {
+    "name": "Lavos Cordatus Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/AlchemistAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Alchemist/AlchemistAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/AnimaAltHelmetBlueprint": {
+    "name": "Equinox Solstice Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/AnimaAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Anima/AnimaAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/BardAltHelmetBlueprint": {
+    "name": "Octavia Cadenza Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/BardAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Bard/BardAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/BrawlerAltHelmetBlueprint": {
+    "name": "Atlas Tartarus Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/BrawlerAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Brawler/BrawlerAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/BrawlerAltTwoHelmetBlueprint": {
+    "name": "Atlas Shikoro Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/BrawlerAltTwoHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Brawler/BrawlerAlt2Helmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/CalibanAltHelmetBlueprint": {
+    "name": "Caliban Cranion Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/CalibanAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Sentient/CalibanAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/ChromaAltBHelmetBlueprint": {
+    "name": "Chroma Amaru Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/ChromaAltBHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Dragon/ChromaAltBHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/CitrineAltHelmetBlueprint": {
+    "name": "Citrine Kalite Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/CitrineAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Geode/GeodeAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/CowgirlAltHelmetBlueprint": {
+    "name": "Mesa Longhorn Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/CowgirlAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Cowgirl/CowgirlAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/DagathAltHelmetBlueprint": {
+    "name": "Dagath Ganceann Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/DagathAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Dagath/DagathAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/DanteAltHelmetBlueprint": {
+    "name": "Dante Cantist Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/DanteAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Pagemaster/PagemasterAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/DragonAltHelmetBlueprint": {
+    "name": "Chroma Drac Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/DragonAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Dragon/DragonAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/ExcaliburMordredHelmetBlueprint": {
+    "name": "Excalibur Mordred Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/ExcaliburMordredHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Excalibur/ExcaliburHelmetMordred"
+  },
+  "/Lotus/Types/Recipes/Helmets/FairyAltHelmetBlueprint": {
+    "name": "Titania Aurai Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/FairyAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Fairy/FairyAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/FairyAltTwoHelmetBlueprint": {
+    "name": "Titania Mab Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/FairyAltTwoHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Fairy/FaerieAltHelm"
+  },
+  "/Lotus/Types/Recipes/Helmets/FollieAltHelmetBlueprint": {
+    "name": "Follie Sfumato Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/FollieAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Inkblot/InkblotAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/FrumentariusAltHelmetBlueprint": {
+    "name": "Cyte-09 Espricor Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/FrumentariusAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Frumentarius/FrumentariusAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/GarudaAltHelmetBlueprint": {
+    "name": "Garuda Bathory Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/GarudaAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Garuda/GarudaAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/GaussAltHelmetBlueprint": {
+    "name": "Gauss Mag Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/GaussAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Runner/RunnerAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/GlassAltHelmetBlueprint": {
+    "name": "Gara Virago Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/GlassAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Glass/GlassAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/GrendelAltHelmetBlueprint": {
+    "name": "Grendel Glutt Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/GrendelAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Devourer/DevourerAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/GyreAltHelmetBlueprint": {
+    "name": "Gyre Automaton Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/GyreAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Gyre/GyreAltHelmetA"
+  },
+  "/Lotus/Types/Recipes/Helmets/HarlequinAltHelmetBlueprint": {
+    "name": "Mirage Harlequin Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/HarlequinAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Harlequin/HarlequinHelmetAlt"
+  },
+  "/Lotus/Types/Recipes/Helmets/HildrynAltHelmetBlueprint": {
+    "name": "Hildryn Asuron Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/HildrynAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/IronFrame/ShieldAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/JadeAltHelmetBlueprint": {
+    "name": "Jade Aureolt Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/JadeAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Choir/ChoirAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/KhoraAltHelmetBlueprint": {
+    "name": "Khora Delphi Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/KhoraAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Khora/KhoraAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/KoumeiAltHelmetBlueprint": {
+    "name": "Koumei Orihime Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/KoumeiAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Koumei/KoumeiAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/KullervoAltHelmetBlueprint": {
+    "name": "Kullervo Usvah Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/KullervoAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/PaxDuviricus/PaxDuviricusAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/LimboAltBHelmetBlueprint": {
+    "name": "Limbo Magrite Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/LimboAltBHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Magician/MagicianAltBHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/LimboAristeasHelmetBlueprint": {
+    "name": "Limbo Aristeas Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/LimboAristeasHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Magician/MagicianAristeasHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/LokiEnigmaHelmetBlueprint": {
+    "name": "Loki Enigma Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/LokiEnigmaHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Loki/LokiEnigmaHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/MesaAltBHelmetBlueprint": {
+    "name": "Mesa Ovis Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/MesaAltBHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Cowgirl/MesaAltBHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/MirageAltBHelmetBlueprint": {
+    "name": "Mirage Trivelin Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/MirageAltBHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Harlequin/MirageAltBHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/NekrosAraknidHelmetBlueprint": {
+    "name": "Nekros Raknis Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/NekrosAraknidHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Necro/NecroAraknidHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/NekrosShroudHelmetBlueprint": {
+    "name": "Nekros Shroud Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/NekrosShroudHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Necro/NecroShroudHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/NezhaAlt2HelmetBlueprint": {
+    "name": "Nezha Jinza Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/NezhaAlt2HelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Nezha/NezhaAlt2Helmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/NezhaAltHelmetBlueprint": {
+    "name": "Nezha Circa Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/NezhaAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Nezha/NezhaAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/NidusAltHelmetBlueprint": {
+    "name": "Nidus Prion Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/NidusAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Infestation/InfestationAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/NidusAltTwoHelmetBlueprint": {
+    "name": "Nidus Myxini Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/NidusAltTwoHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Infestation/NidusAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/NovaQuantumHelmetBlueprint": {
+    "name": "Nova Quantum Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/NovaQuantumHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/AntiMatter/NovaQuantumHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/NovaSlipstreamHelmetBlueprint": {
+    "name": "Nova Slipstream Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/NovaSlipstreamHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/AntiMatter/NovaSlipstreamHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/OberonAltBHelmetBlueprint": {
+    "name": "Oberon Markhor Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/OberonAltBHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Paladin/PaladinHelmetAltB"
+  },
+  "/Lotus/Types/Recipes/Helmets/OberonAltHelmetBlueprint": {
+    "name": "Oberon Oryx Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/OberonAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Paladin/PaladinHelmetAlt"
+  },
+  "/Lotus/Types/Recipes/Helmets/OraxiaAltHelmetBlueprint": {
+    "name": "Oraxia Chelicera Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/OraxiaAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Oraxia/OraxiaAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/PacifistAltHelmetBlueprint": {
+    "name": "Baruuk Meroe Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/PacifistAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Pacifist/PacifistAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/PirateAltBHelmetBlueprint": {
+    "name": "Hydroid Ketos Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/PirateAltBHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Pirate/PirateAltBHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/PirateAltHelmetBlueprint": {
+    "name": "Hydroid Triton Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/PirateAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Pirate/PirateAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/PriestAlt2HelmetBlueprint": {
+    "name": "Harrow Crucis Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/PriestAlt2HelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Priest/PriestAlt2Helmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/PriestAltHelmetBlueprint": {
+    "name": "Harrow Suffragan Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/PriestAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Priest/PriestHelmetAlt"
+  },
+  "/Lotus/Types/Recipes/Helmets/ProteaAlt2HelmetBlueprint": {
+    "name": "Protea Mavv Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/ProteaAlt2HelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Odalisk/OdaliskAlt2Helmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/ProteaAltHelmetBlueprint": {
+    "name": "Protea Telema Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/ProteaAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Odalisk/OdaliskAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/QorvexAltHelmetBlueprint": {
+    "name": "Qorvex Raxpart Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/QorvexAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/ConcreteFrame/ConcreteFrameAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/RangerAltBHelmetBlueprint": {
+    "name": "Ivara Zirastra Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/RangerAltBHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Ranger/RangerAlt02Helmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/RangerAltHelmetBlueprint": {
+    "name": "Ivara Loxley Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/RangerAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Ranger/RangerAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/RevenantAltHelmetBlueprint": {
+    "name": "Revenant Vania Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/RevenantAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Revenant/RevenantHelmetAlt"
+  },
+  "/Lotus/Types/Recipes/Helmets/SandmanAltBHelmetBlueprint": {
+    "name": "Inaros Canopic Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/SandmanAltBHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Sandman/SandmanAlt02Helmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/SandmanAltHelmetBlueprint": {
+    "name": "Inaros Anubis Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/SandmanAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Sandman/SandmanAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/SevagothAltHelmetBlueprint": {
+    "name": "Sevagoth Lucifuge Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/SevagothAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Wraith/WraithAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/StyanaxAltCHelmetBlueprint": {
+    "name": "Styanax Agogean Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/StyanaxAltCHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Hoplite/HopliteAltCHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/StyanaxAltDHelmetBlueprint": {
+    "name": "Styanax Gerousic Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/StyanaxAltDHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Hoplite/HopliteAltDHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/StyanaxAltHelmetBlueprint": {
+    "name": "Styanax Synmora Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/StyanaxAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Hoplite/HopliteAltBHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/TempleAltHelmetBlueprint": {
+    "name": "Temple Rockett Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/TempleAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Temple/TempleAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/UrielAltHelmetBlueprint": {
+    "name": "Uriel Asmodion Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/UrielAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/DemonFrame/DemonFrameAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/V2AnimaAltHelmetBlueprint": {
+    "name": "Equinox Clisthert Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/V2AnimaAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Anima/AnimaAltHelmetTwo"
+  },
+  "/Lotus/Types/Recipes/Helmets/ValkyrAltBHelmetBlueprint": {
+    "name": "Valkyr Kara Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/ValkyrAltBHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Berserker/ValkyrAltBHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/ValkyrBastetHelmetBlueprint": {
+    "name": "Valkyr Bastet Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/ValkyrBastetHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Berserker/BerserkerBastetHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/VaubanHelmetSoldierBlueprint": {
+    "name": "Vauban Armistice Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/VaubanHelmetSoldierBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Trapper/TrapperHelmetSoldier"
+  },
+  "/Lotus/Types/Recipes/Helmets/VorunaAltHelmetBlueprint": {
+    "name": "Voruna Anukas Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/VorunaAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Werewolf/WerewolfAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/WispAltHelmetBlueprint": {
+    "name": "Wisp Gaoth Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/WispAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Wisp/WispAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/WukongAltHelmetBlueprint": {
+    "name": "Wukong Dasheng Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/WukongAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/MonkeyKing/MonkeyKingAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/XakuAltHelmetBlueprint": {
+    "name": "Xaku Kintsu Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/XakuAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/BrokenFrame/BrokenFrameAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/YareliAltHelmetBlueprint": {
+    "name": "Yareli Physalia Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/YareliAltHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Yareli/YareliAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/ZephyrCierzoHelmetBlueprint": {
+    "name": "Zephyr Cierzo Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/ZephyrCierzoHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Tengu/TenguAltHelmet"
+  },
+  "/Lotus/Types/Recipes/Helmets/ZephyrTenguHelmetBlueprint": {
+    "name": "Zephyr Tengu Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/ZephyrTenguHelmetBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Tengu/TenguAltBHelmet"
+  },
+  "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint": {
+    "name": "Nightwave Avionics Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
+    "resultType": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsComponent"
+  },
+  "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint": {
+    "name": "Nightwave Landing Craft Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+    "resultType": "/Lotus/Types/Items/Ships/NoraShip"
+  },
+  "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint": {
+    "name": "Nightwave Engines Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
+    "resultType": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesComponent"
+  },
+  "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint": {
+    "name": "Nightwave Fuselage Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
+    "resultType": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageComponent"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Hood/RealOperatorWolfHoodBlueprint": {
+    "name": "Wolf Hood blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Hood/RealOperatorWolfHoodBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Hoods/WolfHood"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourApparatistHipBlueprint": {
+    "name": "Haztech Apparel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourApparatistHipBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Skirts/SkirtJ"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourGreaseHipBlueprint": {
+    "name": "Smelter Apparel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourGreaseHipBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Skirts/SkirtK"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkArmsBlueprint": {
+    "name": "Ceno Pauldrons Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkArmsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Monk/MonkArmourArms"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkBodyBlueprint": {
+    "name": "Ceno Cuirass Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkBodyBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Monk/MonkArmourBody"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkHeadBlueprint": {
+    "name": "Ceno Helmet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkHeadBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Monk/MonkArmourHead"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkHipBlueprint": {
+    "name": "Ceno Apparel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkHipBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Skirts/SkirtE"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkLegsBlueprint": {
+    "name": "Ceno Greaves Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkLegsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Monk/MonkArmourLegs"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerArmsBlueprint": {
+    "name": "Vahd Pauldrons Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerArmsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Seer/SeerArmourArms"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerBodyBlueprint": {
+    "name": "Vahd Cuirass Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerBodyBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Seer/SeerArmourBody"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerHeadBlueprint": {
+    "name": "Vahd Mask Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerHeadBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Seer/SeerArmourHead"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerHipBlueprint": {
+    "name": "Vahd Apparel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerHipBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Skirts/SkirtF"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerLegsBlueprint": {
+    "name": "Vahd Greaves Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerLegsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Seer/SeerArmourLegs"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistArmsBlueprint": {
+    "name": "Haztech Pauldrons Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistArmsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Apparatist/ApparatistArmourArms"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistBodyBlueprint": {
+    "name": "Haztech Cuirass Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistBodyBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Apparatist/ApparatistArmourBody"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistHeadBlueprint": {
+    "name": "Haztech Mask Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistHeadBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Apparatist/ApparatistArmourHead"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistLegsBlueprint": {
+    "name": "Haztech Greaves Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistLegsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Apparatist/ApparatistArmourLegs"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchArmsBlueprint": {
+    "name": "Smelter Pauldrons Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchArmsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/GreaseWitch/GreaseArmourArms"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchBodyBlueprint": {
+    "name": "Smelter Cuirass Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchBodyBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/GreaseWitch/GreaseArmourBody"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchHeadBlueprint": {
+    "name": "Smelter Mask Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchHeadBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/GreaseWitch/GreaseArmourHead"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchLegsBlueprint": {
+    "name": "Smelter Greaves Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchLegsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/GreaseWitch/GreaseArmourLegs"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterArmsBlueprint": {
+    "name": "Outrider Pauldrons Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterArmsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Smelter/SmelterArmourArms"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterBodyBlueprint": {
+    "name": "Outrider Cuirass Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterBodyBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Smelter/SmelterArmourBody"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterHeadBlueprint": {
+    "name": "Outrider Mask Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterHeadBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Smelter/SmelterArmourHead"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterLegsBlueprint": {
+    "name": "Outrider Greaves Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterLegsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Smelter/SmelterArmourLegs"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNArmsBlueprint": {
+    "name": "Vent Pobber Ventikid Pauldrons Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNArmsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Sleeves/SleevesN"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNBodyBlueprint": {
+    "name": "Vent Pobber Ventikid Cuirass Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNBodyBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/BodySuits/BodySuitN"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNHeadBlueprint": {
+    "name": "Vent Pobber Ventikid Mask Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNHeadBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Hoods/HoodN"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNHipBlueprint": {
+    "name": "Vent Pobber Ventikid Apparel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNHipBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Skirts/SkirtN"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNLegsBlueprint": {
+    "name": "Vent Pobber Ventikid Greaves Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNLegsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Leggings/LeggingsN"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOArmsBlueprint": {
+    "name": "Kubrodon Ventikid Pauldrons Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOArmsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Sleeves/SleevesO"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOBodyBlueprint": {
+    "name": "Kubrodon Ventikid Cuirass Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOBodyBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/BodySuits/BodySuitO"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOHeadBlueprint": {
+    "name": "Kubrodon Ventikid Mask Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOHeadBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Hoods/HoodO"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOHipBlueprint": {
+    "name": "Kubrodon Ventikid Apparel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOHipBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Skirts/SkirtO"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOLegsBlueprint": {
+    "name": "Kubrodon Ventikid Greaves Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOLegsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Leggings/LeggingsO"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerArmsBlueprint": {
+    "name": "Vent Rat Pauldrons Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerArmsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Technomancer/TechnomancerArmourArms"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerBodyBlueprint": {
+    "name": "Vent Rat Cuirass Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerBodyBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Technomancer/TechnomancerArmourBody"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerHeadBlueprint": {
+    "name": "Vent Rat Mask Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerHeadBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Technomancer/TechnomancerArmourHead"
+  },
+  "/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerLegsBlueprint": {
+    "name": "Vent Rat Greaves Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerLegsBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Operator/Armour/Technomancer/TechnomancerArmourLegs"
+  },
+  "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonGemACutBlueprint": {
+    "name": "Smooth Phasmin X10 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonGemACutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Solaris/SolarisCommonGemACutItem"
+  },
+  "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonGemBCutBlueprint": {
+    "name": "Heart Noctrul X10 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonGemBCutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Solaris/SolarisCommonGemBCutItem"
+  },
+  "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonOreAAlloyBlueprint": {
+    "name": "Travocyte Alloy X20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonOreAAlloyBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Solaris/SolarisCommonOreAAlloyItem"
+  },
+  "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonOreBAlloyBlueprint": {
+    "name": "Axidrol Alloy X20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonOreBAlloyBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Solaris/SolarisCommonOreBAlloyItem"
+  },
+  "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisEidolonGemACutBlueprint": {
+    "name": "Radiant Zodian X3 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisEidolonGemACutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Solaris/SolarisEidolonGemACutItem"
+  },
+  "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisEidolonGemBCutBlueprint": {
+    "name": "Marquise Thyst X3 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisEidolonGemBCutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Solaris/SolarisEidolonGemBCutItem"
+  },
+  "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisRareGemACutBlueprint": {
+    "name": "Star Amarast X6 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisRareGemACutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Solaris/SolarisRareGemACutItem"
+  },
+  "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisRareOreAAlloyBlueprint": {
+    "name": "Hespazym Alloy X20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisRareOreAAlloyBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Solaris/SolarisRareOreAAlloyItem"
+  },
+  "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisUncommonGemACutBlueprint": {
+    "name": "Goblite Tears X10 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisUncommonGemACutBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Solaris/SolarisUncommonGemACutItem"
+  },
+  "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisUncommonOreAAlloyBlueprint": {
+    "name": "Venerdo Alloy X20 Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisUncommonOreAAlloyBlueprint",
+    "resultType": "/Lotus/Types/Items/Gems/Solaris/SolarisUncommonOreAAlloyItem"
+  },
+  "/Lotus/Types/Recipes/Weapons/DaxDuviriHammerBlueprint": {
+    "name": "Sampotes Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/DaxDuviriHammerBlueprint",
+    "resultType": "/Lotus/Weapons/Tenno/Melee/Hammer/DaxDuviriHammer/DaxDuviriHammerWeapon"
+  },
+  "/Lotus/Types/Recipes/Weapons/DaxDuviriKatanaBlueprint": {
+    "name": "Syam Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/DaxDuviriKatanaBlueprint",
+    "resultType": "/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriKatana/DaxDuviriKatanaWeapon"
+  },
+  "/Lotus/Types/Recipes/Weapons/DaxDuviriPolearmBlueprint": {
+    "name": "Edun Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/DaxDuviriPolearmBlueprint",
+    "resultType": "/Lotus/Weapons/Tenno/Melee/Polearms/DaxDuviriPolearm/DaxDuviriPolearmWeapon"
+  },
+  "/Lotus/Types/Recipes/Weapons/DaxDuviriTwoHandedKatanaBlueprint": {
+    "name": "Azothane Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/DaxDuviriTwoHandedKatanaBlueprint",
+    "resultType": "/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriTwoHandedKatana/DaxDuviriTwoHandedKatanaWeapon"
+  },
+  "/Lotus/Types/Recipes/Weapons/DuviriDualSwordsBlueprint": {
+    "name": "Sun & Moon Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/DuviriDualSwordsBlueprint",
+    "resultType": "/Lotus/Types/Friendly/PlayerControllable/Weapons/DuviriDualSwordsWeapon"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/ArcaPlasmorSolsticeSkinBlueprint": {
+    "name": "Arca Plasmor Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/ArcaPlasmorSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumArcaPlasmorSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/AtomosSolsticeSkinBlueprint": {
+    "name": "Atomos Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/AtomosSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumAtomosSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/BurstonSolsticeSkinBlueprint": {
+    "name": "Burston Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/BurstonSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Weapons/LongGuns/SolsticeBurston"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/CephGaundaoSkinBlueprint": {
+    "name": "Guandao Synoid Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/CephGaundaoSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/CephWepSkins/CephGaundaoSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/CephPyranaSkinBlueprint": {
+    "name": "Pyrana Synoid Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/CephPyranaSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/CephWepSkins/CephPyranaSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/CephRubicoSkinBlueprint": {
+    "name": "Rubico Synoid Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/CephRubicoSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/CephWepSkins/CephRubicoSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/CorinthSolsticeSkinBlueprint": {
+    "name": "Corinth Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/CorinthSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/WinterSolstice/SolsticeCorinthSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/CycronSolsticeSkinBlueprint": {
+    "name": "Cycron Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/CycronSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumCycronSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/DaggerAxeBlueprint": {
+    "name": "Scindo Dagger-Axe Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/DaggerAxeBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Axe/DaggerAxe"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/DesertAtteraxSkinBlueprint": {
+    "name": "Atterax Desert-Camo Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/DesertAtteraxSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Camo/DesertAtteraxSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/DesertGrinlokSkinBlueprint": {
+    "name": "Grinlok Desert-Camo Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/DesertGrinlokSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Camo/DesertGrinlokSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/DesertHekSkinBlueprint": {
+    "name": "Hek Desert-Camo Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/DesertHekSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Camo/DesertHekSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/DesertKarakSkinBlueprint": {
+    "name": "Karak Desert-Camo Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/DesertKarakSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Camo/DesertKarakSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/DesertMarelokSkinBlueprint": {
+    "name": "Marelok Desert-Camo Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/DesertMarelokSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Camo/DesertMarelokSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/DesertTonkorSkinBlueprint": {
+    "name": "Tonkor Desert-Camo Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/DesertTonkorSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Camo/DesertTonkorSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/DualDaggerAxeBlueprint": {
+    "name": "Dual Zoren Dagger-Axe Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/DualDaggerAxeBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/DualAxe/DaggerAxe"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/DualKeresSolsticeSkinBlueprint": {
+    "name": "Dual Keres Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/DualKeresSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumDualKeresSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/FulminSolsticeSkinBlueprint": {
+    "name": "Fulmin Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/FulminSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumFulminSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/GalatineSolsticeSkinBlueprint": {
+    "name": "Galatine Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/GalatineSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/WinterSolstice/SolsticeGalatineSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/GramSolsticeSkinBlueprint": {
+    "name": "Gram Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/GramSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumGramSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/GrnAxeBlueprint": {
+    "name": "Scindo Manticore Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/GrnAxeBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/HeavyAxe/GrnAxe"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/GrnHammerBlueprint": {
+    "name": "Fragor Brokk Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/GrnHammerBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Hammer/GrnHammer"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/GuandaoSolsticeSkinBlueprint": {
+    "name": "Guandao Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/GuandaoSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/WinterSolstice/SolsticeGaundaoSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/IgnisSolsticeSkinBlueprint": {
+    "name": "Ignis Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/IgnisSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/WinterSolstice/SolsticeIgnisSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/LenzSolsticeSkinBlueprint": {
+    "name": "Lenz Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/LenzSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/WinterSolstice/SolsticeLenzSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/ScindoSolsticeSkinBlueprint": {
+    "name": "Scindo Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/ScindoSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Axe/SolsticeScindo"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/ShockExergisSkinBlueprint": {
+    "name": "Exergis Shock-Camo Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/ShockExergisSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Dazzle/ShockExergisSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/ShockFalcorSkinBlueprint": {
+    "name": "Falcor Shock-Camo Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/ShockFalcorSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Dazzle/ShockFalcorSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/ShockPlinxSkinBlueprint": {
+    "name": "Plinx Shock-Camo Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/ShockPlinxSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/Dazzle/ShockPlinxSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/Skins/TatsuSolsticeSkinBlueprint": {
+    "name": "Tatsu Solstice Skin Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/Skins/TatsuSolsticeSkinBlueprint",
+    "resultType": "/Lotus/Upgrades/Skins/WinterSolstice/SolsticeTatsuSkin"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolBarrelBlueprint": {
+    "name": "Riot-848 Barrel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolBarrelBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolBarrel"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolReceiverBlueprint": {
+    "name": "Riot-848 Receiver Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolReceiverBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolReceiver"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolStockBlueprint": {
+    "name": "Riot-848 Stock Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolStockBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolStock"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint": {
+    "name": "Ruvox Blade Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBlade"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint": {
+    "name": "Ruvox Glove Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGlove"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawBladeBlueprint": {
+    "name": "Ghoulsaw Blade Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawBladeBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawBlade"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint": {
+    "name": "Ghoulsaw Chassis Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassis"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawEngineBlueprint": {
+    "name": "Ghoulsaw Engine Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawEngineBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawEngine"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawHandleBlueprint": {
+    "name": "Ghoulsaw Grip Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawHandleBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawHandle"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponBladeBlueprint": {
+    "name": "Keratinos Blade Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponBladeBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponBlade"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponGloveBlueprint": {
+    "name": "Keratinos Gauntlet Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponGloveBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponGlove"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponBarrelBlueprint": {
+    "name": "Zymos Barrel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponBarrelBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponBarrel"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponReceiverBlueprint": {
+    "name": "Zymos Receiver Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponReceiverBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponReceiver"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolBarrelBlueprint": {
+    "name": "Vesper 77 Barrel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolBarrelBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolBarrel"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolReceiverBlueprint": {
+    "name": "Vesper 77 Receiver Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolReceiverBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolReceiver"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolStockBlueprint": {
+    "name": "Vesper 77 Handle Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolStockBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolStock"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunBarrelBlueprint": {
+    "name": "Arbucep Barrel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunBarrelBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunBarrelItem"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunReceiverBlueprint": {
+    "name": "Arbucep Receiver Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunReceiverBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunReceiverItem"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunStockBlueprint": {
+    "name": "Arbucep Stock Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunStockBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunStockItem"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolBarrelBlueprint": {
+    "name": "Sepulcrum Barrel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolBarrelBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolBarrel"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolReceiverBlueprint": {
+    "name": "Sepulcrum Receiver Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolReceiverBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolReceiver"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleBarrelBlueprint": {
+    "name": "Trumna Barrel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleBarrelBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleBarrel"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleReceiverBlueprint": {
+    "name": "Trumna Receiver Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleReceiverBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleReceiver"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleStockBlueprint": {
+    "name": "Trumna Stock Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleStockBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleStock"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleBarrelBlueprint": {
+    "name": "Reconifex Barrel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleBarrelBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleBarrel"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleReceiverBlueprint": {
+    "name": "Reconifex Receiver Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleReceiverBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleReceiver"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleStockBlueprint": {
+    "name": "Reconifex Stock Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleStockBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleStock"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolBarrelBlueprint": {
+    "name": "Kompressa Barrel Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolBarrelBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolBarrel"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolReceiverBlueprint": {
+    "name": "Kompressa Receiver Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolReceiverBlueprint",
+    "resultType": "/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolReceiver"
+  },
+  "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint": {
+    "name": "Mote Amp Blueprint",
+    "category": "Blueprints",
+    "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint",
+    "resultType": "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon"
+  }
+}

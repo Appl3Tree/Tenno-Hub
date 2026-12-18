@@ -1,0 +1,2325 @@
+{
+  "boundaries": {
+    "syndicate_arbiters_of_hexis": {
+      "bin": "STANDING_LIMIT_BIN_NORMAL",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        },
+        {
+          "level": -1,
+          "minStanding": -27000,
+          "maxStanding": -5000
+        },
+        {
+          "level": -2,
+          "minStanding": -71000,
+          "maxStanding": -27000
+        }
+      ]
+    },
+    "syndicate_cephalon_suda": {
+      "bin": "STANDING_LIMIT_BIN_NORMAL",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        },
+        {
+          "level": -1,
+          "minStanding": -27000,
+          "maxStanding": -5000
+        },
+        {
+          "level": -2,
+          "minStanding": -71000,
+          "maxStanding": -27000
+        }
+      ]
+    },
+    "syndicate_conclave": {
+      "bin": "STANDING_LIMIT_BIN_PVP",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        }
+      ]
+    },
+    "syndicate_entrati": {
+      "bin": "STANDING_LIMIT_BIN_ENTRATI",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        }
+      ]
+    },
+    "syndicate_necraloid": {
+      "bin": "STANDING_LIMIT_BIN_NECRALOID",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        }
+      ]
+    },
+    "syndicate_cavia": {
+      "bin": "STANDING_LIMIT_BIN_CAVIA",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        }
+      ]
+    },
+    "syndicate_hex_1999": {
+      "bin": "STANDING_LIMIT_BIN_HEX",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        }
+      ]
+    },
+    "syndicate_kahls_garrison": {
+      "bin": "STANDING_LIMIT_BIN_KAHL",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 4,
+          "maxStanding": 5
+        },
+        {
+          "level": 4,
+          "minStanding": 3,
+          "maxStanding": 4
+        },
+        {
+          "level": 3,
+          "minStanding": 2,
+          "maxStanding": 3
+        },
+        {
+          "level": 2,
+          "minStanding": 1,
+          "maxStanding": 2
+        },
+        {
+          "level": 1,
+          "minStanding": 0,
+          "maxStanding": 1
+        }
+      ]
+    },
+    "syndicate_new_loka": {
+      "bin": "STANDING_LIMIT_BIN_NORMAL",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        },
+        {
+          "level": -1,
+          "minStanding": -27000,
+          "maxStanding": -5000
+        },
+        {
+          "level": -2,
+          "minStanding": -71000,
+          "maxStanding": -27000
+        }
+      ]
+    },
+    "syndicate_nightcap": {
+      "bin": "STANDING_LIMIT_BIN_KAHL",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 4,
+          "maxStanding": 5
+        },
+        {
+          "level": 4,
+          "minStanding": 3,
+          "maxStanding": 4
+        },
+        {
+          "level": 3,
+          "minStanding": 2,
+          "maxStanding": 3
+        },
+        {
+          "level": 2,
+          "minStanding": 1,
+          "maxStanding": 2
+        },
+        {
+          "level": 1,
+          "minStanding": 0,
+          "maxStanding": 1
+        }
+      ]
+    },
+    "syndicate_ostron": {
+      "bin": "STANDING_LIMIT_BIN_CETUS",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        }
+      ]
+    },
+    "syndicate_quills": {
+      "bin": "STANDING_LIMIT_BIN_QUILLS",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        }
+      ]
+    },
+    "syndicate_perrin_sequence": {
+      "bin": "STANDING_LIMIT_BIN_NORMAL",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        },
+        {
+          "level": -1,
+          "minStanding": -27000,
+          "maxStanding": -5000
+        },
+        {
+          "level": -2,
+          "minStanding": -71000,
+          "maxStanding": -27000
+        }
+      ]
+    },
+    "syndicate_red_veil": {
+      "bin": "STANDING_LIMIT_BIN_NORMAL",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        },
+        {
+          "level": -1,
+          "minStanding": -27000,
+          "maxStanding": -5000
+        },
+        {
+          "level": -2,
+          "minStanding": -71000,
+          "maxStanding": -27000
+        }
+      ]
+    },
+    "syndicate_solaris_united": {
+      "bin": "STANDING_LIMIT_BIN_SOLARIS",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        }
+      ]
+    },
+    "syndicate_ventkids": {
+      "bin": "STANDING_LIMIT_BIN_VENTKIDS",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        }
+      ]
+    },
+    "syndicate_vox_solaris": {
+      "bin": "STANDING_LIMIT_BIN_VOX",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        }
+      ]
+    },
+    "syndicate_steel_meridian": {
+      "bin": "STANDING_LIMIT_BIN_NORMAL",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        },
+        {
+          "level": -1,
+          "minStanding": -27000,
+          "maxStanding": -5000
+        },
+        {
+          "level": -2,
+          "minStanding": -71000,
+          "maxStanding": -27000
+        }
+      ]
+    },
+    "syndicate_holdfasts": {
+      "bin": "STANDING_LIMIT_BIN_ZARIMAN",
+      "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+      "titles": [
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        }
+      ]
+    },
+    "syndicate_fornax_alliance": {
+      "source": "https://wiki.warframe.com/w/Fornax_Alliance",
+      "titles": [
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        }
+      ]
+    },
+    "syndicate_cleaving_glaive": {
+      "source": "https://wiki.warframe.com/w/Cleaving_Glaive",
+      "titles": [
+        {
+          "level": 1,
+          "minStanding": 5000,
+          "maxStanding": 27000
+        },
+        {
+          "level": 2,
+          "minStanding": 27000,
+          "maxStanding": 71000
+        },
+        {
+          "level": 3,
+          "minStanding": 71000,
+          "maxStanding": 141000
+        },
+        {
+          "level": 4,
+          "minStanding": 141000,
+          "maxStanding": 240000
+        },
+        {
+          "level": 5,
+          "minStanding": 240000,
+          "maxStanding": 372000
+        }
+      ]
+    }
+  },
+  "gates": {
+    "syndicate_arbiters_of_hexis::main::Abyssal Beacon": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Keys/SyndicateCacheHuntBaseKeyItem",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Medallion Sculpture": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/ArbitersHexisSyndicateOrnament",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Telos Akbolto": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/ArbitersOfHexis/Pistols/AHAkbolto",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Telos Boltor": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/ArbitersOfHexis/LongGuns/AHBoltor",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Telos Boltace": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/ArbitersOfHexis/Melee/AHBoltace",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Telos Syandana": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Scarves/SyndicateAHScarf",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Arbiter's Tribunal Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateArbiters",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Lua Nursery Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateArbitersNursery",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Lua Containment Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateArbitersContainment",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Arbiters of Hexis Stencil": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Game/QuartersWallpapers/SyndicateAHWallpaper",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Exilus Weapon Adapter Blueprint": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Arbiters Combat Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/AHCombatEmote",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Arbiters Engineering Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/AHEngineeringEmote",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Arbiters Gunnery Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/AHGunneryEmote",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Arbiters Piloting Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/AHPilotingEmote",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_arbiters_of_hexis::main::Arbiters Endurance Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/AHSurvivabilityEmote",
+      "tag": "ArbitersSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Abyssal Beacon": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Keys/SyndicateCacheHuntBaseKeyItem",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Datum Sculpture": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/CephalonSudaSyndicateOrnament",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Synoid Gammacor": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/CephalonSuda/Pistols/CSSynoidGammacor",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Synoid Simulor": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/CephalonSuda/LongGuns/CSSimulor",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Synoid Heliocor": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/CephalonSuda/Melee/CSHeliocor",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Synoid Syandana": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Scarves/SyndicateCSScarf",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Suda's Datascape Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateCephalon",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Hunhow's Datascape Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileBardBossArena",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Corpus Ice Planet Wreckage Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateCephalonWreckage",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Chamber Of The Lotus Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateCephalonLotusThrone",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Cephalon Suda Stencil": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Game/QuartersWallpapers/SyndicateCSWallpaper",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Exilus Weapon Adapter Blueprint": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Cephalon Suda Combat Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/CSCombatEmote",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Cephalon Suda Engineering Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/CSEngineeringEmote",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Cephalon Suda Gunnery Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/CSGunneryEmote",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Cephalon Suda Piloting Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/CSPilotingEmote",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Cephalon Suda Endurance Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/CSSurvivabilityEmote",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_cephalon_suda::main::Orokin Derelict Simulacrum": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/DangerRoom/DangerRoomTileOrokinDerelictArtifactRoom",
+      "tag": "CephalonSudaSyndicate"
+    },
+    "syndicate_conclave::main::Riv Min-Guard Arm": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Armor/LunaroSetA/LunaroSetAA",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Riv Min-Guard Chest": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Armor/LunaroSetA/LunaroSetAC",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Riv Min-Guard Leg": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Armor/LunaroSetA/LunaroSetAL",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Riv Comp-Guard Arm": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Armor/LunaroSetB/LunaroSetBA",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Riv Comp-Guard Chest": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Armor/LunaroSetB/LunaroSetBC",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Riv Comp-Guard Leg": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Armor/LunaroSetB/LunaroSetBL",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Recuperate": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Pistol/RestoreHealthOnKillMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Calculated Victory": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Pistol/RestoreShieldsOnKillMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Recover": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Rifle/RestoreHealthOnKillMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Vanquished Prey": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Rifle/RestoreShieldsOnKillMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Momentary Pause": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Shotgun/RestoreHealthOnKillMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Prize Kill": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Shotgun/RestoreShieldsOnKillMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Stand Ground": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Melee/AbilityDamageBlockMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Quick Charge": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Warframe/ReduceShieldRechargeDelayWarframe",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Overcharged": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Warframe/EnergyToOvershieldsOnSpawnMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Spring-Loaded Broadhead": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Rifle/DaikyuMoreDamageOverDistanceMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Voltaic Lance": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Warframe/ElectricityParkourPvPMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Searing Leap": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Warframe/FireParkourPvPMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Rime Vault": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Warframe/FreezeParkourPvPMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Venomous Rise": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Mods/PvPMods/Warframe/PoisonParkourPvPMod",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Riv Elite-Guard Arm": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Armor/LunaroSetC/LunaroSetCA",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Riv Elite-Guard Chest": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Armor/LunaroSetC/LunaroSetCC",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Riv Elite-Guard Leg": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Armor/LunaroSetC/LunaroSetCL",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Celestia Syandana": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Scarves/ConclaveCape",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Braton Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/LongGuns/PvPBraton",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Gorgon Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/LongGuns/PvPGorgon",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Latron Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/LongGuns/PvPLatron",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Ack & Brunt Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Melee/PvPAckBrunt",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Dragon Nikana Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Melee/PvPDragonNikana",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Nikana Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Melee/PvPNikana",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Skana Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Melee/PvPSkana",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Dual Skana Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Melee/PvPDualSkana",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Angstrum Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPAngstrum",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Vasto Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPVasto",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Akvasto Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPAkvasto",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Viper Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPViper",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Twin Vipers Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPTwinVipers",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Sybaris Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/LongGuns/PvPSybaris",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Strun Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/LongGuns/PvPStrun",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Daikyu Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Bows/PvPDaikyu",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Furax Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Melee/PvPFurax",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Kronen Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Melee/PvPKronen",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Lato Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPLato",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Aklato Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPAklato",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Lex Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPLex",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Aklex Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPAkLex",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Grinlok Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/LongGuns/PvPGrinlok",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Tonkor Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/LongGuns/PvPTonkor",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Jat Kittag Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Melee/PvPJatKittag",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Marelok Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPMarelok",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Opticor Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/LongGuns/PvPOpticor",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Soma Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/LongGuns/PvPSoma",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Karak Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/LongGuns/PvPKarak",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Kraken Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPKraken",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Akstiletto Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Pistols/PvPAkstiletto",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Glaive Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Melee/PvPGlaive",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Tipedo Conclave Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/PvP/Melee/PvPTipedo",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Exilus Warframe Adapter Blueprint": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Components/UtilityUnlockerBlueprint",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Mag": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Powersuits/Mag/Mag",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Volt": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Powersuits/Volt/Volt",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Excalibur": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Powersuits/Excalibur/Excalibur",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Teshin's Refuge Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTilePvPConclave",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_conclave::main::Lunaro Arena Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTilePvPTennoBallMoon",
+      "tag": "ConclaveSyndicate"
+    },
+    "syndicate_entrati::father::Keratinos Blade Blueprint": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponBladeBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Keratinos Gauntlet Blueprint": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponGloveBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Zymos Barrel Blueprint": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/InfUziWeaponBarrelBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Zymos Receiver Blueprint": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/InfUziWeaponReceiverBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Sepulcrum Barrel Blueprint": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/ThanotechPistolBarrelBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Sepulcrum Receiver Blueprint": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/ThanotechPistolReceiverBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Lavos Blueprint": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/LavosBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Trumna Barrel Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/ThanotechRifleBarrelBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Trumna Receiver Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/ThanotechRifleReceiverBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Trumna Stock Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/ThanotechRifleStockBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Cedo Blueprint": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/TnAlchemistShotgunBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Cedo Barrel": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/TnAlchemistShotgunBarrel",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Cedo Receiver": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/TnAlchemistShotgunReceiver",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::father::Cedo Stock": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/TnAlchemistShotgunStock",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::daughter::Processed Fass Residue": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/Infested/InfestedFishBaitB",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::daughter::Processed Vome Residue": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/Infested/OrokinFishBaitB",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::son::Cryptilex Pheromone Gland": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/Deimos/InfestedMaggotRarityBoost",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::son::Vulpaphyla Pheromone Gland": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/Deimos/InfestedCritterRarityBoost",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::son::Predasite Pheromone Gland": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/Deimos/InfestedPredatorRarityBoost",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::son::Avichaea Pheromone Gland": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/Deimos/InfestedMergooRarityBoost",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::son::Undazoa Pheromone Gland": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/Deimos/InfestedZongroRarityBoost",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_entrati::son::Helminth Segment Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipFeatureItems/InfestedFoundryBlueprint",
+      "tag": "EntratiSyndicate"
+    },
+    "syndicate_necraloid::main::Voidrig Engine Blueprint": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/DeimosRecipes/Mechs/NecromechPartEngineBlueprint",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Voidrig Capsule Blueprint": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/DeimosRecipes/Mechs/NecromechPartSystemsBlueprint",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Voidrig Weapon Pod Blueprint": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/DeimosRecipes/Mechs/NecromechPartWeaponPodBlueprint",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Cortege Barrel Blueprint": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/DeimosRecipes/Mechs/ThanotechArchGunBarrelBlueprint",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Cortege Receiver Blueprint": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/DeimosRecipes/Mechs/ThanotechArchGunReceiverBlueprint",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Cortege Stock Blueprint": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/DeimosRecipes/Mechs/ThanotechArchGunStockBlueprint",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Bonewidow In Action Glyph": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/StoreItems/AvatarImages/AvatarImageBonewidowAction",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Voidrig In Action Glyph": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/StoreItems/AvatarImages/AvatarImageVoidrigAction",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Bonewidow Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/DeimosRecipes/Mechs/ThanotechBlueprint",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Deimos Chamber Scene": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileDeimosTomb",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Loid Sentinel Skin": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Sentinels/Skins/ThanotechSentinelSkin",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Loid Sentinel Mask": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Sentinels/Masks/ThanoTechMask",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Loid Sentinel Tail": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Sentinels/Tails/ThanoTechTail",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Loid Sentinel Wing": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Sentinels/Wings/ThanoTechWings",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_necraloid::main::Ayatan Kitha Sculpture": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Items/FusionTreasures/OroFusexEntrati",
+      "tag": "NecraloidSyndicate"
+    },
+    "syndicate_cavia::bird3::Helminth Coalescent Segment Blueprint": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardUpgradeFeatureBlueprint",
+      "tag": "EntratiLabSyndicate"
+    },
+    "syndicate_cavia::bird3::Grimoire Blueprint": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/GrimoireBlueprint",
+      "tag": "EntratiLabSyndicate"
+    },
+    "syndicate_cavia::bird3::Qorvex Blueprint": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/ConcreteFrameBlueprint",
+      "tag": "EntratiLabSyndicate"
+    },
+    "syndicate_cavia::bird3::Ekhein Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/EntSphereHammerBlueprint",
+      "tag": "EntratiLabSyndicate"
+    },
+    "syndicate_cavia::bird3::Albrecht's Archive Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Entrati/PhotoboothTileArchives",
+      "tag": "EntratiLabSyndicate"
+    },
+    "syndicate_cavia::bird3::Sanctum Anatomica Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Entrati/PhotoboothTileHubLabMITW",
+      "tag": "EntratiLabSyndicate"
+    },
+    "syndicate_cavia::bird3::Fragmented Gorge Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Entrati/PhotoboothTileOctopedeArena",
+      "tag": "EntratiLabSyndicate"
+    },
+    "syndicate_hex_1999::aoi::Crash Course": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/SongItems/CrashCourseSongItem",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::aoi::Alive Again": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/SongItems/AliveAgainSongItem",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::aoi::Below Zero": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/SongItems/BelowZeroSongItem",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::aoi::From The Stars": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/SongItems/FromTheStarsSongItem",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::aoi::The Great Kim": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/SongItems/OnlyneTheGreatKIMSongItem",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::Cyte-09 Blueprint": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/Cyte09Blueprint",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::AX-52 Blueprint": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/TC2024AK47Blueprint",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::Vesper 77 Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/LasSilencedPistolBlueprint",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::Vesper 77 Barrel Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolBarrelBlueprint",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::Vesper 77 Receiver Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolReceiverBlueprint",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::Vesper 77 Handle Blueprint": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolStockBlueprint",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::Reconifex Blueprint": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/TnBeltFedRifleBlueprint",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::Reconifex Barrel Blueprint": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleBarrelBlueprint",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::Reconifex Receiver Blueprint": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleReceiverBlueprint",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::Reconifex Stock Blueprint": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleStockBlueprint",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::Caliber Chicks 2 Ludoplex Rom": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Arcade/CaliberChicksArcadeItem",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::amir::Ollie's Crash Course Ludoplex Rom": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Arcade/OlliesCrashCourseArcadeItem",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::quincy::Central Mall Backroom Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Vania/PhotoboothTileVaniaTailorShop",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_hex_1999::eleanor::Elemental Vice": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/ValenceAdapter",
+      "tag": "HexSyndicate"
+    },
+    "syndicate_new_loka::main::Abyssal Beacon": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Keys/SyndicateCacheHuntBaseKeyItem",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::Seed Sculpture": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/NewLokaSyndicateOrnament",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::Sancti Castanas": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/NewLoka/Pistols/NLCastanas",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::Sancti Tigris": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/NewLoka/LongGuns/NLTigris",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::Sancti Magistar": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/NewLoka/Melee/NLMagistar",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::Sancti Syandana": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Scarves/SyndicateNLScarf",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::Amaryn's Retreat Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateNewLoka",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::Grineer Shipyards Manufactory Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateNewLokaConveyor",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::Silver Grove Shrine Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateNewLokaSilverGrove",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::New Loka Stencil": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Game/QuartersWallpapers/SyndicateNLWallpaper",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::Exilus Weapon Adapter Blueprint": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::New Loka Combat Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/NLCombatEmote",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::New Loka Engineering Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/NLEngineeringEmote",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::New Loka Piloting Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/NLPilotingEmote",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::New Loka Endurance Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/NLSurvivabilityEmote",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_new_loka::main::Moonlit Courtyard Simulacrum": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/DangerRoom/DangerRoomTileUmbraShrine",
+      "tag": "NewLokaSyndicate"
+    },
+    "syndicate_ostron::main::Lanzo Fishing Spear": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Consumable/SpearFishingSpear",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Peppered Bait": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/GenericFishBait",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Luminous Dye": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Consumable/FishingBoosts/AnglerVision",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Kuaka Pheromone Oota": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/RarityBoosts/KuakaRarityBoost",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Twilight Bait": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/BothUncommonFishBaitItem",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Condroc Pheromone Oota": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/RarityBoosts/CondrocRarityBoost",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Murkray Bait": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/BothRareFishBaitAItem",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Mergoo Pheromone Oota": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/RarityBoosts/MergooRarityBoost",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Norg Bait": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/NightRareFishBaitAItem",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Vasca Kavat Pheromone Oota": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/RarityBoosts/VampireKavatRarityBoost",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Cuthol Bait": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/NightRareFishBaitBItem",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Cracked Jug": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropCetusJug",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Wide Fruit Basket": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropCetusVegBasketA",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Modest Fruit Basket": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropCetusVegBasketB",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Bountiful Fruit Basket": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropCetusVegBasketC",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Red Spices": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropCetusPigmentBasketSmall",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Iradite Nugget": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/ResourceDecoItemIradite",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Glappid Bait": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/NightLegendaryFishBaitItem",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Blue Spices": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropCetusPigmentBasketLarge",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Blue Cetus Sign": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropCetusStallSignA",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Red Cetus Sign": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropCetusStallSignB",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Green Cetus Sign": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropCetusStallSignC",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Fishing Boot": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropFishingBoot",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Veridos Glyph": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/StoreItems/AvatarImages/Conservation/AvatarImageEidolonGem",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Goopolla Glyph": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/StoreItems/AvatarImages/Conservation/AvatarImageEidolonFish",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_ostron::main::Common Condroc Glyph": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/StoreItems/AvatarImages/Conservation/AvatarImageEidolonCritter",
+      "tag": "CetusSyndicate"
+    },
+    "syndicate_quills::main::Magus Vigor": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/OperatorArmour/HealthOnOperatorMode",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Virtuos Null": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/OperatorAmps/OperatorAmmoRegenOnKill",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Magus Husk": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/OperatorArmour/ArmourOnOperatorMode",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Virtuos Tempo": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/OperatorAmps/AttackSpeedOnKill",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Virtuos Fury": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/OperatorAmps/IncreasedDamageOnStatusProc",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Magus Cloud": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/OperatorArmour/ImmunityFallDamageOnVoidDash",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Virtuos Strike": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/OperatorAmps/IncreasedCriticalDamageOnCriticalStrike",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Magus Cadence": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/OperatorArmour/SpeedOnVoidDash",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Magus Replenish": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidDash",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Glowing Sentient Core": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropSentientCore",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Eidolon Relic": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropEidolonShard",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Cetus Wisp": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Gameplay/Eidolon/Resources/CetusWispItem",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Agkani Stone": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropOroSigilMarker",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Hood Display Black": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayBlack",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Hood Display Teal": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayDefault",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Hood Display Grey": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayGrey",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_quills::main::Onkko's Command Post Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileOnkosCave",
+      "tag": "QuillsSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Abyssal Beacon": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Keys/SyndicateCacheHuntBaseKeyItem",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Quittance Sculpture": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/PerrinSequenceSyndicateOrnament",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Secura Dual Cestra": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/PerrinSequence/Pistols/PSDualCestra",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Secura Penta": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/PerrinSequence/LongGuns/PSPenta",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Secura Lecta": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/PerrinSequence/Melee/PSLecta",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Secura Syandana": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Scarves/SyndicatePSScarf",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Ergo's Boardroom Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicatePerrin",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Corpus Gas City Conduit Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicatePerrinPipeHallway",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Mycona Colony Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicatePerrinColonist",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::The Perrin Sequence Stencil": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Game/QuartersWallpapers/SyndicatePSWallpaper",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Exilus Weapon Adapter Blueprint": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Perrin Piloting Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/PSPilotingEmote",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Perrin Endurance Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/PSSurvivabilityEmote",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_perrin_sequence::main::Ambulas Arena Simulacrum": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/DangerRoom/DangerRoomTileOutpostAmbulasArena",
+      "tag": "PerrinSyndicate"
+    },
+    "syndicate_red_veil::main::Abyssal Beacon": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Keys/SyndicateCacheHuntBaseKeyItem",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Mark Sculpture": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/RedVeilSyndicateOrnament",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Rakta Ballistica": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/RedVeil/Pistols/RVBallistica",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Rakta Cernos": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/RedVeil/Bows/RVCernos",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Rakta Dark Dagger": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/RedVeil/Melee/RVDarkDagger",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Asita Rakta Syandana": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Scarves/SyndicateRVScarf",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Veil's Binding Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateRedVeil",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Harrow's Temple Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileHarrowRedVeilTemple",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Infested Ship Bridge Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateRedVeilInfestedShip",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Hunhow's Chamber Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateRedVeilHunhow",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Red Veil Stencil": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Game/QuartersWallpapers/SyndicateRVWallpaper",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Exilus Weapon Adapter Blueprint": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Red Veil Engineering Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/RVEngineeringEmote",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Red Veil Piloting Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/RVPilotingEmote",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_red_veil::main::Red Veil Temple Simulacrum": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/DangerRoom/DangerRoomTileRedVeilTemple",
+      "tag": "RedVeilSyndicate"
+    },
+    "syndicate_solaris_united::biz::Pobbers Pheromone Synthesizer": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/RarityBoosts/SnowRodentRarityBoost",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Broad-Spectrum Bait": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/Venus/GenericContaminant",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Virmink Pheromone Synthesizer": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/RarityBoosts/SnowCritterRarityBoost",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Kriller Bait": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/Venus/LakeContaminantTierA",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Narrow-Spectrum Bait": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/Venus/PondContaminantTierA",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Sawgaw Pheromone Synthesizer": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/RarityBoosts/SnowBirdRarityBoost",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Mirewinder Bait": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/Venus/CaveContaminantTierA",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Longwinder Bait": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/Venus/LakeContaminantTierB",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Bolarola Pheromone Synthesizer": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/RarityBoosts/SnowArmadilloRarityBoost",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Reinforced Bond (companion)": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Sentinels/SentinelPrecepts/VoidBond/AlacrityField",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Aerial Bond (companion)": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Sentinels/SentinelPrecepts/VoidBond/Copilot",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Momentous Bond (companion)": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Sentinels/SentinelPrecepts/VoidBond/EximusHunter",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Tenacious Bond (companion)": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Sentinels/SentinelPrecepts/VoidBond/TenaciousPartner",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::AstralBond (companion)": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Sentinels/SentinelPrecepts/VoidBond/VoidVinculum",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Tromyzon Bait": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/Venus/PondContaminantTierB",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Charamote Bait": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/Venus/CaveContaminantTierB",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Synathid Bait": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Game/FishBait/Venus/CaveContaminantTierC",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Horrasque Pheromone Synthesizer": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/RarityBoosts/SnowPredatorRarityBoost",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Stover Pheromone Synthesizer": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/RarityBoosts/OrokinKubrowRarityBoost",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Kubrodon Pheromone Synthesizer": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Conservation/RarityBoosts/LegendaryKubrowRarityBoost",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Sapcaddy Glyph": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/StoreItems/AvatarImages/Conservation/AvatarImageVenusFish",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::biz::Delicate Pobber Glyph": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/StoreItems/AvatarImages/Conservation/AvatarImageVenusCritter",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::smokefinger::Sunpoint Plasma Drill": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Restoratives/Consumable/MiningLaserSolaris",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_solaris_united::smokefinger::Goblite Glyph": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/StoreItems/AvatarImages/Conservation/AvatarImageVenusGem",
+      "tag": "SolarisSyndicate"
+    },
+    "syndicate_vox_solaris::main::Baruuk Blueprint": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/PacifistBlueprint",
+      "tag": "VoxSyndicate"
+    },
+    "syndicate_vox_solaris::main::Hildryn Blueprint": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/IronframeBlueprint",
+      "tag": "VoxSyndicate"
+    },
+    "syndicate_vox_solaris::main::Gyromag Systems": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Gameplay/Venus/Resources/CorpusWidgetAItem",
+      "tag": "VoxSyndicate"
+    },
+    "syndicate_vox_solaris::main::Atmo Systems": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Gameplay/Venus/Resources/CorpusWidgetBItem",
+      "tag": "VoxSyndicate"
+    },
+    "syndicate_vox_solaris::main::Repeller Systems": {
+      "rank": 3,
+      "storeItem": "/Lotus/StoreItems/Types/Gameplay/Venus/Resources/CorpusWidgetCItem",
+      "tag": "VoxSyndicate"
+    },
+    "syndicate_vox_solaris::main::Praghasa Throne Room Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileTNWBallasThroneRoomEnding",
+      "tag": "VoxSyndicate"
+    },
+    "syndicate_steel_meridian::main::Abyssal Beacon": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Keys/SyndicateCacheHuntBaseKeyItem",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Insignia Sculpture": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Items/ShipDecos/SteelMeridianSyndicateOrnament",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Vaykor Marelok": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/SteelMeridian/Pistols/SMMarelok",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Vaykor Hek": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/SteelMeridian/LongGuns/SMHek",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Vaykor Sydon": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Weapons/Syndicates/SteelMeridian/Melee/SMSydon",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Vaykor Syandana": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Scarves/SyndicateSMScarf",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Cressa's Garrison Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateSteelMeridian",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Grineer Settlement Reactor Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateSteelMeridianCave",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Kuva Throne Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/PhotoboothTileSyndicateSteelMeridianQueensThrone",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Steel Meridian Stencil": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Game/QuartersWallpapers/SyndicateSMWallpaper",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Exilus Weapon Adapter Blueprint": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Steel Meridian Combat Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/SMCombatEmote",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Steel Meridian Gunnery Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/SMGunneryEmote",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Steel Meridian Piloting Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/SMPilotingEmote",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Steel Meridian Endurance Emote": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/Emotes/Syndicate/SMSurvivabilityEmote",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_steel_meridian::main::Grineer Asteroid Simulacrum": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/DangerRoom/DangerRoomTileGrineerBossRoom",
+      "tag": "SteelMeridianSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Verd-Ie Sentinel Skin": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Sentinels/GardenerDethcubeSkin",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Verd-Ie Sentinel Mask": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Sentinels/Masks/GardenerMask",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Verd-Ie Sentinel Tail": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Sentinels/Tails/GardenerTail",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Verd-Ie Sentinel Wings": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/Sentinels/Wings/GardenerWings",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Vista Suite Key": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/ApartmentPenthouseKey",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Tarnished Morphics": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/TextureOverrides/RoughMetal",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Ayatan Elegance": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/TextureOverrides/SilkFabric",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::White Sun Veneer": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/TextureOverrides/Ivory",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Homestead Twill": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/TextureOverrides/Canvas",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Cephalon Adornment": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Upgrades/Skins/TextureOverrides/PatternWrapped",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Amphitheatre Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarAmphitheatre",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Dormizone Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarApartment",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Cargo Bay Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarCargoBay",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Brig Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarCellBlock",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Agri-Zone Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarHydroponics",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Hall Of Legems Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarIndoctrinationHall",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Habitation Zone Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarLivingQuarters",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Lunaro Court Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarLunaroCourt",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Albrecht Park Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarParkA",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Serenity Levels Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarParkB",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Angel Roost Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarParkC",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Chrysalith Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarParkHub",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Schoolyard Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarSchool",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Docking Bay Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarShuttleBay",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::hombask::Zariman Reliquary Drive Scene": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarVoidEngine",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::cavalero::Laetum Blueprint": {
+      "rank": 0,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/Evolving/ZarimanHeavyPistolBlueprint",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::cavalero::Innodem Blueprint": {
+      "rank": 1,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/Evolving/ZarimanDaggerWeaponBlueprint",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::cavalero::Phenmor Blueprint": {
+      "rank": 2,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/Evolving/ZarimanSemiAutoRifleBlueprint",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::cavalero::Praedos Blueprint": {
+      "rank": 4,
+      "storeItem": "/Lotus/StoreItems/Types/Recipes/Weapons/Evolving/ZarimanTonfaWeaponBlueprint",
+      "tag": "ZarimanSyndicate"
+    },
+    "syndicate_holdfasts::cavalero::Amp Arcane Adapter": {
+      "rank": 5,
+      "storeItem": "/Lotus/StoreItems/Types/Items/MiscItems/WeaponAmpArcaneUnlocker",
+      "tag": "ZarimanSyndicate"
+    }
+  }
+}

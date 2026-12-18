@@ -87,7 +87,7 @@ export const RED_VEIL_VENDOR_ENTRY: SyndicateVendorEntry = {
     offerings: [
         // Rank 1: Respected
         { name: "Red Veil Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 1_000 }] },
-        { name: "5x Charger Specter", rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
+        { name: "5x Charger Specter", quantityGranted: 5, repeatable: true, rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
         { name: "Blades Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
         { name: "Cull Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 5_000 }] },
         { name: "Threat Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 7_500 }] },
