@@ -829,6 +829,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
     const setAccountId                 = useTrackerStore((s) => s.setAccountId);
     const setPlatform                  = useTrackerStore((s) => s.setPlatform);
     const importProfileViewingDataJson = useTrackerStore((s) => s.importProfileViewingDataJson);
+    const importProfileFromWarframeStatApi = useTrackerStore((s) => s.importProfileFromWarframeStatApi);
 
     const [open,         setOpen]         = useState(false);
     const [activeField,  setActiveField]  = useState<ActiveField>(null);
@@ -928,25 +929,23 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
     async function handleApiImport() {
         const id = String(accountId ?? "").trim();
         if (!id) { setProfileStatus("Set Account ID first."); return; }
-        if (!profileViewingDataUrl) { setProfileStatus("Profile API URL is unavailable for the selected platform."); return; }
         setApiImporting(true);
-        setProfileStatus("Fetching fresh profile data from the official Warframe API…");
+        setProfileStatus("Fetching profile from warframestat.us...");
         try {
-            const { fetchOfficialProfileViewingData } = await import("../../lib/profileApi");
-            const profile = await fetchOfficialProfileViewingData(profileViewingDataUrl);
+            const { fetchWarframeStatProfile } = await import("../../lib/warframeStatProfile");
+            const profile = await fetchWarframeStatProfile(id);
             setProfileStatus("");
             setPendingImport({
-                label: `Official ${platformLabel(platform)} profile — ${profile.displayName} (MR ${profile.masteryRank})`,
-                execute: () => handleImportResult(importProfileViewingDataJson(profile.raw)),
+                label: `WarframeStatus profile - ${profile.displayName}`,
+                execute: () => handleImportResult(importProfileFromWarframeStatApi(profile)),
             });
         } catch (e: unknown) {
             const message = e instanceof Error ? e.message : String(e);
-            setProfileStatus(`Official profile fetch failed: ${message}. Try opening the profile data page and pasting its JSON.`);
+            setProfileStatus(`WarframeStatus fetch failed: ${message}. Try opening the official profile page and pasting its JSON.`);
         } finally {
             setApiImporting(false);
         }
     }
-
     async function handleImportResult(
         result: Promise<{ ok: boolean; error?: string }> | { ok: boolean; error?: string }
     ) {
@@ -1146,7 +1145,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                                 className="rounded-lg bg-blue-700 px-3 py-1.5 text-xs text-white font-semibold hover:bg-blue-600 disabled:opacity-50 transition-colors"
                                 onClick={handleApiImport}
                                 disabled={!String(accountId ?? "").trim() || apiImporting}
-                                title={!String(accountId ?? "").trim() ? "Set Account ID first" : "Fetch fresh profile data from the official Warframe API"}
+                                title={!String(accountId ?? "").trim() ? "Set Account ID first" : "Fetch profile data from warframestat.us"}
                             >
                                 {apiImporting ? "Fetching…" : "Import via API"}
                             </button>
@@ -1303,7 +1302,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                                     <span className="text-slate-300 font-medium">1. </span>
                                     Enter your Account ID above, then click{" "}
                                     <span className="text-blue-300 font-medium">Import via API</span>
-                                    {" "}— Tenno Hub fetches the selected platform's official profile data directly, bypassing browser caches.
+                                    {" "}— Tenno Hub requests your profile through the third-party warframestat.us service. For full official data, use Paste JSON or Import File.
                                 </div>
                                 <div>
                                     <span className="text-slate-300 font-medium">Finding your Account ID: </span>
