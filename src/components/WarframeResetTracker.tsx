@@ -1,3 +1,4 @@
+import { readProgressExtra, writeProgressExtra } from "../store/progressExtras";
 // ===== FILE: src/components/WarframeResetTracker.tsx =====
 //
 // Self-contained reset tracker. Persists via localStorage key "wfpt:resetChecklist".
@@ -16,7 +17,6 @@
 //      * If 4+ Netracell runs are already spent, Temporal Archimedea is auto-crossed out
 //        because 2 surges are required to run it from the shared pool.
 
-import { readProgressExtra, writeProgressExtra } from "../store/progressExtras";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTrackerStore } from "../store/store";
 import { PR } from "../domain/ids/prereqIds";
@@ -34,6 +34,7 @@ import {
 } from "../lib/worldStateCache";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "./workspace/WorkspaceChrome";
+import DailyAllowanceSummary from "./account/DailyAllowanceSummary";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
@@ -188,6 +189,8 @@ const ALL_TASKS: TaskDef[] = [
     { id: "standing_necraloid", label: "Necraloid", bucket: "primary_daily", description: "Use today's standing cap.", prereqIds: [PR.HUB_NECRALISK] },
     { id: "standing_the_holdfasts", label: "The Holdfasts", bucket: "primary_daily", description: "Use today's standing cap.", prereqIds: [PR.HUB_ZARIMAN] },
     { id: "standing_the_hex", label: "The Hex", bucket: "primary_daily", description: "Use today's standing cap.", prereqIds: [PR.HUB_HOLLVANIA] },
+    { id: "standing_fornax_alliance", label: "Fornax Alliance", bucket: "primary_daily", description: "Use today's standing cap.", prereqIds: [PR.TAU_QUEST] },
+    { id: "standing_cleaving_glaive", label: "Cleaving Glaive", bucket: "primary_daily", description: "Use today's standing cap.", prereqIds: [PR.TAU_QUEST] },
     { id: "standing_cephalon_simaris", label: "Cephalon Simaris", bucket: "primary_daily", description: "Use today's standing cap.", prereqIds: [PR.HUB_RELAY, PR.NEW_STRANGE] },
 
     { id: "nightwave_daily", label: "Nightwave Daily Acts", bucket: "primary_daily", description: "Complete today's Nightwave daily acts." },
@@ -2868,8 +2871,8 @@ function CalendarDetailModal({
 // ─── Main component ─────────────────────────────────────────────────────────────
 
 export default function WarframeResetTracker() {
-    const completedPrereqs = useTrackerStore((s) => s.state.prereqs.completed) ?? {};
-    const syndicates = useTrackerStore((s) => s.state.syndicates) ?? [];
+    const completedPrereqs = useTrackerStore((s) => s.state.prereqs.completed);
+    const syndicates = useTrackerStore((s) => s.state.syndicates);
     const setNightwaveChallengesDone = useTrackerStore((s) => s.setNightwaveChallengesDone);
     const doneWorldStateActivityInstances = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_WORLD_STATE_ACTIVITY_INSTANCES);
     const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
@@ -3297,6 +3300,7 @@ export default function WarframeResetTracker() {
 
     return (
         <WorkspacePanel className="flex flex-col gap-4 p-4">
+            <DailyAllowanceSummary />
             <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-start md:justify-between">
                 <div className="min-w-0 flex-1">
                     <div className="text-lg font-semibold">Reset Tracker</div>

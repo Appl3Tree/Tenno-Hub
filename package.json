@@ -33,7 +33,7 @@
     "generate:production-crafting": "tsx scripts/generate/generateProductionCrafting.ts",
     "generate:source-catalog": "tsx scripts/generate/generateSourceCatalog.ts",
     "pregenerate:data": "npm run generate:approved-alecaframe && tsx scripts/generate/generateQuestProfileMap.ts",
-    "postgenerate:data": "npm run audit:farming-availability && npm run audit:farming-obtainability",
+    "postgenerate:data": "npm run generate:syndicate-identities && npm run generate:codex-scan-identities && npm run generate:account-statistic-identities && npm run audit:farming-availability && npm run audit:farming-obtainability",
     "pregenerate:normalized-acquisition": "npm run generate:approved-alecaframe && npm run generate:source-catalog && npm run generate:production-crafting",
     "generate:data": "npm run generate:warframe-items-all && npm run generate:normalized-crafting && tsx scripts/generate/generateLeanItems.ts && tsx scripts/generate/generatePublicExportIdentityCatalog.ts && tsx scripts/generate/generateLegacyUpgradeCatalog.ts && tsx scripts/generate/generateLeanWarframeAll.ts && tsx scripts/generate/generateLeanMods.ts && tsx scripts/generate/generateLeanRelicCatalog.ts && tsx scripts/generate/generateWfcdItems.ts && tsx scripts/generate/generateWfcdRequirements.ts && tsx scripts/generate/generateRelicMissionIndex.ts && tsx scripts/generate/generateWfcdAcquisition.ts && tsx scripts/generate/generateSourceLabelMap.ts && tsx scripts/generate/generateUnifiedItemAcquisition.ts && npm run generate:normalized-acquisition && tsx scripts/generate/generateRelicGoalIndex.ts && tsx scripts/generate/generatePrimeAvailabilityIndex.ts",
     "refresh:data": "npm run update:data && npm run refresh:official && npm run refresh:wiki-circuit && npm run generate:data",
@@ -52,7 +52,11 @@
     "audit:incarnon-path-search": "tsx scripts/auditIncarnonPathSearch.ts",
     "audit:mod-effect-coverage": "tsx scripts/auditModEffectCoverage.ts",
     "benchmark:planner-comparison": "tsx scripts/comparePlannerBuilds.ts",
-    "benchmark:torid-comparison": "tsx scripts/compareToridUnderframe.ts"
+    "benchmark:torid-comparison": "tsx scripts/compareToridUnderframe.ts",
+    "generate:syndicate-identities": "node scripts/generate/generateSyndicateExportItems.mjs && tsx scripts/generate/generateSyndicateOfferingIdentities.ts && tsx scripts/generate/generateSyndicateExportEvidence.ts",
+    "generate:codex-scan-identities": "tsx scripts/generate/generateCodexScanIdentities.ts",
+    "generate:account-statistic-identities": "node scripts/generate/generateAccountStatisticIdentities.mjs",
+    "audit:syndicate-integration": "tsx scripts/auditSyndicateIntegration.ts"
   },
   "x-script-docs": {
     "_note": "See DATA_WORKFLOW.md for the full raw-data, generated-data, and wiki-blueprint workflow.",

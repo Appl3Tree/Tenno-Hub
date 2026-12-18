@@ -1,3 +1,6 @@
+import { SYNDICATE_SOURCE_IDS } from "../../domain/syndicates/vendorAcquisition";
+import { SY } from "../../domain/ids/syndicateIds";
+import { PR } from "../../domain/ids/prereqIds";
 import compiledSources from "../../data/_generated/farming-source-catalog.v1.auto.json";
 import farmingSourceOverrides from "../../data/_generated/farming-source-overrides.v1.auto.json";
 import { normalizeSourceId, type SourceId } from "../../domain/ids/sourceIds";
@@ -58,5 +61,11 @@ function applyGeneratedSourceOverrides(
     return index;
 }
 
-export const SOURCE_INDEX = applyGeneratedSourceOverrides(SOURCE_INDEX_BASE, farmingSourceOverrides);
+const accountVendorSources = Object.entries(SYNDICATE_SOURCE_IDS).map(([id, sourceId]) => ({
+    id: normalizeSourceId(sourceId), label: "Syndicate Vendor: " + id.replace(/^syndicate_/, "").replaceAll("_", " "),
+    type: "vendor" as const, ...([SY.FORNAX_ALLIANCE, SY.CLEAVING_GLAIVE].includes(id as never) ? { prereqIds: [PR.TAU_QUEST] } : {})
+}));
+export const SOURCE_INDEX = applyGeneratedSourceOverrides({ ...SOURCE_INDEX_BASE,
+    ...Object.fromEntries(accountVendorSources.filter(source => !SOURCE_INDEX_BASE[source.id]).map(source => [source.id, source]))
+}, farmingSourceOverrides);
 export const SOURCES: Source[] = Object.values(SOURCE_INDEX);

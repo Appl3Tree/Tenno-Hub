@@ -75,6 +75,7 @@ export function calculateStandingNeeded(args: {
     const stepsToProcess: SyndicateRankUpRequirement[] = [];
     for (let rank = currentRank + 1; rank <= targetRank; rank++) {
         const def = getRankUpDef(entry, rank);
+        if (!def || def.incomplete) return null;
         if (def) stepsToProcess.push(def);
     }
 
@@ -98,6 +99,9 @@ export function calculateStandingNeeded(args: {
             } else if (cost.kind === "item") {
                 stepItems.push({ name: cost.name, qty: cost.qty });
                 itemsMap[cost.name] = (itemsMap[cost.name] ?? 0) + cost.qty;
+            } else if (cost.kind === "currency") {
+                stepItems.push({ name: cost.name, qty: cost.amount });
+                itemsMap[cost.name] = (itemsMap[cost.name] ?? 0) + cost.amount;
             }
         }
 

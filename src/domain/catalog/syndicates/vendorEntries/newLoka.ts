@@ -87,7 +87,7 @@ export const NEW_LOKA_VENDOR_ENTRY: SyndicateVendorEntry = {
     offerings: [
         // Rank 1: Humane
         { name: "New Loka Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 1_000 }] },
-        { name: "5x Ancient Healer Specter", rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
+        { name: "5x Ancient Healer Specter", quantityGranted: 5, repeatable: true, rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
         { name: "Sacrifice Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
         { name: "Seed Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 5_000 }] },
         { name: "Rebirth Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 7_500 }] },

@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 18181,
-  "routeCount": 46596,
+  "routesWithInheritedGates": 18226,
+  "routeCount": 46641,
   "byAvailability": {
     "currently-inaccessible": 1,
     "event-limited": 1787,
-    "permanent": 11976,
+    "permanent": 11977,
     "retired": 23,
-    "rotational": 397,
-    "unknown": 13960,
+    "rotational": 398,
+    "unknown": 14003,
     "vaulted": 18452
   },
   "byPrerequisites": {
-    "known": 363,
-    "partially-known": 18415,
+    "known": 364,
+    "partially-known": 18459,
     "unknown": 27818
   },
   "bySourceKind": {
@@ -41,12 +41,12 @@
     },
     "mission": {
       "event-limited": 1641,
-      "permanent": 10523,
+      "permanent": 10524,
       "unknown": 4471
     },
     "nightwave": {
       "retired": 2,
-      "rotational": 100,
+      "rotational": 101,
       "unknown": 34
     },
     "other": {
@@ -67,13 +67,17 @@
     "vendor": {
       "permanent": 52,
       "rotational": 45,
-      "unknown": 2766
+      "unknown": 2809
     }
   },
   "unknownSources": [
     {
       "sourceId": "data:market/platinum",
       "routes": 400
+    },
+    {
+      "sourceId": "data:vendor/syndicate/ostron",
+      "routes": 188
     },
     {
       "sourceId": "data:vendor/syndicate/the-holdfasts",
@@ -94,10 +98,6 @@
     {
       "sourceId": "data:bounty/deimos/level-50-60-arcana-isolation-vault",
       "routes": 172
-    },
-    {
-      "sourceId": "data:vendor/syndicate/ostron",
-      "routes": 168
     },
     {
       "sourceId": "data:bounty/deimos/level-30-40-arcana-isolation-vault",
@@ -136,16 +136,16 @@
       "routes": 123
     },
     {
+      "sourceId": "data:vendor/syndicate/solaris-united",
+      "routes": 112
+    },
+    {
       "sourceId": "data:bounty/deimos/level-15-25-cambion-drift-bounty",
       "routes": 111
     },
     {
       "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
       "routes": 103
-    },
-    {
-      "sourceId": "data:vendor/syndicate/solaris-united",
-      "routes": 102
     },
     {
       "sourceId": "data:bounty/cetus/level-15-25-plague-star",
@@ -156,16 +156,16 @@
       "routes": 95
     },
     {
+      "sourceId": "data:vendor/syndicate/entrati",
+      "routes": 95
+    },
+    {
       "sourceId": "data:dojo/research",
       "routes": 94
     },
     {
       "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
       "routes": 88
-    },
-    {
-      "sourceId": "data:vendor/syndicate/entrati",
-      "routes": 84
     },
     {
       "sourceId": "data:vendor/cetus/hok",

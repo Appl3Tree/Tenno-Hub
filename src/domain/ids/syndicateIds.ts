@@ -2,6 +2,8 @@
 
 /** Human-readable display name for each syndicate ID. */
 export const SYNDICATE_DISPLAY_NAME: Record<string, string> = {
+    syndicate_fornax_alliance: "Fornax Alliance",
+    syndicate_cleaving_glaive: "Cleaving Glaive",
     syndicate_ostron:            "Ostron",
     syndicate_quills:            "The Quills",
     syndicate_solaris_united:    "Solaris United",
@@ -32,6 +34,8 @@ export function getSyndicateDisplayName(id: string): string {
 }
 
 export const SY = {
+    FORNAX_ALLIANCE: "syndicate_fornax_alliance",
+    CLEAVING_GLAIVE: "syndicate_cleaving_glaive",
     // Open-world / hub syndicates
     OSTRON: "syndicate_ostron",
     THE_QUILLS: "syndicate_quills",

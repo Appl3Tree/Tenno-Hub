@@ -1,0 +1,674 @@
+{
+  "syndicate_arbiters_of_hexis::main::Arbiter Of Hexis Sigil": {
+    "id": "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilArbitersOfHexisA",
+    "source": "https://wiki.warframe.com/w/Arbiters_of_Hexis"
+  },
+  "syndicate_arbiters_of_hexis::main::Centaur Aegis": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ArchSwordShieldAegis",
+    "source": "https://wiki.warframe.com/w/Arbiters_of_Hexis"
+  },
+  "syndicate_cavia::bird3::Amber Archon Shard": {
+    "id": "items:/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalNira",
+    "source": "https://wiki.warframe.com/w/Amber_Archon_Shard"
+  },
+  "syndicate_cavia::bird3::Azure Archon Shard": {
+    "id": "items:/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalBoreal",
+    "source": "https://wiki.warframe.com/w/Azure_Archon_Shard"
+  },
+  "syndicate_cavia::bird3::Crimson Archon Shard": {
+    "id": "items:/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalAmar",
+    "source": "https://wiki.warframe.com/w/Crimson_Archon_Shard"
+  },
+  "syndicate_cavia::loid::Dante's Retreat Scene": {
+    "id": "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileDeadEndSecret",
+    "source": "https://www.warframe.com/en/patch-notes/pc/35-0-0"
+  },
+  "syndicate_cavia::loid::Riven Transmuter": {
+    "id": "items:/Lotus/Types/Gameplay/Eidolon/Resources/SentientSecretItem",
+    "source": "https://wiki.warframe.com/w/Riven_Transmuter"
+  },
+  "syndicate_cavia::loid::Ruvox Glove Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+    "source": "https://wiki.warframe.com/w/Loid_(Original)"
+  },
+  "syndicate_cavia::loid::The Abandoned Vessel Scene": {
+    "id": "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileIntFailureMITW",
+    "source": "https://wiki.warframe.com/w/Loid_(Original)"
+  },
+  "syndicate_cephalon_simaris::main::Mandachord Blueprint": {
+    "id": "items:/Lotus/Types/Keys/BardQuest/BardQuestSequencerBlueprint",
+    "source": "https://wiki.warframe.com/w/Cephalon_Simaris"
+  },
+  "syndicate_cephalon_simaris::main::Sampotes": {
+    "id": "items:/Lotus/Weapons/Tenno/Melee/Hammer/DaxDuviriHammer/DaxDuviriHammerWeapon",
+    "source": "https://wiki.warframe.com/w/Sampotes"
+  },
+  "syndicate_cephalon_simaris::main::Simaris Helios Skin": {
+    "id": "items:/Lotus/Upgrades/Skins/Sentinels/Skins/LibrarianHelios",
+    "source": "https://wiki.warframe.com/w/Cephalon_Simaris"
+  },
+  "syndicate_cephalon_simaris::main::Simaris Offerings Console": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropSimarisOfferings",
+    "source": "https://wiki.warframe.com/w/Cephalon_Simaris"
+  },
+  "syndicate_cephalon_simaris::main::Simaris Research Console": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropSimarisResearch",
+    "source": "https://wiki.warframe.com/w/Cephalon_Simaris"
+  },
+  "syndicate_cephalon_simaris::main::Sun & Moon": {
+    "id": "items:/Lotus/Types/Friendly/PlayerControllable/Weapons/DuviriDualSwordsWeapon",
+    "source": "https://wiki.warframe.com/w/Sun_%26_Moon"
+  },
+  "syndicate_cephalon_simaris::main::Syam": {
+    "id": "items:/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriKatana/DaxDuviriKatanaWeapon",
+    "source": "https://wiki.warframe.com/w/Syam"
+  },
+  "syndicate_cephalon_suda::main::Resonating Quake (Banshee)": {
+    "id": "mods:/Lotus/Powersuits/Banshee/EarthQuakeAugmentCard",
+    "source": "https://wiki.warframe.com/w/Resonating_Quake"
+  },
+  "syndicate_cephalon_suda::main::Sonic Fracture (Banshee)": {
+    "id": "mods:/Lotus/Powersuits/Banshee/PushAugmentCard",
+    "source": "https://wiki.warframe.com/w/Sonic_Fracture"
+  },
+  "syndicate_fornax_alliance::vyathan::Dabormu Blade Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBladeBlueprint",
+    "source": "https://wiki.warframe.com/w/Vyathan"
+  },
+  "syndicate_fornax_alliance::vyathan::Dabormu Handle Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandleBlueprint",
+    "source": "https://wiki.warframe.com/w/Vyathan"
+  },
+  "syndicate_fornax_alliance::vyathan::Rain & Shine Left Gauntlet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntletBlueprint",
+    "source": "https://wiki.warframe.com/w/Vyathan"
+  },
+  "syndicate_fornax_alliance::vyathan::Rain & Shine Right Gauntlet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntletBlueprint",
+    "source": "https://wiki.warframe.com/w/Vyathan"
+  },
+  "syndicate_fornax_alliance::vyathan::Vondar Barrel Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrelBlueprint",
+    "source": "https://wiki.warframe.com/w/Vyathan"
+  },
+  "syndicate_fornax_alliance::vyathan::Vondar Receiver Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiverBlueprint",
+    "source": "https://wiki.warframe.com/w/Vyathan"
+  },
+  "syndicate_fornax_alliance::vyathan::Vondar Stock Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStockBlueprint",
+    "source": "https://wiki.warframe.com/w/Vyathan"
+  },
+  "syndicate_hex_1999::flare::Musical Equipment (Cabinet)": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseF",
+    "source": "https://wiki.warframe.com/w/Flare"
+  },
+  "syndicate_hex_1999::flare::Musical Equipment (Drawers)": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseC",
+    "source": "https://wiki.warframe.com/w/Flare"
+  },
+  "syndicate_hex_1999::flare::Musical Equipment (Large)": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseB",
+    "source": "https://wiki.warframe.com/w/Flare"
+  },
+  "syndicate_hex_1999::flare::Musical Equipment (Small, Long)": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseD",
+    "source": "https://wiki.warframe.com/w/Flare"
+  },
+  "syndicate_hex_1999::flare::Musical Equipment (Small, Square)": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseE",
+    "source": "https://wiki.warframe.com/w/Flare"
+  },
+  "syndicate_hex_1999::flare::Musical Equipment (Standard)": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseA",
+    "source": "https://wiki.warframe.com/w/Flare"
+  },
+  "syndicate_hex_1999::flare::Solstice Square Stage Scene": {
+    "id": "items:/Lotus/Types/Items/PhotoBooth/Vania/PhotoboothTileVaniaObjTempleDefense",
+    "source": "https://wiki.warframe.com/w/Flare"
+  },
+  "syndicate_hex_1999::flare::Temple and the Rippers Poster": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/1999FlareBandPoster",
+    "source": "https://wiki.warframe.com/w/Flare"
+  },
+  "syndicate_hex_1999::kaya::Arcane Escapist": {
+    "id": "mods:/Lotus/Upgrades/CosmeticEnhancers/Defensive/InvulnerabilityOnDeathOnMercyKill",
+    "source": "https://wiki.warframe.com/w/Arcane_Escapist"
+  },
+  "syndicate_hex_1999::kaya::Arcane Universal Fallout": {
+    "id": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityRadiationProcsCreateUniversalOrbsOnKill",
+    "source": "https://wiki.warframe.com/w/Arcane_Universal_Fallout"
+  },
+  "syndicate_hex_1999::kaya::Display - Peely Pix": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/StickerPictureFrame",
+    "source": "https://wiki.warframe.com/w/Kaya"
+  },
+  "syndicate_holdfasts::yonta::Arcane Blessing": {
+    "id": "mods:/Lotus/Upgrades/CosmeticEnhancers/Defensive/IncreaseMaxHealthOnHealthPickup",
+    "source": "https://wiki.warframe.com/w/Arcane_Blessing"
+  },
+  "syndicate_holdfasts::yonta::Arcane Rise": {
+    "id": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/LongGunDamageOnReload",
+    "source": "https://wiki.warframe.com/w/Arcane_Rise"
+  },
+  "syndicate_holdfasts::yonta::Conjunction Voltage": {
+    "id": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryReloadSpeedAndMultishotOnElectricProc",
+    "source": "https://wiki.warframe.com/w/Archimedean_Yonta"
+  },
+  "syndicate_holdfasts::yonta::Lua Circulus Scene": {
+    "id": "items:/Lotus/Types/Items/PhotoBooth/PhotoboothTileLuasPrey",
+    "source": "https://wiki.warframe.com/w/Archimedean_Yonta"
+  },
+  "syndicate_holdfasts::yonta::Primary Frostbite": {
+    "id": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryCritDmgAndMultishotOnColdProc",
+    "source": "https://wiki.warframe.com/w/Primary_Frostbite"
+  },
+  "syndicate_kahls_garrison::main::Aegrit Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/GrnVorStickyBombBlueprint",
+    "source": "https://wiki.warframe.com/w/Kahl%27s_Garrison"
+  },
+  "syndicate_kahls_garrison::main::Archon Continuity": {
+    "id": "mods:/Lotus/Upgrades/Mods/Warframe/Kahl/KahlAvatarAbilityDurationMod",
+    "source": "https://wiki.warframe.com/w/Archon_Continuity"
+  },
+  "syndicate_kahls_garrison::main::Archon Intensify": {
+    "id": "mods:/Lotus/Upgrades/Mods/Warframe/Kahl/KahlAvatarAbilityStrengthMod",
+    "source": "https://wiki.warframe.com/w/Archon_Intensify"
+  },
+  "syndicate_kahls_garrison::main::Skaut": {
+    "id": "items:/Lotus/Types/Items/Ships/GrineerShip",
+    "source": "https://wiki.warframe.com/w/Skaut"
+  },
+  "syndicate_necraloid::main::Voidrig Necramech Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechBlueprint",
+    "source": "https://wiki.warframe.com/w/Voidrig"
+  },
+  "syndicate_nightcap::main::Ayatan Chattraka Sculpture": {
+    "id": "items:/Lotus/Types/Items/FusionTreasures/OroFusexI",
+    "source": "https://wiki.warframe.com/w/Ayatan_Treasures"
+  },
+  "syndicate_nightcap::main::Primary Frostbite": {
+    "id": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryCritDmgAndMultishotOnColdProc",
+    "source": "https://wiki.warframe.com/w/Primary_Frostbite"
+  },
+  "syndicate_nightcap::main::Secondary Encumber": {
+    "id": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/ExtraProcOnProc",
+    "source": "https://wiki.warframe.com/w/Secondary_Encumber"
+  },
+  "syndicate_nightcap::main::Secondary Fortifier": {
+    "id": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OverguardSteal",
+    "source": "https://wiki.warframe.com/w/Secondary_Fortifier"
+  },
+  "syndicate_nightwave::main::Ambush Optics": {
+    "id": "mods:/Lotus/Upgrades/Mods/PvPMods/Rifle/RubicoLowZoom",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Ash Locust Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2AshAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Ash Scorpion Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessAshAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Banshee Chorus Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2BansheeAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Banshee Reverb Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessBansheeAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Brain Storm": {
+    "id": "mods:/Lotus/Upgrades/Mods/PvPMods/Rifle/GrakataUnlimitedAmmo",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Clip Delegation": {
+    "id": "mods:/Lotus/Upgrades/Mods/Nightwave/SobekNightwaveMod",
+    "source": "https://wiki.warframe.com/w/Clip_Delegation"
+  },
+  "syndicate_nightwave::main::Combat Reload": {
+    "id": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod",
+    "source": "https://wiki.warframe.com/w/Combat_Reload"
+  },
+  "syndicate_nightwave::main::Contrathermal Compantion Glyph": {
+    "id": "items:/Lotus/Types/StoreItems/AvatarImages/FireIceCompanionGlyph",
+    "source": "https://wiki.warframe.com/w/Glyph"
+  },
+  "syndicate_nightwave::main::Corrosive Projection": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/EnemyArmorReductionAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Dead Eye": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerSniperDamageAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Deadly Maneuvers": {
+    "id": "mods:/Lotus/Upgrades/Mods/Nightwave/MagnusNightwaveMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Deceptive Bond": {
+    "id": "mods:/Lotus/Powersuits/Loki/DecoyPvPAugmentCard",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Directed Convergence": {
+    "id": "mods:/Lotus/Upgrades/Mods/PvPMods/Rifle/SupraHigherAccuracyAiming",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Dizzying Rounds": {
+    "id": "mods:/Lotus/Upgrades/Mods/Nightwave/BroncoNightwaveMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Double Tap": {
+    "id": "mods:/Lotus/Upgrades/Mods/PvPMods/Rifle/MoreDamageonTripleTapRifleMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Dreamer's Bond": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerEnergyHealthRegenAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Efficient Beams": {
+    "id": "mods:/Lotus/Upgrades/Mods/Shotgun/Event/Arbitration/CrpSplitLaserArbitrationMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Ember Backdraft Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2EmberAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Ember Phoenix Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessEmberAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Ember Vermillion Noggle": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/EmberVermillionBobbleHead",
+    "source": "https://wiki.warframe.com/w/Decorations/Orbiter_Decorations"
+  },
+  "syndicate_nightwave::main::EMP Aura": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/RobotPoorAimAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Enemy Radar": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerEnemyRadarAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Energy Siphon": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerEnergyRegenAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Enter Nihil's Oubliette": {
+    "id": "items:/Lotus/Types/Keys/Nightwave/GlassmakerBossFightKey",
+    "source": "https://wiki.warframe.com/w/Module:Resources/data"
+  },
+  "syndicate_nightwave::main::Excalibur Avalon Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessExcaliburAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Excalibur Pendragon Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2ExcaliburAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Eximus Advantage": {
+    "id": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Exposing Harpoon": {
+    "id": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Arbitration/GrnHarpoonGunArbitrationMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Focused Acceleration": {
+    "id": "mods:/Lotus/Upgrades/Mods/PvPMods/Rifle/TetraFasterProjAiming",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Frost Aurora Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessFrostAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Frost Harka Noggle": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/FrostHarkaBobbleHead",
+    "source": "https://wiki.warframe.com/w/Decorations/Orbiter_Decorations"
+  },
+  "syndicate_nightwave::main::Frost Squall Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2FrostAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Holster Amp": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerHolsterSpeedAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Infested Impedance": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/InfestationSpeedReductionAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Leaded Gas": {
+    "id": "mods:/Lotus/Upgrades/Mods/Nightwave/NightwaveLasSilencedPistolAugmentMod",
+    "source": "https://wiki.warframe.com/w/Leaded_Gas"
+  },
+  "syndicate_nightwave::main::Loki Essence Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessLokiAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Loki Swindle Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2LokiAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Loot Detector": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerLootRadarAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Mag Coil Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessMagAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Mag Gauss Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2MagAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Metamorphic Magazine": {
+    "id": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Meticulous Aim": {
+    "id": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Arbitration/GrnSniperRifleArbitrationMod",
+    "source": "https://wiki.warframe.com/w/Meticulous_Aim"
+  },
+  "syndicate_nightwave::main::Napalm Grenades": {
+    "id": "mods:/Lotus/Upgrades/Mods/Rifle/GrenadeLauncherProjectileMod",
+    "source": "https://wiki.warframe.com/w/Napalm_Grenades"
+  },
+  "syndicate_nightwave::main::Nora Night Noggle": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/NoraNightBobbleHead",
+    "source": "https://wiki.warframe.com/w/Decorations/Orbiter_Decorations"
+  },
+  "syndicate_nightwave::main::Nova Flux Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessNovaAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Nyx Menticide Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessNyxAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Nyx Vespa Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2NyxAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Photon Overcharge": {
+    "id": "mods:/Lotus/Upgrades/Mods/Nightwave/GlaxionNightwaveMod",
+    "source": "https://wiki.warframe.com/w/Photon_Overcharge"
+  },
+  "syndicate_nightwave::main::Physique": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerHealthAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Pistol Scavenger": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerPistolAmmoAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Power of Three": {
+    "id": "mods:/Lotus/Powersuits/Ranger/RangerQuiverPvPAugmentCard",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Precision Strike": {
+    "id": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Arbitration/GrnGrenadeLauncherArbitrationMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Prism Guard": {
+    "id": "mods:/Lotus/Powersuits/Harlequin/PrismPvPAugmentCard",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Purging Slash": {
+    "id": "mods:/Lotus/Powersuits/Excalibur/SlashDashPvPAugmentCard",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Purifying Flames": {
+    "id": "mods:/Lotus/Powersuits/Ember/FireBlastPvPAugmentCard",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Range Advantage": {
+    "id": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Recharge Barrier": {
+    "id": "mods:/Lotus/Powersuits/Volt/ShieldPvPAugmentCard",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Rejuvenation": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerHealthRegenAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Rhino Thrak Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessRhinoAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Rhino Vanguard Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2RhinoAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Rifle Amp": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerRifleDamageAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Rifle Scavenger": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerRifleAmmoAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Rumbled": {
+    "id": "mods:/Lotus/Powersuits/Brawler/BrawlerSummonPvPAugmentCard",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Saryn Chlora Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2SarynAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Saryn Hemlock Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessSarynAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Saturn Six Arm Plates": {
+    "id": "items:/Lotus/Upgrades/Skins/Armor/Wolf/TennoWolfAArmor",
+    "source": "https://wiki.warframe.com/w/Saturn_Six_Shoulder_Plates"
+  },
+  "syndicate_nightwave::main::Shield Disruption": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/EnemyShieldReductionAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Shotgun Scavenger": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerShellAmmoAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Shrapnel Rounds": {
+    "id": "mods:/Lotus/Upgrades/Mods/PvPMods/Pistol/MarelokMultishot",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Singularity": {
+    "id": "mods:/Lotus/Powersuits/Jade/SelfBulletAttractorPvPAugmentCard",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Skull Shots": {
+    "id": "mods:/Lotus/Upgrades/Mods/PvPMods/Pistol/ViperUnlimitedAmmo",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Sniper Scavenger": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerSniperAmmoAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Spring-Loaded Broadhead": {
+    "id": "mods:/Lotus/Upgrades/Mods/PvPMods/Rifle/DaikyuMoreDamageOverDistanceMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Sprint Boost": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerSprintAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Steel Charge": {
+    "id": "mods:/Lotus/Upgrades/Mods/Aura/PlayerMeleeAuraMod",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Trinity Aura Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessTrinityAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Trinity Meridian Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2TrinityAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Vauban Esprit Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessVaubanAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Vauban Gambit Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2VaubanAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Vile Discharge": {
+    "id": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveEmbolistAugmentMod",
+    "source": "https://wiki.warframe.com/w/Vile_Discharge"
+  },
+  "syndicate_nightwave::main::Volatile Variant": {
+    "id": "mods:/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveSporothrixAugmentMod",
+    "source": "https://wiki.warframe.com/w/Volatile_Variant"
+  },
+  "syndicate_nightwave::main::Volt Pulse Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2VoltAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Volt Storm Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/StatlessVoltAltHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_nightwave::main::Wolf Beacon": {
+    "id": "items:/Lotus/Types/Restoratives/Consumable/AssassinBaitD",
+    "source": "https://wiki.warframe.com/w/Wolf_Beacon"
+  },
+  "syndicate_nightwave::main::Wolf of Saturn Six Glyph - Light": {
+    "id": "items:/Lotus/Types/StoreItems/AvatarImages/ImageWolfBright",
+    "source": "https://wiki.warframe.com/w/Glyph"
+  },
+  "syndicate_nightwave::main::Wolf of Saturn Six Noggle": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/WolfBobbleHead",
+    "source": "https://wiki.warframe.com/w/Decorations/Orbiter_Decorations"
+  },
+  "syndicate_nightwave::main::Wukong Macak Helmet Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Helmets/WukongAltBHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+  },
+  "syndicate_operational_supply::main::Cetus Wisp": {
+    "id": "items:/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem",
+    "source": "https://wiki.warframe.com/w/Cetus_Wisp"
+  },
+  "syndicate_operational_supply::main::Cuthol Tendrils": {
+    "id": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightRareFishBPartItem",
+    "source": "https://wiki.warframe.com/w/Cuthol_Tendrils"
+  },
+  "syndicate_operational_supply::main::Eidolon Phylaxis (x5) Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/EidolonRecipes/InfestedEventIngredientBlueprint",
+    "source": "https://wiki.warframe.com/w/Operation:_Plague_Star"
+  },
+  "syndicate_operational_supply::main::Ether Daggers Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/DualEtherDaggerBlueprint",
+    "source": "https://wiki.warframe.com/w/Operational_Supply"
+  },
+  "syndicate_operational_supply::main::Exodia Contagion": {
+    "id": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeArcaneProjectileOnJump",
+    "source": "https://wiki.warframe.com/w/Operational_Supply"
+  },
+  "syndicate_operational_supply::main::Exodia Epidemic": {
+    "id": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeArcaneShockwaveOnJump",
+    "source": "https://wiki.warframe.com/w/Exodia_Epidemic"
+  },
+  "syndicate_operational_supply::main::Forma": {
+    "id": "items:/Lotus/Types/Items/MiscItems/Forma",
+    "source": "https://wiki.warframe.com/w/Operation:_Plague_Star"
+  },
+  "syndicate_operational_supply::main::Fosfor Blau (x20) Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/SynthicatorRecipes/FlareBlueBlueprint",
+    "source": "https://wiki.warframe.com/w/Fosfor"
+  },
+  "syndicate_operational_supply::main::Fosfor Rahd (x20) Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/SynthicatorRecipes/FlareRedBlueprint",
+    "source": "https://wiki.warframe.com/w/Fosfor"
+  },
+  "syndicate_operational_supply::main::Ghoulsaw Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/GrnGhoulSawBlueprint",
+    "source": "https://wiki.warframe.com/w/Operational_Supply"
+  },
+  "syndicate_operational_supply::main::Heart Nyth": {
+    "id": "items:/Lotus/Types/Items/Gems/Eidolon/EidolonGemBCutAItem",
+    "source": "https://wiki.warframe.com/w/Heart_Nyth"
+  },
+  "syndicate_operational_supply::main::Murkray Liver": {
+    "id": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/BothRareFishAPartItem",
+    "source": "https://wiki.warframe.com/w/Murkray_Liver"
+  },
+  "syndicate_operational_supply::main::Norg Brain": {
+    "id": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightRareFishAPartItem",
+    "source": "https://wiki.warframe.com/w/Norg_Brain"
+  },
+  "syndicate_operational_supply::main::Omni Forma": {
+    "id": "items:/Lotus/Types/Items/MiscItems/FormaAura",
+    "source": "https://wiki.warframe.com/w/Omni_Forma"
+  },
+  "syndicate_operational_supply::main::Plague Akwin Blueprint": {
+    "id": "items:/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Handles/InfestedHandleOneBlueprint",
+    "source": "https://wiki.warframe.com/w/Operational_Supply"
+  },
+  "syndicate_operational_supply::main::Plague Bokwin Blueprint": {
+    "id": "items:/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Handles/InfestedHandleTwoBlueprint",
+    "source": "https://wiki.warframe.com/w/Operational_Supply"
+  },
+  "syndicate_operational_supply::main::Plague Keewar Blueprint": {
+    "id": "items:/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/InfestedTipTwoBlueprint",
+    "source": "https://wiki.warframe.com/w/Operational_Supply"
+  },
+  "syndicate_operational_supply::main::Plague Kripath Blueprint": {
+    "id": "items:/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/InfestedTipOneBlueprint",
+    "source": "https://wiki.warframe.com/w/Operational_Supply"
+  },
+  "syndicate_operational_supply::main::Radian Sentirum": {
+    "id": "items:/Lotus/Types/Items/Gems/Eidolon/EidolonGemACutAItem",
+    "source": "https://wiki.warframe.com/w/Radian_Sentirum"
+  },
+  "syndicate_operational_supply::main::Snipetron Blueprint": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/SnipetronBlueprint",
+    "source": "https://wiki.warframe.com/w/Operational_Supply"
+  },
+  "syndicate_perrin_sequence::main::Resonating Quake (Banshee)": {
+    "id": "mods:/Lotus/Powersuits/Banshee/EarthQuakeAugmentCard",
+    "source": "https://wiki.warframe.com/w/Resonating_Quake"
+  },
+  "syndicate_perrin_sequence::main::Sonic Fracture (Banshee)": {
+    "id": "mods:/Lotus/Powersuits/Banshee/PushAugmentCard",
+    "source": "https://wiki.warframe.com/w/Sonic_Fracture"
+  },
+  "syndicate_perrin_sequence::main::The Perrin Sequence Stencil": {
+    "id": "items:/Lotus/Types/Game/QuartersWallpapers/SyndicatePSWallpaper",
+    "source": "https://wiki.warframe.com/w/The_Perrin_Sequence"
+  },
+  "syndicate_quills::main::Exceptional Sentient Core Conversion": {
+    "id": "items:/Lotus/Types/Recipes/EidolonRecipes/SentientCoreConversionABlueprint",
+    "source": "https://wiki.warframe.com/w/Sentient_Core"
+  },
+  "syndicate_quills::main::Glowing Sentient Core": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropSentientCore",
+    "source": "https://wiki.warframe.com/w/Decorations/Orbiter_Decorations"
+  },
+  "syndicate_quills::main::Hood Display Black": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayBlack",
+    "source": "https://wiki.warframe.com/w/Decorations/Orbiter_Decorations"
+  },
+  "syndicate_quills::main::Hood Display Grey": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayGrey",
+    "source": "https://wiki.warframe.com/w/Decorations/Orbiter_Decorations"
+  },
+  "syndicate_quills::main::Hood Display Teal": {
+    "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayDefault",
+    "source": "https://wiki.warframe.com/w/Decorations/Orbiter_Decorations"
+  },
+  "syndicate_red_veil::main::Fluctus Limbs": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ArchRocketCrossbowStock",
+    "source": "https://wiki.warframe.com/w/Fluctus"
+  },
+  "syndicate_steel_meridian::main::Agkuza Guard": {
+    "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ArchHookSwordGuard",
+    "source": "https://wiki.warframe.com/w/Agkuza"
+  }
+}

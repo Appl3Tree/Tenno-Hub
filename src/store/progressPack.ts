@@ -9,6 +9,9 @@ import { normalizeArcaneRankMap } from "../domain/logic/arcaneInventory";
 import { PR } from "../domain/ids/prereqIds";
 import { migratePrereqCompletionAliases } from "./prereqCompletionMigration";
 import { normalizeWorldStateProgress } from "./migrations";
+import { assertAccountMerge, getAccountIdentity } from "./accountIdentity";
+import { reconcileSyndicateRows } from "../domain/account/standingReconciliation";
+import { reconcilePackedRanks } from "./inventoryQuantities";
 
 export function makeDefaultState(): UserStateV2 {
     const iso = nowIso();
@@ -51,6 +54,7 @@ const InventorySchema = z.object({
     credits: z.number().int().min(0),
     platinum: z.number().int().min(0),
     counts: z.record(z.string(), z.number().nonnegative()),
+    quantitySources: z.record(z.string(), z.enum(["profile", "alecaframe", "manual"])).optional(),
     modRanks: z.record(z.string(), z.number().int().nonnegative()).optional(),
     modRankCounts: z.record(z.string(), z.record(z.string(), z.number().int().nonnegative())).optional(),
     modUnknownRankCounts: z.record(z.string(), z.number().int().nonnegative()).optional(),
@@ -74,6 +78,58 @@ const AlecaFrameProgressSchema = z.object({
     weeklyGuildVaultBonusInfo: z.array(z.record(z.string(), z.unknown())).max(100),
 }).refine((snapshot) => (JSON.stringify(snapshot.weeklyGuildVaultBonusInfo) ?? "[]").length <= 500_000, {
     message: "AlecaFrame Weekly Initiative data exceeds the supported size limit.",
+});
+
+const integerMap = z.record(z.string(), z.number().int());
+const numericMap = z.record(z.string(), z.number());
+const statisticRow = z.object({ type: z.string(), values: numericMap });
+const statisticRows = z.array(statisticRow).max(100_000);
+const AccountObservationsSchema = z.object({
+    source: z.enum(["warframe-profile", "warframestat", "alecaframe"]),
+    importedAt: z.string().datetime({ offset: true }),
+    provenance: z.record(z.string(), z.object({
+        source: z.enum(["warframe-profile", "warframestat", "alecaframe", "unknown"]),
+        importedAt: z.string().datetime({ offset: true }).optional(),
+    })).optional(),
+    accountId: z.string().optional(),
+    focusSchool: z.enum(["AP_ATTACK", "AP_DEFENSE", "AP_POWER", "AP_TACTIC", "AP_WARD"]).optional(),
+    metadata: z.object({
+        createdAt: z.string().datetime({ offset: true }).optional(),
+        allianceId: z.string().min(1).nullable().optional(),
+        unlockedOperator: z.boolean().optional(), unlockedAlignment: z.boolean().optional(),
+        alignmentValue: z.number().optional(), wisdom: z.number().int().optional(),
+        guildId: z.string().optional(), platformNames: z.array(z.string()).max(1000).optional(),
+        deathMarks: z.array(z.string()).max(1000).optional(), deathSquadable: z.boolean().optional(),
+        harvestable: z.boolean().optional(), titleType: z.string().optional(), statisticsGuildName: z.string().optional()
+    }).optional(),
+    affiliations: z.array(z.object({
+        tag: z.string(), syndicateId: z.string().optional(), rank: z.number().int().optional(),
+        rawStanding: z.number().int().optional(), kind: z.enum(["syndicate", "nightwave", "unknown"])
+    })).max(100_000).optional(),
+    dailyAllowances: integerMap.optional(),
+    dailyAllowancesImportedAt: z.record(z.string(), z.string().datetime({ offset: true })).optional(),
+    missions: z.array(z.object({
+        tag: z.string(), completes: z.number().int().optional(), tier: z.number().int().optional()
+    })).max(100_000).optional(),
+    challenges: z.array(z.object({
+        name: z.string(), id: z.string().optional(), progress: z.number().int().optional(), completed: z.boolean().optional()
+    })).max(100_000).optional(),
+    intrinsicPools: integerMap.optional(),
+    equipped: z.array(z.object({
+        slot: z.enum(["suit", "primary", "secondary", "melee"]),
+        itemType: z.string().regex(/^\/Lotus\/[^\s]+$/),
+        xp: z.number().int().nonnegative().optional(),
+        polarized: z.number().int().nonnegative().optional(),
+        configurationIndex: z.number().int().min(0).max(2).optional(),
+        slotPolarities: z.array(z.object({ slot: z.number().int().min(0).max(11),
+            polarity: z.enum(["madurai", "vazarin", "naramon", "zenurik", "omni"]) })).max(12).optional(),
+        focusLens: z.string().regex(/^\/Lotus\/[^\s]+$/).optional(),
+    })).optional(),
+    statisticsPresent: z.array(z.enum(["totals", "equipment", "enemies", "scans", "abilities", "missions", "pvp", "races"])).optional(),
+    statistics: z.object({
+        totals: numericMap, equipment: statisticRows, enemies: statisticRows, scans: statisticRows,
+        abilities: statisticRows, missions: statisticRows, pvp: statisticRows, races: statisticRows
+    }).optional()
 });
 
 export const ProgressPackSchemaV2 = z
@@ -112,6 +168,10 @@ export const ProgressPackSchemaV2 = z
             .optional(),
         inventory: InventorySchema.optional(),
         alecaFrameProgress: AlecaFrameProgressSchema.optional(),
+        accountObservations: AccountObservationsSchema.optional(),
+        vendorAcquisitionEvidence: z.record(z.string(), z.boolean()).optional(),
+        vendorEvidenceMigrated: z.boolean().optional(),
+        progressExtras: z.record(z.string(), z.string()).optional(),
         syndicates: z.any().optional(),
         dailyTasks: z.any().optional(),
         resetChecklist: z.any().optional(),
@@ -127,7 +187,6 @@ export const ProgressPackSchemaV2 = z
             doneEventInstances: z.array(z.string()).optional(),
             doneWorldStateActivityInstances: z.array(z.string()).optional(),
         }).passthrough().optional(),
-        progressExtras: z.record(z.string(), z.string()).optional(),
         modBuilder: z.any().optional()
     })
     .passthrough();
@@ -157,6 +216,15 @@ function normalizeArcaneRanksMap(value: unknown): Record<string, Record<string, 
 }
 
 export function mergeProgressPackIntoState(current: UserStateV2, incoming: any): UserStateV2 {
+    // A fresh, untouched state has no account progress to contaminate. Legacy
+    // identity-less data can otherwise only be restored through full replacement.
+    const withoutMeta = (state: UserStateV2) => JSON.stringify({ ...state, meta: undefined });
+    const pristine = !getAccountIdentity(current) && withoutMeta(current) === withoutMeta(makeDefaultState());
+    assertAccountMerge(current, incoming, !pristine);
+    return applyProgressPack(current, incoming);
+}
+
+function applyProgressPack(current: UserStateV2, incoming: z.infer<typeof ProgressPackSchemaV2>): UserStateV2 {
     const next: UserStateV2 = {
         ...current,
         meta: {
@@ -209,6 +277,12 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
     }
 
     if (incoming.inventory) {
+        const quantitySources = { ...(next.inventory.quantitySources ?? {}) };
+        for (const key of Object.keys(incoming.inventory.counts ?? {})) {
+            const source = incoming.inventory.quantitySources?.[key];
+            if (source === "profile" || source === "alecaframe" || source === "manual") quantitySources[key] = source;
+            else delete quantitySources[key];
+        }
         next.inventory = {
             credits:
                 typeof incoming.inventory.credits === "number"
@@ -222,6 +296,7 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
                 ...next.inventory.counts,
                 ...(incoming.inventory.counts ?? {})
             },
+            quantitySources,
             modRanks: {
                 ...(next.inventory.modRanks ?? {}),
                 ...(incoming.inventory.modRanks ?? {})
@@ -253,6 +328,7 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
                 ? incoming.inventory.alecaFrameUnresolvedRecords
                 : next.inventory.alecaFrameUnresolvedRecords ?? [],
         };
+        reconcilePackedRanks(next.inventory, incoming.inventory);
     }
 
     if (incoming.alecaFrameProgress) {
@@ -261,9 +337,14 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
             weeklyGuildVaultBonusInfo: incoming.alecaFrameProgress.weeklyGuildVaultBonusInfo,
         };
     }
+    if (incoming.accountObservations) {
+        next.accountObservations = incoming.accountObservations;
+    }
+    if (incoming.vendorAcquisitionEvidence) next.vendorAcquisitionEvidence = incoming.vendorAcquisitionEvidence;
+    if (incoming.vendorEvidenceMigrated !== undefined) next.vendorEvidenceMigrated = incoming.vendorEvidenceMigrated;
 
-    if (incoming.syndicates !== undefined) {
-        next.syndicates = incoming.syndicates;
+    if (Array.isArray(incoming.syndicates)) {
+        next.syndicates = reconcileSyndicateRows(incoming.syndicates, next.syndicates);
     }
 
     if (incoming.dailyTasks !== undefined) {
@@ -321,7 +402,19 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
 
 /** Restore a pack as the complete local state, defaulting fields omitted by older packs. */
 export function replaceProgressPackState(incoming: z.infer<typeof ProgressPackSchemaV2>): UserStateV2 {
-    const restored = mergeProgressPackIntoState(makeDefaultState(), incoming);
+    getAccountIdentity(incoming);
+    const restored = applyProgressPack(makeDefaultState(), incoming);
+    // A full restore preserves sparse inventory fields and exact counts from the
+    // backup. The merge operation intentionally fills optional maps for partial imports.
+    if (incoming.inventory) {
+        restored.inventory = {
+            ...incoming.inventory,
+            ...(incoming.inventory.arcaneRanks === undefined ? {} : {
+                arcaneRanks: normalizeArcaneRanksMap(incoming.inventory.arcaneRanks)
+            })
+        };
+        reconcilePackedRanks(restored.inventory, incoming.inventory);
+    }
     if (typeof incoming?.meta?.createdAtIso === "string") {
         restored.meta.createdAtIso = incoming.meta.createdAtIso;
     }

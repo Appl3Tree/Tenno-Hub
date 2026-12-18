@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "methodology": "Displayable catalog IDs; direct means a normalized noncrafting route, including paid and unknown availability routes. Exalted weapons are inherent to their Warframe. Craftable only is indirect. Legacy hints are unverified and are not equivalent to direct routes. Categories may overlap; source counts are distinct items per kind.",
   "totals": {
-    "displayable": 5998,
-    "legacyItemsWithHints": 4458,
-    "direct": 3036,
-    "craftableOnly": 982,
+    "displayable": 6863,
+    "legacyItemsWithHints": 4990,
+    "direct": 3586,
+    "craftableOnly": 989,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1197
+    "unresolved": 1505
   },
   "byCategory": {
     "Arch-Gun": {
@@ -58,10 +58,10 @@
       "unavailable": 0
     },
     "blueprint": {
-      "total": 565,
-      "direct": 256,
+      "total": 749,
+      "direct": 368,
       "craftableOnly": 0,
-      "unresolved": 225,
+      "unresolved": 297,
       "internal": 81,
       "inherent": 0,
       "unavailable": 3
@@ -76,10 +76,10 @@
       "unavailable": 7
     },
     "Components": {
-      "total": 1936,
-      "direct": 1333,
+      "total": 2120,
+      "direct": 1455,
       "craftableOnly": 401,
-      "unresolved": 198,
+      "unresolved": 260,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -117,6 +117,24 @@
       "craftableOnly": 42,
       "unresolved": 36,
       "internal": 2,
+      "inherent": 0,
+      "unavailable": 0
+    },
+    "Glyphs": {
+      "total": 36,
+      "direct": 17,
+      "craftableOnly": 0,
+      "unresolved": 19,
+      "internal": 0,
+      "inherent": 0,
+      "unavailable": 0
+    },
+    "Honoria": {
+      "total": 4,
+      "direct": 0,
+      "craftableOnly": 0,
+      "unresolved": 4,
+      "internal": 0,
       "inherent": 0,
       "unavailable": 0
     },
@@ -552,6 +570,15 @@
       "inherent": 0,
       "unavailable": 0
     },
+    "Relics": {
+      "total": 22,
+      "direct": 22,
+      "craftableOnly": 0,
+      "unresolved": 0,
+      "internal": 0,
+      "inherent": 0,
+      "unavailable": 0
+    },
     "resource": {
       "total": 323,
       "direct": 206,
@@ -606,6 +633,24 @@
       "inherent": 0,
       "unavailable": 0
     },
+    "Sigils": {
+      "total": 138,
+      "direct": 116,
+      "craftableOnly": 0,
+      "unresolved": 22,
+      "internal": 0,
+      "inherent": 0,
+      "unavailable": 0
+    },
+    "Skins": {
+      "total": 481,
+      "direct": 272,
+      "craftableOnly": 7,
+      "unresolved": 202,
+      "internal": 0,
+      "inherent": 0,
+      "unavailable": 0
+    },
     "speargun": {
       "total": 6,
       "direct": 4,
@@ -635,9 +680,9 @@
     },
     "unclassified": {
       "total": 444,
-      "direct": 401,
+      "direct": 402,
       "craftableOnly": 0,
-      "unresolved": 43,
+      "unresolved": 42,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -701,20 +746,20 @@
     "circuit": 56,
     "clan": 196,
     "enemy": 269,
-    "event": 59,
+    "event": 60,
     "invasion": 49,
     "market": 587,
-    "mission": 600,
-    "nightwave": 61,
+    "mission": 623,
+    "nightwave": 135,
     "other": 172,
     "quest": 61,
     "relic": 607,
-    "vendor": 681
+    "vendor": 1136
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 589,
-    "no-source-evidence": 560,
+    "legacy-source-without-exact-route": 665,
+    "no-source-evidence": 792,
     "unclassified-blueprint": 47
   },
   "gaps": [
@@ -7348,6 +7393,20 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Game/QuartersWallpapers/SyndicatePSWallpaper",
+      "name": "Perrin Sequence Stencil",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:syndicate/perrin-sequence/partner"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Game/ShipScenes/ChineseNewYearScene",
       "name": "Spring Festival Interior Decorations",
       "categories": [
@@ -9245,6 +9304,30 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Items/Arcade/CaliberChicksArcadeItem",
+      "name": "Caliber Chicks 2 Ludoplex Rom",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Arcade/OlliesCrashCourseArcadeItem",
+      "name": "Ollie's Crash Course Ludoplex Rom",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
       "id": "items:/Lotus/Types/Items/DangerRoom/DangerRoomTile",
       "name": "Dangerroomtile",
       "categories": [
@@ -9996,10 +10079,58 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Items/Emotes/DaybreakEmote",
+      "name": "Daybreak Emote",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
       "id": "items:/Lotus/Types/Items/Emotes/GeminiEmote",
       "name": "Universal Gemini Emote",
       "categories": [
         "FlavourItems"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Emotes/LegionSaluteEmote",
+      "name": "Wolf Salute",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Emotes/PlatFlipEmote",
+      "name": "Plat Flip Emote",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Emotes/WolfRageEmote",
+      "name": "Wolf Howl",
+      "categories": [
+        "Skins"
       ],
       "cause": "unresolved",
       "rootCause": "no-source-evidence",
@@ -10052,6 +10183,224 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridRareABlueprint",
+      "name": "Aquapulmo Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridUncommonABlueprint",
+      "name": "Ostimyr Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:e5885c917e",
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridUncommonBBlueprint",
+      "name": "Vitreospina Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:e5885c917e",
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonABlueprint",
+      "name": "Cryptosuctus Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:8c9df595f6",
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonBBlueprint",
+      "name": "Barbisteo Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonCBlueprint",
+      "name": "Kymaeros Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:8c9df595f6",
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonDBlueprint",
+      "name": "Amniophysi Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonEBlueprint",
+      "name": "Lobotriscid Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:8c9df595f6",
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedRareABlueprint",
+      "name": "Flagellocanth Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:f230e2350c",
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedUncommonABlueprint",
+      "name": "Glutinox Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:e5885c917e",
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinLegendaryABlueprint",
+      "name": "Myxostomata Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:7c95533127",
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinRareABlueprint",
+      "name": "Duroid Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:0b6e03919b",
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinUncommonABlueprint",
+      "name": "Chondricord Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:0b6e03919b",
+        "data:vendor/deimos/daughter",
+        "data:vendor/syndicate/entrati"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Items/Fish/Eidolon/Boosters/AnglerVisionBlueprint",
       "name": "Luminous Dye Blueprint",
       "categories": [
@@ -10081,6 +10430,558 @@
       "legacyHints": [
         "data:unobtainable/legacy",
         "data:vendor/syndicate/ostron"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishATrophyBlueprint",
+      "name": "Charc Eel Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:1c1c945ad7",
+        "data:drop:26a73d1330",
+        "data:drop:fb53d0ee37",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-offworlder"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishBTrophyBlueprint",
+      "name": "Goopolla Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:1c1c945ad7",
+        "data:drop:26a73d1330",
+        "data:drop:fb53d0ee37",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-offworlder"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothRareBootTrophyBlueprint",
+      "name": "Boot Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:8d0fd40bb7",
+        "data:drop:9326064aff",
+        "data:drop:a1c123092a",
+        "data:drop:c961ed8b8f",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/ostron",
+        "data:vendor/syndicate/solaris-united",
+        "data:wfitems:loc:ostron-fisher-hailuk-surah"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothRareFishATrophyBlueprint",
+      "name": "Murkray Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:8d0fd40bb7",
+        "data:drop:9326064aff",
+        "data:drop:c961ed8b8f",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-surah"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothUncommonFishATrophyBlueprint",
+      "name": "Sharrac Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:9a7ec5f3c6",
+        "data:drop:a392f55806",
+        "data:drop:f1f1b4aa1e",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-trusted"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothUncommonFishBTrophyBlueprint",
+      "name": "Karkina Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:9a7ec5f3c6",
+        "data:drop:a392f55806",
+        "data:drop:f1f1b4aa1e",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-trusted"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishATrophyBlueprint",
+      "name": "Mawfish Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:1c1c945ad7",
+        "data:drop:26a73d1330",
+        "data:drop:fb53d0ee37",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-offworlder"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishBTrophyBlueprint",
+      "name": "Khut-Khut Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:1c1c945ad7",
+        "data:drop:26a73d1330",
+        "data:drop:fb53d0ee37",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-offworlder"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishCTrophyBlueprint",
+      "name": "Yogwun Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:1c1c945ad7",
+        "data:drop:26a73d1330",
+        "data:drop:fb53d0ee37",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-offworlder"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayUncommonFishATrophyBlueprint",
+      "name": "Tralok Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:15c0957242",
+        "data:drop:905ea38191",
+        "data:drop:95ac9ef711",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-visitor"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayUncommonFishBTrophyBlueprint",
+      "name": "Mortus Lungfish Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:15c0957242",
+        "data:drop:905ea38191",
+        "data:drop:95ac9ef711",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-visitor"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightLegendaryFishATrophyBlueprint",
+      "name": "Glappid Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:3c2abbbc39",
+        "data:drop:67e6132eb9",
+        "data:drop:c7abd8dad3",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-kin"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightRareFishATrophyBlueprint",
+      "name": "Norg Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:8d0fd40bb7",
+        "data:drop:9326064aff",
+        "data:drop:c961ed8b8f",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-surah"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightRareFishBTrophyBlueprint",
+      "name": "Cuthol Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:8d0fd40bb7",
+        "data:drop:9326064aff",
+        "data:drop:c961ed8b8f",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/syndicate/ostron",
+        "data:wfitems:loc:ostron-fisher-hailuk-surah"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusBothUncommonFishATrophyBlueprint",
+      "name": "Mirewinder Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:23e521a0b1",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusCoolCommonFishATrophyBlueprint",
+      "name": "Sapcaddy Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:c6998debdd",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusCoolUncommonFishATrophyBlueprint",
+      "name": "Eye-Eye Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:028835fa52",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmCommonFishATrophyBlueprint",
+      "name": "Echowinder Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:c6998debdd",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmCommonFishBTrophyBlueprint",
+      "name": "Brickie Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:c6998debdd",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmUncommonFishATrophyBlueprint",
+      "name": "Kriller Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:028835fa52",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CrewmanBootTrophyBlueprint",
+      "name": "Crewman's Boot Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/ostron",
+        "data:vendor/syndicate/solaris-united",
+        "data:wfitems:loc:ostron-fisher-hailuk-surah"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinBothLegendaryFishATrophyBlueprint",
+      "name": "Synathid Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:3efecd5036",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinBothRareFishATrophyBlueprint",
+      "name": "Charamote Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:a1c123092a",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinCoolRareFishATrophyBlueprint",
+      "name": "Tromyzon Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:a1c123092a",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisBothCommonFishATrophyBlueprint",
+      "name": "Scrubber Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:c6998debdd",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisCoolCommonFishATrophyBlueprint",
+      "name": "Tink Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:c6998debdd",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisCoolUncommonFishATrophyBlueprint",
+      "name": "Recaster Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:028835fa52",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisWarmRareFishATrophyBlueprint",
+      "name": "Longwinder Trophy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:23e521a0b1",
+        "data:vendor/fortuna/business",
+        "data:vendor/syndicate/solaris-united"
       ]
     },
     {
@@ -14963,6 +15864,1596 @@
       "legacyHints": []
     },
     {
+      "id": "items:/Lotus/Types/Items/ShipDecos/1999FlareBandPoster",
+      "name": "Temple And The Rippers Tour Poster",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterA",
+      "name": "Cleaving Glaive Scrawl Stencil",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterB",
+      "name": "Cleaving Glaive The Old Ways Stencil",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterC",
+      "name": "Cleaving Glaive Blazon Stencil",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropEntratiLamp",
+      "name": "Lychnus",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedCrate",
+      "name": "Rolizor",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedCystC",
+      "name": "Glynort",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedCystD",
+      "name": "Sprongi",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedPlantA",
+      "name": "Spilosect",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedPlantC",
+      "name": "Groptic",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedPlantE",
+      "name": "Veforg",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropOrokinBeamBase",
+      "name": "Ansophys",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropOrokinBlock",
+      "name": "Kybus",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Deimos/LisetPropOrokinFloorLight",
+      "name": "Auroron",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Duviri/NightwaveDuviriHeroDisplay",
+      "name": "Hero Of Duviri Display",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/EmberVermillionBobbleHead",
+      "name": "Noggle Statue - Ember Vermillion",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/FrostHarkaBobbleHead",
+      "name": "Noggle Statue - Frost Harka",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/GlaiveExcaliburMuralPoster",
+      "name": "Excalibur Mural",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/GlaiveUrielMuralPoster",
+      "name": "Uriel Mural",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxArcadeAirHockeyA",
+      "name": "Air Hockey Table",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxArcadeChangeMachineA",
+      "name": "Arcade Ticket Machine",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxArcadeFoosballA",
+      "name": "Foosball Table",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxArcadeMachineD",
+      "name": "Arcade Machine",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxArcadePinballMachineA",
+      "name": "Pinball Machine",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxArcadeRacingA",
+      "name": "Arcade Racing Machine",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxCoffeeTableA",
+      "name": "Coffee Table",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxConPylonSmA",
+      "name": "Traffic Cone",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxCouchLrgA",
+      "name": "Large Couch",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxCouchMedA",
+      "name": "Two-Seater Couch",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxCouchSmA",
+      "name": "Armchair",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxCredenzaA",
+      "name": "Sideboard",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxDiningTableA",
+      "name": "Dining Table",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxFloorLampA",
+      "name": "Floor Lamp",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxLockerSingleA",
+      "name": "Locker",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:vendor/zariman/holdfasts"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxMetalFoldingChairA",
+      "name": "Folding Chair",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxNightStandA",
+      "name": "Night Stand",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxOnlyneCardboardCutout",
+      "name": "On-Lyne Cardboard Cutout",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxOnlyneCutoutZekePizzaA",
+      "name": "Zeke Cardboard Cutout",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumDrumCoreKitA",
+      "name": "Drum Kit",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumDrumCymbalA",
+      "name": "Drum Cymbal",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumDrumFloorTomA",
+      "name": "Tom Drum",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumDrumSnareA",
+      "name": "Snare Drum",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseA",
+      "name": "Musical Equipment Case (Standard)",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseB",
+      "name": "Musical Equipment Case (Large)",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseC",
+      "name": "Musical Equipment Case (Drawers)",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseD",
+      "name": "Musical Equipment Case (Small, Long)",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseE",
+      "name": "Musical Equipment Case (Small, Square)",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseF",
+      "name": "Musical Equipment Case (Cabinet)",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumSynthKeyboardA",
+      "name": "Electric Keyboard",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/KineticSiphonTrapLiset",
+      "name": "Kinetic Siphon Trap Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropNoraNightShip",
+      "name": "Nightwave Landing Craft Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayBlack",
+      "name": "Hood Display Black Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayDefault",
+      "name": "Hood Display Teal Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayGrey",
+      "name": "Hood Display Grey Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropSentientCore",
+      "name": "Glowing Sentient Core Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropSimarisOfferings",
+      "name": "Simaris Offerings Replica Console",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/LisetPropSimarisResearch",
+      "name": "Simaris Research Replica Console",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Nightwave/GlassmakerShipDeco",
+      "name": "Nihil's Oubliette",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/NoraNightBobbleHead",
+      "name": "Noggle Statue - Nora Night",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/NoraSeasonFourOrnament",
+      "name": "Nightwave Ornament",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/NoraSeasonThreeOrnament",
+      "name": "Glassmaker Ornament",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/NoraSeasonTwoOrnament",
+      "name": "Emissary Ornament",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/NoraWolfOrnament",
+      "name": "Saturn Six Ornament",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/OfficeChairItem",
+      "name": "Normal Office Chair",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Plushies/PlushyAdis",
+      "name": "Adis Floof Bloom",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Plushies/PlushyKubrodonRareDirty",
+      "name": "Gral's Kubrodon Floof",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Plushies/PlushyPobbersUncommonDirty",
+      "name": "Gral's Pobber Floof",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Plushies/PlushyThumperMediumDirty",
+      "name": "Gral's Thumper Floof",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/Props/Nokko/LisetPropOroPlanterSmallNoTree",
+      "name": "Orokin Tree Planter",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/StickerPictureFrame",
+      "name": "Display - Peely Pix",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/SumpScrawlPosterA",
+      "name": "Sump Kigah Stencil",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/SumpScrawlPosterB",
+      "name": "Sump War Scrawl Stencil",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/SumpScrawlPosterC",
+      "name": "Sump Raid Stencil",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/AlbrechtsChair",
+      "name": "Albrecht's Workstool Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/AlbrechtsDesk",
+      "name": "Albrecht's Workbench Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoBarA",
+      "name": "Lastbloom Bartop Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoBedA",
+      "name": "Lastbloom Lounger Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkFernA",
+      "name": "Lastbloom Frondulyte Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkPalmA",
+      "name": "Lastbloom Dendric Topiaroid Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkPalmB",
+      "name": "Lastbloom Dendric Tower Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantA",
+      "name": "Lastbloom Sprathic Bud Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantB",
+      "name": "Lastbloom Sprathic Shrub Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantC",
+      "name": "Lastbloom Nikean Sprout Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantD",
+      "name": "Lastbloom Nikean Sapling Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantE",
+      "name": "Lastbloom Nikean Foliax",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandCasinoA",
+      "name": "The Fornax Informer Lastbloom Newsstand",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandDocksA",
+      "name": "The Fornax Informer Manifold Newsstand",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandJunkyardA",
+      "name": "The Fornax Informer Rustgarden Newsstand",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperStackA",
+      "name": "The Fornax Informer Newspaper Stack",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceBloom",
+      "name": "Ace of Blooms Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceCore",
+      "name": "Ace of Cores Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceMoon",
+      "name": "Ace of Moons Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceSun",
+      "name": "Ace of Suns Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackBloom",
+      "name": "Jack of Blooms Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackCore",
+      "name": "Jack of Cores Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackMoon",
+      "name": "Jack of Moons Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackSun",
+      "name": "Jack of Suns Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJoker",
+      "name": "Joker Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingBloom",
+      "name": "King of Blooms Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingCore",
+      "name": "King of Cores Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingMoon",
+      "name": "King of Moons Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingSun",
+      "name": "King of Suns Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenBloom",
+      "name": "Queen of Blooms Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenCore",
+      "name": "Queen of Cores Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenMoon",
+      "name": "Queen of Moons Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenSun",
+      "name": "Queen of Suns Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChip",
+      "name": "Lastbloom Chip Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommon",
+      "name": "Fornax Bit Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileA",
+      "name": "Handful of Bits Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileB",
+      "name": "Small Pile of Bits Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileC",
+      "name": "Large Pile of Bits Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileD",
+      "name": "Stack of Bits Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileA",
+      "name": "Handful of Chips Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileB",
+      "name": "Small Pile of Chips Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileC",
+      "name": "Large Pile of Chips Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileD",
+      "name": "Stack of Chips Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolen",
+      "name": "Stolen Lastbloom Chip Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileA",
+      "name": "Handful of Stolen Chips Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileB",
+      "name": "Small Pile of Stolen Chips Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileC",
+      "name": "Large Pile of Stolen Chips Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileD",
+      "name": "Stack of Stolen Chips Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SecurityBypass",
+      "name": "Fornax Security Bypass Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientCageLarge",
+      "name": "Large Fornax Strongbox Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientCageSmall",
+      "name": "Small Fornax Strongbox Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugCrate",
+      "name": "Bloom Consignment Crate Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrn",
+      "name": "Closed Flora Planter Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrnEmpty",
+      "name": "Empty Flora Planter Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrnOpen",
+      "name": "Open Flora Planter Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientFinalSafeClosed",
+      "name": "Hunra's Safe Decoration",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/VoidPlumeAOrnament",
+      "name": "Voidplume Down Ornament",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/VoidPlumeBOrnament",
+      "name": "Voidplume Vane Ornament",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/ShipDecos/WolfBobbleHead",
+      "name": "Noggle Statue - The Wolf",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
       "id": "items:/Lotus/Types/Items/ShipFeatureItems/AdvancedOrdisFeatureItem",
       "name": "Advanced Cephalon Segment",
       "categories": [
@@ -16529,6 +19020,54 @@
       "legacyHints": [
         "data:syndicate/steel-meridian-medallions"
       ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Titles/BryskoTitle",
+      "name": "The Last 'Frame Of Fornax Honoria",
+      "categories": [
+        "Honoria"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Titles/HaulersTitle",
+      "name": "Clocked In Honoria",
+      "categories": [
+        "Honoria"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Titles/LoungeTitle",
+      "name": "Larynde's Front Row Honoria",
+      "categories": [
+        "Honoria"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Titles/RustgardenTitle",
+      "name": "Amn-Orlin Honoria",
+      "categories": [
+        "Honoria"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
     },
     {
       "id": "items:/Lotus/Types/Items/UnlockArbitrationKeyItem",
@@ -24564,20 +27103,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosRareGemACutBlueprint",
-      "name": "Stellated Necrathene Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/deimos/otak"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint",
       "name": "Titan Extractor Blueprint",
       "categories": [
@@ -24605,102 +27130,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonGemACutABlueprint",
-      "name": "Tear Azurite Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:node/saturn/variant-team-annihilation",
-        "data:vendor/cetus/suumbaat"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonGemBCutABlueprint",
-      "name": "Esher Devar Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:node/saturn/variant-team-annihilation",
-        "data:vendor/cetus/suumbaat"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonOreAAlloyABlueprint",
-      "name": "Pyrotic Alloy Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:node/saturn/variant-team-annihilation",
-        "data:vendor/cetus/suumbaat"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonOreBAlloyABlueprint",
-      "name": "Coprite Alloy Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:node/saturn/variant-team-annihilation",
-        "data:resourcebyavatar/narmer-thumper",
-        "data:resourcebyavatar/narmer-thumper-bull",
-        "data:resourcebyavatar/narmer-thumper-doma",
-        "data:resourcebyavatar/tusk-thumper",
-        "data:resourcebyavatar/tusk-thumper-bull",
-        "data:resourcebyavatar/tusk-thumper-doma",
-        "data:vendor/cetus/suumbaat"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/EidolonGemACutABlueprint",
-      "name": "Radian Sentirum Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/cetus/suumbaat",
-        "data:vendor/syndicate/operational-supply"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/EidolonGemBCutABlueprint",
-      "name": "Heart Nyth Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/cetus/suumbaat",
-        "data:vendor/syndicate/operational-supply"
       ]
     },
     {
@@ -24749,51 +27178,6 @@
       "legacyHints": [
         "data:vendor/cetus/suumbaat",
         "data:vendor/syndicate/ostron"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/RareOreAAlloyABlueprint",
-      "name": "Auroxium Alloy Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:node/saturn/variant-team-annihilation",
-        "data:vendor/cetus/suumbaat"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/UncommonGemACutABlueprint",
-      "name": "Marquise Veridos Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:node/saturn/variant-team-annihilation",
-        "data:vendor/cetus/suumbaat"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/UncommonOreAAlloyABlueprint",
-      "name": "Fersteel Alloy Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:node/saturn/variant-team-annihilation",
-        "data:vendor/cetus/suumbaat"
       ]
     },
     {
@@ -25754,6 +28138,21 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/OperatorArmour/Hood/RealOperatorWolfHoodBlueprint",
+      "name": "Wolf Hood blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
       ]
     },
     {
@@ -33239,6 +35638,456 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/ArcaPlasmorSolsticeSkinBlueprint",
+      "name": "Arca Plasmor Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/AtomosSolsticeSkinBlueprint",
+      "name": "Atomos Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/BurstonSolsticeSkinBlueprint",
+      "name": "Burston Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/CephGaundaoSkinBlueprint",
+      "name": "Guandao Synoid Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/CephPyranaSkinBlueprint",
+      "name": "Pyrana Synoid Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/CephRubicoSkinBlueprint",
+      "name": "Rubico Synoid Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/CorinthSolsticeSkinBlueprint",
+      "name": "Corinth Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/CycronSolsticeSkinBlueprint",
+      "name": "Cycron Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/DaggerAxeBlueprint",
+      "name": "Scindo Dagger-Axe Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/DesertAtteraxSkinBlueprint",
+      "name": "Atterax Desert-Camo Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/DesertGrinlokSkinBlueprint",
+      "name": "Grinlok Desert-Camo Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/DesertHekSkinBlueprint",
+      "name": "Hek Desert-Camo Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/DesertKarakSkinBlueprint",
+      "name": "Karak Desert-Camo Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/DesertMarelokSkinBlueprint",
+      "name": "Marelok Desert-Camo Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/DesertTonkorSkinBlueprint",
+      "name": "Tonkor Desert-Camo Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/DualDaggerAxeBlueprint",
+      "name": "Dual Zoren Dagger-Axe Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/DualKeresSolsticeSkinBlueprint",
+      "name": "Dual Keres Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/FulminSolsticeSkinBlueprint",
+      "name": "Fulmin Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/GalatineSolsticeSkinBlueprint",
+      "name": "Galatine Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/GramSolsticeSkinBlueprint",
+      "name": "Gram Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/GrnAxeBlueprint",
+      "name": "Scindo Manticore Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/GrnHammerBlueprint",
+      "name": "Fragor Brokk Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/GuandaoSolsticeSkinBlueprint",
+      "name": "Guandao Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/IgnisSolsticeSkinBlueprint",
+      "name": "Ignis Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/LenzSolsticeSkinBlueprint",
+      "name": "Lenz Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/ScindoSolsticeSkinBlueprint",
+      "name": "Scindo Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/ShockExergisSkinBlueprint",
+      "name": "Exergis Shock-Camo Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/ShockFalcorSkinBlueprint",
+      "name": "Falcor Shock-Camo Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/ShockPlinxSkinBlueprint",
+      "name": "Plinx Shock-Camo Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/Skins/TatsuSolsticeSkinBlueprint",
+      "name": "Tatsu Solstice Skin Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:nightwave/cred-offerings"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Recipes/Weapons/SnipetronBlueprint",
       "name": "Snipetron Blueprint",
       "categories": [
@@ -33807,25 +36656,6 @@
         "data:drop:node:deimos:armatus",
         "data:missionreward/deimos/armatus",
         "data:missionreward/deimos/armatus/rotationb",
-        "data:vendor/sanctum/loid"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
-      "name": "Glove Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:drop:node:deimos:armatus",
-        "data:market/credits",
-        "data:missionreward/deimos/armatus",
-        "data:missionreward/deimos/armatus/rotationb",
-        "data:node/deimos/armatus",
         "data:vendor/sanctum/loid"
       ]
     },
@@ -37195,6 +40025,236 @@
       "legacyHints": []
     },
     {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageNightwaveAmirHijackGlyph",
+      "name": "Dj Shockwave Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImagePixelAmir",
+      "name": "Amir Pixel Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImagePixelAoi",
+      "name": "Aoi Pixel Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImagePixelArthur",
+      "name": "Arthur Pixel Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImagePixelEleanor",
+      "name": "Eleanor Pixel Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImagePixelLettie",
+      "name": "Lettie Pixel Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImagePixelQuincy",
+      "name": "Quincy Pixel Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/FireIceCompanionGlyph",
+      "name": "Contrathermal Companion Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/ImageWolfBright",
+      "name": "Wolf Of Saturn Six Glyph - Bright",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/ImageWolfDark",
+      "name": "Wolf Of Saturn Six Glyph - Dark",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/Minigames/MinigameGlyphPixelPerfectA",
+      "name": "Pixel Perfect Jillian Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/Minigames/MinigameGlyphPixelPerfectB",
+      "name": "Pixel Perfect Lillian Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/Minigames/MinigameGlyphPixelPerfectC",
+      "name": "Pixel Perfect Anna Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/Minigames/MinigameGlyphPixelPerfectD",
+      "name": "Pixel Perfect Goon Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/Minigames/MinigameGlyphStickerA",
+      "name": "Caliber Chicks 2 Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/Minigames/MinigameGlyphStickerB",
+      "name": "Jillian Killian Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/Minigames/MinigameGlyphStickerC",
+      "name": "Lillian Killian Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/Minigames/MinigameGlyphStickerD",
+      "name": "Anna Ki Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/AvatarImages/Seasonal/DOTD2025NoraGlyph",
+      "name": "Nora Night Catrina Glyph",
+      "categories": [
+        "Glyphs"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
       "id": "items:/Lotus/Types/StoreItems/Boosters/AffinityBoosterStoreItem",
       "name": "Affinityboosterstoreitem",
       "categories": [
@@ -37753,6 +40813,44 @@
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerGammaItemA",
+      "name": "Gamma",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerTransmissionItemA",
+      "name": "Transmission",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/SuitCustomizations/OperatorScleraTinter",
+      "name": "Sclera Tint Eyedrops",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:crafting"
+      ]
     },
     {
       "id": "items:/Lotus/Types/TauFornax/Quest/OneMillionChipsItem",
@@ -38921,6 +42019,410 @@
       "legacyHints": []
     },
     {
+      "id": "items:/Lotus/Upgrades/Skins/Armor/Daybreak/DaybreakArmourA",
+      "name": "Daybreak Shoulder Plates",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Armor/Daybreak/DaybreakArmourC",
+      "name": "Daybreak Chest Plate",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Armor/Daybreak/DaybreakArmourL",
+      "name": "Daybreak Leg Plates",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Armor/NWIIIBossArmor/NWIIIBossAArmor",
+      "name": "Frakta Shoulder Guard",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Armor/SumpDaxBruteArmour/SumpDaxBruteArmourA",
+      "name": "Sump Pauldrons",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Armor/SumpDaxSet/SumpDaxShawlArmourC",
+      "name": "Sump Shawl Syandana",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:crafting"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Armor/Wolf/TennoWolfAArmor",
+      "name": "Saturn Six Shoulder Plates",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Armor/Wolf/TennoWolfCArmor",
+      "name": "Saturn Six Chest Plate",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Armor/Wolf/TennoWolfLArmor",
+      "name": "Saturn Six Knee Plates",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Clan/GlassmakerEmblemItem",
+      "name": "Glassmaker Emblem",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Clan/NoraSeasonTwoBadgeItem",
+      "name": "Emissary Emblem",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Clan/RadioLegionBadgeItem",
+      "name": "Nightwave Emblem",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Clan/WolfBadgeItem",
+      "name": "Saturn Six Emblem",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Crowns/SumpDaxCrown",
+      "name": "Sump Signa",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:crafting"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Crowns/SumpKigahCrown",
+      "name": "Kigah Signa",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:crafting"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxArchgunSkin",
+      "name": "Dazannah Archgun Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxBowSkin",
+      "name": "Dazannah Bow Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxHammerSkin",
+      "name": "Dazannah Hammer Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxKatanaSkin",
+      "name": "Dazannah Nikana Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxKunaiSkin",
+      "name": "Dazannah Kunai Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxLeverRifleSkin",
+      "name": "Dazannah Lever Rifle Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxMageStaffSkin",
+      "name": "Dazannah Staff Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxTeshinGlaiveSkin",
+      "name": "Dazannah Glaive Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Effects/FootstepsEidolon",
+      "name": "Eidolon Ephemera",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:crafting"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Effects/LushEphemera",
+      "name": "Verdant Ephemera",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025AtomosSkin",
+      "name": "Atomos Day Of The Dead Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025OkinaSkin",
+      "name": "Okina Day Of The Dead Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025OperatorMask",
+      "name": "Kayota Day Of The Dead Mask",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025SentinelMask",
+      "name": "Calaverita Sentinel Mask",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025SentinelTail",
+      "name": "Calaverita Sentinel Tail",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025SentinelWings",
+      "name": "Calaverita Sentinel Wing",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025SheduSkin",
+      "name": "Shedu Day Of The Dead Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025TaxonSkin",
+      "name": "Taxon Day Of The Dead Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
       "id": "items:/Lotus/Upgrades/Skins/Horse/HorseHelmetDrapery",
       "name": "Aumen Chamfron",
       "categories": [
@@ -38949,6 +42451,191 @@
       "name": "Aumen Tail",
       "categories": [
         "WeaponSkins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Horse/SumpDaxHorseHelmet",
+      "name": "Dazannah Chamfron",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Horse/SumpDaxHorseSaddle",
+      "name": "Dazannah Saddle",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Horse/SumpOrokinHorseBodySkin",
+      "name": "Sump Kaithe Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Hoverboard/HoverboardStickerInfested",
+      "name": "Ancient",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:wfitems:loc:hallowed-flame-endurance-caches-rotation-a",
+        "data:wfitems:loc:hallowed-flame-mission-caches-rotation-a"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Hoverboard/HoverboardStickerWolf",
+      "name": "Wolf",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:wfitems:loc:wolf-of-saturn-six"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Liset/GrineerShip/LisetGrineerShipDOTD",
+      "name": "Skaut Day Of The Dead Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Liset/GrineerShip/LisetGrineerShipPrimeSkin",
+      "name": "Skaut Prime Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:crafting"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/MeleeDangles/CephalonSugatraDangle",
+      "name": "Boolean Sugatra",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Nightwave/CephPolearmSkin",
+      "name": "Heuris Polearm Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Nightwave/DayBreakGlaiveSkin",
+      "name": "Glaive Daybreak Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Nightwave/DaybreakCedoSkin",
+      "name": "Cedo Daybreak Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Nightwave/DaybreakNukorSkin",
+      "name": "Nukor Daybreak Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Operator/Accessories/NoraEarpiece",
+      "name": "Nightwave Earpieces",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Operator/BodySuits/BodySuitAdultDrifterB",
+      "name": "Drifter Keeler Suit",
+      "categories": [
+        "Skins"
       ],
       "cause": "unresolved",
       "rootCause": "no-source-evidence",
@@ -39153,6 +42840,520 @@
       "name": "Bun High Curl",
       "categories": [
         "WeaponSkins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Operator/Hoods/HoodAdultDrifterB",
+      "name": "Drifter Keeler Hood",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Operator/Leggings/LeggingsAdultDrifterB",
+      "name": "Drifter Keeler Pants",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Operator/Skirts/SkirtOperatorCatulast",
+      "name": "Catulast Operator Sylket",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Operator/Sleeves/SleevesAdultDrifterB",
+      "name": "Drifter Keeler Sleeves",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Operator/Tattoos/TattooTennoB",
+      "name": "Ligumi Ink",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Operator/Tattoos/TattooTennoC",
+      "name": "Yoshijo Ink",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Operator/Tattoos/TattooTennoD",
+      "name": "Miyeti Ink",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Operator/Tattoos/TattooTennoF",
+      "name": "Fumiro Ink",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Scarves/CGlaiveDaxSquareCape",
+      "name": "Cleaving Glaive Square Syandana",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Scarves/CGlaiveDaxTwoTailsCape",
+      "name": "Cleaving Glaive Two Tails Syandana",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Scarves/CephSyandana",
+      "name": "Boolean Syandana",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Scarves/DOTD2025MonarchSyandana",
+      "name": "Monarcierro Day Of The Dead Syandana",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Scarves/SumpDaxDoubleWarbanner",
+      "name": "Sump Warbanner Syandana",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:crafting"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Scarves/TennoWolfBackpack",
+      "name": "Saturn Six Syandana",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sentinels/Wings/GardenerWings",
+      "name": "Verd-Ie Sentinel Wings",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:drop:ebcc4c4c6e",
+        "data:vendor/syndicate/the-holdfasts",
+        "data:vendor/zariman/holdfasts"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/DuvDragonSigil",
+      "name": "Orowyrm's Rage Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/GlassmakerSigil",
+      "name": "Glassmaker Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/NightwaveAmirSigil",
+      "name": "Dj Shockwave Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/NoraSeasonTwoSigil",
+      "name": "Emissary Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/RadioLegionSigil",
+      "name": "Nightwave Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/CaviaRankFive",
+      "name": "Cavia Illuminate Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/CaviaRankFour",
+      "name": "Cavia Scholar Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/CaviaRankOne",
+      "name": "Cavia Assistant Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/CaviaRankThree",
+      "name": "Cavia Colleague Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/CaviaRankTwo",
+      "name": "Cavia Researcher Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/HexRankFive",
+      "name": "Pizza Party Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/HexRankFour",
+      "name": "Hot & Fresh Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/HexRankOne",
+      "name": "Leftovers Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/HexRankThree",
+      "name": "2-For-1 Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/HexRankTwo",
+      "name": "Fresh Slice Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFive",
+      "name": "Blockbuster Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFour",
+      "name": "Celebrity Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankOne",
+      "name": "Curiosity Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankThree",
+      "name": "Headliner Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankTwo",
+      "name": "Feature Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilArbitersOfHexisA",
+      "name": "Arbiters Of Hexis Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Sigils/WolfSigil",
+      "name": "Saturn Six Sigil",
+      "categories": [
+        "Sigils"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Weapons/DSPistols/BroncoSpectre",
+      "name": "Protokol Spectre Pistol Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Weapons/DSPistols/FurisVekesk",
+      "name": "Protokol Vekesk Pistol Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Weapons/DSPistols/LatoTekna",
+      "name": "Protokol Tekna Pistol Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Weapons/DSPistols/LexHammer",
+      "name": "Protokol 95 Pistol Skin",
+      "categories": [
+        "Skins"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Upgrades/Skins/Weapons/Rapier/LasOcelotRapierSkin",
+      "name": "Viktor's Rapier Skin",
+      "categories": [
+        "Skins"
       ],
       "cause": "unresolved",
       "rootCause": "no-source-evidence",
@@ -42722,7 +46923,7 @@
     },
     {
       "id": "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint",
-      "name": "Untranslated recipe: Operator Training Amp Blueprint",
+      "name": "Mote Amp Blueprint",
       "categories": [
         "Recipes",
         "blueprint"

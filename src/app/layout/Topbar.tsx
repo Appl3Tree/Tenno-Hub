@@ -916,7 +916,9 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
             case "mr":        setMasteryRank(mrDraft.trim() === "" ? null : clampInt(mrDraft, 0)); break;
             case "credits":   setCredits(clampInt(creditsDraft, 0)); break;
             case "platinum":  setPlatinum(clampInt(platDraft, 0)); break;
-            case "accountId": setAccountId(accountDraft.trim()); break;
+            case "accountId":
+                if (!setAccountId(accountDraft.trim())) setProfileStatus("Use a separate profile or replace the full backup to change accounts.");
+                break;
         }
         setActiveField(null);
     }

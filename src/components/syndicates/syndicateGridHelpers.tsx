@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- Shared formatting helpers and small view fragments live together here. */
 // Syndicate grid helper utilities and small UI components.
 // Extracted from SyndicatesGrid.tsx as part of Phase 5 file decomposition.
 
@@ -5,6 +6,7 @@ import { SY } from "../../domain/ids/syndicateIds";
 import type { SyndicateVendorEntry } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
 import { CANONICAL_SYNDICATES, type CanonicalSyndicate, type Relationship } from "./syndicateData";
 import { getStandingCapPerDay } from "../../domain/logic/syndicateEngine";
+import { spendableStandingRange } from "../../domain/account/standingReconciliation";
 
 export function pillClass(active: boolean): string {
     return [
@@ -51,11 +53,7 @@ export function standingRangeForSyndicate(
     canon: CanonicalSyndicate,
     rank: number
 ): { min: number; max: number } | null {
-    if (canon.id === SY.CEPHALON_SIMARIS) return { min: 0, max: 125_000 };
-    if (canon.id === SY.NIGHTCAP) return { min: 0, max: 16 };
-    return canon.model === "standing" || canon.model === "event-standing"
-        ? rankStandingRange(rank)
-        : null;
+    return spendableStandingRange(canon.id, rank) ?? null;
 }
 
 export function computeDailyStandingCap(mr: number | null): { cap: number; isEstimated: boolean } {
@@ -309,15 +307,15 @@ export function computeRankedCombos(primaryCanon: CanonicalSyndicate[]): RankedC
 
 // ===== Flat offering list from a vendor entry =====
 
-export function flattenOfferings(entry: SyndicateVendorEntry | null): Array<{ vendorId: string; name: string }> {
+export function flattenOfferings(entry: SyndicateVendorEntry | null): Array<import("../../domain/catalog/syndicates/syndicateVendorCatalog").SyndicateOffering & { vendorId: string }> {
     if (!entry) return [];
-    const vendors = (entry as any).vendors as Array<{ id: string; offerings: Array<{ name: string }> }> | undefined;
+    const vendors = entry.vendors;
     if (Array.isArray(vendors) && vendors.length > 0) {
         return vendors.flatMap((v) =>
-            (v.offerings ?? []).map((o) => ({ vendorId: v.id, name: o.name }))
+            (v.offerings ?? []).map((o) => ({ ...o, vendorId: v.id }))
         );
     }
-    return (entry.offerings ?? []).map((o) => ({ vendorId: "main", name: o.name }));
+    return (entry.offerings ?? []).map((o) => ({ ...o, vendorId: "main" }));
 }
 
 // ===== Collect unique currencies used by a vendor entry's offerings =====
@@ -333,13 +331,13 @@ export function collectCurrencyNames(entry: SyndicateVendorEntry | null): string
         }
     }
 
-    const vendors = (entry as any).vendors as Array<{ offerings: Array<{ costs: any[] }> }> | undefined;
+    const vendors = entry.vendors;
     if (Array.isArray(vendors) && vendors.length > 0) {
         for (const v of vendors) {
             for (const o of v.offerings ?? []) checkCosts(o.costs);
         }
     } else {
-        for (const o of entry.offerings ?? []) checkCosts((o as any).costs);
+        for (const o of entry.offerings ?? []) checkCosts(o.costs);
     }
 
     return [...names].sort();

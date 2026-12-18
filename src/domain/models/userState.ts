@@ -9,6 +9,7 @@ import type {
 
 export type PageKey =
     | "dashboard"
+    | "account_profile"
     | "world_state"
     | "search_detail"
     | "prereqs"
@@ -28,6 +29,7 @@ export type PageKey =
     | "build_planner"
     | "portau_solver"
     | "komi_solver"
+
     | "relic_planner"
     | "relics";
 
@@ -115,8 +117,12 @@ export interface UserGoalV1 {
 }
 
 export interface UserStateV2 {
-    /** Progress historically stored in separate browser keys. */
+    /** Progress stored historically in separate browser keys. */
     progressExtras?: Record<string, string>;
+    accountObservations?: import("../account/profileObservations").AccountObservations;
+    vendorAcquisitionEvidence?: Record<string, boolean>;
+    vendorEvidenceMigrated?: boolean;
+
     meta: UserMetaV2;
     player: UserPlayerV2;
     ui: UserUiV2;

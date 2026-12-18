@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import CHALLENGES_RAW from "../../external/browse-wf/challenges.json";
 import DICT_RAW from "../../external/overframe-gg/dict.json";
 import { useTrackerStore } from "../store/store";
+import { isChallengeProgressComplete as isChallengeComplete } from "../domain/account/challengeIdentity";
 
 interface ChallengeEntry {
     uniqueName: string;
@@ -54,17 +55,6 @@ const ALL_CHALLENGES: ChallengeEntry[] = Object.values(
 
 const EMPTY_PROGRESS: Record<string, number> = {};
 const EMPTY_COMPLETED: Record<string, boolean> = {};
-
-function isChallengeComplete(
-    c: ChallengeEntry,
-    progress: Record<string, number>,
-    completed: Record<string, boolean>
-): boolean {
-    if (completed[c.uniqueName]) return true;
-    const prog = progress[c.uniqueName] ?? 0;
-    if (c.requiredCount !== undefined && c.requiredCount > 0) return prog >= c.requiredCount;
-    return prog > 0;
-}
 
 type FilterMode = "all" | "completed" | "incomplete";
 
@@ -221,7 +211,7 @@ export default function Challenges() {
                     {filtered.map(c => {
                         const name = loc(c.name);
                         const desc = loc(c.description);
-                        const progress = challengeProgress[c.uniqueName] ?? 0;
+                        const progress = challengeProgress[c.uniqueName];
                         const done = isChallengeComplete(c, challengeProgress, challengeCompleted);
                         const hasRequired = c.requiredCount !== undefined && c.requiredCount > 0;
                         const imgUrl = getChallengeImage(c);
@@ -279,7 +269,7 @@ export default function Challenges() {
                                     )}
 
                                     {/* In-progress bar */}
-                                    {hasImportedData && hasRequired && !done && progress > 0 && (
+                                    {hasImportedData && hasRequired && !done && progress !== undefined && progress > 0 && (
                                         <div className="mt-0.5">
                                             <div className="w-full h-1 rounded-full bg-slate-700 overflow-hidden">
                                                 <div
@@ -296,6 +286,9 @@ export default function Challenges() {
                                         <div className="text-[9px] text-slate-600 font-mono">
                                             0 / {c.requiredCount!.toLocaleString()}
                                         </div>
+                                    )}
+                                    {hasImportedData && !done && (progress === undefined || !hasRequired) && (
+                                        <div className="text-[9px] text-slate-500">Completion unknown</div>
                                     )}
                                 </div>
                             </div>

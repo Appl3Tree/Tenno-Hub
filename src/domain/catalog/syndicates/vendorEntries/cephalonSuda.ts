@@ -87,7 +87,7 @@ export const CEPHALON_SUDA_VENDOR_ENTRY: SyndicateVendorEntry = {
     offerings: [
         // Rank 1: Competent
         { name: "Cephalon Suda Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 1_000 }] },
-        { name: "5x Shield Osprey Specter", rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
+        { name: "5x Shield Osprey Specter", quantityGranted: 5, repeatable: true, rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
         { name: "Query Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
         { name: "Searching Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 5_000 }] },
         { name: "Pattern Match Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 7_500 }] },

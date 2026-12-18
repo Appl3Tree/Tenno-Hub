@@ -1,116 +1,13 @@
 // ===== FILE: src/utils/profileImport.ts =====
 // src/utils/profileImport.ts
 import type { SyndicateState } from "../domain/types";
-import { isOverLevelWeapon } from "../domain/catalog/overLevelWeapons";
+import { getEquipmentMasteryThreshold } from "../domain/catalog/masteryEquipment";
+import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
 import { STAR_CHART_SOURCE_ID_TO_NODE_ID } from "../domain/catalog/starChart/nodes";
-
-// ---------------------------------------------------------------------------
-// Affiliation tag → canonical syndicate ID mapping.
-// Warframe API uses raw tag strings (e.g. "ArbitersSyndicate") while this app
-// uses internal canonical IDs (e.g. "syndicate_arbiters_of_hexis"). Unknown
-// tags are skipped during import.
-// ---------------------------------------------------------------------------
-export const AFFILIATION_TAG_TO_SYNDICATE_ID: Record<string, string> = {
-    // Relay faction syndicates
-    "SteelMeridianSyndicate":   "syndicate_steel_meridian",
-    "ArbitersSyndicate":        "syndicate_arbiters_of_hexis",
-    "CephalonSudaSyndicate":    "syndicate_cephalon_suda",
-    "PerrinSyndicate":          "syndicate_perrin_sequence",
-    "RedVeilSyndicate":         "syndicate_red_veil",
-    "NewLokaSyndicate":         "syndicate_new_loka",
-    // Cetus
-    "CetusSyndicate":           "syndicate_ostron",
-    "QuillsSyndicate":          "syndicate_quills",
-    // Fortuna
-    "SolarisSyndicate":         "syndicate_solaris_united",
-    "VoxSyndicate":             "syndicate_vox_solaris",
-    "VentKidsSyndicate":        "syndicate_ventkids",
-    // Necralisk / Deimos
-    "EntratiSyndicate":         "syndicate_entrati",
-    "NecraloidSyndicate":       "syndicate_necraloid",
-    "EntratiLabSyndicate":      "syndicate_cavia",
-    // Chrysalith / Zariman
-    "ZarimanSyndicate":         "syndicate_holdfasts",
-    // 1999
-    "HexSyndicate":             "syndicate_hex_1999",
-    // Miscellaneous
-    "LibrarySyndicate":         "syndicate_cephalon_simaris",
-    "ConclaveSyndicate":        "syndicate_conclave",
-    "KahlSyndicate":            "syndicate_kahls_garrison",
-    "NightcapJournalSyndicate": "syndicate_nightcap",
-    // Nightwave — all seasons map to the same canonical ID; the import takes
-    // the highest Title value found across multiple entries.
-    "RadioLegion2Syndicate":             "syndicate_nightwave",
-    "RadioLegionIntermission1Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission2Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission3Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission4Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission5Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission6Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission7Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission8Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission9Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission10Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission11Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission12Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission13Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission14Syndicate": "syndicate_nightwave",
-    "RadioLegionIntermission15Syndicate": "syndicate_nightwave",
-};
-
-/**
- * Maps warframestat.us `dailyStanding` subkeys to reset tracker task IDs.
- * When `remaining === 0`, those task IDs are marked done in the WarframeResetTracker.
- *
- * The warframestat.us API nests these under `json.dailyStanding` (camelCase),
- * NOT as top-level `DailyAffiliation*` fields.
- *
- * `bucket` matches the WarframeResetTracker localStorage completed-ID arrays:
- *   "primary_daily"  → completedPrimaryDailyTaskIds
- *   "conclave_daily" → completedConclaveDailyTaskIds
- */
-const DAILY_STANDING_KEY_MAP: Array<{
-    key: string;
-    taskIds: string[];
-    bucket: "primary_daily" | "conclave_daily";
-}> = [
-    // Relay factions share one pool — mark all six done when `daily === 0`
-    { key: "daily",      taskIds: ["standing_steel_meridian", "standing_arbiters", "standing_suda", "standing_perrin", "standing_red_veil", "standing_new_loka"], bucket: "primary_daily" },
-    // Conclave standing lives in the conclave-daily bucket
-    { key: "conclave",   taskIds: ["conclave_daily_standing"], bucket: "conclave_daily" },
-    { key: "simaris",    taskIds: ["standing_cephalon_simaris"], bucket: "primary_daily" },
-    { key: "ostron",     taskIds: ["standing_ostron"],           bucket: "primary_daily" },
-    { key: "quills",     taskIds: ["standing_the_quills"],       bucket: "primary_daily" },
-    { key: "solaris",    taskIds: ["standing_solaris"],          bucket: "primary_daily" },
-    { key: "ventKids",   taskIds: ["standing_ventkids"],         bucket: "primary_daily" },
-    { key: "voxSolaris", taskIds: ["standing_vox_solaris"],      bucket: "primary_daily" },
-    { key: "entrati",    taskIds: ["standing_entrati"],          bucket: "primary_daily" },
-    { key: "necraloid",  taskIds: ["standing_necraloid"],        bucket: "primary_daily" },
-    { key: "holdfasts",  taskIds: ["standing_the_holdfasts"],    bucket: "primary_daily" },
-    { key: "kahl",       taskIds: [],                            bucket: "primary_daily" }, // no task in tracker
-    { key: "cavia",      taskIds: ["standing_cavia"],            bucket: "primary_daily" },
-    { key: "hex",        taskIds: ["standing_the_hex"],          bucket: "primary_daily" },
-    // dailyFocus is a separate top-level field handled below
-];
-
-/** Maximum achievable rank per canonical syndicate ID. */
-export const SYNDICATE_MAX_RANK: Record<string, number> = {    "syndicate_nightwave":          180,
-    "syndicate_necraloid":          3,
-    "syndicate_kahls_garrison":     5,
-    // All others default to 5 (handled below)
-};
-
-/** Minimum rank per canonical syndicate ID (relay factions can go negative). */
-export const SYNDICATE_MIN_RANK: Record<string, number> = {
-    "syndicate_steel_meridian":     -2,
-    "syndicate_arbiters_of_hexis":  -2,
-    "syndicate_cephalon_suda":      -2,
-    "syndicate_perrin_sequence":    -2,
-    "syndicate_red_veil":           -2,
-    "syndicate_new_loka":           -2,
-};
+import { readProfileObservations, syndicatesFromObservations, type AccountObservations } from "../domain/account/profileObservations";
 
 export type ProfileImportResult = {
+    accountObservations?: AccountObservations;
     displayName: string;
     masteryRank: number | null;
 
@@ -162,7 +59,19 @@ export type ProfileImportResult = {
     };
 };
 
-function isObject(v: unknown): v is Record<string, any> {
+function challengeStateFromObservations(observations: AccountObservations): ProfileImportResult["challenges"] {
+    if (!observations.challenges) return undefined;
+    const progress: Record<string, number> = {};
+    const completed: Record<string, boolean> = {};
+    for (const row of observations.challenges) {
+        if (!row.id) continue;
+        if (row.progress !== undefined) progress[row.id] = row.progress;
+        if (row.completed !== undefined) completed[row.id] = row.completed;
+    }
+    return { progress, completed };
+}
+
+function isObject(v: unknown): v is Record<string, unknown> {
     return !!v && typeof v === "object" && !Array.isArray(v);
 }
 
@@ -172,26 +81,12 @@ function clampInt(n: unknown, fallback: number): number {
     return Math.max(0, Math.floor(v));
 }
 
-function parseNullableRank(value: unknown): number | null {
-    if (typeof value !== "number" && typeof value !== "string") return null;
-    if (typeof value === "string" && value.trim() === "") return null;
-    const numeric = typeof value === "number" ? value : Number(value);
-    return Number.isFinite(numeric) && numeric >= 0 ? Math.floor(numeric) : null;
-}
-
-function clampIntSigned(n: unknown, fallback: number, min: number, max: number): number {
-    const v = typeof n === "number" ? n : Number(n);
-    if (!Number.isFinite(v)) return fallback;
-    const x = Math.floor(v);
-    return Math.max(min, Math.min(max, x));
-}
-
-function getResultRoot(payload: any): any {
+function getResultRoot(payload: unknown): Record<string, unknown> {
     // Most responses are { Results: [ { ... } ] }
     if (isObject(payload) && Array.isArray(payload.Results) && payload.Results.length > 0) {
-        return payload.Results[0];
+        return isObject(payload.Results[0]) ? payload.Results[0] : {};
     }
-    return payload;
+    return isObject(payload) ? payload : {};
 }
 
 function addXp(
@@ -201,8 +96,8 @@ function addXp(
 ): void {
     if (typeof itemType !== "string" || !itemType.trim()) return;
 
-    const v = typeof xp === "number" ? xp : Number(xp);
-    if (!Number.isFinite(v)) return;
+    if (typeof xp !== "number" || !Number.isSafeInteger(xp) || xp < 0) return;
+    const v = xp;
 
     const key = itemType;
     const next = Math.max(0, Math.floor(v));
@@ -224,76 +119,11 @@ function addXpFromEntries(
     }
 }
 
-/**
- * Returns the mastery XP threshold for an item based on its internal path.
- *
- * Thresholds (rank 30 cumulative XP):
- *   - Weapons (primary, secondary, melee, archwing weapons, sentinel weapons,
- *     companion weapons, exalted/ability weapons): 450,000
- *   - Everything else (warframes, archwings, companions/sentinels, necramechs): 900,000
- */
-function getMasteryThreshold(itemType: string): number {
-    const t = itemType.toLowerCase();
-
-    // Plexus: the Railjack loadout item counts toward mastery like a Warframe (900k XP).
-    if (t === "/lotus/types/game/crewship/railjack/defaultharness") return 900_000;
-
-    // Standard weapons: /Lotus/Weapons/...
-    if (t.includes("/lotus/weapons/")) return 450_000;
-
-    // Sentinel weapons and companion beast/kavat/kubrow weapons (explicit path fragments)
-    if (t.includes("/sentinelweapons/") || t.includes("/beastweapons/")) return 450_000;
-
-    // Exalted / ability weapons embedded under powersuit or type paths.
-    // These are identified by a weapon-type word in the last path segment
-    // (e.g. DoomSword, ExaltedBow, BerserkerMelee, NinjaStormWeapon, ZanukaPetMeleeWeaponIP).
-    const seg = t.split("/").filter(Boolean).pop() ?? "";
-    if (
-        seg.includes("weapon") ||
-        seg.endsWith("melee") ||
-        seg.endsWith("sword") ||
-        seg.endsWith("blade") ||
-        seg.endsWith("bow") ||
-        seg.endsWith("pistol") ||
-        seg.endsWith("pistols") ||
-        seg.endsWith("rifle") ||
-        seg.endsWith("staff") ||
-        seg.endsWith("fist") ||
-        seg.endsWith("claws") ||
-        seg.endsWith("guitar") ||
-        seg.endsWith("book") ||
-        seg.endsWith("sniper")
-    ) {
-        return 450_000;
-    }
-
-    // Warframes, archwings, companions, sentinels, necramechs → 900,000
-    return 900_000;
-}
-
-/**
- * Paths that appear in LoadOutInventory XP data but do NOT grant mastery rank.
- *
- * - Venari / Venari Prime: Khora's exalted ability companion. The game XP-tracks her
- *   separately but she is not listed in the Codex and does not grant mastery.
- */
-const NON_MASTERY_PATHS = new Set<string>([
-    "/Lotus/Powersuits/Khora/Kavat/KhoraKavatPowerSuit",     // Venari
-    "/Lotus/Powersuits/Khora/Kavat/KhoraPrimeKavatPowerSuit" // Venari Prime
-]);
-
 function computeMastered(xpByItem: Record<string, number>): Record<string, boolean> {
     const mastered: Record<string, boolean> = {};
-    for (const [k, xp] of Object.entries(xpByItem)) {
-        // Skip items that carry XP in the profile but don't grant mastery.
-        if (NON_MASTERY_PATHS.has(k)) continue;
-
-        // Overlevel weapons (Kuva/Tenet/Coda/Paracesis) require rank 40, which
-        // involves multiple Forma cycles — their XP is not a reliable mastery signal.
-        // Leave them false here; the player confirms them manually in the UI.
-        if (isOverLevelWeapon(k)) continue;
-
-        mastered[k] = xp >= getMasteryThreshold(k);
+    for (const [path, xp] of Object.entries(xpByItem)) {
+        const threshold = getEquipmentMasteryThreshold(path);
+        if (threshold !== undefined) mastered[path] = xp >= threshold;
     }
     return mastered;
 }
@@ -648,7 +478,7 @@ const SOL_NODE_TO_NODE_ID: Record<string, string> = {
     "SettlementNode20": "node:mr/phobos/opik",
 };
 
-function missionTagToNodeId(tag: string): string | null {
+export function missionTagToNodeId(tag: string): string | null {
     // Direct lookup in our tag mapping table
     const direct = SOL_NODE_TO_NODE_ID[tag];
     if (direct) return direct;
@@ -658,14 +488,16 @@ function missionTagToNodeId(tag: string): string | null {
     if (solarMatch) {
         const planet = normalizePlanetSegment(solarMatch[1]);
         const node   = normalizeNodeSegment(solarMatch[2]);
-        return `node:mr/${planet}/${node}`;
+        const candidate = `node:mr/${planet}/${node}`;
+        return Object.values(SOL_NODE_TO_NODE_ID).includes(candidate) ? candidate : null;
     }
     const proxMatch = tag.match(/\/Lotus\/Missions\/Railjack\/([^/]+)\/([^/]+)/);
     if (proxMatch) {
         const regionRaw = proxMatch[1].replace(/Proxima$/, "");
         const planet = normalizePlanetSegment(regionRaw);
         const node   = normalizeNodeSegment(proxMatch[2]);
-        return `node:mr/${planet}/${node}`;
+        const candidate = `node:mr/${planet}/${node}`;
+        return Object.values(SOL_NODE_TO_NODE_ID).includes(candidate) ? candidate : null;
     }
 
     return null;
@@ -708,7 +540,7 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
         jsonText = extracted;
     }
 
-    let payload: any;
+    let payload: unknown;
     try {
         payload = JSON.parse(jsonText);
     } catch {
@@ -734,6 +566,7 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
     const displayName = typeof displayNameRaw === "string"
         ? displayNameRaw
             // First pass: explicit known problem chars
+            // eslint-disable-next-line no-control-regex -- Remove control characters from imported names.
             .replace(/[\x00-\x1F\x7F\x80-\x9F\u200B-\u200F\u2028-\u202F\uFEFF\uFFFD\uFFFE]/g, "")
             // Second pass: private-use area (E000-F8FF, F0000-FFFFF, 100000-10FFFF)
             .replace(/[\uE000-\uF8FF]/g, "")
@@ -741,61 +574,17 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
             .replace(/[^\p{L}\p{N}\p{M}\p{P}\p{S}\p{Zs}]/gu, "")
             .trim()
         : "";
-    const masteryRank = parseNullableRank(playerLevelRaw);
+    const masteryRank = typeof playerLevelRaw === "number" && Number.isFinite(playerLevelRaw) ? clampInt(playerLevelRaw, 0) : null;
 
     const clan = {
         name: typeof root?.GuildName === "string" ? root.GuildName : undefined,
-        tier: Number.isFinite(Number(root?.GuildTier)) ? clampInt(root.GuildTier, 0) : undefined,
-        clanClass: Number.isFinite(Number(root?.GuildClass)) ? clampInt(root.GuildClass, 0) : undefined,
-        xp: Number.isFinite(Number(root?.GuildXp)) ? clampInt(root.GuildXp, 0) : undefined
+        tier: typeof root?.GuildTier === "number" && Number.isFinite(root.GuildTier) ? clampInt(root.GuildTier, 0) : undefined,
+        clanClass: typeof root?.GuildClass === "number" && Number.isFinite(root.GuildClass) ? clampInt(root.GuildClass, 0) : undefined,
+        xp: typeof root?.GuildXp === "number" && Number.isFinite(root.GuildXp) ? clampInt(root.GuildXp, 0) : undefined
     };
 
-    // Syndicates: root.Affiliations: [{ Tag, Standing, Title, ... }]
-    // We use Title for rank and map the raw API tag to a canonical syndicate ID.
-    // Standing is intentionally not imported — the API reports cumulative/total standing
-    // rather than current standing within the rank, so it cannot be used reliably.
-    const syndicates: SyndicateState[] = [];
-    let nightwaveMaxRank = -1; // track max Nightwave rank across all season entries
-    const NIGHTWAVE_ID = "syndicate_nightwave";
-
-    if (Array.isArray(root?.Affiliations)) {
-        for (const a of root.Affiliations) {
-            if (!isObject(a)) continue;
-            const tag = typeof a.Tag === "string" ? a.Tag : "";
-            if (!tag) continue;
-
-            const canonId = AFFILIATION_TAG_TO_SYNDICATE_ID[tag];
-            if (!canonId) continue; // skip unrecognised syndicates
-
-            const maxRank = SYNDICATE_MAX_RANK[canonId] ?? 5;
-            const minRank = SYNDICATE_MIN_RANK[canonId] ?? 0;
-            const rank = clampIntSigned(a.Title, 0, minRank, maxRank);
-
-            // Nightwave may appear multiple times (one entry per season).
-            // We record the highest rank encountered and emit a single entry below.
-            if (canonId === NIGHTWAVE_ID) {
-                if (rank > nightwaveMaxRank) nightwaveMaxRank = rank;
-                continue;
-            }
-
-            syndicates.push({
-                id: canonId,
-                name: canonId,
-                rank,
-                standing: 0  // standing not imported (see comment above)
-            });
-        }
-    }
-
-    // Emit a single Nightwave entry using the highest rank found
-    if (nightwaveMaxRank >= 0) {
-        syndicates.push({
-            id: NIGHTWAVE_ID,
-            name: NIGHTWAVE_ID,
-            rank: nightwaveMaxRank,
-            standing: 0
-        });
-    }
+    const accountObservations = readProfileObservations(root, isObject(payload) ? payload.Stats : undefined, "warframe-profile");
+    const syndicates = syndicatesFromObservations(accountObservations.affiliations);
 
     // Missions: root.Missions: [{ Tag, Completes }]
     const completesByTag: Record<string, number> = {};
@@ -805,7 +594,8 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
             if (!isObject(m)) continue;
             const tag = typeof m.Tag === "string" ? m.Tag : "";
             if (!tag) continue;
-            const completes = clampInt(m.Completes, 0);
+            if (typeof m.Completes !== "number" || !Number.isSafeInteger(m.Completes) || m.Completes < 0) continue;
+            const completes = m.Completes;
             completesByTag[tag] = completes;
 
             // Convert mission tag to star chart node ID.
@@ -813,7 +603,8 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
             //   /Lotus/Missions/SolarMap/<Planet>/<Node>    → normal mission
             //   /Lotus/Missions/Railjack/<Region>/<Node>   → Railjack Proxima
             // Target node ID format: node:mr/<planet-or-region>/<node>
-            if (completes > 0) {
+            // Explicit tiers have unverified mode semantics. Retain them in observations.
+            if (completes > 0 && m.Tier === undefined) {
                 const nodeId = missionTagToNodeId(tag);
                 if (nodeId) completedNodeIds.push(nodeId);
             }
@@ -826,7 +617,7 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
     // Try root first, then fall back to the payload root.
     const xpByItem: Record<string, number> = {};
     const inv = isObject(root?.LoadOutInventory) ? root.LoadOutInventory
-        : isObject(payload?.LoadOutInventory) ? payload.LoadOutInventory
+        : isObject(payload) && isObject(payload.LoadOutInventory) ? payload.LoadOutInventory
         : null;
 
     if (inv) {
@@ -849,32 +640,8 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
     // The uniqueName in challenges.json is always "/Lotus/Types/Challenges/<ShortName>".
     // There is no "Completed" field — completion is inferred from progress >= requiredCount,
     // or progress > 0 for challenges without a required count.
-    // We import CHALLENGE_REQUIRED_COUNTS from challenges.json to determine completion.
-    let challengesResult: ProfileImportResult["challenges"];
-    const challengeArr = Array.isArray(root?.ChallengeProgress) ? root.ChallengeProgress
-        : Array.isArray(root?.Challenges) ? root.Challenges  // fallback for alternate API shapes
-        : null;
-    if (challengeArr) {
-        const progress: Record<string, number> = {};
-        const completed: Record<string, boolean> = {};
-        for (const c of challengeArr) {
-            if (!isObject(c)) continue;
-            const shortName = typeof c.Name === "string" ? c.Name : "";
-            if (!shortName) continue;
-            // Build the full uniqueName that matches challenges.json
-            const uniqueName = shortName.startsWith("/")
-                ? shortName
-                : `/Lotus/Types/Challenges/${shortName}`;
-            const prog = typeof c.Progress === "number" ? Math.max(0, Math.floor(c.Progress)) : 0;
-            progress[uniqueName] = prog;
-            // Mark complete: if API provides explicit Completed flag use it,
-            // otherwise infer from progress
-            if (c.Completed) {
-                completed[uniqueName] = true;
-            }
-        }
-        challengesResult = { progress, completed };
-    }
+    // Keep reported progress and explicit completion. The challenge catalog supplies thresholds in the UI.
+    const challengesResult = challengeStateFromObservations(accountObservations);
 
     // Intrinsics: root.PlayerSkills: { LPS_PILOTING: 5, LPS_COMMAND: 7, ... }
     // NOTE: The API uses "LPS_" prefix (Level Per Skill), NOT "STYPE_".
@@ -891,7 +658,8 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
         const railjack: Record<string, number> = {};
         const duviri: Record<string, number> = {};
         for (const [key, val] of Object.entries(root.PlayerSkills)) {
-            const rank = clampInt(val, 0);
+            if (typeof val !== "number" || !Number.isSafeInteger(val) || val < 0 || val > 10) continue;
+            const rank = val;
             if (railjackKeys.has(key)) railjack[key] = rank;
             else if (duviriKeys.has(key)) duviri[key] = rank;
         }
@@ -900,8 +668,7 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
         }
     }
 
-    // Mod counts: root.Mods is an array of { ItemType, ItemCount } in the
-    // profile viewing data export. ItemCount defaults to 1 when absent.
+    // Preserve explicit counts. Missing or invalid quantities do not establish ownership.
     let modCountsResult: Record<string, number> | undefined;
     if (Array.isArray(root?.Mods)) {
         const counts: Record<string, number> = {};
@@ -909,13 +676,18 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
             if (!isObject(m)) continue;
             const itemType = typeof m.ItemType === "string" ? m.ItemType : "";
             if (!itemType) continue;
-            const count = typeof m.ItemCount === "number" ? Math.max(1, Math.floor(m.ItemCount)) : 1;
-            counts[`mods:${itemType}`] = count;
+            if (typeof m.ItemCount !== "number" || !Number.isSafeInteger(m.ItemCount) || m.ItemCount < 0) continue;
+            // A stacked veiled Riven is a template, distinct from an individually rolled Riven.
+            const rivenId = `rivens:${itemType}`;
+            const id = itemType === "/Lotus/Upgrades/Mods/Randomized/RawSentinelWeaponRandomMod"
+                && FULL_CATALOG.recordsById[rivenId as CatalogId] ? rivenId : `mods:${itemType}`;
+            counts[id] = m.ItemCount;
         }
         if (Object.keys(counts).length > 0) modCountsResult = counts;
     }
 
     return {
+        accountObservations,
         displayName,
         masteryRank,
         clan,
@@ -942,7 +714,7 @@ export function parseProfileImportText(inputText: string): ProfileImportResult {
         return parseProfileViewingData(trimmed);
     }
 
-    let payload: any;
+    let payload: unknown;
     try {
         payload = JSON.parse(trimmed);
     } catch {
@@ -981,88 +753,7 @@ export function parseProfileImportText(inputText: string): ProfileImportResult {
  * tag names) to canonical syndicate IDs used by this app.
  * All lookups are done lowercase.
  */
-const WSAPI_SYNDICATE_TO_ID: Record<string, string> = {
-    // Relay factions
-    "steel meridian":               "syndicate_steel_meridian",
-    "arbiters of hexis":            "syndicate_arbiters_of_hexis",
-    "cephalon suda":                "syndicate_cephalon_suda",
-    "perrin sequence":              "syndicate_perrin_sequence",
-    "red veil":                     "syndicate_red_veil",
-    "new loka":                     "syndicate_new_loka",
-    // Cetus
-    "ostrons":                      "syndicate_ostron",
-    "ostron":                       "syndicate_ostron",
-    "the quills":                   "syndicate_quills",
-    "quills":                       "syndicate_quills",
-    // Fortuna
-    "solaris united":               "syndicate_solaris_united",
-    "vox solaris":                  "syndicate_vox_solaris",
-    "vent kids":                    "syndicate_ventkids",
-    "ventkids":                     "syndicate_ventkids",
-    // Necralisk / Deimos
-    "entrati":                      "syndicate_entrati",
-    "necraloid":                    "syndicate_necraloid",
-    "the cavia":                    "syndicate_cavia",
-    "cavia":                        "syndicate_cavia",
-    // Zariman
-    "the holdfasts":                "syndicate_holdfasts",
-    "holdfasts":                    "syndicate_holdfasts",
-    // 1999
-    "hex":                          "syndicate_hex_1999",
-    "the hex":                      "syndicate_hex_1999",
-    // Miscellaneous
-    "cephalon simaris":             "syndicate_cephalon_simaris",
-    "the conclave":                 "syndicate_conclave",
-    "conclave":                     "syndicate_conclave",
-    "kahl's garrison":              "syndicate_kahls_garrison",
-    "kahl garrison":                "syndicate_kahls_garrison",
-    "kahls garrison":               "syndicate_kahls_garrison",
-    "nightcap network":             "syndicate_nightcap",
-    // Tag names that warframestat.us sometimes uses
-    "steelmeridiansyndicate":       "syndicate_steel_meridian",
-    "arbitersyndicate":             "syndicate_arbiters_of_hexis",
-    "cephalonssudasyndicate":       "syndicate_cephalon_suda",
-    "perrinsyndicate":              "syndicate_perrin_sequence",
-    "redveilsyndicate":             "syndicate_red_veil",
-    "newlokasyndicate":             "syndicate_new_loka",
-    "cetussyndicate":               "syndicate_ostron",
-    "quillssyndicate":              "syndicate_quills",
-    "solarissyndicate":             "syndicate_solaris_united",
-    "voxsyndicate":                 "syndicate_vox_solaris",
-    "ventkidssyndicate":            "syndicate_ventkids",
-    "entratisyndicate":             "syndicate_entrati",
-    "necraloidssyndicate":          "syndicate_necraloid",
-    "necraloidsyndicat":            "syndicate_necraloid",
-    "entratilabsyndicate":          "syndicate_cavia",
-    "zarimansyndicate":             "syndicate_holdfasts",
-    "hexsyndicate":                 "syndicate_hex_1999",
-    "librarysyndicate":             "syndicate_cephalon_simaris",
-    "conclavesyndicate":            "syndicate_conclave",
-    "kahlsyndicate":                "syndicate_kahls_garrison",
-    "nightcapjournalsyndicate":     "syndicate_nightcap",
-};
-
-/** Nightwave syndicate name patterns (lowercased) used by warframestat.us. */
-function isWsApiNightwaveName(lower: string): boolean {
-    return lower.startsWith("radiolegion") || lower.includes("nightwave");
-}
-
-/**
- * Parse the flat JSON object returned by the warframestat.us profile API:
- * https://api.warframestat.us/profile/{account_id}
- *
- * Fields used:
- *   displayName:       string
- *   masteryRank:       number
- *   xpInfo:            { type: string; xp: number }[]
- *   missions:          { nodeKey: string; ... }[]
- *   syndicates:        { name: string; title: number; ... }[]
- *   challengeProgress: { name: string; progress: number }[]
- *   intrinsics:        { piloting; gunnery; engineering; tactical; command;
- *                        riding; opportunity; combat; endurance; ... }
- *   guildName:         string
- */
-export function parseWarframeStatApiProfile(json: any): ProfileImportResult {
+export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult {
     if (!isObject(json)) {
         throw new Error("warframestat.us profile API returned unexpected data (not an object).");
     }
@@ -1070,12 +761,15 @@ export function parseWarframeStatApiProfile(json: any): ProfileImportResult {
     // ── Basic player info ───────────────────────────────────────────────────
     const rawName = typeof json.displayName === "string" ? json.displayName : "";
     const displayName = rawName
+        // eslint-disable-next-line no-control-regex -- Remove control characters from imported names.
         .replace(/[\x00-\x1F\x7F\x80-\x9F\u200B-\u200F\u2028-\u202F\uFEFF\uFFFD\uFFFE]/g, "")
         .replace(/[\uE000-\uF8FF]/g, "")
         .replace(/[^\p{L}\p{N}\p{M}\p{P}\p{S}\p{Zs}]/gu, "")
         .trim();
 
-    const masteryRank = parseNullableRank(json.masteryRank);
+    const masteryRank = typeof json.masteryRank === "number" && Number.isFinite(json.masteryRank)
+        ? clampInt(json.masteryRank, 0)
+        : null;
 
     // ── Clan ────────────────────────────────────────────────────────────────
     const clan: ProfileImportResult["clan"] = {};
@@ -1120,58 +814,11 @@ export function parseWarframeStatApiProfile(json: any): ProfileImportResult {
         }
     }
 
-    // ── Syndicates ──────────────────────────────────────────────────────────
-    const syndicates: SyndicateState[] = [];
-    let nightwaveMaxRank = -1;
-    const NIGHTWAVE_ID = "syndicate_nightwave";
-
-    if (Array.isArray(json.syndicates)) {
-        for (const s of json.syndicates) {
-            if (!isObject(s)) continue;
-            const rawName = typeof s.name === "string" ? s.name : "";
-            if (!rawName) continue;
-            const lower = rawName.toLowerCase().trim();
-
-            // Check for Nightwave
-            if (isWsApiNightwaveName(lower)) {
-                const rank = clampInt(s.title, 0);
-                if (rank > nightwaveMaxRank) nightwaveMaxRank = rank;
-                continue;
-            }
-
-            const canonId = WSAPI_SYNDICATE_TO_ID[lower];
-            if (!canonId) continue;
-
-            const maxRank = SYNDICATE_MAX_RANK[canonId] ?? 5;
-            const minRank = SYNDICATE_MIN_RANK[canonId] ?? 0;
-            const rank = clampIntSigned(s.title, 0, minRank, maxRank);
-
-            syndicates.push({ id: canonId, name: canonId, rank, standing: 0 });
-        }
-    }
-
-    if (nightwaveMaxRank >= 0) {
-        syndicates.push({ id: NIGHTWAVE_ID, name: NIGHTWAVE_ID, rank: nightwaveMaxRank, standing: 0 });
-    }
+    const accountObservations = readProfileObservations(json, undefined, "warframestat");
+    const syndicates = syndicatesFromObservations(accountObservations.affiliations);
 
     // ── Challenges ──────────────────────────────────────────────────────────
-    let challengesResult: ProfileImportResult["challenges"];
-    if (Array.isArray(json.challengeProgress)) {
-        const progress: Record<string, number> = {};
-        const completed: Record<string, boolean> = {};
-        for (const c of json.challengeProgress) {
-            if (!isObject(c)) continue;
-            const shortName = typeof c.name === "string" ? c.name : "";
-            if (!shortName) continue;
-            const uniqueName = shortName.startsWith("/")
-                ? shortName
-                : `/Lotus/Types/Challenges/${shortName}`;
-            const prog = typeof c.progress === "number" ? Math.max(0, Math.floor(c.progress)) : 0;
-            progress[uniqueName] = prog;
-            if (c.completed) completed[uniqueName] = true;
-        }
-        challengesResult = { progress, completed };
-    }
+    const challengesResult = challengeStateFromObservations(accountObservations);
 
     // ── Intrinsics ──────────────────────────────────────────────────────────
     // warframestat.us uses flat lowercase keys (piloting, gunnery, ...) rather
@@ -1198,10 +845,10 @@ export function parseWarframeStatApiProfile(json: any): ProfileImportResult {
         };
 
         for (const [key, lpsKey] of Object.entries(rjMap)) {
-            if (typeof intr[key] === "number") railjack[lpsKey] = clampInt(intr[key], 0);
+            if (typeof intr[key] === "number" && Number.isSafeInteger(intr[key]) && intr[key] >= 0 && intr[key] <= 10) railjack[lpsKey] = intr[key];
         }
         for (const [key, lpsKey] of Object.entries(dvMap)) {
-            if (typeof intr[key] === "number") duviri[lpsKey] = clampInt(intr[key], 0);
+            if (typeof intr[key] === "number" && Number.isSafeInteger(intr[key]) && intr[key] >= 0 && intr[key] <= 10) duviri[lpsKey] = intr[key];
         }
 
         if (Object.keys(railjack).length > 0 || Object.keys(duviri).length > 0) {
@@ -1209,27 +856,11 @@ export function parseWarframeStatApiProfile(json: any): ProfileImportResult {
         }
     }
 
-    // ── Daily standing ──────────────────────────────────────────────────────
-    // warframestat.us nests all syndicate standing under `json.dailyStanding`
-    // with camelCase short keys, and puts `dailyFocus` at the top level.
-    // When remaining === 0, mark the corresponding reset tracker task(s) done.
-    const completedResetTaskIds: ProfileImportResult["completedResetTaskIds"] = {
-        primary_daily: [],
-        conclave_daily: [],
-    };
-    if (isObject(json.dailyStanding)) {
-        const ds = json.dailyStanding;
-        for (const { key, taskIds, bucket } of DAILY_STANDING_KEY_MAP) {
-            if (typeof ds[key] === "number" && ds[key] === 0 && taskIds.length > 0) {
-                completedResetTaskIds[bucket].push(...taskIds);
-            }
-        }
-    }
-    if (typeof json.dailyFocus === "number" && json.dailyFocus === 0) {
-        completedResetTaskIds.primary_daily.push("focus_daily_cap");
-    }
+    // Daily values are retained as observations. Their semantics and capture time remain unverified.
+    const completedResetTaskIds: ProfileImportResult["completedResetTaskIds"] = { primary_daily: [], conclave_daily: [] };
 
     return {
+        accountObservations,
         displayName,
         masteryRank,
         clan,

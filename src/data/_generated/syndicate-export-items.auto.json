@@ -1,0 +1,162 @@
+{
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/ArchHookSwordGuard": {
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/ArchHookSwordGuard",
+    "name": "Agkuza Guard",
+    "category": "Components"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/ArchSwordShieldAegis": {
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/ArchSwordShieldAegis",
+    "name": "Centaur Aegis",
+    "category": "Components"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/ArchRocketCrossbowStock": {
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/ArchRocketCrossbowStock",
+    "name": "Fluctus Limbs",
+    "category": "Components"
+  },
+  "/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayBlack": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayBlack",
+    "name": "Hood Display Black",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayDefault": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayDefault",
+    "name": "Hood Display Teal",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayGrey": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/LisetPropOperatorHoodDisplayGrey",
+    "name": "Hood Display Grey",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/SentientCoreConversionABlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/SentientCoreConversionABlueprint",
+    "name": "Exceptional Sentient Core Conversion",
+    "category": "Blueprints"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+    "name": "Ruvox Glove Blueprint",
+    "category": "Blueprints"
+  },
+  "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechBlueprint",
+    "name": "Voidrig Necramech Blueprint",
+    "category": "Blueprints"
+  },
+  "/Lotus/Types/Recipes/SynthicatorRecipes/FlareBlueBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/SynthicatorRecipes/FlareBlueBlueprint",
+    "name": "Fosfor Blau (x20) Blueprint",
+    "category": "Blueprints"
+  },
+  "/Lotus/Types/Recipes/SynthicatorRecipes/FlareRedBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/SynthicatorRecipes/FlareRedBlueprint",
+    "name": "Fosfor Rahd (x20) Blueprint",
+    "category": "Blueprints"
+  },
+  "/Lotus/Types/Recipes/EidolonRecipes/InfestedEventIngredientBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/EidolonRecipes/InfestedEventIngredientBlueprint",
+    "name": "Eidolon Phylaxis (x5) Blueprint",
+    "category": "Blueprints"
+  },
+  "/Lotus/Upgrades/Skins/Armor/Wolf/TennoWolfAArmor": {
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/Wolf/TennoWolfAArmor",
+    "name": "Saturn Six Shoulder Plates",
+    "category": "Components"
+  },
+  "/Lotus/Types/Items/ShipDecos/LisetPropSentientCore": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/LisetPropSentientCore",
+    "name": "Glowing Sentient Core Decoration",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/LisetPropSimarisOfferings": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/LisetPropSimarisOfferings",
+    "name": "Simaris Offerings Replica Console",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/LisetPropSimarisResearch": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/LisetPropSimarisResearch",
+    "name": "Simaris Research Replica Console",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/1999FlareBandPoster": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/1999FlareBandPoster",
+    "name": "Temple and the Rippers Tour Poster",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseA": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseA",
+    "name": "Musical Equipment Case (Standard)",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseB": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseB",
+    "name": "Musical Equipment Case (Large)",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseC": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseC",
+    "name": "Musical Equipment Case (Drawers)",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseD": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseD",
+    "name": "Musical Equipment Case (Small, Long)",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseE": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseE",
+    "name": "Musical Equipment Case (Small, Square)",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseF": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Hollvania/LASxStadiumEquipmentCaseF",
+    "name": "Musical Equipment Case (Cabinet)",
+    "category": "Decorations"
+  },
+  "/Lotus/Upgrades/Skins/Sentinels/Skins/LibrarianHelios": {
+    "uniqueName": "/Lotus/Upgrades/Skins/Sentinels/Skins/LibrarianHelios",
+    "name": "Helios Simaris Skin",
+    "category": "Components"
+  },
+  "/Lotus/Upgrades/Skins/Sigils/SyndicateSigilArbitersOfHexisA": {
+    "uniqueName": "/Lotus/Upgrades/Skins/Sigils/SyndicateSigilArbitersOfHexisA",
+    "name": "Arbiters of Hexis Sigil",
+    "category": "Components"
+  },
+  "/Lotus/Types/Game/QuartersWallpapers/SyndicatePSWallpaper": {
+    "uniqueName": "/Lotus/Types/Game/QuartersWallpapers/SyndicatePSWallpaper",
+    "name": "Perrin Sequence Stencil",
+    "category": "Components"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/FireIceCompanionGlyph": {
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/FireIceCompanionGlyph",
+    "name": "Contrathermal Companion Glyph",
+    "category": "Components"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/ImageWolfBright": {
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/ImageWolfBright",
+    "name": "Wolf of Saturn Six Glyph - Bright",
+    "category": "Components"
+  },
+  "/Lotus/Types/Items/ShipDecos/WolfBobbleHead": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/WolfBobbleHead",
+    "name": "Noggle Statue - The Wolf",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/EmberVermillionBobbleHead": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EmberVermillionBobbleHead",
+    "name": "Noggle Statue - Ember Vermillion",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/FrostHarkaBobbleHead": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/FrostHarkaBobbleHead",
+    "name": "Noggle Statue - Frost Harka",
+    "category": "Decorations"
+  },
+  "/Lotus/Types/Items/ShipDecos/NoraNightBobbleHead": {
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/NoraNightBobbleHead",
+    "name": "Noggle Statue - Nora Night",
+    "category": "Decorations"
+  }
+}

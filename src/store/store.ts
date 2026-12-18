@@ -23,7 +23,11 @@ import type {
 import type { PageKey, PlatformKey, UserGoalV1, UserStateV2 } from "../domain/models/userState";
 import { migrateToUserStateV2, normalizeWorldStateProgress } from "./migrations";
 import type { ProfileImportResult } from "../utils/profileImport";
-import type { ExplicitAlecaFrameProgression } from "../utils/alecaFrameProgression";
+import { mergeAccountObservations } from "../domain/account/profileObservations";
+import { assertAccountMerge, getAccountIdentity } from "./accountIdentity";
+import { applyProfileQuantities, markQuantitySource, setManualQuantity } from "./inventoryQuantities";
+import { reconcileSyndicatePatch, validSyndicateRank } from "../domain/account/standingReconciliation";
+
 import { SY } from "../domain/ids/syndicateIds";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { PERSIST_KEY, PERSIST_VERSION } from "./persistence";
@@ -58,6 +62,9 @@ import {
 
 export interface TrackerStore {
     setProgressExtra: (key: string, value: string) => void;
+    setVendorEvidence: (key: string, value: boolean) => void;
+    migrateVendorEvidence: (evidence: Record<string, boolean>) => void;
+
     state: UserStateV2;
 
     setActivePage: (page: PageKey) => void;
@@ -81,7 +88,7 @@ export interface TrackerStore {
     setMasteryRank: (masteryRank: number | null) => void;
     setIntrinsicRank: (mode: "proxima" | "duviri", key: string, rank: number) => void;
 
-    setAccountId: (accountId: string) => void;
+    setAccountId: (accountId: string) => boolean;
     setPlatform: (platform: PlatformKey) => void;
 
     importProfileViewingDataJson: (text: string) => Promise<{ ok: boolean; error?: string }>;
@@ -105,7 +112,10 @@ export interface TrackerStore {
     exportProgressPackJson: () => string;
     importProgressPackJson: (json: string) => { ok: boolean; error?: string };
     restoreProgressPackJson: (json: string) => { ok: boolean; error?: string };
-    applyAlecaFrameInventory: (inventory: Inventory, progress?: AlecaFrameProgressSnapshot, progression?: ExplicitAlecaFrameProgression) => { ok: boolean; error?: string };
+    applyAlecaFrameInventory: (inventory: Inventory, progress?: AlecaFrameProgressSnapshot, account?: {
+        accountId?: string; progression?: ProfileImportResult; completedQuestIds?: string[]
+    }) => { ok: boolean; error?: string };
+
 
     resetToDefaults: () => void;
     resetAllLocalData: () => void;
@@ -162,6 +172,16 @@ export interface TrackerStore {
  * which differ only in their parsing step.
  */
 function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): void {
+    assertAccountMerge(state, { accountObservations: parsed.accountObservations });
+    // Check identity before changing any part of the draft.
+    if (parsed.accountObservations) {
+        const incomingId = parsed.accountObservations.accountId;
+        if (incomingId && state.player.accountId && incomingId.toLowerCase() !== state.player.accountId.toLowerCase()) {
+            throw new Error("This profile belongs to a different account. Use a separate profile or reset the current account first.");
+        }
+        state.accountObservations = mergeAccountObservations(state.accountObservations, parsed.accountObservations);
+        if (incomingId && !state.player.accountId) state.player.accountId = incomingId;
+    }
     state.player.displayName = parsed.displayName || state.player.displayName;
     if (parsed.masteryRank !== null) state.player.masteryRank = parsed.masteryRank;
 
@@ -179,8 +199,16 @@ function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): vo
     for (const incoming of parsed.syndicates ?? []) {
         const prev = existingById.get(incoming.id);
         const pledged = typeof prev?.pledged === "boolean" ? prev.pledged : false;
-        const standing = typeof prev?.standing === "number" ? prev.standing : (incoming.standing ?? 0);
-        merged.push({ ...incoming, pledged, standing });
+        const localBalance = typeof prev?.standing === "number" &&
+            (prev.standingSource === "manual" || prev.rawStanding === undefined);
+        const priorKnown = localBalance && prev?.rank === incoming.rank && prev.standingKnown !== false;
+        const standing = incoming.standingKnown ? incoming.standing : priorKnown ? prev?.standing : undefined;
+        const previousStanding = !priorKnown && typeof prev?.standing === "number"
+            ? { rank: prev.rank, amount: prev.standing } : prev?.previousStanding;
+        const patch = { ...incoming, pledged, standing,
+            standingSource: incoming.standingKnown ? incoming.standingSource : priorKnown ? prev?.standingSource : undefined, previousStanding,
+            standingKnown: Boolean(incoming.standingKnown || priorKnown) };
+        merged.push({ ...prev, ...reconcileSyndicatePatch(prev, patch), id: incoming.id, name: incoming.name, rank: incoming.rank });
         existingById.delete(incoming.id);
     }
     for (const leftover of existingById.values()) merged.push(leftover);
@@ -201,9 +229,20 @@ function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): vo
     }
     // Preserve manually set overLevelMastered across imports.
     const prevOverLevel = state.mastery?.overLevelMastered ?? {};
-    state.mastery = { xpByItem: normalizedXp, mastered: normalizedMastered, overLevelMastered: prevOverLevel };
+    const mergedXp = { ...state.mastery.xpByItem };
+    for (const [key, value] of Object.entries(normalizedXp)) mergedXp[key] = Math.max(mergedXp[key] ?? 0, value);
+    const mergedMastered = { ...state.mastery.mastered };
+    for (const [key, value] of Object.entries(normalizedMastered)) {
+        if (value || mergedMastered[key] === undefined) mergedMastered[key] = value;
+    }
+    state.mastery = { xpByItem: mergedXp, mastered: mergedMastered, overLevelMastered: prevOverLevel };
 
-    state.missions = parsed.missions;
+    if (parsed.accountObservations?.missions) {
+        state.missions = {
+            ...state.missions,
+            completesByTag: { ...state.missions?.completesByTag, ...parsed.missions.completesByTag }
+        };
+    }
     if (parsed.completedNodeIds.length > 0) {
         if (!state.missions.nodeCompleted) state.missions.nodeCompleted = {};
         for (const id of parsed.completedNodeIds) {
@@ -211,48 +250,19 @@ function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): vo
         }
     }
 
-    if (parsed.challenges) state.challenges = parsed.challenges;
-    if (parsed.intrinsics) state.intrinsics = parsed.intrinsics;
+    if (parsed.challenges) state.challenges = {
+        progress: { ...state.challenges?.progress, ...parsed.challenges.progress },
+        completed: { ...state.challenges?.completed, ...parsed.challenges.completed }
+    };
+    if (parsed.intrinsics) state.intrinsics = {
+        railjack: { ...state.intrinsics?.railjack, ...parsed.intrinsics.railjack },
+        duviri: { ...state.intrinsics?.duviri, ...parsed.intrinsics.duviri }
+    };
 
     // Merge mod counts into inventory (keyed as "mods:<LotusPath>").
-    // Overwrite existing counts for mods present in the import; leave
-    // manually-entered counts for mods not in the export intact.
-    if (parsed.modCounts && Object.keys(parsed.modCounts).length > 0) {
-        if (!state.inventory.counts) state.inventory.counts = {};
-        for (const [key, count] of Object.entries(parsed.modCounts)) {
-            state.inventory.counts[key] = count;
-        }
-    }
-
-    // Mark standing tasks done in the WarframeResetTracker when the daily cap
-    // is fully spent. parseProfileViewingData returns empty arrays so this
-    // block is skipped for that source.
-    const { primary_daily: pdIds, conclave_daily: cdIds } = parsed.completedResetTaskIds;
-    if (pdIds.length > 0 || cdIds.length > 0) {
-        try {
-            const now = new Date();
-            const primaryKey = now.toISOString().slice(0, 10);
-            const th16 = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 16));
-            const conclaveDayKey = now >= th16
-                ? th16.toISOString().slice(0, 10)
-                : new Date(th16.getTime() - 86_400_000).toISOString().slice(0, 10);
-
-            let rc: Record<string, any> = {};
-            try { rc = JSON.parse(localStorage.getItem("wfpt:resetChecklist") ?? "{}") ?? {}; } catch { /* */ }
-
-            if (pdIds.length > 0) {
-                const prev: string[] = Array.isArray(rc.completedPrimaryDailyTaskIds) ? rc.completedPrimaryDailyTaskIds : [];
-                rc = { ...rc, primaryDailyResetKey: primaryKey, completedPrimaryDailyTaskIds: [...new Set([...prev, ...pdIds])] };
-            }
-            if (cdIds.length > 0) {
-                const prev: string[] = Array.isArray(rc.completedConclaveDailyTaskIds) ? rc.completedConclaveDailyTaskIds : [];
-                rc = { ...rc, conclaveDailyResetKey: conclaveDayKey, completedConclaveDailyTaskIds: [...new Set([...prev, ...cdIds])] };
-            }
-
-            localStorage.setItem("wfpt:resetChecklist", JSON.stringify(rc));
-            window.dispatchEvent(new CustomEvent("wfpt:resetChecklist:external-update"));
-        } catch { /* ignore storage errors */ }
-    }
+    // Profile counts are a fallback. Existing inventory may come from a reviewed
+    // AlecaFrame import or a manual edit and takes precedence over this snapshot.
+    applyProfileQuantities(state.inventory, parsed.modCounts);
 
     ensureGoalsArray(state);
     ensureUiExpansion(state);
@@ -272,6 +282,21 @@ export const useTrackerStore = create<TrackerStore>()(
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },
+            setVendorEvidence: (key, value) => {
+                set(s => {
+                    s.state.vendorAcquisitionEvidence ??= {};
+                    s.state.vendorAcquisitionEvidence[key] = value;
+                    s.state.meta.updatedAtIso = nowIso();
+                });
+            },
+            migrateVendorEvidence: (evidence) => {
+                set(s => {
+                    if (s.state.vendorEvidenceMigrated) return;
+                    s.state.vendorAcquisitionEvidence = { ...evidence, ...s.state.vendorAcquisitionEvidence };
+                    s.state.vendorEvidenceMigrated = true;
+                });
+            },
+
 
             setActivePage: (page) => {
                 if (page !== "search_detail" && typeof window !== "undefined" && window.location.hash.startsWith("#search-detail")) {
@@ -302,12 +327,13 @@ export const useTrackerStore = create<TrackerStore>()(
                     if (!s.state.inventory.counts) {
                         s.state.inventory.counts = {};
                     }
-                    s.state.inventory.counts[key] = Math.max(0, Number.isFinite(count) ? count : 0);
+                    setManualQuantity(s.state.inventory, key, count);
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },
 
             setModCount: (path, count, rankForNewCopies) => {
+                if (!Number.isSafeInteger(count) || count < 0) return;
                 set((s) => {
                     const inventory = s.state.inventory;
                     if (!inventory.counts) inventory.counts = {};
@@ -349,6 +375,7 @@ export const useTrackerStore = create<TrackerStore>()(
                     }
 
                     inventory.counts[countKey] = nextTotal;
+                    markQuantitySource(inventory, countKey, "manual");
                     inventory.modRankCounts[path] = rankCounts;
                     if (unknownCount > 0) inventory.modUnknownRankCounts[path] = unknownCount;
                     else delete inventory.modUnknownRankCounts[path];
@@ -366,6 +393,7 @@ export const useTrackerStore = create<TrackerStore>()(
                     const safeRank = Math.max(0, Number.isFinite(rank) ? Math.floor(rank) : 0);
                     const totalCount = Math.max(0, Math.floor(Number(inventory.counts?.[`mods:${path}`] ?? inventory.counts?.[path] ?? 0) || 0));
                     inventory.modRanks[path] = safeRank;
+                    if (Object.hasOwn(inventory.counts ?? {}, `mods:${path}`) || totalCount > 0) markQuantitySource(inventory, `mods:${path}`, "manual");
                     inventory.modRankCounts[path] = totalCount > 0 ? { [String(safeRank)]: totalCount } : {};
                     if (inventory.modUnknownRankCounts) delete inventory.modUnknownRankCounts[path];
                     s.state.meta.updatedAtIso = nowIso();
@@ -392,12 +420,14 @@ export const useTrackerStore = create<TrackerStore>()(
                     if (unrankedCopies > 0) inventory.modUnknownRankCounts[path] = unrankedCopies;
                     else delete inventory.modUnknownRankCounts[path];
                     inventory.counts[`mods:${path}`] = totalCount;
+                    markQuantitySource(inventory, `mods:${path}`, "manual");
                     inventory.modRanks[path] = Math.max(0, ...Object.keys(normalized).map(Number));
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },
 
             setArcaneRankCount: (path, rank, count) => {
+                if (!Number.isSafeInteger(count) || count < 0) return;
                 set((s) => {
                     const safeCount = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
                     const safeRank = Math.max(0, Number.isFinite(rank) ? Math.floor(rank) : 0);
@@ -408,6 +438,7 @@ export const useTrackerStore = create<TrackerStore>()(
                     if (s.state.inventory.arcaneUnknownRankCounts) delete s.state.inventory.arcaneUnknownRankCounts[path];
                     s.state.inventory.arcaneRankCounts[path] = rankCounts;
                     s.state.inventory.counts[`mods:${path}`] = safeCount;
+                    markQuantitySource(s.state.inventory, `mods:${path}`, "manual");
                     s.state.inventory.arcaneRanks[path] = setHighestOwnedArcaneRank(safeCount > 0 ? safeRank : null);
                     s.state.meta.updatedAtIso = nowIso();
                 });
@@ -433,6 +464,7 @@ export const useTrackerStore = create<TrackerStore>()(
                     if (unrankedCopies > 0) inventory.arcaneUnknownRankCounts[path] = unrankedCopies;
                     else delete inventory.arcaneUnknownRankCounts[path];
                     inventory.counts[`mods:${path}`] = totalCount;
+                    markQuantitySource(inventory, `mods:${path}`, "manual");
                     const highestRank = Math.max(-1, ...Object.keys(normalized).map(Number));
                     inventory.arcaneRanks[path] = setHighestOwnedArcaneRank(highestRank >= 0 ? highestRank : null);
                     s.state.meta.updatedAtIso = nowIso();
@@ -528,10 +560,15 @@ export const useTrackerStore = create<TrackerStore>()(
             },
 
             setAccountId: (accountId) => {
+                const id = String(accountId ?? "").trim();
+                let current: string;
+                try { current = getAccountIdentity(get().state); } catch { return false; }
+                if (current && current !== id.toLowerCase()) return false;
                 set((s) => {
-                    s.state.player.accountId = String(accountId ?? "").trim();
+                    s.state.player.accountId = id;
                     s.state.meta.updatedAtIso = nowIso();
                 });
+                return true;
             },
 
             setPlatform: (platform) => {
@@ -694,6 +731,7 @@ export const useTrackerStore = create<TrackerStore>()(
             upsertSyndicate: (patch) => {
                 const p = normalizeSyndicatePatch(patch);
                 if (!p.id) return;
+                if (p.rank !== undefined && !validSyndicateRank(p.id, p.rank)) return;
 
                 set((s) => {
                     if (!Array.isArray(s.state.syndicates)) {
@@ -789,8 +827,8 @@ export const useTrackerStore = create<TrackerStore>()(
                     });
 
                     return { ok: true };
-                } catch {
-                    return { ok: false, error: "Invalid JSON." };
+                } catch (error) {
+                    return { ok: false, error: error instanceof Error ? error.message : "Invalid Progress Pack." };
                 }
             },
 
@@ -811,16 +849,24 @@ export const useTrackerStore = create<TrackerStore>()(
                     });
 
                     return { ok: true };
-                } catch {
-                    return { ok: false, error: "Invalid JSON." };
+                } catch (error) {
+                    return { ok: false, error: error instanceof Error ? error.message : "Invalid Progress Pack." };
                 }
             },
 
-            applyAlecaFrameInventory: (inventory, progress, progression) => {
-                const previous = get().state.inventory;
+            applyAlecaFrameInventory: (inventory, progress, account) => {
+                try {
+                    const incoming = { accountObservations: { accountId: account?.accountId } };
+                    assertAccountMerge(get().state, incoming);
+                    if (account?.progression) {
+                        assertAccountMerge(incoming, { accountObservations: account.progression.accountObservations });
+                        assertAccountMerge(get().state, { accountObservations: account.progression.accountObservations });
+                    }
+                } catch (error) { return { ok: false, error: error instanceof Error ? error.message : "Conflicting account identity." }; }
+
+                const previousState = get().state;
+                const previous = previousState.inventory;
                 const previousProgress = get().state.alecaFrameProgress;
-                const previousPrereqs = get().state.prereqs;
-                const previousSyndicates = get().state.syndicates;
                 try {
                     const updatedAtIso = nowIso();
                     const validated = ProgressPackSchemaV2.safeParse({
@@ -836,6 +882,21 @@ export const useTrackerStore = create<TrackerStore>()(
                         return { ok: false, error: "The reviewed inventory failed validation; no changes were applied." };
                     }
                     const nextInventory = validated.data.inventory as Inventory;
+                    // Direct callers may supply a reviewed inventory without provenance. Preserve
+                    // existing sources for unchanged rows and mark changed rows as reviewed.
+                    nextInventory.quantitySources = { ...(nextInventory.quantitySources ?? {}) };
+                    for (const [key, count] of Object.entries(nextInventory.counts)) {
+                        const path = key.startsWith("mods:") ? key.slice(5) : undefined;
+                        const ranksChanged = path !== undefined && ["modRankCounts", "arcaneRankCounts", "modUnknownRankCounts", "arcaneUnknownRankCounts", "modRanks", "arcaneRanks"].some(field => {
+                            const fieldName = field as "modRankCounts" | "arcaneRankCounts" | "modUnknownRankCounts" | "arcaneUnknownRankCounts" | "modRanks" | "arcaneRanks";
+                            return JSON.stringify(previous[fieldName]?.[path]) !== JSON.stringify(nextInventory[fieldName]?.[path]);
+                        });
+                        if (previous.counts[key] !== count || ranksChanged) nextInventory.quantitySources[key] = "alecaframe";
+                        else if (!nextInventory.quantitySources[key]) {
+                            const priorSource = previous.quantitySources?.[key];
+                            if (previous.counts[key] === count && priorSource) nextInventory.quantitySources[key] = priorSource;
+                        }
+                    }
                     const importedProgress = validated.data.alecaFrameProgress as AlecaFrameProgressSnapshot | undefined;
                     const savedProgressHasRecords = (previousProgress?.weeklyGuildVaultBonusInfo.length ?? 0) > 0;
                     const importedProgressHasRecords = (importedProgress?.weeklyGuildVaultBonusInfo.length ?? 0) > 0;
@@ -845,31 +906,18 @@ export const useTrackerStore = create<TrackerStore>()(
                     set((s) => {
                         s.state.inventory = nextInventory;
                         if (nextProgress) s.state.alecaFrameProgress = nextProgress;
-                        if (progression) {
-                            for (const id of progression.completedQuestIds) s.state.prereqs.completed[id] = true;
-                            for (const { id, rank } of progression.syndicateRanks) {
-                                const existing = s.state.syndicates.find((entry) => entry.id === id);
-                                if (existing) {
-                                    if (existing.rank !== rank) existing.standing = 0;
-                                    existing.rank = rank;
-                                } else s.state.syndicates.push({ id, name: id, rank, standing: 0 });
-                            }
-                        }
+                        if (account?.progression) applyParsedProfile(s.state, account.progression);
+                        if (account?.accountId && !s.state.player.accountId) s.state.player.accountId = account.accountId;
+
+                        for (const id of account?.completedQuestIds ?? []) s.state.prereqs.completed[id] = true;
                         s.state.meta.updatedAtIso = updatedAtIso;
                     });
                     return { ok: true };
                 } catch {
-                    try {
-                        set((s) => {
-                            s.state.inventory = previous;
-                            s.state.alecaFrameProgress = previousProgress;
-                            s.state.prereqs = previousPrereqs;
-                            s.state.syndicates = previousSyndicates;
-                        });
-                    } catch {
-                        // The downloaded Progress Pack remains available for recovery.
+                    if (get().state !== previousState) {
+                        try { set(() => ({ state: previousState })); } catch { /* Storage may be unavailable. */ }
                     }
-                    return { ok: false, error: "Import failed. Your previous inventory was restored in memory." };
+                    return { ok: false, error: "Import failed. Your previous progress was preserved in memory." };
                 }
             },
 

@@ -76,6 +76,8 @@ export const STEEL_MERIDIAN_VENDOR_ENTRY: SyndicateVendorEntry = {
         },
         {
             name: "5x Roller Specter",
+            quantityGranted: 5,
+            repeatable: true,
             rankRequired: 1,
             costs: [{ kind: "standing", amount: 2_500 }]
         },

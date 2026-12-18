@@ -61,6 +61,9 @@ export interface Inventory {
      */
     counts: Record<string, number>;
 
+    /** Missing entries are legacy quantities of unknown authority. Explicit zero retains its source. */
+    quantitySources?: Record<string, "profile" | "alecaframe" | "manual">;
+
     /**
      * Per-mod maximum owned rank keyed by raw Lotus path (without "mods:" prefix).
      * Sparse: only present when the user has entered or edited rank data.
@@ -158,7 +161,14 @@ export interface SyndicateState {
      * Current standing into the rank.
      * For negative ranks, standing is typically negative and approaches 0.
      */
-    standing: number;
+    standing?: number;
+    /** False when the profile's coordinate cannot be converted safely. */
+    standingKnown?: boolean;
+    /** Origin of the rank-local standing value. */
+    standingSource?: "manual" | "profile-coordinate" | "wiki-coordinate" | "rankless-wiki";
+    /** Previous balance retained for review when its rank or source is uncertain. */
+    previousStanding?: { rank: number; amount: number };
+    rawStanding?: number;
 
     /**
      * Computed in UI (based on rank), but kept optional for forward-compat.

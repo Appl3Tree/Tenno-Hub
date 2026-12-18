@@ -43,7 +43,7 @@ function formatRelativeTime(iso: string): string {
 // ── Google Drive section ──────────────────────────────────────────────────────
 
 function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
-    const importProgressPackJson = useTrackerStore((s) => s.importProgressPackJson);
+    const restoreProgressPackJson = useTrackerStore((s) => s.restoreProgressPackJson);
 
     const configured = isConfigured();
     const [connected, setConnected]     = useState(isConnected);
@@ -98,7 +98,7 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
         setDriveStatus(null);
         try {
             const json = await restoreFromGoogleDrive();
-            const res  = importProgressPackJson(json);
+            const res  = restoreProgressPackJson(json);
             setDriveStatus({
                 msg: res.ok ? "Progress restored from Google Drive." : (res.error ?? "Restore failed."),
                 ok: res.ok,

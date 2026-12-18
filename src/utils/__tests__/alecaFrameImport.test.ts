@@ -41,9 +41,11 @@ const classify = (path: string, section: string) => {
     if (path === riven) return { catalogId: `rivens:${path}`, kind: "riven" as const };
     if (path === mod) return { catalogId: `mods:${path}`, kind: "mod" as const };
     if (path === arcane) return { catalogId: `mods:${path}`, kind: "arcane" as const };
+
     return null;
   }
   return path === item || path === moaPet ? { catalogId: `items:${path}`, kind: "item" as const } : null;
+
 };
 
 function rivenRecord(id: string, sourceRank: number | null = null): CustomRivenRecord {
@@ -167,6 +169,7 @@ describe("AlecaFrame inventory parser", () => {
     );
     expect(reconciled.counts[`items:${legendaryCoreCatalogPath}`]).toBe(3);
   });
+
 
   it("rejects a stacked item record without an explicit safe quantity", async () => {
     const root = fixture();
@@ -292,6 +295,7 @@ describe("AlecaFrame inventory parser", () => {
   });
 
   it("keeps newly unclassified ItemType sections out of ownership without blocking recognized inventory", async () => {
+
     const root = fixture();
     root.MiscItems = [{ ItemType: item, ItemCount: 4 }];
     root.FutureArray = [{ ItemType: item, ItemCount: 999 }];
@@ -314,6 +318,7 @@ describe("AlecaFrame inventory parser", () => {
       path: item,
       reason: expect.stringContaining("left out of owned inventory"),
     }));
+
     expect(result.totalArrayRecords).toBe(result.sourceRecords);
     expect(Object.values(result.sections).reduce((sum, section) => sum + section.sourceRecords, 0))
       .toBe(result.sourceRecords);

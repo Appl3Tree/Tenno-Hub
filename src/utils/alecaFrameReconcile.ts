@@ -79,7 +79,8 @@ export function buildAlecaFrameReview(
       localUnknownRanks !== (record.unknownRankCount ?? 0)
     );
     const quantityChanged = localQuantity !== record.quantity;
-    const isNew = !hasLocalQuantity || localQuantity === 0;
+    const isNew = !hasLocalQuantity;
+    const authorityChanged = inventory.quantitySources?.[record.catalogId] !== "alecaframe";
     return {
       record,
       localQuantity,
@@ -88,7 +89,7 @@ export function buildAlecaFrameReview(
       rankChanged,
       localRankCounts: localRanks,
       localUnknownRankCount: localUnknownRanks,
-      changed: quantityChanged || rankChanged,
+      changed: isNew || quantityChanged || rankChanged || authorityChanged,
       isNew,
     };
   });
@@ -123,7 +124,7 @@ export function buildAlecaFrameReview(
   return {
     rows,
     rivenRows,
-    newCount: rows.filter((row) => row.isNew && row.record.quantity > 0).length,
+    newCount: rows.filter((row) => row.isNew).length,
     unchangedCount: rows.filter((row) => !row.changed).length,
     changedCount: rows.filter((row) => row.changed && !row.isNew).length,
     rankChangedCount: rows.filter((row) => row.rankChanged && !row.isNew).length,
@@ -138,6 +139,16 @@ export function buildAlecaFrameReview(
     unresolvedUnchangedCount: snapshot.unresolvedRecords.length - unresolvedNewCount - unresolvedChangedCount,
     unresolvedRemovedCount,
   };
+}
+
+/** The preview and importer use the same decision for existing zeroes and conflicts. */
+function shouldApplyRecord(isNew: boolean, changed: boolean, key: string, mode: AlecaFrameReconciliationMode, keep: ReadonlySet<string>): boolean {
+  return isNew || (changed && mode !== "keep-local" && !keep.has(key));
+}
+
+export function countAlecaFrameInventoryChanges(review: AlecaFrameReview, mode: AlecaFrameReconciliationMode, keep: ReadonlySet<string>): number {
+  return review.rows.filter(row => shouldApplyRecord(row.isNew, row.changed, row.record.catalogId, mode, keep)).length +
+    review.rivenRows.filter(row => shouldApplyRecord(row.isNew, row.changed, "riven-instance:" + row.record.id, mode, keep)).length;
 }
 
 function unresolvedKey(record: AlecaFrameUnresolvedRecord): string {
@@ -181,6 +192,7 @@ export function reconcileAlecaFrameInventory(
   const next: Inventory = {
     ...current,
     counts: { ...current.counts },
+    quantitySources: { ...(current.quantitySources ?? {}) },
     modRanks: { ...(current.modRanks ?? {}) },
     modRankCounts: { ...(current.modRankCounts ?? {}) },
     modUnknownRankCounts: { ...(current.modUnknownRankCounts ?? {}) },
@@ -191,20 +203,13 @@ export function reconcileAlecaFrameInventory(
     alecaFrameUnresolvedRecords: [...(current.alecaFrameUnresolvedRecords ?? [])],
   };
 
-  for (const record of snapshot.records) {
-    const hasLocalQuantity = Object.prototype.hasOwnProperty.call(current.counts, record.catalogId);
-    const hasConflict = hasLocalQuantity && (
-      current.counts[record.catalogId] !== record.quantity ||
-      (record.kind === "mod" && record.rankCounts !== undefined &&
-        !rankMapsEqual(localRankCounts(record, current), record.rankCounts)) ||
-      (record.kind === "mod" && (current.modUnknownRankCounts?.[record.path] ?? 0) !== (record.unknownRankCount ?? 0)) ||
-      (record.kind === "arcane" && record.rankCounts !== undefined &&
-        !rankMapsEqual(localRankCounts(record, current), record.rankCounts)) ||
-      (record.kind === "arcane" && (current.arcaneUnknownRankCounts?.[record.path] ?? 0) !== (record.unknownRankCount ?? 0))
-    );
-    if (hasConflict && (mode === "keep-local" || keepLocalCatalogIds.has(record.catalogId))) continue;
+  const review = buildAlecaFrameReview(snapshot, current);
+  for (const row of review.rows) {
+    const record = row.record;
+    if (!shouldApplyRecord(row.isNew, row.changed, record.catalogId, mode, keepLocalCatalogIds)) continue;
 
     next.counts[record.catalogId] = record.quantity;
+    next.quantitySources![record.catalogId] = "alecaframe";
     if (record.kind === "mod") {
       next.modRankCounts![record.path] = { ...(record.rankCounts ?? {}) };
       if ((record.unknownRankCount ?? 0) > 0) next.modUnknownRankCounts![record.path] = record.unknownRankCount!;
@@ -227,12 +232,10 @@ export function reconcileAlecaFrameInventory(
   }
 
   const rivens = new Map((next.customRivens ?? []).map((record) => [record.id, record]));
-  for (const incoming of snapshot.rivenRecords) {
+  for (const row of review.rivenRows) {
+    const incoming = row.record;
     const existing = rivens.get(incoming.id);
-    const hasConflict = !!existing && !sameRivenData(existing, incoming);
-    if (existing && hasConflict && mode === "keep-local") continue;
-    if (existing && hasConflict && keepLocalCatalogIds.has("riven-instance:" + incoming.id)) continue;
-    if (existing && sameRivenData(existing, incoming)) continue;
+    if (!shouldApplyRecord(row.isNew, row.changed, "riven-instance:" + incoming.id, mode, keepLocalCatalogIds)) continue;
     rivens.set(incoming.id, {
       ...incoming,
       createdAtIso: existing?.createdAtIso ?? incoming.createdAtIso,
