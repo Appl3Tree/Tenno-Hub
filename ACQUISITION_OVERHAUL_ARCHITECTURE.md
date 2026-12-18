@@ -206,3 +206,7 @@ The phase reconciliation checks exact reward identities and official slot chance
 ## Timed booster effects
 
 Applied booster effects use exact Public Export effect paths as catalog identities and are marked non-inventory. Duration is a route fact, so a 24-hour Void Surplus reward and a 72-hour Icebind or Sortie reward can share an effect without collapsing distinct opportunities. The Void Surplus pack export supplies its duration and probability. The Icebind patch names its three-day boosters. Sortie duration evidence is recorded per source, including the inferred secondary corroboration for the full pool. These effects are searchable but do not expose inventory ownership or goals.
+
+## Reusable batch blueprints
+
+Exact blueprint IDs distinguish Market, Clan and Syndicate variants. The production crafting compiler projects each supported batch separately with its exported ingredients, output quantity, build cost and reusable blueprint. Replication costs remain acquisition-route costs. Clan research access is partial until individual research dependencies are verified.

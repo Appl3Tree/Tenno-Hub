@@ -87099,13 +87099,13 @@
       "scope": "route",
       "status": "in progress",
       "reviewedAt": "2026-12-17",
-      "fingerprint": "77614cca18f23374318de9c6215491b93edaf7a243ce992b7d199cec19d443f9",
+      "fingerprint": "e6f0c17f968a7b4474437d045c67f8793201975b5cb191e83c596182b06df126",
       "disposition": "Tenno Lab research source documented",
       "fields": {
         "identity": "100x Cipher Blueprint",
         "quantity": "1 reusable blueprint per replication",
         "chance": "guaranteed after research",
-        "costs": "Replication price unverified",
+        "costs": "15,000 Credits to replicate",
         "prerequisites": "Clan Dojo and completed Tenno Lab research",
         "availability": "current clan research"
       },
@@ -87119,6 +87119,11 @@
           "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
           "scope": "Exact 100-Cipher output and reusable recipe",
           "version": "Pinned ExportRecipes.json"
+        },
+        {
+          "url": "https://warframe.huijiwiki.com/wiki/%E7%A0%B4%E8%A7%A3%E5%99%A8",
+          "scope": "100x blueprint replication price",
+          "version": "Wiki accessed 2026-12-17"
         }
       ],
       "nextAction": "Verify the exact replication cost and remaining clan access requirements."

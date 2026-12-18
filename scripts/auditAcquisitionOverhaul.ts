@@ -1,3 +1,6 @@
+import { buildRestorativeBatchRecipes } from "./lib/restorativeBatchRecipes";
+import { buildClanRestoreResearchRoutes, buildClanRestoreReviews } from "./lib/clanRestoreResearch";
+import { CLAN_RESTORE_BLUEPRINTS, MARKET_RESTORATIVE_BATCHES } from "../src/domain/items/clanRestoreBlueprints";
 import { buildCipherResearchRoute, CIPHER_BATCH_ID } from "./lib/cipherResearch";
 import { auditConflictingTables, buildConflictingTableReviews } from "./lib/conflictingPublishedTables";
 import { auditCorpusRamsled, buildCorpusRamsledReviews, type RamsledProjection } from "./lib/corpusRamsledResources";
@@ -263,6 +266,13 @@ if (candidate) {
                 && target.chance.kind === "known" && Math.abs(target.chance.value - r.chance / 100) <= 1e-6))
             throw new Error("Stale Lith G12 crosswalk: " + e.originalId);
     }
+    const clanRestores = buildClanRestoreResearchRoutes(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), FULL_CATALOG.recordsById);
+    for (const expected of clanRestores) {
+        const actual = routes.filter(r => r.rewardItemId === expected.rewardItemId);
+        const facts = (r: typeof expected) => ({ ...r, id: undefined, evidence: [...r.evidence].sort((a, b) => a.dataset.localeCompare(b.dataset)) });
+        if (actual.length !== 1 || !actual[0] || researchFingerprint(facts(actual[0])) !== researchFingerprint(facts(expected)))
+            throw new Error("Invalid Clan restore research route: " + expected.rewardItemId);
+    }
     const cipherResearch = buildCipherResearchRoute(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), FULL_CATALOG.recordsById);
     const actualCipherResearch = routes.filter(r => r.rewardItemId === cipherResearch.rewardItemId);
     const cipherFacts = (route: typeof cipherResearch) => ({ ...route, id: undefined,
@@ -319,6 +329,14 @@ if (candidate) {
         reviews: buildFactionWeaponAugmentReviews(routes) })) throw new Error("Stale faction weapon augment reviews.");
     const restoreRecipeBytes = await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json");
     auditFactionRestoreRecipeProjection(JSON.parse(restoreRecipeBytes.toString("utf8")), PRODUCTION_CRAFTING_RECIPES);
+    for (const expected of buildRestorativeBatchRecipes(restoreRecipeBytes, FULL_CATALOG.recordsById)) {
+        const matches = (PRODUCTION_CRAFTING_RECIPES[expected.outputItemId] ?? [])
+            .filter(r => r.blueprints.some(b => b.itemId === expected.blueprints[0]!.itemId));
+        const facts = (r: typeof expected) => ({ ...r, id: undefined,
+            ingredients: [...r.ingredients].sort((a, b) => a.itemId.localeCompare(b.itemId)) });
+        if (matches.length !== 1 || !matches[0] || researchFingerprint(facts(matches[0])) !== researchFingerprint(facts(expected)))
+            throw new Error("Invalid restorative Foundry projection: " + expected.blueprints[0]!.itemId);
+    }
     auditFactionRestoreBlueprints(routes, JSON.parse(factionDropBytes.toString("utf8")), JSON.parse(restoreRecipeBytes.toString("utf8")),
         factionDropSync.sourceCommitSha, hashText(restoreRecipeBytes));
     const restoreLedger = JSON.parse(gunzipSync(await readFile(
@@ -649,6 +667,10 @@ if (candidate) {
 const auditCatalog = candidate ? FULL_CATALOG : applyGeneratedItemOverrides(FULL_CATALOG_BASE,
     JSON.parse((await snapshot("src/data/_generated/farming-item-overrides.v1.auto.json")).toString("utf8")));
 // Historical snapshots retain their original catalog labels.
+if (!candidate) for (const blueprint of [...CLAN_RESTORE_BLUEPRINTS, ...MARKET_RESTORATIVE_BATCHES]) {
+    const record = auditCatalog.recordsById[blueprint.id as keyof typeof auditCatalog.recordsById];
+    if (record) auditCatalog.recordsById[record.id] = { ...record, displayName: blueprint.baseName };
+}
 if (!candidate && auditCatalog.recordsById[CIPHER_BATCH_ID]) {
     const record = auditCatalog.recordsById[CIPHER_BATCH_ID]!;
     auditCatalog.recordsById[CIPHER_BATCH_ID] = { ...record, displayName: "Cipher Blueprint" };
@@ -815,7 +837,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const scopedReviews = candidate ? [...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {
@@ -894,6 +916,19 @@ for (const review of reviews.reviews) {
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);
     }
+}
+if (candidate) {
+    const migration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/cipher-research-review-migration.v1.json", "utf8")) as {
+        schemaVersion: number; reason: string; migrations: Array<{ key: string; from: string; to: string;
+            priorReview: { key: string; fingerprint: string; scope: string }; priorRoutes: typeof routes }> };
+    const entry = migration.migrations[0];
+    const review = reviews.reviews.find((r: { key: string }) => r.key === entry?.key);
+    if (migration.schemaVersion !== 1 || !migration.reason || migration.migrations.length !== 1 || !entry
+        || entry.priorReview.key !== entry.key || entry.priorReview.fingerprint !== entry.from
+        || researchFingerprint(entry.priorRoutes) !== entry.from || entry.from === entry.to
+        || researchFingerprint(routeFacts.get(entry.key)) !== entry.to || review?.fingerprint !== entry.to
+        || review.scope !== entry.priorReview.scope)
+        throw new Error("Stale Cipher research review migration.");
 }
 if (candidate) {
     const sortieMigration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/sortie-review-migration.v1.json", "utf8")) as {

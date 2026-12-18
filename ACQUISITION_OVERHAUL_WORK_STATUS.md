@@ -2,9 +2,9 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was 5b37bdce. The original checkout contains unrelated changes and remains untouched.
+The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was bf70160b. The original checkout contains unrelated changes and remains untouched.
 
-The candidate contains 24,555 identities, 52,102 routes and 1,876 recipes. There are 10,572 scoped field reviews covering 13,452 routes. Seven acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,491 identities are in progress, 19,135 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is 6c9f0b33f514272919b4f823eebc26ac72aec9a94f304ec8bc17cac512e7e3cd and the compressed SHA256 is d9895b2a05055b4f5de5956918177e09403a3db232e79cfa8582b74b2a447c3e.
+The candidate contains 24,555 identities, 52,114 routes and 1,890 recipes. There are 10,584 scoped field reviews covering 13,464 routes. Seven acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,503 identities are in progress, 19,123 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is d65989e646fc21c07fbf8b4edc8146457b08537ee63c43d6f37d73c5ddb013b5 and the compressed SHA256 is 23670555a84d4667456c24235f46533241b32df84d794d96f60ea170786b9b43.
 
 | Milestone | State |
 | --- | --- |
@@ -53,4 +53,4 @@ The zero-unknown and full-corpus gates remain open. The optimizer comparison is 
 
 ## Current Cipher follow-up
 
-The 100x Cipher Blueprint now has a distinct catalog label and Tenno Lab route. The official Update 27.2 confirms clan research and the pinned export confirms the exact 100-Cipher output. The replication price remains unknown. Verify that price and the remaining clan access conditions next.
+The 100x Cipher Blueprint has a distinct Tenno Lab route and a documented 15,000-Credit replication cost. The 12 medium and large Clan restore blueprints have separate research routes and reusable Foundry recipes. Individual clan research prerequisites remain partially known. Continue checking exact-ID alternatives and the pending source queue.

@@ -324,3 +324,7 @@ Neural Sensors and Neurodes blueprints each have one documented 100 Platinum Mar
 ## 100x Cipher Blueprint
 
 The official Update 27.2 identifies the Tenno Lab source. The pinned recipe establishes the reusable 100-Cipher output. The new route records the research requirement and leaves the replication price unknown. Its exact-ID review remains in progress.
+
+## Clan restore blueprint and Cipher batches
+
+Added 12 exact Clan research routes and distinct labels for batch blueprints. The shared crafting compiler now preserves 18 exported reusable batch recipes, including 14 newly projected recipes. The Cipher replication price was corroborated at 15,000 Credits and its prior review was preserved in a fingerprint migration.

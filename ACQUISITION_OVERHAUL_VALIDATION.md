@@ -361,3 +361,7 @@ The candidate audit passed after adding the two reusable resource blueprint cert
 ## Cipher research checkpoint
 
 The candidate audit, two focused tests, TypeScript and scoped lint passed. The catalog file retains 42 pre-existing no-explicit-any lint errors; its scoped check disables that existing rule. An initial audit treated the new recipe evidence as Market evidence. The source label was separated and the semantic route audit now passes. The exact replication cost remains unverified.
+
+## Clan restore and Cipher batch checkpoint
+
+The candidate, baseline and current-main audits passed. Five focused test files passed with eight tests. Production build, source, prerequisite, availability, obtainability, snapshot, production and recommendation validators passed. Scoped lint passed, with the existing no-explicit-any rule disabled for the catalog file. The build retains the existing large-chunk warning. A settled repeat generation matched the route snapshot, crafting snapshots, Clan review ledger, candidate routes and summary byte for byte. An initial comparison differed before the summary settled; a subsequent full repeat matched. Full independent review and browser performance comparison remain open.

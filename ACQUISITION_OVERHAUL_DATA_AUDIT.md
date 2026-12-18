@@ -312,3 +312,7 @@ Three additional items have complete current-source certificates. Seven acquisit
 ## Cipher research update
 
 The new Tenno Lab route raises the candidate to 52,102 routes and 10,572 scoped reviews covering 13,452 routes. Seven acquisition items are certified, 4,491 are in progress, 19,135 are pending and 3 are blocked. The source queue remains at 852. The compressed SHA256 is d9895b2a05055b4f5de5956918177e09403a3db232e79cfa8582b74b2a447c3e and the uncompressed SHA256 is 6c9f0b33f514272919b4f823eebc26ac72aec9a94f304ec8bc17cac512e7e3cd.
+
+## Clan restore batch reconciliation
+
+Twelve Clan Dojo blueprint identities now have separate lab routes for 1x and 10x medium and 100x large outputs. Research costs are distinct from Foundry build costs. Five 10x Market blueprint labels distinguish them from their single-output counterparts. The 100x Cipher replication price is 15,000 Credits. Individual research dependencies remain partially documented. The candidate has 24,555 identities, 52,114 routes, 1,890 recipes and 10,584 scoped reviews covering 13,464 routes.

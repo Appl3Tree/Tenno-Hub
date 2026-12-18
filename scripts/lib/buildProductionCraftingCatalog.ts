@@ -1,3 +1,4 @@
+import { buildRestorativeBatchRecipes } from "./restorativeBatchRecipes";
 import { buildLandingCraftRecipes } from "./landingCraftRewardIndex";
 import { buildExportedFoundryRecipes } from "./exportedFoundryRecipes";
 import { FULL_CATALOG } from "../../src/domain/catalog/loadFullCatalog";
@@ -169,6 +170,20 @@ export function buildProductionCraftingCatalog(): CatalogRecipeIndex {
             for (const part of recipe.ingredients) itemIds.add(part.itemId);
             itemIds.add(recipe.outputItemId);
         }
+    }
+    const restorativeBytes = readFileSync(new URL("../../external/warframe-public-export-plus/raw/ExportRecipes.json", import.meta.url));
+    for (const recipe of buildRestorativeBatchRecipes(restorativeBytes, FULL_CATALOG.recordsById)) {
+        const blueprint = recipe.blueprints[0]!.itemId;
+        const existing = recipesByOutput[recipe.outputItemId] ?? [];
+        const matches = existing.filter(row => row.blueprints.some(part => part.itemId === blueprint));
+        if (matches.length > 1 || (matches[0] && (matches[0].outputQuantity !== recipe.outputQuantity
+            || matches[0].buildCredits !== recipe.buildCredits || matches[0].buildTimeSeconds !== recipe.buildTimeSeconds)))
+            throw new Error("Conflicting restorative recipe: " + blueprint);
+        if (!matches.length) (recipesByOutput[recipe.outputItemId] ??= []).push(recipe);
+        blueprintIds.add(blueprint);
+        itemIds.add(blueprint);
+        itemIds.add(recipe.outputItemId);
+        for (const part of recipe.ingredients) itemIds.add(part.itemId);
     }
     for (const recipe of buildLandingCraftRecipes(FULL_CATALOG.recordsById)) {
         if (recipesByOutput[recipe.outputItemId]?.length) throw new Error("Duplicate landing craft recipe: " + recipe.outputItemId);

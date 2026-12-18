@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5996,
     "legacyItemsWithHints": 4455,
-    "direct": 3083,
+    "direct": 3095,
     "craftableOnly": 983,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1147
+    "unresolved": 1135
   },
   "byCategory": {
     "Arch-Gun": {
@@ -59,9 +59,9 @@
     },
     "blueprint": {
       "total": 565,
-      "direct": 284,
+      "direct": 296,
       "craftableOnly": 0,
-      "unresolved": 197,
+      "unresolved": 185,
       "internal": 81,
       "inherent": 0,
       "unavailable": 3
@@ -77,9 +77,9 @@
     },
     "Components": {
       "total": 1936,
-      "direct": 1353,
+      "direct": 1357,
       "craftableOnly": 401,
-      "unresolved": 178,
+      "unresolved": 174,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -545,9 +545,9 @@
     },
     "Recipes": {
       "total": 213,
-      "direct": 41,
+      "direct": 49,
       "craftableOnly": 0,
-      "unresolved": 92,
+      "unresolved": 84,
       "internal": 80,
       "inherent": 0,
       "unavailable": 0
@@ -700,7 +700,7 @@
   "bySourceKind": {
     "alert": 2,
     "circuit": 56,
-    "clan": 197,
+    "clan": 209,
     "enemy": 292,
     "event": 60,
     "invasion": 35,
@@ -714,7 +714,7 @@
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 550,
+    "legacy-source-without-exact-route": 538,
     "no-source-evidence": 553,
     "unclassified-blueprint": 43
   },
@@ -38088,83 +38088,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/ClanTech/Bio/ClanTeamHealBlueprint",
-      "name": "Squad Health Restore (Medium) Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:dojo/bio-lab"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/ClanTech/Bio/ClanTenTeamHealBlueprint",
-      "name": "Squad Health Restore (Medium) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:dojo/bio-lab"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/ClanTech/Bio/LargeHundredTeamHealBlueprint",
-      "name": "Squad Health Restore (Large) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:dojo/bio-lab",
-        "data:vendor/syndicate/new-loka",
-        "data:vendor/syndicate/steel-meridian"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/ClanTech/Chemical/ClanTeamAmmoBlueprint",
-      "name": "Squad Ammo Restore (Medium) Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:dojo/chem-lab"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/ClanTech/Chemical/ClanTenTeamAmmoBlueprint",
-      "name": "Squad Ammo Restore (Medium) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:dojo/chem-lab"
-      ]
-    },
-    {
       "id": "items:/Lotus/Weapons/ClanTech/Chemical/FlameThrower",
       "name": "Ignis",
       "categories": [
@@ -38203,22 +38126,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/ClanTech/Chemical/LargeHundredTeamAmmoBlueprint",
-      "name": "Squad Ammo Restore (Large) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:dojo/chem-lab",
-        "data:vendor/syndicate/red-veil"
-      ]
-    },
-    {
       "id": "items:/Lotus/Weapons/ClanTech/Chemical/RocketLauncher",
       "name": "Ogris",
       "categories": [
@@ -38235,66 +38142,6 @@
       "legacyHints": [
         "data:crafting",
         "data:dojo/chem-lab"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/ClanTech/Energy/ClanTeamEnergyBlueprint",
-      "name": "Squad Energy Restore (Medium) Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:dojo/energy-lab"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/ClanTech/Energy/ClanTeamShieldBlueprint",
-      "name": "Squad Shield Restore (Medium) Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:dojo/energy-lab"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/ClanTech/Energy/ClanTenTeamEnergyBlueprint",
-      "name": "Squad Energy Restore (Medium) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:dojo/energy-lab"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/ClanTech/Energy/ClanTenTeamShieldBlueprint",
-      "name": "Squad Shield Restore (Medium) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:dojo/energy-lab"
       ]
     },
     {
@@ -38401,39 +38248,6 @@
       "legacyHints": [
         "data:crafting",
         "data:dojo/energy-lab"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/ClanTech/Energy/LargeHundredTeamEnergyBlueprint",
-      "name": "Squad Energy Restore (Large) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:dojo/energy-lab",
-        "data:vendor/syndicate/arbiters-of-hexis",
-        "data:vendor/syndicate/the-perrin-sequence"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/ClanTech/Energy/LargeHundredTeamShieldBlueprint",
-      "name": "Squad Shield Restore (Large) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:dojo/energy-lab",
-        "data:vendor/syndicate/cephalon-suda"
       ]
     },
     {

@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13514,
     "unmatchedLabels": -7860,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 16713,
-    "allRouteCount": 17718,
-    "routeRewardCatalogIds": 6556,
+    "rawDropRouteCount": 16725,
+    "allRouteCount": 17730,
+    "routeRewardCatalogIds": 6568,
     "displayableCoverage": null
   },
   "current": {
@@ -418,19 +418,19 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52102,
-    "routeRewardCatalogIds": 9148,
+    "routeCount": 52114,
+    "routeRewardCatalogIds": 9160,
     "routeRewardCatalogIdsOutsideDisplayable": 6038,
     "displayableCatalogItems": 5996,
-    "catalogItemsWithRoutes": 3110,
-    "catalogItemsWithoutRoutes": 2886,
+    "catalogItemsWithRoutes": 3122,
+    "catalogItemsWithoutRoutes": 2874,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 27,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 2879
+      "unclassifiedGap": 2867
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -460,8 +460,8 @@
       },
       "blueprint": {
         "total": 565,
-        "withRoutes": 288,
-        "withoutRoutes": 277
+        "withRoutes": 300,
+        "withoutRoutes": 265
       },
       "component": {
         "total": 1376,
@@ -470,8 +470,8 @@
       },
       "Components": {
         "total": 1936,
-        "withRoutes": 1363,
-        "withoutRoutes": 573
+        "withRoutes": 1367,
+        "withoutRoutes": 569
       },
       "CrewShipWeapons": {
         "total": 12,
@@ -730,8 +730,8 @@
       },
       "Recipes": {
         "total": 213,
-        "withRoutes": 41,
-        "withoutRoutes": 172
+        "withRoutes": 49,
+        "withoutRoutes": 164
       },
       "resource": {
         "total": 323,
@@ -817,7 +817,7 @@
     "bySourceKind": {
       "alert": 2,
       "circuit": 60,
-      "clan": 199,
+      "clan": 211,
       "crafting": 5010,
       "enemy": 8753,
       "event": 170,
@@ -832,23 +832,23 @@
     },
     "byChanceKnowledge": {
       "conditional": 8810,
-      "known": 39434,
+      "known": 39446,
       "unknown": 3858
     },
     "byCostKnowledge": {
-      "known": 7572,
+      "known": 7585,
       "none": 39878,
       "partially-known": 44,
-      "unknown": 4608
+      "unknown": 4607
     },
     "byPrerequisiteKnowledge": {
       "known": 5990,
       "none": 21,
-      "partially-known": 23758,
+      "partially-known": 23770,
       "unknown": 22333
     },
     "byAvailability": {
-      "available": 29308,
+      "available": 29320,
       "retired": 30,
       "temporarily-unavailable": 67,
       "unknown": 22697

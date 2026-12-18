@@ -51,6 +51,7 @@ import { reconcileFormaActivities } from "../lib/reconcileFormaActivities";
 import { normalizeFormaContainerRows, reconcileFormaContainers } from "../lib/reconcileFormaContainers";
 import { reconcileOperationalSupply } from "../lib/reconcileOperationalSupply";
 import { reconcileFormaMarket } from "../lib/reconcileFormaMarket";
+import { buildClanRestoreResearchRoutes, buildClanRestoreReviews } from "../lib/clanRestoreResearch";
 import { buildCipherResearchRoute } from "../lib/cipherResearch";
 import { buildNitainHistoricalSources } from "../lib/nitainHistoricalSources";
 import { reconcileNitainMissionSources } from "../lib/reconcileNitainMissionSources";
@@ -536,6 +537,7 @@ async function main(): Promise<void> {
         ...uniqueCuratedVendorRoutes,
         buildNitainCredOffering(effectiveCatalog.recordsById),
         buildCipherResearchRoute(await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")), effectiveCatalog.recordsById),
+        ...buildClanRestoreResearchRoutes(await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")), effectiveCatalog.recordsById),
         ...uniqueMarketBlueprintRoutes,
         ...buildCuratedGrendelRoutes(effectiveCatalog.recordsById),
         ...miningRoutes,
@@ -944,6 +946,8 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha,
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), recipesSha256: restoreRecipeSha,
             reviews: buildFactionRestoreReviews(factionRestoreOffers) }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/clan-restore-blueprint-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, recipesSha256: restoreRecipeSha, reviews: buildClanRestoreReviews(factionRestoreOffers) }), 9);
     const sigilItemsBytes = await readFile(path.join(ROOT, "external/warframe-items/raw/All.json"));
     const factionSigils = reconcileFactionSigils(factionRestoreOffers, JSON.parse(factionOffersBytes.toString("utf8")),
         JSON.parse(sigilItemsBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
