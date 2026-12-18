@@ -1,0 +1,3282 @@
+{
+  "schemaVersion": 1,
+  "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "entries": [
+    {
+      "original": {
+        "id": "local-route:04f744fc23bf5533862f34bf",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+        "rewardAlias": {
+          "value": "Arcane Excision",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "A",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[4].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[4].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[4].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[4].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "2ea35ccbee975ae47b8990c94ad4d3ef754d182629b2a869c1fe6feb3f3dc49b",
+      "targetId": "route:493e24129b4cc79687290792",
+      "officialRowFingerprint": "55b78ce6317881d23820c83a8191acc0260430f067a1fc40d27fe99225acc2a9"
+    },
+    {
+      "original": {
+        "id": "local-route:0756601cf8f91e29745a5fbd",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+        "rewardAlias": {
+          "value": "Arcane Rapport",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "A",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[5].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[5].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[5].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[5].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "ce96874ec029f4c3e7a41dc0cbf862209406e45e32ec474916e9bec75db5e239",
+      "targetId": "route:f6e80c29cbcb0921ae53e4be",
+      "officialRowFingerprint": "15de3fdb830c21a0e47c02dc533bc20199a3455d59c386dce9ca6d93d3c3a297"
+    },
+    {
+      "original": {
+        "id": "local-route:0d93df0de110e2dd2720c768",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+        "rewardAlias": {
+          "value": "Arcane Rapport",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "B",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[7].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[7].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[7].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[7].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "9c4fa7c5674c52e7853e02dbde177bf2afa3897612d17e37ed4760dc7efb9b0e",
+      "targetId": "route:4c349788ee577bb660080570",
+      "officialRowFingerprint": "a5a0613496402130cfbc8cfed133f1e4ea783191a8a35f108daf79bd4d510172"
+    },
+    {
+      "original": {
+        "id": "local-route:11a613b5994d818582a6326f",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+        "rewardAlias": {
+          "value": "Arcane Excision",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "C",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[1].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[1].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[1].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[1].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "dbac26269c4c3fc503f3b9f2fa0fb6637b869f980cd52d2d864764851e539dd5",
+      "targetId": "route:ea17242359aed6fc4be894fd",
+      "officialRowFingerprint": "96326779d70fbd8a2f14d836102dbfc7f1acd5124335c6c9be530497f41c08cf"
+    },
+    {
+      "original": {
+        "id": "local-route:16560acdc0459350982f2ab5",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+        "rewardAlias": {
+          "value": "Arcane Rapport",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "C",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[2].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[2].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[2].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[2].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "ce28a90049e7b6a0dc13e3bf6b9b5fd322b3c9b3c1cd7e8bec458192f6d0cc0a",
+      "targetId": "route:721993189a223f5fddfbf883",
+      "officialRowFingerprint": "32b087b183dbbc3e96c94798e2759b206252341187105e19385feb4d1f7ee354"
+    },
+    {
+      "original": {
+        "id": "local-route:1c6d25e46afa0dda9d230bf4",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+        "rewardAlias": {
+          "value": "Primary Darkshot",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "C",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[2].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[2].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[2].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[2].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "4c929ce75cff2b5c91a078e50d687745eaf41c3010573e8804ac5a8ad3aa0329",
+      "targetId": "route:087b3c0aefaea46e3b56e6f7",
+      "officialRowFingerprint": "eda83b584d4002d25e6d3a0885d1f143a6c438a7522ead634fef56549ec58340"
+    },
+    {
+      "original": {
+        "id": "local-route:1d5a97f30e38d80b75911276",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+        "rewardAlias": {
+          "value": "Arcane Excision",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "B",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[7].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[7].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[7].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[7].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "4484c7e4b2599c3fd18799b87e8958da03833580a622a9d3974c6368c1006d3e",
+      "targetId": "route:3c9bb7f7c16f47a015fc1959",
+      "officialRowFingerprint": "eeb32ac74cd176b69b4eb9d7f1f7c6ab499baa799d0f36d602b586facd822961"
+    },
+    {
+      "original": {
+        "id": "local-route:1e4e5e7b4910e0858bac9e8f",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+        "rewardAlias": {
+          "value": "Arcane Rapport",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "C",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[1].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[1].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[1].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[1].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "face9b8705d0c3223e42fba10f0735e9f94ff5f9edfb7b0e3b2b7749534c6a19",
+      "targetId": "route:774838bb776553f46a7333ac",
+      "officialRowFingerprint": "5fad424000b9f1af466d735be5acf73f56e10cae9d4514ea3a4fc9926924df71"
+    },
+    {
+      "original": {
+        "id": "local-route:21bf77070f9733c664d17ecc",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+        "rewardAlias": {
+          "value": "Arcane Glacier",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "B",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[9].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[9].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[9].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[9].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "0f8e42720e974f188ff976953b744cdccd6a7088aa5cc2ad826a172dc93fbb3d",
+      "targetId": "route:d8165437f72ba64b10b040b9",
+      "officialRowFingerprint": "b0a3de12a4f5227ffd7270531ce8d5fe5700417e322c80096634150e074b89b7"
+    },
+    {
+      "original": {
+        "id": "local-route:2866ae87ca353e710ab6083d",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+        "rewardAlias": {
+          "value": "Primary Darkshot",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "A",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[5].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[5].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[5].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[5].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "6e97c5937082d3d2c5fe06cd936bb711fe3605385c65637b522ba5b445ce6bbd",
+      "targetId": "route:ad3afef900ab4a04d4b0043d",
+      "officialRowFingerprint": "7be11de9dbd6261622fd9ae690c90140f73abb9750e2b3eb06a3b9ade20fe234"
+    },
+    {
+      "original": {
+        "id": "local-route:2871f637264bbba5a5b5e225",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+        "rewardAlias": {
+          "value": "Arcane Rapport",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "B",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[8].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[8].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[8].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[8].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "345f37b37ff5ba18ec27346e8853e41f8ac5511d8abbf327efd5533cdd83cce1",
+      "targetId": "route:57907fc90376db2e87f1e194",
+      "officialRowFingerprint": "e617a52520b64e55e6bae80069e0117343ac9c39f66df3e852c1448f30a2b820"
+    },
+    {
+      "original": {
+        "id": "local-route:2d5ba0091a048e6dda8861d0",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+        "rewardAlias": {
+          "value": "Arcane Excision",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "C",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[3].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[3].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[3].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[3].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "ed0f31c1b574fe762c78ec03931a827398763eb324778580e66fbae77d210e70",
+      "targetId": "route:a1a757736e3d8937272f8ccc",
+      "officialRowFingerprint": "10a6305e5ab07b7dd9114c4225a678bab26fea7fbd2751127a584a73e024108d"
+    },
+    {
+      "original": {
+        "id": "local-route:2f46d6d5066dac6380f24a02",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+        "rewardAlias": {
+          "value": "Primary Darkshot",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "B",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[7].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[7].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[7].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[7].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "48a8da08bf089aec80cd7c25182d8ec68ef3fbbcec372de2800566ca1addf535",
+      "targetId": "route:5a61a89c14b47f46ca2f2665",
+      "officialRowFingerprint": "004fced3b4b6caad18d84918974a4bef7189380a45f1e084cc9b513db0aad8a3"
+    },
+    {
+      "original": {
+        "id": "local-route:3376713a8d13aecb7705e251",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+        "rewardAlias": {
+          "value": "Arcane Rapport",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/garnet",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/garnet",
+          "gameMode": "Assassination",
+          "isEvent": false,
+          "locationLabel": "Perita/Garnet (Assassination)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "de509c0895de0ab937530cb18809d9bbd5de46435d0a312a9bcaf92d4ea8b564",
+      "targetId": "route:906a9e9e5ae0644d34d46525",
+      "officialRowFingerprint": "486228ea9d41be593fcaeff28b97e40e8cb7e196eb58cc940c3d13702fed6808"
+    },
+    {
+      "original": {
+        "id": "local-route:43483be00d2bc09411f3fd0d",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+        "rewardAlias": {
+          "value": "Arcane Excision",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/garnet",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/garnet",
+          "gameMode": "Assassination",
+          "isEvent": false,
+          "locationLabel": "Perita/Garnet (Assassination)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "45ba51a09ba2718d01487a87a660ef5038f89c0ec2d4e82e08cfac067cd52b34",
+      "targetId": "route:00511efd4aa662f29fd62bdf",
+      "officialRowFingerprint": "78e3751780e64284080d6f0238f71a0354e82df5899a57f1c362f93686a36473"
+    },
+    {
+      "original": {
+        "id": "local-route:465b248b3994ff4dfe15dbf9",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+        "rewardAlias": {
+          "value": "Arcane Glacier",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "C",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[1].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[1].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[1].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[1].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "87d678796060b0801047548aa08caee07abe66642334ca944334962b3e9b4dc8",
+      "targetId": "route:c41086d75fb5af1d7e25da26",
+      "officialRowFingerprint": "16a914671507271b2177699544bc84a46113383c983dc6f7f435b2565cc37959"
+    },
+    {
+      "original": {
+        "id": "local-route:4ae526c371bc67084ef618b9",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+        "rewardAlias": {
+          "value": "Primary Darkshot",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/garnet",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/garnet",
+          "gameMode": "Assassination",
+          "isEvent": false,
+          "locationLabel": "Perita/Garnet (Assassination)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "ecb2c00a04bdef05fba695df63809c94962df204de804a94af669d21e519d089",
+      "targetId": "route:ec75c713f2880bfd072eadb4",
+      "officialRowFingerprint": "2ba8602c00d99bdd02bdd49c239bdc83307f81e79c1f4df38900e17fc6110b3f"
+    },
+    {
+      "original": {
+        "id": "local-route:696688250c4aa6fd33bb84df",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+        "rewardAlias": {
+          "value": "Arcane Excision",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "B",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[8].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[8].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[8].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[8].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "95a6e59db99e8745b3b5d84c37d9651ce0854825d44c324d42cc316f06ed8c5e",
+      "targetId": "route:47c363f03c8e28b0a6874317",
+      "officialRowFingerprint": "76b7082f86f952b6bd2558e5ba76c9e3d062980d0f255774635c989096c77f34"
+    },
+    {
+      "original": {
+        "id": "local-route:6f693688f16e32f4394e7318",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+        "rewardAlias": {
+          "value": "Arcane Rapport",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "C",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[3].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[3].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[3].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[3].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "adefecc33072caa03bc5b4b83c6eddb2f22bf92070b59f82833076c46c75c718",
+      "targetId": "route:bd146629ceade4400daa850a",
+      "officialRowFingerprint": "52848c19f4c1f7206065d2f28f8f6457a49c44d8df83fb0aeb5f3e5874688698"
+    },
+    {
+      "original": {
+        "id": "local-route:791373bdb560ac6531223447",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+        "rewardAlias": {
+          "value": "Primary Darkshot",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "B",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[8].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[8].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[8].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[8].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "e1c6fda39125434ef070f98b2e383e1dfc9a3a728e9f86a1839966d1f9fd08ce",
+      "targetId": "route:e2f5d7d3db65c9dff6acbba0",
+      "officialRowFingerprint": "9d49c26e2aca1cfaf1ea0a58b1806bdb6e6f76e9c4782dabf1be3df77d936481"
+    },
+    {
+      "original": {
+        "id": "local-route:800556d7a9ff61ec3b31177d",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+        "rewardAlias": {
+          "value": "Arcane Glacier",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "A",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[4].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[4].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[4].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[4].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "fe3dc3e88632f6746a88e8d935a4524085f00438e1aa1e559dbf693d586f34fb",
+      "targetId": "route:f545a037a42b850da3c3af3c",
+      "officialRowFingerprint": "2d9d26a0c53a710c74cdd4bf6075a4e48a6ce61863f5a3a1be298dcb2cfebdde"
+    },
+    {
+      "original": {
+        "id": "local-route:8a4a549711b7de2b3eea27f4",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+        "rewardAlias": {
+          "value": "Arcane Glacier",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "B",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[7].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[7].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[7].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[7].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "ec86f04adfb56e956a73ee23bb51daddbc9f4d5e915ca948b3efb00c0e076b00",
+      "targetId": "route:9dce5a766b50f12cb306d99e",
+      "officialRowFingerprint": "f2e2ed6b4f12e485b0bc6147a3f85e9583cfab111bba2f764640f97724f6dc2f"
+    },
+    {
+      "original": {
+        "id": "local-route:8bdc6eae72a0f4c77f11644f",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+        "rewardAlias": {
+          "value": "Arcane Glacier",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/garnet",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/garnet",
+          "gameMode": "Assassination",
+          "isEvent": false,
+          "locationLabel": "Perita/Garnet (Assassination)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "c6fb3eb00f129fa6f357e07200d4f6c06cd3a97f633ccf72d8282d71ef449199",
+      "targetId": "route:99ddd5951848e371732c306c",
+      "officialRowFingerprint": "76b231d3cb26dc7e467acc062765c6d5a7773336b801d84b702375297525b9e5"
+    },
+    {
+      "original": {
+        "id": "local-route:98199fad07809a9807c364d6",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+        "rewardAlias": {
+          "value": "Arcane Glacier",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "A",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[5].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[5].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[5].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[5].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "ef1040975dbd7266ee66ec582879b14affa06743656525f2f79a9261ec2a0355",
+      "targetId": "route:7316eb71c511446b4f3d09d5",
+      "officialRowFingerprint": "aa183d60343b94c98f46a3bb42949ac5d072fef42d15b41133415581858df9e5"
+    },
+    {
+      "original": {
+        "id": "local-route:988de336a47c09f6a87849d0",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+        "rewardAlias": {
+          "value": "Arcane Glacier",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "B",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[8].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[8].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[8].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[8].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "dd17abcd55a50e13f2993e5797566442a8479eb380bfbb288a0d3d375266a323",
+      "targetId": "route:d9c4b16180300e4a541a9bd1",
+      "officialRowFingerprint": "23ebe4439297f1959445b0ae519b034fba616a8d28b6e75e2e57d086b67ed791"
+    },
+    {
+      "original": {
+        "id": "local-route:99a3ab536202a09037b69902",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+        "rewardAlias": {
+          "value": "Arcane Glacier",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "A",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[6].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[6].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[6].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[6].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "ff6f5e2544f89a111cc33918cdaa1cb4b4fd017530659e481d4c0cadb787eb3a",
+      "targetId": "route:847ab89ebdb45898c762f373",
+      "officialRowFingerprint": "9d03c5364677b0b66bb3d32423d815942df9c647774d8a802be4f9343dcde96d"
+    },
+    {
+      "original": {
+        "id": "local-route:9a97c1009574a12930a4213b",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+        "rewardAlias": {
+          "value": "Arcane Excision",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "A",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[6].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[6].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[6].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[6].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "59f2abf55491e32e892904f87e169fc73cdd12697c9f1575287dc4ccdaa958d8",
+      "targetId": "route:37a8fb310c13c4c0ed359510",
+      "officialRowFingerprint": "7baf51ecc349facec9a6cb23860944850de4ea83b466f0d1a2e590fc31aeb8ce"
+    },
+    {
+      "original": {
+        "id": "local-route:9bb9c927cf02d0ecc8d254e9",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+        "rewardAlias": {
+          "value": "Arcane Rapport",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "A",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[4].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[4].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[4].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[4].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "d45b7a1619c89e1f077d4081da28224e08d14af8af9e18b559c3cb28f8c8ec71",
+      "targetId": "route:7c7c7d278ed08bfacd657b64",
+      "officialRowFingerprint": "4470bceef6c8de7b8227d5d864ad8954d445ff5b8c403e7033d2966226cb64e7"
+    },
+    {
+      "original": {
+        "id": "local-route:9c7b13355c7442f3625e222d",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+        "rewardAlias": {
+          "value": "Primary Darkshot",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "B",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[9].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[9].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[9].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[9].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "509ad64fdb339a2ae419cb14b6729a52ac260a2763e2a9ef7bfc5d2ec4e3d4ba",
+      "targetId": "route:bcd7223485a921c729007348",
+      "officialRowFingerprint": "03cddecfc97a16b933e92dbee00947745005fb7e3c1b3b1fd6a23deb6d462b75"
+    },
+    {
+      "original": {
+        "id": "local-route:a8fe76ef38cfb34eed33df15",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+        "rewardAlias": {
+          "value": "Arcane Glacier",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "C",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[2].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[2].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[2].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[2].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "9b896a93a81cd1a2089922a919c166c1bf6238841feebb9755213283488537b2",
+      "targetId": "route:29b9dea455ccc67897b0a4e7",
+      "officialRowFingerprint": "e42c07cd905cbd243785db286a0dc34559b6ad40bc267a5f15b69afdade63725"
+    },
+    {
+      "original": {
+        "id": "local-route:ada0b724380450429577ca39",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+        "rewardAlias": {
+          "value": "Primary Darkshot",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "A",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[6].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[6].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[6].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[6].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "18adc9aa56af4f9c5c5c5d31fe460ca78e020922d4c66a63e00afe99607fdf4a",
+      "targetId": "route:aaf69841902342b86fdcfc04",
+      "officialRowFingerprint": "d94b76cd8a34c6fb5e11075cb0f180a3ae688016e1a53335e4b1f67c95af0105"
+    },
+    {
+      "original": {
+        "id": "local-route:b87dc80cb422d85aa41b4cdd",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+        "rewardAlias": {
+          "value": "Arcane Excision",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "C",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[2].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[2].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[2].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[2].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "2bb3712838dde1427e6ac07590966017a11487d24f650fa0b0b1dc52daaaae07",
+      "targetId": "route:ac1d1637750b046575461e2c",
+      "officialRowFingerprint": "b6e0f844d130d456bbb595232b50ad6bdebbf74c10ff22df5109b5ef3b3a7510"
+    },
+    {
+      "original": {
+        "id": "local-route:baac53abdd5fa05ede766165",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+        "rewardAlias": {
+          "value": "Arcane Rapport",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "A",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[6].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[6].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[6].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[6].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "bf1837095a63253e306d7c305caf4bdef376dac62271f9f75cab42315991ea34",
+      "targetId": "route:189d9946a1efda65331067f5",
+      "officialRowFingerprint": "f2b5e599a276995d0fd6405a1e1b613a6bebb9881be84c423e2727bcf78087ca"
+    },
+    {
+      "original": {
+        "id": "local-route:bfd5f937b16e45d64828b579",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+        "rewardAlias": {
+          "value": "Primary Darkshot",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "C",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[1].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[1].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[1].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[1].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "1e2d755ff2716987af022898abc429f9d897d87eb29c022d1ebb90c91ba08e83",
+      "targetId": "route:356d71e6985bb975355b7875",
+      "officialRowFingerprint": "905ee23ac048bc2b73ab8d0c59d2a094f55196a022f4ceef9b41f107668d6850"
+    },
+    {
+      "original": {
+        "id": "local-route:c60836911c4d06fcee1a85ea",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+        "rewardAlias": {
+          "value": "Arcane Rapport",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "B",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[9].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[9].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[9].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+            "field": "drops[9].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "72fb1b6597fbf41c4aeedc4c103f2138499625a465e356cbc0144abd56308497",
+      "targetId": "route:be2ea7670c5c8c155ddb2d92",
+      "officialRowFingerprint": "5557586b60e1a22fba72dfa74dcc3a9b043b55e79eaa1f8dac35e5c356e0b9d7"
+    },
+    {
+      "original": {
+        "id": "local-route:c6862f50ceeeed1f1ab34e5d",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+        "rewardAlias": {
+          "value": "Primary Darkshot",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/basalt",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/basalt",
+          "rotation": "A",
+          "gameMode": "Convoy",
+          "isEvent": false,
+          "locationLabel": "Perita/Basalt (Convoy), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[4].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[4].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[4].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[4].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "6961fe32dc613138440b58ab67ad49cd10f56aef81a57a8c2b41e1dfac52b504",
+      "targetId": "route:1dde5e1ce0a7aa30eaecd95d",
+      "officialRowFingerprint": "91dce54076d3511c8dada1eea9fae35358a9b402e81e06c27533c30e3dd6c656"
+    },
+    {
+      "original": {
+        "id": "local-route:ec877c11725d4168b94c15cb",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+        "rewardAlias": {
+          "value": "Arcane Excision",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "B",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation B"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[9].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[9].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[9].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[9].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "5fe168215f116f71370ae284326374a9a12080a703972679d718ec768dead3c2",
+      "targetId": "route:d14407214843f01a6ae49edf",
+      "officialRowFingerprint": "27565514591026afc2199ae0c33f14629cf80cb3136fa79ac52b14be06766918"
+    },
+    {
+      "original": {
+        "id": "local-route:f0ad7c79044e808c4fbb7e6d",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+        "rewardAlias": {
+          "value": "Arcane Glacier",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "C",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[3].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[3].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[3].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+            "field": "drops[3].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "9faeb66cdfe8923ee6759ef698f08bffecff9ab1f897432498ca2f4e2a6ddb52",
+      "targetId": "route:f14b23865af5740dca67956e",
+      "officialRowFingerprint": "c3616edda444ccedb6cf5cb04e93b6333bc055f90e8c8db17aeaf3d9a4940e52"
+    },
+    {
+      "original": {
+        "id": "local-route:fb4877d7da5b4109d3b14dc8",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+        "rewardAlias": {
+          "value": "Primary Darkshot",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/ooid",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/ooid",
+          "rotation": "C",
+          "gameMode": "Survival",
+          "isEvent": false,
+          "locationLabel": "Perita/Ooid (Survival), Rotation C"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[3].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[3].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[3].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+            "field": "drops[3].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "9aa6b22a62239a99ee72eca6f519ef13d185502b8d8354e231dce0daac0a6556",
+      "targetId": "route:759629951c1ac98d638eae1c",
+      "officialRowFingerprint": "f3b2a3d929780f6b70c3fbd16bb39407545144b2a1bc52b70c122e5dc8b98783"
+    },
+    {
+      "original": {
+        "id": "local-route:fe9d6ae119d480463bd56609",
+        "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+        "rewardAlias": {
+          "value": "Arcane Excision",
+          "scope": "exact-source",
+          "sourceDataset": "json/Arcanes.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:node/perita/coral",
+        "sourceKind": "mission",
+        "context": {
+          "tableId": "json/Arcanes.json",
+          "nodeId": "data:node/perita/coral",
+          "rotation": "A",
+          "gameMode": "Defense",
+          "isEvent": false,
+          "locationLabel": "Perita/Coral (Defense), Rotation A"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[5].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "alecaframe",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "json/Arcanes.json uniqueName",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[5].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[5].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Arcanes.json",
+            "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+            "field": "drops[5].rarity",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "288e5abb79a6e7af62ba6ac7eaa789c27641162578b33fec054dfcc54a0d8022",
+      "targetId": "route:11d90f01fbd8467c47b768f9",
+      "officialRowFingerprint": "e1cc5e1b06b8939a7d9a25c8e37a71089379aac7d43d2ffa305475c625c6f1e6"
+    }
+  ]
+}

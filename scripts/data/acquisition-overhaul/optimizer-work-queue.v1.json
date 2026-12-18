@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "scope": "Optimizer only. Failures and timeouts remain open. Do not retry reproduced failures without new diagnostic evidence.",
+  "queue": [
+    {
+      "shard": 34,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:build optimizer scoring explains Spring-Loaded Blade's rank-specific temporary Range and keeps it out of Auto Optimize|build optimizer scoring explains main-mod gains on top of fixed effects and the selected arcane|build optimizer scoring finds a coordinated mod-and-Arcane move exposed by the full-pool audit|build optimizer scoring finds a viral-oriented scaling build for Nataruk against Grineer|build optimizer scoring has burst count and delay metadata for every catalog attack marked Burst)$",
+      "state": "baseline reproduced failure; acceptance open",
+      "pairedResults": [
+        {
+          "shard": 118,
+          "originalShard": 34,
+          "name": "build optimizer scoring finds a coordinated mod-and-Arcane move exposed by the full-pool audit",
+          "code": 1,
+          "timedOut": false,
+          "summary": [
+            "Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+            "Test Files  1 failed (1)",
+            "Tests  1 failed | 310 skipped (311)"
+          ],
+          "failedTests": [
+            "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > finds a coordinated mod-and-Arcane move exposed by the full-pool audit"
+          ],
+          "failureTypes": [
+            "test timeout"
+          ],
+          "assertionMessages": [],
+          "baseline": {
+            "code": 1,
+            "timedOut": false,
+            "summary": [
+              "Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+              "Test Files  1 failed (1)",
+              "Tests  1 failed | 310 skipped (311)"
+            ],
+            "failedTests": [
+              "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > finds a coordinated mod-and-Arcane move exposed by the full-pool audit"
+            ],
+            "failureTypes": [
+              "test timeout"
+            ],
+            "assertionMessages": []
+          }
+        }
+      ]
+    },
+    {
+      "shard": 40,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:build optimizer scoring keeps chained elemental and critical-status transitions in mixed-defense TTK|build optimizer scoring keeps custom Riven element order in the optimizer's elemental diversity key|build optimizer scoring keeps holstered magazine reload mods out of Auto Optimize until weapon-switch timing is modeled|build optimizer scoring keeps incomplete Ambassador and Tenet Plinx charged sequences out of optimization|build optimizer scoring keeps respected-capacity acceltra builds within capacity and avoids toxin-only arcanes on viral setups)$",
+      "state": "baseline reproduced failure; acceptance open",
+      "pairedResults": [
+        {
+          "shard": 119,
+          "originalShard": 40,
+          "name": "build optimizer scoring keeps chained elemental and critical-status transitions in mixed-defense TTK",
+          "code": 1,
+          "timedOut": false,
+          "summary": [
+            "Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+            "Test Files  1 failed (1)",
+            "Tests  1 failed | 310 skipped (311)"
+          ],
+          "failedTests": [
+            "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps chained elemental and critical-status transitions in mixed-defense TTK"
+          ],
+          "failureTypes": [
+            "AssertionError"
+          ],
+          "assertionMessages": [
+            "expected 5.5364616360177585 to be close to 6.1705770450221955, received difference is 0.634115409004437, but expected 5e-9"
+          ],
+          "baseline": {
+            "code": 1,
+            "timedOut": false,
+            "summary": [
+              "Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+              "Test Files  1 failed (1)",
+              "Tests  1 failed | 310 skipped (311)"
+            ],
+            "failedTests": [
+              "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps chained elemental and critical-status transitions in mixed-defense TTK"
+            ],
+            "failureTypes": [
+              "AssertionError"
+            ],
+            "assertionMessages": [
+              "expected 5.5364616360177585 to be close to 6.1705770450221955, received difference is 0.634115409004437, but expected 5e-9"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "shard": 41,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:build optimizer scoring keeps saturated Galvanized stacks exact in the realistic Expected TTK feedback loop|build optimizer scoring keeps single-target Blast score independent of a target-specific cap|build optimizer scoring keeps slot alternatives across outgoing effect families in melee Expected TTK refinement|build optimizer scoring keeps standard sniper mods visible beside flawed variants for Perigale Prime|build optimizer scoring keeps the best Laetum evolution path in the refinement shortlist after path-specific optimization)$",
+      "state": "individual comparisons in progress",
+      "pairedResults": [
+        {
+          "shard": 118,
+          "originalShard": 41,
+          "name": "build optimizer scoring keeps saturated Galvanized stacks exact in the realistic Expected TTK feedback loop",
+          "code": 0,
+          "timedOut": false,
+          "summary": [
+            "Test Files  1 passed (1)",
+            "Tests  1 passed | 310 skipped (311)"
+          ],
+          "failedTests": [],
+          "failureTypes": [],
+          "assertionMessages": [],
+          "baseline": {
+            "code": 0,
+            "timedOut": false,
+            "summary": [
+              "Test Files  1 passed (1)",
+              "Tests  1 passed | 310 skipped (311)"
+            ],
+            "failedTests": [],
+            "failureTypes": [],
+            "assertionMessages": []
+          }
+        },
+        {
+          "shard": 119,
+          "originalShard": 41,
+          "name": "build optimizer scoring keeps single-target Blast score independent of a target-specific cap",
+          "code": 0,
+          "timedOut": false,
+          "summary": [
+            "Test Files  1 passed (1)",
+            "Tests  1 passed | 310 skipped (311)"
+          ],
+          "failedTests": [],
+          "failureTypes": [],
+          "assertionMessages": [],
+          "baseline": {
+            "code": 0,
+            "timedOut": false,
+            "summary": [
+              "Test Files  1 passed (1)",
+              "Tests  1 passed | 310 skipped (311)"
+            ],
+            "failedTests": [],
+            "failureTypes": [],
+            "assertionMessages": []
+          }
+        },
+        {
+          "shard": 121,
+          "originalShard": 41,
+          "name": "build optimizer scoring keeps standard sniper mods visible beside flawed variants for Perigale Prime",
+          "code": 0,
+          "timedOut": false,
+          "summary": [
+            "Test Files  1 passed (1)",
+            "Tests  1 passed | 310 skipped (311)"
+          ],
+          "failedTests": [],
+          "failureTypes": [],
+          "assertionMessages": [],
+          "baseline": {
+            "code": 0,
+            "timedOut": false,
+            "summary": [
+              "Test Files  1 passed (1)",
+              "Tests  1 passed | 310 skipped (311)"
+            ],
+            "failedTests": [],
+            "failureTypes": [],
+            "assertionMessages": []
+          }
+        }
+      ]
+    },
+    {
+      "shard": 51,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:build optimizer scoring scores Nukor Microwave independently of weapon conditional state|build optimizer scoring scores Pain Points only on modeled weak-point Primary Fire hits|build optimizer scoring scores Primary Deadhead's Wiki headshot bonus when the configured target can be headshot|build optimizer scoring scores Quanta direct-hit cubes with the linked contact explosion|build optimizer scoring scores Soma Prime finite TTK with discrete mixed-defense pool transitions)$",
+      "state": "individual comparisons in progress",
+      "pairedResults": []
+    },
+    {
+      "shard": 64,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:fixed-window DPS objective retains a sampled faction and Status Chance pair for mixed-pool windows|fixed-window DPS objective retains sampled critical pairs against pure Overguard pools|fixed-window DPS objective retains sampled elemental/status and tempo/critical pairs for mixed defenses|fixed-window DPS objective retains sampled same-family and lock-interaction pair improvements for mixed defenses|fixed-window DPS objective retains the mixed-family pair improvement for shielded fixed windows)$",
+      "state": "not run"
+    },
+    {
+      "shard": 65,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:fixed-window DPS objective returns a legal strict-window build for shielded Kuva Nukor|fixed-window DPS objective returns a legal strict-window build for shielded Nataruk Perfect Shot|fixed-window DPS objective returns a strict-window score for a baseline Laetum build|fixed-window DPS objective returns a strict-window score for a magnetic shield target pool|fixed-window DPS objective returns a strict-window score for a shielded heavy-slam build)$",
+      "state": "not run"
+    },
+    {
+      "shard": 66,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:fixed-window DPS objective returns a strict-window score for an Infested target pool|fixed-window DPS objective returns an exact strict-window score at the configured attack distance|fixed-window DPS objective returns an exact strict-window score for a shield-heavy Incarnon secondary|fixed-window DPS objective returns an exact strict-window score for a shield-heavy companion weapon|fixed-window DPS objective returns an exact strict-window score for a shield-heavy hybrid shotgun)$",
+      "state": "not run"
+    },
+    {
+      "shard": 67,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:fixed-window DPS objective returns an exact strict-window score for a shield-heavy rifle build|fixed-window DPS objective returns an exact strict-window score for an explosive weapon|fixed-window DPS objective returns strict-window scores for Overguard target pools|fixed-window DPS objective runs the exact fixed-window closeout after mixed-pool proxy convergence|fixed-window DPS objective scores Mausolon's linked Auto radial hit on the directly struck target)$",
+      "state": "not run"
+    },
+    {
+      "shard": 68,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:fixed-window DPS objective scores a strict window for a high-health armored target|fixed-window DPS objective scores alternate configurations using only damage inside the window|fixed-window DPS objective scores status damage in strict mixed-defense windows with the discrete pool model|fixed-window DPS objective selects Arcanes by the exact fixed-window score|fixed-window DPS objective selects the audited locally stable Braton Prime multishot build for the fixed window)$",
+      "state": "not run"
+    },
+    {
+      "shard": 69,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:fixed-window DPS objective starts reload-triggered buffs inactive in the finite DPS window|fixed-window DPS objective uses a maintained Custom stack snapshot when optimizing fixed-window builds|fixed-window DPS objective uses kill time to break capped fixed-window mod ties|mixed-defense elemental pair refinement closes the mixed-defense search after alternate seeds change the winning build|mixed-defense elemental pair refinement recovers a coordinated primary and combined element replacement)$",
+      "state": "not run"
+    },
+    {
+      "shard": 70,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:shared finite area critical bonuses keeps cold critical bonuses on direct hits only|shared finite area critical bonuses keeps puncture critical bonuses on direct hits only|shared finite beam critical rolls uses a single critical roll for combined held-beam multishot|shared optimizer score proxy applies the magazine-average damage bonus once to direct and status damage|shared optimizer score proxy preserves per-shot interaction between magazine bonuses and weapon damage ramp)$",
+      "state": "not run"
+    },
+    {
+      "shard": 71,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:slot-specific Forma accounting counts a moved polarity as changes to both physical slots|slot-specific Forma accounting does not move a weapon polarity to a different slot for free|source-backed Aegrit single-bomb optimizer coverage optimizes one immediate Direct Hit-plus-Detonation event and guards the component row|source-backed Kulstar rocket optimizer coverage optimizes one direct-hit rocket blast and rejects scattered cluster components|source-backed Penta grenade optimizer coverage optimizes the bounded single-grenade impact-plus-detonation sequence for Burst and Expected TTK)$",
+      "state": "not run"
+    },
+    {
+      "shard": 72,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^(?:source-backed Penta grenade optimizer coverage uses Napalm Grenades' bounded damage conversion manually but excludes its unmodeled side events from Auto Optimize|source-backed Vulcax charged-impact optimizer coverage optimizes the bounded Impact-plus-Radial sequence and rejects its standalone component|source-backed charged-mode optimizer coverage scores the verified charged attack rows in finite Expected TTK|source-backed single-charge throwables optimizer coverage optimizes each detonation row independently without adding mines or blocking Purity scope)$",
+      "state": "not run"
+    },
+    {
+      "shard": 73,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^Acid Shells bounded Burst group scoring matches four seeded randomized two-slot R0\u2013R2 owned-rank winners$",
+      "state": "not run"
+    },
+    {
+      "shard": 74,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^Battacor Sentient Barrage optimizer scope matches four seeded randomized two-slot rank-limited pools across target factions and charge snapshots$",
+      "state": "not run"
+    },
+    {
+      "shard": 75,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^Tennokai Cycle DPS objective matches seeded R0\u2013R2 exact winners when Relentless Combination is available$",
+      "state": "not run"
+    },
+    {
+      "shard": 76,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^Tennokai Cycle DPS objective matches seeded five-slot R0\u2013R2 exact Tennokai winners across four melee targets$",
+      "state": "not run"
+    },
+    {
+      "shard": 77,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^Tennokai Cycle DPS objective matches seeded four-slot R0\u2013R2 exact Tennokai winners with Relentless Combination$",
+      "state": "not run"
+    },
+    {
+      "shard": 78,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^Tennokai Cycle DPS objective matches seeded three-slot R0\u2013R2 exact Tennokai winners with Enduring Strike on Lifted targets$",
+      "state": "not run"
+    },
+    {
+      "shard": 79,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^Tennokai Cycle DPS objective matches seeded three-slot R0\u2013R3 exact winners with Relentless Combination$",
+      "state": "not run"
+    },
+    {
+      "shard": 80,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^Tennokai Cycle DPS objective matches seeded three-slot R1\u2013R3 exact winners across melee weapon and faction strata$",
+      "state": "not run"
+    },
+    {
+      "shard": 81,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^Tennokai Cycle DPS objective matches seeded two-slot R0\u2013R1 exact winners with both combo chance mods$",
+      "state": "not run"
+    },
+    {
+      "shard": 82,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^Tennokai Cycle DPS objective matches seeded two-slot R0\u2013R2 Tennokai winners with successful block events$",
+      "state": "not run"
+    },
+    {
+      "shard": 83,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring keeps the best finite-TTK fire-rate alternative with rank-limited inventory$",
+      "state": "not run"
+    },
+    {
+      "shard": 84,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches a bounded exhaustive Expected TTK optimum across joint mod and Arcane choices$",
+      "state": "not run"
+    },
+    {
+      "shard": 85,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches a bounded exhaustive joint mod-and-arcane optimum$",
+      "state": "not run"
+    },
+    {
+      "shard": 86,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches a seeded exhaustive three-slot joint mod-and-Arcane oracle for 5s Avg DPS$",
+      "state": "not run"
+    },
+    {
+      "shard": 87,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches a seeded five-mod, four-slot owned-rank Expected TTK and 5s DPS oracle across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 88,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches a seeded five-mod, three-slot rank-limited Expected TTK oracle across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 89,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches a seeded four-mod, three-slot ranked Expected TTK oracle with an empty Arcane slot$",
+      "state": "not run"
+    },
+    {
+      "shard": 90,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches a seeded six-mod, four- and five-slot R1-owned Expected TTK and 5s DPS oracle across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 91,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches a seeded six-mod, four-slot max-rank 5s Avg DPS oracle across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 92,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches a seeded six-mod, four-slot max-rank Expected TTK oracle across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 93,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches a seeded six-mod, three-slot rank-limited Expected TTK and five-second DPS oracle across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 94,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches an exhaustive legal-build optimum on a small candidate pool$",
+      "state": "not run"
+    },
+    {
+      "shard": 95,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches exhaustive joint Expected TTK mod-and-Arcane optima across eight weapon attack profiles including partial Galvanized stacks$",
+      "state": "not run"
+    },
+    {
+      "shard": 96,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches nine-candidate five-slot exhaustive legal-build oracles across representative attack modes$",
+      "state": "not run"
+    },
+    {
+      "shard": 97,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded Cedo and Broken War five-mod, five-slot R1-R2-owned Expected TTK oracles$",
+      "state": "not run"
+    },
+    {
+      "shard": 98,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded Cedo and Broken War five-mod, five-slot mixed R1-R3-owned Expected TTK oracles$",
+      "state": "not run"
+    },
+    {
+      "shard": 99,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded Vile Discharge optimizer winners across four target strata$",
+      "state": "not run"
+    },
+    {
+      "shard": 100,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded eight-mod, five-slot max-rank Expected TTK and 5s DPS oracles across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 101,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded exhaustive joint mod-and-Arcane optima across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 102,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded exhaustive three-slot mod-and-Arcane optima across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 103,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded five-mod, five-slot R1-R2-owned Expected TTK oracles across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 104,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded five-mod, five-slot R1-owned Expected TTK oracles across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 105,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded five-mod, five-slot mixed R1-R3-owned Expected TTK oracles across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 106,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded four-mod, four-slot owned-rank Expected TTK and 5s DPS oracles across weapon classes$",
+      "state": "not run"
+    },
+    {
+      "shard": 107,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded rank-limited joint mod, Arcane, and one-Forma 5s Avg DPS optima$",
+      "state": "not run"
+    },
+    {
+      "shard": 108,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches seeded rank-limited joint mod, Arcane, and one-Forma Expected TTK optima$",
+      "state": "not run"
+    },
+    {
+      "shard": 109,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches the exhaustive finite-encounter optimum for a five-mod legal subset$",
+      "state": "not run"
+    },
+    {
+      "shard": 110,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^build optimizer scoring matches the seeded Thermagnetic Shells owned-rank optimizer oracle 20261175$",
+      "state": "not run"
+    },
+    {
+      "shard": 111,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^seeded Burst and Scaling optimizer oracles matches exhaustive one-slot owned-rank Burst winners for both Simulor profiles$",
+      "state": "not run"
+    },
+    {
+      "shard": 112,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^seeded Burst and Scaling optimizer oracles matches exhaustive owned Volatile Variant ranks across randomized target snapshots$",
+      "state": "not run"
+    },
+    {
+      "shard": 113,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^seeded Burst and Scaling optimizer oracles matches four randomized, rank-limited three-slot pools for both objectives$",
+      "state": "not run"
+    },
+    {
+      "shard": 114,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^seeded Combustion Beam group optimizer oracle matches exact two-slot R0\u2013R2 owned-rank winners across Beam weapons and factions$",
+      "state": "not run"
+    },
+    {
+      "shard": 115,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^seeded Necrophagic Vigor Burst optimizer oracle matches exhaustive two-slot owned-rank winners across Hema targets and drain snapshots$",
+      "state": "not run"
+    },
+    {
+      "shard": 116,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^seeded Swipe group optimizer oracle matches exact two-slot rank-limited winners across Kavat claws and entered group sizes$",
+      "state": "not run"
+    },
+    {
+      "shard": 117,
+      "files": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts"
+      ],
+      "pattern": "^seeded Vulcan Blitz optimizer oracle matches exhaustive two-slot owned-rank winners across target factions, defenses, and neighbor distances$",
+      "state": "not run"
+    }
+  ]
+}

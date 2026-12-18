@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "c76cedf4dfbcbff49242c74205b7eb015e7dcf62",
+  "routeSnapshot": "public/data/acquisition-routes.v2.auto.json.gz",
+  "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "identities": {
+    "total": 24555,
+    "certifiedAcquisition": 30,
+    "verifiedNonItem": 919,
+    "fullyVerifiedIncludingNonItems": 949,
+    "remainingUnverified": 23606,
+    "statuses": {
+      "pending": 19058,
+      "in progress": 4545,
+      "verified": 949,
+      "blocked": 3
+    },
+    "noDirectRouteOrRecipe": 14095,
+    "unprovenStructuralPath": 22142,
+    "unknownAcquisitionDisposition": 23606,
+    "noRecordedMethodExcludingNonItems": 13176,
+    "blockedAcquisition": 3
+  },
+  "acquisition": {
+    "routes": 51947,
+    "recipes": 1890,
+    "unknownChanceRoutes": 3797,
+    "missingDocumentedProbabilityLeads": 341,
+    "conflictingProbabilityLeads": 333,
+    "semanticDuplicateGroups": 0,
+    "excessSemanticRoutes": 0,
+    "unknownAvailabilityRoutes": 22345,
+    "unrecordedQuantityRoutes": 13370
+  },
+  "correctionsAgainstBaseline": {
+    "addedRouteIds": 13367,
+    "removedRouteIds": 8008,
+    "changedExistingRouteIds": 30271,
+    "peritaSupersededProjections": 40
+  },
+  "research": {
+    "itemQueue": 24555,
+    "itemStatuses": {
+      "in progress": 4545,
+      "verified": 949,
+      "blocked": 3,
+      "pending": 19058
+    },
+    "itemCompletionPercent": 3.865,
+    "scopedFieldReviews": 10851,
+    "reviewedRoutes": 13718,
+    "sourceQueue": 840,
+    "sourceStatuses": {
+      "blocked": 16,
+      "in progress": 257,
+      "pending": 553,
+      "verified": 14
+    },
+    "sourceCompletionPercent": 1.667
+  },
+  "acceptance": {
+    "universe": "open",
+    "acquisitionCompleteness": "open",
+    "fields": "open",
+    "consistency": "open",
+    "durability": "partial",
+    "practicalQuality": "partial",
+    "delivery": "open"
+  },
+  "limitations": [
+    "Certified acquisitions and verified non-items are separate dispositions. Unknown acquisition disposition means no final evidenced classification; it includes items with known but incompletely reviewed methods.",
+    "No direct route or recipe and unproven structural paths are investigation signals, not proof of unknown acquisition or unobtainability.",
+    "Semantic duplicate groups use the exact normalized key. Cross-source aliases and distinct context equivalence still require review, so this is not a full semantic clearance.",
+    "Documented probability leads are strict source/label/context matches to published rows on unknown-chance routes. They need identity and roll-unit verification.",
+    "Route deltas are implementation changes against the pinned base, including enrichment and migration, not a count of independently verified corrections.",
+    "Acceptance states reflect the original goal and remain open until independent full-corpus validation."
+  ]
+}

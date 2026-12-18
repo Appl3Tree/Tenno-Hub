@@ -443,3 +443,7 @@ The compact search index audit, focused ESLint, production build and focused sea
 ## Optimizer comparison continuation
 
 The timed-out optimizer shards are being retried individually on the candidate and clean baseline. Partial results are recorded in `scripts/data/acquisition-overhaul/optimizer-timedout-comparison.partial.v1.json`. To continue, run `node scripts/runFarmingRegressionShards.mjs --retry-report scripts/data/acquisition-overhaul/optimizer-regression.partial.v1.json --compare-workdir <clean-baseline-worktree> --jobs 2 --timeout-ms 600000 --test-timeout-ms 480000 --resume-report scripts/data/acquisition-overhaul/optimizer-timedout-comparison.partial.v1.json --report <new-report>`. The original report is the first 44 optimizer shards from the prior checkpoint. Compare failures individually and resume the original optimizer run after the comparisons. Timeouts and failures remain open.
+
+## Perita projection reconciliation
+
+Forty duplicate category projections were matched to unique published mission slots across Basalt, Coral, Ooid and Garnet. Focused tests verify the crosswalk and changed-chance rejection. The official snapshot hash is pinned. Candidate audit and full validation results are recorded with the batch. The optimizer work queue preserves the remaining shard patterns and reproduced failures.

@@ -1,3 +1,4 @@
+import { PERITA_OFFICIAL_SHA256, reconcilePeritaProjections } from "../lib/peritaProjections";
 import { buildRaptorRegionalResources, reconcileRaptorSensorSources } from "../lib/raptorRegionalResources";
 import { buildQuestBossRegionalResources } from "../lib/questBossRegionalResources";
 import { buildAmbulasRegionalResources } from "../lib/ambulasRegionalResources";
@@ -1006,7 +1007,11 @@ async function main(): Promise<void> {
     const beforeRamsled = reconcileTauSpecimen(reconcileScuttler(reconcileFergolyte(reconcileEterna(reconcileIdentifiedModRewards(reconcileSortie(reconcileAbyssalVainthorn(kullervo.routes, officialRows), officialRows), officialRows), officialRows), officialRows), officialRows));
     const ramsled = reconcileCorpusRamsled(beforeRamsled);
     const thumperResources = reconcileThumperResourceTables(ramsled.routes);
-    const publishableRoutes = [...annotateConflictingTables(thumperResources.routes, officialSnapshot.rows),
+    if (officialSnapshot.sha256 !== PERITA_OFFICIAL_SHA256) throw new Error("Review Perita projections after official table refresh.");
+    const perita = reconcilePeritaProjections(thumperResources.routes, officialSnapshot.rows);
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/perita-projection-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: perita.removed }, null, 2) + "\n");
+    const publishableRoutes = [...annotateConflictingTables(perita.routes, officialSnapshot.rows),
         ...buildWeeklyTrackBoosters(officialRows, effectiveCatalog.recordsById)];
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,

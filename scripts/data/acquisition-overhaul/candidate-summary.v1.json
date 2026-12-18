@@ -26,18 +26,18 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "e84301a3c0957562581852dc2cb24b1494c2cc3a0e2dea6c38b2da8428fb41a2",
+  "routeSnapshotSha256": "29d9d46e25df9b3598c52b1354a085e49106e70737d9e24969338e5d29e355ca",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 51987,
+  "totalRoutes": 51947,
   "recipeCount": 1890,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
-      "mission": 13233,
+      "mission": 13193,
       "enemy": 8782,
       "relic": 20144,
       "vendor": 2943,
@@ -54,29 +54,29 @@
     },
     "chance": {
       "known": 39311,
-      "unknown": 3837,
+      "unknown": 3797,
       "conditional": 8839
     },
     "availability": {
       "available": 29505,
-      "unknown": 22385,
+      "unknown": 22345,
       "retired": 30,
       "temporarily-unavailable": 67
     },
     "cost": {
       "none": 39925,
-      "unknown": 4433,
+      "unknown": 4393,
       "known": 7585,
       "partially-known": 44
     },
     "prerequisites": {
       "partially-known": 23884,
-      "unknown": 22038,
+      "unknown": 21998,
       "known": 6044,
       "none": 21
     },
     "quantity": {
-      "unrecorded": 13410,
+      "unrecorded": 13370,
       "recorded": 38577
     },
     "categories": {

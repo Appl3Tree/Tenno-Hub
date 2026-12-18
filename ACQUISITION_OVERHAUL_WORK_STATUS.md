@@ -1,5 +1,17 @@
 # Acquisition overhaul work status
 
+## Active acquisition checkpoint
+
+The ledger contains 24,555 identities, 30 certified acquisitions and 919 verified non-item dispositions. 23,606 identities lack a final evidenced disposition. The item ledger is 3.865% complete and the source queue is 1.667% complete. 13,176 non-item-excluded identities have no recorded direct route or recipe. These are research signals, not proof of unobtainability.
+
+The normalized key finds 0 duplicate groups. This batch removed 40 Perita projections and retained their exact originals and official slot crosswalk. Cross-source equivalence remains open. There are 341 strict published-chance leads, including 333 with conflicting published rolls. The remaining documented-probability count needs identity and roll-unit review. The candidate has 3797 unknown-chance routes.
+
+Reproduce with `npx tsx scripts/reportAcquisitionProgress.ts --check`. The metrics and lead queue are in `scripts/data/acquisition-overhaul/progress-metrics.v1.json` and `missing-probability-leads.v1.json.gz`. Route ID deltas against the pinned base include enrichment and migrations. The Perita crosswalk is a separately counted correction.
+
+Next task is the three Jade component blueprints at Brutus. Reconcile the duplicate category projections and add the documented Ordis Vestigial Motes exchange, preserving quest access. Continue the remaining exact-ID and source queues afterward. The optimizer work queue is preserved in `optimizer-work-queue.v1.json` and remains bounded independently of acquisition work.
+
+The remote main reference advanced to `dae48c72` in an automated data refresh. The isolated branch retains its pinned inputs. Review the upstream source changes and revalidate fingerprints before integrating that refresh.
+
 ## Current checkpoint
 
 The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. The isolated worktree is `C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub`. The original checkout contains unrelated changes and remains untouched.

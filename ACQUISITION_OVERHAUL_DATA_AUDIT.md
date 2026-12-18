@@ -372,3 +372,7 @@ A further 60 relic-location summaries were checked against exact catalog definit
 Seventeen resource opportunities were added for deployed Ambulas and three quest bosses. The official tables supply the outer roll and regional slot. The pinned regional tables supply selection and quantity. The existing verified Cell routes supply encounter gates. Ambulas drops are scoped to Pluto Corpus Outpost deployments and exclude Hades. Digital Extremes documents the deployment location in [How to Earn Trinity](https://www.warframe.com/en/news/como-obtener-a-trinity-en-warframe).
 
 Five source rows remain in progress. Three previously reviewed item fingerprints were migrated with exact added-route lists. Mutalist Alad V access requires a key, whose cost remains unverified. The prior source detail records the host consumption condition.
+
+## Current ledger metrics
+
+The generated progress report in `scripts/data/acquisition-overhaul/progress-metrics.v1.json` provides current counts and definitions. Run `npx tsx scripts/reportAcquisitionProgress.ts --check` to verify it. The original exact-key detector does not establish cross-source semantic completeness. The Perita crosswalk records 40 removed projections with their published target slots.
