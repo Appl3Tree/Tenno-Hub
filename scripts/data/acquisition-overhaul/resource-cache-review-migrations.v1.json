@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mars/gradivus-caches",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mars/gradivus-caches",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+        "sourceId": "data:node/mars/gradivus-caches",
+        "scope": "published-resource-reward",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:ad1383d8ccfae3384578ce8a\"]",
+          "quantity": "[[750,750]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published reward slots and quantities",
+            "version": "Observed 2026-12-17"
+          }
+        ],
+        "nextAction": "Verify source access and any event conditions.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "ab87fd9c3759eb5f2edf119139643eb3ab1b948af80dee3446d2d2d2d276709a"
+      },
+      "currentFingerprint": "8d5b6a02024c6512f9478296b59cddec1f74ab2804149e331d4db1a81ace7593",
+      "reason": "Preserve the prior published slot review while adding current node access and pinned cache evidence."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mercury/neruda-caches",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mercury/neruda-caches",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+        "sourceId": "data:node/mercury/neruda-caches",
+        "scope": "published-resource-reward",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:34ed1a84fb26bce0db1168c2\"]",
+          "quantity": "[[750,750]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published reward slots and quantities",
+            "version": "Observed 2026-12-17"
+          }
+        ],
+        "nextAction": "Verify source access and any event conditions.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "cea6d8c4e0f113ea3ac1ac37295e7974511ea604e296b08e4542a2c2751abba5"
+      },
+      "currentFingerprint": "40c25c98549cbbd2cf2d1397d553436874c82e0593d9c40c2838fcc089d9be40",
+      "reason": "Preserve the prior published slot review while adding current node access and pinned cache evidence."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mercury/terminus-caches",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mercury/terminus-caches",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+        "sourceId": "data:node/mercury/terminus-caches",
+        "scope": "published-resource-reward",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:b6900ffb6a09a6c827d91917\"]",
+          "quantity": "[[750,750]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published reward slots and quantities",
+            "version": "Observed 2026-12-17"
+          }
+        ],
+        "nextAction": "Verify source access and any event conditions.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "269366013586ad02b735f9747d6aa6bdf6a9990ee5f28c74506d71d47497c192"
+      },
+      "currentFingerprint": "129a63382042de92c71cef6a7f216da5475beada7cee97df412b7af0f7210aa7",
+      "reason": "Preserve the prior published slot review while adding current node access and pinned cache evidence."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/venus/ishtar-caches",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/venus/ishtar-caches",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+        "sourceId": "data:node/venus/ishtar-caches",
+        "scope": "published-resource-reward",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:f8d9c2cdb8ba8eb16409e3bc\"]",
+          "quantity": "[[750,750]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Published reward slots and quantities",
+            "version": "Observed 2026-12-17"
+          }
+        ],
+        "nextAction": "Verify source access and any event conditions.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "10dd0377d7353eada85664b8db8f3c858e8a8f4e19808311bee0b80a2f5887ea"
+      },
+      "currentFingerprint": "595a73dda239eea0ea3154c3dda9bcb204ce7abc8313c80dd5f711097110e9a9",
+      "reason": "Preserve the prior published slot review while adding current node access and pinned cache evidence."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:node/earth/cervantes-caches",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:node/earth/cervantes-caches",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+        "sourceId": "data:node/earth/cervantes-caches",
+        "scope": "published-resource-reward",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:e4940331a64172309e8d2027\"]",
+          "quantity": "[[300,300]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.12179999999999999,\"semantics\":\"table-slot\"}]",
+          "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
+        },
+        "evidence": [
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Cervantes second cache reward slot",
+            "version": "Observed 2026-12-17"
+          }
+        ],
+        "nextAction": "Verify node access and cache availability.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "53fa550b0f8eb161bc33bbf11224bdccf94c71336614c252125277ee5ebbcdff"
+      },
+      "currentFingerprint": "65d2d5f0f033cd7ca26139f928fcc9b8ad4a72a161d7416bcfd7938d6ec2c199",
+      "reason": "Preserve the prior published slot review while adding current node access and pinned cache evidence."
+    }
+  ]
+}

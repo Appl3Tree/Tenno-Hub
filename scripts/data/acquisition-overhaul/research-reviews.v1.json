@@ -80971,81 +80971,6 @@
       "fingerprint": "2b770bc28b01d38981d2d6d571d0223979d9eaa7a982576307b9289e3955f811"
     },
     {
-      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mars/gradivus-caches",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-      "sourceId": "data:node/mars/gradivus-caches",
-      "scope": "published-resource-reward",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "routeIds": "[\"local-route:ad1383d8ccfae3384578ce8a\"]",
-        "quantity": "[[750,750]]",
-        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
-        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
-      },
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Published reward slots and quantities",
-          "version": "Observed 2026-12-17"
-        }
-      ],
-      "nextAction": "Verify source access and any event conditions.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "ab87fd9c3759eb5f2edf119139643eb3ab1b948af80dee3446d2d2d2d276709a"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mercury/neruda-caches",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-      "sourceId": "data:node/mercury/neruda-caches",
-      "scope": "published-resource-reward",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "routeIds": "[\"local-route:34ed1a84fb26bce0db1168c2\"]",
-        "quantity": "[[750,750]]",
-        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
-        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
-      },
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Published reward slots and quantities",
-          "version": "Observed 2026-12-17"
-        }
-      ],
-      "nextAction": "Verify source access and any event conditions.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "cea6d8c4e0f113ea3ac1ac37295e7974511ea604e296b08e4542a2c2751abba5"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mercury/terminus-caches",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-      "sourceId": "data:node/mercury/terminus-caches",
-      "scope": "published-resource-reward",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "routeIds": "[\"local-route:b6900ffb6a09a6c827d91917\"]",
-        "quantity": "[[750,750]]",
-        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
-        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
-      },
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Published reward slots and quantities",
-          "version": "Observed 2026-12-17"
-        }
-      ],
-      "nextAction": "Verify source access and any event conditions.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "269366013586ad02b735f9747d6aa6bdf6a9990ee5f28c74506d71d47497c192"
-    },
-    {
       "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/phobos/sharpless",
       "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
       "sourceId": "data:node/phobos/sharpless",
@@ -81271,31 +81196,6 @@
       "fingerprint": "b3399fdef7abd33f840e5bb53ceebd66fd5b1e2eb7bb09f9391b066c76ed0976"
     },
     {
-      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/venus/ishtar-caches",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-      "sourceId": "data:node/venus/ishtar-caches",
-      "scope": "published-resource-reward",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "routeIds": "[\"local-route:f8d9c2cdb8ba8eb16409e3bc\"]",
-        "quantity": "[[750,750]]",
-        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
-        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
-      },
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Published reward slots and quantities",
-          "version": "Observed 2026-12-17"
-        }
-      ],
-      "nextAction": "Verify source access and any event conditions.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "10dd0377d7353eada85664b8db8f3c858e8a8f4e19808311bee0b80a2f5887ea"
-    },
-    {
       "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:conclave",
       "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
       "sourceId": "data:conclave",
@@ -81344,31 +81244,6 @@
       "nextAction": "Verify node access and the initial drop roll.",
       "reviewedAt": "2026-12-17",
       "fingerprint": "ec7c6932aeb0cfa57633f450181c881844b42adf7068f10dc7f77a43d5ed4db0"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:node/earth/cervantes-caches",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-      "sourceId": "data:node/earth/cervantes-caches",
-      "scope": "published-resource-reward",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "routeIds": "[\"local-route:e4940331a64172309e8d2027\"]",
-        "quantity": "[[300,300]]",
-        "chance": "[{\"kind\":\"known\",\"value\":0.12179999999999999,\"semantics\":\"table-slot\"}]",
-        "prerequisites": "[{\"disposition\":\"unknown\",\"gates\":[]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]"
-      },
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Cervantes second cache reward slot",
-          "version": "Observed 2026-12-17"
-        }
-      ],
-      "nextAction": "Verify node access and cache availability.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "53fa550b0f8eb161bc33bbf11224bdccf94c71336614c252125277ee5ebbcdff"
     },
     {
       "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:node/earth/eurasia",
@@ -93375,6 +93250,1731 @@
         {
           "url": "https://www.warframe.com/droptables",
           "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mars/gradivus-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+      "sourceId": "data:node/mars/gradivus-caches",
+      "routeIds": [
+        "local-route:ad1383d8ccfae3384578ce8a"
+      ],
+      "fingerprint": "8d5b6a02024c6512f9478296b59cddec1f74ab2804149e331d4db1a81ace7593",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:ad1383d8ccfae3384578ce8a\"]",
+        "quantity": "[750]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mercury/neruda-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+      "sourceId": "data:node/mercury/neruda-caches",
+      "routeIds": [
+        "local-route:34ed1a84fb26bce0db1168c2"
+      ],
+      "fingerprint": "40c25c98549cbbd2cf2d1397d553436874c82e0593d9c40c2838fcc089d9be40",
+      "scope": "resource-cache-family",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:34ed1a84fb26bce0db1168c2\"]",
+        "quantity": "[750]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node unconfirmed",
+        "availability": "Current access unconfirmed",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[1].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[1].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[1].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[1].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/mercury/terminus-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+      "sourceId": "data:node/mercury/terminus-caches",
+      "routeIds": [
+        "local-route:b6900ffb6a09a6c827d91917"
+      ],
+      "fingerprint": "129a63382042de92c71cef6a7f216da5475beada7cee97df412b7af0f7210aa7",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:b6900ffb6a09a6c827d91917\"]",
+        "quantity": "[750]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[2].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[2].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[2].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[2].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/AlloyPlate|data:node/venus/ishtar-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+      "sourceId": "data:node/venus/ishtar-caches",
+      "routeIds": [
+        "local-route:f8d9c2cdb8ba8eb16409e3bc"
+      ],
+      "fingerprint": "595a73dda239eea0ea3154c3dda9bcb204ce7abc8313c80dd5f711097110e9a9",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:f8d9c2cdb8ba8eb16409e3bc\"]",
+        "quantity": "[750]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[11].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[11].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[11].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[11].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Ferrite|data:node/earth/cervantes-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+      "sourceId": "data:node/earth/cervantes-caches",
+      "routeIds": [
+        "local-route:e4940331a64172309e8d2027"
+      ],
+      "fingerprint": "65d2d5f0f033cd7ca26139f928fcc9b8ad4a72a161d7416bcfd7938d6ec2c199",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:e4940331a64172309e8d2027\"]",
+        "quantity": "[300]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.12179999999999999,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/ceres/ker-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/ceres/ker-caches",
+      "routeIds": [
+        "local-route:106ae3ae705bfefa7a8b57d4"
+      ],
+      "fingerprint": "611231ca92e447be06fe5201efe750019b9360bc280680cf75c3f8bc244a1a4c",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:106ae3ae705bfefa7a8b57d4\"]",
+        "quantity": "[350]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[1].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[1].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[1].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[1].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/ceres/thon-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/ceres/thon-caches",
+      "routeIds": [
+        "local-route:bfebfec4f13da614578541fb"
+      ],
+      "fingerprint": "b0756e8cd01be029a3ebad604351ac64e2075409ba8abd3b698e67047fc3d6b7",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:bfebfec4f13da614578541fb\"]",
+        "quantity": "[350]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[2].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[2].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[2].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[2].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/earth/cervantes-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/earth/cervantes-caches",
+      "routeIds": [
+        "local-route:852c0ed462202eef957037ba"
+      ],
+      "fingerprint": "2614c125389c236ec5a60a5108977a968ce926434f677a6cae820d1df1fa810d",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:852c0ed462202eef957037ba\"]",
+        "quantity": "[150]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.12179999999999999,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[0].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/jupiter/adrastea-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/jupiter/adrastea-caches",
+      "routeIds": [
+        "local-route:f7cdccd073a0b8bca3db30bc"
+      ],
+      "fingerprint": "9296ad46c68c2f898aa8ced9d35d1e15d85929d1980fc72bcada2fa8a6b0ad0c",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:f7cdccd073a0b8bca3db30bc\"]",
+        "quantity": "[350]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[3].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[3].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[3].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[3].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/jupiter/carpo-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/jupiter/carpo-caches",
+      "routeIds": [
+        "local-route:fe44ea696e19e3da8683f475"
+      ],
+      "fingerprint": "34c4d9056754986af988029d5e0d21f0c0f3056959b072c917a65ce82caad7ca",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:fe44ea696e19e3da8683f475\"]",
+        "quantity": "[350]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[4].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[4].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[4].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[4].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/kuva-fortress/dakata-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/kuva-fortress/dakata-caches",
+      "routeIds": [
+        "local-route:832a71248ceb6f49e6cea03f"
+      ],
+      "fingerprint": "53f45dc4eed0fb0deae5e88da1464fce89cdac2d2c9c2322336e343ee69c219e",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:832a71248ceb6f49e6cea03f\"]",
+        "quantity": "[400]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[5].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[5].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[5].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[5].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/lua/plato-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/lua/plato-caches",
+      "routeIds": [
+        "local-route:af41e6671f59c8bd3c133be3"
+      ],
+      "fingerprint": "8f44aa4aa86c2c5fc1363527014dc7dd10c0cde7b2dbd8ed3e89d9781d49dabd",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:af41e6671f59c8bd3c133be3\"]",
+        "quantity": "[350]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1291,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[16].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[16].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[16].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[16].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/neptune/halimede-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/neptune/halimede-caches",
+      "routeIds": [
+        "local-route:8a30602fbaf4d26c3a0c448c"
+      ],
+      "fingerprint": "f001238261f5be6fec8a665ebb3f8110d785b64181755570e3b08cdae23d1e7d",
+      "scope": "resource-cache-family",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:8a30602fbaf4d26c3a0c448c\"]",
+        "quantity": "[400]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node unconfirmed",
+        "availability": "Current access unconfirmed",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[6].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[6].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[6].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[6].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/neptune/thalassa-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/neptune/thalassa-caches",
+      "routeIds": [
+        "local-route:0e381a05a660701b00a0df20"
+      ],
+      "fingerprint": "af78b095f0f9c089d0a8d5a9f6376a1e86232c1204ed9cfa24cf6570446e885d",
+      "scope": "resource-cache-family",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:0e381a05a660701b00a0df20\"]",
+        "quantity": "[400]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node unconfirmed",
+        "availability": "Current access unconfirmed",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[7].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[7].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[7].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[7].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/pluto/charon-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/pluto/charon-caches",
+      "routeIds": [
+        "local-route:2ff449cb7e707756621a6926"
+      ],
+      "fingerprint": "6522a3fef102d2c46652cbfe30708335e9c14d11d4f74d9514eef59beb669e3b",
+      "scope": "resource-cache-family",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:2ff449cb7e707756621a6926\"]",
+        "quantity": "[400]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node unconfirmed",
+        "availability": "Current access unconfirmed",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[8].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[8].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[8].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[8].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/pluto/cypress-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/pluto/cypress-caches",
+      "routeIds": [
+        "local-route:175fbd02de0174bb6f2abb52"
+      ],
+      "fingerprint": "0c5c088aa9236e3672b1cee592593f2beea745ac0978e74de6186a970c7726d0",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:175fbd02de0174bb6f2abb52\"]",
+        "quantity": "[400]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[9].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[9].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[9].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[9].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/saturn/calypso-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/saturn/calypso-caches",
+      "routeIds": [
+        "local-route:faaffb0ff7a64f3c5cb557f1"
+      ],
+      "fingerprint": "1e90f501cd081950ae74ba3746ff86f55b9f0e87f1dbf290262e7fb80678d068",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:faaffb0ff7a64f3c5cb557f1\"]",
+        "quantity": "[350]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[10].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[10].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[10].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[10].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/saturn/pallene-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/saturn/pallene-caches",
+      "routeIds": [
+        "local-route:174cda823536f35659a23024"
+      ],
+      "fingerprint": "d3691baa493d0c5f79da4315b1cbc56f02c2e59a8e989738dad28a0356964bc1",
+      "scope": "resource-cache-family",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:174cda823536f35659a23024\"]",
+        "quantity": "[350]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node unconfirmed",
+        "availability": "Current access unconfirmed",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[11].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[11].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[11].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[11].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/sedna/phithale-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/sedna/phithale-caches",
+      "routeIds": [
+        "local-route:cac1103de8d95c28d2e344c8"
+      ],
+      "fingerprint": "faf0b3305ef0f47340b39f754a0cf81f6c316a5a80053b33466331f7e867e75c",
+      "scope": "resource-cache-family",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:cac1103de8d95c28d2e344c8\"]",
+        "quantity": "[400]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node unconfirmed",
+        "availability": "Current access unconfirmed",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[12].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[12].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[12].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[12].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/sedna/rusalka-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/sedna/rusalka-caches",
+      "routeIds": [
+        "local-route:1b769aec6662f3dd0070f089"
+      ],
+      "fingerprint": "b97347c9de53dae743a571104e79b10f594b6a0b7123369beb162ea6de6f7e4f",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:1b769aec6662f3dd0070f089\"]",
+        "quantity": "[400]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[13].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[13].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[13].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[13].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/uranus/portia-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/uranus/portia-caches",
+      "routeIds": [
+        "local-route:ce2212b2a044d613eae7b0e3"
+      ],
+      "fingerprint": "0f055f73e866ca45a6eaa565c315644bd0af5f8ea67775b331b2b7c5b12fab50",
+      "scope": "resource-cache-family",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:ce2212b2a044d613eae7b0e3\"]",
+        "quantity": "[400]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node unconfirmed",
+        "availability": "Current access unconfirmed",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[14].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[14].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[14].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[14].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/void/marduk-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/void/marduk-caches",
+      "routeIds": [
+        "local-route:4f308fdf74adfbdffb5e3ce5"
+      ],
+      "fingerprint": "0e7c84c981ebbd0aedbeb33f6a47bc06231ffddb04ed02521f0f58ab9f3bc782",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:4f308fdf74adfbdffb5e3ce5\"]",
+        "quantity": "[400]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1518,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[19].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[19].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[19].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[19].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Rubedo|data:node/void/stribog-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+      "sourceId": "data:node/void/stribog-caches",
+      "routeIds": [
+        "local-route:1cb81ce96b908d373a59af1b"
+      ],
+      "fingerprint": "15e28b50aa9f23ac4b3edccce48e4c9a37ba7b80bdfce5c90a4fc376a7707684",
+      "scope": "resource-cache-family",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining alternative methods.",
+      "disposition": "Published resource cache slot reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:1cb81ce96b908d373a59af1b\"]",
+        "quantity": "[400]",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1265,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation recorded",
+        "scope": "The published cache reward is granted by finding the indicated number of Resource Caches."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[15].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[15].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[15].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[15].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Resource cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
           "version": "Pinned source evidence"
         },
         {

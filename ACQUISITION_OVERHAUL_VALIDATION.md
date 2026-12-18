@@ -4,6 +4,12 @@
 
 Acceptance remains open. The full catalog and source research, independent review, browser performance comparison and review-ready PR remain outstanding. No merge or deployment has been performed.
 
+## Alloy Plate, Ferrite and Rubedo cache slots
+
+The crosswalk preserves all 23 published slots and their quantities and rotations. Sixteen have current chart access and seven remain unconfirmed. Five prior reviews and historical coverage fingerprints are preserved and checked against the archived routes.
+
+Two focused tests, candidate audit, search generation and audit, availability and obtainability audits, scoped lint, production build and progress generation passed. The build retains its existing large-chunk warning. The optimizer queue was preserved without new runs.
+
 ## Orokin Cell cache slots
 
 The crosswalk preserves 34 official cache slots across 18 source labels, including distinct one-cell and two-cell quantities. Twenty-two slots have current chart identities and necessary regional gates. Twelve slots have no matching current node and remain unavailable for recommendations pending research. Original projections and source fingerprints are retained.

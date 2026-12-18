@@ -1,3 +1,4 @@
+import { reconcileResourceCacheFamilies, buildResourceCacheFamilyReviews } from "./lib/resourceCacheFamilies";
 import { reconcileOrokinCellCaches, buildOrokinCellCacheReviews } from "./lib/orokinCellCaches";
 import { auditVoidTraces, buildVoidTracesReviews } from "./lib/voidTracesAcquisition";
 import { buildRegionalPlantGathering, buildRegionalPlantReviews } from "./lib/regionalPlantGathering";
@@ -962,6 +963,26 @@ function transitiveRecipeImpact(id: string): number {
 }
 const reviews = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) : { reviews: [] };
 if (candidate) {
+    const familyCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/resource-cache-families-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+        officialSha256: string; previous: typeof routes };
+    const familyOfficial = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8")) as {
+        rows: Parameters<typeof reconcileResourceCacheFamilies>[1]; sha256: string };
+    const familyExpected = reconcileResourceCacheFamilies(familyCrosswalk.previous, familyOfficial.rows, familyOfficial.sha256,
+        JSON.parse(await readFile("external/warframe-items/raw/Node.json", "utf8"))).routes.sort((a,b) => a.id.localeCompare(b.id));
+    const familyActual = routes.filter(r => ["AlloyPlate", "Ferrite", "Rubedo"].some(path =>
+        r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/" + path) && r.context.gameMode === "Caches").sort((a,b) => a.id.localeCompare(b.id));
+    if (familyCrosswalk.officialSha256 !== familyOfficial.sha256 || researchFingerprint(familyExpected) !== researchFingerprint(familyActual))
+        throw new Error("Stale resource cache family crosswalk.");
+    const familyMigrations = JSON.parse(await readFile("scripts/data/acquisition-overhaul/resource-cache-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{ key: string; priorReview: { key: string; itemId: string; sourceId: string; fingerprint: string };
+            currentFingerprint: string; reason: string }> };
+    if (familyMigrations.schemaVersion !== 1 || familyMigrations.migrations.length !== 5
+        || new Set(familyMigrations.migrations.map(m => m.key)).size !== 5
+        || familyMigrations.migrations.some(m => m.key !== m.priorReview.key || !m.reason
+            || researchFingerprint(familyCrosswalk.previous.filter(r => r.rewardItemId === m.priorReview.itemId
+                && r.sourceId === m.priorReview.sourceId).sort((a,b) => a.id.localeCompare(b.id))) !== m.priorReview.fingerprint
+            || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== m.currentFingerprint))
+        throw new Error("Stale resource cache review migration.");
     const cacheCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/orokin-cell-cache-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
         officialSha256: string; previous: typeof routes };
     const cacheOfficial = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8")) as {
@@ -973,7 +994,7 @@ if (candidate) {
     if (cacheCrosswalk.officialSha256 !== cacheOfficial.sha256 || researchFingerprint(expectedCaches) !== researchFingerprint(actualCaches))
         throw new Error("Stale Orokin Cell cache crosswalk.");
     auditVoidTraces(routes);
-    for (const expected of [...buildEarthPlantReviews(routes), ...buildRegionalPlantReviews(routes), ...buildVoidTracesReviews(routes), ...buildOrokinCellCacheReviews(routes)]) {
+    for (const expected of [...buildEarthPlantReviews(routes), ...buildRegionalPlantReviews(routes), ...buildVoidTracesReviews(routes), ...buildOrokinCellCacheReviews(routes), ...buildResourceCacheFamilyReviews(routes)]) {
         const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope
             || JSON.stringify(saved.routeIds) !== JSON.stringify(expected.routeIds))
@@ -1307,6 +1328,14 @@ if (candidate) {
     }
 }
 if (candidate) {
+    // Historical coverage fingerprints describe the pre-cache-review facts. The
+    // current facts are independently checked against the official crosswalk above.
+    const priorCacheRows = (JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/resource-cache-families-crosswalk.v1.auto.json.gz")).toString("utf8")) as { previous: typeof routes }).previous;
+    const priorCacheById = new Map(priorCacheRows.map(r => [r.id, r]));
+    if (priorCacheById.size !== 23 || priorCacheRows.some(r => !routes.some(current => current.id === r.id)))
+        throw new Error("Invalid historical resource cache coverage.");
+    const historicalCoverageRoutes = routes.map(r => priorCacheById.get(r.id) ?? r);
     const coverage = JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-source-coverage.v1.json", "utf8")) as {
         schemaVersion: number; items: Array<{ itemId: string; status: string; routeFingerprint: string;
             sources: Array<{ sourceId: string; reviewKey: string }>; findings: Array<{ url: string }>; openQuestions: string[]; nextAction: string }>;
@@ -1320,7 +1349,7 @@ if (candidate) {
         throw new Error("Invalid quest regional coverage migration.");
     for (const migration of questRegionalMigration.migrations) {
         const item = coverage.items.find(i => i.itemId === migration.itemId);
-        const facts = routes.filter(r => r.rewardItemId === migration.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        const facts = historicalCoverageRoutes.filter(r => r.rewardItemId === migration.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
         const added = new Set(migration.addedRouteIds);
         const sources = [...new Set(facts.filter(r => added.has(r.id)).map(r => r.sourceId))].sort();
         if (!item || item.routeFingerprint !== migration.to || researchFingerprint(facts) !== migration.to
@@ -1343,7 +1372,7 @@ if (candidate) {
             schemaVersion: number; itemId: string; previousFingerprint: string; currentFingerprint: string;
             previousRoutes: typeof routes; projections: typeof routes; previousReviews: Array<{key: string; fingerprint: string}>;
             containerRouteIds: string[]; locationGuidance: Array<{sourceId: string}>; reason: string };
-    const currentSalvage = routes.filter(r => r.rewardItemId === salvageCoverage.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    const currentSalvage = historicalCoverageRoutes.filter(r => r.rewardItemId === salvageCoverage.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     const containerIds = new Set(containerCrosswalk.containerRouteIds);
     if (containerCrosswalk.schemaVersion !== 1 || containerCrosswalk.itemId !== salvageCoverage.itemId
         || !containerCrosswalk.reason || containerCrosswalk.previousFingerprint !== salvageCoverage.currentFingerprint
@@ -1358,14 +1387,14 @@ if (candidate) {
             route => route.rewardItemId + "|" + route.sourceId === r.key)) !== r.fingerprint))
         throw new Error("Stale Salvage container crosswalk.");
     const salvageItem = coverage.items.find(item => item.itemId === salvageCoverage.itemId);
-    const salvageRoutes = routes.filter(r => r.rewardItemId === salvageCoverage.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    const salvageRoutes = historicalCoverageRoutes.filter(r => r.rewardItemId === salvageCoverage.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     if (salvageCoverage.schemaVersion !== 1 || !salvageItem || !salvageCoverage.reason
         || researchFingerprint(salvageCoverage.previousRoutes) !== salvageCoverage.previousCoverage.routeFingerprint
         || researchFingerprint(salvageRoutes) !== containerCrosswalk.currentFingerprint
         || JSON.stringify(salvageItem) !== JSON.stringify(salvageCoverage.previousCoverage))
         throw new Error("Stale Salvage coverage migration.");
     for (const item of coverage.items) {
-        const facts = routes.filter(route => route.rewardItemId === item.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        const facts = historicalCoverageRoutes.filter(route => route.rewardItemId === item.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
         const sourceIds = [...new Set((item.itemId === salvageCoverage.itemId ? containerCrosswalk.previousRoutes : facts).map(route => route.sourceId))].sort();
         const reviewedSources = item.sources.map(source => source.sourceId).sort();
         if (item.status !== "in progress" || !facts.length || researchFingerprint(facts) !== (item.itemId === salvageCoverage.itemId ? containerCrosswalk.currentFingerprint : item.routeFingerprint)
@@ -1381,7 +1410,7 @@ if (candidate) {
     if (hallowedCoverage.schemaVersion !== 1 || hallowedCoverage.migrations.length !== 1)
         throw new Error("Invalid Hallowed Flame coverage migration.");
     for (const entry of hallowedCoverage.migrations) {
-        const current = routes.filter(r => r.rewardItemId === entry.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        const current = historicalCoverageRoutes.filter(r => r.rewardItemId === entry.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
         const covered = coverage.items.find(item => item.itemId === entry.itemId);
         const later = new Set(questRegionalMigration.migrations.find(m => m.itemId === entry.itemId)?.addedRouteIds ?? []);
         if (!covered || priorCoverageFingerprint(covered) !== entry.to || researchFingerprint(entry.priorRoutes) !== entry.from
@@ -1397,12 +1426,12 @@ if (candidate) {
     const frontierItem = coverage.items.find(item => item.itemId === frontier.itemId);
     const frontierIds = new Set(frontier.addedRouteIds);
     const questAdded = new Set(questRegionalMigration.migrations.flatMap(m => m.addedRouteIds));
-    const frontierFacts = routes.filter(r => r.rewardItemId === frontier.itemId && !questAdded.has(r.id)).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    const frontierFacts = historicalCoverageRoutes.filter(r => r.rewardItemId === frontier.itemId && !questAdded.has(r.id)).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     const tuskIds = new Set(tusk.addedRouteIds);
     const priorFrontierFacts = frontierFacts.filter(r => !frontierIds.has(r.id) && !tuskIds.has(r.id));
     const frontierSnapshot = frontierFacts.filter(r => !tuskIds.has(r.id));
     const reviewScopesForFrontier = new Map(reviews.reviews.map((r: { key: string; scope: string }) => [r.key, r.scope]));
-    const frontierRoutes = routes.filter(r => r.id.startsWith("route:regional-enemy-resource/") && frontier.addedSources.includes(r.sourceId));
+    const frontierRoutes = historicalCoverageRoutes.filter(r => r.id.startsWith("route:regional-enemy-resource/") && frontier.addedSources.includes(r.sourceId));
     if (frontier.schemaVersion !== 1 || frontier.itemId !== "items:/Lotus/Types/Items/MiscItems/Ferrite"
         || !frontierItem || tusk.previousFingerprint !== frontier.currentFingerprint
         || researchFingerprint(priorFrontierFacts) !== frontier.previousFingerprint
@@ -1417,7 +1446,7 @@ if (candidate) {
         || frontier.listSha256 !== hashText(await readFile("scripts/data/regional-frontier-enemies.v1.json"))
         || frontier.poolSha256 !== hashText(await readFile("scripts/data/region-resource-pools.v1.json")))
         throw new Error("Stale Frontier regional review migration");
-    const tuskRoutes = routes.filter(r => r.id.startsWith("route:regional-enemy-resource/") && tusk.addedSources.includes(r.sourceId));
+    const tuskRoutes = historicalCoverageRoutes.filter(r => r.id.startsWith("route:regional-enemy-resource/") && tusk.addedSources.includes(r.sourceId));
     if (tusk.schemaVersion !== 1 || tusk.itemId !== frontier.itemId || !frontierItem
         || priorCoverageFingerprint(frontierItem) !== tusk.currentFingerprint || researchFingerprint(frontierSnapshot) !== tusk.previousFingerprint
         || researchFingerprint(frontierFacts) !== tusk.currentFingerprint || !tusk.reason
