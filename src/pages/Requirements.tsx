@@ -147,6 +147,7 @@ const HIDDEN_REASON_LABEL: Record<string, string> = {
     "unknown-recipe-acquisition": "Unknown recipe acquisition",
     "internal-record": "Internal game record",
     "missing-prereqs": "Missing prerequisites",
+    "unconfirmed-prereqs": "Check progression",
     "no-accessible-sources": "No accessible sources",
 };
 
@@ -936,7 +937,7 @@ export default function Requirements() {
                                             )}
                                             {sourceDetails.canShowPrerequisites && (h.missingPrereqs?.length ?? 0) > 0 && (
                                                 <div className="mt-1 text-[11px] text-amber-200/80">
-                                                    Missing: {h.missingPrereqs?.map((id) => PREREQUISITE_LABEL_BY_ID.get(String(id)) ?? String(id)).join(", ")}
+                                                    {h.reason === "unconfirmed-prereqs" ? "Progress not recorded: " : "Missing: "}{h.missingPrereqs?.map((id) => PREREQUISITE_LABEL_BY_ID.get(String(id)) ?? String(id)).join(", ")}
                                                 </div>
                                             )}
                                         </div>

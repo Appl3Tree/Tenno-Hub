@@ -23,6 +23,7 @@ export type RequirementAcquisitionOption = {
     availabilityConfirmed?: boolean;
     ownedRelic?: boolean;
     missingPrereqs?: string[];
+    unconfirmedPrereqs?: string[];
     inputOptions?: AcquisitionInputOption[];
 };
 

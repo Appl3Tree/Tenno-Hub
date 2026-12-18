@@ -95,7 +95,7 @@ function sourceOptionsForCatalogId(
     spoilerProtection: boolean,
     vaultTrader?: VaultTrader | null,
     counts: Record<string, number> = {},
-    accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs">>(),
+    accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs" | "unconfirmedPrereqs">>(),
 ): { options: RequirementAcquisitionOption[]; hiddenBySpoiler: boolean } {
     if (!canShowFarmingCatalogItem(catalogId, explicitCompletedPrereqs, spoilerProtection)) {
         return { options: [], hiddenBySpoiler: true };
@@ -154,7 +154,9 @@ function sourceOptionsForCatalogId(
                 if (state !== "progression-locked") state = "unknown";
             }
             if (availability === "unknown" && state === "available" && !(relic && ownedRelic)) state = "unknown";
-            sourceAccess = { state, availability, ...(missingPrereqs.length ? { missingPrereqs } : {}) };
+            const unconfirmedPrereqs = state === "unknown" && availability === "permanent" ? access.unconfirmed : undefined;
+            sourceAccess = { state, availability, ...(missingPrereqs.length ? { missingPrereqs } : {}),
+                ...(unconfirmedPrereqs?.length ? { unconfirmedPrereqs } : {}) };
             accessCache.set(accessKey, sourceAccess);
         }
         const ownedRelicId = relicIds.find((id) => (counts[id] ?? 0) > 0);
@@ -184,7 +186,7 @@ export function createCatalogSourceAccessEvaluator(args: {
     counts?: Record<string, number>;
     vaultTrader?: VaultTrader | null;
 }) {
-    const accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs">>();
+    const accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs" | "unconfirmedPrereqs">>();
     const summaries = new Map<string, { state: "available" | "partial" | "blocked" | "unknown"; missing: string[] }>();
     return (id: string) => {
         const canonical = getCanonicalCatalogId(id);
@@ -240,7 +242,7 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
     const items: Record<string, RequirementItemDefinition> = Object.create(null) as Record<string, RequirementItemDefinition>;
     const spoilerProtection = args.spoilerProtection !== false;
     const explicitCompletedPrereqs = args.explicitCompletedPrereqs ?? args.completedPrereqs;
-    const accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs">>();
+    const accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs" | "unconfirmedPrereqs">>();
     for (const itemId of itemIds) {
         const record = FULL_CATALOG.recordsById[itemId as CatalogId];
         const isInternal = internalRecordIds.has(itemId) || isInternalFarmingRecord(itemId, record?.displayName) || isInherentFarmingRecord(itemId)

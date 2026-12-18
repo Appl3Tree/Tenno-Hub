@@ -64,7 +64,7 @@ export function evaluateFarmingRouteAccess(
     rows: FarmingRouteAccess[],
     completed: Record<string, boolean>,
     tracked: ReadonlySet<string>,
-): { state: "available" | "progression-locked" | "unknown"; missing: string[] } {
+): { state: "available" | "progression-locked" | "unknown"; missing: string[]; unconfirmed?: string[] } {
     const sourceMissing = (sourceGates ?? []).filter((id) => completed[id] === false);
     if (sourceMissing.length) return { state: "progression-locked", missing: sourceMissing };
     const alternatives = rows.map((row) => {
@@ -81,5 +81,21 @@ export function evaluateFarmingRouteAccess(
     }
     const sourceComplete = sourceGates !== undefined && sourceGates.every((id) => completed[id] === true);
     const routeComplete = rows.length ? alternatives.some((row) => row.complete) : sourceGates !== undefined;
-    return { state: sourceComplete && routeComplete ? "available" : "unknown", missing: [] };
+    if (sourceComplete && routeComplete) return { state: "available", missing: [] };
+
+    // An absent profile flag is unrecorded. Keep it distinct from missing
+    // acquisition evidence, and only describe a fully documented alternative.
+    if (sourceGates !== undefined && sourceGates.every((id) => tracked.has(id))) {
+        const candidates = rows.length ? rows.filter((row) =>
+            (row.prerequisitesDisposition === "known" || row.prerequisitesDisposition === "none")
+            && row.prerequisites.every((gate) => isTrackedFarmingGate(gate, tracked)))
+            .map((row) => [...sourceGates, ...row.prerequisites.map((gate) => gate.id)]) : [[...sourceGates]];
+        const unconfirmed = candidates
+            .filter((ids) => ids.every((id) => completed[id] !== false))
+            .map((ids) => [...new Set(ids.filter((id) => completed[id] !== true))].sort())
+            .filter((ids) => ids.length > 0)
+            .sort((a, b) => a.length - b.length || a.join().localeCompare(b.join()))[0];
+        if (unconfirmed) return { state: "unknown", missing: [], unconfirmed };
+    }
+    return { state: "unknown", missing: [] };
 }

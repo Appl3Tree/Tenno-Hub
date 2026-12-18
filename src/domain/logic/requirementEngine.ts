@@ -466,6 +466,7 @@ export type HiddenFarmingItem = {
         | "unknown-recipe-acquisition"
         | "internal-record"
         | "missing-prereqs"
+        | "unconfirmed-prereqs"
         | "no-accessible-sources";
     missingPrereqs?: PrereqId[];
     blockedBySources?: SourceId[];
@@ -480,6 +481,7 @@ export type HiddenFarmingItem = {
             | "unknown-recipe-acquisition"
             | "internal-record"
             | "missing-prereqs"
+            | "unconfirmed-prereqs"
             | "no-accessible-sources";
     }>;
 };
@@ -1046,7 +1048,10 @@ export function buildFarmingSnapshot(args: {
                     for (const child of node.children) walkPlanNode(child, goalId);
                     return;
                 }
-                const reason: HiddenFarmingItem["reason"] = node.status === "internal"
+                const unconfirmedSources = node.sources.filter((source) => source.state === "unknown" && source.unconfirmedPrereqs?.length);
+                const hasUnconfirmedProgress = node.status === "acquisition-unknown" && unconfirmedSources.length > 0
+                    && node.sources.every((source) => source.state === "unavailable" || (source.state === "unknown" && source.unconfirmedPrereqs?.length));
+                const reason: HiddenFarmingItem["reason"] = hasUnconfirmedProgress ? "unconfirmed-prereqs" : node.status === "internal"
                     ? "internal-record"
                     : node.status === "progression-locked"
                     ? "missing-prereqs"
@@ -1059,9 +1064,10 @@ export function buildFarmingSnapshot(args: {
                     remaining: node.remainingToPlan,
                     reason,
                     ...(reason === "missing-prereqs" ? { missingPrereqs: node.missingPrereqs as PrereqId[] } : {}),
+                    ...(reason === "unconfirmed-prereqs" ? { missingPrereqs: (unconfirmedSources[0]?.unconfirmedPrereqs ?? []) as PrereqId[] } : {}),
                     blockedBySources: node.sources.map((source) => source.sourceId as SourceId),
                     goalIds: [goalId],
-                    unverifiedSources: node.sources.filter((source) => source.state === "unknown")
+                    unverifiedSources: node.sources.filter((source) => source.state === "unknown" && !source.unconfirmedPrereqs?.length)
                         .map(({ sourceId, label }) => ({ sourceId, label })),
                 };
                 addHidden(hiddenItem);

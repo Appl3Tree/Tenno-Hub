@@ -352,3 +352,7 @@ Extended the fixed-exchange projection to six Captura scenes and Seriglass Shard
 ## Grandmother item certifications
 
 Certified the six permanent token ornaments, six Captura scenes and Seriglass Shard after checking each exact item has one current route and no output recipe. Eight rotating glyphs remain under scoped review.
+
+## Planner progression and browser measurements
+
+The populated Seriglass goal exposed an unknown-acquisition label for a known permanent vendor route. The planner now shows unrecorded progression and retains its conservative eligibility gate. A production preview confirmed the Necralisk and Heart of Deimos message. The local benchmark harness records aggregate browser timings without item names or profile data.

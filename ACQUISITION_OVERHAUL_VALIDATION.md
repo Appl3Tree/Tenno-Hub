@@ -389,3 +389,13 @@ Candidate, baseline and current-main audits, TypeScript, production build, sourc
 ## Grandmother item certification checkpoint
 
 The candidate audit passed for all thirteen new certifications. Each certificate fingerprints the complete route and recipe set. Production data is unchanged from the preceding validated checkpoint.
+
+## Browser measurement and progression checkpoint
+
+Local production builds were served on separate loopback origins using scripts/benchmarkAcquisitionBrowser.mjs. The opt-in client records navigation timing, resource totals, approximate Chromium heap and DOM mutation timing. No real profile was imported. A synthetic Seriglass goal was added independently on each origin.
+
+The initial fresh-origin sample measured baseline/candidate DOMContentLoaded at 120/144.8 ms, load at 161.9/187.2 ms, first contentful paint at 184/180 ms, transferred resource bytes at 56,993,607/59,566,355 and heap at 326.6/330.7 MiB. Warm search samples were 166.5, 77.8, 74.4 ms and 277, 55.9, 54.1 ms. Warm detail samples included one contaminated 14,079.4 ms baseline observation, followed by 70.2 and 67.1 ms, versus 333, 94.4 and 93.3 ms. The contaminated sample is excluded from interpretation. Populated planner navigation measured 37.3/53 ms and the recompute control measured 0.6/0.6 ms for a view toggle only.
+
+These exploratory measurements use a local server and DOM mutation timing, with browser caching and instrumentation overhead. The initial source controls differed between versions. The view toggle does not measure full recomputation. There is no controlled cold-cache, repeated memory, mobile performance or complete journey evidence, so the performance gate remains open. The initial source timing missed attribute changes; the harness now observes relevant attributes.
+
+The corrected Seriglass progression message was verified in the in-app browser. The focused planner tests passed 22 tests, farming-data tests passed 135 tests across 28 files, production build and scoped lint passed, and production farming and recommendation validators and the candidate audit passed. The first build caught a missing nested reason type; it was corrected before the successful build. The existing large-chunk warning remains.

@@ -2,13 +2,13 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was 6c8a832b. The original checkout contains unrelated changes and remains untouched.
+The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was 47a8e2d8. The original checkout contains unrelated changes and remains untouched.
 
 The candidate contains 24,555 identities, 52,123 routes and 1,890 recipes. There are 10,637 scoped field reviews covering 13,504 routes. Thirty acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,511 identities are in progress, 19,092 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is 358f56ba68e43f739ce5dfbf76ae3ec5e8fb33196cab7fdc6af7ba2ba2f34df8 and the compressed SHA256 is 94cf0bbc2dc296ef2418e0ead0bd156fe43fc31f015b243773597618121e58df.
 
 | Milestone | State |
 | --- | --- |
-| M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
+| M0 | In progress. Census and dependency closure exist. Initial browser comparison recorded; controlled performance and full journey comparison remain open. |
 | M1 | In progress. The source queue has 840 records, including 562 pending, 249 in progress, 15 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
@@ -54,3 +54,7 @@ The zero-unknown and full-corpus gates remain open. The optimizer comparison is 
 ## Current Cipher follow-up
 
 The 100x Cipher Blueprint has a distinct Tenno Lab route and a documented 15,000-Credit replication cost. The 12 medium and large Clan restore blueprints have separate research routes and reusable Foundry recipes. Individual clan research prerequisites remain partially known. Nine weekly Steel Path Circuit and Descendia booster slots are reconciled, as are three Conclave diagnostic rows. Six Void Storm bundle compositions remain blocked. Continue the regional resource source queue.
+
+## Planner progression checkpoint
+
+A local production preview showed that Seriglass Shard was labeled unknown despite its documented Grandmother exchange. The planner now distinguishes unrecorded progression from unknown acquisition evidence, and shows the relevant gates without recommending the route. Desktop browser verification and focused tests passed. Continue the regional source queue, then the exact-ID item queue. Full acceptance and PR delivery remain open.
