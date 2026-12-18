@@ -1,0 +1,26 @@
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { describe, expect, it } from "vitest";
+import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
+import { auditCreditBlueprintCertifications, reconcileCreditBlueprintCertifications } from "./creditBlueprintCertifications";
+import snapshot from "../data/acquisition-overhaul/credit-blueprint-certifications.v1.json";
+
+const routes = JSON.parse(gunzipSync(readFileSync("public/data/acquisition-routes.v2.auto.json.gz")).toString("utf8")).acquisitionRoutes as AcquisitionRoute[];
+const bytes = readFileSync("external/warframe-public-export-plus/raw/ExportRecipes.json");
+describe("reusable credit blueprint acquisitions", () => {
+    it("checks the three exact results, prices and purchase prerequisites", () => {
+        auditCreditBlueprintCertifications(routes, bytes);
+        for (const entry of snapshot.entries) {
+            const route = routes.find(r => r.rewardItemId === entry.itemId)!;
+            expect(route.prerequisitesDisposition).toBe("known");
+            expect(route.prerequisites).toEqual([]);
+            expect(route.costs).toEqual([{ currencyId: "currency:credits", amount: 50000 }]);
+        }
+    });
+    it("rejects duplicate or altered purchases", () => {
+        const route = routes.find(r => r.rewardItemId === snapshot.entries[0]!.itemId)!;
+        expect(() => reconcileCreditBlueprintCertifications([...routes, route], bytes)).toThrow();
+        expect(() => reconcileCreditBlueprintCertifications(routes.map(r => r === route
+            ? { ...r, costs: [] } : r), bytes)).toThrow();
+    });
+});

@@ -1921,6 +1921,66 @@
         }
       ],
       "fingerprint": "7c78c30071455f6278cacfd0aea4a3023b3cad19ea8cc6968f2cd9473e38447b"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint|data:market/credits"
+      ],
+      "scope": "All documented acquisition methods for this reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Extractor?oldid=2834359",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2834359"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        }
+      ],
+      "fingerprint": "c800cb3ae762a0cd56a33c4a8c146304046c2e6b7f3d5a5c928581410574af8a"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Drones/BasicUcResourceDroneBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Drones/BasicUcResourceDroneBlueprint|data:market/credits"
+      ],
+      "scope": "All documented acquisition methods for this reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Extractor?oldid=2834359",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2834359"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        }
+      ],
+      "fingerprint": "d10a63c85565ad65152a7ce53e4b376f151ae830d1e134c8859ef40655509f46"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Kubrow/BlankTraitPrintBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Kubrow/BlankTraitPrintBlueprint|data:market/credits"
+      ],
+      "scope": "All documented acquisition methods for this reusable blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Genetic_Code_Template?oldid=2819584",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2819584"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        }
+      ],
+      "fingerprint": "6c816af69f4ca565f10c0356e8a918bad506fe4dcdb5829f3ae6784984ffc3b3"
     }
   ]
 }

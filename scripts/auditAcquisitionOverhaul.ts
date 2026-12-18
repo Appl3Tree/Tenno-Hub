@@ -1,3 +1,4 @@
+import { auditCreditBlueprintCertifications } from "./lib/creditBlueprintCertifications";
 import { auditProfitTakerRadiantRewards } from "./lib/profitTakerRadiantRewards";
 import { auditRadiantVoidStormRewards } from "./lib/radiantVoidStormRewards";
 import { buildSolsticeRewards, buildSolsticeRewardReviews, type SolsticeRewards } from "./lib/solsticeRewards";
@@ -745,6 +746,7 @@ if (candidate) {
     auditQuestBossCellSources(routes, official.rows);
     const relicDefinitionBytes = await readFile("external/warframe-items/raw/Relics.json");
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
+    auditCreditBlueprintCertifications(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditRadiantVoidStormRewards(routes, official.rows, JSON.parse(relicDefinitionBytes.toString("utf8")));
     auditProfitTakerRadiantRewards(routes, official.rows, JSON.parse(relicDefinitionBytes.toString("utf8")),
         JSON.parse(await readFile("external/warframe-drop-data/raw/solarisBountyRewards.json", "utf8")));
@@ -1242,9 +1244,15 @@ const marketRefresh = candidate ? JSON.parse(await readFile("scripts/data/acquis
     currentSourceUrl: string; reason: string; migrations: Array<{key: string; from: string; to: string}>;
 } : null;
 const marketRefreshByKey = new Map((marketRefresh?.migrations ?? []).map(entry => [entry.key, entry]));
+const creditBlueprintMigrations = candidate ? JSON.parse(await readFile(
+    "scripts/data/acquisition-overhaul/credit-blueprint-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; reason: string; migrations: Array<{ key: string; from: string; to: string }> } : null;
+const creditBlueprintByKey = new Map((creditBlueprintMigrations?.migrations ?? []).map(m => [m.key, m]));
 function followMarketRefresh(key: string, fingerprint: string): string {
     const migration = marketRefreshByKey.get(key);
-    return migration?.from === fingerprint ? migration.to : fingerprint;
+    const refreshed = migration?.from === fingerprint ? migration.to : fingerprint;
+    const blueprint = creditBlueprintByKey.get(key);
+    return blueprint?.from === refreshed ? blueprint.to : refreshed;
 }
 const reviewKeys = new Set<string>();
 for (const review of reviews.reviews) {
@@ -1761,6 +1769,19 @@ const recipesByOutput = new Map<string, Array<(typeof auditRecipes)[string][numb
 for (const recipe of Object.values(auditRecipes).flat()) {
     const rows = recipesByOutput.get(recipe.outputItemId) ?? [];
     rows.push(recipe); recipesByOutput.set(recipe.outputItemId, rows);
+}
+if (candidate) {
+    if (creditBlueprintMigrations?.schemaVersion !== 1 || !creditBlueprintMigrations.reason
+        || creditBlueprintByKey.size !== 3) throw new Error("Invalid credit blueprint review migrations.");
+    for (const m of creditBlueprintMigrations.migrations) {
+        const group = routeFacts.get(m.key) as AcquisitionRoute[] | undefined;
+        const previous = group?.map(r => ({ ...r, prerequisitesDisposition: "unknown",
+            evidence: r.evidence.filter(e => e.dataset !== "Warframe Wiki: Credit blueprint acquisition") }));
+        if (!group || !previous || m.from === m.to || !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to)
+            || researchFingerprint(previous) !== m.from || researchFingerprint(group) !== m.to
+            || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== m.to)
+            throw new Error("Stale credit blueprint review migration: " + m.key);
+    }
 }
 for (const certificate of certifications.items) {
     const itemRoutes = [...(routesByItem.get(certificate.itemId) ?? [])].sort((a, b) => a.id.localeCompare(b.id));

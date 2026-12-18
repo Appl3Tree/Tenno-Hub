@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint",
+      "name": "Titan Extractor Blueprint",
+      "page": "Extractor",
+      "revision": 2834359,
+      "price": 50000,
+      "result": "/Lotus/Types/Ship/BasicResourceDrone"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Drones/BasicUcResourceDroneBlueprint",
+      "name": "Distilling Extractor Blueprint",
+      "page": "Extractor",
+      "revision": 2834359,
+      "price": 50000,
+      "result": "/Lotus/Types/Ship/BasicUcResourceDrone"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Kubrow/BlankTraitPrintBlueprint",
+      "name": "Genetic Code Template Blueprint",
+      "page": "Genetic_Code_Template",
+      "revision": 2819584,
+      "price": 50000,
+      "result": "/Lotus/Types/Game/KubrowPet/BlankTraitPrint"
+    }
+  ]
+}

@@ -5,19 +5,19 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 85,
+    "certifiedAcquisition": 88,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 1006,
-    "remainingUnverified": 23549,
+    "fullyVerifiedIncludingNonItems": 1009,
+    "remainingUnverified": 23546,
     "statuses": {
       "pending": 18777,
-      "in progress": 4769,
-      "verified": 1006,
+      "in progress": 4766,
+      "verified": 1009,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13886,
     "unprovenStructuralPath": 21743,
-    "unknownAcquisitionDisposition": 23549,
+    "unknownAcquisitionDisposition": 23546,
     "noRecordedMethodExcludingNonItems": 12965,
     "blockedAcquisition": 3
   },
@@ -37,6 +37,7 @@
     "addedRouteIds": 14202,
     "removedRouteIds": 8090,
     "changedExistingRouteIds": 30491,
+    "reusableCreditBlueprintsCertified": 3,
     "radiantProfitTakerSlotsReviewed": 8,
     "radiantVoidStormRewardsCorrected": 45,
     "radiantMissionIdentityCorrections": 29,
@@ -108,12 +109,12 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4769,
-      "verified": 1006,
+      "in progress": 4766,
+      "verified": 1009,
       "blocked": 3,
       "pending": 18777
     },
-    "itemCompletionPercent": 4.097,
+    "itemCompletionPercent": 4.109,
     "scopedFieldReviews": 12406,
     "reviewedRoutes": 15178,
     "sourceQueue": 840,
@@ -128,8 +129,8 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 1006,
-      "unverified": 23549,
+      "verified": 1009,
+      "unverified": 23546,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
@@ -329,8 +330,8 @@
     },
     "blueprint": {
       "identities": 925,
-      "verified": 15,
-      "unverified": 910,
+      "verified": 17,
+      "unverified": 908,
       "noRecordedMethod": 506
     },
     "pet-kubrow": {
@@ -395,8 +396,8 @@
     },
     "Components": {
       "identities": 2258,
-      "verified": 10,
-      "unverified": 2248,
+      "verified": 13,
+      "unverified": 2245,
       "noRecordedMethod": 353
     },
     "Resources": {

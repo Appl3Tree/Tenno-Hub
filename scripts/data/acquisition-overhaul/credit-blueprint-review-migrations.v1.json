@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "reason": "Pin exact reusable blueprint acquisition evidence and confirm purchase prerequisites.",
+  "migrations": [
+    {
+      "key": "items:/Lotus/Types/Recipes/Kubrow/BlankTraitPrintBlueprint|data:market/credits",
+      "from": "aaf65bce6d943c6bff622f5c1fe49fd13cdb0097caa531bab2f0e645ee3ee1a2",
+      "to": "54f3eb9698321b3f22a4ca20c386c80de07288594ae45ee533b9b5fddc992ea5"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint|data:market/credits",
+      "from": "476d0401d88e473fa925cf1b31539102eadfe4a5eb59b59c0b852dc1283fa53f",
+      "to": "15d973cf4d1c186ee3101fee33d95c0c89b3a61b7f381f1066ff882743162b8b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Drones/BasicUcResourceDroneBlueprint|data:market/credits",
+      "from": "e028571aabb0a6d7c180fb8e8c251df263ea225d0c3a49222fdba5f8f26cbb16",
+      "to": "cf62b2b325d829fe4a3a0dc1dacc45fabbaedcdb574d972a40bf702a731a1af8"
+    }
+  ]
+}

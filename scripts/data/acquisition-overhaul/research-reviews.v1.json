@@ -41301,14 +41301,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Kubrow/BlankTraitPrintBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Reusable Market blueprint for 50,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":50000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "No item-specific purchase prerequisite documented"
       },
       "evidence": [
         {
@@ -41330,11 +41332,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Genetic Code Template Blueprint at items:/Lotus/Types/Recipes/Kubrow/BlankTraitPrintBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Genetic_Code_Template?oldid=2819584",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2819584"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "aaf65bce6d943c6bff622f5c1fe49fd13cdb0097caa531bab2f0e645ee3ee1a2"
+      "fingerprint": "54f3eb9698321b3f22a4ca20c386c80de07288594ae45ee533b9b5fddc992ea5"
     },
     {
       "key": "items:/Lotus/Types/Recipes/SentinelRecipes/CarrierSentinelBlueprint|data:market/credits",
@@ -43181,14 +43193,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Reusable Market blueprint for 50,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":50000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "No item-specific purchase prerequisite documented"
       },
       "evidence": [
         {
@@ -43205,25 +43219,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Titan Extractor Blueprint at items:/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Extractor?oldid=2834359",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2834359"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "476d0401d88e473fa925cf1b31539102eadfe4a5eb59b59c0b852dc1283fa53f"
+      "fingerprint": "15d973cf4d1c186ee3101fee33d95c0c89b3a61b7f381f1066ff882743162b8b"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Drones/BasicUcResourceDroneBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Drones/BasicUcResourceDroneBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Reusable Market blueprint for 50,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":50000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "No item-specific purchase prerequisite documented"
       },
       "evidence": [
         {
@@ -43240,11 +43266,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Distilling Extractor Blueprint at items:/Lotus/Types/Recipes/Drones/BasicUcResourceDroneBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Extractor?oldid=2834359",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2834359"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "e028571aabb0a6d7c180fb8e8c251df263ea225d0c3a49222fdba5f8f26cbb16"
+      "fingerprint": "cf62b2b325d829fe4a3a0dc1dacc45fabbaedcdb574d972a40bf702a731a1af8"
     },
     {
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyBlueprint|data:market/credits",

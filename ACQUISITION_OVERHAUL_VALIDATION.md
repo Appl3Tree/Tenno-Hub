@@ -651,3 +651,7 @@ Eight focused tests passed. Candidate audit, availability and obtainability audi
 ## Profit-Taker Radiant crosswalk checkpoint
 
 Eight exact phase slots were checked against raw phase tables, official probabilities, relic definitions and rank requirements. Two focused tests, candidate audit, scoped lint and progress check passed.
+
+## Reusable Credit Market blueprint checkpoint
+
+Three exact reusable blueprint purchases were checked against pinned Wiki revisions and the official recipe export. Candidate audit and progress check pass. Focused certification tests pass (2/2), and scoped ESLint passes. The complete regression and acquisition gates remain open.
