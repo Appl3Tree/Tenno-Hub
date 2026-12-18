@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2074,
   "structuralPaths": {
-    "permanent": 1906,
-    "conditional": 497,
-    "unproven": 22152
+    "permanent": 1918,
+    "conditional": 495,
+    "unproven": 22142
   },
   "plannerObtainability": {
     "total": 5996,
@@ -26,7 +26,7 @@
       "vaulted-relic-required": 567
     }
   },
-  "routeSnapshotSha256": "81d6e0c93f440aee319d46bf9e5ac7dcace38ac534e4bb1c12c65ef6d4320eec",
+  "routeSnapshotSha256": "bf847d833cff0b3f95197e3ec739b81353509b46c4c4467cf7feef862f93a181",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
@@ -58,8 +58,8 @@
       "conditional": 8810
     },
     "availability": {
-      "available": 29359,
-      "unknown": 22680,
+      "available": 29473,
+      "unknown": 22566,
       "retired": 30,
       "temporarily-unavailable": 67
     },
@@ -70,9 +70,9 @@
       "partially-known": 44
     },
     "prerequisites": {
-      "partially-known": 23764,
-      "unknown": 22333,
-      "known": 6018,
+      "partially-known": 23852,
+      "unknown": 22219,
+      "known": 6044,
       "none": 21
     },
     "quantity": {

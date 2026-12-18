@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { PR } from "../../src/domain/ids/prereqIds";
+import { buildCatalogSharedRequirementPlan } from "../../src/domain/logic/sharedRequirementCatalog";
+import { SOURCE_INDEX_BASE } from "../../src/catalog/sources/sourceCatalogBuilder";
+import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 import { buildThumperResourceReviews, reconcileThumperResourceTables } from "../lib/thumperResourceTables";
 
@@ -30,6 +34,31 @@ describe("Thumper resource table reconciliation", () => {
         const { routes } = reconcileThumperResourceTables([original]);
         expect(routes[0]?.evidence.some(e => e.dataset === "Warframe Update 31.1: Echoes of War")).toBe(true);
         expect(routes[0]?.availability).toBe("unknown");
+    });
+    it("classifies supported resource tiers and preserves the Narmer story gate", () => {
+        const original = { ...fixture(), rewardItemId: "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAItem" };
+        const tusk = reconcileThumperResourceTables([original]).routes[0]!;
+        expect(classifyRouteAvailability(tusk)).toBe("permanent");
+        const narmer = reconcileThumperResourceTables([{ ...original, sourceId: "data:resourcebyavatar/narmer-thumper" }]).routes[0]!;
+        expect(classifyRouteAvailability(narmer)).toBe("rotational");
+        expect(Object.values(SOURCE_INDEX_BASE).find(s => s.id === narmer.sourceId)?.prereqIds).toEqual([PR.HUB_CETUS, PR.NEW_WAR]);
+        expect(classifyRouteAvailability({ ...narmer, rewardItemId: "items:/Lotus/Unrelated" })).toBe("unknown");
+        const rare = { ...original, rewardItemId: "items:/Lotus/Types/Items/Gems/Eidolon/RareOreAItem" };
+        expect(reconcileThumperResourceTables([rare]).routes[0]?.availability).toBe("unknown");
+        const doma = reconcileThumperResourceTables([{ ...rare, sourceId: "data:resourcebyavatar/tusk-thumper-doma",
+            chance: { kind: "known", value: 0.3336, semantics: "independent-roll" } }]).routes[0]!;
+        expect(doma.availability).toBe("available");
+        expect(doma.prerequisitesDisposition).toBe("partially-known");
+    });
+    it("exposes the generated Tusk route only after Cetus access", () => {
+        const plan = (completedPrereqs: Record<string, boolean>) => buildCatalogSharedRequirementPlan({
+            goals: [{ id: "g", type: "item", catalogId: "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAItem", qty: 1, isActive: true }],
+            inventory: {}, completedPrereqs, spoilerProtection: false,
+        }).goals[0]!.root;
+        const source = "data:resourcebyavatar/tusk-thumper";
+        expect(plan({}).sources.find(s => s.sourceId === source)?.state).not.toBe("available");
+        expect(plan({ [PR.HUB_CETUS]: true }).sources.find(s => s.sourceId === source))
+            .toMatchObject({ state: "available", availability: "permanent" });
     });
     it("rejects changed known rates and leaves unrelated tables alone", () => {
         const original = fixture();

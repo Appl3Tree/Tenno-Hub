@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 15204,
+  "routesWithInheritedGates": 15356,
   "routeCount": 52136,
   "byAvailability": {
     "currently-inaccessible": 67,
     "event-limited": 1601,
-    "permanent": 36316,
+    "permanent": 36373,
     "retired": 30,
-    "rotational": 400,
-    "unknown": 13722
+    "rotational": 457,
+    "unknown": 13608
   },
   "byPrerequisites": {
-    "known": 6032,
-    "partially-known": 16934,
-    "unknown": 29170
+    "known": 6058,
+    "partially-known": 17060,
+    "unknown": 29018
   },
   "bySourceKind": {
     "alert": {
@@ -32,9 +32,10 @@
       "permanent": 5010
     },
     "enemy": {
-      "permanent": 1058,
+      "permanent": 1115,
       "retired": 1,
-      "unknown": 7694
+      "rotational": 57,
+      "unknown": 7580
     },
     "event": {
       "currently-inaccessible": 66,

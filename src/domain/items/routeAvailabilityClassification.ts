@@ -97,6 +97,16 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "wfcd" && e.dataset === "WFCD: Plains resource gathering"
             && e.confidence === "verified" && e.recordPath === route.rewardItemId.slice("items:".length)))
         return "permanent";
+    if (route.sourceKind === "enemy" && route.availability === "available"
+        && /^data:resourcebyavatar\/(?:tusk|narmer)-thumper(?:-bull|-doma)?$/.test(route.sourceId)
+        && route.evidence.some(e => e.source === "maintainer" && e.dataset === "Thumper resource identity crosswalk"
+            && e.confidence === "verified" && e.recordPath === route.rewardItemId.slice("items:".length))
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Rebalance: Open World Economies")) {
+        if (route.sourceId.includes("/narmer-") && route.evidence.some(e => e.dataset === "Warframe Update 31: The New War"))
+            return "rotational";
+        if (route.sourceId.includes("/tusk-") && route.evidence.some(e => e.dataset === "Warframe Update 24.6: Plains of Eidolon Remaster"))
+            return "permanent";
+    }
     if (route.context.isEvent === true) return "event-limited";
     if (route.sourceKind === "vendor" && route.availability === "available"
         && route.rewardItemId.startsWith("mods:/Lotus/Powersuits/")

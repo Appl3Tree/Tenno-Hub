@@ -2705,6 +2705,13 @@ function buildDropDataRuntimeSrcSources(): RawSource[] {
 
 // Exported catalog lists
 function supplementSourcePrerequisites(source: RawSource): RawSource {
+    const thumper = String(source.id).match(/^data:resourcebyavatar\/(tusk|narmer)-thumper(?:-(bull|doma))?$/);
+    if (thumper) {
+        const name = (thumper[1] === "tusk" ? "Tusk" : "Narmer") + " Thumper"
+            + (thumper[2] ? " " + thumper[2][0]!.toUpperCase() + thumper[2].slice(1) : "");
+        return { ...source, label: name + " (Plains of Eidolon)", type: "drop",
+            prereqIds: thumper[1] === "narmer" ? [PR.HUB_CETUS, PR.NEW_WAR] : [PR.HUB_CETUS] };
+    }
     const label = source.label;
     const isConclaveSource = /\(Conclave\)/i.test(label);
     const isDuviriSource = /Duviri/i.test(label) || /(?:^|[/:])duviri(?:[/:]|$)/i.test(String(source.id));

@@ -74,3 +74,7 @@ The latest candidate has 52,136 routes and 1,890 recipes. Its 152 Thumper resour
 ## Plains mining checkpoint
 
 Ten exact Plains mining routes now identify red or blue veins and use the Cetus progression gate. Sentirum and Nyth retain the documented advanced-tool requirement as partially known access. The current candidate contains 52,136 routes, 1,890 recipes, 1,906 permanent, 497 conditional and 22,152 unproven structural paths. The queue contains 19,058 pending, 4,545 in progress, 949 verified and three blocked identities. Full item certification remains open.
+
+## Thumper access checkpoint
+
+The announced tiers and current feed agree for 114 of 152 Thumper resource routes. Those routes now carry source access evidence, with Cetus and New War progression gates for Narmer variants. Thirty-eight routes retain unknown access. Eighty-eight supported routes retain partially known variant access. The structural census is 1,918 permanent, 495 conditional and 22,142 unproven paths. The item queue remains 19,058 pending, 4,545 in progress, 949 verified and three blocked.

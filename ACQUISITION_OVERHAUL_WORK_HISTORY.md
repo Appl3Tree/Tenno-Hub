@@ -372,3 +372,7 @@ Digital Extremes announced a multi-resource drop system with tiered tables, and 
 ## Plains mining
 
 Reconciled ten exact resource identities with their WFCD-described mining veins. Update 36 confirms the Advanced Nosam Cutter or Sunpoint Plasma Drill requirement for rare gems. Individual yields and alternative acquisition methods remain under review. Scoped fingerprints protect the ten gathering reviews.
+
+## Thumper access reconciliation
+
+Matched 25 exact catalog identities against the official announced resource tiers and the current feed. The supported intersection yields 114 routes. Added existing-source metadata for Cetus and The New War gates, and a shared-planner regression. Variant access remains partially known. The other 38 rows retain unknown access.

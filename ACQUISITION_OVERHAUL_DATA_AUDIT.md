@@ -356,3 +356,7 @@ The six resource tables have 152 normalized routes. The source's percentages sum
 ## Plains mining
 
 Ten Plains resources have separately identified vein routes after Cetus access. The pinned WFCD descriptions specify vein colors, and [Update 36](https://www.warframe.com/en/patch-notes/pc/36-0-0) identifies the tools for rare gems. Sentirum and Nyth retain partially known tool access. No mining yield or selection probability is inferred.
+
+## Thumper access
+
+The official economy announcement lists resource tiers. Update 24.6 documents Tusk variants, and Updates 31.1 and 31 document Narmer counterpart tables and bounty access. The exact identity crosswalk is restricted to the intersection of the announced tiers and current feed. Per-defeat chances and variant spawn conditions remain unresolved.

@@ -15,6 +15,40 @@ const design = { source: "official" as const, dataset: "Warframe Rebalance: Open
 const counterpart = { source: "official" as const, dataset: "Warframe Update 31.1: Echoes of War",
     sourceUrl: "https://forums.warframe.com/topic/1299619-update-3110-echoes-of-war/",
     field: "Narmer Thumpers share counterpart drop tables", confidence: "verified" as const };
+// Exact catalog identities matched to the published tier list and current feed.
+const resourceTiers: Record<string, "common" | "uncommon" | "rare"> = {
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/DayCommonFishAPartItem": "common",
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/BothCommonFishAPartItem": "common",
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/DayCommonFishBPartItem": "common",
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/DayCommonFishCPartItem": "common",
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/BothCommonFishBPartItem": "common",
+    "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAItem": "common",
+    "items:/Lotus/Types/Items/Gems/Eidolon/CommonGemAItem": "common",
+    "items:/Lotus/Types/Items/Gems/Eidolon/CommonGemBItem": "common",
+    "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemAItem": "common",
+    "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem": "common",
+    "items:/Lotus/Types/Gameplay/Eidolon/Resources/IraditeItem": "common",
+    "items:/Lotus/Types/Gameplay/Eidolon/Resources/EidolonFruitItem": "common",
+    "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem": "common",
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/DayUncommonFishBPartItem": "uncommon",
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/DayUncommonFishAPartItem": "uncommon",
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/BothUncommonFishAPartItem": "uncommon",
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/BothUncommonFishBPartItem": "uncommon",
+    "items:/Lotus/Types/Items/Gems/Eidolon/UncommonOreAItem": "uncommon",
+    "items:/Lotus/Types/Items/Gems/Eidolon/RareGemAItem": "uncommon",
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/BothRareFishAPartItem": "rare",
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightRareFishAPartItem": "rare",
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightRareFishBPartItem": "rare",
+    "items:/Lotus/Types/Items/Gems/Eidolon/RareOreAItem": "rare",
+    "items:/Lotus/Types/Items/Gems/Eidolon/EidolonGemAItem": "rare",
+    "items:/Lotus/Types/Items/Gems/Eidolon/EidolonGemBItem": "rare",
+};
+const plainsAccess = { source: "official" as const, dataset: "Warframe Update 24.6: Plains of Eidolon Remaster",
+    sourceUrl: "https://forums.warframe.com/topic/1079621-plains-of-eidolon-remaster-update-2460/",
+    field: "Tusk Thumper variants in the Plains", confidence: "verified" as const };
+const narmerAccess = { source: "official" as const, dataset: "Warframe Update 31: The New War",
+    sourceUrl: "https://www.warframe.com/en/patch-notes/pc/31-0-0",
+    field: "Narmer Bounties unlock after The New War and occur in daytime Cetus", confidence: "verified" as const };
 const reason = "The source lists a multi-drop resource table. Its displayed percentage does not establish the chance of receiving this resource on one defeat.";
 
 /** The flat feed percentages sum to 400%, 600% or 800%. They cannot be
@@ -29,9 +63,23 @@ export function reconcileThumperResourceTables(routes: readonly AcquisitionRoute
             throw new Error("Review changed Thumper resource rate: " + JSON.stringify([route.id, route.sourceId, route.sourceKind, route.chance, rate]));
         crosswalk.push({ routeId: route.id, sourceId: route.sourceId, itemId: route.rewardItemId,
             beforeFingerprint: researchFingerprint(route), beforeChance: route.chance });
-        return { ...route, context: { ...route.context, stageLabel: "Resource drops" },
+        const tier = resourceTiers[route.rewardItemId];
+        const variant = route.sourceId.endsWith("-doma") ? "Doma" : route.sourceId.endsWith("-bull") ? "Bull" : "";
+        // The announced tiers and current feed must agree before access is classified.
+        const supported = Boolean(tier && (variant === "Doma" || tier === "common" || (variant === "Bull" && tier === "uncommon")));
+        const narmer = route.sourceId.includes("/narmer-");
+        const name = (narmer ? "Narmer" : "Tusk") + " Thumper" + (variant ? " " + variant : "");
+        const identity = { source: "maintainer" as const, dataset: "Thumper resource identity crosswalk",
+            recordPath: route.rewardItemId.slice("items:".length), field: "Exact resource identity in the announced tier and current feed",
+            sourceUrl: design.sourceUrl, confidence: "verified" as const };
+        return { ...route, context: { ...route.context, stageLabel: supported
+                ? (narmer ? "Select a Narmer Bounty in daytime Cetus and search for " : "Search the Plains for ") + name
+                : "Resource drops" },
+            ...(supported ? { availability: "available" as const,
+                prerequisitesDisposition: variant ? "partially-known" as const : "known" as const, prerequisites: [] } : {}),
             chance: { kind: "unknown" as const, reason, reasonCode: "unresolved" as const },
-            evidence: [...route.evidence, design, ...(route.sourceId.includes("/narmer-") ? [counterpart] : [])] };
+            evidence: [...route.evidence, design, ...(narmer ? [counterpart] : []),
+                ...(supported ? [identity, narmer ? narmerAccess : plainsAccess] : [])] };
     });
     return { routes: updated, crosswalk: crosswalk.sort((a, b) => a.routeId.localeCompare(b.routeId, "en")) };
 }
@@ -49,6 +97,8 @@ export function buildThumperResourceReviews(routes: readonly AcquisitionRoute[])
 export function auditThumperResourceTables(routes: readonly AcquisitionRoute[]) {
     const selected = routes.filter(r => Object.hasOwn(sourceRates, r.sourceId));
     if (selected.length !== 152) throw new Error("Review Thumper resource table coverage: " + selected.length);
+    if (selected.filter(r => r.availability === "available").length !== 114)
+        throw new Error("Review supported Thumper resource access.");
     for (const r of selected) {
         if (r.chance.kind !== "unknown" || r.chance.reasonCode !== "unresolved"
             || !r.evidence.some(e => e.dataset === design.dataset)

@@ -415,3 +415,7 @@ Three focused tests passed. The candidate audit, production build, source valida
 ## Plains mining validation
 
 Eight focused tests across Plains, Deimos and Thumper files passed. The candidate audit, production build, source and snapshot validation, availability and obtainability audits, production and recommendation validators, and scoped lint passed. The full suite is running separately and remains unconfirmed. The existing large-chunk warning remains. Route snapshot SHA-256 is 81d6e0c93f440aee319d46bf9e5ac7dcace38ac534e4bb1c12c65ef6d4320eec.
+
+## Thumper access validation
+
+The candidate audit, production build, source and prerequisite checks, availability and obtainability audits, production and recommendation validators passed. Five focused Thumper tests passed, including generated planner access. Scoped lint passed with the existing no-explicit-any rule disabled for the legacy source catalog builder. The full suite was stopped after more than 20 minutes in a Vitest worker and after source changes superseded its starting state. Full regression remains open. Route snapshot SHA-256 is bf847d833cff0b3f95197e3ec739b81353509b46c4c4467cf7feef862f93a181.

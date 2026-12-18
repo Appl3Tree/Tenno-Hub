@@ -842,16 +842,16 @@
       "unknown": 4607
     },
     "byPrerequisiteKnowledge": {
-      "known": 6018,
+      "known": 6044,
       "none": 21,
-      "partially-known": 23764,
-      "unknown": 22333
+      "partially-known": 23852,
+      "unknown": 22219
     },
     "byAvailability": {
-      "available": 29359,
+      "available": 29473,
       "retired": 30,
       "temporarily-unavailable": 67,
-      "unknown": 22680
+      "unknown": 22566
     },
     "maintainerOverrides": {
       "schemaVersion": 1,
