@@ -1,3 +1,5 @@
+import salvageRegionalLocations from "../src/domain/items/salvageRegionalLocations.v1.json";
+import { buildSalvageContainerRoutes } from "./lib/salvageContainers";
 import { auditSalvageExtractors, buildSalvageExtractorReviews } from "./lib/salvageExtractors";
 import { auditConclaveTempest, buildConclaveTempestReviews } from "./lib/conclaveTempest";
 import { auditNormalCircuitAugments, buildNormalCircuitAugmentReviews } from "./lib/normalCircuitAugments";
@@ -182,6 +184,16 @@ if (candidate) {
         || [baroForma, archonForma, sortieForma, icebindForma].some(r => classifyRouteAvailability(r) !== "rotational"))
         throw new Error("Forma activity rewards or access changed.");
     auditRegionalResourceFacts(routes);
+    const containerOfficial = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8")) as {
+        rows: Parameters<typeof buildSalvageContainerRoutes>[0]; sha256: string };
+    const expectedSalvageContainers = buildSalvageContainerRoutes(containerOfficial.rows, containerOfficial.sha256, FULL_CATALOG.recordsById, SOURCE_INDEX_BASE);
+    const actualSalvageContainers = routes.filter(r => r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Salvage"
+        && r.evidence.some(e => e.field === "Container Region Resource trigger and table selection"));
+    const containerFacts = (r: typeof routes[number]) => JSON.stringify([r.rewardItemId, r.sourceId, r.sourceKind,
+        r.context, r.quantityMin, r.quantityMax, r.chance, r.prerequisites, r.availability]);
+    if (actualSalvageContainers.length !== expectedSalvageContainers.length || expectedSalvageContainers.some(expected =>
+        !actualSalvageContainers.some(actual => containerFacts(actual) === containerFacts(expected))))
+        throw new Error("Salvage container facts changed.");
     const progressionForma = routes.filter(r => r.id.startsWith("route:forma-progression/"));
     const progressionById = new Map(progressionForma.map(r => [r.id.split("/").at(-1), r]));
     const teshin = progressionById.get("teshin"), hex = progressionById.get("hex"), acrithis = progressionById.get("acrithis");
@@ -1191,7 +1203,8 @@ if (candidate) {
         schemaVersion: number; migrations: Array<{ key: string; from: string; to: string; reason: string }> };
     if (rareMigrations.schemaVersion !== 1 || rareMigrations.migrations.length !== 6
         || rareMigrations.migrations.some(m => !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to)
-            || m.from === m.to || !m.reason || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== followMarketRefresh(m.key, m.to)))
+            || m.from === m.to || !m.reason || (reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint
+                ?? salvageHistoricalReviews.find(r => r.key === m.key)?.fingerprint) !== followMarketRefresh(m.key, m.to)))
         throw new Error("Stale rare-resource review migration.");
     const wikiMarketMigrations = JSON.parse(await readFile("scripts/data/acquisition-overhaul/wiki-market-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{ key: string; from: string; to: string; reason: string }> };
@@ -1204,7 +1217,8 @@ if (candidate) {
         schemaVersion: number; migrations: Array<{ key: string; from: string; to: string; reason: string }> };
     if (platinumMigrations.schemaVersion !== 1 || platinumMigrations.migrations.length !== 1
         || platinumMigrations.migrations.some(m => !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to)
-            || m.from === m.to || !m.reason || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== followMarketRefresh(m.key, m.to)))
+            || m.from === m.to || !m.reason || (reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint
+                ?? salvageHistoricalReviews.find(r => r.key === m.key)?.fingerprint) !== followMarketRefresh(m.key, m.to)))
         throw new Error("Stale Platinum Market review migration.");
     const reviewByKey = new Map(reviews.reviews.map((r: { key: string; fingerprint?: string }) => [r.key, r]));
     const eternaMigrations = JSON.parse(await readFile("scripts/data/acquisition-overhaul/eterna-review-migrations.v1.json", "utf8")) as {
@@ -1285,21 +1299,41 @@ if (candidate) {
         "scripts/data/acquisition-overhaul/salvage-coverage-migration.v1.json.gz")).toString("utf8")) as {
             schemaVersion: number; itemId: string; previousCoverage: typeof coverage.items[number];
             previousRoutes: typeof routes; currentFingerprint: string; reason: string };
+    const containerCrosswalk = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/salvage-container-crosswalk.v1.json.gz")).toString("utf8")) as {
+            schemaVersion: number; itemId: string; previousFingerprint: string; currentFingerprint: string;
+            previousRoutes: typeof routes; projections: typeof routes; previousReviews: Array<{key: string; fingerprint: string}>;
+            containerRouteIds: string[]; locationGuidance: Array<{sourceId: string}>; reason: string };
+    const currentSalvage = routes.filter(r => r.rewardItemId === salvageCoverage.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    const containerIds = new Set(containerCrosswalk.containerRouteIds);
+    if (containerCrosswalk.schemaVersion !== 1 || containerCrosswalk.itemId !== salvageCoverage.itemId
+        || !containerCrosswalk.reason || containerCrosswalk.previousFingerprint !== salvageCoverage.currentFingerprint
+        || researchFingerprint(containerCrosswalk.previousRoutes) !== containerCrosswalk.previousFingerprint
+        || researchFingerprint(currentSalvage) !== containerCrosswalk.currentFingerprint
+        || containerCrosswalk.projections.length !== 47 || containerCrosswalk.previousReviews.length !== 47
+        || containerCrosswalk.locationGuidance.length !== 47 || containerIds.size !== 8
+        || JSON.stringify(salvageRegionalLocations) !== JSON.stringify(containerCrosswalk.locationGuidance)
+        || currentSalvage.filter(r => containerIds.has(r.id) && r.evidence.some(e => e.field === "Container Region Resource trigger and table selection")).length !== 8
+        || currentSalvage.some(r => r.context.stageLabel === "Regional enemy and container pickups")
+        || containerCrosswalk.previousReviews.some(r => researchFingerprint(containerCrosswalk.previousRoutes.filter(
+            route => route.rewardItemId + "|" + route.sourceId === r.key)) !== r.fingerprint))
+        throw new Error("Stale Salvage container crosswalk.");
     const salvageItem = coverage.items.find(item => item.itemId === salvageCoverage.itemId);
     const salvageRoutes = routes.filter(r => r.rewardItemId === salvageCoverage.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     if (salvageCoverage.schemaVersion !== 1 || !salvageItem || !salvageCoverage.reason
         || researchFingerprint(salvageCoverage.previousRoutes) !== salvageCoverage.previousCoverage.routeFingerprint
-        || researchFingerprint(salvageRoutes) !== salvageCoverage.currentFingerprint
+        || researchFingerprint(salvageRoutes) !== containerCrosswalk.currentFingerprint
         || JSON.stringify(salvageItem) !== JSON.stringify(salvageCoverage.previousCoverage))
         throw new Error("Stale Salvage coverage migration.");
     for (const item of coverage.items) {
         const facts = routes.filter(route => route.rewardItemId === item.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-        const sourceIds = [...new Set(facts.map(route => route.sourceId))].sort();
+        const sourceIds = [...new Set((item.itemId === salvageCoverage.itemId ? containerCrosswalk.previousRoutes : facts).map(route => route.sourceId))].sort();
         const reviewedSources = item.sources.map(source => source.sourceId).sort();
-        if (item.status !== "in progress" || !facts.length || researchFingerprint(facts) !== (item.itemId === salvageCoverage.itemId ? salvageCoverage.currentFingerprint : item.routeFingerprint)
+        if (item.status !== "in progress" || !facts.length || researchFingerprint(facts) !== (item.itemId === salvageCoverage.itemId ? containerCrosswalk.currentFingerprint : item.routeFingerprint)
             || JSON.stringify(sourceIds) !== JSON.stringify(reviewedSources) || !item.findings.length || !item.openQuestions.length || !item.nextAction
             || item.sources.some(source => !reviews.reviews.some((review: { key: string; itemId: string; sourceId: string; fingerprint?: string }) =>
-                review.key === source.reviewKey && review.itemId === item.itemId && review.sourceId === source.sourceId && review.fingerprint)))
+                review.key === source.reviewKey && review.itemId === item.itemId && review.sourceId === source.sourceId && review.fingerprint)
+                && !(item.itemId === salvageCoverage.itemId && containerCrosswalk.previousReviews.some(review => review.key === source.reviewKey))))
             throw new Error("Stale item source coverage: " + item.itemId);
     }
     const hallowedCoverage = JSON.parse(gunzipSync(await readFile(
@@ -1401,13 +1435,17 @@ if (candidate) {
             || m.priorReview.key !== m.key || m.priorReview.fingerprint !== m.from || currentReviewFingerprints.get(m.key) !== m.to)
         || contexts.created.some(key => !currentReviewFingerprints.has(key) || reviewScopes.get(key) !== "regional-enemy-resource"))
         throw new Error("Stale regional context review migration");
+    const salvageHistoricalReviews = (JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/salvage-container-crosswalk.v1.json.gz")).toString("utf8")) as {
+            previousReviews: Array<{key: string; fingerprint: string}> }).previousReviews;
     if (regional.schemaVersion !== 1 || !item || priorCoverageFingerprint(item) !== previousFingerprint
         || !validHash(regional.previousFingerprint) || regional.previousFingerprint === regional.currentFingerprint
         || regional.addedSources.length !== 12 || new Set(regional.addedSources).size !== 12
         || regional.addedSources.some(id => !item.sources.some(s => s.sourceId === id))
         || regional.reviewMigrations.length !== 4 || new Set(regional.reviewMigrations.map(m => m.key)).size !== 4
         || regional.reviewMigrations.some(m => !validHash(m.from) || !validHash(m.to) || m.from === m.to || !m.reason
-            || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== followMarketRefresh(m.key, m.to)))
+            || (reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint
+                ?? salvageHistoricalReviews.find(r => r.key === m.key)?.fingerprint) !== followMarketRefresh(m.key, m.to)))
         throw new Error("Stale regional source registration review");
 }
 const certifications = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-certifications.v1.json", "utf8")) : { items: [] };

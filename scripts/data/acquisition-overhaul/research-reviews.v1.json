@@ -21272,756 +21272,6 @@
       "fingerprint": "ca23deda37728f1c742f3e10eb49503842442a43073bd1e1107004b0c65b12cf"
     },
     {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/amalthea",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/amalthea",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "f8275932799205085719c1be9f3aefde3e83dc5ba5c6dcd9d6771c311b2b9535"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/ananke",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/ananke",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "5408af069c425164b2a670e18f6e4e2b955e529102ebd519dc37c4450a46f234"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/callisto",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/callisto",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "d8844b857e2eebdaae2a5b8a7ee6898edc8a873992ad7e6a71377bfc9d68d6a5"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/cameria",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/cameria",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "eb68b52e9e35d103834fc2a5eaf977dd90bdfc98c96807287739f8c10f6ccc8f"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/elara",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/elara",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "43699491f943b6fdd736c8780f8c6f0fe486ab826f2378c9631ab308307f7b5c"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/ganymede",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/ganymede",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "d27bac520dbcdf58fddb2e3c7747c8b818e0fb907389ff58bc9830a0e055e326"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/io",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/io",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "b2f0b259b19424bae2e4f98df5fc5665e0c4ace5d587f640d5c2e347d803bc85"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/metis",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/metis",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "1c0f590d27b2a0e13e81877db5fe3ee999f6c21dc454989a48466d11d1727d77"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/sinai",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/sinai",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "7ff1b14ac967004324628de89060b38153aaf55de13baed890cbb461d951270d"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/the-ropalolyst",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/the-ropalolyst",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_chimera_prologue\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "629b1274803c571999ab0063aea5b65c337e28c003f0c9d485396edbc0712887"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/themisto",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/themisto",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "cee583421d79c2bbec404708923c253e5db33bbb0f28dcf959bec1cd1250295a"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/kuva-fortress/garus",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/kuva-fortress/garus",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "85cf3432791af35cdeb204c74ba18600e88c4b99d4f53e5362df9b607e719dc1"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/kuva-fortress/nabuk",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/kuva-fortress/nabuk",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "0978b3d37015f921bf57bec630db220998cfdcfb297a9d863719b96e2584ee77"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/kuva-fortress/pago",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/kuva-fortress/pago",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "917449f3427f27c8975795bc7d68a01287df5b7e053f81ab7bd24eac156c0899"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/kuva-fortress/tamu",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/kuva-fortress/tamu",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "6419bb4d748848ee358eeb3efbdac2b10302978b9165ca82029c42909a2bfef8"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/alator",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/alator",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "82654d953a1028219c92c823d794001566480e585d70cac6029bcda7a6f5ee79"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/ara",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/ara",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "d7d0539073f1b9899b414d358af3418ee20efa6d6bfc23789279241d060c5e69"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/arval",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/arval",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "e7d414606468f42d7c0b8e17a4d0fda3fbb414fb5c61a64aaf58e7c8f0f9eacb"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/augustus",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/augustus",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "2b1fba4f48859bfd0e6c33069b201b562e38ce4787c90f983a3bc570f86d43a6"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/kadesh",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/kadesh",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "0c925c13967647bfe0f48980abff2731278b83cbbccd9f9bcac1642bc5d9aae8"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/martialis",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/martialis",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "b7600fc11034b4848f105788659a29f2fc1911e0bba89fc21f750e1d325ff6a1"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/olympus",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/olympus",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "bfc3e6b29a0ea4f647d20144e14ccf64215fe51ee7a5956803d6810e14bab910"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/spear",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/spear",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "e92f24869bba863bdec4656735d7b12a21ede07e53c81cfe8adc3094803b2e5b"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/wahiba",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/wahiba",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "30e4b5d044772be28897861f9371677ef0b851c63b42ec134c22a3316bf5ed63"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/war",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/war",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "58644eeebfb3f9cf2c9df0f212e3a924a90a964374afa0069fbf154121360415"
-    },
-    {
       "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/saturn/variant-team-annihilation",
       "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
       "sourceId": "data:node/saturn/variant-team-annihilation",
@@ -22055,311 +21305,6 @@
       "nextAction": "Verify any additional match eligibility or reward restrictions.",
       "reviewedAt": "2026-12-16",
       "fingerprint": "f045f1d5ce4343a1c84670cd2a85db8650f48c8a5e6bc44c799315d1b2e5d8a2"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/amarna",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/amarna",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "869d70f9bd1eaed39ca2c6c9e5747bce8d478f1e1b6f9b04f92eb53b1e332e10"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/berehynia",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/berehynia",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "7f4c5e4aa74558328fc3f12a775d2bb489da8a51020f8e271bea3be4d6e42e50"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/hydron",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/hydron",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "616c4629943b352463f41e9c4fff1616dd190d73d2ec0e054bc041cd66726614"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/kappa",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/kappa",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "02834ff77f1bce017aa5cdd711acd79cc2eb0738a11cec8c1aa715617723f32a"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/kelpie",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/kelpie",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "c0776387ee632469935cb16d61dd5846f37d082acd5af974a3399eb2a39e7b60"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/merrow",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/merrow",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "d934010f435e7ff70c29fc5e45781b7c37b18df1c500548ba391e415d5cfa83b"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/naga",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/naga",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "SolNode189 mission type",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "1b4361ab335f1122822cdc6091c834b9df12c03d8e540d00d9467de9f286bde2"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/sangeru",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/sangeru",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "b2b068e3bab3474772c5d0c4dbdbb6c89c654097bc28ce57747ff9b59f31f1f1"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/selkie",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/selkie",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "9e5a741610722e1838a26487d814e5a4b26d998d3c1b7aace308c3f91c8008a3"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/tikoloshe",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/tikoloshe",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-16",
-      "fingerprint": "741844225faf8b2bb376107babc9e186b44c9fba51994cbff4c8b04f7a6b612b"
     },
     {
       "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/alad-v",
@@ -56591,486 +55536,6 @@
       "nextAction": "Verify remaining item-wide alternatives and untracked claim conditions.",
       "reviewedAt": "2026-12-16",
       "fingerprint": "9833ac53b396bd088b91b63ea1209e20bc980ffc9a5e89537cd479be3b812695"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/adrastea",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/adrastea",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode88 (Adrastea)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode88",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "b291567c11154b6c59c23093b6d9437da294073cbb3db522aa00809fdf421025"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/carme",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/carme",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode74 (Carme)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode74",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "01fa38d6e8a7e6ae2c7c42a92e4591721129e3f6ea78f9c1e92fc46c5eeb661b"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/jupiter/thebe",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/jupiter/thebe",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode10 (Thebe)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode10",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "71b6878434adb852aa00f8962c078d2bf2671f618a6c563d11cbc2928e3919fe"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/kuva-fortress/koro",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/kuva-fortress/koro",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode741 (Koro)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode741",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "d0de84e19ba520aee4eac61f374234a560780af6a05a9dd842a74b46aa8a70c6"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/kuva-fortress/rotuma",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/kuva-fortress/rotuma",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode743 (Rotuma)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode743",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "b692da51d6900dfa2839f890f3bd5512117aa242a0d1896d282b3bce99f1336c"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/ares",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/ares",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode113 (Ares)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode113",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "12c7b70d039e57de89fcc876ecdaeca3a1f68bc8bebae2379e634db468aaaa05"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/gradivus",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/gradivus",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode65 (Gradivus)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode65",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "5e417bccff282287701566ef654f8c0706ae1d4f8e48566e16cafc6efc58e509"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/tharsis",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/tharsis",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode11 (Tharsis)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode11",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "ff6ee157c5ee8f463dbb4937e66b516566fdffaaf29ba8d9cb9d4c6e665fc0ab"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/mars/vallis",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/mars/vallis",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode68 (Vallis)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode68",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "95d6874631314235caa154969d3f7da0f31090740de982ab80e0e5f29dd3a2c8"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/charybdis",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/charybdis",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode196 (Charybdis)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode196",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "d25cb6a95bebc4db30ddcd76f6bd12ad5e63819efb241dd94771f72676130ca6"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/marid",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/marid",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode191 (Marid)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode191",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "2774cbfd46007b5d5ecceccd68492de23b6cccaa236749fab1d4bbbfb13a61a7"
-    },
-    {
-      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:node/sedna/rusalka",
-      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "sourceId": "data:node/sedna/rusalka",
-      "scope": "regional-resource-mission",
-      "status": "in progress",
-      "disposition": "Documented source fields reviewed",
-      "fields": {
-        "quantity": "[[75,150]]",
-        "chance": "[{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Wiki calculated selection when a Region Resource is rolled\",\"trigger\":{\"kind\":\"unknown\",\"reason\":\"The initial drop roll depends on the enemy or container.\"}}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
-        "costs": "[{\"disposition\":\"none\",\"costs\":[]}]",
-        "availability": "Current documented method; full access review pending"
-      },
-      "evidence": [
-        {
-          "url": "https://wiki.warframe.com/w/Region_Resource",
-          "scope": "Regional pool selection and pickup quantity",
-          "version": "Curated regional pool fingerprint in region-resource-pools.v1.json"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/Junction",
-          "scope": "Necessary region unlocks",
-          "version": "Observed 2026-12-16"
-        },
-        {
-          "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/Node.json",
-          "scope": "Current Star Chart node SolNode184 (Rusalka)",
-          "version": "Node.json SHA-256 af7e9fff879717b611cc1dcd72757b95b80ced2af3d4145ddf4d5f1ff88d2615"
-        },
-        {
-          "url": "https://wiki.warframe.com/w/index.php?title=Module:Missions/data&oldid=2833077",
-          "scope": "Star Chart mission metadata for SolNode184",
-          "version": "Revision 2833077"
-        }
-      ],
-      "nextAction": "Verify node-specific access and the initial enemy or container resource roll where published. Retain conditional selection.",
-      "reviewedAt": "2026-12-17",
-      "fingerprint": "c6e0c16e80468d17c51b8b9268fa6d34caccf47d18e1ca3a7eab37df65ec0ca1"
     },
     {
       "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/elite-lancer",
@@ -92351,6 +90816,294 @@
         }
       ],
       "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/uncommon-corpus-storage-container",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+      "sourceId": "data:resourcebyavatar/uncommon-corpus-storage-container",
+      "scope": "salvage-container",
+      "status": "in progress",
+      "disposition": "Published container roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:0ebcee3a1f68389729a1cd34\"]",
+        "quantity": "[75,150]",
+        "chance": "{\"kind\":\"unknown\",\"reason\":\"The published container name has multiple Region Resource slot values. The exact variant is unresolved.\",\"reasonCode\":\"unresolved\"}",
+        "prerequisites": "[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]",
+        "costs": "none",
+        "scope": "Container opportunity in the documented region, not a mission completion reward."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Container Region Resource trigger and table selection",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource?oldid=2774735",
+          "scope": "Regional resource quantities and calculated selection",
+          "version": "Pinned Wiki revision"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Storage_Container?oldid=2827721",
+          "scope": "Container appearance and regional resource pickups",
+          "version": "Pinned Wiki revision"
+        }
+      ],
+      "nextAction": "Resolve ambiguous container variants and complete all other Salvage methods before certification.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6cb21d920ab2df91ef1146009f3052b2d4d019f3624885f4066cfcddf3c3a107"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/polished-storage-container",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+      "sourceId": "data:resourcebyavatar/polished-storage-container",
+      "scope": "salvage-container",
+      "status": "in progress",
+      "disposition": "Published container roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:17ca9fa0b12bbf747e91eb3f\"]",
+        "quantity": "[75,150]",
+        "chance": "{\"kind\":\"conditional\",\"value\":0.7588,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the container's Region Resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1936,\"semantics\":\"independent-roll\"}}",
+        "prerequisites": "[{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]",
+        "costs": "none",
+        "scope": "Container opportunity in the documented region, not a mission completion reward."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Container Region Resource trigger and table selection",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource?oldid=2774735",
+          "scope": "Regional resource quantities and calculated selection",
+          "version": "Pinned Wiki revision"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Storage_Container?oldid=2827721",
+          "scope": "Container appearance and regional resource pickups",
+          "version": "Pinned Wiki revision"
+        }
+      ],
+      "nextAction": "Resolve ambiguous container variants and complete all other Salvage methods before certification.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9bbf8d81d2a5c912ee38813a4ae30fad676b0e0cacb30c7ef9cc360f3990dd45"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/uncommon-grineer-storage-container",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+      "sourceId": "data:resourcebyavatar/uncommon-grineer-storage-container",
+      "scope": "salvage-container",
+      "status": "in progress",
+      "disposition": "Published container roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:45ad47f9fc085e623bed4ad0\"]",
+        "quantity": "[75,150]",
+        "chance": "{\"kind\":\"unknown\",\"reason\":\"The published container name has multiple Region Resource slot values. The exact variant is unresolved.\",\"reasonCode\":\"unresolved\"}",
+        "prerequisites": "[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]",
+        "costs": "none",
+        "scope": "Container opportunity in the documented region, not a mission completion reward."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Container Region Resource trigger and table selection",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource?oldid=2774735",
+          "scope": "Regional resource quantities and calculated selection",
+          "version": "Pinned Wiki revision"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Storage_Container?oldid=2827721",
+          "scope": "Container appearance and regional resource pickups",
+          "version": "Pinned Wiki revision"
+        }
+      ],
+      "nextAction": "Resolve ambiguous container variants and complete all other Salvage methods before certification.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "22a83c277d48614959fd11c3f024adec3713481989ec631dc917cd8b2960d064"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/common-corpus-storage-container",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+      "sourceId": "data:resourcebyavatar/common-corpus-storage-container",
+      "scope": "salvage-container",
+      "status": "in progress",
+      "disposition": "Published container roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:64cde603eee42e241438976d\"]",
+        "quantity": "[75,150]",
+        "chance": "{\"kind\":\"unknown\",\"reason\":\"The published container name has multiple Region Resource slot values. The exact variant is unresolved.\",\"reasonCode\":\"unresolved\"}",
+        "prerequisites": "[{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]",
+        "costs": "none",
+        "scope": "Container opportunity in the documented region, not a mission completion reward."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Container Region Resource trigger and table selection",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource?oldid=2774735",
+          "scope": "Regional resource quantities and calculated selection",
+          "version": "Pinned Wiki revision"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Storage_Container?oldid=2827721",
+          "scope": "Container appearance and regional resource pickups",
+          "version": "Pinned Wiki revision"
+        }
+      ],
+      "nextAction": "Resolve ambiguous container variants and complete all other Salvage methods before certification.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "db89a32b3ddb375a9b7a70bf1e70ab34ef999998eed818d970b459e2ae9c4c39"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/polished-storage-crate",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+      "sourceId": "data:resourcebyavatar/polished-storage-crate",
+      "scope": "salvage-container",
+      "status": "in progress",
+      "disposition": "Published container roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:65ff883093ccd5ce60ebfac3\"]",
+        "quantity": "[75,150]",
+        "chance": "{\"kind\":\"conditional\",\"value\":0.7588,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the container's Region Resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.18969999999999998,\"semantics\":\"independent-roll\"}}",
+        "prerequisites": "[{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]",
+        "costs": "none",
+        "scope": "Container opportunity in the documented region, not a mission completion reward."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Container Region Resource trigger and table selection",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource?oldid=2774735",
+          "scope": "Regional resource quantities and calculated selection",
+          "version": "Pinned Wiki revision"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Storage_Container?oldid=2827721",
+          "scope": "Container appearance and regional resource pickups",
+          "version": "Pinned Wiki revision"
+        }
+      ],
+      "nextAction": "Resolve ambiguous container variants and complete all other Salvage methods before certification.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0c8fc9b74aa4e306d29dc3b1bd994a87446f30548835990fce93601c9875a56b"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/common-grineer-storage-container",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+      "sourceId": "data:resourcebyavatar/common-grineer-storage-container",
+      "scope": "salvage-container",
+      "status": "in progress",
+      "disposition": "Published container roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:7260f9dbdd3c3eed8dd650e0\"]",
+        "quantity": "[75,150]",
+        "chance": "{\"kind\":\"conditional\",\"value\":0.3872,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the container's Region Resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1936,\"semantics\":\"independent-roll\"}}",
+        "prerequisites": "[{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]",
+        "costs": "none",
+        "scope": "Container opportunity in the documented region, not a mission completion reward."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Container Region Resource trigger and table selection",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource?oldid=2774735",
+          "scope": "Regional resource quantities and calculated selection",
+          "version": "Pinned Wiki revision"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Storage_Container?oldid=2827721",
+          "scope": "Container appearance and regional resource pickups",
+          "version": "Pinned Wiki revision"
+        }
+      ],
+      "nextAction": "Resolve ambiguous container variants and complete all other Salvage methods before certification.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b2b08337024712013c0858f207614c103550e0b85c5d69562eec8a015ca5ea9a"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/dusty-storage-crate",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+      "sourceId": "data:resourcebyavatar/dusty-storage-crate",
+      "scope": "salvage-container",
+      "status": "in progress",
+      "disposition": "Published container roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:96b4cbc82c204463b08725ee\"]",
+        "quantity": "[75,150]",
+        "chance": "{\"kind\":\"conditional\",\"value\":0.7588,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the container's Region Resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.18969999999999998,\"semantics\":\"independent-roll\"}}",
+        "prerequisites": "[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]",
+        "costs": "none",
+        "scope": "Container opportunity in the documented region, not a mission completion reward."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Container Region Resource trigger and table selection",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource?oldid=2774735",
+          "scope": "Regional resource quantities and calculated selection",
+          "version": "Pinned Wiki revision"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Storage_Container?oldid=2827721",
+          "scope": "Container appearance and regional resource pickups",
+          "version": "Pinned Wiki revision"
+        }
+      ],
+      "nextAction": "Resolve ambiguous container variants and complete all other Salvage methods before certification.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3c28f647a53c4d51c1ea76c82cdb4fd1d47117f95c085eaac0ea39402c030738"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:resourcebyavatar/dusty-storage-container",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+      "sourceId": "data:resourcebyavatar/dusty-storage-container",
+      "scope": "salvage-container",
+      "status": "in progress",
+      "disposition": "Published container roll and regional selection reviewed",
+      "fields": {
+        "routeIds": "[\"route:e3c75096f2d9aa29bf23ba3e\"]",
+        "quantity": "[75,150]",
+        "chance": "{\"kind\":\"conditional\",\"value\":0.7588,\"semantics\":\"table-slot\",\"condition\":\"Regional selection after the container's Region Resource roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.1936,\"semantics\":\"independent-roll\"}}",
+        "prerequisites": "[{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]",
+        "costs": "none",
+        "scope": "Container opportunity in the documented region, not a mission completion reward."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Container Region Resource trigger and table selection",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Region_Resource?oldid=2774735",
+          "scope": "Regional resource quantities and calculated selection",
+          "version": "Pinned Wiki revision"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Storage_Container?oldid=2827721",
+          "scope": "Container appearance and regional resource pickups",
+          "version": "Pinned Wiki revision"
+        }
+      ],
+      "nextAction": "Resolve ambiguous container variants and complete all other Salvage methods before certification.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2daf9abc06e6f25790a28408e5bb702e0b9500a22cac7273684db8c4ae965806"
     }
   ]
 }

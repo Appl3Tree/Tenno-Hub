@@ -100,6 +100,9 @@ const report = {
         peritaSupersededProjections: JSON.parse(readFileSync(dir + "perita-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         jadeSupersededProjections: JSON.parse(readFileSync(dir + "jade-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         distinctEnemyModSlots: routes.filter(r => r.evidence.some(e => e.field === "Distinct enemy mod table distribution")).length,
+        salvageSupersededMissionProjections: (JSON.parse(gunzipSync(readFileSync(dir + "salvage-container-crosswalk.v1.json.gz")).toString("utf8")) as { projections: unknown[] }).projections.length,
+        salvageContainerRoutes: routes.filter(r => r.evidence.some(e => e.field === "Container Region Resource trigger and table selection")).length,
+        salvageUnresolvedContainerVariants: routes.filter(r => r.evidence.some(e => e.field === "Container Region Resource trigger and table selection") && r.chance.kind === "unknown").length,
         salvageRegionalPickupProjections: routes.filter(r => r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Salvage"
             && r.context.stageLabel === "Regional enemy and container pickups").length,
         salvageRegionalEnemyRoutes: routes.filter(r => r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Salvage"

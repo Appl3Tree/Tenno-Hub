@@ -1,3 +1,4 @@
+import { buildSalvageContainerRoutes } from "../lib/salvageContainers";
 import { reconcileSalvageExtractors } from "../lib/salvageExtractors";
 import { reconcileConclaveTempest } from "../lib/conclaveTempest";
 import { buildNormalCircuitAugments, normalCircuitAugmentIdentities } from "../lib/normalCircuitAugments";
@@ -144,7 +145,7 @@ import { sha256SourceText } from "../lib/sourceTextHash";
 import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
 import { buildCatulastAyaRoutes } from "../lib/catulastAyaRoutes";
 import { buildPeritaThumperRoutes } from "../lib/peritaThumperRoutes";
-import { buildSalvageRegionalRoutes, buildSalvageExtractorRoutes } from "../lib/salvageRoutes";
+import { buildSalvageExtractorRoutes } from "../lib/salvageRoutes";
 import { preserveCorrectedMissionRouteIds } from "../lib/preserveCorrectedMissionRouteIds";
 import { buildRegionalEnemyResourceRoutes } from "../lib/regionalEnemyResourceRoutes";
 import { correctResourceMarketPurchase } from "../lib/resourceMarketBundles";
@@ -577,7 +578,7 @@ async function main(): Promise<void> {
         ...buildCatulastAyaRoutes(effectiveCatalog.recordsById),
         ...buildPeritaThumperRoutes(effectiveCatalog.recordsById),
         buildSalvageJunctionTaskRoute(),
-        ...buildSalvageRegionalRoutes(effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
+        ...buildSalvageContainerRoutes(officialRows, officialSnapshot.sha256, effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
         ...buildSalvageExtractorRoutes(effectiveCatalog.recordsById),
         ...buildJunctionResourceTaskRoutes(effectiveCatalog.recordsById),
         ...buildNanoSporesExtractorRoutes(effectiveCatalog.recordsById),

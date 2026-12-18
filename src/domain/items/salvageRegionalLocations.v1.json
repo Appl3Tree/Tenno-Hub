@@ -1,0 +1,754 @@
+[
+  {
+    "sourceId": "data:node/kuva-fortress/garus",
+    "context": {
+      "nodeId": "data:node/kuva-fortress/garus",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Rescue",
+      "isEvent": false,
+      "locationLabel": "Kuva Fortress"
+    },
+    "prerequisites": [
+      {
+        "kind": "quest",
+        "id": "quest_the_war_within"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/kelpie",
+    "context": {
+      "nodeId": "data:node/sedna/kelpie",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Spy",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/kappa",
+    "context": {
+      "nodeId": "data:node/sedna/kappa",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Disruption",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/the-ropalolyst",
+    "context": {
+      "nodeId": "data:node/jupiter/the-ropalolyst",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Assassination",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "quest",
+        "id": "quest_chimera_prologue"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/charybdis",
+    "context": {
+      "nodeId": "data:node/sedna/charybdis",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Mobile Defense",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/themisto",
+    "context": {
+      "nodeId": "data:node/jupiter/themisto",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Assassination",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/io",
+    "context": {
+      "nodeId": "data:node/jupiter/io",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/marid",
+    "context": {
+      "nodeId": "data:node/sedna/marid",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Hijack",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/amarna",
+    "context": {
+      "nodeId": "data:node/sedna/amarna",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Dark Sector Survival",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/hydron",
+    "context": {
+      "nodeId": "data:node/sedna/hydron",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/war",
+    "context": {
+      "nodeId": "data:node/mars/war",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Assassination",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/carme",
+    "context": {
+      "nodeId": "data:node/jupiter/carme",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Mobile Defense",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/gradivus",
+    "context": {
+      "nodeId": "data:node/mars/gradivus",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Sabotage",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/sinai",
+    "context": {
+      "nodeId": "data:node/jupiter/sinai",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Dark Sector Defense",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/thebe",
+    "context": {
+      "nodeId": "data:node/jupiter/thebe",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Sabotage",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/vallis",
+    "context": {
+      "nodeId": "data:node/mars/vallis",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Mobile Defense",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/ananke",
+    "context": {
+      "nodeId": "data:node/jupiter/ananke",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Capture",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/arval",
+    "context": {
+      "nodeId": "data:node/mars/arval",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Spy",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/amalthea",
+    "context": {
+      "nodeId": "data:node/jupiter/amalthea",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Spy",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/elara",
+    "context": {
+      "nodeId": "data:node/jupiter/elara",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/kadesh",
+    "context": {
+      "nodeId": "data:node/mars/kadesh",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Dark Sector Defense",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/kuva-fortress/pago",
+    "context": {
+      "nodeId": "data:node/kuva-fortress/pago",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Spy",
+      "isEvent": false,
+      "locationLabel": "Kuva Fortress"
+    },
+    "prerequisites": [
+      {
+        "kind": "quest",
+        "id": "quest_the_war_within"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/selkie",
+    "context": {
+      "nodeId": "data:node/sedna/selkie",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Survival",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/sangeru",
+    "context": {
+      "nodeId": "data:node/sedna/sangeru",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Dark Sector Defense",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/martialis",
+    "context": {
+      "nodeId": "data:node/mars/martialis",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Rescue",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/ganymede",
+    "context": {
+      "nodeId": "data:node/jupiter/ganymede",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Disruption",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/wahiba",
+    "context": {
+      "nodeId": "data:node/mars/wahiba",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Dark Sector Survival",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/callisto",
+    "context": {
+      "nodeId": "data:node/jupiter/callisto",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/tharsis",
+    "context": {
+      "nodeId": "data:node/mars/tharsis",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Mobile Defense",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/berehynia",
+    "context": {
+      "nodeId": "data:node/sedna/berehynia",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/alator",
+    "context": {
+      "nodeId": "data:node/mars/alator",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Interception",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/kuva-fortress/koro",
+    "context": {
+      "nodeId": "data:node/kuva-fortress/koro",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Assault",
+      "isEvent": false,
+      "locationLabel": "Kuva Fortress"
+    },
+    "prerequisites": [
+      {
+        "kind": "quest",
+        "id": "quest_the_war_within"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/augustus",
+    "context": {
+      "nodeId": "data:node/mars/augustus",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Excavation",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/kuva-fortress/nabuk",
+    "context": {
+      "nodeId": "data:node/kuva-fortress/nabuk",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "locationLabel": "Kuva Fortress"
+    },
+    "prerequisites": [
+      {
+        "kind": "quest",
+        "id": "quest_the_war_within"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/ara",
+    "context": {
+      "nodeId": "data:node/mars/ara",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Capture",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/kuva-fortress/tamu",
+    "context": {
+      "nodeId": "data:node/kuva-fortress/tamu",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Disruption",
+      "isEvent": false,
+      "locationLabel": "Kuva Fortress"
+    },
+    "prerequisites": [
+      {
+        "kind": "quest",
+        "id": "quest_the_war_within"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/cameria",
+    "context": {
+      "nodeId": "data:node/jupiter/cameria",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Dark Sector Survival",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/rusalka",
+    "context": {
+      "nodeId": "data:node/sedna/rusalka",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Sabotage",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/naga",
+    "context": {
+      "nodeId": "data:node/sedna/naga",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Rescue",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/merrow",
+    "context": {
+      "nodeId": "data:node/sedna/merrow",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Assassination",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/ares",
+    "context": {
+      "nodeId": "data:node/mars/ares",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Sabotage",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/metis",
+    "context": {
+      "nodeId": "data:node/jupiter/metis",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Rescue",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/spear",
+    "context": {
+      "nodeId": "data:node/mars/spear",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Defense",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/jupiter/adrastea",
+    "context": {
+      "nodeId": "data:node/jupiter/adrastea",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Sabotage",
+      "isEvent": false,
+      "locationLabel": "Jupiter"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_ceres_jupiter"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/sedna/tikoloshe",
+    "context": {
+      "nodeId": "data:node/sedna/tikoloshe",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Spy",
+      "isEvent": false,
+      "locationLabel": "Sedna"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_sedna_eris"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/kuva-fortress/rotuma",
+    "context": {
+      "nodeId": "data:node/kuva-fortress/rotuma",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Mobile Defense",
+      "isEvent": false,
+      "locationLabel": "Kuva Fortress"
+    },
+    "prerequisites": [
+      {
+        "kind": "quest",
+        "id": "quest_the_war_within"
+      }
+    ]
+  },
+  {
+    "sourceId": "data:node/mars/olympus",
+    "context": {
+      "nodeId": "data:node/mars/olympus",
+      "stageLabel": "Regional enemy and container pickups",
+      "gameMode": "Disruption",
+      "isEvent": false,
+      "locationLabel": "Mars"
+    },
+    "prerequisites": [
+      {
+        "kind": "node",
+        "id": "junction_earth_mars"
+      }
+    ]
+  }
+]

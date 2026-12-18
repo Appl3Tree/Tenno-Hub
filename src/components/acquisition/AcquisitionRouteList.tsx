@@ -1,3 +1,4 @@
+import salvageRegionalLocations from "../../domain/items/salvageRegionalLocations.v1.json";
 import { VoidSurplusRewards } from "./VoidSurplusRewards";
 import { VOID_SURPLUS_SOURCE } from "../../domain/items/voidSurplus";
 import { groupAcquisitionRoutes, groupRewardQuantityRoutes, isRewardQuantityGroup } from "./groupAcquisitionRoutes";
@@ -8,7 +9,7 @@ import { acquisitionRouteGroup, describeAcquisitionSource, describeAcquisitionRo
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
 
 const methodNames: Record<AcquisitionRoute["sourceKind"], string> = {
-    mission: "Missions", enemy: "Enemies", relic: "Relics", vendor: "Vendors", quest: "Quests", clan: "Clan research",
+    mission: "Missions", enemy: "Enemies and containers", relic: "Relics", vendor: "Vendors", quest: "Quests", clan: "Clan research",
     market: "Market", invasion: "Invasions", alert: "Alerts", circuit: "Circuit", nightwave: "Nightwave",
     event: "Events", crafting: "Crafting", other: "Other", unknown: "Unverified method",
 };
@@ -135,6 +136,21 @@ function QuantityTable({ routes }: { routes: readonly AcquisitionRoute[] }) {
     </article>;
 }
 
+function SalvageRegionalLocations({ route }: { route: AcquisitionRoute }) {
+    if (route.rewardItemId !== "items:/Lotus/Types/Items/MiscItems/Salvage"
+        || !route.evidence.some(e => e.field === "Container Region Resource trigger and table selection")) return null;
+    const locations = salvageRegionalLocations.filter(row => row.context.locationLabel === route.context.locationLabel);
+    if (!locations.length) return null;
+    return <details className="mt-2">
+        <summary className="cursor-pointer">Regional mission locations · {locations.length}</summary>
+        <p>Containers may appear in these missions. Their presence is not guaranteed.</p>
+        <ul className="mt-1 list-disc pl-4">{locations.map(row => <li key={row.sourceId}>
+            {describeAcquisitionSource(row.sourceId)}
+            {row.prerequisites.length > 0 && " · " + row.prerequisites.map(p => describeAcquisitionPrerequisite(p.id)).join(", ")}
+        </li>)}</ul>
+    </details>;
+}
+
 function RouteCard({ route }: { route: AcquisitionRoute }) {
     const label = describeAcquisitionRouteTitle(route);
     const context = describeAcquisitionContext(route.context).filter(part => part !== label).join(" · ");
@@ -142,6 +158,7 @@ function RouteCard({ route }: { route: AcquisitionRoute }) {
         <div className="font-semibold text-[color:var(--wf-text-strong)]">{label}</div>
         {context && <div className="mt-1">{context}</div>}
         <div className="mt-1">{describeAcquisitionChance(route.chance)}</div>
+        <SalvageRegionalLocations route={route} />
         {route.quantityMin !== null && <div>Quantity {route.quantityMin}{route.quantityMax !== null && route.quantityMax !== route.quantityMin ? "–" + route.quantityMax : ""}</div>}
         {route.rewardDurationSeconds !== undefined && <div>Applied effect · {route.rewardDurationSeconds % 3600 === 0
             ? (route.rewardDurationSeconds / 3600).toLocaleString() + " hours"

@@ -26,19 +26,19 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "644c44bbb814e4efebb4a4fc36e11743bf7e6b6885b305b38550eccf3976766e",
+  "routeSnapshotSha256": "a140384dade1cc93e1e57f28a2f4c198969b7b57de48495f00dd3c03def7518d",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 52315,
+  "totalRoutes": 52276,
   "recipeCount": 1890,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
-      "mission": 13190,
-      "enemy": 9113,
+      "mission": 13143,
+      "enemy": 9121,
       "relic": 20144,
       "vendor": 2923,
       "other": 599,
@@ -54,30 +54,30 @@
     },
     "chance": {
       "known": 39409,
-      "unknown": 3400,
-      "conditional": 9506
+      "unknown": 3403,
+      "conditional": 9464
     },
     "availability": {
-      "available": 29588,
+      "available": 29549,
       "unknown": 22630,
       "retired": 30,
       "temporarily-unavailable": 67
     },
     "cost": {
-      "none": 40317,
+      "none": 40278,
       "unknown": 4360,
       "known": 7594,
       "partially-known": 44
     },
     "prerequisites": {
-      "partially-known": 23888,
+      "partially-known": 23849,
       "unknown": 22258,
       "known": 6148,
       "none": 21
     },
     "quantity": {
       "unrecorded": 12964,
-      "recorded": 39351
+      "recorded": 39312
     },
     "categories": {
       "Skins": 6879,
@@ -1037,7 +1037,7 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 69,
-    "fieldReviews": 11826,
+    "fieldReviews": 11787,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,7 +1053,7 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4177,
-    "reviewedRoutes": 14503,
+    "reviewedRoutes": 14464,
     "itemStatuses": {
       "pending": 18987,
       "in progress": 4577,

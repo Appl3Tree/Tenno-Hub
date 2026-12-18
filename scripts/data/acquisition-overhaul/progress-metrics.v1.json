@@ -22,9 +22,9 @@
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52315,
+    "routes": 52276,
     "recipes": 1890,
-    "unknownChanceRoutes": 3400,
+    "unknownChanceRoutes": 3403,
     "explicitlyUnpublishedChanceRoutes": 23,
     "missingDocumentedProbabilityLeads": 1,
     "conflictingProbabilityLeads": 1,
@@ -34,13 +34,16 @@
     "unrecordedQuantityRoutes": 12964
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13779,
+    "addedRouteIds": 13740,
     "removedRouteIds": 8052,
     "changedExistingRouteIds": 30291,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
     "distinctEnemyModSlots": 117,
-    "salvageRegionalPickupProjections": 47,
+    "salvageSupersededMissionProjections": 47,
+    "salvageContainerRoutes": 8,
+    "salvageUnresolvedContainerVariants": 3,
+    "salvageRegionalPickupProjections": 0,
     "salvageRegionalEnemyRoutes": 66,
     "salvageExtractorRoutes": 8,
     "deimosJuggernautConflictEvidence": 1,
@@ -68,8 +71,8 @@
       "pending": 18987
     },
     "itemCompletionPercent": 4.024,
-    "scopedFieldReviews": 11826,
-    "reviewedRoutes": 14503,
+    "scopedFieldReviews": 11787,
+    "reviewedRoutes": 14464,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -96,7 +99,7 @@
       "verifiedSourceReviews": 14
     },
     "fields": {
-      "unknownChanceRoutes": 3400,
+      "unknownChanceRoutes": 3403,
       "unpublishedChanceRoutes": 23,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
@@ -107,8 +110,8 @@
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 11826,
-      "reviewedRoutes": 14503,
+      "scopedFieldReviews": 11787,
+      "reviewedRoutes": 14464,
       "deterministicCheck": "required"
     },
     "practicalQuality": {

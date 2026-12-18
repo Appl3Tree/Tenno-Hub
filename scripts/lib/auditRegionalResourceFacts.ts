@@ -15,6 +15,7 @@ export function auditRegionalResourceFacts(routes: readonly AcquisitionRoute[]):
         ["items:/Lotus/Types/Items/Research/EnergyFragment", [1, 1]],
     ]);
     for (const route of routes) {
+        if (route.evidence.some(e => e.field === "Container Region Resource trigger and table selection")) continue;
         if (route.id.startsWith("route:regional-boss-resource/") || route.id.startsWith("route:regional-enemy-resource/")
             || route.id.startsWith("route:ambulas-regional-resource/") || route.id.startsWith("route:quest-boss-regional-resource/") || route.id.startsWith("route:raptor-regional-resource/")) continue;
         if (!route.evidence.some(e => e.dataset === "Warframe Wiki: Region Resource")) continue;
