@@ -1,6 +1,8 @@
 /** Mission keys and Nightwave challenge definitions are internal game records. */
 export function isInternalFarmingRecord(id: string, displayName?: string | null, sources: readonly string[] = []): boolean {
-    return /^\[HC\]/i.test(displayName?.trim() ?? "")
+    return id === "items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain"
+        || id === "items:/Lotus/Types/Keys/FairyQuestKeyBlueprint"
+        || /^\[HC\]/i.test(displayName?.trim() ?? "")
         || id === "items:/Lotus/Powersuits/PowersuitAbilities/Helminth"
         || id === "items:/Lotus/Types/Keys/1999Quest/1999QuestBaseKey"
         || /^items:\/Lotus\/Types\/Challenges\/Seasons\//.test(id)

@@ -4,6 +4,12 @@
 
 Acceptance remains open. The full catalog and source research, independent review, browser performance comparison and review-ready PR remain outstanding. No merge or deployment has been performed.
 
+## Earth plants and Silver Grove legacy records
+
+Six Earth plant routes retain the current hold-to-collect interaction, Botanist alternative and day/night cycle. Pinned Wiki and official patch evidence support the scoped reviews. The obsolete Silver Grove quest-key recipe and blueprint are classified as internal records. Three current Sunlight Dragonlily antitoxin dependencies are preserved.
+
+Focused plant and legacy quest tests, candidate audit, search generation and audit, availability and obtainability audits, production build, scoped lint and generated progress checks passed. Node-level access and full alternative-method review remain open. The optimizer queue was preserved without new runs.
+
 ## Salvage container crosswalk
 
 The crosswalk archives 47 mission projections and prior reviews. Eight named container opportunities carry pinned official and Wiki evidence. Three ambiguous variants retain unknown chances. The detail view preserves regional mission guidance with a spawn caveat.

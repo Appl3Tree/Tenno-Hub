@@ -38,10 +38,13 @@ async function sourceSnapshotSha256(): Promise<string> {
 async function main(): Promise<void> {
     const files = await readWarframeItemsFiles(RAW_DIR);
     const overrideSet = FarmingPlannerOverrideSetSchema.parse(JSON.parse(await readFile(OVERRIDES, "utf8")));
+    const wfcdOverrides = { ...overrideSet, overrides: overrideSet.overrides.filter(
+        entry => entry.entity === "recipe" && entry.targetKey.startsWith("wfcd:"),
+    ) };
     const baseRecipes = buildWfcdCraftingProducts(files);
     const overrideResult = applyFarmingPlannerOverrides({
         recipe: Object.fromEntries(baseRecipes.map((recipe) => [recipe.id, recipe])),
-    }, overrideSet, { onlyEntities: ["recipe"] });
+    }, wfcdOverrides, { onlyEntities: ["recipe"] });
     const staleOverrides = overrideResult.diagnostics.filter((entry) => entry.status === "stale");
     if (staleOverrides.length > 0) {
         for (const diagnostic of staleOverrides) {

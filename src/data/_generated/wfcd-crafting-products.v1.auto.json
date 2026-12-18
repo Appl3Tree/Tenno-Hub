@@ -3,10 +3,10 @@
   "source": "wfcd",
   "dataset": "external/warframe-items/raw/All.json",
   "observedDate": "2026-12-13",
-  "sha256": "4792a6f458ba7064b53ff368d4c2ba9d9f75d0298ce52a2908d367b3e315dd57",
+  "sha256": "3c0d33f9a8feaad393731147c881954449968ed75949bbb62d337df1cf93e0f9",
   "sourceUrl": "https://github.com/WFCD/warframe-items",
-  "maintainerOverrideRevision": "2026-12-15",
-  "appliedOverrideCount": 0,
+  "maintainerOverrideRevision": "2026-12-18",
+  "appliedOverrideCount": 1,
   "recipes": [
     {
       "id": "wfcd:/Lotus/Powersuits/Alchemist/Alchemist",
@@ -10178,37 +10178,6 @@
       ],
       "buildCredits": 1500,
       "buildTimeSeconds": 43200,
-      "blueprintConsumed": true,
-      "sourceCategory": "Quests.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain",
-      "outputItemId": "items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Alertium",
-          "count": 5
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-          "count": 1300
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/UnCommonDayPlantItem",
-          "count": 10
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/UnCommonNightPlantItem",
-          "count": 10
-        },
-        {
-          "itemId": "items:/Lotus/Types/Keys/FairyQuestKeyBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 5000,
-      "buildTimeSeconds": 21600,
       "blueprintConsumed": true,
       "sourceCategory": "Quests.json"
     },

@@ -6,24 +6,24 @@
   "identities": {
     "total": 24555,
     "certifiedAcquisition": 69,
-    "verifiedNonItem": 919,
-    "fullyVerifiedIncludingNonItems": 988,
-    "remainingUnverified": 23567,
+    "verifiedNonItem": 921,
+    "fullyVerifiedIncludingNonItems": 990,
+    "remainingUnverified": 23565,
     "statuses": {
-      "pending": 18987,
-      "in progress": 4577,
-      "verified": 988,
+      "pending": 18979,
+      "in progress": 4583,
+      "verified": 990,
       "blocked": 3
     },
-    "noDirectRouteOrRecipe": 14092,
-    "unprovenStructuralPath": 22051,
-    "unknownAcquisitionDisposition": 23567,
-    "noRecordedMethodExcludingNonItems": 13173,
+    "noDirectRouteOrRecipe": 14087,
+    "unprovenStructuralPath": 22039,
+    "unknownAcquisitionDisposition": 23565,
+    "noRecordedMethodExcludingNonItems": 13166,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52276,
-    "recipes": 1890,
+    "routes": 52282,
+    "recipes": 1889,
     "unknownChanceRoutes": 3403,
     "explicitlyUnpublishedChanceRoutes": 23,
     "missingDocumentedProbabilityLeads": 1,
@@ -34,12 +34,15 @@
     "unrecordedQuantityRoutes": 12964
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13740,
+    "addedRouteIds": 13746,
     "removedRouteIds": 8052,
     "changedExistingRouteIds": 30291,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
     "distinctEnemyModSlots": 117,
+    "silverGroveLegacyRecipeOverrides": 1,
+    "silverGroveInternalIdentities": 2,
+    "earthPlantGatheringRoutes": 6,
     "salvageSupersededMissionProjections": 47,
     "salvageContainerRoutes": 8,
     "salvageUnresolvedContainerVariants": 3,
@@ -65,14 +68,14 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4577,
-      "verified": 988,
+      "in progress": 4583,
+      "verified": 990,
       "blocked": 3,
-      "pending": 18987
+      "pending": 18979
     },
-    "itemCompletionPercent": 4.024,
-    "scopedFieldReviews": 11787,
-    "reviewedRoutes": 14464,
+    "itemCompletionPercent": 4.032,
+    "scopedFieldReviews": 11793,
+    "reviewedRoutes": 14470,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -85,16 +88,16 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 988,
-      "unverified": 23567,
+      "verified": 990,
+      "unverified": 23565,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
-      "noRecordedMethod": 13173,
+      "noRecordedMethod": 13166,
       "exactKeyDuplicateGroups": 0,
       "crossSourceSemanticClearance": "open",
-      "sourceCatalogEntries": 16992,
-      "sourcesUsedByRoutes": 3325,
+      "sourceCatalogEntries": 16993,
+      "sourcesUsedByRoutes": 3326,
       "sourceReviewQueue": 840,
       "verifiedSourceReviews": 14
     },
@@ -110,8 +113,8 @@
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 11787,
-      "reviewedRoutes": 14464,
+      "scopedFieldReviews": 11793,
+      "reviewedRoutes": 14470,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
@@ -286,9 +289,9 @@
     },
     "blueprint": {
       "identities": 925,
-      "verified": 14,
-      "unverified": 911,
-      "noRecordedMethod": 507
+      "verified": 15,
+      "unverified": 910,
+      "noRecordedMethod": 506
     },
     "pet-kubrow": {
       "identities": 9,
@@ -336,13 +339,13 @@
       "identities": 1462,
       "verified": 1,
       "unverified": 1461,
-      "noRecordedMethod": 130
+      "noRecordedMethod": 124
     },
     "resource": {
       "identities": 323,
       "verified": 1,
       "unverified": 322,
-      "noRecordedMethod": 71
+      "noRecordedMethod": 65
     },
     "Gear": {
       "identities": 184,
@@ -352,15 +355,15 @@
     },
     "Components": {
       "identities": 2258,
-      "verified": 9,
-      "unverified": 2249,
-      "noRecordedMethod": 354
+      "verified": 10,
+      "unverified": 2248,
+      "noRecordedMethod": 353
     },
     "Resources": {
       "identities": 257,
       "verified": 1,
       "unverified": 256,
-      "noRecordedMethod": 58
+      "noRecordedMethod": 52
     },
     "Relics": {
       "identities": 3368,
@@ -394,8 +397,8 @@
     },
     "Quests": {
       "identities": 50,
-      "verified": 0,
-      "unverified": 50,
+      "verified": 1,
+      "unverified": 49,
       "noRecordedMethod": 42
     },
     "MiscItems": {

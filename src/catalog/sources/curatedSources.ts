@@ -10,6 +10,7 @@ export type CuratedRawSource = {
 };
 
 export const CURATED_SOURCES: CuratedRawSource[] = [
+    { id: "data:plant/earth/grineer-forest", label: "Gather plants in the Grineer Forest (Earth)", type: "other" },
     { id: "data:relic-refinement", label: "Void Relic Refinement", type: "crafting", prereqIds: [PR.SEGMENT_VOID_RELIC] },
     { id: "data:alert/wolf-hunt-2019-1", label: "The Wolf Hunt: Tactical Alert #1 (May 2019)", type: "drop" },
     { id: "data:promotion/twitch-december-2018", label: "Limited-Time Twitch Drops (December 2018)", type: "other" },

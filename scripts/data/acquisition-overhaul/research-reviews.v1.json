@@ -91104,6 +91104,276 @@
       "nextAction": "Resolve ambiguous container variants and complete all other Salvage methods before certification.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "2daf9abc06e6f25790a28408e5bb702e0b9500a22cac7273684db8c4ae965806"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Plants/MiscItems/UnCommonDayPlantItem|data:plant/earth/grineer-forest",
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/UnCommonDayPlantItem",
+      "sourceId": "data:plant/earth/grineer-forest",
+      "routeIds": [
+        "route:7bf60ae2e266abd32cdbfd30"
+      ],
+      "fingerprint": "0e7aa4529ee5dc96b7f30f74bcc3dcad65458c317299af6057c075f1fda6c171",
+      "scope": "earth-plant-gathering",
+      "status": "in progress",
+      "nextAction": "Review all other acquisition methods and node access before certifying the plant.",
+      "disposition": "Earth plant collection and cycle verified",
+      "fields": {
+        "routeIds": "[\"route:7bf60ae2e266abd32cdbfd30\"]",
+        "quantity": "1 per collected plant",
+        "chance": "Guaranteed on collection",
+        "prerequisites": "Node-specific access remains under review",
+        "availability": "Daytime in the Plains of Eidolon/Cetus cycle",
+        "scope": "Manual collection or automatic Oxylus Botanist collection of the same plant.",
+        "dependentReview": "Citrine Antitoxin 2, Lapis Antitoxin 1, Vermillion Antitoxin 4. The legacy Silver Grove quest key recipe was excluded."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-5-0",
+          "scope": "Grineer Forest uses the Cetus day and night cycle",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Hold to collect plants and Botanist automatic collection",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Sunlight_Dragonlily?oldid=2805844",
+          "scope": "Earth Grineer Forest plant and day availability",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json",
+          "scope": "Gathering location and plant identity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Silver_Grove?oldid=2827553",
+          "scope": "Quest uses Apothic blueprints",
+          "version": "Wiki revision 2827553"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Plants/MiscItems/RareDayPlantItem|data:plant/earth/grineer-forest",
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/RareDayPlantItem",
+      "sourceId": "data:plant/earth/grineer-forest",
+      "routeIds": [
+        "route:8c35878e8d147470f2f0ab4b"
+      ],
+      "fingerprint": "1288eef0c30c4f3b075a7dc89ea99a46a1909cf64f8bddf2a8224fef96fee5bc",
+      "scope": "earth-plant-gathering",
+      "status": "in progress",
+      "nextAction": "Verify node access and alternative acquisitions before item certification.",
+      "disposition": "Earth plant collection and cycle verified",
+      "fields": {
+        "routeIds": "[\"route:8c35878e8d147470f2f0ab4b\"]",
+        "quantity": "1 per collected plant",
+        "chance": "Guaranteed on collection",
+        "prerequisites": "Node-specific access remains under review",
+        "availability": "Daytime in the Plains of Eidolon/Cetus cycle",
+        "scope": "Manual collection or automatic Oxylus Botanist collection of the same plant."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-5-0",
+          "scope": "Grineer Forest uses the Cetus day and night cycle",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Hold to collect plants and Botanist automatic collection",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Sunlight_Jadeleaf?oldid=2805848",
+          "scope": "Earth Grineer Forest plant and day availability",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json",
+          "scope": "Gathering location and plant identity",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Plants/MiscItems/CommonNightPlantItem|data:plant/earth/grineer-forest",
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/CommonNightPlantItem",
+      "sourceId": "data:plant/earth/grineer-forest",
+      "routeIds": [
+        "route:a3403d23b3d776338f0061ec"
+      ],
+      "fingerprint": "fe5fe8f76e3eaefaa9bc664dad097dd84b6334706392aa1663abf44bf085854b",
+      "scope": "earth-plant-gathering",
+      "status": "in progress",
+      "nextAction": "Verify node access and alternative acquisitions before item certification.",
+      "disposition": "Earth plant collection and cycle verified",
+      "fields": {
+        "routeIds": "[\"route:a3403d23b3d776338f0061ec\"]",
+        "quantity": "1 per collected plant",
+        "chance": "Guaranteed on collection",
+        "prerequisites": "Node-specific access remains under review",
+        "availability": "Nighttime in the Plains of Eidolon/Cetus cycle",
+        "scope": "Manual collection or automatic Oxylus Botanist collection of the same plant."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-5-0",
+          "scope": "Grineer Forest uses the Cetus day and night cycle",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Hold to collect plants and Botanist automatic collection",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Moonlight_Threshcone?oldid=2805847",
+          "scope": "Earth Grineer Forest plant and night availability",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json",
+          "scope": "Gathering location and plant identity",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Plants/MiscItems/CommonDayPlantItem|data:plant/earth/grineer-forest",
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/CommonDayPlantItem",
+      "sourceId": "data:plant/earth/grineer-forest",
+      "routeIds": [
+        "route:aabc1b968975f23ffd85ec2c"
+      ],
+      "fingerprint": "a4bcc65ef4f35ce09f983be89c83b9ae8ad52ccbf9d36d748f437f93996f54f0",
+      "scope": "earth-plant-gathering",
+      "status": "in progress",
+      "nextAction": "Verify node access and alternative acquisitions before item certification.",
+      "disposition": "Earth plant collection and cycle verified",
+      "fields": {
+        "routeIds": "[\"route:aabc1b968975f23ffd85ec2c\"]",
+        "quantity": "1 per collected plant",
+        "chance": "Guaranteed on collection",
+        "prerequisites": "Node-specific access remains under review",
+        "availability": "Daytime in the Plains of Eidolon/Cetus cycle",
+        "scope": "Manual collection or automatic Oxylus Botanist collection of the same plant."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-5-0",
+          "scope": "Grineer Forest uses the Cetus day and night cycle",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Hold to collect plants and Botanist automatic collection",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Sunlight_Threshcone?oldid=2805846",
+          "scope": "Earth Grineer Forest plant and day availability",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json",
+          "scope": "Gathering location and plant identity",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Plants/MiscItems/UnCommonNightPlantItem|data:plant/earth/grineer-forest",
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/UnCommonNightPlantItem",
+      "sourceId": "data:plant/earth/grineer-forest",
+      "routeIds": [
+        "route:af767fdc9512a1409759037e"
+      ],
+      "fingerprint": "e81cd59fb583eed591cc8c68b034982ed5fa70cc4e91d63f74a848814861e3c4",
+      "scope": "earth-plant-gathering",
+      "status": "in progress",
+      "nextAction": "Verify node access and alternative acquisitions before item certification.",
+      "disposition": "Earth plant collection and cycle verified",
+      "fields": {
+        "routeIds": "[\"route:af767fdc9512a1409759037e\"]",
+        "quantity": "1 per collected plant",
+        "chance": "Guaranteed on collection",
+        "prerequisites": "Node-specific access remains under review",
+        "availability": "Nighttime in the Plains of Eidolon/Cetus cycle",
+        "scope": "Manual collection or automatic Oxylus Botanist collection of the same plant."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-5-0",
+          "scope": "Grineer Forest uses the Cetus day and night cycle",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Hold to collect plants and Botanist automatic collection",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Moonlight_Dragonlily?oldid=2805843",
+          "scope": "Earth Grineer Forest plant and night availability",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json",
+          "scope": "Gathering location and plant identity",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Plants/MiscItems/RareNightPlantItem|data:plant/earth/grineer-forest",
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/RareNightPlantItem",
+      "sourceId": "data:plant/earth/grineer-forest",
+      "routeIds": [
+        "route:ff27d92e7fcfba7c1c7269b0"
+      ],
+      "fingerprint": "895f901b4dd800643a02c19dc0a2b8e76c002b055650fac59000d310753e4f7e",
+      "scope": "earth-plant-gathering",
+      "status": "in progress",
+      "nextAction": "Verify node access and alternative acquisitions before item certification.",
+      "disposition": "Earth plant collection and cycle verified",
+      "fields": {
+        "routeIds": "[\"route:ff27d92e7fcfba7c1c7269b0\"]",
+        "quantity": "1 per collected plant",
+        "chance": "Guaranteed on collection",
+        "prerequisites": "Node-specific access remains under review",
+        "availability": "Nighttime in the Plains of Eidolon/Cetus cycle",
+        "scope": "Manual collection or automatic Oxylus Botanist collection of the same plant."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-5-0",
+          "scope": "Grineer Forest uses the Cetus day and night cycle",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Hold to collect plants and Botanist automatic collection",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Moonlight_Jadeleaf?oldid=2805849",
+          "scope": "Earth Grineer Forest plant and night availability",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json",
+          "scope": "Gathering location and plant identity",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }

@@ -3,7 +3,7 @@ import type { AcquisitionDef } from "./acquisitionFromSources";
 
 const SOURCES_BY_PATH = new Map<string, string[]>([
     ["/Lotus/Types/Keys/DojoKeyBlueprint", ["data:clan/join"]],
-    ["/Lotus/Types/Keys/FairyQuestKeyBlueprint", ["data:quest/the-silver-grove"]],
+    // The Silver Grove uses Apothic blueprints; its legacy quest key is internal.
     ["/Lotus/Types/Keys/GolemQuestKeyBlueprint", ["data:quest/the-jordas-precept"]],
     ["/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladKeyBlueprint", ["data:quest/patient-zero"]],
     ["/Lotus/Types/Keys/LimboQuest/LimboChassisKeyBlueprint", ["data:quest/the-limbo-theorem"]],
@@ -17,7 +17,7 @@ function safeString(value: unknown): string | null {
 
 export function deriveQuestKeyBlueprintAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = Object.create(null);
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById as unknown as Record<string, { path?: unknown; raw?: { rawLotus?: { path?: unknown } } }>;
 
     for (const [catalogId, rec] of Object.entries(recordsById)) {
         const itemPath = safeString(rec?.path) ?? safeString(rec?.raw?.rawLotus?.path);

@@ -1,3 +1,4 @@
+import { buildEarthPlantGathering } from "../lib/earthPlantGathering";
 import { buildSalvageContainerRoutes } from "../lib/salvageContainers";
 import { reconcileSalvageExtractors } from "../lib/salvageExtractors";
 import { reconcileConclaveTempest } from "../lib/conclaveTempest";
@@ -562,6 +563,7 @@ async function main(): Promise<void> {
         ...uniqueMarketBlueprintRoutes,
         ...buildCuratedGrendelRoutes(effectiveCatalog.recordsById),
         ...miningRoutes,
+        ...buildEarthPlantGathering(resourceRows, effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
         ...buildCetusFishProcessingRoutes(effectiveCatalog.recordsById),
         ...buildFortunaFishProcessingRoutes(effectiveCatalog.recordsById),
         ...buildPlanetaryResourceRoutes(effectiveCatalog.recordsById, SOURCE_INDEX_BASE),

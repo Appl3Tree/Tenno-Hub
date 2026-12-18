@@ -1,3 +1,4 @@
+import { buildEarthPlantGathering } from "./lib/earthPlantGathering";
 import salvageRegionalLocations from "../src/domain/items/salvageRegionalLocations.v1.json";
 import { buildSalvageContainerRoutes } from "./lib/salvageContainers";
 import { auditSalvageExtractors, buildSalvageExtractorReviews } from "./lib/salvageExtractors";
@@ -184,6 +185,14 @@ if (candidate) {
         || [baroForma, archonForma, sortieForma, icebindForma].some(r => classifyRouteAvailability(r) !== "rotational"))
         throw new Error("Forma activity rewards or access changed.");
     auditRegionalResourceFacts(routes);
+    const earthPlants = buildEarthPlantGathering(JSON.parse(await readFile("external/warframe-items/raw/Resources.json", "utf8")),
+        FULL_CATALOG.recordsById, SOURCE_INDEX_BASE);
+    const actualEarthPlants = routes.filter(r => r.sourceId === "data:plant/earth/grineer-forest");
+    const plantFacts = (r: typeof routes[number]) => researchFingerprint({ ...r, id: undefined,
+        evidence: [...r.evidence].sort((a,b) => researchFingerprint(a).localeCompare(researchFingerprint(b))) });
+    if (actualEarthPlants.length !== earthPlants.length || earthPlants.some(r =>
+        !actualEarthPlants.some(a => plantFacts(a) === plantFacts(r))))
+        throw new Error("Earth plant gathering facts changed.");
     const containerOfficial = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8")) as {
         rows: Parameters<typeof buildSalvageContainerRoutes>[0]; sha256: string };
     const expectedSalvageContainers = buildSalvageContainerRoutes(containerOfficial.rows, containerOfficial.sha256, FULL_CATALOG.recordsById, SOURCE_INDEX_BASE);
@@ -1586,7 +1595,7 @@ if (candidate) {
         scope: "Provisional name and region-bit research leads. No mission spawn or acquisition is certified." }, null, 2) + "\n");
     await writeFile(dir + "/candidate-non-item-dispositions.v1.meta.json", JSON.stringify({ schemaVersion: 1,
         sourcePath: "external/warframe-items/raw/All.json", sourceSha256: hash(nonItemSourceBytes!),
-        count: nonItemDispositions.length, scope: "Exact non-inventory catalog-only Enemy and Node records" }, null, 2) + "\n");
+        count: nonItemDispositions.length, scope: "Exact non-inventory catalog-only Enemy, Node and legacy Silver Grove quest records" }, null, 2) + "\n");
 }
 await writeFile(dir + "/" + prefix + "-summary.v1.json", JSON.stringify(summary, null, 2) + "\n");
 console.log(JSON.stringify({ ...summary, counts: { ...counts, categories: Object.keys(counts.categories ?? {}).length },

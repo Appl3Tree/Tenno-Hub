@@ -10,6 +10,10 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.sourceKind === "other" && route.sourceId === "data:plant/earth/grineer-forest"
+        && route.availability === "available" && route.evidence.some(e => e.source === "official"
+            && e.dataset === "Warframe Update 38.5: Techrot Encore" && e.confidence === "verified"))
+        return "rotational";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/syndicate/conclave"
         && route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki"
             && e.dataset === "Warframe Wiki: Conclave" && e.field === "Tempest offers and one-time promotion choice"

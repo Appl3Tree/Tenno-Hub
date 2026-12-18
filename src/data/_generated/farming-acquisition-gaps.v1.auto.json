@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5996,
     "legacyItemsWithHints": 4455,
-    "direct": 3093,
+    "direct": 3099,
     "craftableOnly": 986,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1134
+    "unresolved": 1128
   },
   "byCategory": {
     "Arch-Gun": {
@@ -68,9 +68,9 @@
     },
     "component": {
       "total": 1376,
-      "direct": 804,
+      "direct": 810,
       "craftableOnly": 458,
-      "unresolved": 107,
+      "unresolved": 101,
       "internal": 0,
       "inherent": 0,
       "unavailable": 7
@@ -554,18 +554,18 @@
     },
     "resource": {
       "total": 323,
-      "direct": 207,
+      "direct": 213,
       "craftableOnly": 45,
-      "unresolved": 65,
+      "unresolved": 59,
       "internal": 0,
       "inherent": 0,
       "unavailable": 6
     },
     "Resources": {
       "total": 257,
-      "direct": 166,
+      "direct": 172,
       "craftableOnly": 32,
-      "unresolved": 59,
+      "unresolved": 53,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -707,14 +707,14 @@
     "market": 604,
     "mission": 617,
     "nightwave": 62,
-    "other": 213,
+    "other": 219,
     "quest": 63,
     "relic": 607,
     "vendor": 729
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 537,
+    "legacy-source-without-exact-route": 531,
     "no-source-evidence": 553,
     "unclassified-blueprint": 43
   },
@@ -13863,38 +13863,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Items/Plants/MiscItems/CommonDayPlantItem",
-      "name": "Sunlight Threshcone",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:activity/plants/scanning"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Plants/MiscItems/CommonNightPlantItem",
-      "name": "Moonlight Threshcone",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:activity/plants/scanning"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Plants/MiscItems/GftPlantRuksClawMaturePlantItem",
       "name": "Ruk's Claw",
       "categories": [
@@ -13980,70 +13948,6 @@
       "rootCause": "legacy-source-without-exact-route",
       "craftable": false,
       "usedInRecipe": false,
-      "legacyHints": [
-        "data:activity/plants/scanning"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Plants/MiscItems/RareDayPlantItem",
-      "name": "Sunlight Jadeleaf",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:activity/plants/scanning"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Plants/MiscItems/RareNightPlantItem",
-      "name": "Moonlight Jadeleaf",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:activity/plants/scanning"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Plants/MiscItems/UnCommonDayPlantItem",
-      "name": "Sunlight Dragonlily",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:activity/plants/scanning"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Plants/MiscItems/UnCommonNightPlantItem",
-      "name": "Moonlight Dragonlily",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
       "legacyHints": [
         "data:activity/plants/scanning"
       ]
