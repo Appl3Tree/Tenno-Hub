@@ -54,16 +54,52 @@ export function buildIndexCurrencyRewards(rows: OfficialRow[], sources: Readonly
     return { rewards, coveredRowIndexes: new Set(found.map(x => x.index)) };
 }
 
+/** Hallowed Flame cache rotations are complete single-roll tables. DE lists
+ * repeated currency rewards in separate mutually exclusive slots. */
+function hallowedFlameCurrencySlots(rows: OfficialRow[]) {
+    const tables = new Map<string, number[]>();
+    for (const [index, row] of rows.entries()) {
+        if (row.section !== "Dynamic Location Rewards"
+            || !["data:transient/hallowed-flame-mission-caches", "data:transient/hallowed-flame-endurance-caches"].includes(row.sourceId)) continue;
+        const key = JSON.stringify([row.sourceId, row.rotation]);
+        const table = tables.get(key) ?? []; table.push(index); tables.set(key, table);
+    }
+    const slots = new Map<number, { indexes: number[]; chances: number[] }>();
+    for (const indexes of tables.values()) {
+        const total = indexes.reduce((sum, index) => sum + rows[index]!.chance, 0);
+        if (Math.abs(total - 1) > indexes.length * .00005001 || indexes.some(index => rows[index]!.trigger !== undefined))
+            throw new Error("Hallowed Flame cache table changed.");
+        const labels = new Map<string, number[]>();
+        for (const index of indexes) {
+            const row = rows[index]!;
+            if (!parseOfficialCurrencyLabel(row.label)) continue;
+            const group = labels.get(row.label) ?? []; group.push(index); labels.set(row.label, group);
+        }
+        for (const group of labels.values()) {
+            if (group.length < 2) continue;
+            const chances = group.map(index => rows[index]!.chance);
+            if (chances.reduce((sum, chance) => sum + chance, 0) > 1) throw new Error("Invalid Hallowed Flame currency slots.");
+            group.forEach(index => slots.set(index, { indexes: group, chances }));
+        }
+    }
+    return slots;
+}
+
 /** Currency payouts have no Lotus item identity. Keep their exact published roll
  * contexts in the same source index without manufacturing catalog items. */
 export function buildOfficialCurrencyRewards(rows: OfficialRow[], sources: Readonly<Record<string, { label: string }>>) {
     const indexReport = buildIndexCurrencyRewards(rows, sources);
+    const cacheSlots = hallowedFlameCurrencySlots(rows);
     const entries = new Map<string, { reward: CurrencyReward; indexes: number[] }>();
     const conflicts = new Set<string>();
     const missionSlots = new Map<string, number>();
     const parsedIndexes: number[] = [];
     const reasons = new Map<number, string>();
-    for (const [index, row] of rows.entries()) {
+    for (const [index, original] of rows.entries()) {
+        if (original.suppressedDuplicate) continue;
+        const slots = cacheSlots.get(index);
+        if (slots && slots.indexes[0] !== index) continue;
+        const row = slots ? { ...original, chance: slots.chances.reduce((sum, chance) => sum + chance, 0) } : original;
         // In Fornax and Perita, Credits are displayed as Bits at a 1:1 rate.
         // Keep the original label while recording the shared currency balance.
         if (/\bBits Cache$/i.test(row.label) && !/^data:node\/(fornax|perita)\//.test(row.sourceId)) continue;
@@ -107,7 +143,7 @@ export function buildOfficialCurrencyRewards(rows: OfficialRow[], sources: Reado
             throw new Error("Void Surplus Endo table changed.");
         const reward = CurrencyRewardSchema.parse({
             id: "currency-reward:" + createHash("sha256").update(key).digest("hex").slice(0, 24),
-            ...parsed, ...(matchingSlot ? { matchingSlot } : {}), sourceId: row.sourceId, sourceKind: kind, context, sourceLabel: row.label, chance,
+            ...parsed, ...(matchingSlot ? { matchingSlot } : {}), ...(slots ? { publishedSlotChances: slots.chances } : {}), sourceId: row.sourceId, sourceKind: kind, context, sourceLabel: row.label, chance,
             ...(voidSurplus ? { sourceId: VOID_SURPLUS_SOURCE, sourceKind: "vendor", context: {
                 vendorId: VOID_SURPLUS_SOURCE, locationLabel: "Baro Ki’Teer, Relay", availabilityWindow: "Once per Baro visit" },
                 availability: "rotational", costs: [{ currencyId: "currency:credits", amount: 50000 }],
@@ -124,7 +160,7 @@ export function buildOfficialCurrencyRewards(rows: OfficialRow[], sources: Reado
                     field: "Credits displayed as Höllars in Höllvania at 1:1",
                     sourceUrl: "https://www.warframe.com/en/patch-notes/pc/38-0-0", confidence: "verified" as const }] : [])],
         });
-        entries.set(key, { reward, indexes: [index] });
+        entries.set(key, { reward, indexes: slots?.indexes ?? [index] });
     }
     return { rewards: [...entries.values()].map(x => x.reward).concat(indexReport.rewards).sort((a, b) => a.id.localeCompare(b.id)),
         coveredRowIndexes: new Set([...entries.values()].flatMap(x => x.indexes).concat([...indexReport.coveredRowIndexes])),

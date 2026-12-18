@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { linkOfficialModTables } from "../lib/officialModTableCrosswalk";
+import { linkOfficialModTables, OFFICIAL_MOD_TABLE_DUPLICATE_ALIASES, removeCannonBatteryDuplicateProjections } from "../lib/officialModTableCrosswalk";
 import { parseOfficialDropTables, reconcileOfficialDropTables, buildOfficialRouteAdditionReport } from "../lib/officialDropTables";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 
@@ -47,4 +47,50 @@ describe("official mod table variants", () => {
         expect(result.gaps.filter(g => g.reason === "source-table-identity-unresolved")).toHaveLength(2);
         expect(result.patches.map(p => p.id)).toEqual(["route:second"]);
     });
+});
+
+describe("Cannon Battery duplicate heading", () => {
+    const alias = OFFICIAL_MOD_TABLE_DUPLICATE_ALIASES[0];
+    const slots = [
+        { modName: "Bleeding Edge", chance: 25.81 }, { modName: "Energy Inversion", chance: 25.81 },
+        { modName: "15 Endo", chance: 25.81 }, { modName: "Modified Munitions", chance: 11.28 },
+        { modName: "50 Endo", chance: 11.28 },
+    ];
+    const canonical = slots.map(m => ({ section: "Mod Drops by Source", sourceId: alias.canonicalSourceId,
+        label: m.modName, chance: m.chance / 100, trigger: .03 }));
+    const duplicate = canonical.map(row => ({ ...row, sourceId: alias.duplicateSourceId,
+        tableFingerprint: alias.fingerprint, sourceTableId: "stale" }));
+    const parents = { enemyModTables: [{ _id: alias.canonicalTableId, enemyName: "Mutalist Cannon Battery",
+        enemyModDropChance: 3, mods: slots }] };
+    it("keeps the named canonical table once and preserves its odds", () => {
+        const result = linkOfficialModTables([...duplicate, ...canonical], parents);
+        expect(result).toHaveLength(10);
+        expect(result.slice(0, 5).every(row => row.suppressedDuplicate)).toBe(true);
+        expect(result.slice(5)).toEqual(canonical);
+    });
+    it("rejects changed or missing canonical evidence", () => {
+        expect(() => linkOfficialModTables(duplicate, parents)).toThrow("duplicate alias changed");
+        expect(() => linkOfficialModTables([...duplicate, ...canonical], { enemyModTables: [] })).toThrow("duplicate alias changed");
+    });
+    it("discards stale IDs when no unique parent matches", () => {
+        const result = linkOfficialModTables([{ ...duplicate[0]!, sourceId: "data:enemymod/other" }], parents);
+        expect(result[0]?.sourceTableId).toBeUndefined();
+    });
+});
+
+it("removes only the misnamed Cannon Battery mod projections", () => {
+    const pairs = ["Bleeding Edge", "Energy Inversion", "Modified Munitions"].flatMap((label, index) =>
+        ["cannon-battery", "mutalist-cannon-battery"].map(name => ({
+            ...route(name + index), rewardItemId: "mods:" + label, sourceId: "data:enemymod/" + name,
+            context: { tableId: "json/Mods.json" }, rewardAlias: { ...route(name).rewardAlias, value: label },
+            chance: { kind: "conditional" as const, value: index === 2 ? .1128 : .2581,
+                semantics: "table-slot" as const, condition: "test", trigger: { kind: "known" as const,
+                    value: .03, semantics: "independent-roll" as const } },
+        })));
+    const removed: string[] = [];
+    const result = removeCannonBatteryDuplicateProjections(pairs, r => removed.push(r.removedId));
+    expect(result).toHaveLength(3);
+    expect(removed).toHaveLength(3);
+    expect(result.every(r => r.sourceId === "data:enemymod/mutalist-cannon-battery")).toBe(true);
+    expect(() => removeCannonBatteryDuplicateProjections(pairs.slice(1))).toThrow("projection changed");
 });

@@ -26,19 +26,19 @@
       "vaulted-relic-required": 567
     }
   },
-  "routeSnapshotSha256": "0638701bd73ad3746412bbd44dbc3051a2343359f950236df5cd15a8fb56411c",
+  "routeSnapshotSha256": "34925a80c9111507d378200bd78b7505b35b0ac69813a84b90d8ec30ef378e19",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
   "missingCatalogReferences": [],
-  "totalRoutes": 51995,
+  "totalRoutes": 51992,
   "recipeCount": 1876,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
       "mission": 13329,
-      "enemy": 8760,
+      "enemy": 8757,
       "relic": 20144,
       "vendor": 2937,
       "other": 528,
@@ -55,29 +55,29 @@
     "chance": {
       "known": 39296,
       "unknown": 3890,
-      "conditional": 8809
+      "conditional": 8806
     },
     "availability": {
       "available": 29146,
-      "unknown": 22816,
+      "unknown": 22813,
       "retired": 30,
       "temporarily-unavailable": 3
     },
     "cost": {
-      "none": 39765,
+      "none": 39762,
       "unknown": 4625,
       "known": 7567,
       "partially-known": 38
     },
     "prerequisites": {
       "partially-known": 23521,
-      "unknown": 22488,
+      "unknown": 22485,
       "known": 5981,
       "none": 5
     },
     "quantity": {
       "unrecorded": 13667,
-      "recorded": 38328
+      "recorded": 38325
     },
     "categories": {
       "Skins": 6879,
@@ -1000,7 +1000,7 @@
       },
       "Mod Drops by Source": {
         "matched": 5268,
-        "unmatched": 2244,
+        "unmatched": 2239,
         "ambiguous": 0
       },
       "Blueprint/Item Drops by Source": {
@@ -1019,10 +1019,10 @@
         "ambiguous": 0
       }
     },
-    "officialUnmatched": 926,
+    "officialUnmatched": 919,
     "officialConflictingContexts": 49,
     "vendorUnresolved": {},
-    "queuedSourceRecords": 957
+    "queuedSourceRecords": 950
   },
   "note": "Candidate duplicates require context review. Existing evidence is indexed, not independently verified. Categories overlap.",
   "research": {
@@ -1030,13 +1030,13 @@
     "regionalEnemySourceCount": 710,
     "sourceWorkStatuses": {
       "blocked": 13,
-      "pending": 695,
+      "pending": 688,
       "in progress": 237,
       "verified": 12
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 4,
-    "fieldReviews": 10331,
+    "fieldReviews": 10328,
     "factionAugmentReviews": 390,
     "syndicatePackAyaReviews": 6,
     "factionSpecterReviews": 12,
@@ -1048,8 +1048,8 @@
     "officialItemQuantityReviews": 442,
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
-    "officialModQuantityReviews": 4132,
-    "reviewedRoutes": 13232,
+    "officialModQuantityReviews": 4129,
+    "reviewedRoutes": 13229,
     "itemStatuses": {
       "pending": 19186,
       "in progress": 4438,

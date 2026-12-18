@@ -2,6 +2,19 @@
   "schemaVersion": 1,
   "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "wfcdFingerprint": "9120393289c541be6655925566417118362b94d60714995108625311e6738385",
+  "duplicateAliases": [
+    {
+      "duplicateSourceId": "data:enemymod/cannon-battery",
+      "fingerprint": "1162c15dc66fbadff888773e712d7ae13a8edba319eaa538cfe036db91b6f8ef",
+      "canonicalSourceId": "data:enemymod/mutalist-cannon-battery",
+      "canonicalTableId": "7d629b9d587552a7e228fc449051c9db",
+      "evidence": [
+        "https://www.warframe.com/droptables",
+        "https://wiki.warframe.com/w/Module:DropTables/data"
+      ],
+      "rationale": "The five published slots and 3% trigger match the separately named Mutalist Cannon Battery table."
+    }
+  ],
   "tables": [
     {
       "sourceId": "data:enemymod/ancient-protector",
@@ -68,12 +81,6 @@
       "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
       "sourceTableId": "c1f63667723c1a88594bf98fe2874459",
       "rows": 7
-    },
-    {
-      "sourceId": "data:enemymod/cannon-battery",
-      "fingerprint": "1162c15dc66fbadff888773e712d7ae13a8edba319eaa538cfe036db91b6f8ef",
-      "sourceTableId": "08427b93b6e5ca7cab596a1ebbb5270b",
-      "rows": 5
     },
     {
       "sourceId": "data:enemymod/cannon-battery",

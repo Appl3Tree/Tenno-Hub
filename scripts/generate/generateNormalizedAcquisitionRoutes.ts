@@ -60,7 +60,7 @@ import { reconcileRequiemRelics } from "../lib/requiemRelicAcquisition";
 import { buildOfficialCurrencyRewards } from "../lib/officialCurrencyRewards";
 import { buildLandingCraftRewardIndex, reconcileLandingCraftBlueprints, reconcileLandingCraftContainerRoutes, resolveLandingCraftReward } from "../lib/landingCraftRewardIndex";
 import { currencyRewardBucket, currencyRewardBucketPath, CURRENCY_REWARD_BUCKET_COUNT, type CurrencyReward } from "../../src/domain/items/currencyRewardData";
-import { linkOfficialModTables } from "../lib/officialModTableCrosswalk";
+import { linkOfficialModTables, OFFICIAL_MOD_TABLE_DUPLICATE_ALIASES, removeCannonBatteryDuplicateProjections } from "../lib/officialModTableCrosswalk";
 import { reconcileEnemyResourceCrosswalk } from "../lib/enemyResourceCrosswalk";
 import { buildRareResourceExtractorRoutes } from "../lib/rareResourceExtractorRoutes";
 import { readFile } from "node:fs/promises";
@@ -724,7 +724,7 @@ async function main(): Promise<void> {
     const enemyResourceCrosswalk = reconcileEnemyResourceCrosswalk([...verifiedRoutes, ...officialAdditions], rawFiles["miscItems.json"], rawFiles["resourceByAvatar.json"]);
     const modTableLinks = new Map<string, { sourceId: string; fingerprint: string; sourceTableId: string | null; rows: number }>();
     for (const row of officialRows) {
-        if (!row.tableFingerprint) continue;
+        if (!row.tableFingerprint || row.suppressedDuplicate) continue;
         const key = JSON.stringify([row.sourceId, row.tableFingerprint]);
         const entry = modTableLinks.get(key) ?? { sourceId: row.sourceId, fingerprint: row.tableFingerprint, sourceTableId: row.sourceTableId ?? null, rows: 0 };
         entry.rows++;
@@ -733,6 +733,7 @@ async function main(): Promise<void> {
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/official-mod-table-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             wfcdFingerprint: sha256SourceText(JSON.stringify(rawFiles["enemyModTables.json"])),
+            duplicateAliases: OFFICIAL_MOD_TABLE_DUPLICATE_ALIASES,
             tables: [...modTableLinks.values()].sort((a, b) => a.sourceId.localeCompare(b.sourceId) || a.fingerprint.localeCompare(b.fingerprint)) }, null, 2) + "\n");
     console.log("Linked enemy resource views:", enemyResourceCrosswalk.merged, "conflicts:", enemyResourceCrosswalk.conflicts);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/enemy-resource-crosswalk.v1.auto.json"), JSON.stringify(enemyResourceCrosswalk.report, null, 2) + "\n");
@@ -848,6 +849,11 @@ async function main(): Promise<void> {
     const excludedConclave: UnsupportedConclaveResource[] = [];
     const supportedConclave = reconcileUnsupportedConclaveResources(afterBountySummaries, officialSnapshot.rows, entry => excludedConclave.push(entry));
     let basePublishableRoutes = annotateRefreshedModTables(reconcileConclaveVariantResourceSlots(supportedConclave, officialSnapshot.rows), triggerRefresh.sources, triggerRefresh.sourceSha256, triggerRefresh.rows);
+    const cannonBatteryProjections: Array<Parameters<NonNullable<Parameters<typeof removeCannonBatteryDuplicateProjections>[1]>>[0]> = [];
+    basePublishableRoutes = removeCannonBatteryDuplicateProjections(basePublishableRoutes, entry => cannonBatteryProjections.push(entry));
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/cannon-battery-projection-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            aliases: OFFICIAL_MOD_TABLE_DUPLICATE_ALIASES, removed: cannonBatteryProjections }, null, 2) + "\n");
     basePublishableRoutes.push(netracellLanthorn.route);
     basePublishableRoutes = reconcileVoidSurplus(basePublishableRoutes, officialRows, effectiveCatalog.recordsById);
     const profitTakerProjections: ProfitTakerProjection[] = [];

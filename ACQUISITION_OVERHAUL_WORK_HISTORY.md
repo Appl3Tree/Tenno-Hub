@@ -227,3 +227,11 @@ Reconciled the ten first and repeat reward slots with the official table and the
 ## Profit-Taker Phases 1, 2 and 4
 
 Reconciled 26 published reward slots with their exact phase identities and rank requirements. Removed 52 duplicate or unsupported projections, retaining the evidence for 46 exact links and six unsupported intact-relic listings. Direct radiant rewards require no owned relic or refinement cost.
+
+## Cannon Battery and Hallowed Flame currency
+
+Compared the complete official mod distributions with the named WFCD parents. The Cannon Battery heading repeats the Mutalist Cannon Battery table. Suppressed that duplicate while preserving snapshot row indexes and archived three misattributed item projections with their correctly named targets. The distinct Cannon Battery table remains intact.
+
+Combined repeated currency slots in the six complete Hallowed Flame cache rotations. The currency records retain the individual published slot chances. The last three withheld official currency rows are now represented.
+
+Validation passed for the focused tests, acquisition audits, production checks and scoped lint. Repeat generation reproduced the checkpoint route hash recorded in the validation document. Full acceptance remains open.

@@ -102,3 +102,15 @@ describe("Index wagers", () => {
         expect(() => buildIndexCurrencyRewards([{ ...rows[0]!, chance: 0.5 }, ...rows.slice(1)], indexSources)).toThrow();
     });
 });
+
+it("combines Hallowed Flame currency slots only within a complete rotation", () => {
+    const sourceId = "data:transient/hallowed-flame-mission-caches";
+    const slot = { section: "Dynamic Location Rewards", sourceId, label: "600 Endo", rotation: "C", chance: .1518 };
+    const rows = [slot, slot, { ...slot, chance: .0553 }, { ...slot, label: "Argon Crystal", chance: .6411 }];
+    const result = buildOfficialCurrencyRewards(rows, { [sourceId]: { label: "Hallowed Flame Mission Caches" } });
+    expect(result.rewards).toHaveLength(1);
+    expect(result.rewards[0]).toMatchObject({ publishedSlotChances: [.1518, .1518, .0553],
+        chance: { value: expect.closeTo(.3589) }, context: { rotation: "C" } });
+    expect([...result.coveredRowIndexes]).toEqual([0, 1, 2]);
+    expect(() => buildOfficialCurrencyRewards(rows.slice(0, 3), {})).toThrow("cache table changed");
+});

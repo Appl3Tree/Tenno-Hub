@@ -315,6 +315,15 @@ if (candidate) {
                 || !/^[a-f0-9]{64}$/.test(e.fingerprint)
                 || e.evidence.some(proof => !target.evidence.some(actual => researchFingerprint(actual) === researchFingerprint(proof)));
         })) throw new Error("Invalid Orokin blueprint projection crosswalk.");
+    const cannonProjection = JSON.parse(await readFile("scripts/data/acquisition-overhaul/cannon-battery-projection-crosswalk.v1.auto.json", "utf8")) as {
+        schemaVersion: number; officialSha256: string; removed: Array<{ removedId: string; targetId: string; itemId: string; fingerprint: string }> };
+    const cannonRoutes = new Map(routes.map(r => [r.id, r]));
+    if (cannonProjection.schemaVersion !== 1 || cannonProjection.officialSha256 !== official.sha256
+        || cannonProjection.removed.length !== 3 || new Set(cannonProjection.removed.map(r => r.removedId)).size !== 3
+        || cannonProjection.removed.some(r => cannonRoutes.has(r.removedId) || !/^[a-f0-9]{64}$/.test(r.fingerprint)
+            || cannonRoutes.get(r.targetId)?.rewardItemId !== r.itemId
+            || cannonRoutes.get(r.targetId)?.sourceId !== "data:enemymod/mutalist-cannon-battery"))
+        throw new Error("Invalid Cannon Battery projection crosswalk.");
     auditProfitTakerPhases124(routes, official.rows);
     const heistReviews = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/profit-taker-phases-124-reviews.v1.auto.json.gz")).toString("utf8"));

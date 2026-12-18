@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 1,
+  "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "aliases": [
+    {
+      "duplicateSourceId": "data:enemymod/cannon-battery",
+      "fingerprint": "1162c15dc66fbadff888773e712d7ae13a8edba319eaa538cfe036db91b6f8ef",
+      "canonicalSourceId": "data:enemymod/mutalist-cannon-battery",
+      "canonicalTableId": "7d629b9d587552a7e228fc449051c9db",
+      "evidence": [
+        "https://www.warframe.com/droptables",
+        "https://wiki.warframe.com/w/Module:DropTables/data"
+      ],
+      "rationale": "The five published slots and 3% trigger match the separately named Mutalist Cannon Battery table."
+    }
+  ],
+  "removed": [
+    {
+      "removedId": "local-route:b43e79c1cce160c34f3e1532",
+      "targetId": "local-route:175859b9046ae1d3ab151b98",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+      "fingerprint": "091612115a6178e4e55bc041b8603cdbfba7ad5e30695b4b143023138bc2e113",
+      "evidence": [
+        {
+          "source": "alecaframe",
+          "dataset": "custom/basic.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "items display metadata",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "drops[3].chance",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "drops[3].location",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "drops[3].rarity",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "drops[3].type",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "511e7ee31fd586246037841818f8badb",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "511e7ee31fd586246037841818f8badb",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "511e7ee31fd586246037841818f8badb",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "e1dc708d1dd2030f750d231e36480333",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "e1dc708d1dd2030f750d231e36480333",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "e1dc708d1dd2030f750d231e36480333",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-items/raw/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "name",
+          "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "confidence": "inferred"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "custom/basic.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "items display metadata",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "drops[4].chance",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "drops[4].location",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "drops[4].rarity",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "drops[4].type",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "511e7ee31fd586246037841818f8badb",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "511e7ee31fd586246037841818f8badb",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "511e7ee31fd586246037841818f8badb",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "7d629b9d587552a7e228fc449051c9db",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "7d629b9d587552a7e228fc449051c9db",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "7d629b9d587552a7e228fc449051c9db",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-items/raw/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
+          "field": "name",
+          "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "confidence": "inferred"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Mod Drops by Source",
+          "field": "drop chance",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ],
+      "reason": "Misnamed Mutalist Cannon Battery table projection."
+    },
+    {
+      "removedId": "local-route:056a40836cb1e6e907a6a1c5",
+      "targetId": "local-route:bbf3981c8f4f845b804c2fd1",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+      "fingerprint": "bf8124f496cbed2e66e61851fbbf08f1dd8631a8e6d434d5fa527dcf36442b12",
+      "evidence": [
+        {
+          "source": "alecaframe",
+          "dataset": "custom/basic.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "items display metadata",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "drops[0].chance",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "drops[0].location",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "drops[0].rarity",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "drops[0].type",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "0e604b05a5b4dc9d40bf34741f2e0d4d",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "0e604b05a5b4dc9d40bf34741f2e0d4d",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "0e604b05a5b4dc9d40bf34741f2e0d4d",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "e1dc708d1dd2030f750d231e36480333",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "e1dc708d1dd2030f750d231e36480333",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "e1dc708d1dd2030f750d231e36480333",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-items/raw/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "name",
+          "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "confidence": "inferred"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "custom/basic.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "items display metadata",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "drops[1].chance",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "drops[1].location",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "drops[1].rarity",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "drops[1].type",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "0e604b05a5b4dc9d40bf34741f2e0d4d",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "0e604b05a5b4dc9d40bf34741f2e0d4d",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "0e604b05a5b4dc9d40bf34741f2e0d4d",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "7d629b9d587552a7e228fc449051c9db",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "7d629b9d587552a7e228fc449051c9db",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "7d629b9d587552a7e228fc449051c9db",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-items/raw/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
+          "field": "name",
+          "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "confidence": "inferred"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Mod Drops by Source",
+          "field": "drop chance",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ],
+      "reason": "Misnamed Mutalist Cannon Battery table projection."
+    },
+    {
+      "removedId": "local-route:bfb14a21bec843c34e419629",
+      "targetId": "local-route:4eb5f6bd4882d335fe0efeda",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+      "fingerprint": "980fb24469ac09661128694f8fe0c4a05dd5e8e4af730eefc73324c0c8d58966",
+      "evidence": [
+        {
+          "source": "alecaframe",
+          "dataset": "custom/basic.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "items display metadata",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "drops[4].chance",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "drops[4].location",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "drops[4].rarity",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "drops[4].type",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "6996be7913c2175030d8fa5b019a0250",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "6996be7913c2175030d8fa5b019a0250",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "6996be7913c2175030d8fa5b019a0250",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "e1dc708d1dd2030f750d231e36480333",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "e1dc708d1dd2030f750d231e36480333",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "e1dc708d1dd2030f750d231e36480333",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-items/raw/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "name",
+          "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "confidence": "inferred"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "custom/basic.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "items display metadata",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "drops[5].chance",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "drops[5].location",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "drops[5].rarity",
+          "confidence": "verified"
+        },
+        {
+          "source": "alecaframe",
+          "dataset": "json/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "drops[5].type",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "6996be7913c2175030d8fa5b019a0250",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "6996be7913c2175030d8fa5b019a0250",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+          "recordKey": "6996be7913c2175030d8fa5b019a0250",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "7d629b9d587552a7e228fc449051c9db",
+          "field": "chance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "7d629b9d587552a7e228fc449051c9db",
+          "field": "enemyModDropChance",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-drop-data/raw/modLocations.json",
+          "recordKey": "7d629b9d587552a7e228fc449051c9db",
+          "field": "modName",
+          "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+          "confidence": "verified"
+        },
+        {
+          "source": "wfcd",
+          "dataset": "external/warframe-items/raw/Mods.json",
+          "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
+          "field": "name",
+          "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "confidence": "inferred"
+        },
+        {
+          "source": "official",
+          "dataset": "Digital Extremes published drop tables",
+          "recordKey": "Mod Drops by Source",
+          "field": "drop chance",
+          "sourceUrl": "https://www.warframe.com/droptables",
+          "confidence": "verified"
+        }
+      ],
+      "reason": "Misnamed Mutalist Cannon Battery table projection."
+    }
+  ]
+}

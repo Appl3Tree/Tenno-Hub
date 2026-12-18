@@ -11,6 +11,7 @@ export const CurrencyRewardSchema = z.object({
     unitsPerBundle: z.number().int().positive(),
     bundleCount: z.number().int().positive(),
     matchingSlot: z.number().int().positive().optional(),
+    publishedSlotChances: z.array(z.number().min(0).max(1)).min(2).optional(),
     indexWager: z.object({
         risk: z.enum(["Low", "Medium", "High"]),
         entryCredits: z.number().int().positive(),
