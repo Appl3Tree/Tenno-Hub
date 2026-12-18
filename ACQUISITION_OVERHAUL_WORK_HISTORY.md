@@ -360,3 +360,7 @@ The populated Seriglass goal exposed an unknown-acquisition label for a known pe
 ## Deimos surface gathering
 
 Added six routes for three resources, separating each named surface breakable from resource containers. The first audit expected pre-normalization IDs and was corrected to identify canonical routes by evidence. Availability classification now checks exact source and reward pairs. The shared planner integration test verifies locked and unlocked access.
+
+## Fortuna gathering
+
+Reconciled seven exact resources with their red or blue mining veins and separate container routes. Added scoped fingerprints and exact-ID availability checks. The shared planner tests verify progression gating for all seven.

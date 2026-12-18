@@ -30,6 +30,7 @@ import { auditNetracellLanthorn, buildNetracellLanthornReviews } from "./lib/net
 import { auditVendorIdentityOffers, buildVendorIdentityReviews } from "./lib/vendorIdentityReviews";
 import { auditGrandmotherFixedOffers, buildGrandmotherFixedReviews } from "./lib/grandmotherFixedOffers";
 import { auditDeimosSurfaceResources, buildDeimosSurfaceResourceReviews } from "./lib/deimosSurfaceResources";
+import { auditFortunaGathering, buildFortunaGatheringReviews } from "./lib/openWorldResourceRoutes";
 import { auditGrandmotherDecorationOffers, buildGrandmotherDecorationReviews } from "./lib/grandmotherDecorationReviews";
 import { auditSyndicatePackAya, buildSyndicatePackAyaReviews, buildSyndicatePackPoolResearch } from "./lib/reconcileSyndicatePackAya";
 import { auditFactionSpecters, buildFactionSpecterReviews } from "./lib/reconcileFactionSpecters";
@@ -370,6 +371,11 @@ if (candidate) {
                 || !/^[a-f0-9]{64}$/.test(e.fingerprint)
                 || e.evidence.some(proof => !target.evidence.some(actual => researchFingerprint(actual) === researchFingerprint(proof)));
         })) throw new Error("Invalid Orokin blueprint projection crosswalk.");
+    auditFortunaGathering(routes);
+    const fortunaLedger = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/fortuna-gathering-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(fortunaLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildFortunaGatheringReviews(routes) }))
+        throw new Error("Stale Fortuna gathering reviews.");
     auditDeimosSurfaceResources(routes);
     const surfaceLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/deimos-surface-reviews.v1.auto.json.gz")).toString("utf8"));
@@ -871,7 +877,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const scopedReviews = candidate ? [...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {

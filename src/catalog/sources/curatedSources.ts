@@ -378,6 +378,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:container/reinforced-carrypod", label: "Open Zariman reinforced carrypods", type: "drop", prereqIds: ["hub_zariman"] },
 
     { id: "data:openworld/cetus/mining", label: "Mine in Plains of Eidolon", type: "drop", prereqIds: ["hub_cetus"] },
+    { id: "data:container/fortuna/resource-containers", label: "Open resource containers (Orb Vallis)", type: "other", prereqIds: [PR.HUB_FORTUNA] },
     { id: "data:openworld/fortuna/mining", label: "Mine in Orb Vallis", type: "drop", prereqIds: ["hub_fortuna"] },
     { id: "data:openworld/deimos/mining", label: "Mine in Cambion Drift", type: "drop", prereqIds: ["hub_necralisk"] },
     { id: "data:openworld/deimos/orokin-vault", label: "Open Orokin Vaults in Deimos missions", type: "drop", prereqIds: ["junction_mars_deimos"] },

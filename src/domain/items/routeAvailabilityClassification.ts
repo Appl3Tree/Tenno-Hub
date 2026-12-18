@@ -86,6 +86,12 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
                 "InfMapricoFruitItem", "OrbStoneItem", "InfGorgaricusSeedItem",
             ].some(suffix => route.rewardItemId === "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/" + suffix)))
         return "permanent";
+    if (route.sourceKind === "other" && route.availability === "available"
+        && ["data:openworld/fortuna/mining", "data:container/fortuna/resource-containers"].includes(route.sourceId)
+        && /^items:\/Lotus\/Types\/Items\/Gems\/Solaris\/Solaris(?:CommonOre[AB]|UncommonOre|RareOreA|CommonGem[AB]|RareGemA)Item$/.test(route.rewardItemId)
+        && route.evidence.some(e => e.source === "wfcd" && e.dataset === "WFCD: Orb Vallis resource gathering"
+            && e.confidence === "verified" && e.recordPath === route.rewardItemId.slice("items:".length)))
+        return "permanent";
     if (route.context.isEvent === true) return "event-limited";
     if (route.sourceKind === "vendor" && route.availability === "available"
         && route.rewardItemId.startsWith("mods:/Lotus/Powersuits/")

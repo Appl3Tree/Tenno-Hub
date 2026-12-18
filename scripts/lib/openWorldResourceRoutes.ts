@@ -1,5 +1,15 @@
 import { createHash } from "node:crypto";
 import { AcquisitionRouteSchema, type AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
+import { researchFingerprint } from "./researchFingerprint";
+
+// Exact WFCD identities whose descriptions explicitly list Orb Vallis resource
+// containers as well as red or blue mining veins.
+export const FORTUNA_VEIN_CONTAINER_RESOURCES = [
+    ["Axidite", "SolarisCommonOreBItem", "Red"], ["Travoride", "SolarisCommonOreAItem", "Red"],
+    ["Venerol", "SolarisUncommonOreItem", "Red"], ["Hesperon", "SolarisRareOreAItem", "Red"],
+    ["Phasmin", "SolarisCommonGemAItem", "Blue"], ["Noctrul", "SolarisCommonGemBItem", "Blue"],
+    ["Amarast", "SolarisRareGemAItem", "Blue"],
+] as const;
 
 const regions = [
     { label: "Plains of Eidolon", source: "data:openworld/cetus/mining" },
@@ -25,6 +35,17 @@ export function buildOpenWorldMiningRoutes(resources: unknown, catalog: Readonly
         if (!miningType.test(location)) continue;
         const evidence = { source: "wfcd" as const, dataset: "warframe-items Resources.json", recordPath: entry.uniqueName,
             field: "description: mining location", sourceUrl: "https://github.com/WFCD/warframe-items", confidence: "verified" as const };
+        const fortuna = FORTUNA_VEIN_CONTAINER_RESOURCES.find(([name, suffix]) =>
+            entry.name === name && entry.uniqueName === "/Lotus/Types/Items/Gems/Solaris/" + suffix);
+        if (fortuna && (region.source !== "data:openworld/fortuna/mining"
+            || !location.includes(fortuna[2] + " Mining Veins") || !location.includes("Resource Containers")))
+            throw new Error("Review Fortuna resource location: " + entry.name);
+        const officialMining = { source: "official" as const, dataset: "Warframe Update 24: Fortuna",
+            sourceUrl: "https://www.warframe.com/en/patch-notes/pc/24-0-0", field: "Orb Vallis mining resource list",
+            confidence: "verified" as const };
+        const fortunaEvidence = fortuna ? { source: "wfcd" as const, dataset: "WFCD: Orb Vallis resource gathering",
+            recordPath: entry.uniqueName, field: "Mining vein color and resource containers",
+            sourceUrl: "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json", confidence: "verified" as const } : null;
         routes.push(AcquisitionRouteSchema.parse({
             id: `route:mining/${createHash("sha256").update(id).digest("hex").slice(0, 24)}`, rewardItemId: id,
             rewardAlias: { value: typeof entry.name === "string" ? entry.name : entry.uniqueName, scope: "exact-source",
@@ -32,10 +53,48 @@ export function buildOpenWorldMiningRoutes(resources: unknown, catalog: Readonly
             sourceId: region.source, sourceKind: "other", context: { locationLabel: region.label, stageLabel: location },
             quantityMin: null, quantityMax: null, chance: { kind: "unknown", reason: "Mining yield depends on the vein and mining results." },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
-            prerequisitesDisposition: "partially-known", prerequisites: [], availability: "unknown", evidence: [evidence],
+            prerequisitesDisposition: fortuna ? "known" : "partially-known", prerequisites: [],
+            availability: fortuna ? "available" : "unknown", evidence: fortunaEvidence ? [evidence, fortunaEvidence, officialMining] : [evidence],
         }));
+        if (fortuna && fortunaEvidence) {
+            routes.push(AcquisitionRouteSchema.parse({
+                id: "route:fortuna-container/" + createHash("sha256").update(id).digest("hex").slice(0, 24),
+                rewardItemId: id, rewardAlias: { value: fortuna[0], scope: "exact-source",
+                    sourceDataset: fortunaEvidence.dataset, rationale: "The exact resource description lists Orb Vallis containers.", evidence: fortunaEvidence },
+                sourceId: "data:container/fortuna/resource-containers", sourceKind: "other",
+                context: { locationLabel: "Orb Vallis", stageLabel: "Open resource containers" },
+                quantityMin: null, quantityMax: null, chance: { kind: "unknown", reason: "The container yield and selection rate are unverified.", reasonCode: "unresolved" },
+                inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
+                prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [fortunaEvidence],
+            }));
+        }
     }
     return routes.sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/** Review only the documented vein and container methods, leaving other routes open. */
+export function buildFortunaGatheringReviews(routes: readonly AcquisitionRoute[]) {
+    return routes.filter(r => r.evidence.some(e => e.dataset === "WFCD: Orb Vallis resource gathering"))
+        .sort((a, b) => a.id.localeCompare(b.id)).map(r => ({
+            key: r.rewardItemId + "|" + r.sourceId + "|fortuna-gathering", itemId: r.rewardItemId, sourceId: r.sourceId,
+            routeIds: [r.id], fingerprint: researchFingerprint([r]), scope: "fortuna-gathering", status: "in progress",
+            nextAction: "Check remaining methods and unverified mining or container yields for this exact resource.",
+        }));
+}
+
+export function auditFortunaGathering(routes: readonly AcquisitionRoute[]) {
+    const selected = routes.filter(r => r.evidence.some(e => e.dataset === "WFCD: Orb Vallis resource gathering"));
+    if (selected.length !== FORTUNA_VEIN_CONTAINER_RESOURCES.length * 2) throw new Error("Incomplete Fortuna gathering");
+    for (const [, suffix] of FORTUNA_VEIN_CONTAINER_RESOURCES) {
+        const id = "items:/Lotus/Types/Items/Gems/Solaris/" + suffix;
+        for (const source of ["data:openworld/fortuna/mining", "data:container/fortuna/resource-containers"]) {
+            const matches = selected.filter(r => r.rewardItemId === id && r.sourceId === source);
+            const route = matches[0];
+            if (matches.length !== 1 || !route || route.availability !== "available" || route.quantityMin !== null
+                || route.chance.kind !== "unknown" || !route.evidence.some(e => e.recordPath === id.slice(6)))
+                throw new Error("Invalid Fortuna gathering: " + id + "|" + source);
+        }
+    }
 }
 
 /** Fish processing yields from the Wiki's size table. Keep each fish identity as an input. */

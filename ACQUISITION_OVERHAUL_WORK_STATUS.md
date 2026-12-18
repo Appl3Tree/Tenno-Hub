@@ -2,9 +2,9 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was bd16114d. The original checkout contains unrelated changes and remains untouched.
+The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was f06a7591. The original checkout contains unrelated changes and remains untouched.
 
-The candidate contains 24,555 identities, 52,129 routes and 1,890 recipes. There are 10,643 scoped field reviews covering 13,510 routes. Thirty acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,514 identities are in progress, 19,089 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is e77bd0352f5e00f650b85c1ff2af4b0842ed1e5d7043fd20e9122f50817e386e and the compressed SHA256 is dbd423edb0d4cea75e45e214a69a0c4d6ce51017e4ec1b11e8df08c253a1d318.
+The candidate contains 24,555 identities, 52,136 routes and 1,890 recipes. There are 10,657 scoped field reviews covering 13,524 routes. Thirty acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,521 identities are in progress, 19,082 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is e2e190eccc346f8e5f4cb8a3da21c93d9153a028c09d1b99dddf383a8b08960f and the compressed SHA256 is bf0f4b795be8fa3f5d5abdb7ad01e8eadd92281cda075c83500e3db0ef27e2d8.
 
 | Milestone | State |
 | --- | --- |
@@ -62,3 +62,7 @@ A local production preview showed that Seriglass Shard was labeled unknown despi
 ## Deimos surface checkpoint
 
 Added separate Haptic Frond, Vitrific Outcrop and Gravid Blastema routes for Ganglion, Lucent Teroglobe and Pustulite, plus their resource-container alternatives. The official Update 29 notes support the access gate and Ganglion source. Orokin Archives documents the three breakables and containers. Yield and selection rates remain unverified. These six scoped reviews do not certify the three items. Continue their bounty and alternative-method reviews, then the remaining exact-ID queue.
+
+## Fortuna gathering checkpoint
+
+Seven exact Orb Vallis resource identities now have separate actionable mining and container routes after Fortuna access. WFCD descriptions identify the vein colors and containers, and the official Fortuna notes list the mining resources. Fourteen scoped reviews preserve unknown yields and selection rates. Full item certification remains open. Continue the next highest-impact pending identity, Pyrol, including its Thumper alternatives.

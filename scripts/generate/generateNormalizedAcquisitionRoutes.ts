@@ -120,6 +120,7 @@ import { buildAcquisitionInputIndex } from "../lib/buildAcquisitionInputIndex";
 import { buildPlanetaryResourceRoutes } from "../lib/planetaryResourceRoutes";
 import { buildZarimanAndDeimosResourceRoutes } from "../lib/zarimanAndDeimosResourceRoutes";
 import { buildDeimosSurfaceResourceRoutes, buildDeimosSurfaceResourceReviews } from "../lib/deimosSurfaceResources";
+import { buildFortunaGatheringReviews } from "../lib/openWorldResourceRoutes";
 import { buildEntratiTokenExchangeRoutes } from "../lib/entratiTokenExchangeRoutes";
 import { buildSpecialWarframeRoutes } from "../lib/specialWarframeRoutes";
 import { buildHighImpactResourceRoutes } from "../lib/highImpactResourceRoutes";
@@ -1046,6 +1047,8 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, reviews: buildNetracellLanthornReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/vendor-identity-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildVendorIdentityReviews(publishableRoutes) }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/fortuna-gathering-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildFortunaGatheringReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/deimos-surface-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildDeimosSurfaceResourceReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/grandmother-decoration-reviews.v1.auto.json.gz"),

@@ -403,3 +403,7 @@ The corrected Seriglass progression message was verified in the in-app browser. 
 ## Deimos surface validation
 
 Repeated normalized generation and the candidate audit passed. Focused Deimos and planner tests passed, including actual generated source access. Production build, source and snapshot validation, availability and obtainability audits, production and recommendation validation, and scoped lint passed. The build retains its large-chunk warning. The source reference is https://www.orokinarchives.com/deimos-resources/ and official access evidence is https://www.warframe.com/en/patch-notes/pc/29-0-0. Exact breakable yields and selection rates remain unresolved.
+
+## Fortuna gathering validation
+
+The candidate audit and repeated generation passed. Nine focused source-family tests passed, including shared planner access for seven exact resources. Production build, source, snapshot, availability, obtainability, production and recommendation validators and scoped lint passed. The existing large-chunk warning remains. Resource descriptions come from the pinned WFCD Resources.json and mining names are corroborated by https://www.warframe.com/en/patch-notes/pc/24-0-0. Individual yields and container selection rates remain unresolved.

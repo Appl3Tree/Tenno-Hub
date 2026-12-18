@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { auditFortunaGathering, buildFortunaGatheringReviews, FORTUNA_VEIN_CONTAINER_RESOURCES } from "../lib/openWorldResourceRoutes";
+import { buildCatalogSharedRequirementPlan } from "../../src/domain/logic/sharedRequirementCatalog";
+import { PR } from "../../src/domain/ids/prereqIds";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 import { buildOfficialRelicAcquisitionRoutes } from "../lib/officialRelicAcquisition";
 import { buildCetusFishProcessingRoutes, buildFortunaFishProcessingRoutes, buildOpenWorldMiningRoutes } from "../lib/openWorldResourceRoutes";
@@ -65,6 +69,27 @@ describe("production acquisition source families", () => {
             { uniqueName: "/Lotus/other", name: "Other", description: "Location: Orb Vallis from enemies" }];
         const routes = buildOpenWorldMiningRoutes(rows, { "items:/Lotus/ore": {}, "items:/Lotus/deimos": {}, "items:/Lotus/other": {} });
         expect(routes.map((route) => route.sourceId).sort()).toEqual(["data:openworld/deimos/mining", "data:openworld/fortuna/mining"]);
+    });
+    it("projects exact Orb Vallis vein and container alternatives from the pinned descriptions", () => {
+        const rows = JSON.parse(readFileSync("external/warframe-items/raw/Resources.json", "utf8"));
+        const ids = FORTUNA_VEIN_CONTAINER_RESOURCES.map(([, suffix]) => "items:/Lotus/Types/Items/Gems/Solaris/" + suffix);
+        const routes = buildOpenWorldMiningRoutes(rows, Object.fromEntries(ids.map(id => [id, {}])));
+        auditFortunaGathering(routes);
+        expect(buildFortunaGatheringReviews(routes)).toHaveLength(14);
+        for (const id of ids) {
+            const matching = routes.filter(r => r.rewardItemId === id);
+            expect(matching).toHaveLength(2);
+            expect(matching.every(r => classifyRouteAvailability(r) === "permanent")).toBe(true);
+            const plan = (progress: Record<string, boolean>) => buildCatalogSharedRequirementPlan({
+                goals: [{ id: "g", type: "item", catalogId: id, qty: 1, isActive: true }],
+                inventory: {}, completedPrereqs: progress, spoilerProtection: false,
+            }).goals[0]!.root;
+            expect(plan({}).action).toBe("blocked");
+            expect(plan({ [PR.HUB_FORTUNA]: true }).sources).toEqual(expect.arrayContaining([
+                expect.objectContaining({ sourceId: "data:openworld/fortuna/mining", state: "available" }),
+                expect.objectContaining({ sourceId: "data:container/fortuna/resource-containers", state: "available" }),
+            ]));
+        }
     });
     it("preserves fish yields and inputs in the planner index", () => {
         const prefix = "items:/Lotus/Types/Items/Fish/Eidolon/";

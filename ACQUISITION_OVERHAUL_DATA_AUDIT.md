@@ -344,3 +344,7 @@ Thirteen permanent exchanges now have full-route certifications with exact token
 ## Current candidate snapshot
 
 The earlier table records an earlier checkpoint. The current generated summary reports 24,555 identities, 52,129 routes and 1,890 recipes. There are 1,882 permanent, 497 conditional and 22,176 unproven structural paths. Thirty items and 919 non-item entities are verified. The remaining item queue contains 19,089 pending, 4,514 in progress and three blocked identities. Six Deimos gathering routes are scoped reviews with unverified yields and selection rates. See scripts/data/acquisition-overhaul/candidate-summary.v1.json for the generated census.
+
+## Fortuna gathering census
+
+The current candidate has 52,136 routes and 1,896 permanent, 497 conditional and 22,162 unproven structural paths. Fourteen scoped vein and container reviews were added. The queue contains 19,082 pending, 4,521 in progress, 949 verified and three blocked identities. Thirty verified acquisition items and 919 verified non-item entities remain distinct.
