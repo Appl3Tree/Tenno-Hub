@@ -759,8 +759,8 @@ export default function AlecaFrameImport() {
               <section role="dialog" aria-labelledby="alecaframe-confirm-title" className="rounded-lg border border-[color:var(--wf-accent)] bg-[color:var(--wf-surface-1)] p-4">
                 <h3 id="alecaframe-confirm-title" className="font-semibold text-[color:var(--wf-text-strong)]">Confirm AlecaFrame import</h3>
                 <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                  Apply {plannedChanges.toLocaleString()} reviewed inventory changes using “{mode}”. Mastery, goals, saved builds, and unrelated progress remain unchanged.
-                  {importProgression ? " Reviewed quest completions and syndicate ranks will also be applied." : ""}
+                  Apply {plannedChanges.toLocaleString()} reviewed inventory changes using “{mode}”. Goals and saved builds remain unchanged.
+                  {importProgression ? " Recognized mastery, missions, challenges, intrinsics, quest completions and syndicate progression may also update." : " Account progression remains unchanged."}
                   {emptyWeeklyImportWouldClearSavedProgress
                     ? " No new Weekly Personal Rewards records were found; your previously saved weekly progress will be kept."
                     : preview.weeklyGuildVaultBonusInfo !== undefined

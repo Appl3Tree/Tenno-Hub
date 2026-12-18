@@ -245,7 +245,7 @@ describe("progress pack inventory serialization", () => {
                 credits: 100,
                 platinum: 5,
                 counts: {
-                    "mods:/Lotus/Upgrades/Mods/NewMod": 2,
+                    "mods:/Lotus/Upgrades/Mods/NewMod": 4,
                 },
                 modRanks: {
                     "/Lotus/Upgrades/Mods/NewMod": 8,

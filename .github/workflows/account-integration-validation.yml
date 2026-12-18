@@ -1,0 +1,37 @@
+name: Account integration validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [codex/account-api-release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: account-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  account:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+          cache: npm
+      - run: npm ci
+      - name: Synthetic account and ownership regression tests
+        run: >-
+          npx vitest run --configLoader runner --pool=forks --maxWorkers=2 --no-file-parallelism
+          src/domain/account/__tests__ src/domain/syndicates/__tests__ src/store/__tests__
+          src/cloud/__tests__ src/utils/__tests__/alecaFrameReconcile.test.ts
+          src/utils/__tests__/alecaFrameProgression.test.ts
+      - name: Account disposition and vendor catalog audits
+        run: |
+          node scripts/validateAccountAcceptance.mjs
+          npm run audit:syndicate-integration
+      - run: npx tsc -b --pretty false

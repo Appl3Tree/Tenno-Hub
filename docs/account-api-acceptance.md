@@ -1,5 +1,15 @@
 # Account integration acceptance matrix
 
+## PR #475 correctness review
+
+| Area | Published behavior | Corrected behavior | Evidence |
+| --- | --- | --- | --- |
+| Account isolation | Merging synthetic B into A changed the identity to B while retaining A's augment. | Reject conflicting identities before mutation. Full replacement starts from defaults, including for Drive restoration. Legacy identity-less backups remain restorable. | `accountReviewReconciliation.test.ts`, cloud codec and scoped storage tests |
+| Standing | Changing rank 5 with 100,000 standing to rank 1 retained 100,000 and could fund a 50,000 purchase. | Rank 1 has unknown standing until a valid balance is supplied. The previous balance is historical and cannot fund a purchase. | Shared standing reconciliation, acquisition and browser checks |
+| Inventory | Profile counts remained at their first imported value, including after explicit zero. | Profile-owned counts follow 0 → 1 → 3 → 0. Reviewed and manual counts, including zero, take precedence. Unknown legacy quantities remain untouched. | Synthetic profile, ownership, rank distribution and pack round-trip tests |
+
+The account CI workflow runs synthetic account, syndicate, storage, cloud and AlecaFrame reconciliation tests, disposition and vendor audits, and TypeScript. It omits optimizer tests. Local validation passed 124 focused tests and 1,438 non-optimizer tests, TypeScript, the production build and both coverage audits. Repository lint added zero diagnostics against the published commit. The rank-only legacy fixture was adjusted to reflect its actual number of copies.
+
 ## Release preview follow-up
 
 The focused AlecaFrame file-chooser attempt succeeded using a synthetic encrypted fixture. Shared vendor quantities, ranked mods and Arcanes, blueprint inventory, reload persistence and the planner's locked vendor routes were observed. See [browser acceptance](account-browser-acceptance.md).

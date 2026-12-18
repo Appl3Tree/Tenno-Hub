@@ -1,5 +1,15 @@
 # Account API integration work status
 
+## PR #475 correctness review
+
+The published `f3c804af` reproduced three failures with synthetic tests. The follow-up rejects cross-account merges and internally conflicting identities, restores Drive backups through full replacement, and preserves legacy identity-less backups through explicit replacement. A pristine state may accept an identified merge. Existing populated identity-less state cannot be safely merged with an identified pack.
+
+Rank-only changes now invalidate spendable standing and retain the previous balance as history. Valid simultaneous balances, including zero, remain supported. Purchase evaluation and the grid use the same rank boundaries. Invalid or blank input cannot establish standing.
+
+Inventory quantities now retain per-item authority for profile, reviewed AlecaFrame and manual edits. Repeated profile imports update profile-owned rows including zero. Missing or invalid counts and legacy quantities are preserved. Rank distributions and provenance survive packs, migration and cloud serialization.
+
+The [acceptance matrix](docs/account-api-acceptance.md) and [browser record](docs/account-browser-acceptance.md) describe the review checks. The dedicated account CI workflow uses synthetic tests and excludes optimizer execution. Final local validation passed 124 focused tests across 19 files and 1,438 non-optimizer tests across 129 files. TypeScript and production build passed. The audits retained 368 dispositions and 2,423 eligible mappings, with 35 exceptions and 76 unknown rank gates. Repository lint remains at 809 errors and 14 warnings, with zero new diagnostics against the published commit. A synthetic legacy rank fixture was corrected to contain enough copies for its recorded ranks. GitHub checks are tracked on PR #475.
+
 ## Release candidate review
 
 **Account integration is ready for the documented supported scope. Build Planner performance remains on hold as a separate workstream.** The release candidate is based on main at `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Main already contains correlated histories from `6e2f9634`.

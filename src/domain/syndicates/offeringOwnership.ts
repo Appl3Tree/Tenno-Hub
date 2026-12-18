@@ -60,8 +60,8 @@ export function getOfferingOwnership(
         const unknownCopies = Math.max(unknown ?? 0, quantity === undefined ? 0 : quantity - knownCopies);
         const highestKnown = known.length ? Math.max(...known.map(([rank]) => Number(rank))) : undefined;
         rankProgress = { required: offering.collectionRank, highestKnown, unknownCopies };
-        rankStatus = highestKnown !== undefined && highestKnown >= offering.collectionRank ? "owned"
-            : quantity === 0 ? "missing" : quantity === undefined || unknownCopies > 0 ? "unknown" : "missing";
+        rankStatus = quantity === 0 ? "missing" : highestKnown !== undefined && highestKnown >= offering.collectionRank ? "owned"
+            : quantity === undefined || unknownCopies > 0 ? "unknown" : "missing";
     }
     return { catalogId, quantity, wallet, repeatable, previousAcquisition, manual: manualValue !== undefined,
         rankProgress, status: wallet ? "unknown" : rankStatus ?? (quantity === undefined

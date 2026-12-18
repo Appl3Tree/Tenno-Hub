@@ -2,6 +2,7 @@
 
 import type { SyndicateState } from "../domain/types";
 import { SY } from "../domain/ids/syndicateIds";
+import { reconcileSyndicatePatch } from "../domain/account/standingReconciliation";
 
 export function normalizeSyndicatePatch(input: any): Partial<SyndicateState> {
     const out: Partial<SyndicateState> = {};
@@ -34,6 +35,7 @@ export function upsertSyndicateIntoList(list: SyndicateState[], patch: Partial<S
     if (!id) return list;
 
     const idx = list.findIndex((s) => s.id === id);
+    patch = reconcileSyndicatePatch(idx >= 0 ? list[idx] : undefined, patch);
     if (idx >= 0) {
         const prev = list[idx];
         list[idx] = {

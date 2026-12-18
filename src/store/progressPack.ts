@@ -9,6 +9,9 @@ import { normalizeArcaneRankMap } from "../domain/logic/arcaneInventory";
 import { PR } from "../domain/ids/prereqIds";
 import { migratePrereqCompletionAliases } from "./prereqCompletionMigration";
 import { normalizeWorldStateProgress } from "./migrations";
+import { assertAccountMerge, getAccountIdentity } from "./accountIdentity";
+import { reconcileSyndicateRows } from "../domain/account/standingReconciliation";
+import { reconcilePackedRanks } from "./inventoryQuantities";
 
 export function makeDefaultState(): UserStateV2 {
     const iso = nowIso();
@@ -51,6 +54,7 @@ const InventorySchema = z.object({
     credits: z.number().int().min(0),
     platinum: z.number().int().min(0),
     counts: z.record(z.string(), z.number().nonnegative()),
+    quantitySources: z.record(z.string(), z.enum(["profile", "alecaframe", "manual"])).optional(),
     modRanks: z.record(z.string(), z.number().int().nonnegative()).optional(),
     modRankCounts: z.record(z.string(), z.record(z.string(), z.number().int().nonnegative())).optional(),
     modUnknownRankCounts: z.record(z.string(), z.number().int().nonnegative()).optional(),
@@ -212,6 +216,15 @@ function normalizeArcaneRanksMap(value: unknown): Record<string, Record<string, 
 }
 
 export function mergeProgressPackIntoState(current: UserStateV2, incoming: any): UserStateV2 {
+    // A fresh, untouched state has no account progress to contaminate. Legacy
+    // identity-less data can otherwise only be restored through full replacement.
+    const withoutMeta = (state: UserStateV2) => JSON.stringify({ ...state, meta: undefined });
+    const pristine = !getAccountIdentity(current) && withoutMeta(current) === withoutMeta(makeDefaultState());
+    assertAccountMerge(current, incoming, !pristine);
+    return applyProgressPack(current, incoming);
+}
+
+function applyProgressPack(current: UserStateV2, incoming: z.infer<typeof ProgressPackSchemaV2>): UserStateV2 {
     const next: UserStateV2 = {
         ...current,
         meta: {
@@ -264,6 +277,12 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
     }
 
     if (incoming.inventory) {
+        const quantitySources = { ...(next.inventory.quantitySources ?? {}) };
+        for (const key of Object.keys(incoming.inventory.counts ?? {})) {
+            const source = incoming.inventory.quantitySources?.[key];
+            if (source === "profile" || source === "alecaframe" || source === "manual") quantitySources[key] = source;
+            else delete quantitySources[key];
+        }
         next.inventory = {
             credits:
                 typeof incoming.inventory.credits === "number"
@@ -277,6 +296,7 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
                 ...next.inventory.counts,
                 ...(incoming.inventory.counts ?? {})
             },
+            quantitySources,
             modRanks: {
                 ...(next.inventory.modRanks ?? {}),
                 ...(incoming.inventory.modRanks ?? {})
@@ -308,6 +328,7 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
                 ? incoming.inventory.alecaFrameUnresolvedRecords
                 : next.inventory.alecaFrameUnresolvedRecords ?? [],
         };
+        reconcilePackedRanks(next.inventory, incoming.inventory);
     }
 
     if (incoming.alecaFrameProgress) {
@@ -322,8 +343,8 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
     if (incoming.vendorAcquisitionEvidence) next.vendorAcquisitionEvidence = incoming.vendorAcquisitionEvidence;
     if (incoming.vendorEvidenceMigrated !== undefined) next.vendorEvidenceMigrated = incoming.vendorEvidenceMigrated;
 
-    if (incoming.syndicates !== undefined) {
-        next.syndicates = incoming.syndicates;
+    if (Array.isArray(incoming.syndicates)) {
+        next.syndicates = reconcileSyndicateRows(incoming.syndicates, next.syndicates);
     }
 
     if (incoming.dailyTasks !== undefined) {
@@ -381,7 +402,8 @@ export function mergeProgressPackIntoState(current: UserStateV2, incoming: any):
 
 /** Restore a pack as the complete local state, defaulting fields omitted by older packs. */
 export function replaceProgressPackState(incoming: z.infer<typeof ProgressPackSchemaV2>): UserStateV2 {
-    const restored = mergeProgressPackIntoState(makeDefaultState(), incoming);
+    getAccountIdentity(incoming);
+    const restored = applyProgressPack(makeDefaultState(), incoming);
     // A full restore preserves sparse inventory fields and exact counts from the
     // backup. The merge operation intentionally fills optional maps for partial imports.
     if (incoming.inventory) {
@@ -391,6 +413,7 @@ export function replaceProgressPackState(incoming: z.infer<typeof ProgressPackSc
                 arcaneRanks: normalizeArcaneRanksMap(incoming.inventory.arcaneRanks)
             })
         };
+        reconcilePackedRanks(restored.inventory, incoming.inventory);
     }
     if (typeof incoming?.meta?.createdAtIso === "string") {
         restored.meta.createdAtIso = incoming.meta.createdAtIso;

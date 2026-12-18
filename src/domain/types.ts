@@ -61,6 +61,9 @@ export interface Inventory {
      */
     counts: Record<string, number>;
 
+    /** Missing entries are legacy quantities of unknown authority. Explicit zero retains its source. */
+    quantitySources?: Record<string, "profile" | "alecaframe" | "manual">;
+
     /**
      * Per-mod maximum owned rank keyed by raw Lotus path (without "mods:" prefix).
      * Sparse: only present when the user has entered or edited rank data.

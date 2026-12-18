@@ -13,6 +13,7 @@ import { getSyndicateVendorEntry } from "../../domain/catalog/syndicates/syndica
 import { getOfferingOwnership, readLegacyVendorEvidence } from "../../domain/syndicates/offeringOwnership";
 import { getRankTitle } from "../../domain/catalog/syndicates/rankTitles";
 import { normalizeProfileStanding } from "../../domain/account/profileObservations";
+import { parseStandingInput } from "../../domain/account/standingReconciliation";
 import { canShowTauSyndicate } from "../../domain/syndicates/visibility";
 import {
     TABS,
@@ -202,18 +203,21 @@ export default function SyndicatesGrid() {
     }, [detailsSyndicateId]);
 
     function commitStanding(canon: CanonicalSyndicate, range: { min: number; max: number } | null, raw: string) {
-        const parsed = parseIntSafeSigned(raw);
-        const clamped = range ? clamp(parsed, range.min, range.max) : Math.max(0, parsed);
+        const parsed = parseStandingInput(raw, range);
+        if (parsed === undefined) {
+            setStandingDraftById((prev) => { const next = { ...prev }; delete next[canon.id]; return next; });
+            return;
+        }
         const patch: Parameters<typeof upsertSyndicate>[0] = {
             id: canon.id,
             name: canon.name,
-            standing: clamped,
+            standing: parsed,
             standingKnown: true,
             standingSource: "manual"
         };
         // Nightcap rank is auto-derived from mushrooms analyzed
         if (canon.id === SY.NIGHTCAP) {
-            patch.rank = nightcapRankFromMushrooms(clamped);
+            patch.rank = nightcapRankFromMushrooms(parsed);
         }
         upsertSyndicate(patch);
 
@@ -543,8 +547,10 @@ export default function SyndicatesGrid() {
 
                     const range = standingRangeForSyndicate(canon, rank);
 
-                    const rawStanding = overlay && typeof overlay.standing === "number" ? overlay.standing : 0;
-                    const standing = range ? clamp(rawStanding, range.min, range.max) : Math.max(0, rawStanding);
+                    const rawStanding = overlay && typeof overlay.standing === "number" ? overlay.standing : undefined;
+                    const standing = rawStanding ?? 0;
+                    const standingIsKnown = overlay?.standingKnown !== false && rawStanding !== undefined && !!range &&
+                        rawStanding >= range.min && rawStanding <= range.max;
                     const observation = affiliations?.find(row => row.syndicateId === canon.id
                         && row.rank === overlay?.rank && row.rawStanding === overlay?.rawStanding);
                     const predictedCoordinate = observation && observation.rank !== undefined
@@ -565,7 +571,7 @@ export default function SyndicatesGrid() {
                     };
 
                     const standingDraft = standingDraftById[canon.id];
-                    const standingInputValue = typeof standingDraft === "string" ? standingDraft : overlay?.standingKnown === false ? "" : String(standing);
+                    const standingInputValue = typeof standingDraft === "string" ? standingDraft : standingIsKnown ? String(standing) : "";
 
                     const canShowRanksButton = hasRanksForSyndicate(canon);
 
@@ -583,7 +589,7 @@ export default function SyndicatesGrid() {
                     const currencyNames = collectCurrencyNames(vendorEntry);
 
                     // Estimate to max rank (all standard standing-based syndicates)
-                    const showEstimate = showCaps && rank < maxRank && overlay?.standingKnown !== false;
+                    const showEstimate = showCaps && rank < maxRank && standingIsKnown;
                     const standingToMax = showEstimate ? estimateStandingToMaxRank(rank, standing, maxRank) : 0;
                     const daysToMax = showEstimate && dailyCapComputed > 0
                         ? Math.ceil(standingToMax / dailyCapComputed)

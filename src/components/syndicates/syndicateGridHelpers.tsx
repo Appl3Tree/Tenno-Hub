@@ -6,6 +6,7 @@ import { SY } from "../../domain/ids/syndicateIds";
 import type { SyndicateVendorEntry } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
 import { CANONICAL_SYNDICATES, type CanonicalSyndicate, type Relationship } from "./syndicateData";
 import { getStandingCapPerDay } from "../../domain/logic/syndicateEngine";
+import { spendableStandingRange } from "../../domain/account/standingReconciliation";
 
 export function pillClass(active: boolean): string {
     return [
@@ -52,11 +53,7 @@ export function standingRangeForSyndicate(
     canon: CanonicalSyndicate,
     rank: number
 ): { min: number; max: number } | null {
-    if (canon.id === SY.CEPHALON_SIMARIS) return { min: 0, max: 125_000 };
-    if (canon.id === SY.NIGHTCAP) return { min: 0, max: 16 };
-    return canon.model === "standing" || canon.model === "event-standing"
-        ? rankStandingRange(rank)
-        : null;
+    return spendableStandingRange(canon.id, rank) ?? null;
 }
 
 export function computeDailyStandingCap(mr: number | null): { cap: number; isEstimated: boolean } {

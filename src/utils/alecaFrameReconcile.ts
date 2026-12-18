@@ -181,6 +181,7 @@ export function reconcileAlecaFrameInventory(
   const next: Inventory = {
     ...current,
     counts: { ...current.counts },
+    quantitySources: { ...(current.quantitySources ?? {}) },
     modRanks: { ...(current.modRanks ?? {}) },
     modRankCounts: { ...(current.modRankCounts ?? {}) },
     modUnknownRankCounts: { ...(current.modUnknownRankCounts ?? {}) },
@@ -203,8 +204,10 @@ export function reconcileAlecaFrameInventory(
       (record.kind === "arcane" && (current.arcaneUnknownRankCounts?.[record.path] ?? 0) !== (record.unknownRankCount ?? 0))
     );
     if (hasConflict && (mode === "keep-local" || keepLocalCatalogIds.has(record.catalogId))) continue;
+    if (hasLocalQuantity && (mode === "keep-local" || keepLocalCatalogIds.has(record.catalogId))) continue;
 
     next.counts[record.catalogId] = record.quantity;
+    next.quantitySources![record.catalogId] = "alecaframe";
     if (record.kind === "mod") {
       next.modRankCounts![record.path] = { ...(record.rankCounts ?? {}) };
       if ((record.unknownRankCount ?? 0) > 0) next.modUnknownRankCounts![record.path] = record.unknownRankCount!;

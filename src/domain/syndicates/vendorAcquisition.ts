@@ -4,6 +4,7 @@ import { resolveOfferingIdentity } from "./offeringOwnership";
 import { getOfferingRankGate, type OfferingRankGate } from "./offeringRankGate";
 import { exactOfferingIdentity } from "./offeringIdentityCandidates";
 import type { Inventory, SyndicateState } from "../types";
+import { validSpendableStanding } from "../account/standingReconciliation";
 import { PR, type PrereqId } from "../ids/prereqIds";
 
 // The catalog explicitly lists these completion requirements on individual offerings.
@@ -131,7 +132,11 @@ export function evaluateSyndicateAcquisitionRoute(
     for (const cost of route.costs) {
         let balance: number | undefined;
         let amount: number | undefined;
-        if (cost.kind === "standing") { balance = state?.standingKnown === false ? undefined : state?.standing; amount = cost.amount; }
+        if (cost.kind === "standing") {
+            balance = state && state.standingKnown !== false && validSpendableStanding(state.id, state.rank, state.standing)
+                ? state.standing : undefined;
+            amount = cost.amount;
+        }
         else if (cost.kind === "credits") { balance = inventory.credits; amount = cost.amount; }
         else if (cost.kind === "item" || cost.kind === "currency") {
             const id = exactOfferingIdentity(cost.name);

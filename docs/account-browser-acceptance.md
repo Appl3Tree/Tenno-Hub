@@ -39,3 +39,6 @@ The real supplied profile was imported through the rendered preview in an isolat
 | Layout | Desktop Handbook and a mobile Steel Meridian vendor modal were visually inspected. |
 
 The rendered session also inspected local profile settings. Synthetic storage-scope tests cover guest and account switching, persistence and isolation. Authenticated cloud switching was not exercised. The rendered session did not exhaust every profile-switching, manual-override, blueprint, standing and Tau boundary combination. Automated integration and boundary tests cover additional cases. The supplied response has no Tau affiliation balances, so Tau live balances cannot be verified by replay. This is a source limitation and requires no user action.
+## PR #475 correctness follow-up
+
+On the local release candidate, the in-app browser imported a synthetic profile, displayed its 100,000 rank-5 standing, and cleared the balance when rank changed to 1. A `-` input remained unknown and an explicit `0` was accepted. A second synthetic profile import supplied an explicit zero. A Progress Pack for another synthetic account was rejected with the account-conflict message. Full identity, quantity and restoration edge cases are covered by automated tests. Live Google Drive and authenticated cloud services were not used.
