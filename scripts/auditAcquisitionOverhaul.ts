@@ -1,3 +1,4 @@
+import { buildSeasonalVendorCosmetics, buildSeasonalVendorCosmeticReviews, type SeasonalVendorCosmetics } from "./lib/seasonalVendorCosmetics";
 import { buildPrimeSyandanaRoutes, buildPrimeSyandanaReviews, type PrimeSyandanaResearch } from "./lib/primeSyandanaResearch";
 import { buildExpandedSyandanaRoutes, buildExpandedSyandanaReviews, type ExpandedSyandanaResearch } from "./lib/expandedSyandanaMarket";
 import { buildSeasonalSyandanaRoutes, buildSeasonalSyandanaReviews, type SeasonalSyandanaResearch } from "./lib/seasonalSyandanaResearch";
@@ -1063,6 +1064,18 @@ if (candidate) {
         syandanaExports, suparnaResearch, { count: 1, prefix: "route:syandana-suparna/" }).sort((a,b) => a.id.localeCompare(b.id));
     const suparnaActual = routes.filter(r => r.id.startsWith("route:syandana-suparna/")).sort((a,b) => a.id.localeCompare(b.id));
     if (researchFingerprint(suparnaExpected) !== researchFingerprint(suparnaActual)) throw new Error("Stale Suparna routes.");
+    const seasonalVendors = JSON.parse(await readFile("scripts/data/acquisition-overhaul/seasonal-vendor-cosmetics.v1.json", "utf8")) as SeasonalVendorCosmetics;
+    const vendorIds = new Set(seasonalVendors.entries.map(e => e.itemId));
+    const vendorCatalog = Object.fromEntries(seasonalVendors.entries.map(e => [e.itemId, { displayName: e.name }]));
+    const vendorExpected = buildSeasonalVendorCosmetics(routes.filter(r => !vendorIds.has(r.rewardItemId)), vendorCatalog,
+        seasonalVendors).sort((a,b) => a.id.localeCompare(b.id));
+    const vendorActual = routes.filter(r => r.id.startsWith("route:seasonal-vendor-cosmetic/")).sort((a,b) => a.id.localeCompare(b.id));
+    if (researchFingerprint(vendorExpected) !== researchFingerprint(vendorActual)) throw new Error("Stale seasonal vendor cosmetics.");
+    for (const expected of buildSeasonalVendorCosmeticReviews(routes)) {
+        const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
+        if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)
+            throw new Error("Stale seasonal vendor review: " + expected.key);
+    }
     const primeSyandanaResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/prime-syandana-wiki-research.v1.json", "utf8")) as PrimeSyandanaResearch;
     const primeIds = new Set(primeSyandanaResearch.entries.map(e => e.itemId));
     const primeCatalog = Object.fromEntries(primeSyandanaResearch.entries.map(e => [e.itemId, { displayName: e.name }]));
@@ -1270,7 +1283,7 @@ for (const review of reviews.reviews) {
     }
     if (!review.fingerprint) continue;
     const facts = review.scope === "recipe" ? recipesById.get(review.sourceId)
-        : ["railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana", "expanded-syandana-market", "prime-syandana"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
+        : ["railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana", "expanded-syandana-market", "prime-syandana", "seasonal-vendor-cosmetic"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
             .sort((a,b) => (a as { id: string }).id.localeCompare((b as { id: string }).id)) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);

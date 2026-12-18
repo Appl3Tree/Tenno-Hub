@@ -10,19 +10,19 @@
     "fullyVerifiedIncludingNonItems": 993,
     "remainingUnverified": 23562,
     "statuses": {
-      "pending": 18786,
-      "in progress": 4773,
+      "pending": 18784,
+      "in progress": 4775,
       "verified": 993,
       "blocked": 3
     },
-    "noDirectRouteOrRecipe": 13895,
-    "unprovenStructuralPath": 21747,
+    "noDirectRouteOrRecipe": 13893,
+    "unprovenStructuralPath": 21745,
     "unknownAcquisitionDisposition": 23562,
-    "noRecordedMethodExcludingNonItems": 12974,
+    "noRecordedMethodExcludingNonItems": 12972,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52715,
+    "routes": 52719,
     "recipes": 1889,
     "unknownChanceRoutes": 3398,
     "explicitlyUnpublishedChanceRoutes": 24,
@@ -34,7 +34,7 @@
     "unrecordedQuantityRoutes": 12904
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 14188,
+    "addedRouteIds": 14192,
     "removedRouteIds": 8061,
     "changedExistingRouteIds": 30417,
     "peritaSupersededProjections": 40,
@@ -48,6 +48,7 @@
     "expandedSyandanaBundleOffers": 30,
     "seasonalSyandanaOffers": 5,
     "factionSyandanaDuplicateProjectionsRemoved": 6,
+    "seasonalVendorCosmeticOffers": 4,
     "dayOfDeadMarketOffers": 7,
     "suparnaMarketOffers": 2,
     "expandedTennoGenPlatformOffers": 128,
@@ -102,14 +103,14 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4773,
+      "in progress": 4775,
       "verified": 993,
       "blocked": 3,
-      "pending": 18786
+      "pending": 18784
     },
     "itemCompletionPercent": 4.044,
-    "scopedFieldReviews": 12388,
-    "reviewedRoutes": 15164,
+    "scopedFieldReviews": 12392,
+    "reviewedRoutes": 15168,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -127,7 +128,7 @@
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
-      "noRecordedMethod": 12974,
+      "noRecordedMethod": 12972,
       "exactKeyDuplicateGroups": 0,
       "crossSourceSemanticClearance": "open",
       "sourceCatalogEntries": 17005,
@@ -147,8 +148,8 @@
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 12388,
-      "reviewedRoutes": 15164,
+      "scopedFieldReviews": 12392,
+      "reviewedRoutes": 15168,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
@@ -169,7 +170,7 @@
       "identities": 6879,
       "verified": 9,
       "unverified": 6870,
-      "noRecordedMethod": 6043
+      "noRecordedMethod": 6041
     },
     "Warframes": {
       "identities": 125,

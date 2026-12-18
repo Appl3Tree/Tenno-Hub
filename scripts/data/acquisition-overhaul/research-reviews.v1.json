@@ -122845,6 +122845,147 @@
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/DOTD2025MonarchSyandana|data:nightwave/rank-reward",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DOTD2025MonarchSyandana",
+      "sourceId": "data:nightwave/rank-reward",
+      "routeIds": [
+        "route:seasonal-vendor-cosmetic/814262d2f7c5b8db4e88e46b"
+      ],
+      "fingerprint": "08094765655ca4fce4707e543c99e2cf8b92611bb40dd66fd3e0806178c78612",
+      "scope": "seasonal-vendor-cosmetic",
+      "status": "in progress",
+      "nextAction": "Verify other acquisition alternatives and live availability.",
+      "disposition": "Documented seasonal vendor cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase or rank reward",
+        "costs": "[[]]",
+        "prerequisites": "[[{\"kind\":\"other\",\"id\":\"nightwave/dreams-of-the-dead/rank-30\"}]]",
+        "availability": "[{\"stageLabel\":\"Rank 30\",\"isEvent\":true,\"variant\":\"Nora’s Mix: Dreams of the Dead\"}]",
+        "scope": "Historical rank rewards and rotating vendor offers remain distinct."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775118",
+          "scope": "Exact cosmetic acquisition",
+          "version": "revision:2775118"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2815172",
+          "scope": "Rank 30 historical reward",
+          "version": "revision:2815172"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/DOTD2025MonarchSyandana|data:nightwave/cred-offerings",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DOTD2025MonarchSyandana",
+      "sourceId": "data:nightwave/cred-offerings",
+      "routeIds": [
+        "route:seasonal-vendor-cosmetic/adf2abcd839af4ace9688e54"
+      ],
+      "fingerprint": "c17e33d0387880bc71a47aa153aff32392244f8fa0d8b087271a06857d5eb159",
+      "scope": "seasonal-vendor-cosmetic",
+      "status": "in progress",
+      "nextAction": "Verify other acquisition alternatives and live availability.",
+      "disposition": "Documented seasonal vendor cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase or rank reward",
+        "costs": "[[{\"currencyId\":\"currency:nightwave-cred\",\"amount\":75}]]",
+        "prerequisites": "[[{\"kind\":\"other\",\"id\":\"activity_nightwave\"}]]",
+        "availability": "[{\"rotation\":\"Nightwave Cred Offerings\",\"availabilityWindow\":\"Weekly store rotation\"}]",
+        "scope": "Historical rank rewards and rotating vendor offers remain distinct."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775118",
+          "scope": "Exact cosmetic acquisition",
+          "version": "revision:2775118"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827162",
+          "scope": "Weekly Cred offering and price",
+          "version": "revision:2827162"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-2",
+          "scope": "Nightwave Offerings and Naberus additions",
+          "version": "Official announcement"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/DOTD2025MonarchSyandana|data:vendor/deimos/daughter",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DOTD2025MonarchSyandana",
+      "sourceId": "data:vendor/deimos/daughter",
+      "routeIds": [
+        "route:seasonal-vendor-cosmetic/55cfe65100c9881624605f22"
+      ],
+      "fingerprint": "2ced02c22ae30ea8b83b0f2e96e295f8b71816ae180f1d7041158509f1189bf6",
+      "scope": "seasonal-vendor-cosmetic",
+      "status": "in progress",
+      "nextAction": "Verify other acquisition alternatives and live availability.",
+      "disposition": "Documented seasonal vendor cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase or rank reward",
+        "costs": "[[{\"currencyId\":\"items:/Lotus/Types/Items/Deimos/EntratiFragmentUncommonB\",\"amount\":125}]]",
+        "prerequisites": "[[{\"kind\":\"other\",\"id\":\"hub_necralisk\"}]]",
+        "availability": "[{\"isEvent\":true,\"locationLabel\":\"Daughter, Necralisk\",\"availabilityWindow\":\"Nights of Naberus\"}]",
+        "scope": "Historical rank rewards and rotating vendor offers remain distinct."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2775118",
+          "scope": "Exact cosmetic acquisition",
+          "version": "revision:2775118"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2827444",
+          "scope": "Daughter offering and Mother Token price",
+          "version": "revision:2827444"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-2",
+          "scope": "Nightwave Offerings and Naberus additions",
+          "version": "Official announcement"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeBaroCape|data:baro/void-trader",
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeBaroCape",
+      "sourceId": "data:baro/void-trader",
+      "routeIds": [
+        "route:seasonal-vendor-cosmetic/cf2fda5356db21ab5aeb2d26"
+      ],
+      "fingerprint": "b54f14d82fbe5cee94a1158d971c7e35c4744cfbb4cdfea46d1f6e4f0080b1fe",
+      "scope": "seasonal-vendor-cosmetic",
+      "status": "in progress",
+      "nextAction": "Verify other acquisition alternatives and live availability.",
+      "disposition": "Documented seasonal vendor cosmetic offers",
+      "fields": {
+        "quantity": "1",
+        "chance": "Guaranteed on purchase or rank reward",
+        "costs": "[[{\"currencyId\":\"currency:credits\",\"amount\":200000},{\"currencyId\":\"items:/Lotus/Types/Items/MiscItems/PrimeBucks\",\"amount\":425}]]",
+        "prerequisites": "[[{\"kind\":\"other\",\"id\":\"hub_relay\"}]]",
+        "availability": "[{\"availabilityWindow\":\"When stocked by Baro Ki’Teer\"}]",
+        "scope": "Historical rank rewards and rotating vendor offers remain distinct."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?oldid=2768842",
+          "scope": "Exact cosmetic acquisition",
+          "version": "revision:2768842"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }

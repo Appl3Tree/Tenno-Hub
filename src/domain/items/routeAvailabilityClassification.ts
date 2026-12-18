@@ -142,6 +142,9 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         if (route.sourceId.includes("/tusk-") && route.evidence.some(e => e.dataset === "Warframe Update 24.6: Plains of Eidolon Remaster"))
             return "permanent";
     }
+    if (route.id.startsWith("route:seasonal-vendor-cosmetic/") && route.sourceId === "data:baro/void-trader"
+        && route.availability === "available" && route.evidence.some(e => e.dataset === "Warframe Wiki: Seasonal vendor cosmetics"
+            && e.confidence === "verified")) return "rotational";
     if (route.context.isEvent === true) return "event-limited";
     if (route.sourceKind === "vendor" && route.availability === "available"
         && route.rewardItemId.startsWith("mods:/Lotus/Powersuits/")

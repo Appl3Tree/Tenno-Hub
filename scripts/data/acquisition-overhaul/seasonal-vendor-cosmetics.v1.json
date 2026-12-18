@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18",
+  "officialUpdate": "https://www.warframe.com/en/patch-notes/pc/44-0-2",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/DOTD2025MonarchSyandana",
+      "name": "Monarcierro Day Of The Dead Syandana",
+      "wikiRevision": 2775118,
+      "nightwaveRankRevision": 2815172,
+      "nightwaveOfferRevision": 2827162,
+      "nightwaveCred": 75,
+      "naberusRevision": 2827444,
+      "motherTokens": 125
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeBaroCape",
+      "name": "Ki'Teer Solstice Syandana",
+      "wikiRevision": 2768842,
+      "credits": 200000,
+      "ducats": 425
+    }
+  ]
+}
