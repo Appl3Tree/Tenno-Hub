@@ -4,6 +4,12 @@
 
 Acceptance remains open. The full catalog and source research, independent review, browser performance comparison and review-ready PR remain outstanding. No merge or deployment has been performed.
 
+## Regional plant gathering
+
+Nine routes cover Ruk's Claw, Vestan Moss, Frostleaf, Dusklight Sarracenia and Lunar Pitcher. Each records the regional access gate and current collection interaction. The Wiki's additional Vestan Moss guidance for Draco is retained as an unconfirmed lead. Plant dependency tests check the documented Apothic and Ephemera quantities.
+
+Seven focused tests passed across three files. Candidate audit with plant fingerprint enforcement, search generation and audit, availability and obtainability audits, scoped lint, production build and generated progress checks passed. The build retains its existing large-chunk warning. The optimizer queue was preserved without new runs.
+
 ## Earth plants and Silver Grove legacy records
 
 Six Earth plant routes retain the current hold-to-collect interaction, Botanist alternative and day/night cycle. Pinned Wiki and official patch evidence support the scoped reviews. The obsolete Silver Grove quest-key recipe and blueprint are classified as internal records. Three current Sunlight Dragonlily antitoxin dependencies are preserved.

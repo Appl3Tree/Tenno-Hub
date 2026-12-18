@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5996,
     "legacyItemsWithHints": 4455,
-    "direct": 3099,
+    "direct": 3104,
     "craftableOnly": 986,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1128
+    "unresolved": 1123
   },
   "byCategory": {
     "Arch-Gun": {
@@ -68,9 +68,9 @@
     },
     "component": {
       "total": 1376,
-      "direct": 810,
+      "direct": 815,
       "craftableOnly": 458,
-      "unresolved": 101,
+      "unresolved": 96,
       "internal": 0,
       "inherent": 0,
       "unavailable": 7
@@ -554,18 +554,18 @@
     },
     "resource": {
       "total": 323,
-      "direct": 213,
+      "direct": 218,
       "craftableOnly": 45,
-      "unresolved": 59,
+      "unresolved": 54,
       "internal": 0,
       "inherent": 0,
       "unavailable": 6
     },
     "Resources": {
       "total": 257,
-      "direct": 172,
+      "direct": 177,
       "craftableOnly": 32,
-      "unresolved": 53,
+      "unresolved": 48,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -707,14 +707,14 @@
     "market": 604,
     "mission": 617,
     "nightwave": 62,
-    "other": 219,
+    "other": 224,
     "quest": 63,
     "relic": 607,
     "vendor": 729
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 531,
+    "legacy-source-without-exact-route": 526,
     "no-source-evidence": 553,
     "unclassified-blueprint": 43
   },
@@ -13863,22 +13863,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Items/Plants/MiscItems/GftPlantRuksClawMaturePlantItem",
-      "name": "Ruk's Claw",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:activity/plants/scanning"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Plants/MiscItems/IresPlantItem",
       "name": "Skateweed Extract",
       "categories": [
@@ -13888,22 +13872,6 @@
       "rootCause": "legacy-source-without-exact-route",
       "craftable": false,
       "usedInRecipe": false,
-      "legacyHints": [
-        "data:activity/plants/scanning"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Plants/MiscItems/MossGroundCoverAPlantItem",
-      "name": "Vestan Moss",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
       "legacyHints": [
         "data:activity/plants/scanning"
       ]
@@ -13948,54 +13916,6 @@
       "rootCause": "legacy-source-without-exact-route",
       "craftable": false,
       "usedInRecipe": false,
-      "legacyHints": [
-        "data:activity/plants/scanning"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Plants/MiscItems/WildGingerBPlantItem",
-      "name": "Frostleaf",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:activity/plants/scanning"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Plants/MiscItems/ZenCobraLotusPlantItem",
-      "name": "Dusklight Sarracenia",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:activity/plants/scanning"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Plants/MiscItems/ZenPitcherPlantItem",
-      "name": "Lunar Pitcher",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
       "legacyHints": [
         "data:activity/plants/scanning"
       ]

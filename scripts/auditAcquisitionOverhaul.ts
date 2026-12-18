@@ -1,4 +1,5 @@
-import { buildEarthPlantGathering } from "./lib/earthPlantGathering";
+import { buildRegionalPlantGathering, buildRegionalPlantReviews } from "./lib/regionalPlantGathering";
+import { buildEarthPlantGathering, buildEarthPlantReviews } from "./lib/earthPlantGathering";
 import salvageRegionalLocations from "../src/domain/items/salvageRegionalLocations.v1.json";
 import { buildSalvageContainerRoutes } from "./lib/salvageContainers";
 import { auditSalvageExtractors, buildSalvageExtractorReviews } from "./lib/salvageExtractors";
@@ -187,6 +188,14 @@ if (candidate) {
     auditRegionalResourceFacts(routes);
     const earthPlants = buildEarthPlantGathering(JSON.parse(await readFile("external/warframe-items/raw/Resources.json", "utf8")),
         FULL_CATALOG.recordsById, SOURCE_INDEX_BASE);
+    const regionalPlants = buildRegionalPlantGathering(JSON.parse(await readFile("external/warframe-items/raw/Resources.json", "utf8")),
+        FULL_CATALOG.recordsById, SOURCE_INDEX_BASE);
+    const actualRegionalPlants = routes.filter(r => r.sourceId.startsWith("data:plant/") && r.sourceId !== "data:plant/earth/grineer-forest");
+    const regionalPlantFacts = (r: typeof routes[number]) => researchFingerprint({ ...r, id: undefined,
+        evidence: [...r.evidence].sort((a,b) => researchFingerprint(a).localeCompare(researchFingerprint(b))) });
+    if (actualRegionalPlants.length !== regionalPlants.length || regionalPlants.some(r =>
+        !actualRegionalPlants.some(a => regionalPlantFacts(a) === regionalPlantFacts(r))))
+        throw new Error("Regional plant gathering facts changed.");
     const actualEarthPlants = routes.filter(r => r.sourceId === "data:plant/earth/grineer-forest");
     const plantFacts = (r: typeof routes[number]) => researchFingerprint({ ...r, id: undefined,
         evidence: [...r.evidence].sort((a,b) => researchFingerprint(a).localeCompare(researchFingerprint(b))) });
@@ -950,6 +959,14 @@ function transitiveRecipeImpact(id: string): number {
     return seen.size - 1;
 }
 const reviews = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) : { reviews: [] };
+if (candidate) {
+    for (const expected of [...buildEarthPlantReviews(routes), ...buildRegionalPlantReviews(routes)]) {
+        const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
+        if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope
+            || JSON.stringify(saved.routeIds) !== JSON.stringify(expected.routeIds))
+            throw new Error("Stale plant gathering review: " + expected.key);
+    }
+}
 const modQuantityReviews = candidate ? buildOfficialModQuantityReviewLedger(routes, official.sha256).reviews : [];
 const itemQuantityReviews = candidate ? [...buildOfficialItemQuantityReviews(routes), ...buildOfficialArcaneQuantityReviews(routes)] : [];
 const itemQuantityByItem = new Map<string, typeof itemQuantityReviews>();

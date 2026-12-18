@@ -10,6 +10,11 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.sourceKind === "other"
+        && /^data:plant\/(grineer-settlement|grineer-asteroid|corpus-outpost|grineer-shipyard|orokin-moon)\//.test(route.sourceId)
+        && route.availability === "available" && route.evidence.some(e => e.source === "official"
+            && e.dataset === "Warframe Update 39: Isleweaver" && e.confidence === "verified"))
+        return "permanent";
     if (route.sourceKind === "other" && route.sourceId === "data:plant/earth/grineer-forest"
         && route.availability === "available" && route.evidence.some(e => e.source === "official"
             && e.dataset === "Warframe Update 38.5: Techrot Encore" && e.confidence === "verified"))

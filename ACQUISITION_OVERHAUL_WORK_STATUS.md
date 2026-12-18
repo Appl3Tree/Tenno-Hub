@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 990 are fully verified, including 69 acquisition dispositions and 921 non-item dispositions. 23,565 remain unverified with unknown acquisition dispositions. 13,166 lack a recorded direct method or recipe. Ledger completion is 4.032%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 990 are fully verified, including 69 acquisition dispositions and 921 non-item dispositions. 23,565 remain unverified with unknown acquisition dispositions. 13,161 lack a recorded direct method or recipe. Ledger completion is 4.032%. The source queue is 14 of 840 verified.
 
 The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,403 unknown-chance routes, including 23 explicitly unpublished chances. The strict published-probability lead count is 1, with 1 conflicting lead.
 
-Six Earth plant gathering routes record collection and day/night availability. The legacy Silver Grove quest-key recipe is excluded with pinned evidence, and two legacy identities have verified internal dispositions. The current Sunlight Dragonlily antitoxin dependencies are preserved. Node-level access and alternative methods remain under review.
+The plant batches add six Earth and nine regional gathering routes. Regional access, collection conditions, and pinned evidence are recorded. The obsolete Silver Grove quest-key recipe is excluded and two legacy identities have verified internal dispositions. Plant dependency checks cover the current Apothics, antitoxins and Seeding Step Ephemera. Node-specific access and complete alternative-method reviews remain open.
 
-Against the pinned baseline, 13,746 route IDs were added, 8,052 removed, and 30,291 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+Against the pinned baseline, 13,755 route IDs were added, 8,052 removed, and 30,291 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: document regional gathering routes for Ruk's Claw, Vestan Moss, Frostleaf, Dusklight Sarracenia and Lunar Pitcher, retaining regional access and source evidence. Continue exact-ID completeness reviews in transitive-impact order. The optimizer queue remains unchanged.
+Next task: review the three Void Traces acquisition routes and their alternatives against the official fissure documentation and Wiki. Void Traces has 2,510 dependent identities in the current graph. Continue exact-ID completeness reviews in transitive-impact order. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

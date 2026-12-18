@@ -1,3 +1,4 @@
+import { buildRegionalPlantGathering } from "../lib/regionalPlantGathering";
 import { buildEarthPlantGathering } from "../lib/earthPlantGathering";
 import { buildSalvageContainerRoutes } from "../lib/salvageContainers";
 import { reconcileSalvageExtractors } from "../lib/salvageExtractors";
@@ -564,6 +565,7 @@ async function main(): Promise<void> {
         ...buildCuratedGrendelRoutes(effectiveCatalog.recordsById),
         ...miningRoutes,
         ...buildEarthPlantGathering(resourceRows, effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
+        ...buildRegionalPlantGathering(resourceRows, effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
         ...buildCetusFishProcessingRoutes(effectiveCatalog.recordsById),
         ...buildFortunaFishProcessingRoutes(effectiveCatalog.recordsById),
         ...buildPlanetaryResourceRoutes(effectiveCatalog.recordsById, SOURCE_INDEX_BASE),

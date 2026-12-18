@@ -10,19 +10,19 @@
     "fullyVerifiedIncludingNonItems": 990,
     "remainingUnverified": 23565,
     "statuses": {
-      "pending": 18979,
-      "in progress": 4583,
+      "pending": 18974,
+      "in progress": 4588,
       "verified": 990,
       "blocked": 3
     },
-    "noDirectRouteOrRecipe": 14087,
-    "unprovenStructuralPath": 22039,
+    "noDirectRouteOrRecipe": 14082,
+    "unprovenStructuralPath": 22034,
     "unknownAcquisitionDisposition": 23565,
-    "noRecordedMethodExcludingNonItems": 13166,
+    "noRecordedMethodExcludingNonItems": 13161,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52282,
+    "routes": 52291,
     "recipes": 1889,
     "unknownChanceRoutes": 3403,
     "explicitlyUnpublishedChanceRoutes": 23,
@@ -34,7 +34,7 @@
     "unrecordedQuantityRoutes": 12964
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13746,
+    "addedRouteIds": 13755,
     "removedRouteIds": 8052,
     "changedExistingRouteIds": 30291,
     "peritaSupersededProjections": 40,
@@ -42,6 +42,7 @@
     "distinctEnemyModSlots": 117,
     "silverGroveLegacyRecipeOverrides": 1,
     "silverGroveInternalIdentities": 2,
+    "regionalPlantGatheringRoutes": 9,
     "earthPlantGatheringRoutes": 6,
     "salvageSupersededMissionProjections": 47,
     "salvageContainerRoutes": 8,
@@ -68,14 +69,14 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4583,
+      "in progress": 4588,
       "verified": 990,
       "blocked": 3,
-      "pending": 18979
+      "pending": 18974
     },
     "itemCompletionPercent": 4.032,
-    "scopedFieldReviews": 11793,
-    "reviewedRoutes": 14470,
+    "scopedFieldReviews": 11798,
+    "reviewedRoutes": 14479,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -93,11 +94,11 @@
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
-      "noRecordedMethod": 13166,
+      "noRecordedMethod": 13161,
       "exactKeyDuplicateGroups": 0,
       "crossSourceSemanticClearance": "open",
-      "sourceCatalogEntries": 16993,
-      "sourcesUsedByRoutes": 3326,
+      "sourceCatalogEntries": 16998,
+      "sourcesUsedByRoutes": 3331,
       "sourceReviewQueue": 840,
       "verifiedSourceReviews": 14
     },
@@ -113,8 +114,8 @@
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 11793,
-      "reviewedRoutes": 14470,
+      "scopedFieldReviews": 11798,
+      "reviewedRoutes": 14479,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
@@ -339,13 +340,13 @@
       "identities": 1462,
       "verified": 1,
       "unverified": 1461,
-      "noRecordedMethod": 124
+      "noRecordedMethod": 119
     },
     "resource": {
       "identities": 323,
       "verified": 1,
       "unverified": 322,
-      "noRecordedMethod": 65
+      "noRecordedMethod": 60
     },
     "Gear": {
       "identities": 184,
@@ -363,7 +364,7 @@
       "identities": 257,
       "verified": 1,
       "unverified": 256,
-      "noRecordedMethod": 52
+      "noRecordedMethod": 47
     },
     "Relics": {
       "identities": 3368,

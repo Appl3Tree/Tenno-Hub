@@ -102,6 +102,7 @@ const report = {
         distinctEnemyModSlots: routes.filter(r => r.evidence.some(e => e.field === "Distinct enemy mod table distribution")).length,
         silverGroveLegacyRecipeOverrides: (JSON.parse(readFileSync("scripts/data/farmingPlannerOverrides.v1.json", "utf8")) as { overrides: { id: string }[] }).overrides.filter(o => o.id === "recipe.silver-grove-legacy-quest-key").length,
         silverGroveInternalIdentities: items.filter(i => ["items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain", "items:/Lotus/Types/Keys/FairyQuestKeyBlueprint"].includes(i.id) && i.disposition === "verified non-item entity").length,
+        regionalPlantGatheringRoutes: routes.filter(r => r.sourceId.startsWith("data:plant/") && r.sourceId !== "data:plant/earth/grineer-forest").length,
         earthPlantGatheringRoutes: routes.filter(r => r.sourceId === "data:plant/earth/grineer-forest").length,
         salvageSupersededMissionProjections: (JSON.parse(gunzipSync(readFileSync(dir + "salvage-container-crosswalk.v1.json.gz")).toString("utf8")) as { projections: unknown[] }).projections.length,
         salvageContainerRoutes: routes.filter(r => r.evidence.some(e => e.field === "Container Region Resource trigger and table selection")).length,

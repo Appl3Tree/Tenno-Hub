@@ -91374,6 +91374,205 @@
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Plants/MiscItems/GftPlantRuksClawMaturePlantItem|data:plant/grineer-settlement/ruks-claw",
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/GftPlantRuksClawMaturePlantItem",
+      "sourceId": "data:plant/grineer-settlement/ruks-claw",
+      "routeIds": [
+        "route:0e7b94c056a672302fb58796"
+      ],
+      "fingerprint": "bc7ea3efa4adc1189c2f381c70aa9332c1612c3305cea17157f8ea6b86b417c6",
+      "scope": "regional-plant-gathering",
+      "status": "in progress",
+      "nextAction": "Verify node access and alternative acquisitions before item certification.",
+      "disposition": "Regional plant gathering verified",
+      "fields": {
+        "routeIds": "[\"route:0e7b94c056a672302fb58796\"]",
+        "quantity": "1 per collected plant",
+        "chance": "Guaranteed on collection",
+        "prerequisites": "Necessary regional gates recorded; node access remains under review",
+        "availability": "Permanent tileset gathering, subject to plant spawn",
+        "scope": "Manual collection or automatic Oxylus Botanist collection of the same plant."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Hold to collect plants and Botanist automatic collection",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ruk's_Claw?oldid=2805231",
+          "scope": "Grineer Settlement plant locations",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json",
+          "scope": "Gathering location and plant identity",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Plants/MiscItems/MossGroundCoverAPlantItem|data:plant/grineer-asteroid/vestan-moss",
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/MossGroundCoverAPlantItem",
+      "sourceId": "data:plant/grineer-asteroid/vestan-moss",
+      "routeIds": [
+        "route:040619758e8efcbe76eea791",
+        "route:800525f4aec0ddd5d24682bc",
+        "route:81202659bce61e0b706e89b6"
+      ],
+      "fingerprint": "089ddc1d40f987820dddedb664df315955a3fc7b98a0d0407a2723107a0b7981",
+      "scope": "regional-plant-gathering",
+      "status": "in progress",
+      "nextAction": "Verify node access and alternative acquisitions before item certification.",
+      "disposition": "Regional plant gathering verified",
+      "fields": {
+        "routeIds": "[\"route:040619758e8efcbe76eea791\",\"route:800525f4aec0ddd5d24682bc\",\"route:81202659bce61e0b706e89b6\"]",
+        "quantity": "1 per collected plant",
+        "chance": "Guaranteed on collection",
+        "prerequisites": "Necessary regional gates recorded; node access remains under review",
+        "availability": "Permanent tileset gathering, subject to plant spawn",
+        "scope": "Wiki also suggests Draco on Ceres; the regional occurrence and Phobos coverage remain unconfirmed."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Hold to collect plants and Botanist automatic collection",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vestan_Moss?oldid=2805230",
+          "scope": "Grineer Asteroid plant locations",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json",
+          "scope": "Gathering location and plant identity",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Plants/MiscItems/WildGingerBPlantItem|data:plant/corpus-outpost/frostleaf",
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/WildGingerBPlantItem",
+      "sourceId": "data:plant/corpus-outpost/frostleaf",
+      "routeIds": [
+        "route:3523340fb1890cc0bee748ba",
+        "route:5c8f69823e1ce8a323f14f98",
+        "route:c48cc41bf4a6517b8920b010"
+      ],
+      "fingerprint": "7d5cf3bd46054d1fe8c73a5baa209727d220481908cf15a7738f673fd6660309",
+      "scope": "regional-plant-gathering",
+      "status": "in progress",
+      "nextAction": "Verify node access and alternative acquisitions before item certification.",
+      "disposition": "Regional plant gathering verified",
+      "fields": {
+        "routeIds": "[\"route:3523340fb1890cc0bee748ba\",\"route:5c8f69823e1ce8a323f14f98\",\"route:c48cc41bf4a6517b8920b010\"]",
+        "quantity": "1 per collected plant",
+        "chance": "Guaranteed on collection",
+        "prerequisites": "Necessary regional gates recorded; node access remains under review",
+        "availability": "Permanent tileset gathering, subject to plant spawn",
+        "scope": "Manual collection or automatic Oxylus Botanist collection of the same plant."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Hold to collect plants and Botanist automatic collection",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Frostleaf?oldid=2805234",
+          "scope": "Corpus Outpost plant locations",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json",
+          "scope": "Gathering location and plant identity",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Plants/MiscItems/ZenCobraLotusPlantItem|data:plant/grineer-shipyard/dusklight-sarracenia",
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/ZenCobraLotusPlantItem",
+      "sourceId": "data:plant/grineer-shipyard/dusklight-sarracenia",
+      "routeIds": [
+        "route:b9de85c18dbb38b16635352b"
+      ],
+      "fingerprint": "cca684c0631a7e35405da029f538be79ce948d7c1e52aeea008015eac8c7753f",
+      "scope": "regional-plant-gathering",
+      "status": "in progress",
+      "nextAction": "Verify node access and alternative acquisitions before item certification.",
+      "disposition": "Regional plant gathering verified",
+      "fields": {
+        "routeIds": "[\"route:b9de85c18dbb38b16635352b\"]",
+        "quantity": "1 per collected plant",
+        "chance": "Guaranteed on collection",
+        "prerequisites": "Necessary regional gates recorded; node access remains under review",
+        "availability": "Permanent tileset gathering, subject to plant spawn",
+        "scope": "Manual collection or automatic Oxylus Botanist collection of the same plant."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Hold to collect plants and Botanist automatic collection",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Dusklight_Sarracenia?oldid=2805233",
+          "scope": "Grineer Shipyard plant locations",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json",
+          "scope": "Gathering location and plant identity",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Plants/MiscItems/ZenPitcherPlantItem|data:plant/orokin-moon/lunar-pitcher",
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/ZenPitcherPlantItem",
+      "sourceId": "data:plant/orokin-moon/lunar-pitcher",
+      "routeIds": [
+        "route:3bf043d748d567bb141d1eba"
+      ],
+      "fingerprint": "9569d2b0050409ed6eda275a75012a87de4d7817f80ab38ca2ebf7c0b5fd3bb9",
+      "scope": "regional-plant-gathering",
+      "status": "in progress",
+      "nextAction": "Verify node access and alternative acquisitions before item certification.",
+      "disposition": "Regional plant gathering verified",
+      "fields": {
+        "routeIds": "[\"route:3bf043d748d567bb141d1eba\"]",
+        "quantity": "1 per collected plant",
+        "chance": "Guaranteed on collection",
+        "prerequisites": "Necessary regional gates recorded; node access remains under review",
+        "availability": "Permanent tileset gathering, subject to plant spawn",
+        "scope": "Manual collection or automatic Oxylus Botanist collection of the same plant."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Hold to collect plants and Botanist automatic collection",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lunar_Pitcher?oldid=2805232",
+          "scope": "Orokin Moon plant locations",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json",
+          "scope": "Gathering location and plant identity",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }
