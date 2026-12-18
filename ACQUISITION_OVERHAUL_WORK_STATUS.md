@@ -2,15 +2,19 @@
 
 ## Active acquisition checkpoint
 
-The generated ledger contains 24,555 identities. 956 are fully verified, including 37 acquisition dispositions and 919 non-item dispositions. 23,599 remain unverified, including items with known but incompletely reviewed methods. The item ledger is 3.893% complete and the source queue is 14 of 840 verified (1.667%). 13,175 identities have no recorded direct method or recipe after excluding verified non-items. These signals do not establish unobtainability.
+Branch `codex/acquisition-data-overhaul-current-main` in the isolated acquisition worktree. This checkpoint covers Normal Circuit augments and Conclave Tempest offers. The original checkout remains untouched.
 
-The exact normalized key finds 0 duplicate groups. Cross-source equivalence remains open. The candidate has 3,458 unknown-chance routes, including 15 explicitly unpublished chances. All 1 remaining published-chance leads have conflicting rolls and require table-identity review. The lead count is not a verified count of missing documented probabilities.
+The ledger contains 24,555 identities. 988 are verified, including 69 acquisition dispositions and 919 non-item dispositions. 23,567 remain unverified, including known but incompletely reviewed methods. 13,173 have no recorded direct method or recipe. Ledger completion is 4.024%. The source-gap queue is 14 of 840 verified.
 
-The crosswalks removed 40 Perita, 3 Jade, 1 Hydrolyst Fury, 11 Syzygy and 284 other linked-enemy projections. The Vay Hek and Bailiff batches corrected three probability slots. Seven Ordis exchanges and the Jade Shadows first-completion reward were added. Seven Jade blueprints have complete source reviews and certificates. The linked enemy tables preserve distinct source rolls while their enemy variants remain unconfirmed.
+The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,400 unknown-chance routes, including 15 explicitly unpublished chances. The strict published-probability lead count is 1, with 1 conflicting lead. A lead is not a complete count of missing documented probabilities.
 
-Reproduce with `npx tsx scripts/reportAcquisitionProgress.ts --check`. The generated metrics and probability leads are in `scripts/data/acquisition-overhaul/progress-metrics.v1.json` and `missing-probability-leads.v1.json.gz`. Route ID deltas against the pinned base include enrichment and migrations. The optimizer queue remains in `optimizer-work-queue.v1.json` and is independent of this work.
+The batch adds 33 weekly Normal Circuit selections and 2 Enduring Bastille purchases. Thirty-two augment identities are fully certified. The Conclave crosswalk archives 29 duplicate vendor projections, retains the purchase price and rank, and records 26 distinct one-time promotion choices. Claim state is untracked, so these choices remain unavailable for recommendations. Mesa's Waltz remains uncertified while its one-time claim conditions are reviewed.
 
-Next task is the Deimos Juggernaut Pherliac Pods Blueprint conflict. The official patch specifies 5%, the published tables include 90% and 5%, and the Wiki documents a possible live 90% bug. Preserve the conflict until the live value can be verified. Then resume the exact-ID item completeness queue, including alternate methods such as Normal Circuit rewards.
+Against the pinned baseline, 13,779 route IDs were added, 8,052 removed, and 30,291 changed. These deltas include migrations and enrichment. Detailed category, source-family and acceptance measurements are generated in `scripts/data/acquisition-overhaul/progress-metrics.v1.json`. Category counts overlap.
+
+Next task: investigate `route:4da73291dd27f7deac67572d` for `items:/Lotus/Types/Recipes/Components/InfestedBaitBallBlueprint` from `data:enemydrop/deimos-juggernaut`. Official tables list 90% and 5%, Update 29.0.7 specifies 5%, and Wiki revision 2825458 reports a possible live 90% bug. Preserve the conflict until exact live evidence resolves it. Record the pinned evidence and keep the route out of recommendations while blocked. Then resume exact-ID item completeness in transitive-impact order, starting with Salvage. The optimizer work queue remains unchanged.
+
+Reproduce the ledger with `npx tsx scripts/reportAcquisitionProgress.ts --check`. Full acceptance remains open. No pull request, merge or deployment has been performed.
 
 ## Earlier checkpoint
 

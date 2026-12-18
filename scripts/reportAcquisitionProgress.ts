@@ -49,6 +49,36 @@ const nonItems = items.filter(x => x.disposition === "verified non-item entity")
 const certified = items.filter(x => x.disposition === "verified current in-game acquisition").length;
 if (new Set(queue.map(x => x.id)).size !== items.length || queue.length !== items.length) throw new Error("Item queue does not reconcile");
 const groups = [...semantic.values()].filter(ids => ids.length > 1);
+// Categories overlap. Each identity is counted once per category and once in the global census.
+const categoryProgress: Record<string, { identities: number; verified: number; unverified: number; noRecordedMethod: number }> = {};
+for (const item of items) for (const category of new Set<string>(item.categories?.length ? item.categories : ["Uncategorized"])) {
+    const row = categoryProgress[category] ??= { identities: 0, verified: 0, unverified: 0, noRecordedMethod: 0 };
+    row.identities++;
+    if (item.status === "verified") row.verified++; else row.unverified++;
+    if (item.disposition !== "verified non-item entity" && !item.routeIds.length && !item.recipeIds.length) row.noRecordedMethod++;
+}
+const sourceFamilyProgress: Record<string, Record<string, number>> = {};
+for (const source of sourceQueue) {
+    const row = sourceFamilyProgress[source.family] ??= {};
+    row[source.status] = (row[source.status] ?? 0) + 1;
+}
+const optimizerQueue = JSON.parse(readFileSync(dir + "optimizer-work-queue.v1.json", "utf8")).queue as Array<{ state: string }>;
+const sourceCatalog = JSON.parse(readFileSync("src/data/_generated/farming-source-catalog.v1.auto.json", "utf8")) as { byId: Record<string, unknown> };
+const routeSources = new Set(routes.map(r => r.sourceId));
+const acceptanceMeasurements = {
+    universe: { identities: items.length, verified: certified + nonItems, unverified: items.length - certified - nonItems, targetUnverified: 0 },
+    acquisitionCompleteness: { noRecordedMethod: items.filter(x => x.disposition !== "verified non-item entity" && !x.routeIds.length && !x.recipeIds.length).length,
+        exactKeyDuplicateGroups: groups.length, crossSourceSemanticClearance: "open", sourceCatalogEntries: Object.keys(sourceCatalog.byId).length,
+        sourcesUsedByRoutes: routeSources.size, sourceReviewQueue: sourceQueue.length, verifiedSourceReviews: sourceQueue.filter(x => x.status === "verified").length },
+    fields: { unknownChanceRoutes: routes.filter(r => r.chance.kind === "unknown").length,
+        unpublishedChanceRoutes: routes.filter(r => r.chance.kind === "unknown" && r.chance.reasonCode === "not-published").length,
+        documentedProbabilityLeads: missingChanceLeads.length, conflictingProbabilityLeads: missingChanceLeads.filter(x => x.publishedRolls.length > 1).length,
+        unrecordedQuantityRoutes: routes.filter(r => r.quantityMin === null || r.quantityMax === null).length },
+    consistency: { unknownAvailabilityRoutes: routes.filter(r => r.availability === "unknown").length, fullConsumerReview: "open" },
+    durability: { scopedFieldReviews: summary.research.fieldReviews, reviewedRoutes: summary.research.reviewedRoutes, deterministicCheck: "required" },
+    practicalQuality: { browserAndPerformanceAcceptance: "open", optimizerQueue: histogram(optimizerQueue.map(x => x.state)) },
+    delivery: { reviewReadyPullRequest: "open", releaseApproval: "not requested" },
+};
 const report = {
     schemaVersion: 1, baselineCommit: "c76cedf4dfbcbff49242c74205b7eb015e7dcf62",
     routeSnapshot: "public/data/acquisition-routes.v2.auto.json.gz", officialSnapshot: official.sha256,
@@ -70,6 +100,10 @@ const report = {
         peritaSupersededProjections: JSON.parse(readFileSync(dir + "perita-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         jadeSupersededProjections: JSON.parse(readFileSync(dir + "jade-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         distinctEnemyModSlots: routes.filter(r => r.evidence.some(e => e.field === "Distinct enemy mod table distribution")).length,
+        conclaveSupersededProjections: JSON.parse(gunzipSync(readFileSync(dir + "conclave-tempest-crosswalk.v1.auto.json.gz")).toString("utf8")).entries.length,
+        conclavePromotionChoices: routes.filter(r => r.id.startsWith("route:conclave-tempest-promotion/")).length,
+        normalCircuitAugmentRewards: routes.filter(r => r.id.startsWith("route:normal-circuit-augment/")).length,
+        enduringBastilleVendorOffers: routes.filter(r => r.id.startsWith("route:normal-circuit-augment-vendor/")).length,
         navCoordinateContainerRolls: routes.filter(r => r.id.startsWith("resource-roll:") && r.rewardAlias.value === "Nav Coordinate").length,
         exoTelluriumPublishedRolls: routes.filter(r => /^data:resourcebyavatar\/exo-/.test(r.sourceId) && r.id.startsWith("resource-roll:")).length,
         linkedEnemySupersededProjections: readGz(dir + "linked-enemy-mod-crosswalk.v1.auto.json.gz").entries.length,
@@ -85,6 +119,7 @@ const report = {
         scopedFieldReviews: summary.research.fieldReviews, reviewedRoutes: summary.research.reviewedRoutes,
         sourceQueue: sourceQueue.length, sourceStatuses: histogram(sourceQueue.map(x => x.status)),
         sourceCompletionPercent: Number((100 * sourceQueue.filter(x => x.status === "verified").length / sourceQueue.length).toFixed(3)) },
+    acceptanceMeasurements, categoryProgress, sourceFamilyProgress,
     acceptance: { universe: "open", acquisitionCompleteness: "open", fields: "open", consistency: "open",
         durability: "partial", practicalQuality: "partial", delivery: "open" },
     limitations: [

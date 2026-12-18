@@ -4,6 +4,12 @@
 
 Acceptance remains open. The full catalog and source research, independent review, browser performance comparison and review-ready PR remain outstanding. No merge or deployment has been performed.
 
+## Normal Circuit and Conclave batch
+
+Wiki revisions are pinned in the structured Normal Circuit and Conclave snapshots. The batch certifies 32 augment identities, adds 33 weekly choices and two Enduring Bastille purchases, and reconciles 29 Conclave projections with 26 separate one-time promotion choices. Promotion claim state remains unknown and is excluded from recommendations.
+
+The focused Circuit, Conclave and prerequisite registry tests passed, 24 tests across three files. Candidate audit, prerequisite audit, search generation and audit, availability and obtainability audits, production build, scoped ESLint and generated progress checks passed. The source override tracks the Conclave rank gate. The optimizer queue was preserved without new runs. Full acceptance remains open.
+
 ## Perita and Jade acquisition batches
 
 The Perita crosswalk removed 40 category projections covered by published slots. The Jade crosswalk removed three incorrect crafted-component projections and retained their original fingerprints. Seven Ordis exchanges were added with documented costs and quest access. The three Jade weapon blueprint mission slots were checked against the published table. Focused Perita and Jade tests, candidate and search audits, availability and obtainability audits, scoped lint, production build and generated progress checks passed. The exact-key duplicate count does not certify cross-source equivalence. Full acceptance remains open.

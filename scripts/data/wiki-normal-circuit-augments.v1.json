@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 1,
+  "revision": 2832575,
+  "rewards": [
+    {
+      "week": 1,
+      "warframe": "Excalibur",
+      "augment": "Furious Javelin",
+      "wikiRevision": 2821626,
+      "wikiTitle": "Furious Javelin",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "Arbiters of Hexis",
+          "rank": "Maxim"
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "warframe": "Trinity",
+      "augment": "Vampire Leech",
+      "wikiRevision": 2699058,
+      "wikiTitle": "Vampire Leech",
+      "factions": [
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        },
+        {
+          "name": "New Loka",
+          "rank": "Flawless"
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "warframe": "Ember",
+      "augment": "Exothermic",
+      "wikiRevision": 2676620,
+      "wikiTitle": "Exothermic",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "Red Veil",
+          "rank": "Exalted"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "warframe": "Loki",
+      "augment": "Hushed Invisibility",
+      "wikiRevision": 2659245,
+      "wikiTitle": "Hushed Invisibility",
+      "factions": [
+        {
+          "name": "Arbiters of Hexis",
+          "rank": "Maxim"
+        },
+        {
+          "name": "Red Veil",
+          "rank": "Exalted"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "warframe": "Mag",
+      "augment": "Fracturing Crush",
+      "wikiRevision": 2824323,
+      "wikiTitle": "Fracturing Crush",
+      "factions": [
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        },
+        {
+          "name": "New Loka",
+          "rank": "Flawless"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "warframe": "Rhino",
+      "augment": "Ironclad Charge",
+      "wikiRevision": 2729786,
+      "wikiTitle": "Ironclad Charge",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "warframe": "Ash",
+      "augment": "Seeking Shuriken",
+      "wikiRevision": 2821637,
+      "wikiTitle": "Seeking Shuriken",
+      "factions": [
+        {
+          "name": "Arbiters of Hexis",
+          "rank": "Maxim"
+        },
+        {
+          "name": "Red Veil",
+          "rank": "Exalted"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "warframe": "Frost",
+      "augment": "Chilling Globe",
+      "wikiRevision": 2821649,
+      "wikiTitle": "Chilling Globe",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "Cephalon Suda",
+          "rank": "Genius"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "warframe": "Nyx",
+      "augment": "Assimilate",
+      "wikiRevision": 2817707,
+      "wikiTitle": "Assimilate",
+      "factions": [
+        {
+          "name": "Arbiters of Hexis",
+          "rank": "Maxim"
+        },
+        {
+          "name": "New Loka",
+          "rank": "Flawless"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "warframe": "Saryn",
+      "augment": "Venom Dose",
+      "wikiRevision": 2821628,
+      "wikiTitle": "Venom Dose",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "Red Veil",
+          "rank": "Exalted"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "warframe": "Vauban",
+      "augment": "Enduring Bastille",
+      "wikiRevision": 2830103,
+      "wikiTitle": "Enduring Bastille",
+      "factions": [
+        {
+          "name": "Cephalon Suda",
+          "rank": "Genius"
+        },
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "warframe": "Nova",
+      "augment": "Molecular Fission",
+      "wikiRevision": 2824806,
+      "wikiTitle": "Molecular Fission",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "Cephalon Suda",
+          "rank": "Genius"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "warframe": "Nekros",
+      "augment": "Shield of Shadows",
+      "wikiRevision": 2821655,
+      "wikiTitle": "Shield of Shadows",
+      "factions": [
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        },
+        {
+          "name": "Red Veil",
+          "rank": "Exalted"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "warframe": "Valkyr",
+      "augment": "Eternal War",
+      "wikiRevision": 2821650,
+      "wikiTitle": "Eternal War",
+      "factions": [
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        },
+        {
+          "name": "New Loka",
+          "rank": "Flawless"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "warframe": "Oberon",
+      "augment": "Phoenix Renewal",
+      "wikiRevision": 2817128,
+      "wikiTitle": "Phoenix Renewal",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "New Loka",
+          "rank": "Flawless"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "warframe": "Hydroid",
+      "augment": "Viral Tempest",
+      "wikiRevision": 2816360,
+      "wikiTitle": "Viral Tempest",
+      "factions": [
+        {
+          "name": "Cephalon Suda",
+          "rank": "Genius"
+        },
+        {
+          "name": "New Loka",
+          "rank": "Flawless"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "warframe": "Mirage",
+      "augment": "Total Eclipse",
+      "wikiRevision": 2729767,
+      "wikiTitle": "Total Eclipse",
+      "factions": [
+        {
+          "name": "Arbiters of Hexis",
+          "rank": "Maxim"
+        },
+        {
+          "name": "Cephalon Suda",
+          "rank": "Genius"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "warframe": "Limbo",
+      "augment": "Rift Haven",
+      "wikiRevision": 2815937,
+      "wikiTitle": "Rift Haven",
+      "factions": [
+        {
+          "name": "Arbiters of Hexis",
+          "rank": "Maxim"
+        },
+        {
+          "name": "Cephalon Suda",
+          "rank": "Genius"
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "warframe": "Mesa",
+      "augment": "Mesa's Waltz",
+      "wikiRevision": 2820684,
+      "wikiTitle": "Mesa's Waltz",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "Red Veil",
+          "rank": "Exalted"
+        },
+        {
+          "name": "Conclave",
+          "rank": "Tempest"
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "warframe": "Chroma",
+      "augment": "Everlasting Ward",
+      "wikiRevision": 2655110,
+      "wikiTitle": "Everlasting Ward",
+      "factions": [
+        {
+          "name": "Cephalon Suda",
+          "rank": "Genius"
+        },
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "warframe": "Atlas",
+      "augment": "Rubble Heap",
+      "wikiRevision": 2809731,
+      "wikiTitle": "Rubble Heap",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "Red Veil",
+          "rank": "Exalted"
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "warframe": "Ivara",
+      "augment": "Infiltrate",
+      "wikiRevision": 2821666,
+      "wikiTitle": "Infiltrate",
+      "factions": [
+        {
+          "name": "Cephalon Suda",
+          "rank": "Genius"
+        },
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "warframe": "Inaros",
+      "augment": "Negation Armor",
+      "wikiRevision": 2825915,
+      "wikiTitle": "Negation Armor",
+      "factions": [
+        {
+          "name": "Arbiters of Hexis",
+          "rank": "Maxim"
+        },
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "warframe": "Titania",
+      "augment": "Razorwing Blitz",
+      "wikiRevision": 2821572,
+      "wikiTitle": "Razorwing Blitz",
+      "factions": [
+        {
+          "name": "New Loka",
+          "rank": "Flawless"
+        },
+        {
+          "name": "Red Veil",
+          "rank": "Exalted"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "warframe": "Nidus",
+      "augment": "Insatiable",
+      "wikiRevision": 2729774,
+      "wikiTitle": "Insatiable",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "warframe": "Octavia",
+      "augment": "Conductor",
+      "wikiRevision": 2729781,
+      "wikiTitle": "Conductor",
+      "factions": [
+        {
+          "name": "Cephalon Suda",
+          "rank": "Genius"
+        },
+        {
+          "name": "New Loka",
+          "rank": "Flawless"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "warframe": "Harrow",
+      "augment": "Lasting Covenant",
+      "wikiRevision": 2813508,
+      "wikiTitle": "Lasting Covenant",
+      "factions": [
+        {
+          "name": "Arbiters of Hexis",
+          "rank": "Maxim"
+        },
+        {
+          "name": "Red Veil",
+          "rank": "Exalted"
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "warframe": "Gara",
+      "augment": "Spectrosiphon",
+      "wikiRevision": 2676566,
+      "wikiTitle": "Spectrosiphon",
+      "factions": [
+        {
+          "name": "Arbiters of Hexis",
+          "rank": "Maxim"
+        },
+        {
+          "name": "New Loka",
+          "rank": "Flawless"
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "warframe": "Khora",
+      "augment": "Accumulating Whipclaw",
+      "wikiRevision": 2821681,
+      "wikiTitle": "Accumulating Whipclaw",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "Red Veil",
+          "rank": "Exalted"
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "warframe": "Revenant",
+      "augment": "Thrall Pact",
+      "wikiRevision": 2729784,
+      "wikiTitle": "Thrall Pact",
+      "factions": [
+        {
+          "name": "Cephalon Suda",
+          "rank": "Genius"
+        },
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "warframe": "Garuda",
+      "augment": "Blending Talons",
+      "wikiRevision": 2784639,
+      "wikiTitle": "Blending Talons",
+      "factions": [
+        {
+          "name": "Steel Meridian",
+          "rank": "General"
+        },
+        {
+          "name": "Red Veil",
+          "rank": "Exalted"
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "warframe": "Baruuk",
+      "augment": "Reactive Storm",
+      "wikiRevision": 2795617,
+      "wikiTitle": "Reactive Storm",
+      "factions": [
+        {
+          "name": "New Loka",
+          "rank": "Flawless"
+        },
+        {
+          "name": "Arbiters of Hexis",
+          "rank": "Maxim"
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "warframe": "Hildryn",
+      "augment": "Blazing Pillage",
+      "wikiRevision": 2729740,
+      "wikiTitle": "Blazing Pillage",
+      "factions": [
+        {
+          "name": "The Perrin Sequence",
+          "rank": "Partner"
+        },
+        {
+          "name": "Cephalon Suda",
+          "rank": "Genius"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { auditConclaveTempest, buildConclaveTempestReviews } from "./lib/conclaveTempest";
+import { auditNormalCircuitAugments, buildNormalCircuitAugmentReviews } from "./lib/normalCircuitAugments";
 import { auditDistinctEnemyModTables, buildDistinctEnemyModReviews } from "./lib/distinctEnemyModTables";
 import { auditLinkedEnemyMods, buildLinkedEnemyModReviews, type LinkedProjection } from "./lib/linkedEnemyModBatches";
 import { linkOfficialModTables } from "./lib/officialModTableCrosswalk";
@@ -940,7 +942,12 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const scopedReviews = candidate ? [...buildDistinctEnemyModReviews(routes), ...buildLinkedEnemyModReviews(routes), ...buildHydrolystFuryReviews(routes), ...buildBailiffFlowReviews(routes), ...buildVayHekModReviews(routes), ...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildCetusGatheringReviews(routes), ...buildThumperResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+if (candidate) {
+    auditNormalCircuitAugments(routes);
+    const crosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/conclave-tempest-crosswalk.v1.auto.json.gz")).toString("utf8"));
+    auditConclaveTempest(routes, crosswalk.entries);
+}
+const scopedReviews = candidate ? [...buildConclaveTempestReviews(routes), ...buildNormalCircuitAugmentReviews(routes), ...buildDistinctEnemyModReviews(routes), ...buildLinkedEnemyModReviews(routes), ...buildHydrolystFuryReviews(routes), ...buildBailiffFlowReviews(routes), ...buildVayHekModReviews(routes), ...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildCetusGatheringReviews(routes), ...buildThumperResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {
@@ -1419,7 +1426,7 @@ for (const certificate of certifications.items) {
     if (certifiedItems.has(certificate.itemId) || !itemRoutes.length || itemRecipes.length || !certificate.evidence?.length
         || JSON.stringify(keys) !== JSON.stringify([...certificate.reviewKeys].sort())
         || keys.some(key => reviewsByKey.get(key)?.status !== "verified")
-        || itemRoutes.some(route => classifyRouteAvailability(route) !== "permanent" || route.chance.kind !== "known"
+        || itemRoutes.some(route => !(classifyRouteAvailability(route) === "permanent" || (route.id.startsWith("route:normal-circuit-augment/") && classifyRouteAvailability(route) === "rotational")) || route.chance.kind !== "known"
             || route.quantityMin === null || route.quantityMax === null
             || !["none", "known"].includes(route.inputDisposition) || !["none", "known"].includes(route.costsDisposition)
             || !["none", "known"].includes(route.prerequisitesDisposition))

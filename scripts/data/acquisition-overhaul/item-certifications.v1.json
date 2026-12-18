@@ -777,6 +777,710 @@
         }
       ],
       "fingerprint": "9c1151f4c2b1c8ea858a810a3f0e794e4ddd2ff090a491a0169c6edfe8fcadaf"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Excalibur/RadialJavelinAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Excalibur/RadialJavelinAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Excalibur/RadialJavelinAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Excalibur/RadialJavelinAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Furious_Javelin?oldid=2821626",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821626"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "a0daf610946525ec163799b610f78df199cebf1d3f89f94814fa2b0425aafc57"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Trinity/EnergyVampireAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Trinity/EnergyVampireAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/Trinity/EnergyVampireAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Trinity/EnergyVampireAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Vampire_Leech?oldid=2699058",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2699058"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "b9b1249b71d9dd92782e90299d0854e6c0555e308b0dac04fd458bd082cec6dc"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Exothermic?oldid=2676620",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2676620"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "7954b27cb59daead37027a69a7bc50e565e37b4c8445350bb6a7afb13c52143e"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Loki/InvisibilityAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Loki/InvisibilityAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Loki/InvisibilityAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Loki/InvisibilityAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Hushed_Invisibility?oldid=2659245",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2659245"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "78d7841cc470958f348aab7e6bf9993552274569e58e3d27442defed74f437f5"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Mag/CrushAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Mag/CrushAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Mag/CrushAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/Mag/CrushAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fracturing_Crush?oldid=2824323",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2824323"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "dc24e3b96f5aeb86afc533e68a773c2e0fdadf22ba8aced9915ed85e9f46afeb"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ironclad_Charge?oldid=2729786",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729786"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "564e9dae42664d9947f9c7e6904030754323b6148f08c8d7d729166dffbaed6a"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ninja/GlaiveAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ninja/GlaiveAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Ninja/GlaiveAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Ninja/GlaiveAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Seeking_Shuriken?oldid=2821637",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821637"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "0f4d177edf743898533dc9ed942f5eb3b5e4379e84a891616200468eb0eb2903"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Frost/IceShieldAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Frost/IceShieldAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Frost/IceShieldAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Frost/IceShieldAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Chilling_Globe?oldid=2821649",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821649"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "b1952e5af341e390d071780cc810d93a344d00fdf2770544c6cf5dbc33add9b4"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Jade/SelfBulletAttractorAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Jade/SelfBulletAttractorAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Jade/SelfBulletAttractorAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Jade/SelfBulletAttractorAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Assimilate?oldid=2817707",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2817707"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "3d9ce34b88927a2e2a3bc620b36bd5ae3b49bc31077c54aef0db143e2b9266a3"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Saryn/PoisonAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Saryn/PoisonAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Saryn/PoisonAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Saryn/PoisonAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Venom_Dose?oldid=2821628",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821628"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "85220b806fd65fcddb97fbb4dc47f37e0b30794cffe7466b5acd08d444c79ecc"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Trapper/LevTrapAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Trapper/LevTrapAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Trapper/LevTrapAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/Trapper/LevTrapAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Enduring_Bastille?oldid=2830103",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2830103"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "953089c944ee048bb5e18645e6ffd163dc73ad595cfb5fcba4e5577fa750e0cc"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/AntiMatter/MolecularPrimeAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/AntiMatter/MolecularPrimeAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/AntiMatter/MolecularPrimeAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/AntiMatter/MolecularPrimeAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Molecular_Fission?oldid=2824806",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2824806"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "dc8440dc7b09c1470c72ac97fdacac4385897f48f79ba74bab9a433efe67dd38"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Necro/CloneTheDeadAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Necro/CloneTheDeadAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Necro/CloneTheDeadAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/Necro/CloneTheDeadAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Shield_of_Shadows?oldid=2821655",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821655"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "2c562d77b117dc7498347b51c12ad41edff70072452da82f197806d06857d11b"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Berserker/IntimidateAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Berserker/IntimidateAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/Berserker/IntimidateAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Berserker/IntimidateAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Eternal_War?oldid=2821650",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821650"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "47466cde957376a185c7affd6f008916c9f0e2e386e2fe9e49178b906b200e8f"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Paladin/RegenerationAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Paladin/RegenerationAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Paladin/RegenerationAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Paladin/RegenerationAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Phoenix_Renewal?oldid=2817128",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2817128"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "b243e3be6f7de59d9b8e5c6b60b6603b46a0d5eb5ea31056b7ff5c1349253246"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Pirate/CannonBarrageAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Pirate/CannonBarrageAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Pirate/CannonBarrageAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Pirate/CannonBarrageAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Viral_Tempest?oldid=2816360",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2816360"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "1bdd1a81c95e4eee4b97010d5223bc1a4fe4444ce5783b7af0ab39ff905e90ca"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Harlequin/LightAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Harlequin/LightAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Harlequin/LightAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Harlequin/LightAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Total_Eclipse?oldid=2729767",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729767"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "0eab8435cc1310d6b59c3fefa415c7b944339aac7eb96430a381be847f6d2ec4"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Magician/BanishAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Magician/BanishAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Magician/BanishAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Magician/BanishAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Rift_Haven?oldid=2815937",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2815937"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "66c8f33fdd319da8a75c33154dbc73cf0702394ec61cdefe27cc1af0a3a701ef"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Dragon/DragonLuckAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Dragon/DragonLuckAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/Dragon/DragonLuckAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Dragon/DragonLuckAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Everlasting_Ward?oldid=2655110",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2655110"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "2671390be1991176a43ce7fc58c3843e36e3622db5e0a7490c165806e9f88b4b"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Brawler/BrawlerPassiveAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Brawler/BrawlerPassiveAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Brawler/BrawlerPassiveAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Brawler/BrawlerPassiveAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Rubble_Heap?oldid=2809731",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2809731"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "91864581b3e3719c7abd6da3f052da1586727300634efd36c7489987a8fb5002"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ranger/RangerStealAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ranger/RangerStealAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/Ranger/RangerStealAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Ranger/RangerStealAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Infiltrate?oldid=2821666",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821666"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "f8e52d9bbbd3f32cf33cb04bf30221ce55a78dac9faf7ddf4927ac5e115eb3f2"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Sandman/SandmanSwarmAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Sandman/SandmanSwarmAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/Sandman/SandmanSwarmAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Sandman/SandmanSwarmAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Negation_Armor?oldid=2825915",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2825915"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "5217963e97056ec0b38f0fd2513e7190b283da6a3434dc1d8f216ea3adae9fa1"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Fairy/FairyFlightAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Fairy/FairyFlightAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Fairy/FairyFlightAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Fairy/FairyFlightAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Razorwing_Blitz?oldid=2821572",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821572"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "60242d548d29dcbd301338955a9d0f14bf8d52d2d2cf1ab010a543cdc5dec8ec"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Insatiable?oldid=2729774",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729774"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "e333645cdf8a4e33519d7610d24c3f711988ed3481a73b95d1cfd087b85f850d"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Bard/BardCharmAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Bard/BardCharmAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Bard/BardCharmAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Bard/BardCharmAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Conductor?oldid=2729781",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729781"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "2721c9235fed065fc06c496aa68df7b4c2c5e598e797c72d5ce091304a35ecbd"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Priest/PriestPactAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Priest/PriestPactAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Priest/PriestPactAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Priest/PriestPactAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Lasting_Covenant?oldid=2813508",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2813508"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "01250d19c2e4c8202a901f9c812abb7db35bfc1c1279d0694ba1c32a9cf79595"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Glass/GlassFragmentAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Glass/GlassFragmentAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Glass/GlassFragmentAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Glass/GlassFragmentAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Spectrosiphon?oldid=2676566",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2676566"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "d35ecf0ef693acf737f14c8de16d3f21896c64a6595a453968688c183704f5d5"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Khora/KhoraCrackAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Khora/KhoraCrackAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Khora/KhoraCrackAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Khora/KhoraCrackAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Accumulating_Whipclaw?oldid=2821681",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821681"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "11cfdaa7f27ad199e9cfc5016dedcd37f93fae9f58cbc41dd2c0312f25adf85e"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Revenant/RevenantMarkAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Revenant/RevenantMarkAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Revenant/RevenantMarkAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/Revenant/RevenantMarkAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Thrall_Pact?oldid=2729784",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729784"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "8dd520ac21547a024a6e020a34603caf8016bfc8cb0fb2b327bc2dc3e9d057c0"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Blending_Talons?oldid=2784639",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2784639"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "cd441292de88b6992a4f85419ce101efc85eb74fed446b81417314fc9d72cf3b"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Pacifist/PacifistFistAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Pacifist/PacifistFistAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Pacifist/PacifistFistAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Pacifist/PacifistFistAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Reactive_Storm?oldid=2795617",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2795617"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "33b4819e0f1e4f8c3f0aac18b1a4da17bfc9a600a83983d7cf8760df80ccc90f"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+        "mods:/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard|data:node/duviri/endless-tier-7"
+      ],
+      "scope": "All current in-game augment acquisitions, including weekly Circuit selection",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Blazing_Pillage?oldid=2729740",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729740"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "fingerprint": "2b10604ce01a60d9d195917f466443d2d737f414af0fd71653270d0e8a5e6ab1"
     }
   ]
 }

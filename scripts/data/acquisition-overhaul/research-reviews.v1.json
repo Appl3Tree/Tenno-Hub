@@ -89355,6 +89355,2982 @@
         }
       ],
       "nextAction": "Recheck when quest rewards or Ordis offerings change."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Excalibur/RadialJavelinAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+      "itemId": "mods:/Lotus/Powersuits/Excalibur/RadialJavelinAugmentCard",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "dd9702010f3305bc014b16c9e9aa831504c659ac9e5f0169f4efddfa6b2df13d",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Furious Javelin",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_arbiters_of_hexis_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Furious_Javelin?oldid=2821626",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821626"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Excalibur/RadialJavelinAugmentCard|data:vendor/syndicate/steel-meridian",
+      "itemId": "mods:/Lotus/Powersuits/Excalibur/RadialJavelinAugmentCard",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b5bd253eb3df08d2891b12d8743cdd31756de9ee21fe330d4b6eb4ca5cf530f5",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Furious Javelin",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_steel_meridian_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Furious_Javelin?oldid=2821626",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821626"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Excalibur/RadialJavelinAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Excalibur/RadialJavelinAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "618190ae467a41aeedf76b9048bb590a9544d1c1246fca2131fa7cd008100514",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Furious Javelin",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 1",
+        "prerequisites": "The Duviri Paradox and selected Excalibur"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Furious_Javelin?oldid=2821626",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821626"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Trinity/EnergyVampireAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/Trinity/EnergyVampireAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e9630744144e7a833ac57cfb50b1362c65bcc83b46c916857bc97df0ba27595b",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Vampire Leech",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Vampire_Leech?oldid=2699058",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2699058"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Trinity/EnergyVampireAugmentCard|data:vendor/syndicate/new-loka",
+      "itemId": "mods:/Lotus/Powersuits/Trinity/EnergyVampireAugmentCard",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3f566584ff5a31158d9e074e0e79a519810dc6f10a54478563b0032cc150289e",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Vampire Leech",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_new_loka_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Vampire_Leech?oldid=2699058",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2699058"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Trinity/EnergyVampireAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Trinity/EnergyVampireAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6239e0bdad9d5774feacde1a2b9019bbd65603c27317ec25e8f5c9c75c946245",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Vampire Leech",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 1",
+        "prerequisites": "The Duviri Paradox and selected Trinity"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Vampire_Leech?oldid=2699058",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2699058"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard|data:vendor/syndicate/red-veil",
+      "itemId": "mods:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "551cfbbac14b539fa20d592575017e81dc609e600f4d9688c56986938048093f",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Exothermic",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_red_veil_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Exothermic?oldid=2676620",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2676620"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard|data:vendor/syndicate/steel-meridian",
+      "itemId": "mods:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ede0725077b40f68a977d1ff1d94bbccb9ece99aa66688f9453262eca3d2b701",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Exothermic",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_steel_meridian_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Exothermic?oldid=2676620",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2676620"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "66de5362c51662236c8ac9442448a8d5d7cd9a09806bef42a52d0e77f6f82f73",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Exothermic",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 1",
+        "prerequisites": "The Duviri Paradox and selected Ember"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Exothermic?oldid=2676620",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2676620"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Loki/InvisibilityAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+      "itemId": "mods:/Lotus/Powersuits/Loki/InvisibilityAugmentCard",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "912aa912b5a69589a2dd7e3e3badabee5e2640cce1b9318b7cb8a4d10236f339",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Hushed Invisibility",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_arbiters_of_hexis_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Hushed_Invisibility?oldid=2659245",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2659245"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Loki/InvisibilityAugmentCard|data:vendor/syndicate/red-veil",
+      "itemId": "mods:/Lotus/Powersuits/Loki/InvisibilityAugmentCard",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "994343bdf4456269270a927977091af8a687645f9f291a87eb1941f81166dc8a",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Hushed Invisibility",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_red_veil_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Hushed_Invisibility?oldid=2659245",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2659245"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Loki/InvisibilityAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Loki/InvisibilityAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "25ed93408d6748335a3dbd42a20091a10ad4feaaa5d4a037e55b0b12874d3341",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Hushed Invisibility",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 2",
+        "prerequisites": "The Duviri Paradox and selected Loki"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Hushed_Invisibility?oldid=2659245",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2659245"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Mag/CrushAugmentCard|data:vendor/syndicate/new-loka",
+      "itemId": "mods:/Lotus/Powersuits/Mag/CrushAugmentCard",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "de6d72d4552ded26993e129e3d41415463f38028cc2070579c0fa0a95db7dad3",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Fracturing Crush",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_new_loka_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fracturing_Crush?oldid=2824323",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2824323"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Mag/CrushAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/Mag/CrushAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3d4a86758eb16297d7efbe2583f5d9d616c0f3456304520466a6be6c1d053925",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Fracturing Crush",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fracturing_Crush?oldid=2824323",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2824323"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Mag/CrushAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Mag/CrushAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8a8bbc4ee05d7d62991ac4da0c7de20460ed3e1df40e054c2c85dba66ef3fb27",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Fracturing Crush",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 2",
+        "prerequisites": "The Duviri Paradox and selected Mag"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fracturing_Crush?oldid=2824323",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2824323"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard|data:vendor/syndicate/steel-meridian",
+      "itemId": "mods:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a72cb69718f3f1b2070e8283e138e716e280e39cc7ef1c5b48f5e27e468e21fb",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Ironclad Charge",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_steel_meridian_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ironclad_Charge?oldid=2729786",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729786"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "36da5a82af1732d32c98ba67007b9222459b823a155c3469147098a05de9464f",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Ironclad Charge",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ironclad_Charge?oldid=2729786",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729786"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0943a2df3b70570e838eb5e78e44cde8aeca9f0104361e87e4d91d0625092183",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Ironclad Charge",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 2",
+        "prerequisites": "The Duviri Paradox and selected Rhino"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ironclad_Charge?oldid=2729786",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729786"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Ninja/GlaiveAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+      "itemId": "mods:/Lotus/Powersuits/Ninja/GlaiveAugmentCard",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "70fc60959eb810f2763d413136cd7a8176ebac3354b8e23e203f908167abe946",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Seeking Shuriken",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_arbiters_of_hexis_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Seeking_Shuriken?oldid=2821637",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821637"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Ninja/GlaiveAugmentCard|data:vendor/syndicate/red-veil",
+      "itemId": "mods:/Lotus/Powersuits/Ninja/GlaiveAugmentCard",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "dba7b0dab3f7bc0713778ca523fd5b80ab34fea9a8cb42a2e8b90034fc3026d2",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Seeking Shuriken",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_red_veil_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Seeking_Shuriken?oldid=2821637",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821637"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Ninja/GlaiveAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Ninja/GlaiveAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c684af2c33850bbaeef9c683ccd8bfa2a715f943ebaca5c36257a541eaca8397",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Seeking Shuriken",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 3",
+        "prerequisites": "The Duviri Paradox and selected Ash"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Seeking_Shuriken?oldid=2821637",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821637"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Frost/IceShieldAugmentCard|data:vendor/syndicate/steel-meridian",
+      "itemId": "mods:/Lotus/Powersuits/Frost/IceShieldAugmentCard",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e81740fd6924a0d6dae421dad6940f52dcfb6df5879c50a00a53b244e9a57a1f",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Chilling Globe",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_steel_meridian_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Chilling_Globe?oldid=2821649",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821649"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Frost/IceShieldAugmentCard|data:vendor/syndicate/cephalon-suda",
+      "itemId": "mods:/Lotus/Powersuits/Frost/IceShieldAugmentCard",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7235664e320aa08a0dfc7e5e6821b89540c4827d09d7a6bb8c975e9220147706",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Chilling Globe",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_cephalon_suda_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Chilling_Globe?oldid=2821649",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821649"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Frost/IceShieldAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Frost/IceShieldAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8bd3e20310b7bcd8e88d8b2e54fc9ef202233e310b083fec3c500c7755d1e138",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Chilling Globe",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 3",
+        "prerequisites": "The Duviri Paradox and selected Frost"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Chilling_Globe?oldid=2821649",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821649"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Jade/SelfBulletAttractorAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+      "itemId": "mods:/Lotus/Powersuits/Jade/SelfBulletAttractorAugmentCard",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "10923b8528e1bd4f43d0373b261fd4c9c686674fb76390269ce7de8dcd2b7760",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Assimilate",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_arbiters_of_hexis_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Assimilate?oldid=2817707",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2817707"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Jade/SelfBulletAttractorAugmentCard|data:vendor/syndicate/new-loka",
+      "itemId": "mods:/Lotus/Powersuits/Jade/SelfBulletAttractorAugmentCard",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0e4a5ae05de679b69fbe25592949050a24a47fa9939031b7161b1266e2aa4cd2",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Assimilate",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_new_loka_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Assimilate?oldid=2817707",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2817707"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Jade/SelfBulletAttractorAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Jade/SelfBulletAttractorAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cb7b106e67f77a1cb4c68fa478906a0853ba566c70f535497faaae8ecb338ae3",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Assimilate",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 3",
+        "prerequisites": "The Duviri Paradox and selected Nyx"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Assimilate?oldid=2817707",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2817707"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Saryn/PoisonAugmentCard|data:vendor/syndicate/steel-meridian",
+      "itemId": "mods:/Lotus/Powersuits/Saryn/PoisonAugmentCard",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "835a519563ce29f5da3eacc31433acf22845f8b2ca80bfee5d5375f4ab7ec3fe",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Venom Dose",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_steel_meridian_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Venom_Dose?oldid=2821628",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821628"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Saryn/PoisonAugmentCard|data:vendor/syndicate/red-veil",
+      "itemId": "mods:/Lotus/Powersuits/Saryn/PoisonAugmentCard",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cc505f92386406a9f3f8956b993f89aa9d5833ba62b373e566d51b35e67f4d7e",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Venom Dose",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_red_veil_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Venom_Dose?oldid=2821628",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821628"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Saryn/PoisonAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Saryn/PoisonAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a81b726c5d4936e00da2b4d189dba8019e13d52a3e546646baeb3b5ffe7c4ff7",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Venom Dose",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 4",
+        "prerequisites": "The Duviri Paradox and selected Saryn"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Venom_Dose?oldid=2821628",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821628"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Trapper/LevTrapAugmentCard|data:vendor/syndicate/cephalon-suda",
+      "itemId": "mods:/Lotus/Powersuits/Trapper/LevTrapAugmentCard",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2b5fcd8d14a3915371641feec60771b4c90e00dcadcf5ed24380dd842ace03cc",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Enduring Bastille",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_cephalon_suda_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Enduring_Bastille?oldid=2830103",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2830103"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Trapper/LevTrapAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/Trapper/LevTrapAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "dd567fa44adaf013f03e69f49c4230009c63a5de4c9fd3599064077186308cd1",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Enduring Bastille",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Enduring_Bastille?oldid=2830103",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2830103"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Trapper/LevTrapAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Trapper/LevTrapAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "4a474a8aed201040598ba69fd70f8e232b4fb06ff9035e227bec3067e6f05842",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Enduring Bastille",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 4",
+        "prerequisites": "The Duviri Paradox and selected Vauban"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Enduring_Bastille?oldid=2830103",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2830103"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/AntiMatter/MolecularPrimeAugmentCard|data:vendor/syndicate/cephalon-suda",
+      "itemId": "mods:/Lotus/Powersuits/AntiMatter/MolecularPrimeAugmentCard",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2a885c59b64430f7e135d5936140203c563c33099556191aae4220091e347584",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Molecular Fission",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_cephalon_suda_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Molecular_Fission?oldid=2824806",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2824806"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/AntiMatter/MolecularPrimeAugmentCard|data:vendor/syndicate/steel-meridian",
+      "itemId": "mods:/Lotus/Powersuits/AntiMatter/MolecularPrimeAugmentCard",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0240b0cb7179961e70a9a5aebcc4370c766a50447d0263178db6e51cc88c8084",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Molecular Fission",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_steel_meridian_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Molecular_Fission?oldid=2824806",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2824806"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/AntiMatter/MolecularPrimeAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/AntiMatter/MolecularPrimeAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e860ee387a792861552594aa38718c9c2e75eb4f60183c2192855adfc87122da",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Molecular Fission",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 4",
+        "prerequisites": "The Duviri Paradox and selected Nova"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Molecular_Fission?oldid=2824806",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2824806"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Necro/CloneTheDeadAugmentCard|data:vendor/syndicate/red-veil",
+      "itemId": "mods:/Lotus/Powersuits/Necro/CloneTheDeadAugmentCard",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "34e7dd5979f566620aa320089c694b6e51a2c726f8b736b3fafa2903b478cf49",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Shield of Shadows",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_red_veil_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Shield_of_Shadows?oldid=2821655",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821655"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Necro/CloneTheDeadAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/Necro/CloneTheDeadAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "781a34ffacdf86ea230be33ba378dab0be6f4237838acd80c745339e838a7bf8",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Shield of Shadows",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Shield_of_Shadows?oldid=2821655",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821655"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Necro/CloneTheDeadAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Necro/CloneTheDeadAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c3295de2a2aed40712fcbbb35f8281f2968b9705a8b6f3fb750b01015b176a68",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Shield of Shadows",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 5",
+        "prerequisites": "The Duviri Paradox and selected Nekros"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Shield_of_Shadows?oldid=2821655",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821655"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Berserker/IntimidateAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/Berserker/IntimidateAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ce79310d14928f174208763b7e4520c5b2ad3c8d1028d035151791604a3359e1",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Eternal War",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Eternal_War?oldid=2821650",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821650"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Berserker/IntimidateAugmentCard|data:vendor/syndicate/new-loka",
+      "itemId": "mods:/Lotus/Powersuits/Berserker/IntimidateAugmentCard",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6c2ad9385ea81f918793b4116c581e88088c04a6677896ad81e2bae4b8c7bf76",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Eternal War",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_new_loka_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Eternal_War?oldid=2821650",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821650"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Berserker/IntimidateAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Berserker/IntimidateAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2ad2f20fc78c39e06be19e00ae09b20e958feb170fff912c297bef1b2db9a2b2",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Eternal War",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 5",
+        "prerequisites": "The Duviri Paradox and selected Valkyr"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Eternal_War?oldid=2821650",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821650"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Paladin/RegenerationAugmentCard|data:vendor/syndicate/steel-meridian",
+      "itemId": "mods:/Lotus/Powersuits/Paladin/RegenerationAugmentCard",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c81380115fd8b21cf44575f9e6416d389fefd4a6fc98a3c3c554707286ff8a46",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Phoenix Renewal",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_steel_meridian_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Phoenix_Renewal?oldid=2817128",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2817128"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Paladin/RegenerationAugmentCard|data:vendor/syndicate/new-loka",
+      "itemId": "mods:/Lotus/Powersuits/Paladin/RegenerationAugmentCard",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "159c9eb269cba069a0c2a2700b5fdfa6b636c23502cf7c7d963fb662fc887b76",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Phoenix Renewal",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_new_loka_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Phoenix_Renewal?oldid=2817128",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2817128"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Paladin/RegenerationAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Paladin/RegenerationAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "397d090fa3df89c9111e9f9ec6b8280483978f4580ab9a00701193d8027ab2f3",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Phoenix Renewal",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 5",
+        "prerequisites": "The Duviri Paradox and selected Oberon"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Phoenix_Renewal?oldid=2817128",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2817128"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Pirate/CannonBarrageAugmentCard|data:vendor/syndicate/cephalon-suda",
+      "itemId": "mods:/Lotus/Powersuits/Pirate/CannonBarrageAugmentCard",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "791ebc7cd8b0345f339d949246bcfa19b36af0442a3d157fef26a54965ab6b7d",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Viral Tempest",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_cephalon_suda_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Viral_Tempest?oldid=2816360",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2816360"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Pirate/CannonBarrageAugmentCard|data:vendor/syndicate/new-loka",
+      "itemId": "mods:/Lotus/Powersuits/Pirate/CannonBarrageAugmentCard",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3e2efbcd94cc0d7d37307053d35501413cf6f67a133389724e22f8c0472195ff",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Viral Tempest",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_new_loka_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Viral_Tempest?oldid=2816360",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2816360"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Pirate/CannonBarrageAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Pirate/CannonBarrageAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "28a6783fa0b711564300ee824cef6bdbdd645beaaf462c91e5ccd63159803cd6",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Viral Tempest",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 6",
+        "prerequisites": "The Duviri Paradox and selected Hydroid"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Viral_Tempest?oldid=2816360",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2816360"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Harlequin/LightAugmentCard|data:vendor/syndicate/cephalon-suda",
+      "itemId": "mods:/Lotus/Powersuits/Harlequin/LightAugmentCard",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c285697a9c80a86051752bcc866f47bf76169b81be503ee4d3c40c0ff7d8d5a9",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Total Eclipse",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_cephalon_suda_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Total_Eclipse?oldid=2729767",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729767"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Harlequin/LightAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+      "itemId": "mods:/Lotus/Powersuits/Harlequin/LightAugmentCard",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "1f6bbac60ae32932f7011383ec51379e8c1f4489e1b4a584a0cf6739e0d5bc60",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Total Eclipse",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_arbiters_of_hexis_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Total_Eclipse?oldid=2729767",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729767"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Harlequin/LightAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Harlequin/LightAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b346121f1f1b8988290894ad7b520afac255b10699b217616517dede241c2332",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Total Eclipse",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 6",
+        "prerequisites": "The Duviri Paradox and selected Mirage"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Total_Eclipse?oldid=2729767",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729767"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Magician/BanishAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+      "itemId": "mods:/Lotus/Powersuits/Magician/BanishAugmentCard",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3cbb32d432be76e041f95e7b1b9b7ac468335ac891d51b46ed4edc1873c55df9",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Rift Haven",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_arbiters_of_hexis_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Rift_Haven?oldid=2815937",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2815937"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Magician/BanishAugmentCard|data:vendor/syndicate/cephalon-suda",
+      "itemId": "mods:/Lotus/Powersuits/Magician/BanishAugmentCard",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "db9760dff9a493ac31959e87aa6eaafa9a32b6e0660e2c502636f2add597c856",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Rift Haven",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_cephalon_suda_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Rift_Haven?oldid=2815937",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2815937"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Magician/BanishAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Magician/BanishAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cd0df5da1ff95e738f760db7f8971a77dc4d2d0593b38f4673bf86a1223bf5d4",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Rift Haven",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 6",
+        "prerequisites": "The Duviri Paradox and selected Limbo"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Rift_Haven?oldid=2815937",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2815937"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Dragon/DragonLuckAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/Dragon/DragonLuckAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "39986f984e8691df9c402a257686144739be693a7e748a8d23385c82b6a6fd44",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Everlasting Ward",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Everlasting_Ward?oldid=2655110",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2655110"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Dragon/DragonLuckAugmentCard|data:vendor/syndicate/cephalon-suda",
+      "itemId": "mods:/Lotus/Powersuits/Dragon/DragonLuckAugmentCard",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9043d2e9de6793d4a7c4d47c90e55cd29eed61f087f4f5dd5e617d7526526aa1",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Everlasting Ward",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_cephalon_suda_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Everlasting_Ward?oldid=2655110",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2655110"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Dragon/DragonLuckAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Dragon/DragonLuckAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "38cf80edf1512b727265dc55461598b04c879dbcddb0e86ad31df0374711b72d",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Everlasting Ward",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 7",
+        "prerequisites": "The Duviri Paradox and selected Chroma"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Everlasting_Ward?oldid=2655110",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2655110"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Brawler/BrawlerPassiveAugmentCard|data:vendor/syndicate/steel-meridian",
+      "itemId": "mods:/Lotus/Powersuits/Brawler/BrawlerPassiveAugmentCard",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "039d469c6ed25dfbb93e087ff74d6668491dbbecb9aa2bc2b92fc6e33722fa56",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Rubble Heap",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_steel_meridian_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Rubble_Heap?oldid=2809731",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2809731"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Brawler/BrawlerPassiveAugmentCard|data:vendor/syndicate/red-veil",
+      "itemId": "mods:/Lotus/Powersuits/Brawler/BrawlerPassiveAugmentCard",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3b6bb9b7d16edd673fa8f9cde6be9f914f9b1d351d60557c144324542b9929c7",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Rubble Heap",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_red_veil_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Rubble_Heap?oldid=2809731",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2809731"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Brawler/BrawlerPassiveAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Brawler/BrawlerPassiveAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9dc4639cd74e159659779c2bbd10bd79d80809a695956ec3f8dabc006d70e3f0",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Rubble Heap",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 7",
+        "prerequisites": "The Duviri Paradox and selected Atlas"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Rubble_Heap?oldid=2809731",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2809731"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Ranger/RangerStealAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/Ranger/RangerStealAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "19810435dd481596c99b27c2e4ec256597eade5bf47fd739889f24bd8890be8a",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Infiltrate",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Infiltrate?oldid=2821666",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821666"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Ranger/RangerStealAugmentCard|data:vendor/syndicate/cephalon-suda",
+      "itemId": "mods:/Lotus/Powersuits/Ranger/RangerStealAugmentCard",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "1c8f6bda20165c15eaed567082ec713f5bb4ffe8e09e5c68f6545298b3e81f4b",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Infiltrate",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_cephalon_suda_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Infiltrate?oldid=2821666",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821666"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Ranger/RangerStealAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Ranger/RangerStealAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "1bc70911a06ade7f7cedf7aa5aaa52118562e90500d1de97b592acc9889d875c",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Infiltrate",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 8",
+        "prerequisites": "The Duviri Paradox and selected Ivara"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Infiltrate?oldid=2821666",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821666"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Sandman/SandmanSwarmAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/Sandman/SandmanSwarmAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "18060c2114247d3a05599ca5b36c0afba599cf398d35a06ec6dc8472cf2bd7d5",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Negation Armor",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Negation_Armor?oldid=2825915",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2825915"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Sandman/SandmanSwarmAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+      "itemId": "mods:/Lotus/Powersuits/Sandman/SandmanSwarmAugmentCard",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "07f1dd9fbeeabc556f3fe846562bbf9fe5167f463533ba4719f8e908d9c29024",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Negation Armor",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_arbiters_of_hexis_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Negation_Armor?oldid=2825915",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2825915"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Sandman/SandmanSwarmAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Sandman/SandmanSwarmAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d76ef46ec2f39cf5d0bcae9d7177350d8ac93c46427c763d3e6fecf96449a248",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Negation Armor",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 8",
+        "prerequisites": "The Duviri Paradox and selected Inaros"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Negation_Armor?oldid=2825915",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2825915"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Fairy/FairyFlightAugmentCard|data:vendor/syndicate/red-veil",
+      "itemId": "mods:/Lotus/Powersuits/Fairy/FairyFlightAugmentCard",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "df389a37c2277a093a9bdcdbba83eea86f60671581c3f6f786a53053ada11984",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Razorwing Blitz",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_red_veil_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Razorwing_Blitz?oldid=2821572",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821572"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Fairy/FairyFlightAugmentCard|data:vendor/syndicate/new-loka",
+      "itemId": "mods:/Lotus/Powersuits/Fairy/FairyFlightAugmentCard",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9ad5e6c2ddc565f47200343c92c9386c301763eed86f03aa50ab21eddc0397b3",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Razorwing Blitz",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_new_loka_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Razorwing_Blitz?oldid=2821572",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821572"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Fairy/FairyFlightAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Fairy/FairyFlightAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7d10b895d72db11507f85973ea066f8c035099f3f3d36d53ef2ed5e90a33cc34",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Razorwing Blitz",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 8",
+        "prerequisites": "The Duviri Paradox and selected Titania"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Razorwing_Blitz?oldid=2821572",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821572"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard|data:vendor/syndicate/steel-meridian",
+      "itemId": "mods:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2e3835f6047c9cf3b6d6b68bb17e4676759f1d650dc3c4029b7a8e7499e6f126",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Insatiable",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_steel_meridian_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Insatiable?oldid=2729774",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729774"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "84d333d809797245a72e965d609ff974943be9432160bf10cbadff99cb33969c",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Insatiable",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Insatiable?oldid=2729774",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729774"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ee937d724c652d138fa5d4078825aadc6cfdf71ba2dfc811bd3b0844068f2424",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Insatiable",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 9",
+        "prerequisites": "The Duviri Paradox and selected Nidus"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Insatiable?oldid=2729774",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729774"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Bard/BardCharmAugmentCard|data:vendor/syndicate/new-loka",
+      "itemId": "mods:/Lotus/Powersuits/Bard/BardCharmAugmentCard",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "593aee4e6bacd461e33769443977cdfaafe24f2a1e0a75ee23fdbd7a59559f52",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Conductor",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_new_loka_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Conductor?oldid=2729781",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729781"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Bard/BardCharmAugmentCard|data:vendor/syndicate/cephalon-suda",
+      "itemId": "mods:/Lotus/Powersuits/Bard/BardCharmAugmentCard",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "619de5fa5853e11c8931fef2c9be2144327cf842f5eb560b2b91fc2adaf8cd24",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Conductor",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_cephalon_suda_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Conductor?oldid=2729781",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729781"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Bard/BardCharmAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Bard/BardCharmAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a378c6b0c76fb0c8d2c896590dd21e6ec98d7b709834f22d5f52136fcac6bc4b",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Conductor",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 9",
+        "prerequisites": "The Duviri Paradox and selected Octavia"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Conductor?oldid=2729781",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729781"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Priest/PriestPactAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+      "itemId": "mods:/Lotus/Powersuits/Priest/PriestPactAugmentCard",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "28dda29087ab348be536f73e66598850e7347d8827ae2ee91a36b123cb30e401",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Lasting Covenant",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_arbiters_of_hexis_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Lasting_Covenant?oldid=2813508",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2813508"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Priest/PriestPactAugmentCard|data:vendor/syndicate/red-veil",
+      "itemId": "mods:/Lotus/Powersuits/Priest/PriestPactAugmentCard",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f66e23e9270931452161a2fe5e02c352c8455a2e6db5b4ff13013a6ef7f4f163",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Lasting Covenant",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_red_veil_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Lasting_Covenant?oldid=2813508",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2813508"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Priest/PriestPactAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Priest/PriestPactAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3919de478046cf7b475a3b47f71650192eeb6204367db0e1b979215e80aba357",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Lasting Covenant",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 9",
+        "prerequisites": "The Duviri Paradox and selected Harrow"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Lasting_Covenant?oldid=2813508",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2813508"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Glass/GlassFragmentAugmentCard|data:vendor/syndicate/new-loka",
+      "itemId": "mods:/Lotus/Powersuits/Glass/GlassFragmentAugmentCard",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "dbfb79d335eb84a3e196c00dbd8dfa22157c42c0dab4c7993b1d1950c1aa5646",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Spectrosiphon",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_new_loka_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Spectrosiphon?oldid=2676566",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2676566"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Glass/GlassFragmentAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+      "itemId": "mods:/Lotus/Powersuits/Glass/GlassFragmentAugmentCard",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "81b73964adde2ea2b1085501223975c13ef300fea939a4379ed402209ee9cb9d",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Spectrosiphon",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_arbiters_of_hexis_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Spectrosiphon?oldid=2676566",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2676566"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Glass/GlassFragmentAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Glass/GlassFragmentAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "07c2a84501a27bdfcc57bfde62ffb2b75df045219815b8179ca7dc82c1a8553e",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Spectrosiphon",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 10",
+        "prerequisites": "The Duviri Paradox and selected Gara"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Spectrosiphon?oldid=2676566",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2676566"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Khora/KhoraCrackAugmentCard|data:vendor/syndicate/steel-meridian",
+      "itemId": "mods:/Lotus/Powersuits/Khora/KhoraCrackAugmentCard",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a76724b94b54254590e0689424f68277c84ac3fb533232ff9ab94dc7716215de",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Accumulating Whipclaw",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_steel_meridian_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Accumulating_Whipclaw?oldid=2821681",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821681"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Khora/KhoraCrackAugmentCard|data:vendor/syndicate/red-veil",
+      "itemId": "mods:/Lotus/Powersuits/Khora/KhoraCrackAugmentCard",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0bd837f826389ff3d29991bc2c193033659afb0601bcb341f4a1dc5b493dc37f",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Accumulating Whipclaw",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_red_veil_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Accumulating_Whipclaw?oldid=2821681",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821681"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Khora/KhoraCrackAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Khora/KhoraCrackAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "012b3c525d8da9ef20c76ad0ed05f2a22436e3579fb1465e1c4bdad266a0e619",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Accumulating Whipclaw",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 10",
+        "prerequisites": "The Duviri Paradox and selected Khora"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Accumulating_Whipclaw?oldid=2821681",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2821681"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Revenant/RevenantMarkAugmentCard|data:vendor/syndicate/cephalon-suda",
+      "itemId": "mods:/Lotus/Powersuits/Revenant/RevenantMarkAugmentCard",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "add5afa7b76724c8e818cc7640cfeacea288a421d8955b1f086348c8d6c2e60c",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Thrall Pact",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_cephalon_suda_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Thrall_Pact?oldid=2729784",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729784"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Revenant/RevenantMarkAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/Revenant/RevenantMarkAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a74880bef2fb2bfabf7c8e5e5eeee0f05c2f923689026136fa2beaf7ef117ea1",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Thrall Pact",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Thrall_Pact?oldid=2729784",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729784"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Revenant/RevenantMarkAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Revenant/RevenantMarkAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ce1cfd0111d3d3abe8210fe5734df2259212f20f483ab1abf64685a8eb03b8ed",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Thrall Pact",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 10",
+        "prerequisites": "The Duviri Paradox and selected Revenant"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Thrall_Pact?oldid=2729784",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729784"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard|data:vendor/syndicate/steel-meridian",
+      "itemId": "mods:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "551b9195f645c43f498ac4e2bf5c0888665c9069323c2eb89cfc01433c28d297",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Blending Talons",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_steel_meridian_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Blending_Talons?oldid=2784639",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2784639"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard|data:vendor/syndicate/red-veil",
+      "itemId": "mods:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ecf3fdc9a2994630a3285bc7ee9193a95b2550ff573f17c4ccf274bccc88f51b",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Blending Talons",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_red_veil_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Blending_Talons?oldid=2784639",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2784639"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6f6ffff30518aaba5071b55614b746439beeffa5e290e5471c9f4136d9534b27",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Blending Talons",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 11",
+        "prerequisites": "The Duviri Paradox and selected Garuda"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Blending_Talons?oldid=2784639",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2784639"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Pacifist/PacifistFistAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+      "itemId": "mods:/Lotus/Powersuits/Pacifist/PacifistFistAugmentCard",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "341720ece0233bc89a5d3209f8f44665db9f28d82e8f560033a07768cb0938ae",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Reactive Storm",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_arbiters_of_hexis_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Reactive_Storm?oldid=2795617",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2795617"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Pacifist/PacifistFistAugmentCard|data:vendor/syndicate/new-loka",
+      "itemId": "mods:/Lotus/Powersuits/Pacifist/PacifistFistAugmentCard",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e0d3a5f066aecd7d4fd9f9d44ddc22187945267308c693c75390d76c13f6404e",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Reactive Storm",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_new_loka_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Reactive_Storm?oldid=2795617",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2795617"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/Pacifist/PacifistFistAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/Pacifist/PacifistFistAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ec8161ea91b72cd744fcce829f5e19317ce570f54875e8885badfaa0b33d9378",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Reactive Storm",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 11",
+        "prerequisites": "The Duviri Paradox and selected Baruuk"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Reactive_Storm?oldid=2795617",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2795617"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard|data:vendor/syndicate/the-perrin-sequence",
+      "itemId": "mods:/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b4a589a0556e3ac7d36ed570954d9c50fc38cf880b975dc7d8b52ff967f953db",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Blazing Pillage",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_perrin_sequence_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Blazing_Pillage?oldid=2729740",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729740"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard|data:vendor/syndicate/cephalon-suda",
+      "itemId": "mods:/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ffea1eae520de1b1cd43227c00508e3e5464eebcdf7f8c44cc1d82565c7a5be0",
+      "disposition": "Permanent faction purchase",
+      "fields": {
+        "identity": "Blazing Pillage",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "25,000 faction Standing",
+        "availability": "Permanent",
+        "prerequisites": "syndicate_cephalon_suda_rank5"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Blazing_Pillage?oldid=2729740",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729740"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
+    },
+    {
+      "key": "mods:/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard|data:node/duviri/endless-tier-7",
+      "itemId": "mods:/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "scope": "route",
+      "status": "verified",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "84085db782ed6094a4e044a8052ddb1baf702bb637c55f6ba56bea9638038efb",
+      "disposition": "Weekly selection, guaranteed on reaching tier 7",
+      "fields": {
+        "identity": "Blazing Pillage",
+        "quantity": "1 mod",
+        "chance": "Guaranteed on purchase or selected tier",
+        "cost": "None",
+        "availability": "Week 11",
+        "prerequisites": "The Duviri Paradox and selected Hildryn"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Blazing_Pillage?oldid=2729740",
+          "scope": "All acquisition bullets, faction rank and Standing, and periodic Circuit selection",
+          "version": "Wiki revision 2729740"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Weekly frame and augment selection",
+          "version": "Wiki revision 2832575"
+        }
+      ],
+      "nextAction": "Recheck the item page and Normal Circuit rotation after reward changes."
     }
   ]
 }

@@ -1666,6 +1666,16 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Cavia", verifiedOn: "2026-11-14", classification: "required", note: "Researcher is Cavia Rank 2 and follows Cavia Rank 1; it unlocks Bird 3's Coalescent Segment blueprint." }]
     },
     {
+        id: PR.SYNDICATE_CONCLAVE_RANK3,
+        validatedBySyndicate: { syndicateId: SY.CONCLAVE, rank: 3 },
+        label: "Conclave: Rank 3 (Tempest)",
+        category: "Syndicates",
+        description: "Unlocks Tempest-rank Conclave offerings.",
+        prerequisites: [],
+        progressionAfter: [PR.AWAKENING],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Conclave?oldid=2813487", verifiedOn: "2026-12-18", classification: "required", note: "Tempest is rank 3 and unlocks its vendor offerings." }]
+    },
+    {
         id: PR.SYNDICATE_CAVIA_RANK3,
         validatedBySyndicate: { syndicateId: SY.CAVIA, rank: 3 },
         label: "Cavia: Rank 3 (Colleague)",

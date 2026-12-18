@@ -3,6 +3,36 @@
   "revision": "2026-12-17",
   "overrides": [
     {
+      "id": "source.conclave.tempest-promotion",
+      "entity": "source",
+      "operation": "replace",
+      "targetKey": "data:conclave/tempest",
+      "scope": {
+        "id": "data:conclave/tempest"
+      },
+      "rationale": "Tempest promotion rewards require reaching Conclave rank 3. The source represents the one-time promotion choice.",
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Warframe Wiki: Conclave",
+          "recordKey": "Rank 3: Tempest",
+          "field": "Promotion reward and rank",
+          "sourceUrl": "https://wiki.warframe.com/w/Conclave?oldid=2813487",
+          "confidence": "verified"
+        }
+      ],
+      "expectedBeforeSha256": "ed82638ca0f4c6a1e9720265fa662bac461db206c121a0835d2fd286307e22e8",
+      "value": {
+        "id": "data:conclave/tempest",
+        "label": "Conclave: Tempest",
+        "type": "vendor",
+        "prereqIds": [
+          "hub_relay",
+          "syndicate_conclave_rank3"
+        ]
+      }
+    },
+    {
       "id": "source.activity.archon-hunt",
       "entity": "source",
       "operation": "add",

@@ -90,7 +90,7 @@ export function reconcileFactionAugmentOffers(routes: readonly AcquisitionRoute[
 }
 
 export function buildFactionAugmentReviews(routes: readonly AcquisitionRoute[]) {
-    return routes.filter(r => r.evidence.some(e => e.source === "warframe-wiki" && e.field === field))
+    return routes.filter(r => !r.id.startsWith("route:normal-circuit-augment-vendor/") && r.evidence.some(e => e.source === "warframe-wiki" && e.field === field))
         .sort((a, b) => a.id.localeCompare(b.id, "en")).map(r => ({
             key: r.rewardItemId + "|" + r.sourceId + "|faction-augment-offer",
             routeId: r.id, routeIds: [r.id], itemId: r.rewardItemId, sourceId: r.sourceId,
@@ -106,7 +106,7 @@ export function buildFactionAugmentReviews(routes: readonly AcquisitionRoute[]) 
 export function auditFactionAugmentOffers(routes: readonly AcquisitionRoute[], data: OfferData, mods: readonly Mod[],
     dropCommit: string, modCommit: string) {
     const index = buildIndex(data, mods);
-    const marked = routes.filter(r => r.evidence.some(e => e.source === "warframe-wiki" && e.field === field));
+    const marked = routes.filter(r => !r.id.startsWith("route:normal-circuit-augment-vendor/") && r.evidence.some(e => e.source === "warframe-wiki" && e.field === field));
     if (!marked.length) throw new Error("Faction augment review is empty.");
     const rebuilt = reconcileFactionAugmentOffers(marked, data, mods, new Set(), dropCommit, modCommit);
     for (const [i, route] of marked.entries()) {

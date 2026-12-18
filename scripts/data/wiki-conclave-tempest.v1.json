@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "revision": 2813487,
+  "rank": 3,
+  "title": "Tempest",
+  "promotionReward": "One free Tempest-rank Mod or Sigil",
+  "offers": [
+    {
+      "name": "Riv Comp-Guard Arm",
+      "standing": 30000
+    },
+    {
+      "name": "Riv Comp-Guard Chest",
+      "standing": 40000
+    },
+    {
+      "name": "Riv Comp-Guard Leg",
+      "standing": 30000
+    },
+    {
+      "name": "Ambition Sigil",
+      "standing": 13000
+    },
+    {
+      "name": "Volition Sigil",
+      "standing": 14000
+    },
+    {
+      "name": "Freedom Sigil",
+      "standing": 15000
+    },
+    {
+      "name": "Afterburn",
+      "standing": 25000
+    },
+    {
+      "name": "Rumbled",
+      "standing": 25000
+    },
+    {
+      "name": "Push & Pull",
+      "standing": 25000
+    },
+    {
+      "name": "Deceptive Bond",
+      "standing": 25000
+    },
+    {
+      "name": "Prism Guard",
+      "standing": 25000
+    },
+    {
+      "name": "Discharge Strike",
+      "standing": 25000
+    },
+    {
+      "name": "Ward Recovery",
+      "standing": 25000
+    },
+    {
+      "name": "Antimatter Mine",
+      "standing": 25000
+    },
+    {
+      "name": "Power of Three",
+      "standing": 25000
+    },
+    {
+      "name": "Mesa's Waltz",
+      "standing": 25000
+    },
+    {
+      "name": "Purging Slash",
+      "standing": 25000
+    },
+    {
+      "name": "Signal Flare",
+      "standing": 25000
+    },
+    {
+      "name": "Ice Wave Impedance",
+      "standing": 25000
+    },
+    {
+      "name": "Sapping Reach",
+      "standing": 25000
+    },
+    {
+      "name": "Shield Overload",
+      "standing": 25000
+    },
+    {
+      "name": "Singularity",
+      "standing": 25000
+    },
+    {
+      "name": "Iron Shrapnel",
+      "standing": 25000
+    },
+    {
+      "name": "Kinetic Collision",
+      "standing": 25000
+    },
+    {
+      "name": "Recharge Barrier",
+      "standing": 25000
+    },
+    {
+      "name": "Hysterical Fixation",
+      "standing": 25000
+    },
+    {
+      "name": "Purifying Flames",
+      "standing": 25000
+    },
+    {
+      "name": "Defiled Reckoning",
+      "standing": 25000
+    },
+    {
+      "name": "Tear Gas",
+      "standing": 25000
+    }
+  ]
+}

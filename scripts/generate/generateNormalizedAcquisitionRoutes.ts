@@ -1,3 +1,5 @@
+import { reconcileConclaveTempest } from "../lib/conclaveTempest";
+import { buildNormalCircuitAugments, normalCircuitAugmentIdentities } from "../lib/normalCircuitAugments";
 import { reconcileDistinctEnemyModTables } from "../lib/distinctEnemyModTables";
 import { reconcileLinkedEnemyMods, reviewedLinkedSources } from "../lib/linkedEnemyModBatches";
 import { reconcileSyzygyTables } from "../lib/syzygyModTables";
@@ -966,8 +968,11 @@ async function main(): Promise<void> {
     const factionOffersBytes = await readFile(path.join(ROOT, "external/warframe-drop-data/raw/syndicates.json"));
     const factionModsBytes = await readFile(path.join(ROOT, "external/warframe-items/raw/Mods.json"));
     const dropSync = JSON.parse(await readFile(path.join(ROOT, "external/warframe-drop-data/raw/.last-sync.json"), "utf8")) as { sourceCommitSha: string };
+    // These certified reviews depend on the faction enrichment below. Reapply it after refresh.
+    const augmentIds = new Set(normalCircuitAugmentIdentities(effectiveCatalog.recordsById).map(r => r.itemId));
+    const factionProtectedItems = new Set([...protectedItems].filter(id => !augmentIds.has(id)));
     const factionOffers = reconcileFactionAugmentOffers(landingDrops.routes, JSON.parse(factionOffersBytes.toString("utf8")),
-        JSON.parse(factionModsBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
+        JSON.parse(factionModsBytes.toString("utf8")), factionProtectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/faction-augment-offer-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, modCommit: wfcdSync.sourceCommitSha,
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), modsSha256: sha256SourceText(factionModsBytes.toString("utf8")),
@@ -1046,6 +1051,11 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: perita.removed }, null, 2) + "\n");
     const publishableRoutes = [...annotateConflictingTables(reconcileDistinctEnemyModTables(perita.routes, officialRows), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
         ...buildWeeklyTrackBoosters(officialRows, effectiveCatalog.recordsById)];
+    publishableRoutes.push(...buildNormalCircuitAugments(publishableRoutes, effectiveCatalog.recordsById));
+    const conclave = reconcileConclaveTempest(publishableRoutes);
+    publishableRoutes.splice(0, publishableRoutes.length, ...conclave.routes);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-tempest-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, entries: conclave.removed }), 9);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             entries: buildConclaveVariantSlotCrosswalk(publishableRoutes, officialRows) }, null, 2) + "\n");

@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 15176,
-  "routeCount": 52283,
+  "routesWithInheritedGates": 15208,
+  "routeCount": 52315,
   "byAvailability": {
     "currently-inaccessible": 67,
     "event-limited": 1601,
-    "permanent": 36338,
+    "permanent": 36369,
     "retired": 30,
-    "rotational": 457,
-    "unknown": 13790
+    "rotational": 490,
+    "unknown": 13758
   },
   "byPrerequisites": {
-    "known": 6072,
-    "partially-known": 16910,
+    "known": 6162,
+    "partially-known": 16852,
     "unknown": 29301
   },
   "bySourceKind": {
@@ -22,7 +22,7 @@
       "rotational": 1
     },
     "circuit": {
-      "rotational": 49,
+      "rotational": 82,
       "unknown": 11
     },
     "clan": {
@@ -67,7 +67,7 @@
       "permanent": 301,
       "retired": 22,
       "rotational": 83,
-      "unknown": 157
+      "unknown": 183
     },
     "quest": {
       "permanent": 1,
@@ -78,9 +78,9 @@
     },
     "vendor": {
       "event-limited": 37,
-      "permanent": 644,
+      "permanent": 675,
       "rotational": 84,
-      "unknown": 2185
+      "unknown": 2127
     }
   },
   "unknownSources": [
@@ -89,12 +89,12 @@
       "routes": 186
     },
     {
-      "sourceId": "data:vendor/syndicate/conclave",
-      "routes": 176
-    },
-    {
       "sourceId": "data:vendor/syndicate/ostron",
       "routes": 168
+    },
+    {
+      "sourceId": "data:vendor/syndicate/conclave",
+      "routes": 147
     },
     {
       "sourceId": "data:vendor/syndicate/cephalon-simaris",

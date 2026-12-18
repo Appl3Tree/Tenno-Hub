@@ -275,6 +275,8 @@ export const PR = {
     // (Track when specific rank-gated content becomes available)
     // =========================================================================
 
+    SYNDICATE_CONCLAVE_RANK3:       "syndicate_conclave_rank3",
+
     // The Quills (Cetus) — gates Amp tiers and Mask of the Revenant:
     SYNDICATE_QUILLS_RANK1:         "syndicate_quills_rank1",           // Mote — T1 Amp parts
     SYNDICATE_QUILLS_RANK2:         "syndicate_quills_rank2",           // Observer — T2 Amp parts + Mask of the Revenant

@@ -21,6 +21,10 @@ The baseline is `54eea79a168747c2e6124b9d162d778914f87c82`. The audit unions can
 
 Qualitative dependency closure finds 594 permanent and 361 conditional paths at baseline, and 1,845 permanent and 491 conditional paths in the candidate. It follows recipe and relic dependencies and excludes unclassified or unavailable routes. It ignores quantities, balances, progression and live windows. These paths do not establish completeness.
 
+## Current census
+
+The generated \`progress-metrics.v1.json\` is the current census and contains overlapping category counts, source-family work statuses and measurements for all acceptance gates. The candidate currently has 24,555 identities, 988 verified dispositions and 23,567 unverified dispositions. There are 13,173 identities without a recorded method after excluding verified non-items. Exact-key duplicate groups are zero, with cross-source review still open. One strict published-probability lead has conflicting rolls. Route deltas include migrations and enrichment.
+
 ## Reconciliation
 
 The exact-key duplicate detector reports zero groups. Semantic review remains open. The enemy resource crosswalk links matching parent and reward IDs. Official mod table fingerprints link complete distributions to exact WFCD parents. The named-mod crosswalk uses pinned names and paths.

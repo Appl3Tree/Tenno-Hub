@@ -10,6 +10,10 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/syndicate/conclave"
+        && route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki"
+            && e.dataset === "Warframe Wiki: Conclave" && e.field === "Tempest offers and one-time promotion choice"
+            && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "circuit" && route.context.difficulty === "Normal" && route.availability === "available"
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 33: Circuit")) return "rotational";
     if (route.sourceKind === "mission" && ["data:transient/duviri-murmur-invasion-rewards", "data:transient/duviri-murmur-invasion-rewards-steel-path"].includes(route.sourceId)
