@@ -2,13 +2,13 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was f06a7591. The original checkout contains unrelated changes and remains untouched.
+The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. The isolated worktree is `C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub`. At checkpoint `9a96a848`, it was clean and 57 commits ahead of `origin/main`. The original checkout contains unrelated changes and remains untouched.
 
-The candidate contains 24,555 identities, 52,136 routes and 1,890 recipes. There are 10,657 scoped field reviews covering 13,524 routes. Thirty acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,521 identities are in progress, 19,082 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is e2e190eccc346f8e5f4cb8a3da21c93d9153a028c09d1b99dddf383a8b08960f and the compressed SHA256 is bf0f4b795be8fa3f5d5abdb7ad01e8eadd92281cda075c83500e3db0ef27e2d8.
+The candidate contains 24,555 identities, 52,136 routes and 1,890 recipes. There are 10,819 scoped field reviews covering 13,686 routes. Thirty acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,545 identities are in progress, 19,058 pending and three blocked. Scoped reviews do not certify items. Structural paths are 1,918 permanent, 495 conditional and 22,142 unproven. The uncompressed route snapshot SHA256 is `bf847d833cff0b3f95197e3ec739b81353509b46c4c4467cf7feef862f93a181` and the compressed SHA256 is `864dcc7e919eadfab83ab4eec4adb43dd946d74cee2ded8184ae981b9bd49917`.
 
 | Milestone | State |
 | --- | --- |
-| M0 | In progress. Census and dependency closure exist. Initial browser comparison recorded; controlled performance and full journey comparison remain open. |
+| M0 | In progress. Census and dependency closure exist. Controlled performance and full journey comparison remain open. |
 | M1 | In progress. The source queue has 840 records, including 562 pending, 249 in progress, 15 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
@@ -17,11 +17,11 @@ The candidate contains 24,555 identities, 52,136 routes and 1,890 recipes. There
 
 ## Resume
 
-Read the goal and inspect git status in the isolated worktree. Start with the pending source queue in scripts/data/acquisition-overhaul/candidate-research-queue.v1.jsonl.gz and the source-gap ledger. Resolve the remaining source families with evidence, then continue exact-ID item completeness review in transitive-impact order. The three blocked identities are ControlModuleResourceBlueprint, GalliumResourceBlueprint and MorphicsResourceBlueprint. Their exported recipes exist, but current player acquisition remains unverified. Do not infer availability from recipe existence.
+Read the goal and inspect git status in the isolated worktree. Continue the source queue in `scripts/data/acquisition-overhaul/candidate-research-queue.v1.jsonl.gz` and the source-gap ledger, then exact-ID item completeness reviews in transitive-impact order. Preserve field evidence and fingerprints. Do not certify an item until alternative methods have been checked.
 
-The latest batch resolves Void Surplus 24-hour booster effects, Icebind three-day effects, Sortie three-day effects and the Sortie Legendary Core. Sortie duration evidence for Affinity and Resource Drop Chance is secondary and labeled inferred. Review migrations preserve the prior gaps. Applied booster effects are not inventory items.
+The three blocked identities are ControlModuleResourceBlueprint, GalliumResourceBlueprint and MorphicsResourceBlueprint. Their exported recipes exist, but current player acquisition remains unverified. Do not infer availability from recipe existence.
 
-The candidate and historical audits, production build, source and farming validators, focused tests, scoped lint and repeated snapshot generation passed. Non-optimizer shards 0 and 15 passed on retry after the initial fixture failure and timeout. The matched optimizer comparison remains inconclusive. No PR has been opened, merged or deployed. Do not mark the goal complete until all acceptance gates pass.
+The latest batch documents Plains mining and Thumper resource routes with evidence and uncertainty. Browser checks covered search, source details and a populated planner at phone, tablet and desktop widths. The non-optimizer regression passed 1,694 tests across 231 files in 20 shards. The separate optimizer regression is running with incremental results in the temporary report and is not yet a pass. Controlled browser performance comparison and the remaining source and item audits are open. No PR has been opened, merged or deployed. Do not mark the goal complete until all acceptance gates pass.
 
 ## Earlier checkpoints
 
