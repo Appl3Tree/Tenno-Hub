@@ -1,19 +1,32 @@
 import { createHash } from "node:crypto";
 import type { AcquisitionRoute, SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import snapshot from "../data/acquisition-overhaul/credit-blueprint-certifications.v1.json";
+import research from "../data/acquisition-overhaul/credit-weapon-blueprint-review-queue.v1.json";
 
-type Recipe = { creditsCost?: number; excludeFromMarket?: boolean; resultType?: string; consumeOnUse?: boolean };
+type Recipe = { creditsCost?: number; excludeFromMarket?: boolean; resultType?: string; consumeOnUse?: boolean; tradable?: boolean };
 
 /** Record exact Market blueprint purchases and reusable blueprint identity. */
 export function reconcileCreditBlueprintCertifications(routes: readonly AcquisitionRoute[], bytes: Buffer) {
     const recipes = JSON.parse(bytes.toString("utf8")) as Record<string, Recipe>;
     const sha = createHash("sha256").update(bytes).digest("hex");
     const updates = new Map<string, AcquisitionRoute>();
-    if (snapshot.schemaVersion !== 1 || snapshot.entries.length !== 11) throw new Error("Review credit blueprint batch.");
+    const weaponEvidence = new Map(research.entries.map(e => [e.itemId, e]));
+    if (snapshot.schemaVersion !== 1 || new Set(snapshot.entries.map(e => e.itemId)).size !== snapshot.entries.length) throw new Error("Review credit blueprint batch.");
     for (const entry of snapshot.entries) {
         const path = entry.itemId.slice("items:".length), recipe = recipes[path];
         const matches = routes.filter(r => r.rewardItemId === entry.itemId);
         const route = matches[0];
+        const consumed = "consumed" in entry && entry.consumed === true;
+        if (consumed) {
+            const proof = weaponEvidence.get(entry.itemId);
+            const title = entry.page.replaceAll("_", " ");
+            const lines = proof?.acquisitionExcerpt?.split("\n").map(l => l.trim()).filter(Boolean) ?? [];
+            if (!proof || !["certified", "ready for review"].includes(proof.status) || !proof.structuralCheck
+                || proof.revision !== entry.revision || proof.wikiTitle !== title || proof.result !== entry.result
+                || proof.price !== entry.price || lines[0] !== "The " + title + "'s blueprint can be purchased from the [[Market]]."
+                || lines[1] !== "{{BuildAutomatic|type=Weapon}}" || recipe?.tradable !== false)
+                throw new Error("Review pinned weapon blueprint evidence: " + entry.itemId);
+        }
         if (matches.length !== 1 || !route || route.sourceId !== "data:market/credits" || route.rewardAlias.value !== entry.name
             || recipe?.creditsCost !== entry.price || recipe.excludeFromMarket || recipe.resultType !== entry.result
             || recipe.consumeOnUse !== ("consumed" in entry && entry.consumed === true) || route.costs.length !== 1 || route.costs[0]?.currencyId !== "currency:credits"

@@ -36436,14 +36436,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -36465,11 +36467,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Galatine Blueprint at items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Galatine?oldid=2785109",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2785109"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "4a9f560ad923c30205b8eea447e37b4eb74890a5d3e59be4e282ba224d6ab41f"
+      "fingerprint": "1d80e102ddf951f70b1b5b5a3f9e5315db5cc574a9f78701b9ab5c03e6277125"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint|data:market/credits",
@@ -36596,14 +36608,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -36625,11 +36639,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Karyst Blueprint at items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Karyst?oldid=2785088",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2785088"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "16a69ffb2c41298b498a8055d27dda7915ba30472c7f5aa054ff74e8be4e1a6b"
+      "fingerprint": "6760dd65f11be359272f2d12908016bc4fcd0c96ddae63a0e0405be0c5b0b054"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint|data:market/credits",
@@ -36676,14 +36700,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 65,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":65000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -36705,25 +36731,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Kronen Blueprint at items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kronen?oldid=2804652",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2804652"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "360464b5d7ebd1453f397478efc6c6bf1bae16f04bbc48b8df941c1790ba3bf6"
+      "fingerprint": "af0d3fcf52116a0bba0d2a6a404f892a5bf06c657bf1d5dc1a023d4c59c5a5bd"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 40,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":40000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -36745,11 +36783,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Kama Blueprint at items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kama?oldid=2785111",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2785111"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "c23a29c6e9dfb27c224b1a5257f2fa70c668c5c6a4bbbb9239042108665abfa9"
+      "fingerprint": "ede5a4a8ef6282f9a51e7759ecd377f1d430480fa490759eecb08bb01320c359"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint|data:market/credits",
@@ -36876,14 +36924,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 15,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -36905,25 +36955,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Twin Vipers Blueprint at items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Twin_Vipers?oldid=2659222",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2659222"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "e31077b3e4c7fac30ef82c0518148a040b9b5f1319426aba500096810f3fc827"
+      "fingerprint": "15b4d5f64fcbb5c88a7177c2b32708a6bbf0c6ebbff3e0d97cdb445d4c02825b"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -36945,11 +37007,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Astilla Blueprint at items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Astilla?oldid=2789966",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2789966"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "bd045bb5417ac12d9c5dc5333dbd6b1ddccfecde2231bcf1499b9f7ae7dd4a17"
+      "fingerprint": "e41203fdff16be70ded31de40057846406fc6465ec9dc56c1a99520ed4247b3d"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint|data:market/credits",
@@ -36996,14 +37068,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37025,11 +37099,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Mutalist Cernos Blueprint at items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mutalist_Cernos?oldid=2825414",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2825414"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b5f10e398f1532ce99e5db21cfa0929db671b60ac7f8947c2d26e27a11e790f6"
+      "fingerprint": "0e3c6554bf93c21b13293b0ee04fb9546e50e8d1f84050ec9147add6adba3146"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint|data:market/credits",
@@ -37248,14 +37332,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37277,11 +37363,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Ripkas Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ripkas?oldid=2785086",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2785086"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "0b61388772111e998e290c1feb52adb6841e2711d7ddc023a72df62859470ce3"
+      "fingerprint": "3f24d35f10b7595aba16c43c71d11d1708a78d532c823854d34063de3285d98d"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint|data:market/credits",
@@ -37328,14 +37424,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37357,11 +37455,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Dual Ether Blueprint at items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Ether?oldid=2785093",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2785093"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "21b0134ce8cbf28228988b89ccd830cc44abf43ac68ea623814d2ce469f911f1"
+      "fingerprint": "ed4e28542e038a0edeed31b3261ed00c4bc189c2b066fe107f31aa53c136eb8f"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint|data:market/credits",
@@ -37448,14 +37556,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37477,25 +37587,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Corinth Blueprint at items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Corinth?oldid=2804717",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2804717"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "c655d3e45ac3af69d1a05776797ce936ae3b751860b63624c638c3476b243e56"
+      "fingerprint": "a339d5bd53e0dd9537836476c81513a1647289d69a532c9f80242afd5f6c131c"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37517,25 +37639,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Destreza Blueprint at items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Destreza?oldid=2817294",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2817294"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "05ac874c863890293d0e3301cce2a1bd2e11c8b474d53e84b77d5a8e7465e443"
+      "fingerprint": "8529a26158c57dcb333a389ac681d8fb123e1995596ed61e84ffd82ed4737875"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37557,25 +37691,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Halikar Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Halikar?oldid=2786834",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2786834"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "4029e7a5c5558c8374656ff3398f1fc0a8e46801e57f21259c69b1c710c33803"
+      "fingerprint": "50244dd60e8959bd65a42cf1a4c447049e7be6ade21290787eb455e68ab113dc"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 40,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":40000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37597,25 +37743,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Tigris Blueprint at items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tigris?oldid=2814722",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2814722"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "05ce62397dbb8339dca3ae11e7b8e8107c54f3ff6b170a4b6175922be62ca25a"
+      "fingerprint": "ceb12048ae206a440128a5e8cc608523708f7f1ccf4be3e6a5696ff531004385"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37637,25 +37795,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Cernos Blueprint at items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cernos?oldid=2825415",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2825415"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "1024dcfb67c120684a9e8fc84fd796f2224e6fbf4e4a6fa748384dde696a7dbf"
+      "fingerprint": "4a79d2c3ddd3d7096ca9dc0e6b2844681b43050333a6120c405054d7dc3af401"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37677,11 +37847,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Exergis Blueprint at items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Exergis?oldid=2821993",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2821993"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "73491b0a1f1a4868c37d43514ffa246f6fc46856ac0627474dd266bdc5ff24bd"
+      "fingerprint": "a71fc6f3955b339fd09e3800e6baa3e31c2cbf1ec6d0f8c5ec96826172a7da14"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint|data:market/credits",
@@ -37808,14 +37988,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 40,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":40000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37837,11 +38019,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Quatz Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Quatz?oldid=2795343",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2795343"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "c253cca3042c16a4bf3f2fa2252aacf410aa17006c84dc416d50a09d4fdc3cb8"
+      "fingerprint": "8ade575674c8050c4541f25dfb4c910b1a5eb500988ed0e0db64f7e1f1ebba12"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint|data:market/credits",
@@ -37888,14 +38080,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 15,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37917,25 +38111,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Furax Blueprint at items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Furax?oldid=2817297",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2817297"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "02034de6dc5b8beec438cf769f7aba635e4d3a43c67293334a4352b8d679ef6b"
+      "fingerprint": "de7be037a3aeb0255721dab840ecf49dcd46f697c9fac7ddded9d2e9aa85beff"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 15,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37957,11 +38163,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Sibear Blueprint at items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Sibear?oldid=2825760",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2825760"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "25b0cccef2e67529517416fd2c3fa4f8444978f7b92836aec634a4e6874b19ad"
+      "fingerprint": "a472d58d5402d22309f82dd3e97e9aa2c079012d1575a2870cd9855bd90533ff"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint|data:market/credits",
@@ -38100,14 +38316,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 55,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":55000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -38129,25 +38347,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Ohma Blueprint at items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ohma?oldid=2822582",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2822582"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "6cae01cf354acac96a355c75dd3428e0fc20b59b6cfa9c9f3a05bb9b99b8d875"
+      "fingerprint": "9f10482aa9d54b98a1f132b22d99ce9c3e8975dec74f407fb3b6af7bcb603ad0"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 40,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":40000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -38169,25 +38399,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Nagantaka Blueprint at items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nagantaka?oldid=2825411",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2825411"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "84af7621b910df9dd2f31259ec63fca519c1c8846c4268d29d3036e53a7a0e7f"
+      "fingerprint": "93a6e66b484ed3ea39c9a170de98a68d1376067aeb4f8be1d421e7cc190e08ef"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -38209,11 +38451,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Paris Blueprint at items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Paris?oldid=2825424",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2825424"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "c4c8f53cbf380b9e6c4f08e5a60f9f6bac8d32f47aa8b890adec3a16c38a2167"
+      "fingerprint": "24265b4282bfec250afe8f6cf2916c61323f2ba11df7b8fbd2f79976f2c9e9f2"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint|data:market/credits",
@@ -38260,14 +38512,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -38289,11 +38543,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Tonkor Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tonkor?oldid=2814723",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2814723"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "f8b9a40b3fd014864a9675aa6faf7f1ccde1f4da024ba3336f2c82a059a8d025"
+      "fingerprint": "db5d9b02bece7e44b316fed13b1d5422539414b1d8bf602e60c7315051d3d8e9"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:market/credits",
@@ -38500,14 +38764,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -38529,11 +38795,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Lesion Blueprint at items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lesion?oldid=2805596",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2805596"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "7a467140f65340c18d5dcf4f0c8f47a9ca8e48fd8b2ba5cdda91bd9d249a4ce4"
+      "fingerprint": "72edd65ec4a62bc13ef79e0b33890397fb39ba773ee65c5d347440288586280f"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint|data:market/credits",
@@ -38580,14 +38856,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -38609,11 +38887,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Ether Sword Blueprint at items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ether_Sword?oldid=2636921",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2636921"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "f9b3004dd25c5e2a7b84b93a6f40df1cec951ffe014bc564e61f52c6e7e6859e"
+      "fingerprint": "76339b3af745481071a695e533a01abaca78660525ff30ec451bcd1aa2c58906"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint|data:market/credits",
@@ -38700,14 +38988,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 15,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -38729,25 +39019,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Twin Basolk Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Twin_Basolk?oldid=2658997",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2658997"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "2aa94183c96f318147038341f2baced43c788e9470f0b66db777dc9c6c70eeee"
+      "fingerprint": "72da39d784a16ff7985528b30f22ca3efe75b00a9d9c95fcdc69bf096cd0d721"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 40,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":40000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -38769,25 +39071,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Dual Kamas Blueprint at items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Kamas?oldid=2785095",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2785095"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b019fe228dbc5424a97f9c8d198b0df5479d63a04dd65730d4294eb191c8a3d3"
+      "fingerprint": "8c0603a16bfdefd27fbd3165ac1c24d711734ddaf32c23c8c53e0a2728771db4"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -38809,11 +39123,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Hek Blueprint at items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hek?oldid=2814692",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2814692"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "774e566dd33adddc25374c0d5ec976aa72202bacecfacf9a03fc523f7ad63328"
+      "fingerprint": "e7de58df1ad76fbbcefefb94d376132e55969430a3698255609ee1742959dd37"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint|data:market/credits",
@@ -38860,14 +39184,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -38889,11 +39215,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Volnus Blueprint at items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Volnus?oldid=2789899",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2789899"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b8c60b48b759d01e5c7157221f32263aa59d0401f6e42638e35cbf200699d0f3"
+      "fingerprint": "9b1ac846556212335680909279a88f01cce97fcbc2af633a4e47acf6dc3c824f"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint|data:market/credits",
@@ -38980,14 +39316,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39009,11 +39347,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Nami Solo Blueprint at items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nami_Solo?oldid=2817303",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2817303"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "806da833e5dd82c8fa9f232f3876ac3159491f26536af89cd11dcf3b87d74e29"
+      "fingerprint": "db1dc39e978fab3cc46ac342b18fa8829a1e5e35aa5dcba043f18ed39170c8c7"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint|data:market/credits",
@@ -39100,14 +39448,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39129,11 +39479,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Dual Cleavers Blueprint at items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Cleavers?oldid=2721146",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2721146"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "891a374dc3af75ae21ec17e19269b4d7118c12e5e940ed09bda1dbc85a7b7f6a"
+      "fingerprint": "0f03e058757c3981abb033f217657f609e575117a0453d569ef7dc3c5a494f94"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint|data:market/credits",
@@ -39180,14 +39540,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39209,11 +39571,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Viper Blueprint at items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Viper?oldid=2785054",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2785054"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "88d6b43c42b79d6aaac69888004f72f4b22d2ada0e833a18ad4b289b10a19411"
+      "fingerprint": "7428b3a49ca85cff793b6498da0181dd4bfa9d05da3df48414ee07ac3a4f77ba"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint|data:market/credits",
@@ -39300,14 +39672,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 15,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39329,11 +39703,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Hirudo Blueprint at items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hirudo?oldid=2804457",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2804457"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "9a2ba93b5537b781c0b678cdcecb9ac0d447467c0a4345fdcca8da844b33dea4"
+      "fingerprint": "3569ed2791265445bf584ebc662ecd9c554a14d707a4972f61816e330431034d"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint|data:market/credits",
@@ -39380,14 +39764,16 @@
       "itemId": "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39409,11 +39795,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Krohkur Blueprint at items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Krohkur?oldid=2721160",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2721160"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "1a8bf8150d64ee2af20100c536b14910ae9d92ac4ced67808d515a9482eb12cb"
+      "fingerprint": "7a610101842010a9f806dc11333d5fa09939177854be9d0ca3e3061df5d5db23"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint|data:market/credits",
@@ -39460,14 +39856,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 40,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":40000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39489,11 +39887,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Harpak Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Harpak?oldid=2814691",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2814691"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "d36d6267cfcb2707137ae513bbfd10176a30c2db11da2c6d6777e97013986843"
+      "fingerprint": "b5dd65668570ed2d477d7908e81e6170daa9f35bf5e4b840659a32ebeb1cfe9d"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint|data:market/credits",
@@ -39552,14 +39960,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39581,11 +39991,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Angstrum Blueprint at items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Angstrum?oldid=2816957",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2816957"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "3fdd70b28d3928c335614e6f10eaac3c71c967e8636fb3cac0f7475f71985ab2"
+      "fingerprint": "631363ae5430a54195ca10f7af27ad44c4099dc39e19014b1379792c37d9bea4"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint|data:market/credits",
@@ -40016,14 +40436,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -40045,11 +40467,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Knell Blueprint at items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Knell?oldid=2820977",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2820977"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "13abeef00c93a4a72edfcfd7b4226388a58dd2683635039a1831a19b3ff9937b"
+      "fingerprint": "a535c51b0a521868e1933a49db97af26ea87fa2e50b91456b6b494e28c4345eb"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint|data:market/credits",
@@ -40136,14 +40568,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 15,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -40165,11 +40599,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Obex Blueprint at items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Obex?oldid=2817304",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2817304"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "fb8d1af13d2f1820c6eccfd0d75dabe661c10d55f535ce61dba90f1738e40541"
+      "fingerprint": "30b0c301612bfdd304678502b81a3b66888ccb1ffe976e239f570fae0b8a0183"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint|data:market/credits",
@@ -40256,14 +40700,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -40285,11 +40731,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Dual Keres Blueprint at items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Keres?oldid=2677801",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2677801"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "2c6a906f620238ad34bb72e0fd0d1865da4e9e4eb2abfb9ae8f2e91be67a7549"
+      "fingerprint": "90505ffb7a43f718133780eb591995188bd9fef9969f9a4792b290bbcb42a031"
     },
     {
       "key": "items:/Lotus/Types/Recipes/SentinelRecipes/DethCubeSentinelBlueprint|data:market/credits",
@@ -40336,14 +40792,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -40365,11 +40823,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Kohm Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kohm?oldid=2789970",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2789970"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "63dce60946d5c35246eab629c6af25f716b5a5fb1cf4c901e28a0a359d85dcdb"
+      "fingerprint": "bf0e5e65a72af91c333734239c1463ec0848152316928bf174152efffdbbc501"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint|data:market/credits",
@@ -40760,14 +41228,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -40789,25 +41259,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Dragon Nikana Blueprint at items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Dragon_Nikana?oldid=2797803",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2797803"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "f44ff5da15f0ce1b79561a05471fff4f48a863f8bfaf3c1a2fce757bfbd32d5f"
+      "fingerprint": "f9fe19b1cff67048ec943861586e2852f5df6f1d0f72ebe872b6f80ade9ae295"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -40829,11 +41311,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Ninkondi Blueprint at items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ninkondi?oldid=2785116",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2785116"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "06e70280c68a5204438b6fcfe9bf3045f45dce27419ea95805d833f335457a08"
+      "fingerprint": "7d478d0b868f657996481a719a203c36883695b1f78fa677bdd86c8192efd034"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint|data:market/credits",
@@ -40920,14 +41412,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 15,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -40949,25 +41443,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Grakata Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Grakata?oldid=2814688",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2814688"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "eb6a252f7be17e6769a60d921127a9ff2528148524f62d316a8973b850ae6667"
+      "fingerprint": "93a2e43b652c7dc7253e8728121e73f0bd15fba74da53645bfc31b4efd0d438a"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 50,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":50000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -40989,11 +41495,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Ether Reaper Blueprint at items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ether_Reaper?oldid=2822672",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2822672"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "994e4ae901ddbd141bf2d610c96c761b468defbe6ba8d9d5d93bc6f961711a26"
+      "fingerprint": "e16bfb13520e3e991060fb672af89387195d1439e5d77af0899601fce05f1388"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint|data:market/credits",
@@ -41200,14 +41716,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -41229,11 +41747,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Atomos Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Atomos?oldid=2817258",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2817258"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "2735408af8cd3cb071b405974fff68bb674388cc7f6f87c1ccd9ea57c70dc08e"
+      "fingerprint": "aa994a378d259ed77533bb3a1bc69c019d39812cf51cd59b8100d84d9d5885b6"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint|data:market/credits",
@@ -41265,14 +41793,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -41294,11 +41824,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Zhuge Blueprint at items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Zhuge?oldid=2825408",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2825408"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "c0a9c1865a6a701f51327a98caf5694790f301cc4c01827104ad37ae78db5262"
+      "fingerprint": "f32a31b76c775837d791db21e8085d689612ec960207103f9957171387b31ec3"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint|data:market/credits",
@@ -41557,14 +42097,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -41586,11 +42128,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Fusilai Blueprint at items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fusilai?oldid=2691183",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2691183"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "303d5cc5289211969d42d77d03eaa26e12f98aafe671a57e85d337cca273c535"
+      "fingerprint": "e128c8dafae99d0562f4b4c2fdb86673535f1978c00b7b02e389ce1aa677f925"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint|data:market/credits",
@@ -41757,14 +42309,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 15,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -41786,11 +42340,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Bolto Blueprint at items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Bolto?oldid=2784084",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2784084"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "f6b631fa429dcf0bf29b39cf109d24c4610f0788fb60e71163a71828e89be368"
+      "fingerprint": "62c41a3aefbc85dbfe710c69c33e155a0ddc1baaa8eb4041f4977f8c606b2adb"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint|data:market/credits",
@@ -41877,14 +42441,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -41906,11 +42472,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Hystrix Blueprint at items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hystrix?oldid=2807654",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2807654"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "5ae9263b9c0d90ae81c3229a25f6a35fa6953721e48d6a35d6647e101a4336b6"
+      "fingerprint": "6e422bc82161a85f093d241ad7612e41504e54e359c3a7790b7501320db886b3"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:market/credits",
@@ -42037,14 +42613,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 50,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":50000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42066,11 +42644,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Soma Blueprint at items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Soma?oldid=2816891",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2816891"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "875569b02ab3bbfabfc4a5f4ef35032e4d220ba1527d3b97b72360a95ff5cdac"
+      "fingerprint": "45daffbefd5d67380d959fa8232dfefd21b3265ee942070609357e5c4ef6bd1d"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint|data:market/credits",
@@ -42317,14 +42905,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42346,25 +42936,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Magnus Blueprint at items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Magnus?oldid=2721167",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2721167"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "2a6dd28a53b8972841307c1bf2b0a7693ca94d8cc06aa09f44c0255bafad75ab"
+      "fingerprint": "2ed4998aab645260d46d302f6c426f75b01fc2e821a055e1997182e3644e06ba"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42386,11 +42988,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Redeemer Blueprint at items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Redeemer?oldid=2813910",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2813910"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "48aa7bd502eb75e5a2331a44f2d174bafb7769502e27fb171ea093fe4196d925"
+      "fingerprint": "c57fdf05a93e36021ada6d9746cfb906865c224ea151ad06335fecad42cfcadd"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint|data:market/credits",
@@ -42477,14 +43089,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42506,11 +43120,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Proboscis Cernos Blueprint at items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Proboscis_Cernos?oldid=2825413",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2825413"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "0a560dec9884c657033abb0d6c49a1e43610f4b8595d4cac32eb208839fef1ef"
+      "fingerprint": "81872f833b45276a933e6d620f66b3d27298f34ff41c9ea0858248b1f4053a65"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint|data:market/credits",
@@ -42557,14 +43181,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42586,11 +43212,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Sobek Blueprint at items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Sobek?oldid=2814716",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2814716"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "54d8601600a6323a10b5b218cec33862603597a39228a4a2088efc2a8e4b7b0e"
+      "fingerprint": "1db17299eb657b2f07ab7360feb330c77f65ec686c0b09a522ddf2397360d2e9"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint|data:market/credits",
@@ -42637,14 +43273,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42666,25 +43304,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Plinx Blueprint at items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Plinx?oldid=2658019",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2658019"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b3c3f7a2fc9a3f7cac92a39b7bf248f5f5bb0fe7f8135847b443d35ed90ca7df"
+      "fingerprint": "e3dfde115471cc1fe5ada5c512ff0a370981f7011912c5bbf61b728606f2171f"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42706,25 +43356,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Atterax Blueprint at items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Atterax?oldid=2691608",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2691608"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "fa112e08d27e6cc1bcf692a4927c7fb46aeffbee2138f08fbf05177b72fa4dc4"
+      "fingerprint": "45f0dc69d999cae89d87e0e619e5631356fab455eab6cae80adb6daa5c83d6ea"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42746,25 +43408,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Arca Titron Blueprint at items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Arca_Titron?oldid=2823478",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2823478"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "a4505dd81ec78c11b5f67ab2487dbd845ca8119994784c3bb73b0dac5c852950"
+      "fingerprint": "f5b42b845fab290d48cc789a9a04b2f2c44a37bccb4ec773e4c259e20a62c5fc"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 40,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":40000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42786,25 +43460,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Kulstar Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kulstar?oldid=2821061",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2821061"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "ad08c7dd946e4fb81dbcbed7648a5276f76f97c04505807d781935a6df3dc93f"
+      "fingerprint": "f86c447993d71ca371503626eae70ac66a1f6655755e69d682bf71bbc22a5bef"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42826,11 +43512,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Tetra Blueprint at items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tetra?oldid=2814720",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2814720"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "20d60dcdbb15221b0f50da15678f4a53986239222fb929dccc13e14d5fb1044f"
+      "fingerprint": "b9a19b276bf7d5858ce8b76c75cfe712287f142a66efa4de9bae50e652076244"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint|data:market/credits",
@@ -42929,14 +43625,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42958,11 +43656,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Panthera Blueprint at items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Panthera?oldid=2814709",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2814709"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "7b2a3ec5051ac16cd5edbdb6752dbceb67a3e950a82101c0190468728cdfb636"
+      "fingerprint": "16774f2d5e76538e9fbd0187c4f4b915c19423337a79884cd5d7c45cc7894c10"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint|data:market/credits",
@@ -43169,14 +43877,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -43198,25 +43908,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Sarpa Blueprint at items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Sarpa?oldid=2785104",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2785104"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "48d1306b8a455d98dd82c73a8f8c742326bf05433a440ce99c7f749cf1aeddec"
+      "fingerprint": "69cdc804220d806f26babb94b5284971c7d78ab0e674f704a6e870283d68774e"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.",
+        "prerequisites": "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -43238,11 +43960,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Galvacord Blueprint at items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Galvacord?oldid=2789879",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2789879"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "4bd6c583050c361d68c28520a587a3239d82580613b26a456a0250a74b279e97"
+      "fingerprint": "76ddf3b2fac8b31ac7581bca7373df2f2f9d59dd3333c9112bf3b5e0af41d1c2"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint|data:market/credits",

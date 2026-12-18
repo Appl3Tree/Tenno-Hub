@@ -183,6 +183,13 @@ const report = {
         jadeWeaponExchanges: routes.filter(r => r.sourceId === "data:vendor/earth/ordis/vestigial-motes" && r.costs.some(c => c.amount === 300)).length,
         jadeExchangeRoutes: routes.filter(r => r.sourceId === "data:vendor/earth/ordis/vestigial-motes" && r.costs.some(c => c.amount !== 300)).length },
     research: { itemQueue: queue.length, itemStatuses: histogram(queue.map(x => x.status)),
+        creditWeaponBlueprintInventory: (() => {
+            const inventory = JSON.parse(readFileSync(dir + "credit-weapon-blueprint-review-queue.v1.json", "utf8")) as { entries: { itemId: string }[] };
+            const pinned = JSON.parse(readFileSync(dir + "credit-blueprint-certifications.v1.json", "utf8")) as { entries: { itemId: string; consumed?: boolean }[] };
+            const done = new Set(pinned.entries.filter(e => e.consumed).map(e => e.itemId));
+            return { total: inventory.entries.length, certified: inventory.entries.filter(e => done.has(e.itemId)).length,
+                remaining: inventory.entries.filter(e => !done.has(e.itemId)).length };
+        })(),
         itemCompletionPercent: Number((100 * (certified + nonItems) / items.length).toFixed(3)),
         scopedFieldReviews: summary.research.fieldReviews, reviewedRoutes: summary.research.reviewedRoutes,
         sourceQueue: sourceQueue.length, sourceStatuses: histogram(sourceQueue.map(x => x.status)),

@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,017 are fully verified, including 96 acquisition dispositions and 921 non-item dispositions. 23,538 remain unverified with unknown acquisition dispositions. 12,965 lack a recorded direct method or recipe. Ledger completion is 4.142%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,078 are fully verified, including 157 acquisition dispositions and 921 non-item dispositions. 23,477 remain unverified with unknown acquisition dispositions. 12,965 lack a recorded direct method or recipe. Ledger completion is 4.39%. The source queue is 14 of 840 verified.
 
 The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,398 unknown-chance routes, including 24 explicitly unpublished chances. 1 documented probability lead remains conflicting. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
 
-The latest batch certifies eight Market weapon blueprints, bringing the pinned Credit Market blueprint batch to 11. Exact results, costs, purchase conditions and alternative routes were checked against Wiki revisions and the official recipe export. The Mastery Rank gate applies to crafting the weapon. The prior reusable blueprint and Radiant corrections remain in place.
+The Credit Market weapon blueprint inventory contains 136 identities, with 69 certified and 67 awaiting individual review. The latest batch certifies 61 standard, single-method purchases against pinned Wiki acquisition sections and official recipes. The pinned Credit blueprint batch now contains 72 acquisitions. Exceptions retain their evidence and remain open.
 
 Against the pinned baseline, 14,202 route IDs were added, 8,090 removed, and 30,491 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: inventory the remaining Credit Market weapon blueprint cohort against exact official recipe results and Wiki acquisition sections. Review ambiguous pages and additional routes individually before certification. Continue the full item and source queues. The optimizer queue remains unchanged.
+Next task: inspect the 67 exceptional weapon blueprints. Start with Duviri Circuit projections attached to weapon blueprints, verifying the actual reward identities and separating Junction grants of built weapons from blueprint grants. Continue the full item and source queues. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

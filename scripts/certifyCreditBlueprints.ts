@@ -12,7 +12,7 @@ const items = new Map(gunzipSync(readFileSync(dir + "candidate-items.v1.jsonl.gz
     .map(line => { const item = JSON.parse(line) as { id: string; recipeIds: string[] }; return [item.id, item] as const; }));
 const ledger = JSON.parse(readFileSync(dir + "research-reviews.v1.json", "utf8"));
 const certificates = JSON.parse(readFileSync(dir + "item-certifications.v1.json", "utf8"));
-for (const entry of snapshot.entries.filter(e => "consumed" in e && e.consumed)) {
+for (const entry of snapshot.entries.filter(e => "consumed" in e && e.consumed && !certificates.items.some((c: { itemId: string }) => c.itemId === e.itemId))) {
     const selected = routes.filter(r => r.rewardItemId === entry.itemId).sort((a,b) => a.id.localeCompare(b.id));
     const route = selected[0], item = items.get(entry.itemId), key = entry.itemId + "|data:market/credits";
     const review = ledger.reviews.find((r: { key: string }) => r.key === key);

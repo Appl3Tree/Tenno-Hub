@@ -97,6 +97,555 @@
       "price": 20000,
       "result": "/Lotus/Weapons/Tenno/Pistols/HarlequinGun/HarlequinPistols",
       "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint",
+      "name": "Angstrum Blueprint",
+      "page": "Angstrum",
+      "revision": 2816957,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint",
+      "name": "Arca Titron Blueprint",
+      "page": "Arca_Titron",
+      "revision": 2823478,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Corpus/Melee/Hammer/CorpusHammerWeapon",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint",
+      "name": "Astilla Blueprint",
+      "page": "Astilla",
+      "revision": 2789966,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/TnGlassShotgun/TnGlassShotgunGun",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint",
+      "name": "Atomos Blueprint",
+      "page": "Atomos",
+      "revision": 2817258,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint",
+      "name": "Atterax Blueprint",
+      "page": "Atterax",
+      "revision": 2691608,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Grineer/Melee/GrineerWhip/GrineerWhip",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint",
+      "name": "Bolto Blueprint",
+      "page": "Bolto",
+      "revision": 2784084,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Pistol/CrossBow",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint",
+      "name": "Cernos Blueprint",
+      "page": "Cernos",
+      "revision": 2825415,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Bows/AntlerBow/AntlerBow",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint",
+      "name": "Corinth Blueprint",
+      "page": "Corinth",
+      "revision": 2804717,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/TnHeavyShotgun/TnHeavyShotgunGun",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint",
+      "name": "Destreza Blueprint",
+      "page": "Destreza",
+      "revision": 2817294,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/TnoRapier/TnoRapier",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint",
+      "name": "Dragon Nikana Blueprint",
+      "page": "Dragon_Nikana",
+      "revision": 2797803,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/LowKatana",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint",
+      "name": "Dual Cleavers Blueprint",
+      "page": "Dual_Cleavers",
+      "revision": 2721146,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/DualCleaverWeapon",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint",
+      "name": "Dual Ether Blueprint",
+      "page": "Dual_Ether",
+      "revision": 2785093,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualEtherSword",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint",
+      "name": "Dual Kamas Blueprint",
+      "page": "Dual_Kamas",
+      "revision": 2785095,
+      "price": 40000,
+      "result": "/Lotus/Weapons/Tenno/Melee/DualKamas/DualKamas",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint",
+      "name": "Dual Keres Blueprint",
+      "page": "Dual_Keres",
+      "revision": 2677801,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/QuillSword/QuillDualSwords",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint",
+      "name": "Ether Reaper Blueprint",
+      "page": "Ether_Reaper",
+      "revision": 2822672,
+      "price": 50000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Scythe/EtherScytheWeapon",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint",
+      "name": "Ether Sword Blueprint",
+      "page": "Ether_Sword",
+      "revision": 2636921,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/LongSword/EtherSword",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint",
+      "name": "Exergis Blueprint",
+      "page": "Exergis",
+      "revision": 2821993,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Corpus/LongGuns/CrpShapeBlast/CrpShapeBlastShotgun",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint",
+      "name": "Furax Blueprint",
+      "page": "Furax",
+      "revision": 2817297,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Fist/Fist",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint",
+      "name": "Fusilai Blueprint",
+      "page": "Fusilai",
+      "revision": 2691183,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/ThrowingWeapons/GlassKunai/GlassKunaiWeapon",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint",
+      "name": "Galatine Blueprint",
+      "page": "Galatine",
+      "revision": 2785109,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/GreatSword/TennoGreatSword",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint",
+      "name": "Galvacord Blueprint",
+      "page": "Galvacord",
+      "revision": 2789879,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Corpus/Melee/Whips/CrpShockGrip/CrpShockGripWhipWeapon",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint",
+      "name": "Grakata Blueprint",
+      "page": "Grakata",
+      "revision": 2814688,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/GrnAssaultRifle",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint",
+      "name": "Halikar Blueprint",
+      "page": "Halikar",
+      "revision": 2786834,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint",
+      "name": "Harpak Blueprint",
+      "page": "Harpak",
+      "revision": 2814691,
+      "price": 40000,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrnHarpoonGun/GrnHarpoonGun",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint",
+      "name": "Hek Blueprint",
+      "page": "Hek",
+      "revision": 2814692,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/Shotgun/QuadShotgun",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint",
+      "name": "Hirudo Blueprint",
+      "page": "Hirudo",
+      "revision": 2804457,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Infested/Melee/InfWFAccompanyingSparring/InfestedKogake",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint",
+      "name": "Hystrix Blueprint",
+      "page": "Hystrix",
+      "revision": 2807654,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/Pistols/QuillDartgun/QuillDartGunWeapon",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint",
+      "name": "Kama Blueprint",
+      "page": "Kama",
+      "revision": 2785111,
+      "price": 40000,
+      "result": "/Lotus/Weapons/Tenno/Melee/DualKamas/SingleKama",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint",
+      "name": "Karyst Blueprint",
+      "page": "Karyst",
+      "revision": 2785088,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/KrisDagger/KrisDagger",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint",
+      "name": "Knell Blueprint",
+      "page": "Knell",
+      "revision": 2820977,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Pistols/TnPriestPistolScope/TnPriestPistolWeapon",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint",
+      "name": "Kohm Blueprint",
+      "page": "Kohm",
+      "revision": 2789970,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrnSpark/GrnSparkRifle",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint",
+      "name": "Krohkur Blueprint",
+      "page": "Krohkur",
+      "revision": 2721160,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/GrnEgyptSwdWeapon",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint",
+      "name": "Kronen Blueprint",
+      "page": "Kronen",
+      "revision": 2804652,
+      "price": 65000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Tonfa/TonfaContestWinner/TennoTonfa",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint",
+      "name": "Kulstar Blueprint",
+      "page": "Kulstar",
+      "revision": 2821061,
+      "price": 40000,
+      "result": "/Lotus/Weapons/Grineer/Pistols/GrnTorpedoPistol/GrnTorpedoPistol",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint",
+      "name": "Lesion Blueprint",
+      "page": "Lesion",
+      "revision": 2805596,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Infested/Melee/TipedoStaff/InfTipedoStaff",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint",
+      "name": "Magnus Blueprint",
+      "page": "Magnus",
+      "revision": 2721167,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Pistols/Magnum/Magnum",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint",
+      "name": "Mutalist Cernos Blueprint",
+      "page": "Mutalist_Cernos",
+      "revision": 2825414,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Infested/Bow/InfCernosBow/InfCernos",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint",
+      "name": "Nagantaka Blueprint",
+      "page": "Nagantaka",
+      "revision": 2825411,
+      "price": 40000,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/GarudaCrossbow/GarudaCrossbow",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint",
+      "name": "Nami Solo Blueprint",
+      "page": "Nami_Solo",
+      "revision": 2817303,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/TennoCutlass",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint",
+      "name": "Ninkondi Blueprint",
+      "page": "Ninkondi",
+      "revision": 2785116,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Nunchaku/Nunchaku/Nunchaku",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint",
+      "name": "Obex Blueprint",
+      "page": "Obex",
+      "revision": 2817304,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint",
+      "name": "Ohma Blueprint",
+      "page": "Ohma",
+      "revision": 2822582,
+      "price": 55000,
+      "result": "/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint",
+      "name": "Panthera Blueprint",
+      "page": "Panthera",
+      "revision": 2814709,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/Miter/TnoMiter",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint",
+      "name": "Paris Blueprint",
+      "page": "Paris",
+      "revision": 2825424,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Bows/HuntingBow",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint",
+      "name": "Plinx Blueprint",
+      "page": "Plinx",
+      "revision": 2658019,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Corpus/Pistols/CrpSonificBlastor/CrpBlastorWeapon",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint",
+      "name": "Proboscis Cernos Blueprint",
+      "page": "Proboscis_Cernos",
+      "revision": 2825413,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Tenno/Bows/PrimeDerelictCernos/DerelictCernos",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint",
+      "name": "Quatz Blueprint",
+      "page": "Quatz",
+      "revision": 2795343,
+      "price": 40000,
+      "result": "/Lotus/Weapons/Grineer/Pistols/GrnAmphisPistol/GrnAmphisPistol",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint",
+      "name": "Redeemer Blueprint",
+      "page": "Redeemer",
+      "revision": 2813910,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Gunblade/TnoGunblade",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint",
+      "name": "Ripkas Blueprint",
+      "page": "Ripkas",
+      "revision": 2785086,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Grineer/Melee/GrineerClaws/GrnClaws",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint",
+      "name": "Sarpa Blueprint",
+      "page": "Sarpa",
+      "revision": 2785104,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Gunblade/GunbladeAutomatic/TnoGunbladeAutomatic",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint",
+      "name": "Sibear Blueprint",
+      "page": "Sibear",
+      "revision": 2825760,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Hammer/IceHammer/IceHammer",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint",
+      "name": "Sobek Blueprint",
+      "page": "Sobek",
+      "revision": 2814716,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/Shotgun/DoubleBarrelShotgun",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint",
+      "name": "Soma Blueprint",
+      "page": "Soma",
+      "revision": 2816891,
+      "price": 50000,
+      "result": "/Lotus/Weapons/Tenno/Rifle/TennoAR",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint",
+      "name": "Tetra Blueprint",
+      "page": "Tetra",
+      "revision": 2814720,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Corpus/LongGuns/CorpusUMP/CorpusUMP",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint",
+      "name": "Tigris Blueprint",
+      "page": "Tigris",
+      "revision": 2814722,
+      "price": 40000,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint",
+      "name": "Tonkor Blueprint",
+      "page": "Tonkor",
+      "revision": 2814723,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrnGrenadeLauncher/GrnGrenadeLauncher",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint",
+      "name": "Twin Basolk Blueprint",
+      "page": "Twin_Basolk",
+      "revision": 2658997,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Grineer/Melee/GrnDualFireAxe/GrnDualFireAxe",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint",
+      "name": "Twin Vipers Blueprint",
+      "page": "Twin_Vipers",
+      "revision": 2659222,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Akimbo/AkimboViperPistols",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint",
+      "name": "Viper Blueprint",
+      "page": "Viper",
+      "revision": 2785054,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Grineer/GrineerPistol/GrineerLightPistol",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint",
+      "name": "Volnus Blueprint",
+      "page": "Volnus",
+      "revision": 2789899,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Hammer/GlassHammer/GlassHammer",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint",
+      "name": "Zhuge Blueprint",
+      "page": "Zhuge",
+      "revision": 2825408,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/RepeatingCrossbow/RepeatingCrossbow",
+      "consumed": true
     }
   ]
 }

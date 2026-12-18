@@ -659,3 +659,7 @@ Three exact reusable blueprint purchases were checked against pinned Wiki revisi
 ## Credit weapon blueprint checkpoint
 
 Eight exact weapon blueprint Market purchases were checked against pinned Wiki acquisition sections and official recipes. The Mastery Rank reference distinguishes crafting from blueprint purchase. Candidate audit, progress generation, focused tests and scoped lint pass.
+
+## Credit weapon blueprint inventory checkpoint
+
+The pinned inventory covers 136 weapon blueprint identities. Sixty-one additional standard purchases are certified, with 67 exceptions retained for individual review. Candidate audit, focused tests, scoped ESLint and progress checks pass.

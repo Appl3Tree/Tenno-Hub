@@ -5,19 +5,19 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 96,
+    "certifiedAcquisition": 157,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 1017,
-    "remainingUnverified": 23538,
+    "fullyVerifiedIncludingNonItems": 1078,
+    "remainingUnverified": 23477,
     "statuses": {
       "pending": 18777,
-      "in progress": 4758,
-      "verified": 1017,
+      "in progress": 4697,
+      "verified": 1078,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13886,
     "unprovenStructuralPath": 21743,
-    "unknownAcquisitionDisposition": 23538,
+    "unknownAcquisitionDisposition": 23477,
     "noRecordedMethodExcludingNonItems": 12965,
     "blockedAcquisition": 3
   },
@@ -37,7 +37,7 @@
     "addedRouteIds": 14202,
     "removedRouteIds": 8090,
     "changedExistingRouteIds": 30491,
-    "creditBlueprintsCertified": 11,
+    "creditBlueprintsCertified": 72,
     "radiantProfitTakerSlotsReviewed": 8,
     "radiantVoidStormRewardsCorrected": 45,
     "radiantMissionIdentityCorrections": 29,
@@ -109,12 +109,17 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4758,
-      "verified": 1017,
+      "in progress": 4697,
+      "verified": 1078,
       "blocked": 3,
       "pending": 18777
     },
-    "itemCompletionPercent": 4.142,
+    "creditWeaponBlueprintInventory": {
+      "total": 136,
+      "certified": 69,
+      "remaining": 67
+    },
+    "itemCompletionPercent": 4.39,
     "scopedFieldReviews": 12406,
     "reviewedRoutes": 15178,
     "sourceQueue": 840,
@@ -129,8 +134,8 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 1017,
-      "unverified": 23538,
+      "verified": 1078,
+      "unverified": 23477,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
@@ -396,8 +401,8 @@
     },
     "Components": {
       "identities": 2258,
-      "verified": 21,
-      "unverified": 2237,
+      "verified": 82,
+      "unverified": 2176,
       "noRecordedMethod": 353
     },
     "Resources": {
