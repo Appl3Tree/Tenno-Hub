@@ -17,7 +17,7 @@ The candidate contains 24,555 identities, 51,987 routes and 1,890 recipes. There
 
 ## Validation checkpoint
 
-The non-optimizer suite passed 1,709 tests across 237 files. The search performance checkpoint is committed as 886c9911. Individual optimizer comparisons for timed-out shards 41 and 51 are running with a 480-second test timeout. The persisted partial comparison contains 3 completed cases. Continue with the original `--retry-report` and `--compare-workdir` command recorded in the validation notes, using this partial report with `--resume-report`. Complete all remaining optimizer shards and compare failures. The goal remains open with no pull request, merge or deployment.
+The non-optimizer suite passed 1,709 tests across 237 files. The search performance checkpoint is committed as 886c9911. Individual optimizer comparisons for timed-out shards 41 and 51 are running with a 480-second test timeout. The persisted partial comparison contains 3 completed cases. Check for an existing comparison process before resuming. Its live report is in the system temporary directory as tenno-acquisition-optimizer-timedout-comparison.json. Continue with the original `--retry-report` and `--compare-workdir` command recorded in the validation notes, using this partial report with `--resume-report`. Complete all remaining optimizer shards and compare failures. The goal remains open with no pull request, merge or deployment.
 
 ## Resume
 
