@@ -1,3 +1,4 @@
+import { reconcileRailjackBattleEnemyDrops, buildRailjackBattleEnemyReviews, type RailjackBattleWiki } from "./lib/railjackBattleModEnemyDrops";
 import { reconcileRailjackPointOfInterestCaches, buildRailjackPointOfInterestReviews } from "./lib/railjackPointOfInterestCaches";
 import { ADDITIONAL_RESOURCE_CACHE_FAMILIES, RARE_RESOURCE_CACHE_FAMILIES, reconcileRareResourceCaches, reconcileResourceCacheFamilies, buildResourceCacheFamilyReviews } from "./lib/resourceCacheFamilies";
 import { reconcileOrokinCellCaches, buildOrokinCellCacheReviews } from "./lib/orokinCellCaches";
@@ -1024,6 +1025,20 @@ if (candidate) {
         && r.context.gameMode === "Caches").sort((a,b) => a.id.localeCompare(b.id));
     if (cacheCrosswalk.officialSha256 !== cacheOfficial.sha256 || researchFingerprint(expectedCaches) !== researchFingerprint(actualCaches))
         throw new Error("Stale Orokin Cell cache crosswalk.");
+    const railjackEnemyWiki = JSON.parse(await readFile("scripts/data/acquisition-overhaul/railjack-battle-mod-wiki-tables.v1.json", "utf8")) as RailjackBattleWiki;
+    const railjackEnemyCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/railjack-battle-enemy-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+        officialSha256: string; previous: typeof routes };
+    const railjackEnemyExpected = reconcileRailjackBattleEnemyDrops(railjackEnemyCrosswalk.previous, familyOfficial.rows, railjackEnemyWiki, familyOfficial.sha256).routes.sort((a,b) => a.id.localeCompare(b.id));
+    const railjackEnemyIds = new Set(railjackEnemyCrosswalk.previous.map(r => r.id));
+    const railjackEnemyActual = routes.filter(r => railjackEnemyIds.has(r.id)).sort((a,b) => a.id.localeCompare(b.id));
+    if (railjackEnemyCrosswalk.officialSha256 !== familyOfficial.sha256 || railjackEnemyActual.length !== 113
+        || researchFingerprint(railjackEnemyExpected) !== researchFingerprint(railjackEnemyActual))
+        throw new Error("Stale Railjack Battle mod enemy crosswalk.");
+    for (const expected of buildRailjackBattleEnemyReviews(routes)) {
+        const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
+        if (!saved || saved.fingerprint !== expected.fingerprint || saved.status !== expected.status || saved.scope !== expected.scope)
+            throw new Error("Stale Railjack enemy review: " + expected.key);
+    }
     const railjackMigrations = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/railjack-poi-review-migrations.v1.auto.json.gz")).toString("utf8")) as {
         schemaVersion: number; reason: string; entries: Array<{ priorReview: { key: string; fingerprint: string }; priorRoute: typeof routes[number] }> };
     if (railjackMigrations.schemaVersion !== 1 || !railjackMigrations.reason || railjackMigrations.entries.length !== 84
@@ -1154,7 +1169,9 @@ for (const review of reviews.reviews) {
         }
     }
     if (!review.fingerprint) continue;
-    const facts = review.scope === "recipe" ? recipesById.get(review.sourceId) : routeFacts.get(review.key);
+    const facts = review.scope === "recipe" ? recipesById.get(review.sourceId)
+        : review.scope === "railjack-battle-enemy-drop" ? [...(routeFacts.get(review.key) ?? [])]
+            .sort((a,b) => (a as { id: string }).id.localeCompare((b as { id: string }).id)) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);
     }

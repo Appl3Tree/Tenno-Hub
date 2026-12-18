@@ -571,3 +571,9 @@ Fourteen focused tests, the candidate and currency crosswalk audits, farming ava
 Further review of the six Wiki mod drop tables and the Empyrean mission description confirms that the published tables are Point of Interest rewards. The prior derelict interpretation was incorrect. Grineer missions may assign a POI, and the published payout chance applies when it is completed. The Nu-gua Mines chart entry is resolved through its official source alias.
 
 All 84 cache slots now map to current nodes, and all 69 currency-cache source IDs map to chart variants. The prior 84 reviews and route facts are archived and fingerprinted. The candidate and currency audits, 14 focused tests, farming audits, search audit, scoped lint and production build pass. The optimizer queue remains unchanged.
+
+## Railjack enemy-drop evidence validation
+
+The official crosswalk covers 113 enemy routes for six Battle mods. The pinned Wiki tables corroborate 42 unique sources. Seventy-one routes remain unconfirmed, including conflicting enemy tables and sources absent from the Wiki drop list. Five quantities were recovered. The 110 scoped reviews preserve the independent 15% mod-drop trigger and conditional item chance.
+
+The focused tests, candidate audit, farming availability and obtainability audits, search audit, scoped lint, TypeScript and production build pass. The existing large-chunk warning remains. The optimizer queue is unchanged.

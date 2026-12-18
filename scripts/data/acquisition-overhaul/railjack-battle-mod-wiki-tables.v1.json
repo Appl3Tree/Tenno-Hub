@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "scope": "Rendered Wiki Enemy Drop Tables, pinned revisions. Percentages are table selection and conditional item chance.",
+  "tables": {
+    "Countermeasures": {
+      "revision": 2821829,
+      "url": "https://wiki.warframe.com/w/Countermeasures?oldid=2821829",
+      "rows": [
+        {
+          "enemy": "Axio Gox",
+          "trigger": 0.15,
+          "chance": 0.6981,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Exo Outrider",
+          "trigger": 0.15,
+          "chance": 0.5152,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Gyre Outrider",
+          "trigger": 0.15,
+          "chance": 0.7241,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Kosma Outrider",
+          "trigger": 0.15,
+          "chance": 0.7587999999999999,
+          "quantity": 1
+        },
+        {
+          "enemy": "Exo Outrider",
+          "trigger": 0.15,
+          "chance": 0.5152,
+          "quantity": 1
+        },
+        {
+          "enemy": "Gyre Outrider",
+          "trigger": 0.15,
+          "chance": 0.7241,
+          "quantity": 1
+        },
+        {
+          "enemy": "Kosma Outrider",
+          "trigger": 0.15,
+          "chance": 0.7587999999999999,
+          "quantity": 1
+        },
+        {
+          "enemy": "Orm Gox",
+          "trigger": 0.15,
+          "chance": 0.5152,
+          "quantity": 1
+        },
+        {
+          "enemy": "Vorac Gox",
+          "trigger": 0.15,
+          "chance": 0.7182,
+          "quantity": 1
+        }
+      ]
+    },
+    "Munitions Vortex": {
+      "revision": 2821831,
+      "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+      "rows": [
+        {
+          "enemy": "Axio Basilisk",
+          "trigger": 0.15,
+          "chance": 0.0553,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Axio Basilisk",
+          "trigger": 0.15,
+          "chance": 0.0924,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Exo Taktis",
+          "trigger": 0.15,
+          "chance": 0.3697,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Gyre Flak",
+          "trigger": 0.15,
+          "chance": 0.18489999999999998,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Orm Harpi",
+          "trigger": 0.15,
+          "chance": 0.1232,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Taro Basilisk",
+          "trigger": 0.15,
+          "chance": 0.1232,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Vorac Basilisk",
+          "trigger": 0.15,
+          "chance": 0.151,
+          "quantity": 1
+        },
+        {
+          "enemy": "Exo Taktis",
+          "trigger": 0.15,
+          "chance": 0.2211,
+          "quantity": 1
+        },
+        {
+          "enemy": "Gyre Flak",
+          "trigger": 0.15,
+          "chance": 0.1106,
+          "quantity": 1
+        },
+        {
+          "enemy": "Orm Harpi",
+          "trigger": 0.15,
+          "chance": 0.0737,
+          "quantity": 1
+        },
+        {
+          "enemy": "Vorac Basilisk",
+          "trigger": 0.15,
+          "chance": 0.1106,
+          "quantity": 1
+        }
+      ]
+    },
+    "Blackout Pulse": {
+      "revision": 2822167,
+      "url": "https://wiki.warframe.com/w/Blackout_Pulse?oldid=2822167",
+      "rows": [
+        {
+          "enemy": "Axio Basilisk",
+          "trigger": 0.15,
+          "chance": 0.0067,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Axio Basilisk",
+          "trigger": 0.15,
+          "chance": 0.011200000000000002,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Exo Taktis",
+          "trigger": 0.15,
+          "chance": 0.011200000000000002,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Gyre Flak",
+          "trigger": 0.15,
+          "chance": 0.0168,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Taro Basilisk",
+          "trigger": 0.15,
+          "chance": 0.011200000000000002,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Vorac Basilisk",
+          "trigger": 0.15,
+          "chance": 0.0137,
+          "quantity": 1
+        },
+        {
+          "enemy": "Exo Taktis",
+          "trigger": 0.15,
+          "chance": 0.0067,
+          "quantity": 1
+        },
+        {
+          "enemy": "Gyre Flak",
+          "trigger": 0.15,
+          "chance": 0.0101,
+          "quantity": 1
+        },
+        {
+          "enemy": "Vorac Basilisk",
+          "trigger": 0.15,
+          "chance": 0.0067,
+          "quantity": 1
+        }
+      ]
+    },
+    "Tether": {
+      "revision": 2821835,
+      "url": "https://wiki.warframe.com/w/Tether?oldid=2821835",
+      "rows": [
+        {
+          "enemy": "Axio Gox",
+          "trigger": 0.15,
+          "chance": 0.0346,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Exo Outrider",
+          "trigger": 0.15,
+          "chance": 0.0635,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Gyre Outrider",
+          "trigger": 0.15,
+          "chance": 0.0037,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Kosma Outrider",
+          "trigger": 0.15,
+          "chance": 0.0316,
+          "quantity": 1
+        },
+        {
+          "enemy": "Exo Outrider",
+          "trigger": 0.15,
+          "chance": 0.0635,
+          "quantity": 1
+        },
+        {
+          "enemy": "Gyre Outrider",
+          "trigger": 0.15,
+          "chance": 0.0037,
+          "quantity": 1
+        },
+        {
+          "enemy": "Kosma Outrider",
+          "trigger": 0.15,
+          "chance": 0.0316,
+          "quantity": 1
+        },
+        {
+          "enemy": "Orm Gox",
+          "trigger": 0.15,
+          "chance": 0.0556,
+          "quantity": 1
+        },
+        {
+          "enemy": "Vorac Gox",
+          "trigger": 0.15,
+          "chance": 0.0029,
+          "quantity": 1
+        }
+      ]
+    },
+    "Particle Ram": {
+      "revision": 2821832,
+      "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+      "rows": [
+        {
+          "enemy": "Elite Exo Flak",
+          "trigger": 0.15,
+          "chance": 0.0137,
+          "quantity": 1
+        },
+        {
+          "enemy": "Exo Flak",
+          "trigger": 0.15,
+          "chance": 0.0101,
+          "quantity": 1
+        }
+      ]
+    },
+    "Shatter Burst": {
+      "revision": 2821834,
+      "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+      "rows": [
+        {
+          "enemy": "Corpus Ramsled",
+          "trigger": 0.15,
+          "chance": 0.3553,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Exo Flak",
+          "trigger": 0.15,
+          "chance": 0.3455,
+          "quantity": 1
+        },
+        {
+          "enemy": "Elite Orm Basilisk",
+          "trigger": 0.15,
+          "chance": 0.3455,
+          "quantity": 1
+        },
+        {
+          "enemy": "Exo Flak",
+          "trigger": 0.15,
+          "chance": 0.2529,
+          "quantity": 1
+        },
+        {
+          "enemy": "Orm Basilisk",
+          "trigger": 0.15,
+          "chance": 0.2529,
+          "quantity": 1
+        }
+      ]
+    }
+  }
+}

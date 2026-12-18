@@ -107174,6 +107174,3749 @@
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard|data:enemymod/axio-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard",
+      "sourceId": "data:enemymod/axio-basilisk",
+      "routeIds": [
+        "local-route:e02ba27c52b216b1da103259"
+      ],
+      "fingerprint": "2ea8065d5432b5076a68c443f94b874325c87d7a6ea8b19dde966ec590f158f0",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0553,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard|data:enemymod/elite-axio-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard",
+      "sourceId": "data:enemymod/elite-axio-basilisk",
+      "routeIds": [
+        "local-route:5e88b5bc35d7f08293823b75"
+      ],
+      "fingerprint": "60fa0eb7da56cefa09fca5ea87a609d09e902757c755b02e9d5fc649be073a21",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0924,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard|data:enemymod/elite-exo-taktis",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard",
+      "sourceId": "data:enemymod/elite-exo-taktis",
+      "routeIds": [
+        "official-route:2a0762414535c204eb984cf2"
+      ],
+      "fingerprint": "99c3d3f27b950dce966d66f4721738221eafd436e579ad2d6d0ca4391e560be4",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.3697,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard|data:enemymod/elite-gyre-flak",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard",
+      "sourceId": "data:enemymod/elite-gyre-flak",
+      "routeIds": [
+        "local-route:edd6e3ddd398880fa60f3efb"
+      ],
+      "fingerprint": "d10f09678908edd7e58db9959c5e46a2e96030b3e591ffacea68232122b141db",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.18489999999999998,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard|data:enemymod/elite-orm-harpi",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard",
+      "sourceId": "data:enemymod/elite-orm-harpi",
+      "routeIds": [
+        "official-route:f4ba27f061bd3cc03b8032a2"
+      ],
+      "fingerprint": "38186d28e78d6ba35a2977ea76670b35ae99a5878eb6ea221c5943cda9f1535c",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.1232,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard|data:enemymod/elite-taro-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard",
+      "sourceId": "data:enemymod/elite-taro-basilisk",
+      "routeIds": [
+        "local-route:31eaaf35e2c28e3e25584fcf"
+      ],
+      "fingerprint": "ed783ec50c94c69123350f09a39900b44f35cfc4d4ed1acdeb3dc0bed8790895",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.1232,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard|data:enemymod/elite-vorac-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard",
+      "sourceId": "data:enemymod/elite-vorac-basilisk",
+      "routeIds": [
+        "local-route:f4dc45b412672e50955b6a74"
+      ],
+      "fingerprint": "56f61913589446d8a81cc089b1ceb3943d4878748d78e8d921e807b9610b5f68",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.151,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard|data:enemymod/exo-taktis",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard",
+      "sourceId": "data:enemymod/exo-taktis",
+      "routeIds": [
+        "local-route:c13dfc1d0d3fbca124c60b96"
+      ],
+      "fingerprint": "07d1f18b78a36e6942ee52c6aae47d2847061c9dd32bf9bd9ed959f87825b6ee",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2211,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard|data:enemymod/gyre-flak",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard",
+      "sourceId": "data:enemymod/gyre-flak",
+      "routeIds": [
+        "local-route:fca251778518a1b4951b8814"
+      ],
+      "fingerprint": "aa607e5e4e1f15de596a9ae71139ba3754caad674ed67375ce76e25dd9827516",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.1106,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard|data:enemymod/orm-harpi",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard",
+      "sourceId": "data:enemymod/orm-harpi",
+      "routeIds": [
+        "official-route:b2a5e0ae41cee70fb608fe6e"
+      ],
+      "fingerprint": "b919e1a6af5140378822d7740700e15b9dd9c4ad314b7eb0524c14b0968a69c3",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0737,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard|data:enemymod/vorac-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard",
+      "sourceId": "data:enemymod/vorac-basilisk",
+      "routeIds": [
+        "local-route:f693b36349e82b67435957fa"
+      ],
+      "fingerprint": "4378b44871ccb8e1a32bfd09cdc930fab4d6b060535e7f221e3a693ec2b1fe42",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.1106,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Munitions_Vortex?oldid=2821831",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard|data:enemymod/axio-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard",
+      "sourceId": "data:enemymod/axio-basilisk",
+      "routeIds": [
+        "local-route:81706a575975ff1fc4caf72f"
+      ],
+      "fingerprint": "650889b0434c0a03ea5e22dc2d5aa382650c4b39e7eac953f15ac2135935d5e3",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0067,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Blackout_Pulse?oldid=2822167",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard|data:enemymod/elite-axio-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard",
+      "sourceId": "data:enemymod/elite-axio-basilisk",
+      "routeIds": [
+        "local-route:0fda071993319a4e08910ee0"
+      ],
+      "fingerprint": "000148ce3ea35a81e41ad19f83f114b5c8925b3bdf49bcb5155d50183735a46c",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.011200000000000002,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Blackout_Pulse?oldid=2822167",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard|data:enemymod/elite-exo-taktis",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard",
+      "sourceId": "data:enemymod/elite-exo-taktis",
+      "routeIds": [
+        "official-route:06710f2dbcbc3ac64e925279"
+      ],
+      "fingerprint": "01b217ca7903ac98599fa7b7b08ab08344f320a9ce31ecb83a886df50a182605",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.011200000000000002,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Blackout_Pulse?oldid=2822167",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard|data:enemymod/elite-gyre-flak",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard",
+      "sourceId": "data:enemymod/elite-gyre-flak",
+      "routeIds": [
+        "local-route:a4234ca2fc38084ea757d90c"
+      ],
+      "fingerprint": "2cc2a63aeb899028b42e7adf58126fe9d015dce4a4596d3b92d57cd5502283f6",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0168,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Blackout_Pulse?oldid=2822167",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard|data:enemymod/elite-taro-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard",
+      "sourceId": "data:enemymod/elite-taro-basilisk",
+      "routeIds": [
+        "local-route:3163ca9ac279d3f5ea6b33e3"
+      ],
+      "fingerprint": "c38970903b7d9e43c87c7741e01de61e1244495b42f3742ae3655138ebbbd325",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.011200000000000002,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Blackout_Pulse?oldid=2822167",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard|data:enemymod/elite-vorac-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard",
+      "sourceId": "data:enemymod/elite-vorac-basilisk",
+      "routeIds": [
+        "local-route:1cb0f302aaec24c9f87ec207"
+      ],
+      "fingerprint": "6998de16185395da2d47136eacc96bbfde316603b5ec3c043f9f8922f7ea3694",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0137,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Blackout_Pulse?oldid=2822167",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard|data:enemymod/exo-taktis",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard",
+      "sourceId": "data:enemymod/exo-taktis",
+      "routeIds": [
+        "local-route:7b9cc835d62e69a676ee10f5"
+      ],
+      "fingerprint": "1e492c7bcbbd6b40e394cdb6fe122f128ad5f3d2b8bbbcde66167d714154a547",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0067,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Blackout_Pulse?oldid=2822167",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard|data:enemymod/gyre-flak",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard",
+      "sourceId": "data:enemymod/gyre-flak",
+      "routeIds": [
+        "local-route:da8841eca5f3914357a16f8a"
+      ],
+      "fingerprint": "93b001dd7aaf4b0444927e474d30511c4e5acd03603fc7e0bec14c5a1d455d3b",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Blackout_Pulse?oldid=2822167",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard|data:enemymod/vorac-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard",
+      "sourceId": "data:enemymod/vorac-basilisk",
+      "routeIds": [
+        "local-route:f82ddfab5dd23e63d3e699c7"
+      ],
+      "fingerprint": "fed3cb353febf8ad96491338047a356e57e62705819d8d37fb8121c59615c84e",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0067,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Blackout_Pulse?oldid=2822167",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard|data:enemymod/axio-gox",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard",
+      "sourceId": "data:enemymod/axio-gox",
+      "routeIds": [
+        "local-route:445c0b9bd7b1d27f0b7799f9"
+      ],
+      "fingerprint": "78928a875fdbcc572a8c9d8e8147f80fbd3c37ff2c09f335835f468417acf4a8",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.6981,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Countermeasures?oldid=2821829",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard|data:enemymod/elite-exo-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard",
+      "sourceId": "data:enemymod/elite-exo-outrider",
+      "routeIds": [
+        "local-route:1c0be86cdc7a5abda5e6677e"
+      ],
+      "fingerprint": "7551539c8d5212c2e35aa2c07e4d2b2b61cbb1d9d1a416d6fd02be1bd80b7e94",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.5152,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Countermeasures?oldid=2821829",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard|data:enemymod/elite-gyre-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard",
+      "sourceId": "data:enemymod/elite-gyre-outrider",
+      "routeIds": [
+        "local-route:b06dcef347266ee3c5a9f3b4"
+      ],
+      "fingerprint": "d9f34daa0255c0b72aab15b6d00128a7493ecaeebd0539943053bbf203fe292d",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.7241,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Countermeasures?oldid=2821829",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard|data:enemymod/elite-kosma-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard",
+      "sourceId": "data:enemymod/elite-kosma-outrider",
+      "routeIds": [
+        "local-route:842f541c771444e27c05fc7d"
+      ],
+      "fingerprint": "5f97d08cece8cb43bbc8a560c46d8bf0bf12a94581dfb61fb1cd9173525333f1",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Countermeasures?oldid=2821829",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard|data:enemymod/exo-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard",
+      "sourceId": "data:enemymod/exo-outrider",
+      "routeIds": [
+        "official-route:6bf16707307356a8efc19bf0"
+      ],
+      "fingerprint": "2aa4ee6736fe1a2439e04f8e69a689eebbdca4b7020b7e1e111296bba913f5b9",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.5152,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Countermeasures?oldid=2821829",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard|data:enemymod/gyre-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard",
+      "sourceId": "data:enemymod/gyre-outrider",
+      "routeIds": [
+        "local-route:5c7467d11bb3212b48c1580f"
+      ],
+      "fingerprint": "d4a3947b2b82f93318be4abaf50bdf6c9ff1c09aa09a7d7709000b00678482ac",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.7241,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Countermeasures?oldid=2821829",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard|data:enemymod/kosma-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard",
+      "sourceId": "data:enemymod/kosma-outrider",
+      "routeIds": [
+        "local-route:66de77cf2fd01ac5748601bb"
+      ],
+      "fingerprint": "ef3db3f56577ec8a05da464ee8855c49c6c8371458dbf86528a6a39b656633ee",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.7587999999999999,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Countermeasures?oldid=2821829",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard|data:enemymod/orm-gox",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard",
+      "sourceId": "data:enemymod/orm-gox",
+      "routeIds": [
+        "local-route:3ac3ab534edb6fb90df0cc21"
+      ],
+      "fingerprint": "20ce3beea5b04a31e446464f47e53fcb3e518146980b83c166b25285b95912f7",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.5152,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Countermeasures?oldid=2821829",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard|data:enemymod/vorac-gox",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard",
+      "sourceId": "data:enemymod/vorac-gox",
+      "routeIds": [
+        "local-route:b5cadfdc9a6d79d3866f7fa3"
+      ],
+      "fingerprint": "885bd704a7b651be418b80b0abb54a441a6aa86742beff6c1b45a9b2e9a863c1",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.7182,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Countermeasures?oldid=2821829",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/asteroid-raknoid",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/asteroid-raknoid",
+      "routeIds": [
+        "local-route:550128e1d196ddf8fb837ea2"
+      ],
+      "fingerprint": "c1bf9064bb5461ac1af101e2f12fc3332a52a3fd7710e17e84ca952a904a8865",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/bloodfrenzy-dreg",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-dreg",
+      "routeIds": [
+        "local-route:7b6c29c6fa8d29359658638b"
+      ],
+      "fingerprint": "d594157ef2942106649ab6d433cf37f34128cec5c4ae819c0e1cbfded8b2c824",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/bloodfrenzy-elite-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-elite-outrider",
+      "routeIds": [
+        "local-route:2030d48fa1bb74e8505c4116"
+      ],
+      "fingerprint": "3a2e4e6cd320653648e52165935abef478d11dafee86702e6cf96b1afabdce3f",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/bloodfrenzy-exo-cutter",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-exo-cutter",
+      "routeIds": [
+        "local-route:33a3552da287428d810a65b5"
+      ],
+      "fingerprint": "f95142c8b7c7e623210f965de8e3d10bfadc2c3049e8eb7057261a10bd18494d",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/bloodfrenzy-gox",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-gox",
+      "routeIds": [
+        "local-route:46dfe216998c789e7789574f"
+      ],
+      "fingerprint": "c9eb30caf4d152393aa9597d695e975cd2f05475faa69bfdd3923be09b0a5803",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/bloodfrenzy-harpi",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-harpi",
+      "routeIds": [
+        "local-route:e23f23adbcbbe7eb4b81ae26"
+      ],
+      "fingerprint": "f668443f0e6f68fefa73b012887e9ee343575f30fe1a48802fcd142587641b39",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/bloodfrenzy-orm-gox",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-orm-gox",
+      "routeIds": [
+        "local-route:79d4277876eea835067daaa1"
+      ],
+      "fingerprint": "53fd19114946ae40433e6fef33bf1bcb7ccb960b582fff435b4173dbeae5ba86",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/bloodfrenzy-ramsled",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-ramsled",
+      "routeIds": [
+        "local-route:b270fbaf622893fe42883549"
+      ],
+      "fingerprint": "d95f4d144818e7e337f8772cbd18929a816ecaac21237e30997eb045e6628326",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/bloodfrenzy-raptor",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-raptor",
+      "routeIds": [
+        "local-route:63991499c93e8767fb0b065c"
+      ],
+      "fingerprint": "860b689cda4fb6a0837f7e32e9ff430be7dd811ad7dd20ba48e455e79a1b4520",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/bloodfrenzy-trencher",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-trencher",
+      "routeIds": [
+        "official-route:f98c988c27416de939182ee7"
+      ],
+      "fingerprint": "03e01aed12d92aad842a7353b13f7f6e25cc98dc42b146994a1d29e0aaf92ad8",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/cannon-battery",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/cannon-battery",
+      "routeIds": [
+        "official-route:a2dbb8c56b490d69562f0b22"
+      ],
+      "fingerprint": "3898636e44d60f3a3d4653450529d56ff7456271a0ef00a9d64b984a70ba2a48",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/corpus-mining-turret",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/corpus-mining-turret",
+      "routeIds": [
+        "local-route:13933d47c8199ca459cdab47"
+      ],
+      "fingerprint": "d86d81399b4267a41b4cc5a6ddce2c4b378d262d792a0ee3c0d905fa1654f877",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/corpus-ramsled",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/corpus-ramsled",
+      "routeIds": [
+        "official-route:b56219cb2bdd41db9822eab2"
+      ],
+      "fingerprint": "2be2d370254c6081bc99fb12401750f14bdd8f08810b47225d11ffc659da19e5",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Mod table selection\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/dreg",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/dreg",
+      "routeIds": [
+        "official-route:7e97c8164bd2126b4720039f"
+      ],
+      "fingerprint": "d378bf19eec27fa1d179c7a59e69ecd26390c21551eaba04f0269de1b38018ed",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/elite-exo-cutter",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/elite-exo-cutter",
+      "routeIds": [
+        "official-route:a872746995eaf158accdcafc"
+      ],
+      "fingerprint": "71474af686c7526890e5bd1f40059be06f85989ab5cf7320e30eba30a36b52bb",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/elite-exo-flak",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/elite-exo-flak",
+      "routeIds": [
+        "mod-roll:87a081c1d0830e73a5725639",
+        "official-route:7a07dae11b0ee9ecdc8487ca"
+      ],
+      "fingerprint": "c4a43aaf67f44f05c6bbf11a40cf9a5110dfbeb0e5d6108b1c6273b1908f53cb",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Mod table selection\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}},{\"kind\":\"conditional\",\"value\":0.0137,\"semantics\":\"table-slot\",\"condition\":\"Mod table selection\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/elite-exo-taktis",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/elite-exo-taktis",
+      "routeIds": [
+        "official-route:abf34781a0fa07ceedf023c2"
+      ],
+      "fingerprint": "0799d4245dd4ad34c1849272c0625943ef6bee2f82ef8d781770d4fc2e51b03e",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/elite-orm-harpi",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/elite-orm-harpi",
+      "routeIds": [
+        "official-route:e5aeceae3311dc4b05a4f5c9"
+      ],
+      "fingerprint": "f63438ca6470815367e4511ad6e7926b281dfa8a3a872b9cf3e02d43ab48537f",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/elite-orm-weaver",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/elite-orm-weaver",
+      "routeIds": [
+        "official-route:d6eb17d3331cba9c0e7b40d9"
+      ],
+      "fingerprint": "d76666ad00c990b1576d7bf645c5d410441244257bd39adf496887bd0ce81a1b",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Mod table selection\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/exo-carabus",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/exo-carabus",
+      "routeIds": [
+        "local-route:758bf946381529f227980dc8"
+      ],
+      "fingerprint": "c42fea5ad75dd06703d2f9855690b0181540616afdf67a1f3fe183434e45eb10",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/exo-cutter",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/exo-cutter",
+      "routeIds": [
+        "official-route:8351d157ed46eb5223485a27"
+      ],
+      "fingerprint": "0705bda61d224b87daf76e31cb890fb97776a9801059d8806149caa8abb01fc3",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/exo-flak",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/exo-flak",
+      "routeIds": [
+        "local-route:7df11daee6df6d726ec6ace8"
+      ],
+      "fingerprint": "026f892fa6046e01f36030c46624e811b0b9844bea4fb7d81d047cdd98d8f1e8",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/exo-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/exo-outrider",
+      "routeIds": [
+        "official-route:9bd85751588adfb72a035f75"
+      ],
+      "fingerprint": "e132c4cc24d7a44e9a2ff3cc7bdf49cff33fcb67c92605c80b1fddd7eba17074",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/hellion-dargyn",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/hellion-dargyn",
+      "routeIds": [
+        "official-route:136686db4a21589707205fa5"
+      ],
+      "fingerprint": "0a86e4e40c460506b4f084a03c009e32d562a12c7021737ac1da9d32fdb4f108",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/kosma-ramsled",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/kosma-ramsled",
+      "routeIds": [
+        "local-route:f624a6ebfdc89e164e4d2761"
+      ],
+      "fingerprint": "a05107a86f43e8d24878aaaf9ab512ad922370e640d188571bcdcfb4128503e6",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/orm-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/orm-basilisk",
+      "routeIds": [
+        "official-route:767af6dbdeef2b2a35362cde"
+      ],
+      "fingerprint": "a215c9a3ee5200773dba68e88e156138ac4f6f3d742636e1c0953a12e13ba9f7",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/orm-harpi",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/orm-harpi",
+      "routeIds": [
+        "official-route:173bc2f02cafbc626e4acdcf"
+      ],
+      "fingerprint": "017c49843f9121d06cd67945517920dc7ff2403c4358182e29f36cd8c608bafe",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/orm-ranger",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/orm-ranger",
+      "routeIds": [
+        "local-route:c84e970b112ede7eaf534230"
+      ],
+      "fingerprint": "55d288382cc44d376ccad79a98be8c6951d53ee24ce467bbd19186cc1e79b9e3",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/orm-weaver",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/orm-weaver",
+      "routeIds": [
+        "official-route:be13e3a3d2a2bd4d08c4e4c9"
+      ],
+      "fingerprint": "c6af2068ae7cd19a706b676c68c3b4789604516f271943e2d47867ca9c3bccd6",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Mod table selection\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard|data:enemymod/taro-crewship",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard",
+      "sourceId": "data:enemymod/taro-crewship",
+      "routeIds": [
+        "official-route:fa0a7f14713fee5f988b16bd"
+      ],
+      "fingerprint": "6a0b26d44f84ad6a768bba9b22c38c39467dc0deedd672a47706c178ec72df86",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0101,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Particle_Ram?oldid=2821832",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard|data:enemymod/axio-gox",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard",
+      "sourceId": "data:enemymod/axio-gox",
+      "routeIds": [
+        "local-route:9a2cb7a7880455ecfe94d9b9"
+      ],
+      "fingerprint": "2d406945c9a691b72bb0dba5bc6b6ff620c863effbef3299e98ac087dc5114ef",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0346,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tether?oldid=2821835",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard|data:enemymod/elite-exo-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard",
+      "sourceId": "data:enemymod/elite-exo-outrider",
+      "routeIds": [
+        "local-route:844f6ab3b1d4f2b8a61d471d"
+      ],
+      "fingerprint": "888d5d6194a409c4d172eb4f79473d20dd331afb057e4cc12778c34222650cfd",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0635,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tether?oldid=2821835",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard|data:enemymod/elite-gyre-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard",
+      "sourceId": "data:enemymod/elite-gyre-outrider",
+      "routeIds": [
+        "local-route:011bb0c92c44d3429ef3cdd7"
+      ],
+      "fingerprint": "84d63a491fd60c802e4772b89829bf6dcddb2f71c76db7c2e244f53f4ca7b604",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0037,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tether?oldid=2821835",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard|data:enemymod/elite-kosma-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard",
+      "sourceId": "data:enemymod/elite-kosma-outrider",
+      "routeIds": [
+        "local-route:919c0bdbbd84bb9208ee77b8"
+      ],
+      "fingerprint": "c92119b8784c027653c25b656bb761e17b866322bc8ea409853ad1518891418e",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0316,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tether?oldid=2821835",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard|data:enemymod/exo-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard",
+      "sourceId": "data:enemymod/exo-outrider",
+      "routeIds": [
+        "official-route:2e369d87874553a8bc346f34"
+      ],
+      "fingerprint": "9e90d1c35b9de63a8301d7eda7ff78f56a08ce25b23f8fac676dd8ae61512fe2",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0635,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tether?oldid=2821835",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard|data:enemymod/gyre-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard",
+      "sourceId": "data:enemymod/gyre-outrider",
+      "routeIds": [
+        "local-route:5cde3874558052a0c817acb9"
+      ],
+      "fingerprint": "54eb31c1a9465fbed84f336e471c02631c792c592d09ac755eb8e85b71ab3d22",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0037,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tether?oldid=2821835",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard|data:enemymod/kosma-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard",
+      "sourceId": "data:enemymod/kosma-outrider",
+      "routeIds": [
+        "local-route:84785e73225575a5e669e8ee"
+      ],
+      "fingerprint": "66a01ec2695624216cdd549cf8982781f4de0279420d592e90aeda044ad8d012",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0316,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tether?oldid=2821835",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard|data:enemymod/orm-gox",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard",
+      "sourceId": "data:enemymod/orm-gox",
+      "routeIds": [
+        "local-route:d5cc5ab75d02dc86b79c0e39"
+      ],
+      "fingerprint": "d761642c7364a955134f1f97095a9697c90fffd9d3bbbb21cc06b4ea1e915c1d",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0556,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tether?oldid=2821835",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard|data:enemymod/vorac-gox",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard",
+      "sourceId": "data:enemymod/vorac-gox",
+      "routeIds": [
+        "local-route:65e32a3255491d97c39e10ba"
+      ],
+      "fingerprint": "73e33a7b1672dfe1c3d66eadc21b3335a807d7b6a77317b39753ac08bdcf3456",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.0029,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tether?oldid=2821835",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/asteroid-raknoid",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/asteroid-raknoid",
+      "routeIds": [
+        "local-route:2f00838332e31fad663e3dbc"
+      ],
+      "fingerprint": "bb37235a4f91ca678ec13aa64982db5e6fe56d506323f69be38d7237c423acd7",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bladeswarm-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bladeswarm-basilisk",
+      "routeIds": [
+        "local-route:514ced6a9e19b444df6ba9d0"
+      ],
+      "fingerprint": "60ae7a902d3e5cae8d4be059cec771de6af49f80a4cd67f40d350ddae0605c1a",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bladeswarm-cannon-battery",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bladeswarm-cannon-battery",
+      "routeIds": [
+        "local-route:a9bf5b966eab52c81424c343"
+      ],
+      "fingerprint": "95c2aa25321b2ab744e87ac2630eaaeb359f6fdc09ef2321593545345a0b92ae",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bladeswarm-crewship",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bladeswarm-crewship",
+      "routeIds": [
+        "local-route:f20379ce97196480ed0cba0b"
+      ],
+      "fingerprint": "40f465cfdbe4af6adc0b51e61c355ec7de7ddc90fcfaafa7a2915a44b8e6eeef",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bladeswarm-dreg",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bladeswarm-dreg",
+      "routeIds": [
+        "local-route:b0709e77ad95fb04a22bdddc"
+      ],
+      "fingerprint": "03a4d037632ad3e4e128cba5519934d266708ee12c857c9f27eb74373ce6f107",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bladeswarm-gox",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bladeswarm-gox",
+      "routeIds": [
+        "local-route:d13c6644f82f1f7145b78e8e"
+      ],
+      "fingerprint": "395eb2c28733bbebbe3f1466ba13b6bb45abc73c5f4cf9c770f06979d2f10f4e",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bladeswarm-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bladeswarm-outrider",
+      "routeIds": [
+        "local-route:31105539ab0716ec719e8dc3"
+      ],
+      "fingerprint": "f5b0ecdbd8cf09e88b108e71035a916d9184d04fb570d4739a11fc98b7b593d9",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bladeswarm-ramsled",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bladeswarm-ramsled",
+      "routeIds": [
+        "local-route:3a727673107312e7806801dc"
+      ],
+      "fingerprint": "49c7e06161d90442ba1cc5cdd7f4ddafca474e6ab0201302c3a1ad674d41ac76",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bladeswarm-weaver",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bladeswarm-weaver",
+      "routeIds": [
+        "local-route:7c4c92ccc513f486dfd6e16c"
+      ],
+      "fingerprint": "7dd68bbf8408736670be3fee49a134809a1a867fa0c2e35650ea3a912d68709b",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bloodfrenzy-dreg",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-dreg",
+      "routeIds": [
+        "local-route:0ff99a3968f5ef3183fbabfe"
+      ],
+      "fingerprint": "2b9d2b39ab52c5e4f50dc80403a4fbf93af5a567e11f250416663f2b0a97eaf6",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bloodfrenzy-elite-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-elite-outrider",
+      "routeIds": [
+        "local-route:a78575337c7ace210694c02c"
+      ],
+      "fingerprint": "0af202fe8ff2b06b96e08dd380a20b063adeb6aab11023bfbe78336adb6cdc95",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bloodfrenzy-exo-cutter",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-exo-cutter",
+      "routeIds": [
+        "local-route:67779721fb46f75c43f7c873"
+      ],
+      "fingerprint": "be369483f5ddc3db13090b50eb8a5edc166da6e844baf03c6c991cb5d396508b",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bloodfrenzy-gox",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-gox",
+      "routeIds": [
+        "local-route:7b983a08135a794c311424f7"
+      ],
+      "fingerprint": "30c694e2692e867621fab02ae7e223bcfbeb3cfaf3dd94fc2bfe571c99b1dc6e",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bloodfrenzy-harpi",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-harpi",
+      "routeIds": [
+        "local-route:e8638e3ef99f9639607f057e"
+      ],
+      "fingerprint": "ff368f97684a066c6aa880f51b474f9aa5d42c240ed8cdff312d061ceb01d866",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bloodfrenzy-orm-gox",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-orm-gox",
+      "routeIds": [
+        "local-route:368bc7c93a5523c1d5709553"
+      ],
+      "fingerprint": "3131af6e9c6935ba0334df5fd919350617aae1b15ca1eabdface30601a361dc0",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bloodfrenzy-ramsled",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-ramsled",
+      "routeIds": [
+        "local-route:909ecac4f9d0d10720b08561"
+      ],
+      "fingerprint": "3a3811377e544cefe8379142c334d743b1533f6e8ac09e2b12f3542b16832c36",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bloodfrenzy-raptor",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-raptor",
+      "routeIds": [
+        "local-route:bd14e3b5c7b1441679056d67"
+      ],
+      "fingerprint": "88d8b3f18e8b1fa04bd94aacce199d08bbd12eaa074e211695e6a33264dfd41c",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/bloodfrenzy-trencher",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/bloodfrenzy-trencher",
+      "routeIds": [
+        "official-route:2cb852a2dde05adde1419c28"
+      ],
+      "fingerprint": "a45c5e38f97f32f2f6627a4d0db2b281f355186b6fc798e471e91f360f81cfcc",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/cannon-battery",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/cannon-battery",
+      "routeIds": [
+        "official-route:60c40c17ff59abcfa6d9a789"
+      ],
+      "fingerprint": "39c020725c00af89492251c051cc4cd68e3cb616b047a26d33f912360560400e",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/corpus-cargo-ship",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/corpus-cargo-ship",
+      "routeIds": [
+        "local-route:7fe4e97812b96c82842c75c9"
+      ],
+      "fingerprint": "559a600d48211ede1084f3ae1eaf158b459206071d9ede6b388b6c276e47161e",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/corpus-mining-turret",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/corpus-mining-turret",
+      "routeIds": [
+        "local-route:6dc0b0883986085612115ae6"
+      ],
+      "fingerprint": "d188b2081227c2620072a35d4adb490c666984f4d9dada5669b6c288309942ee",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/corpus-ramsled",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/corpus-ramsled",
+      "routeIds": [
+        "mod-roll:de795a9cedb3387ea7163205",
+        "official-route:0a8004018f9605cdd6246041"
+      ],
+      "fingerprint": "5cf993da4aef840aa7470e233e1efe38100ccf2061a5ef567f4a22e7c7a66e8a",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.3553,\"semantics\":\"table-slot\",\"condition\":\"Mod table selection\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}},{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Mod table selection\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/dreg",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/dreg",
+      "routeIds": [
+        "official-route:3ea98a69e115c19820838d01"
+      ],
+      "fingerprint": "e154f50e0373180985a97e7983eed75e88112f80e60b721dad29f6e42bfd8d30",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/elite-bladeswarm-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/elite-bladeswarm-basilisk",
+      "routeIds": [
+        "local-route:4cdf420e48ca350246e09907"
+      ],
+      "fingerprint": "72b03b0ba2303b15899fee77da3ffa54e357a8faf7dc1897d6074708bd61c437",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/elite-bladeswarm-weaver",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/elite-bladeswarm-weaver",
+      "routeIds": [
+        "local-route:8fd3de84fed2f5f86af4431d"
+      ],
+      "fingerprint": "8a6496d2b58f8adb39859e333f598f986903ca2efdbd6d2aad2379cbf5ba67cd",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/elite-exo-cutter",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/elite-exo-cutter",
+      "routeIds": [
+        "official-route:5dc31a3a1a0550168a68601a"
+      ],
+      "fingerprint": "5945aac8a98d6c687f192018c0f9a4f81350332095cd3cbc0ee8e27c4bce1596",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/elite-exo-flak",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/elite-exo-flak",
+      "routeIds": [
+        "mod-roll:e9a21d3bfa7c8f82a2f939d9",
+        "official-route:83377f00f8993c94ad7399a1"
+      ],
+      "fingerprint": "be3039cd96de5f16b50fda94787e85c907a05004309dc95fc6375fa4dba71f1b",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Mod table selection\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}},{\"kind\":\"conditional\",\"value\":0.3455,\"semantics\":\"table-slot\",\"condition\":\"Mod table selection\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/elite-exo-taktis",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/elite-exo-taktis",
+      "routeIds": [
+        "official-route:048ec1719b3b763e23360517"
+      ],
+      "fingerprint": "ba5248e3cfd8ea9eed0c9624c3109263c6c9e5bb0f342e2680fec1e4c8909c39",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/elite-orm-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/elite-orm-basilisk",
+      "routeIds": [
+        "local-route:555007c512c03ef26a13e88a"
+      ],
+      "fingerprint": "f4f961b031894565c0221a8ed4ebbcc19f38c113fbd5de82d2bc42c9a3212420",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.3455,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/elite-orm-harpi",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/elite-orm-harpi",
+      "routeIds": [
+        "official-route:f615bd63d434570236684243"
+      ],
+      "fingerprint": "8164aa4ece7c6ff07ce86e7cd041ed828891f54b92248c60ad2f2428818bebc9",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/elite-orm-weaver",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/elite-orm-weaver",
+      "routeIds": [
+        "official-route:6e1719427e277a47cfd6cb4a"
+      ],
+      "fingerprint": "f912898c01faf7232daf1c05c65eda31df8e430adaf3fb7c6d2fb792a2ab8419",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Mod table selection\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/exo-carabus",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/exo-carabus",
+      "routeIds": [
+        "local-route:936d7b506af1925376140fc7"
+      ],
+      "fingerprint": "304e98c6eff59174f99ebc181a03a0cc2307dbc4615226550ab2e547196e2862",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/exo-cutter",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/exo-cutter",
+      "routeIds": [
+        "official-route:364d5781158679fbc31b172c"
+      ],
+      "fingerprint": "229a7a5b7247a31d7ac97b1fe2c0af28d557f1ec687450fe771cc071ba3fed20",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/exo-flak",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/exo-flak",
+      "routeIds": [
+        "local-route:af92db9d2416d95bb6e6aa07"
+      ],
+      "fingerprint": "42f3b87edb9b1392bd542cdb1ecf50a03a7d7e71639e2338ca5e887684b9b589",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/exo-outrider",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/exo-outrider",
+      "routeIds": [
+        "official-route:45538f89bfadbb9a60ca7304"
+      ],
+      "fingerprint": "0018bcd415e7411f6e1c2ebbd47f4c6978ef1be7bd10d6d8b4f0edcffbbfdff6",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/hellion-dargyn",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/hellion-dargyn",
+      "routeIds": [
+        "official-route:517276b4f89bd5b2f4f21afd"
+      ],
+      "fingerprint": "b2aeb01630991d22e4e4ff18c52d98a7d23f15ef02d5114ae4416f43ee068015",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/kosma-ramsled",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/kosma-ramsled",
+      "routeIds": [
+        "local-route:8edfb5f13a8f4eaeb4e318ae"
+      ],
+      "fingerprint": "f95126fc87ceba476da4c4366981e178298c99fd605bf7c53bfa2acf22c49d53",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/orm-basilisk",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/orm-basilisk",
+      "routeIds": [
+        "official-route:3170fb44f5e93c12850dd994"
+      ],
+      "fingerprint": "8efdaf6f75043a8941a78563b52b342a74d2a11d65ae96e39dc24a956e782b24",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "in progress",
+      "nextAction": "Verify enemy spawn locations and remaining acquisition methods.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Proxima access; region varies by enemy",
+        "availability": "Railjack enemy documented in the Wiki drop table",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Railjack Battle mod enemy source corroboration",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/orm-harpi",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/orm-harpi",
+      "routeIds": [
+        "official-route:2207180ca069ba2a9e4ffaea"
+      ],
+      "fingerprint": "93af6de5799cd039b34c9641e603bf5f51a34f96e4899e492bbfd8bbcf8502c5",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/orm-ranger",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/orm-ranger",
+      "routeIds": [
+        "local-route:6739c803d6d0e6a7e9c93994"
+      ],
+      "fingerprint": "b5cd4fe2ea9e4ab0e30603e301863f40220b767c775372a8f89c1c64ee41780c",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"The enemy drop-table roll occurs.\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/orm-weaver",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/orm-weaver",
+      "routeIds": [
+        "official-route:6116a76ecca5ea325544ca28"
+      ],
+      "fingerprint": "dae5d25af5d1d2303e8fa5fbebbd37533c4e1ff5d46ce147fb98afd3d2557f23",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Mod table selection\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard|data:enemymod/taro-crewship",
+      "itemId": "mods:/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard",
+      "sourceId": "data:enemymod/taro-crewship",
+      "routeIds": [
+        "official-route:dc8c8ceb53e4d9ea18b4c82b"
+      ],
+      "fingerprint": "d5e983ae82d46e3c6594eebbea28e25a311bd63761e8b4b137916f67f71c0971",
+      "scope": "railjack-battle-enemy-drop",
+      "status": "blocked",
+      "nextAction": "Resolve the exact enemy variant or current source access.",
+      "disposition": "Published Railjack enemy mod drops reviewed",
+      "fields": {
+        "quantity": "1",
+        "chance": "[{\"kind\":\"conditional\",\"value\":0.2529,\"semantics\":\"table-slot\",\"condition\":\"Source drop roll\",\"trigger\":{\"kind\":\"known\",\"value\":0.15,\"semantics\":\"independent-roll\"}}]",
+        "costs": "None",
+        "prerequisites": "Exact enemy variant or access unconfirmed",
+        "availability": "Unconfirmed; excluded from farming",
+        "scope": "Official mod-table trigger and conditional item chance. Distinct variants remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Railjack Battle mod enemy table and independent mod-drop trigger",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Shatter_Burst?oldid=2821834",
+          "scope": "Enemy variant or source access remains unconfirmed",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }

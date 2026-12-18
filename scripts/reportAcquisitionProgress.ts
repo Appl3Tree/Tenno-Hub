@@ -102,6 +102,11 @@ const report = {
         distinctEnemyModSlots: routes.filter(r => r.evidence.some(e => e.field === "Distinct enemy mod table distribution")).length,
         silverGroveLegacyRecipeOverrides: (JSON.parse(readFileSync("scripts/data/farmingPlannerOverrides.v1.json", "utf8")) as { overrides: { id: string }[] }).overrides.filter(o => o.id === "recipe.silver-grove-legacy-quest-key").length,
         silverGroveInternalIdentities: items.filter(i => ["items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain", "items:/Lotus/Types/Keys/FairyQuestKeyBlueprint"].includes(i.id) && i.disposition === "verified non-item entity").length,
+        railjackBattleEnemyRoutes: routes.filter(r => r.evidence.some(e => e.field === "Railjack Battle mod enemy table and independent mod-drop trigger")).length,
+        railjackBattleEnemySupported: routes.filter(r => r.evidence.some(e => e.field === "Railjack Battle mod enemy source corroboration")).length,
+        railjackBattleEnemyUnconfirmed: routes.filter(r => r.evidence.some(e => e.field === "Railjack Battle mod enemy table and independent mod-drop trigger") && r.availability === "unknown").length,
+        railjackBattleEnemyQuantitiesRecovered: (JSON.parse(gunzipSync(readFileSync(dir + "railjack-battle-enemy-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+            previous: Array<{ quantityMin: number | null }> }).previous.filter(r => r.quantityMin === null).length,
         railjackPointOfInterestCacheSlots: routes.filter(r => r.rewardItemId.startsWith("mods:/Lotus/Upgrades/Mods/Railjack/Abilities/")
             && r.context.gameMode === "Caches" && r.evidence.some(e => e.field === "Point of Interest cache access for Railjack Battle mods")).length,
         railjackPointOfInterestUnconfirmedSlots: routes.filter(r => r.rewardItemId.startsWith("mods:/Lotus/Upgrades/Mods/Railjack/Abilities/")

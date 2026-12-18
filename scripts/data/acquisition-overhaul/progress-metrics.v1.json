@@ -30,18 +30,22 @@
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22374,
-    "unrecordedQuantityRoutes": 12915
+    "unknownAvailabilityRoutes": 22332,
+    "unrecordedQuantityRoutes": 12910
   },
   "correctionsAgainstBaseline": {
     "addedRouteIds": 13759,
     "removedRouteIds": 8055,
-    "changedExistingRouteIds": 30414,
+    "changedExistingRouteIds": 30417,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
     "distinctEnemyModSlots": 117,
     "silverGroveLegacyRecipeOverrides": 1,
     "silverGroveInternalIdentities": 2,
+    "railjackBattleEnemyRoutes": 113,
+    "railjackBattleEnemySupported": 42,
+    "railjackBattleEnemyUnconfirmed": 71,
+    "railjackBattleEnemyQuantitiesRecovered": 5,
     "railjackPointOfInterestCacheSlots": 84,
     "railjackPointOfInterestUnconfirmedSlots": 0,
     "railjackPointOfInterestQuantitiesRecovered": 84,
@@ -90,8 +94,8 @@
       "pending": 18973
     },
     "itemCompletionPercent": 4.032,
-    "scopedFieldReviews": 11980,
-    "reviewedRoutes": 14730,
+    "scopedFieldReviews": 12090,
+    "reviewedRoutes": 14735,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -122,15 +126,15 @@
       "unpublishedChanceRoutes": 24,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12915
+      "unrecordedQuantityRoutes": 12910
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22374,
+      "unknownAvailabilityRoutes": 22332,
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 11980,
-      "reviewedRoutes": 14730,
+      "scopedFieldReviews": 12090,
+      "reviewedRoutes": 14735,
       "deterministicCheck": "required"
     },
     "practicalQuality": {

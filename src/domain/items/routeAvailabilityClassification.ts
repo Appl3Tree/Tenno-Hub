@@ -10,6 +10,10 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.sourceKind === "enemy" && route.rewardItemId.startsWith("mods:/Lotus/Upgrades/Mods/Railjack/Abilities/")
+        && route.evidence.some(e => e.source === "official" && e.field === "Railjack Battle mod enemy table and independent mod-drop trigger"))
+        return route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki"
+            && e.field === "Railjack Battle mod enemy source corroboration" && e.confidence === "verified") ? "permanent" : "unknown";
     if (route.sourceKind === "mission" && route.context.gameMode === "Caches"
         && route.rewardItemId.startsWith("mods:/Lotus/Upgrades/Mods/Railjack/Abilities/")
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Empyrean Points of Interest"

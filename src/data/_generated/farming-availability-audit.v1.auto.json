@@ -6,15 +6,15 @@
   "byAvailability": {
     "currently-inaccessible": 67,
     "event-limited": 1599,
-    "permanent": 36336,
+    "permanent": 36378,
     "retired": 30,
     "rotational": 498,
-    "unknown": 13762
+    "unknown": 13720
   },
   "byPrerequisites": {
     "known": 6162,
-    "partially-known": 16842,
-    "unknown": 29288
+    "partially-known": 16884,
+    "unknown": 29246
   },
   "bySourceKind": {
     "alert": {
@@ -32,10 +32,10 @@
       "permanent": 5010
     },
     "enemy": {
-      "permanent": 1115,
+      "permanent": 1157,
       "retired": 1,
       "rotational": 57,
-      "unknown": 7948
+      "unknown": 7906
     },
     "event": {
       "currently-inaccessible": 66,

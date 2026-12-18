@@ -1,3 +1,4 @@
+import { reconcileRailjackBattleEnemyDrops, type RailjackBattleWiki } from "../lib/railjackBattleModEnemyDrops";
 import { reconcileRailjackPointOfInterestCaches } from "../lib/railjackPointOfInterestCaches";
 import { buildRegionalPlantGathering } from "../lib/regionalPlantGathering";
 import { buildEarthPlantGathering } from "../lib/earthPlantGathering";
@@ -1090,6 +1091,12 @@ async function main(): Promise<void> {
     const conclave = reconcileConclaveTempest(publishableRoutes);
     publishableRoutes.splice(0, publishableRoutes.length, ...conclave.routes);
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileSalvageExtractors(publishableRoutes));
+    const railjackEnemyWiki = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/railjack-battle-mod-wiki-tables.v1.json"), "utf8")) as RailjackBattleWiki;
+    const railjackEnemies = reconcileRailjackBattleEnemyDrops(publishableRoutes, officialSnapshot.rows, railjackEnemyWiki, officialSnapshot.sha256);
+    publishableRoutes.splice(0, publishableRoutes.length, ...railjackEnemies.routes);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/railjack-battle-enemy-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            previous: railjackEnemies.previous.sort((a,b) => a.id.localeCompare(b.id)) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-tempest-crosswalk.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, entries: conclave.removed }), 9);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json"),

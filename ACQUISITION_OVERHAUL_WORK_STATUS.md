@@ -8,13 +8,13 @@ The ledger contains 24,555 identities. 990 are fully verified, including 69 acqu
 
 The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,404 unknown-chance routes, including 24 explicitly unpublished chances. The strict published-probability lead count is 1, with 1 conflicting lead.
 
-The latest review corrects all 84 Railjack Battle-mod cache slots to Points of Interest. The Wiki explicitly lists the regional POI tables and distinguishes them from Abandoned Derelicts. All 84 quantities and chart nodes are supported, including Nu-gua Mines. Grineer POIs may be assigned randomly. The earlier review and route fingerprints are preserved in the migration archive.
+The latest batch cross-checks 113 Railjack Battle-mod enemy routes against official rows and six pinned Wiki tables. Forty-two have unique source and probability matches. Seventy-one remain unconfirmed and are excluded from recommendations. Five missing quantities were recovered. The 110 source reviews retain independent trigger probabilities and conflicting table variants.
 
-The preceding currency-cache review reconciles 460 official rows into 259 payout groups, preserving the published slot probabilities and removing 201 redundant projections. All 69 source IDs now map to chart variants. Event access remains unconfirmed. Currency payouts have no Lotus item identity and do not increase the verified item count.
+The preceding review corrected 84 Railjack cache slots to Points of Interest, including Nu-gua Mines. The currency-cache audit maps all 69 source IDs to chart variants. Event access remains unconfirmed. Currency payouts are tracked separately from catalog identities.
 
 Against the pinned baseline, 13,759 route IDs were added, 8,055 removed, and 30,414 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: cross-check the six Railjack Battle mods against their enemy-drop alternatives, including independent trigger probabilities and source identity aliases. Resolve conflicting enemy table variants only with current evidence. Continue exact-ID completeness reviews in transitive-impact order. The optimizer queue remains unchanged.
+Next task: investigate the 71 unconfirmed Railjack enemy routes, beginning with the conflicting Elite Exo Flak and Corpus Ramsled tables. Resolve source variants only with current evidence. Continue exact-ID completeness reviews in transitive-impact order. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 
