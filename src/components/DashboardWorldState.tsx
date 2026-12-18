@@ -1,11 +1,12 @@
-import { fetchWorldState, getCurrentWorldActivitySummary } from "../lib/worldStateCache";
+import { fetchWorldState } from "../lib/worldStateCache";
+import { useVisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySummary";
 import { useWorldStateNow, useWorldStateSnapshot } from "../lib/useWorldStateData";
 import { WorkspaceAction, WorkspacePanel } from "./workspace/WorkspaceChrome";
 
 export default function DashboardWorldState({ onOpen }: { onOpen: () => void }) {
     const { data, fetchedAt, isLoading, isRefreshing, error } = useWorldStateSnapshot();
     const now = useWorldStateNow();
-    const activities = getCurrentWorldActivitySummary(data, now);
+    const activities = useVisibleWorldActivitySummary(data, now);
     const activityCount = activities.total;
     const preview = [
         ...activities.alerts.slice(0, 2).map((alert) => ({

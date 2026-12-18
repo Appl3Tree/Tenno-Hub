@@ -10,11 +10,11 @@ import { CloudAccountControl } from "../../cloud/CloudAccount";
 import {
     alertCompletionKey,
     eventCompletionKey,
-    getCurrentWorldActivitySummary,
     getInvasionCompletionPercent,
     isWorldStateEntryActive,
 } from "../../lib/worldStateCache";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
+import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
 import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
 import PageJumpPalette from "../../components/search/PageJumpPalette";
@@ -242,7 +242,7 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
     const doneActivityInstances = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_WORLD_STATE_IDS);
     const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
     const hiddenWorldStateCategories = useTrackerStore((s) => s.state.ui.hiddenWorldStateCategories ?? EMPTY_WORLD_STATE_IDS);
-    const activitySummary = getCurrentWorldActivitySummary(data, now);
+    const activitySummary = useVisibleWorldActivitySummary(data, now);
     const currentEvents = activitySummary.events;
     const currentAlerts = activitySummary.alerts;
     const currentNightwave = activitySummary.nightwave;

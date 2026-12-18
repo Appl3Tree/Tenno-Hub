@@ -18,6 +18,30 @@ afterEach(() => {
 });
 
 describe("shared World State service", () => {
+    it("resolves Tau alert node and faction codes from both alert feeds", async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(NOW);
+        const normalized = {
+            id: "tau-alert", activation: "2026-11-11T14:00:00.000Z", expiry: "2026-11-11T16:00:00.000Z",
+            mission: { node: "TauNode124", type: "Survival", faction: "FC_TAU_SENTIENT", minEnemyLevel: 70, maxEnemyLevel: 75 },
+        };
+        const mockFetch = vi.fn()
+            .mockResolvedValueOnce(response({ timestamp: new Date(NOW).toISOString(), alerts: [normalized] }))
+            .mockResolvedValueOnce(response({ timestamp: "2026-11-10T00:00:00.000Z", alerts: [] }))
+            .mockResolvedValueOnce(response({
+                Time: Math.floor(NOW / 1000),
+                Alerts: [{ _id: { $oid: "tau-alert" }, MissionInfo: {
+                    location: "TauNode124", faction: "FC_TAU_SENTIENT", missionType: "MT_SURVIVAL",
+                    minEnemyLevel: 70, maxEnemyLevel: 75,
+                } }],
+            }));
+        vi.stubGlobal("fetch", mockFetch);
+        const service = await freshService();
+        const expected = { node: "Survival (Fornax)", nodeRegion: "tau", faction: "Fornax Drowners", minEnemyLevel: 70, maxEnemyLevel: 75 };
+        expect((await service.fetchWorldState()).alerts[0]).toMatchObject(expected);
+        expect((await service.fetchWorldState(true)).alerts[0]).toMatchObject(expected);
+    });
+
     it("normalizes current API fields, filters stale entries, and keeps manual event progress separate", async () => {
         vi.useFakeTimers();
         vi.setSystemTime(NOW);

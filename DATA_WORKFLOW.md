@@ -13,6 +13,8 @@ files that upstream has removed. Public Export Plus is synchronized from its
 Git tree at a pinned commit using an explicit allowlist of path-keyed exports
 and the English localization dictionary.
 
+World State node names and regions are generated from the WFCD World State catalog and the Warframe items node catalog. Run `npm run refresh:data` to refresh the source snapshot and regenerate the dictionaries.
+
 - `npm run update:data:check` downloads and validates all datasets, builds the
   candidate `All.json`, and reports changes without replacing workspace files.
 - `npm run update:data` refreshes all datasets.
@@ -270,7 +272,7 @@ unresolved references instead of emitting partial crafting data.
 npm run refresh:data
 ```
 
-This updates both raw datasets and then runs `generate:data`. To review changes
+This updates the raw datasets and World State node dictionary, then runs `generate:data`. To review changes
 before writing, first run `npm run update:data:check`.
 
 ## Automated refresh and recovery

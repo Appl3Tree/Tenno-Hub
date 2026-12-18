@@ -1184,6 +1184,11 @@
     "enemy": "Duviri",
     "type": "Free Roam"
   },
+  "SolNode239": {
+    "value": "Vesper Relay (Venus)",
+    "enemy": "Corpus",
+    "type": "Relay"
+  },
   "ZarimanHub": {
     "value": "Chrysalith (Zariman)",
     "enemy": "Tenno",
@@ -2243,5 +2248,30 @@
     "value": "Fortuna (Venus)",
     "enemy": "Corpus",
     "type": "Relay"
+  },
+  "TauNode104": {
+    "value": "Void Cascade (Fornax)",
+    "enemy": "Fornax Drowners",
+    "type": "Void Cascade"
+  },
+  "TauNode124": {
+    "value": "Survival (Fornax)",
+    "enemy": "Fornax Drowners",
+    "type": "Survival"
+  },
+  "TauNode154": {
+    "value": "Silica (Perita)",
+    "enemy": "Sump Dazannah",
+    "type": "Engineer Defense"
+  },
+  "TauNode155": {
+    "value": "Coral (Perita)",
+    "enemy": "Sump Dazannah",
+    "type": "Harvest"
+  },
+  "TauNode156": {
+    "value": "Basalt (Perita)",
+    "enemy": "Sump Dazannah",
+    "type": "Convoy"
   }
 }
