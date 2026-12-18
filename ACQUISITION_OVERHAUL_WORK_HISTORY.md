@@ -263,3 +263,8 @@ The two chest tables contain separate guaranteed Kuva and additional reward roll
 ## Kullervo’s Hold distributions
 
 The six published Kullervo’s Bane rows form two independent difficulty distributions. Normal awards 4/5/6 and Steel Path awards 6/7/8 at 30/40/30 percent. The two six-Bane outcomes retain their separate contexts. The current access is through the Anger, Fear and Sorrow Spirals, with both Kullervo and the Orowyrm defeated. The historical special node’s five-Clamp entry fee does not apply to the permanent island. [Official Update 33.5](https://www.warframe.com/en/patch-notes/pc/33-5-0) and [published drop tables](https://www.warframe.com/droptables).
+
+
+## Meso D1 Forma slots
+
+The official table repeats the 2X label for the common and uncommon Forma Blueprint slots. Update 36.1 confirms that uncommon rewards increased from one blueprint to two. The existing source-specific reconciliation now owns all eight slots, and the generic importer no longer reports four conflicting rows. [Official Update 36.1](https://www.warframe.com/en/patch-notes/pc/36-1-0).

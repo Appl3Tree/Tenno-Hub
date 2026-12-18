@@ -254,3 +254,8 @@ The published A and B headings are separate additional reward and guaranteed Kuv
 ## Kullervo’s Hold reward distributions
 
 The published source omits difficulty headings. Update 33.5 establishes the Normal and Steel Path quantity ranges, and the official table supplies their 30/40/30 weights. Six routes retain the mode, quantity, access and completion condition.
+
+
+## Meso D1 slot diagnostics
+
+The common and uncommon Forma Blueprint slots retain their distinct quantities and chances at all four refinements. The official Update 36.1 change supplies quantity evidence. Eight scoped reviews record the slots, and four false conflict diagnostics are removed.

@@ -49,7 +49,7 @@ import { auditRareResourceBlueprints } from "./lib/auditRareResourceBlueprints";
 import { buildNitainHistoricalSources } from "./lib/nitainHistoricalSources";
 import { reconcileNitainMissionSources } from "./lib/reconcileNitainMissionSources";
 import { NITAIN_ID } from "./lib/nitainCredOffering";
-import { reconcileMesoD1Forma } from "./lib/reconcileMesoD1Forma";
+import { buildMesoD1FormaReviews, normalizeMesoD1FormaRows, reconcileMesoD1Forma } from "./lib/reconcileMesoD1Forma";
 import { reconcileRelicOpeningFacts } from "./lib/reconcileRelicOpeningFacts";
 import { auditConclaveVariantResourceSlots, auditUnsupportedConclaveResources, type UnsupportedConclaveResource } from "./lib/conclaveResourceRewards";
 import { auditConclaveResourceTables } from "./lib/conclaveResourceRewards";
@@ -167,6 +167,11 @@ if (candidate) {
             || !route.prerequisites.length || route.context.isEvent !== (route.sourceId.startsWith("data:bounty/") || route.sourceId.startsWith("data:transient/")))
             throw new Error("Nitain mission access changed: " + route.id);
     }
+    normalizeMesoD1FormaRows(official.rows);
+    const mesoLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/meso-d1-forma-reviews.v1.auto.json.gz")).toString("utf8"));
+    const mesoReviews = buildMesoD1FormaReviews(routes);
+    if (mesoReviews.length !== 8 || JSON.stringify(mesoLedger) !== JSON.stringify({schemaVersion: 1, reviews: mesoReviews}))
+        throw new Error("Stale Meso D1 Forma reviews.");
     const formaRoutes = reconcileMesoD1Forma(routes, official.rows, official.sha256);
     const nitainCrosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/nitain-enemy-crosswalk.v1.auto.json", "utf8")) as {
         schemaVersion: number; sourceSha256: string; crosswalk: Array<{ originalId: string; originalSourceId: string; fingerprint: string; canonicalId: string }>;
@@ -716,7 +721,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const factionByItem = new Map<string, typeof factionReviews>();
 const factionByRoute = new Map<string, string>();
 for (const review of factionReviews) {

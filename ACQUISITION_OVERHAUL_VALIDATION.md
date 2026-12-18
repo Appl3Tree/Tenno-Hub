@@ -298,3 +298,8 @@ Ten focused tests across five files passed. Candidate and both baseline audits, 
 ## Kullervo’s Hold checkpoint
 
 Four focused tests across two files passed. Candidate and both baseline audits, production build, source and prerequisite checks, farming audits, snapshot and recommendation/production validators, and scoped ESLint passed. Repeat generation reproduced compressed SHA256 `12095219d234d157974f3159f23908cc2ed652ee699486d4e2fb0d6e30104135`. Full regression, independent review and browser comparisons remain open.
+
+
+## Meso D1 checkpoint
+
+Six focused tests across three files passed. Candidate and both baseline audits, production build, source and prerequisite checks, farming audits, snapshot and recommendation/production validators and scoped ESLint passed. The first audit caught evidence serialization order, which was corrected and rechecked. Repeat generation reproduced compressed SHA256 `b87f270d67483a7685c46d8573eee7825f3ffa592542ae9da7936513ad8304e8`. Full regression and independent/browser reviews remain open.

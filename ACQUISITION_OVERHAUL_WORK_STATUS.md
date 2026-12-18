@@ -4,12 +4,12 @@
 
 The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding validated commit is `30b9f699`.
 
-The candidate contains 24,550 identities, 52,035 routes and 1,876 recipes. There are 10,422 scoped field reviews covering 13,318 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,459 identities are in progress, 19,165 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is `12095219d234d157974f3159f23908cc2ed652ee699486d4e2fb0d6e30104135`; the uncompressed audit SHA256 is `7a82e49fe139931dbb9d8ac0fc82ed7efa0622de5478225906695d9ba217102d`.
+The candidate contains 24,550 identities, 52,035 routes and 1,876 recipes. There are 10,430 scoped field reviews covering 13,326 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,459 identities are in progress, 19,165 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is `b87f270d67483a7685c46d8573eee7825f3ffa592542ae9da7936513ad8304e8`; the uncompressed audit SHA256 is `26361dba5b97839426483b43dd6ed33834c4ed5cba2daf9a868a5633b5e93b9c`.
 
 | Milestone | State |
 | --- | --- |
 | M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
-| M1 | In progress. The source queue has 902 records, including 635 pending, 237 in progress, 18 blocked and 12 verified. |
+| M1 | In progress. The source queue has 898 records, including 631 pending, 237 in progress, 18 blocked and 12 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
 | M4 | In progress. Shared details, grouped regional methods and the Void Surplus reward table exist. Broader journeys remain open. |
@@ -19,7 +19,9 @@ The candidate contains 24,550 identities, 52,035 routes and 1,876 recipes. There
 
 Inspect git status and read the goal. Continue the pending source queue, then the exact-ID item queue. The Icebind chest and completion rewards are reconciled. The Galleon of Ghouls historical alerts and current Ghoul drops are reconciled. Review remaining conflicting or incomplete source tables against their authoritative context before assigning routes.
 
-The latest batch separates the Kullervo's Hold Normal and Steel Path reward distributions and records the Kullervo and Orowyrm completion condition.
+The latest batch recognizes the eight reconciled Meso D1 Forma Blueprint slots and removes four conflicting-row diagnostics. Update 36.1 confirms the uncommon reward quantity.
+
+The preceding batch separates the Kullervo's Hold Normal and Steel Path reward distributions and records the Kullervo and Orowyrm completion condition.
 
 The preceding batch separates the Icebind chest Kuva and additional reward rolls, records the completion and first-completion grants, and migrates ten prior scoped reviews. Four timed boosters and the Forma Bundle remain blocked pending exact catalog evidence.
 

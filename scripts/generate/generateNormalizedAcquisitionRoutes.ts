@@ -49,7 +49,7 @@ import { reconcileOrokinCellEnemyViews } from "../lib/reconcileOrokinCellEnemyVi
 import { reconcileNitainSources } from "../lib/reconcileNitainSources";
 import { buildNitainCredOffering, NITAIN_ID } from "../lib/nitainCredOffering";
 import { reconcileLithG12Views } from "../lib/reconcileLithG12Views";
-import { reconcileMesoD1Forma } from "../lib/reconcileMesoD1Forma";
+import { normalizeMesoD1FormaRows, buildMesoD1FormaReviews, reconcileMesoD1Forma } from "../lib/reconcileMesoD1Forma";
 import { reconcileLegacyRelicViews } from "../lib/reconcileLegacyRelicViews";
 import { reconcileRelicOpeningFacts } from "../lib/reconcileRelicOpeningFacts";
 import { buildRegionalBossResourceRoutes, reconcileBossDirectCellViews } from "../lib/regionalBossResourceRoutes";
@@ -352,7 +352,7 @@ async function main(): Promise<void> {
         });
     }
 
-    const officialRows = normalizeKullervoRows(normalizeIcebindRows(normalizeOrphixRows(normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"]))))));
+    const officialRows = normalizeMesoD1FormaRows(normalizeKullervoRows(normalizeIcebindRows(normalizeOrphixRows(normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"])))))));
     const hallowedSlots = new Map<string, { sourceId: string; rotation?: string; label: string; slotChances: number[]; chance: number }>();
     for (const row of officialRows) {
         if (row.originalSlotChance === undefined || !row.combinedSlotChances) continue;
@@ -969,6 +969,8 @@ async function main(): Promise<void> {
     const icebind = reconcileIcebind(applyHallowedFlameAccess(arcaneProjections.routes), officialRows, effectiveCatalog.recordsById);
     const kullervo = reconcileKullervoBane(icebind.routes, officialRows);
     const publishableRoutes = kullervo.routes;
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/meso-d1-forma-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildMesoD1FormaReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/kullervo-bane-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildKullervoBaneReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/icebind-crosswalk.v1.auto.json.gz"),

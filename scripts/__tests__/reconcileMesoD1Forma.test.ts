@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { reconcileMesoD1Forma } from "../lib/reconcileMesoD1Forma";
+import { buildMesoD1FormaReviews, normalizeMesoD1FormaRows, reconcileMesoD1Forma } from "../lib/reconcileMesoD1Forma";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 import type { OfficialRow } from "../lib/officialDropTables";
 
@@ -23,6 +23,8 @@ describe("Meso D1 Forma slots", () => {
     it("preserves both distinct quantities and probabilities on repeated reconciliation", () => {
         const result = reconcileMesoD1Forma(routes, official, "snapshot");
         expect(result).toHaveLength(8);
+        expect(normalizeMesoD1FormaRows(official).filter(r => r.handledCurated)).toHaveLength(8);
+        expect(buildMesoD1FormaReviews(result)).toHaveLength(8);
         expect(result.slice(0, 2).map(r => [r.quantityMin, r.chance])).toEqual([
             [1, { kind: "known", value: 0.2533, semantics: "table-slot" }],
             [2, { kind: "known", value: 0.11, semantics: "table-slot" }],
@@ -31,5 +33,6 @@ describe("Meso D1 Forma slots", () => {
     });
     it("rejects a changed official slot", () => {
         expect(() => reconcileMesoD1Forma(routes, official.slice(1), "snapshot")).toThrow();
+        expect(() => normalizeMesoD1FormaRows(official.slice(1))).toThrow();
     });
 });
