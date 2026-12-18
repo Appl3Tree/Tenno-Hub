@@ -44,7 +44,7 @@
         if (scenario.value === "source") {
             const buttons = [...document.querySelectorAll("button")];
             return buttons.some(e => visible(e) && e.textContent?.trim() === "Hide acquisition methods")
-                && !document.body.textContent?.includes("Loading acquisition methods…");
+                && !document.body.textContent?.includes("Loading acquisition methods");
         }
         return false;
     };

@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "candidateCommit": "886c9911",
+  "command": "node scripts/runFarmingRegressionShards.mjs --files-only --jobs 3 --timeout-ms 180000 --report <temporary-report>",
+  "files": 237,
+  "tests": 1709,
+  "shards": [
+    {
+      "shard": 0,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  32 passed (32)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 1,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  30 passed (30)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 2,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  43 passed (43)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 3,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  35 passed (35)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 4,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  27 passed (27)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 5,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  68 passed (68)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 6,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  54 passed (54)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 7,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  29 passed (29)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 8,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  31 passed (31)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 9,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  28 passed (28)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 10,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  44 passed (44)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 11,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  35 passed (35)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 12,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  61 passed (61)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 13,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  118 passed (118)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 14,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  39 passed (39)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 15,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  296 passed (296)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 16,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  122 passed (122)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 17,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  512 passed (512)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 18,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  12 passed (12)",
+        "Tests  46 passed (46)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    },
+    {
+      "shard": 19,
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  9 passed (9)",
+        "Tests  59 passed (59)"
+      ],
+      "failedTests": [],
+      "failureTypes": [],
+      "assertionMessages": []
+    }
+  ],
+  "scope": "All non-optimizer test files; optimizer is tracked separately."
+}

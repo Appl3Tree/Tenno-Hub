@@ -424,7 +424,7 @@ The candidate audit, production build, source and prerequisite checks, availabil
 
 The production application was reviewed at 390 × 740, 768 × 900 and 1280 × 800. Phone search, expanded Pyrol acquisition methods, goal creation and the populated Farming Planner were checked. Tablet and desktop document widths matched their viewports. The temporary goal used the isolated local preview. Browser viewport settings were restored.
 
-All 231 non-optimizer test files passed across 20 shards, with 1,694 tests. The result is recorded in scripts/data/acquisition-overhaul/non-optimizer-regression.v1.json. The optimizer-only shard run is in progress. Browser performance comparison remains open.
+All 231 non-optimizer test files passed across 20 shards, with 1,694 tests. The result is recorded in scripts/data/acquisition-overhaul/non-optimizer-regression.v2.json. The optimizer-only shard run is in progress. Browser performance comparison remains open.
 
 ## Isolation Vault reconciliation validation
 
@@ -435,3 +435,7 @@ Six focused bounty and relic reconciliation tests pass. The candidate audit vali
 Four focused tests pass. The candidate audit, source and snapshot validators, prerequisite, availability, obtainability, production and recommendation checks, build and scoped ESLint pass. The historical Hallowed Flame and Ferrite coverage chains are checked against their original route sets before validating the new additions.
 
 The individually compared optimizer cases reproduced the same timeout and assertion on the clean baseline. The complete optimizer run remains in progress, with additional shard timeouts awaiting comparison. No optimizer assertions were changed.
+
+## Search and full non-optimizer regression checkpoint
+
+The compact search index audit, focused ESLint, production build and focused search tests passed. The full non-optimizer regression passed 1,709 tests across 237 files in 20 shards. The exact shard results are in `scripts/data/acquisition-overhaul/non-optimizer-regression.v2.json`. Browser measurements and limitations are in `scripts/data/acquisition-overhaul/browser-performance.v1.json`. The optimizer comparison remains open.
