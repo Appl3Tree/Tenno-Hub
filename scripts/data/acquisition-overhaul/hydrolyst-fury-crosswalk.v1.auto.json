@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "original": {
+    "id": "local-route:097fe4daca41e9096491b9b8",
+    "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+    "rewardAlias": {
+      "value": "Arcane Fury",
+      "scope": "exact-source",
+      "sourceDataset": "json/Mods.json",
+      "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+      "evidence": {
+        "source": "alecaframe",
+        "dataset": "custom/basic.json",
+        "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+        "field": "items display metadata",
+        "confidence": "verified"
+      }
+    },
+    "sourceId": "data:enemymod/eidolon-hydrolyst",
+    "sourceKind": "enemy",
+    "context": {
+      "tableId": "json/Mods.json",
+      "enemyId": "data:enemymod/eidolon-hydrolyst",
+      "locationLabel": "Eidolon Hydrolyst"
+    },
+    "quantityMin": null,
+    "quantityMax": null,
+    "chance": {
+      "kind": "unknown",
+      "reason": "No consistent probability evidence for this context."
+    },
+    "inputDisposition": "unknown",
+    "inputs": [],
+    "costsDisposition": "unknown",
+    "costs": [],
+    "prerequisitesDisposition": "unknown",
+    "prerequisites": [],
+    "availability": "unknown",
+    "evidence": [
+      {
+        "source": "alecaframe",
+        "dataset": "custom/basic.json",
+        "recordPath": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+        "field": "items display metadata",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Mods.json",
+        "recordPath": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner",
+        "field": "drops[165].chance",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Mods.json",
+        "recordPath": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner",
+        "field": "drops[165].location",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Mods.json",
+        "recordPath": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner",
+        "field": "drops[165].rarity",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Mods.json",
+        "recordPath": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner",
+        "field": "drops[165].type",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Mods.json",
+        "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+        "field": "drops[165].chance",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Mods.json",
+        "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+        "field": "drops[165].location",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Mods.json",
+        "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+        "field": "drops[165].rarity",
+        "confidence": "verified"
+      },
+      {
+        "source": "alecaframe",
+        "dataset": "json/Mods.json",
+        "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+        "field": "drops[165].type",
+        "confidence": "verified"
+      }
+    ]
+  },
+  "fingerprint": "675f93212c8c7060470e675aab2128036311859d98533f63401e61618bae0e78",
+  "targetId": "official-route:c7dd973bafb01333859759f8"
+}

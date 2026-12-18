@@ -1,3 +1,5 @@
+import { auditHydrolystFury, buildHydrolystFuryReviews, type FuryCrosswalk } from "./lib/hydrolystFury";
+import { auditBailiffFlow, buildBailiffFlowReviews } from "./lib/bailiffFlow";
 import { auditVayHekMods, buildVayHekModReviews } from "./lib/vayHekModDrops";
 import { auditJadeAscension, auditJadeWeapons, type JadeProjection } from "./lib/jadeAscension";
 import { auditPeritaProjections, PERITA_OFFICIAL_SHA256, type PeritaProjection } from "./lib/peritaProjections";
@@ -124,6 +126,10 @@ if (candidate) {
     auditJadeAscension(jade.entries, routes, peritaOfficial.rows);
     auditJadeWeapons(routes, peritaOfficial.rows);
     auditVayHekMods(routes, peritaOfficial.rows);
+    auditBailiffFlow(routes, peritaOfficial.rows);
+    const fury = JSON.parse((await readFile("scripts/data/acquisition-overhaul/hydrolyst-fury-crosswalk.v1.auto.json")).toString("utf8")) as FuryCrosswalk & { officialSha256: string };
+    if (fury.officialSha256 !== peritaOfficial.sha256) throw new Error("Stale Hydrolyst Fury snapshot");
+    auditHydrolystFury(routes, peritaOfficial.rows, fury);
     auditWikiMarketEvidence(routes, await readFile("scripts/data/acquisition-overhaul/wiki-market-evidence.v1.json"));
     auditPlatinumMarket(routes, await readFile("external/warframe-items/raw/All.json"));
     auditMarketBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
@@ -921,7 +927,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const scopedReviews = candidate ? [...buildVayHekModReviews(routes), ...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildCetusGatheringReviews(routes), ...buildThumperResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildHydrolystFuryReviews(routes), ...buildBailiffFlowReviews(routes), ...buildVayHekModReviews(routes), ...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildCetusGatheringReviews(routes), ...buildThumperResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {

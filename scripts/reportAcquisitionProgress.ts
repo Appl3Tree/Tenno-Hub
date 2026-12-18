@@ -35,7 +35,7 @@ for (const row of official.rows) {
 }
 // Strict matches are research leads. A matching label does not establish a
 // reward identity or prove that a table roll is the route's missing chance.
-const missingChanceLeads = routes.filter(r => r.chance.kind === "unknown").flatMap(r => {
+const missingChanceLeads = routes.filter(r => r.chance.kind === "unknown" && r.chance.reasonCode !== "not-published").flatMap(r => {
     const matches = (officialIndex.get(r.sourceId + "|" + normalize(r.rewardAlias.value)) ?? []).filter(row =>
         (!row.rotation || row.rotation === r.context.rotation)
         && (!row.refinement || row.refinement === r.context.refinement)
@@ -60,6 +60,7 @@ const report = {
         noRecordedMethodExcludingNonItems: items.filter(x => x.disposition !== "verified non-item entity" && !x.routeIds.length && !x.recipeIds.length).length,
         blockedAcquisition: items.filter(x => x.status === "blocked").length },
     acquisition: { routes: routes.length, recipes: summary.recipeCount, unknownChanceRoutes: routes.filter(r => r.chance.kind === "unknown").length,
+        explicitlyUnpublishedChanceRoutes: routes.filter(r => r.chance.kind === "unknown" && r.chance.reasonCode === "not-published").length,
         missingDocumentedProbabilityLeads: missingChanceLeads.length,
         conflictingProbabilityLeads: missingChanceLeads.filter(x => x.publishedRolls.length > 1).length,
         semanticDuplicateGroups: groups.length, excessSemanticRoutes: groups.reduce((n, x) => n + x.length - 1, 0),
@@ -68,6 +69,8 @@ const report = {
     correctionsAgainstBaseline: { addedRouteIds: added, removedRouteIds: removed, changedExistingRouteIds: changed,
         peritaSupersededProjections: JSON.parse(readFileSync(dir + "perita-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         jadeSupersededProjections: JSON.parse(readFileSync(dir + "jade-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
+        hydrolystFurySupersededProjections: JSON.parse(readFileSync(dir + "hydrolyst-fury-crosswalk.v1.auto.json", "utf8")).original ? 1 : 0,
+        bailiffFlowProbabilityCorrections: routes.filter(r => r.sourceId === "data:enemymod/bailiff" && r.evidence.some(e => e.field === "Bailiff Flow mod slot and source roll")).length,
         vayHekProbabilityCorrections: routes.filter(r => r.sourceId === "data:enemymod/councilor-vay-hek" && r.evidence.some(e => e.field === "Councilor Vay Hek mod slot and source roll")).length,
         jadeWeaponExchanges: routes.filter(r => r.sourceId === "data:vendor/earth/ordis/vestigial-motes" && r.costs.some(c => c.amount === 300)).length,
         jadeExchangeRoutes: routes.filter(r => r.sourceId === "data:vendor/earth/ordis/vestigial-motes" && r.costs.some(c => c.amount !== 300)).length },
@@ -82,7 +85,7 @@ const report = {
         "Certified acquisitions and verified non-items are separate dispositions. Unknown acquisition disposition means no final evidenced classification; it includes items with known but incompletely reviewed methods.",
         "No direct route or recipe and unproven structural paths are investigation signals, not proof of unknown acquisition or unobtainability.",
         "Semantic duplicate groups use the exact normalized key. Cross-source aliases and distinct context equivalence still require review, so this is not a full semantic clearance.",
-        "Documented probability leads are strict source/label/context matches to published rows on unknown-chance routes. They need identity and roll-unit verification.",
+        "Documented probability leads are source/label/context matches on unknown-chance routes without an explicit unpublished disposition. They need identity and roll-unit verification.",
         "Route deltas are implementation changes against the pinned base, including enrichment and migration, not a count of independently verified corrections.",
         "Acceptance states reflect the original goal and remain open until independent full-corpus validation."
     ]

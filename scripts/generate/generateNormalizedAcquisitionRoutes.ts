@@ -1,3 +1,5 @@
+import { reconcileHydrolystFury } from "../lib/hydrolystFury";
+import { reconcileBailiffFlow } from "../lib/bailiffFlow";
 import { reconcileVayHekMods } from "../lib/vayHekModDrops";
 import { buildJadeExchangeRoutes, buildJadeWeaponExchanges, reconcileJadeAscension, reconcileJadeWeapons } from "../lib/jadeAscension";
 import { PERITA_OFFICIAL_SHA256, reconcilePeritaProjections } from "../lib/peritaProjections";
@@ -1012,7 +1014,10 @@ async function main(): Promise<void> {
     const ramsled = reconcileCorpusRamsled(beforeRamsled);
     const thumperResources = reconcileThumperResourceTables(ramsled.routes);
     if (officialSnapshot.sha256 !== PERITA_OFFICIAL_SHA256) throw new Error("Review Perita projections after official table refresh.");
-    const jade = reconcileJadeAscension(reconcileJadeWeapons(reconcileVayHekMods(thumperResources.routes, officialSnapshot.rows), officialSnapshot.rows), officialSnapshot.rows);
+    const fury = reconcileHydrolystFury(thumperResources.routes, officialSnapshot.rows);
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/hydrolyst-fury-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, ...fury.removed }, null, 2) + "\n");
+    const jade = reconcileJadeAscension(reconcileJadeWeapons(reconcileBailiffFlow(reconcileVayHekMods(fury.routes, officialSnapshot.rows), officialSnapshot.rows), officialSnapshot.rows), officialSnapshot.rows);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/jade-projection-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: jade.removed }, null, 2) + "\n");
     const perita = reconcilePeritaProjections(jade.routes, officialSnapshot.rows);

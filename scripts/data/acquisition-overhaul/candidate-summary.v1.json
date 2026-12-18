@@ -26,19 +26,19 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "d00fb95ca52adfc17b113770c72b351d9d7b4ce4c687038d2114acbd01160f0e",
+  "routeSnapshotSha256": "16768eda09e5365a2873b2e35e8e54f1499b62195970ac0a1b0320ebc6ffd9b5",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 51951,
+  "totalRoutes": 51950,
   "recipeCount": 1890,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
       "mission": 13190,
-      "enemy": 8782,
+      "enemy": 8781,
       "relic": 20144,
       "vendor": 2950,
       "other": 573,
@@ -54,30 +54,30 @@
     },
     "chance": {
       "known": 39318,
-      "unknown": 3792,
-      "conditional": 8841
+      "unknown": 3790,
+      "conditional": 8842
     },
     "availability": {
-      "available": 29520,
-      "unknown": 22334,
+      "available": 29523,
+      "unknown": 22330,
       "retired": 30,
       "temporarily-unavailable": 67
     },
     "cost": {
       "none": 39925,
-      "unknown": 4390,
+      "unknown": 4389,
       "known": 7592,
       "partially-known": 44
     },
     "prerequisites": {
-      "partially-known": 23886,
-      "unknown": 21987,
+      "partially-known": 23888,
+      "unknown": 21984,
       "known": 6057,
       "none": 21
     },
     "quantity": {
-      "unrecorded": 13362,
-      "recorded": 38589
+      "unrecorded": 13360,
+      "recorded": 38590
     },
     "categories": {
       "Skins": 6879,
@@ -1037,7 +1037,7 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 30,
-    "fieldReviews": 10853,
+    "fieldReviews": 10856,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,10 +1053,10 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4130,
-    "reviewedRoutes": 13720,
+    "reviewedRoutes": 13721,
     "itemStatuses": {
-      "pending": 19056,
-      "in progress": 4547,
+      "pending": 19055,
+      "in progress": 4548,
       "verified": 949,
       "blocked": 3
     },

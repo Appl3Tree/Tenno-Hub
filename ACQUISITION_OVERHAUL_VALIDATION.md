@@ -12,6 +12,10 @@ The Perita crosswalk removed 40 category projections covered by published slots.
 
 Two mod slots now retain the published 4.42% conditional chance and 100% source trigger, with Mastery Rank 5 access. Both matching published tables agree on the values. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
 
+## Bailiff and Hydrolyst batch
+
+The Flow slot preserves its 1.01% conditional probability and 3% source trigger. Arcane Fury retains separate 13.76% kill and 11.24% capture outcomes. The redundant local kill projection is archived with its fingerprint. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed. The published-probability lead report excludes explicitly unpublished chances.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.
