@@ -419,3 +419,9 @@ Eight focused tests across Plains, Deimos and Thumper files passed. The candidat
 ## Thumper access validation
 
 The candidate audit, production build, source and prerequisite checks, availability and obtainability audits, production and recommendation validators passed. Five focused Thumper tests passed, including generated planner access. Scoped lint passed with the existing no-explicit-any rule disabled for the legacy source catalog builder. The full suite was stopped after more than 20 minutes in a Vitest worker and after source changes superseded its starting state. Full regression remains open. Route snapshot SHA-256 is bf847d833cff0b3f95197e3ec739b81353509b46c4c4467cf7feef862f93a181.
+
+## Responsive and regression checkpoint
+
+The production application was reviewed at 390 × 740, 768 × 900 and 1280 × 800. Phone search, expanded Pyrol acquisition methods, goal creation and the populated Farming Planner were checked. Tablet and desktop document widths matched their viewports. The temporary goal used the isolated local preview. Browser viewport settings were restored.
+
+All 231 non-optimizer test files passed across 20 shards, with 1,694 tests. The result is recorded in scripts/data/acquisition-overhaul/non-optimizer-regression.v1.json. The optimizer-only shard run is in progress. Browser performance comparison remains open.
