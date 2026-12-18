@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 15084,
-  "routeCount": 52714,
+  "routesWithInheritedGates": 15078,
+  "routeCount": 52708,
   "byAvailability": {
     "currently-inaccessible": 67,
     "event-limited": 1602,
     "permanent": 36511,
     "retired": 69,
     "rotational": 532,
-    "unknown": 13933
+    "unknown": 13927
   },
   "byPrerequisites": {
     "known": 6371,
-    "partially-known": 16884,
+    "partially-known": 16878,
     "unknown": 29459
   },
   "bySourceKind": {
@@ -81,7 +81,7 @@
       "event-limited": 37,
       "permanent": 683,
       "rotational": 118,
-      "unknown": 2127
+      "unknown": 2121
     }
   },
   "unknownSources": [
@@ -239,14 +239,10 @@
     },
     {
       "sourceId": "data:vendor/syndicate/cephalon-suda",
-      "routes": 48
+      "routes": 47
     },
     {
       "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
-      "routes": 46
-    },
-    {
-      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
       "routes": 46
     },
     {
@@ -254,16 +250,20 @@
       "routes": 46
     },
     {
-      "sourceId": "data:vendor/syndicate/new-loka",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
       "routes": 45
+    },
+    {
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "routes": 44
     },
     {
       "sourceId": "data:vendor/syndicate/red-veil",
-      "routes": 45
+      "routes": 44
     },
     {
       "sourceId": "data:vendor/syndicate/steel-meridian",
-      "routes": 45
+      "routes": 44
     },
     {
       "sourceId": "data:vendor/syndicate/the-quills",

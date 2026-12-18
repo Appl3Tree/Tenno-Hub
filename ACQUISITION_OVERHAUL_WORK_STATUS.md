@@ -6,13 +6,13 @@ Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition 
 
 The ledger contains 24,555 identities. 993 are fully verified, including 72 acquisition dispositions and 921 non-item dispositions. 23,562 remain unverified with unknown acquisition dispositions. 12,978 lack a recorded direct method or recipe. Ledger completion is 4.044%. The source queue is 14 of 840 verified.
 
-The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,404 unknown-chance routes, including 24 explicitly unpublished chances. The strict documented-probability lead count is 1, with 1 conflicting lead.
+The exact-key duplicate detector reports 0 groups. Six additional cross-source faction Syandana projections were removed with their evidence retained. Cross-source semantic clearance remains open. There are 3,398 unknown-chance routes, including 24 explicitly unpublished chances. The strict documented-probability lead count is 1, with 1 conflicting lead.
 
-The Prime Syandana batch adds 41 Varzia and 39 Prime Access offers for 42 identities. The latest batch adds 128 platform-specific offers for 43 TennoGen identities and 2 permanent Suparna Market offers. Scoped reviews retain open alternative-method checks.
+The latest batch reconciles six rank-five Syndicate Syandanas, preserving the vendor purchase and merging the duplicate skin projections. Individual Wiki revisions confirm the ranks and 100,000 Standing costs. The preceding batches cover Prime Access, Varzia, TennoGen and Suparna offers.
 
-Against the pinned baseline, 14,181 route IDs were added, 8,055 removed, and 30,417 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+Against the pinned baseline, 14,181 route IDs were added, 8,061 removed, and 30,417 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: enumerate the remaining Market-excluded Syandana identities and classify their pinned Wiki acquisition sections by source. Begin with non-Prime vendor, quest and event methods, preserving distinct offers and open blockers. Continue the full item and source queues. The optimizer queue remains unchanged.
+Next task: enumerate remaining Market-excluded Syandana identities by exact Wiki acquisition section. Start with the Day of the Dead and Solstice variants, distinguishing permanent purchases from time-limited offers. Continue the full item and source queues. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

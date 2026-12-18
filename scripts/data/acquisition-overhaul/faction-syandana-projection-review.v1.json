@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "reason": "The AlecaFrame skin projection repeats the same rank-specific Syndicate purchase already represented by the vendor offering. Individual Wiki pages confirm the price and rank.",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateRVScarf",
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "targetId": "route:b7e0c2db3a7e6fd6ff15eed3",
+      "wikiRevision": 2766508,
+      "projection": {
+        "id": "local-route:5159b90b07c956781f17e31e",
+        "rewardItemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateRVScarf",
+        "rewardAlias": {
+          "value": "Asita Rakta Syandana",
+          "scope": "exact-source",
+          "sourceDataset": "json/Skins.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateRVScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/syndicate/red-veil",
+        "sourceKind": "vendor",
+        "context": {
+          "tableId": "json/Skins.json",
+          "vendorId": "data:vendor/syndicate/red-veil",
+          "locationLabel": "Red Veil, Exalted",
+          "variant": "exalted"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateRVScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/HornSkullScarf",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/HornSkullScarf",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/HornSkullScarf",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/HornSkullScarf",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateRVScarf",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateRVScarf",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateRVScarf",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateRVScarf",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateNLScarf",
+      "sourceId": "data:vendor/syndicate/new-loka",
+      "targetId": "route:e5dec025179e349f1b5686b1",
+      "wikiRevision": 2766509,
+      "projection": {
+        "id": "local-route:1d593efa76626b0c2a9f94ce",
+        "rewardItemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateNLScarf",
+        "rewardAlias": {
+          "value": "Sancti Syandana",
+          "scope": "exact-source",
+          "sourceDataset": "json/Skins.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateNLScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/syndicate/new-loka",
+        "sourceKind": "vendor",
+        "context": {
+          "tableId": "json/Skins.json",
+          "vendorId": "data:vendor/syndicate/new-loka",
+          "locationLabel": "New Loka, Flawless",
+          "variant": "flawless"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateNLScarf",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateNLScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateNLScarf",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateNLScarf",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateNLScarf",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicatePSScarf",
+      "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+      "targetId": "route:8e65f26884e2bf28bdf50377",
+      "wikiRevision": 2766510,
+      "projection": {
+        "id": "local-route:22c9af87548db9453df9fc36",
+        "rewardItemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicatePSScarf",
+        "rewardAlias": {
+          "value": "Secura Syandana",
+          "scope": "exact-source",
+          "sourceDataset": "json/Skins.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicatePSScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/syndicate/the-perrin-sequence",
+        "sourceKind": "vendor",
+        "context": {
+          "tableId": "json/Skins.json",
+          "vendorId": "data:vendor/syndicate/the-perrin-sequence",
+          "locationLabel": "The Perrin Sequence, Partner",
+          "variant": "partner"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicatePSScarf",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicatePSScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicatePSScarf",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicatePSScarf",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicatePSScarf",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateCSScarf",
+      "sourceId": "data:vendor/syndicate/cephalon-suda",
+      "targetId": "route:ed13ff38c3b142d1de322043",
+      "wikiRevision": 2766511,
+      "projection": {
+        "id": "local-route:0b73fbefd4ca4681479e2785",
+        "rewardItemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateCSScarf",
+        "rewardAlias": {
+          "value": "Synoid Syandana",
+          "scope": "exact-source",
+          "sourceDataset": "json/Skins.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateCSScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/syndicate/cephalon-suda",
+        "sourceKind": "vendor",
+        "context": {
+          "tableId": "json/Skins.json",
+          "vendorId": "data:vendor/syndicate/cephalon-suda",
+          "locationLabel": "Cephalon Suda, Genius",
+          "variant": "genius"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateCSScarf",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateCSScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateCSScarf",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateCSScarf",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateCSScarf",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateAHScarf",
+      "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "targetId": "route:eb061990dd016f844d22331c",
+      "wikiRevision": 2766512,
+      "projection": {
+        "id": "local-route:3d061228628a549bb46fed23",
+        "rewardItemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateAHScarf",
+        "rewardAlias": {
+          "value": "Telos Syandana",
+          "scope": "exact-source",
+          "sourceDataset": "json/Skins.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateAHScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+        "sourceKind": "vendor",
+        "context": {
+          "tableId": "json/Skins.json",
+          "vendorId": "data:vendor/syndicate/arbiters-of-hexis",
+          "locationLabel": "Arbiters of Hexis, Maxim",
+          "variant": "maxim"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateAHScarf",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateAHScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateAHScarf",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateAHScarf",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateAHScarf",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateSMScarf",
+      "sourceId": "data:vendor/syndicate/steel-meridian",
+      "targetId": "route:234b9b94e3f687ad2bb975bb",
+      "wikiRevision": 2766513,
+      "projection": {
+        "id": "local-route:aa5494bf5ff0f7ba8290b4ad",
+        "rewardItemId": "items:/Lotus/Upgrades/Skins/Scarves/SyndicateSMScarf",
+        "rewardAlias": {
+          "value": "Vaykor Syandana",
+          "scope": "exact-source",
+          "sourceDataset": "json/Skins.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateSMScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/syndicate/steel-meridian",
+        "sourceKind": "vendor",
+        "context": {
+          "tableId": "json/Skins.json",
+          "vendorId": "data:vendor/syndicate/steel-meridian",
+          "locationLabel": "Steel Meridian, General",
+          "variant": "general"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "unknown",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateSMScarf",
+            "field": "drops[0].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateSMScarf",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateSMScarf",
+            "field": "drops[0].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateSMScarf",
+            "field": "drops[0].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Skins.json",
+            "recordPath": "/Lotus/Upgrades/Skins/Scarves/SyndicateSMScarf",
+            "field": "drops[0].rarity",
+            "confidence": "verified"
+          }
+        ]
+      }
+    }
+  ]
+}

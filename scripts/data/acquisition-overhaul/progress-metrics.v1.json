@@ -22,20 +22,20 @@
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52714,
+    "routes": 52708,
     "recipes": 1889,
-    "unknownChanceRoutes": 3404,
+    "unknownChanceRoutes": 3398,
     "explicitlyUnpublishedChanceRoutes": 24,
     "missingDocumentedProbabilityLeads": 1,
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22332,
-    "unrecordedQuantityRoutes": 12910
+    "unknownAvailabilityRoutes": 22326,
+    "unrecordedQuantityRoutes": 12904
   },
   "correctionsAgainstBaseline": {
     "addedRouteIds": 14181,
-    "removedRouteIds": 8055,
+    "removedRouteIds": 8061,
     "changedExistingRouteIds": 30417,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
@@ -47,6 +47,7 @@
     "expandedSyandanaIndividualOffers": 37,
     "expandedSyandanaBundleOffers": 30,
     "seasonalSyandanaOffers": 5,
+    "factionSyandanaDuplicateProjectionsRemoved": 6,
     "suparnaMarketOffers": 2,
     "expandedTennoGenPlatformOffers": 128,
     "expandedTennoGenIdentities": 43,
@@ -134,14 +135,14 @@
       "verifiedSourceReviews": 14
     },
     "fields": {
-      "unknownChanceRoutes": 3404,
+      "unknownChanceRoutes": 3398,
       "unpublishedChanceRoutes": 24,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12910
+      "unrecordedQuantityRoutes": 12904
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22332,
+      "unknownAvailabilityRoutes": 22326,
       "fullConsumerReview": "open"
     },
     "durability": {

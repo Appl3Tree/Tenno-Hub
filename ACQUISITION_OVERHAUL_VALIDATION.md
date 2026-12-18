@@ -615,3 +615,7 @@ Two focused tests, the candidate audit, farming availability and obtainability a
 ## Expanded TennoGen and Suparna checkpoint
 
 43 TennoGen identities have 128 platform-specific offers, including 42 verified bundle memberships. Suparna has two permanent Market offers supported by the official Update 34 notes. Six focused tests, candidate audit, availability and obtainability audits, scoped lint, production build and whitespace checks passed. An initial generation-order conflict was corrected before validation. The existing Vite chunk-size warning remains. Full certification and optimizer acceptance remain open.
+
+## Faction Syandana deduplication checkpoint
+
+Six duplicate skin projections were merged into the matching Syndicate offers with original evidence retained. The six pinned Wiki pages confirm rank and Standing. The initial guard incorrectly expected the pre-reconciliation target to contain its rank, and was corrected to verify the matching vendor context before the existing rank reconciler runs. Five focused tests, candidate audit, availability and obtainability audits, scoped lint and the progress check passed.

@@ -66,6 +66,7 @@ import { auditGrandmotherDecorationOffers, buildGrandmotherDecorationReviews } f
 import { auditSyndicatePackAya, buildSyndicatePackAyaReviews, buildSyndicatePackPoolResearch } from "./lib/reconcileSyndicatePackAya";
 import { auditFactionSpecters, buildFactionSpecterReviews } from "./lib/reconcileFactionSpecters";
 import { auditInitialFactionSigils, buildInitialFactionSigilReviews } from "./lib/reconcileInitialFactionSigils";
+import { auditFactionSyandanaProjections } from "./lib/factionSyandanaProjections";
 import { auditFactionCosmetics, buildFactionCosmeticReviews } from "./lib/reconcileFactionCosmetics";
 import { auditFactionSigils, buildFactionSigilReviews } from "./lib/reconcileFactionSigils";
 import { auditFactionRestoreBlueprints, auditFactionRestoreRecipeProjection, buildFactionRestoreReviews } from "./lib/reconcileFactionRestoreBlueprints";
@@ -668,6 +669,7 @@ if (candidate) {
         "scripts/data/acquisition-overhaul/grandmother-decoration-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(grandmotherLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildGrandmotherDecorationReviews(routes) }))
         throw new Error("Stale Grandmother decoration reviews.");
+    auditFactionSyandanaProjections(routes);
     auditFactionCosmetics(routes, JSON.parse(factionDropBytes.toString("utf8")), JSON.parse(sigilItemBytes.toString("utf8")),
         factionDropSync.sourceCommitSha, factionModSync.sourceCommitSha);
     const cosmeticLedger = JSON.parse(gunzipSync(await readFile(
