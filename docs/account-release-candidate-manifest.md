@@ -1,6 +1,6 @@
 # Account release candidate manifest
 
-Release review reconciled the original 126-file manifest. Two account coverage generators were added after verifying they reproduce the published reports from sanitized structural data. The release contains 269 files, including regenerated farming acquisition data required by the account catalog changes.
+Release review reconciled the original 126-file manifest. Two account coverage generators were added after verifying they reproduce the published reports from sanitized structural data. The release contains 270 files, including regenerated farming acquisition data required by the account catalog changes.
 
 The isolated candidate is based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62` at `account-release-candidate worktree`. Its source is the account-specific overlay from the preserved workspace, reconciled with main's Farming Planner and cloud implementation. The release branch was published for review without merging or deploying.
 
@@ -302,3 +302,7 @@ The checked-in acquisition outputs were regenerated from the candidate sources t
 - `src/data/_generated/farming-official-reconciliation.v1.auto.json` (modified)
 - `src/data/_generated/farming-route-access.v2.auto.json` (modified)
 - `src/data/_generated/farming-vendor-route-integration.v1.auto.json` (modified)
+
+## Validation compatibility
+
+- `scripts/validateFarmingRecommendations.ts` (modified) — reads the normalized AlecaFrame progression adapter used by the application.

@@ -6,6 +6,8 @@
 
 The [candidate manifest](docs/account-release-candidate-manifest.md) lists the reviewed changes. The historical merge base was `c7d80574715104bc2e62924e1caff46857488493`. The original workspace and unrelated Build Planner work remain preserved. A sparse-state account identity guard was corrected during release review and is covered by a synthetic regression test.
 
+The published candidate includes regenerated farming acquisition artifacts and a recommendation-validator compatibility fix found during GitHub validation. The full farming workflow is being rechecked against the committed tree.
+
 ### Validation and scope
 
 - 1,425 non-optimizer tests passed across 128 files, compared with 1,342 across 116 files on main. TypeScript, production build and scoped account lint passed. Repository lint had 809 errors and 14 warnings versus 852 and 20 on main. No new diagnostics were found.

@@ -8,7 +8,7 @@ import { readFile } from "node:fs/promises";
 import { decryptAlecaFrameDat, parseAlecaFrameInventory } from "../src/utils/alecaFrameImport";
 import { exactAlecaFrameCatalogMatch } from "../src/utils/alecaFrameCatalogMatch";
 import { parseAlecaFrameRiven } from "../src/domain/rivenFingerprint";
-import { parseExplicitAlecaFrameProgression } from "../src/utils/alecaFrameProgression";
+import { readAlecaFrameProgression } from "../src/utils/alecaFrameProgression";
 import { deriveCompletedMap } from "../src/domain/logic/syndicatePrereqs";
 
 const ids = {
@@ -61,7 +61,11 @@ if (snapshotIndex >= 0) {
     assert(inventory.importable);
     const counts: Record<string, number> = {};
     for (const row of inventory.records) counts[row.catalogId] = (counts[row.catalogId] ?? 0) + row.quantity;
-    const explicit = parseExplicitAlecaFrameProgression(decrypted);
+    const progression = readAlecaFrameProgression(decrypted);
+    const explicit = {
+        completedQuestIds: progression.completedQuestIds ?? [],
+        syndicateRanks: (progression.parsed?.syndicates ?? []).map(({ id, rank }) => ({ id, rank }))
+    };
     const completed = Object.fromEntries(explicit.completedQuestIds.map((id) => [id, true]));
     const effective = deriveCompletedMap(completed, explicit.syndicateRanks, inventory.playerLevel, {}, {}, counts);
     const modes = ["accessible-only", "prioritize-accessible", "ignore-prerequisites"] as const;
