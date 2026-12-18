@@ -73,6 +73,19 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && ["data:transient/the-icebind-frozen-chests", "data:transient/the-icebind-crested-frozen-chests", "data:activity/the-icebind"].includes(route.sourceId)
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 44.1: The Icebind" && e.confidence === "verified"))
         return route.context.stageLabel === "First completion" ? "unknown" : "rotational";
+    if (route.sourceKind === "other" && route.availability === "available"
+        && route.evidence.some(e => e.dataset === "Orokin Archives: Deimos Resources" && e.sourceUrl === "https://www.orokinarchives.com/deimos-resources/")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 29: Heart of Deimos" && e.confidence === "verified")
+        && route.prerequisites.some(p => p.id === "quest_heart_of_deimos")
+        && ([
+            ["data:openworld/deimos/haptic-frond", "InfMapricoFruitItem"],
+            ["data:openworld/deimos/vitrific-outcrop", "OrbStoneItem"],
+            ["data:openworld/deimos/gravid-blastema", "InfGorgaricusSeedItem"],
+        ].some(([source, suffix]) => route.sourceId === source && route.rewardItemId === "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/" + suffix)
+            || route.sourceId === "data:container/deimos/cambion-drift" && [
+                "InfMapricoFruitItem", "OrbStoneItem", "InfGorgaricusSeedItem",
+            ].some(suffix => route.rewardItemId === "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/" + suffix)))
+        return "permanent";
     if (route.context.isEvent === true) return "event-limited";
     if (route.sourceKind === "vendor" && route.availability === "available"
         && route.rewardItemId.startsWith("mods:/Lotus/Powersuits/")

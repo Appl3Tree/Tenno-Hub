@@ -119,6 +119,7 @@ import { buildCetusFishProcessingRoutes, buildFortunaFishProcessingRoutes, build
 import { buildAcquisitionInputIndex } from "../lib/buildAcquisitionInputIndex";
 import { buildPlanetaryResourceRoutes } from "../lib/planetaryResourceRoutes";
 import { buildZarimanAndDeimosResourceRoutes } from "../lib/zarimanAndDeimosResourceRoutes";
+import { buildDeimosSurfaceResourceRoutes, buildDeimosSurfaceResourceReviews } from "../lib/deimosSurfaceResources";
 import { buildEntratiTokenExchangeRoutes } from "../lib/entratiTokenExchangeRoutes";
 import { buildSpecialWarframeRoutes } from "../lib/specialWarframeRoutes";
 import { buildHighImpactResourceRoutes } from "../lib/highImpactResourceRoutes";
@@ -547,6 +548,7 @@ async function main(): Promise<void> {
         ...buildFortunaFishProcessingRoutes(effectiveCatalog.recordsById),
         ...buildPlanetaryResourceRoutes(effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
         ...buildZarimanAndDeimosResourceRoutes(effectiveCatalog.recordsById),
+        ...buildDeimosSurfaceResourceRoutes(effectiveCatalog.recordsById),
         ...buildEntratiTokenExchangeRoutes(effectiveCatalog.recordsById),
         ...buildSpecialWarframeRoutes(effectiveCatalog.recordsById),
         ...buildConstellationTalentRoutes(effectiveCatalog.recordsById),
@@ -1044,6 +1046,8 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, reviews: buildNetracellLanthornReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/vendor-identity-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildVendorIdentityReviews(publishableRoutes) }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/deimos-surface-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildDeimosSurfaceResourceReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/grandmother-decoration-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildGrandmotherDecorationReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/official-arcane-projection-crosswalk.v1.auto.json.gz"),

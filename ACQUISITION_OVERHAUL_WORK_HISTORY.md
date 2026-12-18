@@ -356,3 +356,7 @@ Certified the six permanent token ornaments, six Captura scenes and Seriglass Sh
 ## Planner progression and browser measurements
 
 The populated Seriglass goal exposed an unknown-acquisition label for a known permanent vendor route. The planner now shows unrecorded progression and retains its conservative eligibility gate. A production preview confirmed the Necralisk and Heart of Deimos message. The local benchmark harness records aggregate browser timings without item names or profile data.
+
+## Deimos surface gathering
+
+Added six routes for three resources, separating each named surface breakable from resource containers. The first audit expected pre-normalization IDs and was corrected to identify canonical routes by evidence. Availability classification now checks exact source and reward pairs. The shared planner integration test verifies locked and unlocked access.

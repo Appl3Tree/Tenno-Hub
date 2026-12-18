@@ -340,3 +340,7 @@ Six Deimos Captura scenes cost 50 Grandmother Tokens each. Seriglass costs 10 af
 ## Grandmother item certifications
 
 Thirteen permanent exchanges now have full-route certifications with exact token costs and vendor access evidence. The eight rotating glyphs retain scoped reviews until current rotation availability is established.
+
+## Current candidate snapshot
+
+The earlier table records an earlier checkpoint. The current generated summary reports 24,555 identities, 52,129 routes and 1,890 recipes. There are 1,882 permanent, 497 conditional and 22,176 unproven structural paths. Thirty items and 919 non-item entities are verified. The remaining item queue contains 19,089 pending, 4,514 in progress and three blocked identities. Six Deimos gathering routes are scoped reviews with unverified yields and selection rates. See scripts/data/acquisition-overhaul/candidate-summary.v1.json for the generated census.

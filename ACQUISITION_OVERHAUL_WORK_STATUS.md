@@ -2,9 +2,9 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was 47a8e2d8. The original checkout contains unrelated changes and remains untouched.
+The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was bd16114d. The original checkout contains unrelated changes and remains untouched.
 
-The candidate contains 24,555 identities, 52,123 routes and 1,890 recipes. There are 10,637 scoped field reviews covering 13,504 routes. Thirty acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,511 identities are in progress, 19,092 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is 358f56ba68e43f739ce5dfbf76ae3ec5e8fb33196cab7fdc6af7ba2ba2f34df8 and the compressed SHA256 is 94cf0bbc2dc296ef2418e0ead0bd156fe43fc31f015b243773597618121e58df.
+The candidate contains 24,555 identities, 52,129 routes and 1,890 recipes. There are 10,643 scoped field reviews covering 13,510 routes. Thirty acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,514 identities are in progress, 19,089 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is e77bd0352f5e00f650b85c1ff2af4b0842ed1e5d7043fd20e9122f50817e386e and the compressed SHA256 is dbd423edb0d4cea75e45e214a69a0c4d6ce51017e4ec1b11e8df08c253a1d318.
 
 | Milestone | State |
 | --- | --- |
@@ -58,3 +58,7 @@ The 100x Cipher Blueprint has a distinct Tenno Lab route and a documented 15,000
 ## Planner progression checkpoint
 
 A local production preview showed that Seriglass Shard was labeled unknown despite its documented Grandmother exchange. The planner now distinguishes unrecorded progression from unknown acquisition evidence, and shows the relevant gates without recommending the route. Desktop browser verification and focused tests passed. Continue the regional source queue, then the exact-ID item queue. Full acceptance and PR delivery remain open.
+
+## Deimos surface checkpoint
+
+Added separate Haptic Frond, Vitrific Outcrop and Gravid Blastema routes for Ganglion, Lucent Teroglobe and Pustulite, plus their resource-container alternatives. The official Update 29 notes support the access gate and Ganglion source. Orokin Archives documents the three breakables and containers. Yield and selection rates remain unverified. These six scoped reviews do not certify the three items. Continue their bounty and alternative-method reviews, then the remaining exact-ID queue.
