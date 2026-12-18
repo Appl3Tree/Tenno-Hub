@@ -12,7 +12,7 @@ const items = new Map(gunzipSync(readFileSync(dir + "candidate-items.v1.jsonl.gz
     .map(line => { const item = JSON.parse(line) as { id: string; recipeIds: string[] }; return [item.id, item] as const; }));
 const ledger = JSON.parse(readFileSync(dir + "research-reviews.v1.json", "utf8"));
 const certificates = JSON.parse(readFileSync(dir + "item-certifications.v1.json", "utf8"));
-for (const entry of snapshot.entries) {
+for (const entry of snapshot.entries.filter(e => "consumed" in e && e.consumed)) {
     const selected = routes.filter(r => r.rewardItemId === entry.itemId).sort((a,b) => a.id.localeCompare(b.id));
     const route = selected[0], item = items.get(entry.itemId), key = entry.itemId + "|data:market/credits";
     const review = ledger.reviews.find((r: { key: string }) => r.key === key);
@@ -29,13 +29,13 @@ for (const entry of snapshot.entries) {
     ];
     review.status = "verified";
     review.fingerprint = researchFingerprint(selected);
-    review.disposition = "Reusable Market blueprint for 50,000 Credits";
+    review.disposition = "Market weapon blueprint for " + entry.price.toLocaleString("en-US") + " Credits";
     review.fields.scope = "Exact Wiki acquisition section, official recipe and price checked. No other documented acquisition or blueprint recipe.";
-    review.fields.prerequisites = "No item-specific purchase prerequisite documented";
+    review.fields.prerequisites = "Mastery Rank applies to crafting the weapon; the Market blueprint purchase has no documented item-specific rank gate.";
     review.evidence = [...review.evidence, ...evidence];
     review.nextAction = "Recheck the exact acquisition page and official export when either changes.";
     certificates.items.push({ itemId: entry.itemId, reviewKeys: [key],
-        scope: "All documented acquisition methods for this reusable blueprint", evidence,
+        scope: "All documented acquisition methods for this weapon blueprint", evidence,
         fingerprint: researchFingerprint({ routes: selected, recipes: [] }) });
 }
 writeFileSync(dir + "research-reviews.v1.json", JSON.stringify(ledger, null, 2) + "\n");

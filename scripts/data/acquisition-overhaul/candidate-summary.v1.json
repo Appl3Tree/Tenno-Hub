@@ -26,7 +26,7 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "46ac9fba081bdb2f46c98d4b186d91d9baa66997b33ca1ab5e0f4ef846edc7e9",
+  "routeSnapshotSha256": "9b339775fa0fc28dc0c4efc1d990562a4f02111f6ef4d6eae1a4dc7869266b7d",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
@@ -71,8 +71,8 @@
     },
     "prerequisites": {
       "partially-known": 24163,
-      "unknown": 21877,
-      "known": 6600,
+      "unknown": 21869,
+      "known": 6608,
       "none": 60
     },
     "quantity": {
@@ -1036,7 +1036,7 @@
       "verified": 14
     },
     "verifiedNonItemEntities": 921,
-    "verifiedAcquisitionItems": 88,
+    "verifiedAcquisitionItems": 96,
     "fieldReviews": 12406,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
@@ -1056,8 +1056,8 @@
     "reviewedRoutes": 15178,
     "itemStatuses": {
       "pending": 18777,
-      "in progress": 4766,
-      "verified": 1009,
+      "in progress": 4758,
+      "verified": 1017,
       "blocked": 3
     },
     "queuedItems": 24555,

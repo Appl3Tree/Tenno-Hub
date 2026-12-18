@@ -97,7 +97,7 @@ const report = {
         unknownAvailabilityRoutes: routes.filter(r => r.availability === "unknown").length,
         unrecordedQuantityRoutes: routes.filter(r => r.quantityMin === null || r.quantityMax === null).length },
     correctionsAgainstBaseline: { addedRouteIds: added, removedRouteIds: removed, changedExistingRouteIds: changed,
-        reusableCreditBlueprintsCertified: routes.filter(r => r.evidence.some(e => e.dataset === "Warframe Wiki: Credit blueprint acquisition")).length,
+        creditBlueprintsCertified: routes.filter(r => r.evidence.some(e => e.dataset === "Warframe Wiki: Credit blueprint acquisition")).length,
         radiantProfitTakerSlotsReviewed: routes.filter(r => r.evidence.some(e => e.dataset === "WFCD: Profit-Taker phase reward slots")).length,
         radiantVoidStormRewardsCorrected: routes.filter(r => r.evidence.some(e => e.field === "Void Storm Radiant relic reward and chance")).length,
         radiantMissionIdentityCorrections: routes.filter(r => r.sourceKind === "mission" && r.context.refinement === "radiant"

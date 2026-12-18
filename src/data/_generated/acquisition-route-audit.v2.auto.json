@@ -842,10 +842,10 @@
       "unknown": 4307
     },
     "byPrerequisiteKnowledge": {
-      "known": 6600,
+      "known": 6608,
       "none": 60,
       "partially-known": 24163,
-      "unknown": 21877
+      "unknown": 21869
     },
     "byAvailability": {
       "available": 30306,

@@ -655,3 +655,7 @@ Eight exact phase slots were checked against raw phase tables, official probabil
 ## Reusable Credit Market blueprint checkpoint
 
 Three exact reusable blueprint purchases were checked against pinned Wiki revisions and the official recipe export. Candidate audit and progress check pass. Focused certification tests pass (2/2), and scoped ESLint passes. The complete regression and acquisition gates remain open.
+
+## Credit weapon blueprint checkpoint
+
+Eight exact weapon blueprint Market purchases were checked against pinned Wiki acquisition sections and official recipes. The Mastery Rank reference distinguishes crafting from blueprint purchase. Candidate audit, progress generation, focused tests and scoped lint pass.

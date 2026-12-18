@@ -25,6 +25,78 @@
       "revision": 2819584,
       "price": 50000,
       "result": "/Lotus/Types/Game/KubrowPet/BlankTraitPrint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint",
+      "name": "Afuris Blueprint",
+      "page": "Afuris",
+      "revision": 2784076,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Akimbo/AkimboAutoPistols",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint",
+      "name": "Akbolto Blueprint",
+      "page": "Akbolto",
+      "revision": 2785047,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Akimbo/AkimboBolto",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint",
+      "name": "Akjagara Blueprint",
+      "page": "Akjagara",
+      "revision": 2833699,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Pistols/TigrisRedeemerSetPistol/TnoBladedPistols",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint",
+      "name": "Aklex Blueprint",
+      "page": "Aklex",
+      "revision": 2796763,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Akimbo/AkLexPistols",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint",
+      "name": "Akmagnus Blueprint",
+      "page": "Akmagnus",
+      "revision": 2795836,
+      "price": 50000,
+      "result": "/Lotus/Weapons/Tenno/Akimbo/DualMagnus",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint",
+      "name": "Aksomati Blueprint",
+      "page": "Aksomati",
+      "revision": 2789988,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Pistols/SomaSidearm/AkimboSomaPistols",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint",
+      "name": "Akvasto Blueprint",
+      "page": "Akvasto",
+      "revision": 2785049,
+      "price": 50000,
+      "result": "/Lotus/Weapons/Tenno/Akimbo/DualVastos",
+      "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint",
+      "name": "Akzani Blueprint",
+      "page": "Akzani",
+      "revision": 2808247,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Pistols/HarlequinGun/HarlequinPistols",
+      "consumed": true
     }
   ]
 }

@@ -7,14 +7,14 @@ import snapshot from "../data/acquisition-overhaul/credit-blueprint-certificatio
 
 const routes = JSON.parse(gunzipSync(readFileSync("public/data/acquisition-routes.v2.auto.json.gz")).toString("utf8")).acquisitionRoutes as AcquisitionRoute[];
 const bytes = readFileSync("external/warframe-public-export-plus/raw/ExportRecipes.json");
-describe("reusable credit blueprint acquisitions", () => {
-    it("checks the three exact results, prices and purchase prerequisites", () => {
+describe("credit blueprint acquisitions", () => {
+    it("checks exact results, prices and purchase prerequisites", () => {
         auditCreditBlueprintCertifications(routes, bytes);
         for (const entry of snapshot.entries) {
             const route = routes.find(r => r.rewardItemId === entry.itemId)!;
             expect(route.prerequisitesDisposition).toBe("known");
             expect(route.prerequisites).toEqual([]);
-            expect(route.costs).toEqual([{ currencyId: "currency:credits", amount: 50000 }]);
+            expect(route.costs).toEqual([{ currencyId: "currency:credits", amount: entry.price }]);
         }
     });
     it("rejects duplicate or altered purchases", () => {

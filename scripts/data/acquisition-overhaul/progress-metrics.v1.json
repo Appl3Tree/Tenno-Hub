@@ -5,19 +5,19 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 88,
+    "certifiedAcquisition": 96,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 1009,
-    "remainingUnverified": 23546,
+    "fullyVerifiedIncludingNonItems": 1017,
+    "remainingUnverified": 23538,
     "statuses": {
       "pending": 18777,
-      "in progress": 4766,
-      "verified": 1009,
+      "in progress": 4758,
+      "verified": 1017,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13886,
     "unprovenStructuralPath": 21743,
-    "unknownAcquisitionDisposition": 23546,
+    "unknownAcquisitionDisposition": 23538,
     "noRecordedMethodExcludingNonItems": 12965,
     "blockedAcquisition": 3
   },
@@ -37,7 +37,7 @@
     "addedRouteIds": 14202,
     "removedRouteIds": 8090,
     "changedExistingRouteIds": 30491,
-    "reusableCreditBlueprintsCertified": 3,
+    "creditBlueprintsCertified": 11,
     "radiantProfitTakerSlotsReviewed": 8,
     "radiantVoidStormRewardsCorrected": 45,
     "radiantMissionIdentityCorrections": 29,
@@ -109,12 +109,12 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4766,
-      "verified": 1009,
+      "in progress": 4758,
+      "verified": 1017,
       "blocked": 3,
       "pending": 18777
     },
-    "itemCompletionPercent": 4.109,
+    "itemCompletionPercent": 4.142,
     "scopedFieldReviews": 12406,
     "reviewedRoutes": 15178,
     "sourceQueue": 840,
@@ -129,8 +129,8 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 1009,
-      "unverified": 23546,
+      "verified": 1017,
+      "unverified": 23538,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
@@ -396,8 +396,8 @@
     },
     "Components": {
       "identities": 2258,
-      "verified": 13,
-      "unverified": 2245,
+      "verified": 21,
+      "unverified": 2237,
       "noRecordedMethod": 353
     },
     "Resources": {

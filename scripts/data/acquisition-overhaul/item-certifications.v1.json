@@ -1981,6 +1981,166 @@
         }
       ],
       "fingerprint": "6c816af69f4ca565f10c0356e8a918bad506fe4dcdb5829f3ae6784984ffc3b3"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint|data:market/credits"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Afuris?oldid=2784076",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2784076"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        }
+      ],
+      "fingerprint": "d7be8521eda6215f576ee4bd684e03a7374470768aa69ce2848b7e5bca50fc55"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint|data:market/credits"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Akbolto?oldid=2785047",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2785047"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        }
+      ],
+      "fingerprint": "4feb0952519982706bbb4d39e3095aa6bd47d5916ab0da1e5b3c2dea844d464c"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint|data:market/credits"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Akjagara?oldid=2833699",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2833699"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        }
+      ],
+      "fingerprint": "e17c471cdb90d24d5de6646330f6483c77d78037604c7fc911ee740743da5f12"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint|data:market/credits"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Aklex?oldid=2796763",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2796763"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        }
+      ],
+      "fingerprint": "775485152faab644c174997cdb7d61d8f65eb3eb96bc355e7da48fa3e74fe364"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint|data:market/credits"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Akmagnus?oldid=2795836",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2795836"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        }
+      ],
+      "fingerprint": "f2b917339a720df54867979af3ef397f2c3e1fa782eb978bfdf0482e0282dcc9"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint|data:market/credits"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Aksomati?oldid=2789988",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2789988"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        }
+      ],
+      "fingerprint": "5509a90f431220bdc84ec1633e787c030a5e0c442a7492e2d64effaddbabed93"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint|data:market/credits"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Akvasto?oldid=2785049",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2785049"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        }
+      ],
+      "fingerprint": "285fce09b896fb0be11e98dfe233c015bd4a9a4eeeb336c587d236e397b42caa"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint|data:market/credits"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Akzani?oldid=2808247",
+          "scope": "Exact reusable blueprint, Market purchase and price",
+          "version": "revision:2808247"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        }
+      ],
+      "fingerprint": "a7a46c1ff39cdeca387f202d04b282e6143f98bb8b49dd56d4c409af9527c6d8"
     }
   ]
 }

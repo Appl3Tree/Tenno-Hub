@@ -1772,11 +1772,11 @@ for (const recipe of Object.values(auditRecipes).flat()) {
 }
 if (candidate) {
     if (creditBlueprintMigrations?.schemaVersion !== 1 || !creditBlueprintMigrations.reason
-        || creditBlueprintByKey.size !== 3) throw new Error("Invalid credit blueprint review migrations.");
+        || creditBlueprintByKey.size !== 11) throw new Error("Invalid credit blueprint review migrations.");
     for (const m of creditBlueprintMigrations.migrations) {
         const group = routeFacts.get(m.key) as AcquisitionRoute[] | undefined;
         const previous = group?.map(r => ({ ...r, prerequisitesDisposition: "unknown",
-            evidence: r.evidence.filter(e => e.dataset !== "Warframe Wiki: Credit blueprint acquisition") }));
+            evidence: r.evidence.filter(e => e.dataset !== "Warframe Wiki: Credit blueprint acquisition" && e.dataset !== "Warframe Wiki: Weapon blueprint Mastery Rank") }));
         if (!group || !previous || m.from === m.to || !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to)
             || researchFingerprint(previous) !== m.from || researchFingerprint(group) !== m.to
             || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== m.to)
