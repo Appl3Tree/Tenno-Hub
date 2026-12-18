@@ -96,3 +96,68 @@ export function auditJadeAscension(entries: readonly JadeProjection[], routes: r
             || !matches[0]!.prerequisites.some(p => p.id === gate.id)) throw new Error("Invalid Jade exchange: " + suffix);
     }
 }
+
+const weapons = [
+    { name: "Harmony", id: "TnChoirScytheBlueprint", priceUrl: "https://primagames.com/tips/how-to-get-harmony-in-warframe" },
+    { name: "Cantare", id: "TnChoirKunaiBlueprint", priceUrl: "https://primagames.com/tips/how-to-get-cantare-in-warframe" },
+    { name: "Evensong", id: "TnChoirBowBlueprint", priceUrl: "https://primagames.com/tips/how-to-get-evensong-in-warframe" },
+] as const;
+const weaponId = (id: string) => "items:/Lotus/Types/Recipes/Weapons/" + id;
+
+export function buildJadeWeaponExchanges(catalog: Readonly<Record<string, unknown>>): AcquisitionRoute[] {
+    if (!catalog[motes]) throw new Error("Missing Vestigial Motes identity");
+    return weapons.map(w => {
+        const itemId = weaponId(w.id);
+        if (!catalog[itemId]) throw new Error("Missing Jade weapon blueprint: " + itemId);
+        const id = createHash("sha256").update(itemId + "|" + sourceId).digest("hex").slice(0, 24);
+        return AcquisitionRouteSchema.parse({ id: "route:jade-ordis-exchange/" + id, rewardItemId: itemId,
+            rewardAlias: { value: w.name + " Blueprint", scope: "exact-source", sourceDataset: official.dataset,
+                rationale: "Ordis exchanges Vestigial Motes for the named weapon blueprint.", evidence: official },
+            sourceId, sourceKind: "vendor", context: { vendorId: sourceId, locationLabel: "Ordis (Drifter's Camp)" },
+            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
+            inputDisposition: "none", inputs: [], costsDisposition: "known", costs: [{ currencyId: motes, amount: 300 }],
+            prerequisitesDisposition: "known", prerequisites: [gate], availability: "available",
+            evidence: [official, { source: "maintainer", dataset: "Prima Games: " + w.name + " exchange price",
+                sourceUrl: w.priceUrl, field: "Weapon blueprint exchange cost", confidence: "verified" }] });
+    });
+}
+
+export function reconcileJadeWeapons(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
+    const matched = new Set<string>();
+    const result = routes.map(r => {
+        const w = weapons.find(w => r.rewardItemId === weaponId(w.id));
+        if (!w || r.sourceId !== nodeId || r.context.tableId !== "json/Components.json") return r;
+        const c = r.context;
+        const slots = rows.filter(row => row.section === "Missions" && row.sourceId === nodeId
+            && row.label === w.name + " Blueprint" && row.gameMode === "Ascension" && row.isEvent === false
+            && row.rotation === undefined && Math.abs(row.chance - .0463) < 1e-8);
+        if (!r.id.startsWith("local-route:") || r.rewardAlias.value !== w.name + " Blueprint" || r.sourceKind !== "mission"
+            || c.nodeId !== nodeId || c.gameMode !== "Ascension" || c.isEvent !== false || c.rotation !== undefined
+            || r.chance.kind !== "known" || r.chance.semantics !== "table-slot" || Math.abs(r.chance.value - .0463) > 1e-8
+            || slots.length !== 1 || matched.has(w.id) || r.inputs.length || r.costs.length || r.prerequisites.length)
+            throw new Error("Review changed Jade weapon slot: " + w.name);
+        matched.add(w.id);
+        return { ...r, quantityMin: 1, quantityMax: 1, inputDisposition: "none" as const, costsDisposition: "none" as const,
+            prerequisitesDisposition: "known" as const, prerequisites: [gate], availability: "available" as const,
+            evidence: [...r.evidence, official, drops] };
+    });
+    if (matched.size !== weapons.length) throw new Error("Missing Jade weapon Ascension slots");
+    return result;
+}
+
+export function auditJadeWeapons(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
+    const expected = buildJadeWeaponExchanges(Object.fromEntries([motes, ...weapons.map(w => weaponId(w.id))].map(id => [id, true])));
+    for (const exchange of expected) {
+        const matches = routes.filter(r => r.rewardItemId === exchange.rewardItemId && r.sourceId === sourceId);
+        const mission = routes.filter(r => r.rewardItemId === exchange.rewardItemId && r.sourceId === nodeId
+            && r.context.gameMode === "Ascension" && r.context.isEvent === false);
+        const name = exchange.rewardAlias.value;
+        const slots = rows.filter(row => row.section === "Missions" && row.sourceId === nodeId && row.label === name
+            && row.gameMode === "Ascension" && row.isEvent === false && Math.abs(row.chance - .0463) < 1e-8);
+        if (matches.length !== 1 || matches[0]!.costs[0]?.amount !== 300 || matches[0]!.costs[0]?.currencyId !== motes
+            || !matches[0]!.prerequisites.some(p => p.id === gate.id) || mission.length !== 1 || slots.length !== 1
+            || mission[0]!.chance.kind !== "known" || mission[0]!.chance.semantics !== "table-slot"
+            || Math.abs(mission[0]!.chance.value - .0463) > 1e-8 || mission[0]!.availability !== "available"
+            || !mission[0]!.prerequisites.some(p => p.id === gate.id)) throw new Error("Invalid Jade weapon acquisition: " + name);
+    }
+}

@@ -1,4 +1,4 @@
-import { auditJadeAscension, type JadeProjection } from "./lib/jadeAscension";
+import { auditJadeAscension, auditJadeWeapons, type JadeProjection } from "./lib/jadeAscension";
 import { auditPeritaProjections, PERITA_OFFICIAL_SHA256, type PeritaProjection } from "./lib/peritaProjections";
 import { auditRaptorRegionalResources } from "./lib/raptorRegionalResources";
 import { auditQuestBossRegionalResources } from "./lib/questBossRegionalResources";
@@ -121,6 +121,7 @@ if (candidate) {
     const jade = JSON.parse((await readFile("scripts/data/acquisition-overhaul/jade-projection-crosswalk.v1.auto.json")).toString("utf8")) as { entries: JadeProjection[]; officialSha256: string };
     if (jade.officialSha256 !== peritaOfficial.sha256) throw new Error("Stale Jade official snapshot");
     auditJadeAscension(jade.entries, routes, peritaOfficial.rows);
+    auditJadeWeapons(routes, peritaOfficial.rows);
     auditWikiMarketEvidence(routes, await readFile("scripts/data/acquisition-overhaul/wiki-market-evidence.v1.json"));
     auditPlatinumMarket(routes, await readFile("external/warframe-items/raw/All.json"));
     auditMarketBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));

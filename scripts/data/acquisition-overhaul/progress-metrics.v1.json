@@ -16,28 +16,29 @@
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 14094,
-    "unprovenStructuralPath": 22136,
+    "unprovenStructuralPath": 22133,
     "unknownAcquisitionDisposition": 23606,
     "noRecordedMethodExcludingNonItems": 13175,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 51948,
+    "routes": 51951,
     "recipes": 1890,
     "unknownChanceRoutes": 3794,
     "missingDocumentedProbabilityLeads": 338,
     "conflictingProbabilityLeads": 333,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22339,
+    "unknownAvailabilityRoutes": 22336,
     "unrecordedQuantityRoutes": 13364
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13371,
+    "addedRouteIds": 13374,
     "removedRouteIds": 8011,
     "changedExistingRouteIds": 30274,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
+    "jadeWeaponExchanges": 3,
     "jadeExchangeRoutes": 4
   },
   "research": {

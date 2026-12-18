@@ -2,36 +2,36 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2074,
   "structuralPaths": {
-    "permanent": 1924,
+    "permanent": 1927,
     "conditional": 495,
-    "unproven": 22136
+    "unproven": 22133
   },
   "plannerObtainability": {
     "total": 5996,
     "candidateDenominator": 5213,
     "supported": 3382,
     "byStatus": {
-      "alternative": 1589,
-      "craftable": 645,
+      "alternative": 1586,
+      "craftable": 648,
       "currently-inaccessible": 4,
       "direct": 965,
       "event-or-rotation": 183,
       "inherent": 37,
       "internal": 723,
       "missing-blueprint": 86,
-      "missing-ingredient": 17,
+      "missing-ingredient": 18,
       "unavailable": 23,
-      "unknown": 1120,
+      "unknown": 1119,
       "unresolved-recipe": 29,
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "af405092b07ec31063cd1d35e9e67e5b95085f2b15f16f063d5f9509bb35b56c",
+  "routeSnapshotSha256": "37a3b2060a26116e4716a8255971608ad9ac23944cbdb83de241de2b5c47f3be",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 51948,
+  "totalRoutes": 51951,
   "recipeCount": 1890,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
@@ -40,7 +40,7 @@
       "mission": 13190,
       "enemy": 8782,
       "relic": 20144,
-      "vendor": 2947,
+      "vendor": 2950,
       "other": 573,
       "circuit": 60,
       "market": 609,
@@ -53,31 +53,31 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39315,
+      "known": 39318,
       "unknown": 3794,
       "conditional": 8839
     },
     "availability": {
-      "available": 29512,
-      "unknown": 22339,
+      "available": 29518,
+      "unknown": 22336,
       "retired": 30,
       "temporarily-unavailable": 67
     },
     "cost": {
       "none": 39925,
       "unknown": 4390,
-      "known": 7589,
+      "known": 7592,
       "partially-known": 44
     },
     "prerequisites": {
       "partially-known": 23884,
-      "unknown": 21992,
-      "known": 6051,
+      "unknown": 21989,
+      "known": 6057,
       "none": 21
     },
     "quantity": {
       "unrecorded": 13364,
-      "recorded": 38584
+      "recorded": 38587
     },
     "categories": {
       "Skins": 6879,

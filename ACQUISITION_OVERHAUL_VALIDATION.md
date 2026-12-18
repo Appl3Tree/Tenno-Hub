@@ -6,7 +6,7 @@ Acceptance remains open. The full catalog and source research, independent revie
 
 ## Perita and Jade acquisition batches
 
-The Perita crosswalk removed 40 category projections covered by published slots. The Jade crosswalk removed three incorrect crafted-component projections and retained their original fingerprints. Four Ordis exchanges were added with documented costs and quest access. Focused Perita and Jade tests, candidate and search audits, availability and obtainability audits, scoped lint, production build and generated progress checks passed. The exact-key duplicate count does not certify cross-source equivalence. Full acceptance remains open.
+The Perita crosswalk removed 40 category projections covered by published slots. The Jade crosswalk removed three incorrect crafted-component projections and retained their original fingerprints. Seven Ordis exchanges were added with documented costs and quest access. The three Jade weapon blueprint mission slots were checked against the published table. Focused Perita and Jade tests, candidate and search audits, availability and obtainability audits, scoped lint, production build and generated progress checks passed. The exact-key duplicate count does not certify cross-source equivalence. Full acceptance remains open.
 
 ## Checks
 
