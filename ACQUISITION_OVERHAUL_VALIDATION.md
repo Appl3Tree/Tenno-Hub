@@ -333,3 +333,7 @@ Presentation checkpoint: 16 focused tests, scoped ESLint and production build pa
 
 
 Tau specimen checkpoint: candidate and both historical censuses, production recommendation/source validators, focused tests, scoped lint and production build passed. The existing catalog file has 42 pre-existing no-explicit-any lint errors, confirmed against the preceding commit. The scoped check disables that rule for that file only.
+
+## Corpus Ramsled checkpoint
+
+Candidate and both historical audits, two focused tests, scoped ESLint, production build, source and prerequisite validation, availability and obtainability audits, data snapshot and recommendation/production validators passed. The build retains its existing large-chunk warning. Full regression and independent review remain open.

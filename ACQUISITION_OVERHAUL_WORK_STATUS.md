@@ -2,14 +2,14 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding validated presentation commit is `8068e27f`.
+The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding Tau specimen checkpoint is `d7f9424f`.
 
-The candidate contains 24,550 identities, 52,091 routes and 1,876 recipes. There are 10,542 scoped field reviews covering 13,422 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,481 identities are in progress, 19,143 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is 8853268c84e0851284b4410825ce5b21f5b1b8b188ef189f28500ba2f5b76314; the uncompressed audit SHA256 is 8853268c84e0851284b4410825ce5b21f5b1b8b188ef189f28500ba2f5b76314.
+The candidate contains 24,550 identities, 52,088 routes and 1,876 recipes. There are 10,546 scoped field reviews covering 13,426 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,487 identities are in progress, 19,137 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is 1f7c8f0d8efe4d470cc007cc1ffcade86d0fefebb0c55a1617bf97865f035d05.
 
 | Milestone | State |
 | --- | --- |
 | M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
-| M1 | In progress. The source queue has 889 records, including 594 pending, 237 in progress, 22 blocked and 14 verified. |
+| M1 | In progress. The source queue has 866 records, including 593 pending, 237 in progress, 22 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
 | M4 | In progress. Shared details, grouped regional methods and quantity tables, filters, sorting and the Void Surplus reward table exist. Broader journeys remain open. |

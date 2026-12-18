@@ -286,3 +286,7 @@ The published Normal and Steel Path B tables give Scuttler Husk quantities 16–
 
 
 Tau specimen reconciliation: 6 formerly ambiguous source rows now resolve to the named Coleoptera record. The generic base projection has identical name, description and six drops, with a generic icon. The named record has the carrier icon. See tau-specimen-identity.v1.json for the pinned evidence.
+
+## Corpus Ramsled resource reconciliation
+
+The Corpus resource table is preserved and three Bloodfrenzy-only projections are removed with a fingerprinted crosswalk. Four scoped reviews do not certify complete item acquisition.

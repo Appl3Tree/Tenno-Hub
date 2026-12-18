@@ -298,3 +298,7 @@ Presentation checkpoint: grouped quantities from the same table, added method fi
 
 
 Tau specimen checkpoint: matched the named Coleoptera carrier record to six official reward contexts. The generic base ID remains an imported alias, with pinned WFCD record fingerprints and official Update 45 access evidence. Six route reviews remain in progress.
+
+## Corpus Ramsled resource tables
+
+The official Corpus Ramsled heading repeats a complete Bloodfrenzy resource table. The four Corpus rewards use the 100% resource roll, with 37.94% Cubic Diodes and Ticor Plate, 22.11% Isos and 2.01% Aucrux Capacitors. Three misattributed routes were removed with a crosswalk to their Bloodfrenzy counterparts. Four scoped reviews remain in progress. [Published drop tables](https://www.warframe.com/droptables).
