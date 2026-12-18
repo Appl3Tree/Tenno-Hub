@@ -1047,6 +1047,13 @@ if (candidate) {
     const syandanaExpected = buildSyandanaMarketRoutes(routes.filter(r => !syandanaIds.has(r.rewardItemId)), syandanaCatalog,
         syandanaExports, syandanaResearch).sort((a,b) => a.id.localeCompare(b.id));
     if (researchFingerprint(syandanaRoutes) !== researchFingerprint(syandanaExpected)) throw new Error("Stale Syandana Market routes.");
+    const suparnaResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/suparna-syandana-research.v1.json", "utf8")) as ExpandedSyandanaResearch;
+    const suparnaIds = new Set(suparnaResearch.entries.map(e => e.itemId));
+    const suparnaCatalog = Object.fromEntries(suparnaResearch.entries.map(e => [e.itemId, { displayName: e.name }]));
+    const suparnaExpected = buildExpandedSyandanaRoutes(routes.filter(r => !suparnaIds.has(r.rewardItemId)), suparnaCatalog,
+        syandanaExports, suparnaResearch, { count: 1, prefix: "route:syandana-suparna/" }).sort((a,b) => a.id.localeCompare(b.id));
+    const suparnaActual = routes.filter(r => r.id.startsWith("route:syandana-suparna/")).sort((a,b) => a.id.localeCompare(b.id));
+    if (researchFingerprint(suparnaExpected) !== researchFingerprint(suparnaActual)) throw new Error("Stale Suparna routes.");
     const primeSyandanaResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/prime-syandana-wiki-research.v1.json", "utf8")) as PrimeSyandanaResearch;
     const primeIds = new Set(primeSyandanaResearch.entries.map(e => e.itemId));
     const primeCatalog = Object.fromEntries(primeSyandanaResearch.entries.map(e => [e.itemId, { displayName: e.name }]));
@@ -1083,6 +1090,13 @@ if (candidate) {
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)
             throw new Error("Stale seasonal Syandana review: " + expected.key);
     }
+    const expandedTennoGen = JSON.parse(await readFile("scripts/data/acquisition-overhaul/tennogen-syandana-expanded-research.v1.json", "utf8")) as TennoGenSyandanaResearch;
+    const expandedTennoGenIds = new Set(expandedTennoGen.entries.map(e => e.itemId));
+    const expandedTennoGenCatalog = Object.fromEntries(expandedTennoGen.entries.map(e => [e.itemId, { displayName: e.name }]));
+    const expandedTennoGenExpected = buildTennoGenSyandanaRoutes(routes.filter(r => !expandedTennoGenIds.has(r.rewardItemId)),
+        expandedTennoGenCatalog, syandanaExports, expandedTennoGen, { count: 43, prefix: "route:syandana-tennogen-expanded/" }).sort((a,b) => a.id.localeCompare(b.id));
+    const expandedTennoGenActual = routes.filter(r => r.id.startsWith("route:syandana-tennogen-expanded/")).sort((a,b) => a.id.localeCompare(b.id));
+    if (researchFingerprint(expandedTennoGenExpected) !== researchFingerprint(expandedTennoGenActual)) throw new Error("Stale expanded TennoGen routes.");
     const tennogenResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/tennogen-syandana-wiki-research.v1.json", "utf8")) as TennoGenSyandanaResearch;
     const tennogenIds = new Set(tennogenResearch.entries.map(e => e.itemId));
     const tennogenCatalog = Object.fromEntries(tennogenResearch.entries.map(e => [e.itemId, { displayName: e.name }]));

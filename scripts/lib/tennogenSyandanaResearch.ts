@@ -8,7 +8,7 @@ export type TennoGenSyandanaResearch = { schemaVersion: number; officialGuide: s
 type Catalog = Readonly<Record<string, { displayName?: string | null }>>;
 type Exports = Record<string, { platinumCost?: number }>;
 
-const id = (item: string, offer: string) => "route:syandana-tennogen/" +
+const id = (item: string, offer: string, prefix: string) => prefix +
     createHash("sha256").update(item + "|" + offer).digest("hex").slice(0, 24);
 const wiki = (revision: number, field: string): SourceEvidence => ({ source: "warframe-wiki",
     dataset: "Warframe Wiki: TennoGen Syandana", sourceUrl: "https://wiki.warframe.com/w/index.php?oldid=" + revision,
@@ -16,8 +16,8 @@ const wiki = (revision: number, field: string): SourceEvidence => ({ source: "wa
 
 /** Preserve platform-specific purchases without treating them as globally accessible. */
 export function buildTennoGenSyandanaRoutes(existing: readonly AcquisitionRoute[], catalog: Catalog, exports: Exports,
-    research: TennoGenSyandanaResearch): AcquisitionRoute[] {
-    if (research.schemaVersion !== 1 || research.entries.length !== 29 || new Set(research.entries.map(e => e.itemId)).size !== 29
+    research: TennoGenSyandanaResearch, batch = { count: 29, prefix: "route:syandana-tennogen/" }): AcquisitionRoute[] {
+    if (research.schemaVersion !== 1 || research.entries.length !== batch.count || new Set(research.entries.map(e => e.itemId)).size !== batch.count
         || research.officialGuide !== "https://www.warframe.com/en/news/tennogen-101") throw new Error("Review TennoGen research.");
     const occupied = new Set(existing.map(r => r.rewardItemId));
     const result: AcquisitionRoute[] = [];
@@ -38,7 +38,7 @@ export function buildTennoGenSyandanaRoutes(existing: readonly AcquisitionRoute[
                 source: "official" as const, dataset: "Warframe: Cross Platform Progression",
                 sourceUrl: "https://www.warframe.com/en/crossprogression", field: "Licensed non-PC TennoGen access", confidence: "verified" as const,
             }] };
-        result.push(AcquisitionRouteSchema.parse({ ...base, id: id(e.itemId, "steam"), sourceId: "data:market/tennogen-steam",
+        result.push(AcquisitionRouteSchema.parse({ ...base, id: id(e.itemId, "steam", batch.prefix), sourceId: "data:market/tennogen-steam",
             context: { variant: "PC · Steam real-money purchase; regional price varies" },
             costsDisposition: "unknown", costs: [], prerequisites: [{ kind: "other", id: "platform/pc" },
                 { kind: "other", id: "account/steam-linked" }] }));
@@ -46,8 +46,8 @@ export function buildTennoGenSyandanaRoutes(existing: readonly AcquisitionRoute[
             context: { variant: "Licensed non-PC platforms" }, costsDisposition: "known" as const,
             costs: [{ currencyId: "currency:platinum", amount: e.consolePlatinum }],
             prerequisites: [{ kind: "other" as const, id: "platform/licensed-non-pc" }] };
-        result.push(AcquisitionRouteSchema.parse({ ...console, id: id(e.itemId, "non-pc") }));
-        if (e.bundle) result.push(AcquisitionRouteSchema.parse({ ...console, id: id(e.itemId, e.bundle.name),
+        result.push(AcquisitionRouteSchema.parse({ ...console, id: id(e.itemId, "non-pc", batch.prefix) }));
+        if (e.bundle) result.push(AcquisitionRouteSchema.parse({ ...console, id: id(e.itemId, e.bundle.name, batch.prefix),
             context: { variant: "Licensed non-PC · " + e.bundle.name + " (full bundle price)" },
             costsDisposition: "partially-known", costs: [{ currencyId: "currency:platinum", amount: e.bundle.price }],
             evidence: [...base.evidence, wiki(e.bundle.revision, "TennoGen bundle membership and full price")] }));
@@ -57,7 +57,7 @@ export function buildTennoGenSyandanaRoutes(existing: readonly AcquisitionRoute[
 
 export function buildTennoGenSyandanaReviews(routes: readonly AcquisitionRoute[]) {
     const groups = new Map<string, AcquisitionRoute[]>();
-    for (const r of routes.filter(r => r.id.startsWith("route:syandana-tennogen/"))) {
+    for (const r of routes.filter(r => r.id.startsWith("route:syandana-tennogen/") || r.id.startsWith("route:syandana-tennogen-expanded/"))) {
         const key = r.rewardItemId + "|" + r.sourceId;
         groups.set(key, [...(groups.get(key) ?? []), r]);
     }

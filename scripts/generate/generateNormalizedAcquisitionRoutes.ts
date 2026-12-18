@@ -1105,6 +1105,12 @@ async function main(): Promise<void> {
     publishableRoutes.push(...buildSeasonalSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, seasonalResearch));
     const expandedResearch = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/syandana-market-expanded-research.v1.json"), "utf8")) as ExpandedSyandanaResearch;
     publishableRoutes.push(...buildExpandedSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, expandedResearch));
+    const expandedTennoGen = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/tennogen-syandana-expanded-research.v1.json"), "utf8")) as TennoGenSyandanaResearch;
+    publishableRoutes.push(...buildTennoGenSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, expandedTennoGen,
+        { count: 43, prefix: "route:syandana-tennogen-expanded/" }));
+    const suparnaResearch = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/suparna-syandana-research.v1.json"), "utf8")) as ExpandedSyandanaResearch;
+    publishableRoutes.push(...buildExpandedSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, suparnaResearch,
+        { count: 1, prefix: "route:syandana-suparna/" }));
     const primeSyandanaResearch = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/prime-syandana-wiki-research.v1.json"), "utf8")) as PrimeSyandanaResearch;
     publishableRoutes.push(...buildPrimeSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, primeSyandanaResearch));
     const railjackEnemyWiki = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/railjack-battle-mod-wiki-tables.v1.json"), "utf8")) as RailjackBattleWiki;

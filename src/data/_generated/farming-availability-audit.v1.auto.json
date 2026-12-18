@@ -2,19 +2,19 @@
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
   "routesWithInheritedGates": 15084,
-  "routeCount": 52584,
+  "routeCount": 52714,
   "byAvailability": {
     "currently-inaccessible": 67,
     "event-limited": 1602,
-    "permanent": 36509,
+    "permanent": 36511,
     "retired": 69,
     "rotational": 532,
-    "unknown": 13805
+    "unknown": 13933
   },
   "byPrerequisites": {
-    "known": 6369,
+    "known": 6371,
     "partially-known": 16884,
-    "unknown": 29331
+    "unknown": 29459
   },
   "bySourceKind": {
     "alert": {
@@ -47,9 +47,9 @@
     },
     "market": {
       "event-limited": 3,
-      "permanent": 717,
+      "permanent": 719,
       "retired": 40,
-      "unknown": 99
+      "unknown": 227
     },
     "mission": {
       "event-limited": 1449,
@@ -102,6 +102,10 @@
       "routes": 143
     },
     {
+      "sourceId": "data:market/tennogen-non-pc",
+      "routes": 141
+    },
+    {
       "sourceId": "data:bounty/deimos/level-40-50-arcana-isolation-vault",
       "routes": 129
     },
@@ -140,6 +144,10 @@
     {
       "sourceId": "data:vendor/cetus/hok",
       "routes": 76
+    },
+    {
+      "sourceId": "data:market/tennogen-steam",
+      "routes": 72
     },
     {
       "sourceId": "data:bounty/cetus/level-20-40-cetus-bounty",
@@ -204,10 +212,6 @@
     {
       "sourceId": "data:vendor/syndicate/ventkids",
       "routes": 57
-    },
-    {
-      "sourceId": "data:market/tennogen-non-pc",
-      "routes": 56
     },
     {
       "sourceId": "data:vendor/syndicate/vox-solaris",
@@ -280,10 +284,6 @@
     {
       "sourceId": "data:vendor/sanctum/loid",
       "routes": 43
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-100-100-orb-vallis-bounty",
-      "routes": 42
     }
   ]
 }

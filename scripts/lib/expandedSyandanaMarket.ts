@@ -4,16 +4,17 @@ import { researchFingerprint } from "./researchFingerprint";
 
 type Entry = { itemId: string; name: string; revision: number | null; exportPrice: number; wikiPrice: number | null;
     outcome: string; bundle: { name: string; price: number | null; revision?: number; confirmed?: boolean; source?: string } | null };
-export type ExpandedSyandanaResearch = { schemaVersion: number; entries: Entry[] };
-const id = (item: string, offer: string) => "route:syandana-expanded/" + createHash("sha256").update(item + "|" + offer).digest("hex").slice(0, 24);
+export type ExpandedSyandanaResearch = { schemaVersion: number; entries: Entry[]; officialSource?: string };
+const id = (item: string, offer: string, prefix: string) => prefix + createHash("sha256").update(item + "|" + offer).digest("hex").slice(0, 24);
 const wiki = (revision: number, field: string): SourceEvidence => ({ source: "warframe-wiki",
     dataset: "Warframe Wiki: Expanded Syandana Market", sourceUrl: "https://wiki.warframe.com/w/index.php?oldid=" + revision,
     recordKey: "revision:" + revision, field, confidence: "verified" });
 
 export function buildExpandedSyandanaRoutes(existing: readonly AcquisitionRoute[], catalog: Readonly<Record<string, { displayName?: string | null }>>,
-    exports: Record<string, { platinumCost?: number; excludeFromMarket?: boolean }>, research: ExpandedSyandanaResearch): AcquisitionRoute[] {
-    if (research.schemaVersion !== 1 || research.entries.length !== 81
-        || new Set(research.entries.map(e => e.itemId)).size !== 81) throw new Error("Review expanded Syandana research.");
+    exports: Record<string, { platinumCost?: number; excludeFromMarket?: boolean }>, research: ExpandedSyandanaResearch,
+    batch = { count: 81, prefix: "route:syandana-expanded/" }): AcquisitionRoute[] {
+    if (research.schemaVersion !== 1 || research.entries.length !== batch.count
+        || new Set(research.entries.map(e => e.itemId)).size !== batch.count) throw new Error("Review expanded Syandana research.");
     const occupied = new Set(existing.map(r => r.rewardItemId));
     const routes: AcquisitionRoute[] = [];
     for (const e of research.entries) {
@@ -29,11 +30,13 @@ export function buildExpandedSyandanaRoutes(existing: readonly AcquisitionRoute[
             chance: { kind: "known" as const, value: 1, semantics: "guaranteed" as const },
             inputDisposition: "none" as const, inputs: [], costsDisposition: "known" as const,
             costs: [{ currencyId: "currency:platinum", amount: e.wikiPrice }],
-            prerequisitesDisposition: "known" as const, prerequisites: [], availability: "available" as const, evidence: [evidence] };
-        routes.push(AcquisitionRouteSchema.parse({ ...base, id: id(e.itemId, "individual") }));
+            prerequisitesDisposition: "known" as const, prerequisites: [], availability: "available" as const,
+            evidence: [evidence, ...(research.officialSource ? [{ source: "official" as const, dataset: "Warframe Update 34: Abyss of Dagath",
+                sourceUrl: research.officialSource, field: "Permanent individual Market and collection availability", confidence: "verified" as const }] : [])] };
+        routes.push(AcquisitionRouteSchema.parse({ ...base, id: id(e.itemId, "individual", batch.prefix) }));
         if (e.bundle?.confirmed) {
             if (!e.bundle.price || !e.bundle.revision) throw new Error("Incomplete bundle evidence: " + e.itemId);
-            routes.push(AcquisitionRouteSchema.parse({ ...base, id: id(e.itemId, e.bundle.name),
+            routes.push(AcquisitionRouteSchema.parse({ ...base, id: id(e.itemId, e.bundle.name, batch.prefix),
                 context: { variant: e.bundle.name + " (full bundle price)" }, costsDisposition: "partially-known",
                 costs: [{ currencyId: "currency:platinum", amount: e.bundle.price }],
                 evidence: [...base.evidence, wiki(e.bundle.revision, "Bundle membership and full price")] }));
@@ -44,7 +47,7 @@ export function buildExpandedSyandanaRoutes(existing: readonly AcquisitionRoute[
 
 export function buildExpandedSyandanaReviews(routes: readonly AcquisitionRoute[]) {
     const groups = new Map<string, AcquisitionRoute[]>();
-    for (const r of routes.filter(r => r.id.startsWith("route:syandana-expanded/"))) {
+    for (const r of routes.filter(r => r.id.startsWith("route:syandana-expanded/") || r.id.startsWith("route:syandana-suparna/"))) {
         const key = r.rewardItemId + "|" + r.sourceId;
         groups.set(key, [...(groups.get(key) ?? []), r]);
     }

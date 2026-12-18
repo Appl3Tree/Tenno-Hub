@@ -611,3 +611,7 @@ Two focused tests, the candidate audit, farming availability and obtainability a
 ## Prime Syandana acquisition checkpoint
 
 42 exact identities have 80 scoped offers, including seven evergreen Varzia cosmetics, 34 rotating offers, 38 historical Prime Access offers and one current Kullervo offer. Focused tests (2), candidate audit, progress report, catalog search generation and audit, availability and obtainability audits, scoped ESLint, production build and whitespace check passed. The build retains the existing Vite chunk-size warning. Full item certification and optimizer acceptance remain open.
+
+## Expanded TennoGen and Suparna checkpoint
+
+43 TennoGen identities have 128 platform-specific offers, including 42 verified bundle memberships. Suparna has two permanent Market offers supported by the official Update 34 notes. Six focused tests, candidate audit, availability and obtainability audits, scoped lint, production build and whitespace checks passed. An initial generation-order conflict was corrected before validation. The existing Vite chunk-size warning remains. Full certification and optimizer acceptance remain open.

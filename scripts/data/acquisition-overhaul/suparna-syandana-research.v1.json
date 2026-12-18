@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18",
+  "officialSource": "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Promo/Seasonal/Halloween2023DOTDSuparna",
+      "name": "Suparna Day Of The Dead Syandana",
+      "revision": 2775113,
+      "exportPrice": 80,
+      "wikiPrice": 80,
+      "outcome": "direct-confirmed",
+      "bundle": {
+        "name": "Day of the Dead V: Complete Collection",
+        "price": 270,
+        "revision": 2792520,
+        "confirmed": true
+      },
+      "reason": "Price or wording conflict"
+    }
+  ]
+}

@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18",
+  "officialGuide": "https://www.warframe.com/en/news/tennogen-101",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWLaprosysSyandana",
+      "name": "Laprosys Syandana",
+      "revision": 2766609,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle LXIV",
+        "price": 530,
+        "revision": 2799544,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWLunariusSyandana",
+      "name": "Lunarius Syandana",
+      "revision": 2794890,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Encore Bundle 1",
+        "price": 260,
+        "revision": 2815407,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWMaharliqaScarf",
+      "name": "Maharliqa Syandana",
+      "revision": 2766415,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle IV",
+        "price": 600,
+        "revision": 2766411,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWMithraScarf",
+      "name": "Mithra Syandana",
+      "revision": 2766491,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XXVI",
+        "price": 515,
+        "revision": 2766486,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWMushussuScarf",
+      "name": "Mushussu Syandana",
+      "revision": 2766493,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XXVI",
+        "price": 515,
+        "revision": 2766486,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWNaruScarf",
+      "name": "Naru Syandana",
+      "revision": 2766456,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XIV",
+        "price": 170,
+        "revision": 2766454,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWNighthunterSyandana",
+      "name": "Night Hunter Syandana",
+      "revision": 2766572,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle LIV",
+        "price": 400,
+        "revision": 2799554,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRThreeNsaruScarf",
+      "name": "Nsaru Syandana",
+      "revision": 2772089,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "Adau TennoGen Bundle",
+        "price": 455,
+        "revision": 2766398,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWOfficiumScarf",
+      "name": "Officium Syandana",
+      "revision": 2766416,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle IV",
+        "price": 600,
+        "revision": 2766411,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWPaxisScarf",
+      "name": "Paxis Syandana",
+      "revision": 2766549,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XLIX",
+        "price": 515,
+        "revision": 2799559,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWPistrisScarf",
+      "name": "Pistris Syandana",
+      "revision": 2766464,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XVIII",
+        "price": 480,
+        "revision": 2766461,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRaijiScarf",
+      "name": "Raiji Syandana",
+      "revision": 2766442,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle X",
+        "price": 775,
+        "revision": 2766439,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRanulystSyandana",
+      "name": "Ranulyst Syandana",
+      "revision": 2766573,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle LIV",
+        "price": 400,
+        "revision": 2799554,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRauSyandana",
+      "name": "Rau Syandana",
+      "revision": 2794891,
+      "consolePlatinum": 105,
+      "componentPrice": null,
+      "bundle": null
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWReliquiaSyandana",
+      "name": "Reliquia Syandana",
+      "revision": 2821050,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Iceblade Bundle 1",
+        "price": 185,
+        "revision": 2821048,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRepalaScarf",
+      "name": "Repala Syandana",
+      "revision": 2766443,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle X",
+        "price": 775,
+        "revision": 2766439,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRetrorolystSyandana",
+      "name": "Retrorolyst Syandana",
+      "revision": 2767752,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle LXXII",
+        "price": 310,
+        "revision": 2799537,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRhodoraSyandana",
+      "name": "Rhodora Syandana",
+      "revision": 2794892,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Shadows Bundle 3",
+        "price": 395,
+        "revision": 2815366,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Tennogen/SWROneSyandanaItem",
+      "name": "Rota Syandana",
+      "revision": 2766421,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "Adau TennoGen Bundle",
+        "price": 455,
+        "revision": 2766398,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWRSixSariScarf",
+      "name": "Sari Syandana",
+      "revision": 2766428,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle VI",
+        "price": 330,
+        "revision": 2766427,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSarvaHarnessScarf",
+      "name": "Sarva Harness Syandana",
+      "revision": 2766471,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XXII",
+        "price": 430,
+        "revision": 2766470,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWScapulisScarf",
+      "name": "Scapulis Syandana",
+      "revision": 2766457,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XIV",
+        "price": 170,
+        "revision": 2766454,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSciathinScarf",
+      "name": "Sciathin Syandana",
+      "revision": 2766417,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle IV",
+        "price": 600,
+        "revision": 2766411,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWScyllaScarf",
+      "name": "Scylla Syandana",
+      "revision": 2766589,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle LVII",
+        "price": 455,
+        "revision": 2826993,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSenvictisSyandana",
+      "name": "Senvictis Syandana",
+      "revision": 2766550,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XLIX",
+        "price": 515,
+        "revision": 2799559,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSeraphimScarf",
+      "name": "Seraphim Syandana",
+      "revision": 2766501,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XXXI",
+        "price": 515,
+        "revision": 2766498,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSetharSyandana",
+      "name": "Sethar Syandana",
+      "revision": 2766553,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XLIX",
+        "price": 515,
+        "revision": 2799559,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSetkaScarf",
+      "name": "Setka Syandana",
+      "revision": 2766429,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle VI",
+        "price": 330,
+        "revision": 2766427,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWShirokuSyandana",
+      "name": "Shiroku Syandana",
+      "revision": 2766598,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle LXI",
+        "price": 435,
+        "revision": 2799547,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWShurihoshiScarf",
+      "name": "Shurihoshi Syandana",
+      "revision": 2766502,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XXXI",
+        "price": 515,
+        "revision": 2766498,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSildargScarf",
+      "name": "Sildarg Syandana",
+      "revision": 2766503,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XXXI",
+        "price": 515,
+        "revision": 2766498,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSolidaScarf",
+      "name": "Solida Syandana",
+      "revision": 2766472,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XXII",
+        "price": 430,
+        "revision": 2766470,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSovereignScarf",
+      "name": "Sovereign Syandana",
+      "revision": 2766487,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XXVI",
+        "price": 515,
+        "revision": 2766486,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWStyxSyandana",
+      "name": "Styx Syandana",
+      "revision": 2766530,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XXXVII",
+        "price": 480,
+        "revision": 2766529,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWSydekoScarf",
+      "name": "Sydeko Syandana",
+      "revision": 2766504,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XXXI",
+        "price": 515,
+        "revision": 2766498,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWTenuiSyandana",
+      "name": "Tenui Syandana",
+      "revision": 2766531,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XXXVII",
+        "price": 480,
+        "revision": 2766529,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWTeploScarf",
+      "name": "Teplo Syandana",
+      "revision": 2766418,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle IV",
+        "price": 600,
+        "revision": 2766411,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWTonacaScarf",
+      "name": "Tonaca Syandana",
+      "revision": 2766468,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XX",
+        "price": 345,
+        "revision": 2766466,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWTsujinasaSyandana",
+      "name": "Tsujinasa Syandana",
+      "revision": 2766574,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle LIV",
+        "price": 400,
+        "revision": 2799554,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWValestiScarf",
+      "name": "Valesti Syandana",
+      "revision": 2766588,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle LVII",
+        "price": 455,
+        "revision": 2826993,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWXikonosSyandana",
+      "name": "Xikonos Syandana",
+      "revision": 2794894,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Factions Bundle 1",
+        "price": 220,
+        "revision": 2815420,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWZaikhyaScarf",
+      "name": "Zaikhya Syandana",
+      "revision": 2766444,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle X",
+        "price": 775,
+        "revision": 2766439,
+        "listingConfirmed": true
+      }
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/SWZamariuSyandana",
+      "name": "Zamariu Syandana",
+      "revision": 2766555,
+      "consolePlatinum": 105,
+      "componentPrice": 105,
+      "bundle": {
+        "name": "TennoGen Bundle XLIX",
+        "price": 515,
+        "revision": 2799559,
+        "listingConfirmed": true
+      }
+    }
+  ]
+}
