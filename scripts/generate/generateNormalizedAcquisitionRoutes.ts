@@ -121,7 +121,7 @@ import { buildPlanetaryResourceRoutes } from "../lib/planetaryResourceRoutes";
 import { buildZarimanAndDeimosResourceRoutes } from "../lib/zarimanAndDeimosResourceRoutes";
 import { reconcileThumperResourceTables, buildThumperResourceReviews } from "../lib/thumperResourceTables";
 import { buildDeimosSurfaceResourceRoutes, buildDeimosSurfaceResourceReviews } from "../lib/deimosSurfaceResources";
-import { buildFortunaGatheringReviews } from "../lib/openWorldResourceRoutes";
+import { buildCetusGatheringReviews, buildFortunaGatheringReviews } from "../lib/openWorldResourceRoutes";
 import { buildEntratiTokenExchangeRoutes } from "../lib/entratiTokenExchangeRoutes";
 import { buildSpecialWarframeRoutes } from "../lib/specialWarframeRoutes";
 import { buildHighImpactResourceRoutes } from "../lib/highImpactResourceRoutes";
@@ -1053,6 +1053,8 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, entries: thumperResources.crosswalk }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/thumper-resource-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildThumperResourceReviews(publishableRoutes) }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/cetus-gathering-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildCetusGatheringReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/fortuna-gathering-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildFortunaGatheringReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/deimos-surface-reviews.v1.auto.json.gz"),

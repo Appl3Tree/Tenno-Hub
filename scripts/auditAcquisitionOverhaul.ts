@@ -31,7 +31,7 @@ import { auditVendorIdentityOffers, buildVendorIdentityReviews } from "./lib/ven
 import { auditGrandmotherFixedOffers, buildGrandmotherFixedReviews } from "./lib/grandmotherFixedOffers";
 import { auditDeimosSurfaceResources, buildDeimosSurfaceResourceReviews } from "./lib/deimosSurfaceResources";
 import { auditThumperResourceTables, buildThumperResourceReviews } from "./lib/thumperResourceTables";
-import { auditFortunaGathering, buildFortunaGatheringReviews } from "./lib/openWorldResourceRoutes";
+import { auditCetusGathering, buildCetusGatheringReviews, auditFortunaGathering, buildFortunaGatheringReviews } from "./lib/openWorldResourceRoutes";
 import { auditGrandmotherDecorationOffers, buildGrandmotherDecorationReviews } from "./lib/grandmotherDecorationReviews";
 import { auditSyndicatePackAya, buildSyndicatePackAyaReviews, buildSyndicatePackPoolResearch } from "./lib/reconcileSyndicatePackAya";
 import { auditFactionSpecters, buildFactionSpecterReviews } from "./lib/reconcileFactionSpecters";
@@ -386,6 +386,10 @@ if (candidate) {
     const thumperLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/thumper-resource-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(thumperLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildThumperResourceReviews(routes) }))
         throw new Error("Stale Thumper resource reviews.");
+    auditCetusGathering(routes);
+    const cetusLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/cetus-gathering-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(cetusLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildCetusGatheringReviews(routes) }))
+        throw new Error("Stale Plains gathering reviews.");
     auditFortunaGathering(routes);
     const fortunaLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/fortuna-gathering-reviews.v1.auto.json.gz")).toString("utf8"));
@@ -892,7 +896,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const scopedReviews = candidate ? [...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildThumperResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildCetusGatheringReviews(routes), ...buildThumperResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {

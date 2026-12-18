@@ -411,3 +411,7 @@ The candidate audit and repeated generation passed. Nine focused source-family t
 ## Thumper resource validation
 
 Three focused tests passed. The candidate audit, production build, source validation, availability and obtainability checks passed. The candidate route snapshot SHA-256 is 9e522179e652a19efd7f1d638f265d9340ac9dd1eeff448e89fa3d7356858af1. The existing large-chunk build warning remains.
+
+## Plains mining validation
+
+Eight focused tests across Plains, Deimos and Thumper files passed. The candidate audit, production build, source and snapshot validation, availability and obtainability audits, production and recommendation validators, and scoped lint passed. The full suite is running separately and remains unconfirmed. The existing large-chunk warning remains. Route snapshot SHA-256 is 81d6e0c93f440aee319d46bf9e5ac7dcace38ac534e4bb1c12c65ef6d4320eec.

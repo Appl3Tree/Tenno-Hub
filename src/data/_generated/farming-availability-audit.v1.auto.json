@@ -6,14 +6,14 @@
   "byAvailability": {
     "currently-inaccessible": 67,
     "event-limited": 1601,
-    "permanent": 36306,
+    "permanent": 36316,
     "retired": 30,
     "rotational": 400,
-    "unknown": 13732
+    "unknown": 13722
   },
   "byPrerequisites": {
-    "known": 6024,
-    "partially-known": 16942,
+    "known": 6032,
+    "partially-known": 16934,
     "unknown": 29170
   },
   "bySourceKind": {
@@ -63,10 +63,10 @@
     },
     "other": {
       "event-limited": 10,
-      "permanent": 291,
+      "permanent": 301,
       "retired": 22,
       "rotational": 83,
-      "unknown": 167
+      "unknown": 157
     },
     "quest": {
       "unknown": 62

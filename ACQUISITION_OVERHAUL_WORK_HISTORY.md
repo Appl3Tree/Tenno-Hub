@@ -368,3 +368,7 @@ Reconciled seven exact resources with their red or blue mining veins and separat
 ## Thumper resource table correction
 
 Digital Extremes announced a multi-resource drop system with tiered tables, and Update 31.1 states that Narmer variants share their counterparts' tables. The flat feed totals 400%, 600% and 800% and does not establish per-defeat probabilities. Corrected 144 independent-roll interpretations and retained uncertainty on eight other rows. The crosswalk preserves prior values and fingerprints. Resource membership and quantities still need current verification.
+
+## Plains mining
+
+Reconciled ten exact resource identities with their WFCD-described mining veins. Update 36 confirms the Advanced Nosam Cutter or Sunpoint Plasma Drill requirement for rare gems. Individual yields and alternative acquisition methods remain under review. Scoped fingerprints protect the ten gathering reviews.

@@ -70,3 +70,7 @@ Seven exact Orb Vallis resource identities now have separate actionable mining a
 ## Thumper resource tables
 
 The latest candidate has 52,136 routes and 1,890 recipes. Its 152 Thumper resource routes retain unresolved per-defeat probabilities. The source's 144 apparent independent rolls were corrected and eight already-unknown rows retain uncertainty. The queue contains 19,059 pending, 4,544 in progress, 949 verified and three blocked identities. Continue the exact-ID queue and verify Thumper resource membership and yields.
+
+## Plains mining checkpoint
+
+Ten exact Plains mining routes now identify red or blue veins and use the Cetus progression gate. Sentirum and Nyth retain the documented advanced-tool requirement as partially known access. The current candidate contains 52,136 routes, 1,890 recipes, 1,906 permanent, 497 conditional and 22,152 unproven structural paths. The queue contains 19,058 pending, 4,545 in progress, 949 verified and three blocked identities. Full item certification remains open.

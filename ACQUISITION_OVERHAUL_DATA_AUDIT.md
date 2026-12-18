@@ -352,3 +352,7 @@ The current candidate has 52,136 routes and 1,896 permanent, 497 conditional and
 ## Thumper resource table interpretation
 
 The six resource tables have 152 normalized routes. The source's percentages sum to 400%, 600% or 800%, and do not establish independent per-defeat chances. The official [open-world economy announcement](https://forums.warframe.com/topic/1250412-warframe-rebalance-open-world-economies/) describes a tiered multi-resource system. [Update 31.1](https://forums.warframe.com/topic/1299619-update-3110-echoes-of-war/) confirms counterpart tables for Narmer variants. The crosswalk preserves original values and fingerprints. Membership and exact yields remain under review.
+
+## Plains mining
+
+Ten Plains resources have separately identified vein routes after Cetus access. The pinned WFCD descriptions specify vein colors, and [Update 36](https://www.warframe.com/en/patch-notes/pc/36-0-0) identifies the tools for rare gems. Sentirum and Nyth retain partially known tool access. No mining yield or selection probability is inferred.

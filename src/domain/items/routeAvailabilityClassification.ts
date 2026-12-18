@@ -92,6 +92,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "wfcd" && e.dataset === "WFCD: Orb Vallis resource gathering"
             && e.confidence === "verified" && e.recordPath === route.rewardItemId.slice("items:".length)))
         return "permanent";
+    if (route.sourceKind === "other" && route.sourceId === "data:openworld/cetus/mining" && route.availability === "available"
+        && /^items:\/Lotus\/Types\/Items\/Gems\/Eidolon\/(?:CommonOre[AB]|UncommonOreA|RareOreA|CommonGem[AB]|UncommonGemA|RareGemA|EidolonGem[AB])Item$/.test(route.rewardItemId)
+        && route.evidence.some(e => e.source === "wfcd" && e.dataset === "WFCD: Plains resource gathering"
+            && e.confidence === "verified" && e.recordPath === route.rewardItemId.slice("items:".length)))
+        return "permanent";
     if (route.context.isEvent === true) return "event-limited";
     if (route.sourceKind === "vendor" && route.availability === "available"
         && route.rewardItemId.startsWith("mods:/Lotus/Powersuits/")

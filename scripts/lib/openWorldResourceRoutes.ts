@@ -11,6 +11,14 @@ export const FORTUNA_VEIN_CONTAINER_RESOURCES = [
     ["Amarast", "SolarisRareGemAItem", "Blue"],
 ] as const;
 
+export const CETUS_VEIN_RESOURCES = [
+    ["Pyrol", "CommonOreAItem", "Red"], ["Coprun", "CommonOreBItem", "Red"],
+    ["Ferros", "UncommonOreAItem", "Red"], ["Auron", "RareOreAItem", "Red"],
+    ["Azurite", "CommonGemAItem", "Blue"], ["Devar", "CommonGemBItem", "Blue"],
+    ["Veridos", "UncommonGemAItem", "Blue"], ["Crimzian", "RareGemAItem", "Blue"],
+    ["Sentirum", "EidolonGemAItem", "Blue"], ["Nyth", "EidolonGemBItem", "Blue"],
+] as const;
+
 const regions = [
     { label: "Plains of Eidolon", source: "data:openworld/cetus/mining" },
     { label: "Orb Vallis", source: "data:openworld/fortuna/mining" },
@@ -40,6 +48,17 @@ export function buildOpenWorldMiningRoutes(resources: unknown, catalog: Readonly
         if (fortuna && (region.source !== "data:openworld/fortuna/mining"
             || !location.includes(fortuna[2] + " Mining Veins") || !location.includes("Resource Containers")))
             throw new Error("Review Fortuna resource location: " + entry.name);
+        const cetus = CETUS_VEIN_RESOURCES.find(([name, suffix]) =>
+            entry.name === name && entry.uniqueName === "/Lotus/Types/Items/Gems/Eidolon/" + suffix);
+        if (cetus && (region.source !== "data:openworld/cetus/mining" || !location.includes(cetus[2] + " Mining Veins")))
+            throw new Error("Review Plains resource location: " + entry.name);
+        const cetusEvidence = cetus ? { source: "wfcd" as const, dataset: "WFCD: Plains resource gathering",
+            recordPath: entry.uniqueName, field: "Mining vein color",
+            sourceUrl: "https://github.com/WFCD/warframe-items/blob/master/data/json/Resources.json", confidence: "verified" as const } : null;
+        const rareCetusGem = cetus?.[0] === "Sentirum" || cetus?.[0] === "Nyth";
+        const cetusAccess = { source: "official" as const, dataset: "Warframe Update 36: Jade Shadows",
+            sourceUrl: "https://www.warframe.com/en/patch-notes/pc/36-0-0", field: "Rare gems require Advanced Nosam Cutter or Sunpoint Plasma Drill",
+            confidence: "verified" as const };
         const officialMining = { source: "official" as const, dataset: "Warframe Update 24: Fortuna",
             sourceUrl: "https://www.warframe.com/en/patch-notes/pc/24-0-0", field: "Orb Vallis mining resource list",
             confidence: "verified" as const };
@@ -50,11 +69,14 @@ export function buildOpenWorldMiningRoutes(resources: unknown, catalog: Readonly
             id: `route:mining/${createHash("sha256").update(id).digest("hex").slice(0, 24)}`, rewardItemId: id,
             rewardAlias: { value: typeof entry.name === "string" ? entry.name : entry.uniqueName, scope: "exact-source",
                 sourceDataset: evidence.dataset, rationale: "The resource record names this mining region.", evidence },
-            sourceId: region.source, sourceKind: "other", context: { locationLabel: region.label, stageLabel: location },
+            sourceId: region.source, sourceKind: "other", context: { locationLabel: region.label,
+                stageLabel: cetus ? "Mine " + cetus[2] + " veins" + (rareCetusGem ? " with Advanced Nosam Cutter or Sunpoint Plasma Drill" : "") : location },
             quantityMin: null, quantityMax: null, chance: { kind: "unknown", reason: "Mining yield depends on the vein and mining results." },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
-            prerequisitesDisposition: fortuna ? "known" : "partially-known", prerequisites: [],
-            availability: fortuna ? "available" : "unknown", evidence: fortunaEvidence ? [evidence, fortunaEvidence, officialMining] : [evidence],
+            prerequisitesDisposition: (cetus && !rareCetusGem) || fortuna ? "known" : "partially-known", prerequisites: [],
+            availability: cetus || fortuna ? "available" : "unknown",
+            evidence: cetusEvidence ? [evidence, cetusEvidence, ...(rareCetusGem ? [cetusAccess] : [])]
+                : fortunaEvidence ? [evidence, fortunaEvidence, officialMining] : [evidence],
         }));
         if (fortuna && fortunaEvidence) {
             routes.push(AcquisitionRouteSchema.parse({
@@ -167,4 +189,27 @@ export function buildFortunaFishProcessingRoutes(catalog: Readonly<Record<string
         }
     }
     return routes;
+}
+
+export function buildCetusGatheringReviews(routes: readonly AcquisitionRoute[]) {
+    return routes.filter(r => r.evidence.some(e => e.dataset === "WFCD: Plains resource gathering"))
+        .sort((a, b) => a.id.localeCompare(b.id)).map(r => ({
+            key: r.rewardItemId + "|" + r.sourceId + "|cetus-gathering", itemId: r.rewardItemId, sourceId: r.sourceId,
+            routeIds: [r.id], fingerprint: researchFingerprint([r]), scope: "cetus-gathering", status: "in progress",
+            nextAction: "Verify alternative methods, mining yields, and tool access for this exact resource.",
+        }));
+}
+
+export function auditCetusGathering(routes: readonly AcquisitionRoute[]) {
+    const selected = routes.filter(r => r.evidence.some(e => e.dataset === "WFCD: Plains resource gathering"));
+    if (selected.length !== CETUS_VEIN_RESOURCES.length) throw new Error("Incomplete Plains gathering");
+    for (const [name, suffix] of CETUS_VEIN_RESOURCES) {
+        const id = "items:/Lotus/Types/Items/Gems/Eidolon/" + suffix;
+        const matches = selected.filter(r => r.rewardItemId === id && r.sourceId === "data:openworld/cetus/mining");
+        const r = matches[0];
+        if (matches.length !== 1 || !r || r.availability !== "available" || r.chance.kind !== "unknown"
+            || ((name === "Sentirum" || name === "Nyth") && (r.prerequisitesDisposition !== "partially-known"
+                || !r.evidence.some(e => e.dataset === "Warframe Update 36: Jade Shadows"))))
+            throw new Error("Invalid Plains gathering: " + name);
+    }
 }
