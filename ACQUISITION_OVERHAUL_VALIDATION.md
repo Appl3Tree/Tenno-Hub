@@ -547,3 +547,9 @@ The timed-out optimizer shards are being retried individually on the candidate a
 ## Perita projection reconciliation
 
 Forty duplicate category projections were matched to unique published mission slots across Basalt, Coral, Ooid and Garnet. Focused tests verify the crosswalk and changed-chance rejection. The official snapshot hash is pinned. Candidate audit and full validation results are recorded with the batch. The optimizer work queue preserves the remaining shard patterns and reproduced failures.
+
+## Additional and rare resource cache validation
+
+The pinned official cache crosswalk reconciles 121 additional resource slots and 91 rare-resource slots. Four missing Neurodes quantities were recovered from unique official matches. Three redundant Gallium aggregate projections were removed after verifying the two- and three-unit slots. Twenty previous scoped reviews retain their original fingerprints in the migration record. Unmatched chart nodes remain unavailable for recommendations.
+
+Six focused tests pass. The candidate audit, generated search audit, farming availability and obtainability audits, progress generation, scoped ESLint and production build pass. The build retains the existing large-chunk warning. The optimizer comparison queue is unchanged and final regression acceptance remains open.

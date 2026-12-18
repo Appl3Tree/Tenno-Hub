@@ -92,7 +92,8 @@ import { buildCommonResourceExtractorRoutes } from "../lib/commonResourceExtract
 import { buildNanoSporesExtractorRoutes } from "../lib/nanoSporesExtractorRoutes";
 import { consolidateConclaveResourceTables, reconcileConclaveResourceRewards, type ConclaveCrosswalkEntry } from "../lib/conclaveResourceRewards";
 import { OROKIN_BLUEPRINT_STORE_ALIASES, buildCatalogAcquisitionAliases, canonicalizeAcquisitionRewards, hasVerifiedFormaStoreAlias } from "../lib/catalogAcquisitionAliases";
-import { reconcileResourceCacheFamilies } from "../lib/resourceCacheFamilies";
+import { reconcileRareResourceCaches } from "../lib/resourceCacheFamilies";
+import { ADDITIONAL_RESOURCE_CACHE_FAMILIES, reconcileResourceCacheFamilies } from "../lib/resourceCacheFamilies";
 import { reconcileOrokinCellCaches } from "../lib/orokinCellCaches";
 import { reconcileVoidTraces } from "../lib/voidTracesAcquisition";
 import { reconcileSteelEssence } from "../lib/steelEssenceAcquisition";
@@ -862,7 +863,17 @@ async function main(): Promise<void> {
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/resource-cache-families-crosswalk.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             previous: resourceCaches.previous.sort((a,b) => a.id.localeCompare(b.id)) }), 9);
-    const orokinCellCaches = reconcileOrokinCellCaches(resourceCaches.routes, officialSnapshot.rows, officialSnapshot.sha256,
+    const additionalCaches = reconcileResourceCacheFamilies(resourceCaches.routes, officialSnapshot.rows, officialSnapshot.sha256,
+        JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Node.json"), "utf8")), ADDITIONAL_RESOURCE_CACHE_FAMILIES);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/additional-resource-cache-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            previous: additionalCaches.previous.sort((a,b) => a.id.localeCompare(b.id)) }), 9);
+    const rareCaches = reconcileRareResourceCaches(additionalCaches.routes, officialSnapshot.rows, officialSnapshot.sha256,
+        JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Node.json"), "utf8")));
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/rare-resource-cache-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            previous: rareCaches.previous.sort((a,b) => a.id.localeCompare(b.id)), removed: rareCaches.removed.sort((a,b) => a.previousId.localeCompare(b.previousId)) }), 9);
+    const orokinCellCaches = reconcileOrokinCellCaches(rareCaches.routes, officialSnapshot.rows, officialSnapshot.sha256,
         JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Node.json"), "utf8")));
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/orokin-cell-cache-crosswalk.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,

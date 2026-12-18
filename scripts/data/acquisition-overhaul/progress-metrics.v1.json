@@ -22,7 +22,7 @@
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52295,
+    "routes": 52292,
     "recipes": 1889,
     "unknownChanceRoutes": 3404,
     "explicitlyUnpublishedChanceRoutes": 24,
@@ -30,18 +30,22 @@
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22589,
-    "unrecordedQuantityRoutes": 12965
+    "unknownAvailabilityRoutes": 22458,
+    "unrecordedQuantityRoutes": 12915
   },
   "correctionsAgainstBaseline": {
     "addedRouteIds": 13759,
-    "removedRouteIds": 8052,
-    "changedExistingRouteIds": 30319,
+    "removedRouteIds": 8055,
+    "changedExistingRouteIds": 30414,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
     "distinctEnemyModSlots": 117,
     "silverGroveLegacyRecipeOverrides": 1,
     "silverGroveInternalIdentities": 2,
+    "rareResourceCacheSlots": 91,
+    "rareResourceCacheDuplicateProjectionsRemoved": 3,
+    "additionalResourceCacheSlots": 121,
+    "additionalResourceCacheQuantitiesRecovered": 4,
     "alloyFerriteRubedoCacheSlots": 23,
     "alloyFerriteRubedoUnconfirmedCacheSlots": 7,
     "orokinCellCacheSlots": 34,
@@ -81,8 +85,8 @@
       "pending": 18973
     },
     "itemCompletionPercent": 4.032,
-    "scopedFieldReviews": 11841,
-    "reviewedRoutes": 14538,
+    "scopedFieldReviews": 11980,
+    "reviewedRoutes": 14730,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -113,15 +117,15 @@
       "unpublishedChanceRoutes": 24,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12965
+      "unrecordedQuantityRoutes": 12915
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22589,
+      "unknownAvailabilityRoutes": 22458,
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 11841,
-      "reviewedRoutes": 14538,
+      "scopedFieldReviews": 11980,
+      "reviewedRoutes": 14730,
       "deterministicCheck": "required"
     },
     "practicalQuality": {

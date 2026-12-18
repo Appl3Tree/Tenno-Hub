@@ -1,4 +1,4 @@
-import { reconcileResourceCacheFamilies, buildResourceCacheFamilyReviews } from "./lib/resourceCacheFamilies";
+import { ADDITIONAL_RESOURCE_CACHE_FAMILIES, RARE_RESOURCE_CACHE_FAMILIES, reconcileRareResourceCaches, reconcileResourceCacheFamilies, buildResourceCacheFamilyReviews } from "./lib/resourceCacheFamilies";
 import { reconcileOrokinCellCaches, buildOrokinCellCacheReviews } from "./lib/orokinCellCaches";
 import { auditVoidTraces, buildVoidTracesReviews } from "./lib/voidTracesAcquisition";
 import { buildRegionalPlantGathering, buildRegionalPlantReviews } from "./lib/regionalPlantGathering";
@@ -983,6 +983,36 @@ if (candidate) {
                 && r.sourceId === m.priorReview.sourceId).sort((a,b) => a.id.localeCompare(b.id))) !== m.priorReview.fingerprint
             || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== m.currentFingerprint))
         throw new Error("Stale resource cache review migration.");
+    const additionalCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/additional-resource-cache-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+        officialSha256: string; previous: typeof routes };
+    const additionalExpected = reconcileResourceCacheFamilies(additionalCrosswalk.previous, familyOfficial.rows, familyOfficial.sha256,
+        JSON.parse(await readFile("external/warframe-items/raw/Node.json", "utf8")), ADDITIONAL_RESOURCE_CACHE_FAMILIES).routes.sort((a,b) => a.id.localeCompare(b.id));
+    const additionalActual = routes.filter(r => ADDITIONAL_RESOURCE_CACHE_FAMILIES.some(f =>
+        r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/" + f.path) && r.context.gameMode === "Caches").sort((a,b) => a.id.localeCompare(b.id));
+    if (additionalCrosswalk.officialSha256 !== familyOfficial.sha256 || researchFingerprint(additionalExpected) !== researchFingerprint(additionalActual))
+        throw new Error("Stale additional resource cache crosswalk.");
+    const additionalMigrations = JSON.parse(await readFile("scripts/data/acquisition-overhaul/additional-resource-cache-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{ key: string; priorReview: { key: string; itemId: string; sourceId: string; fingerprint: string };
+            currentFingerprint: string; reason: string }> };
+    if (additionalMigrations.schemaVersion !== 1 || additionalMigrations.migrations.length !== 20
+        || new Set(additionalMigrations.migrations.map(m => m.key)).size !== 20
+        || additionalMigrations.migrations.some(m => m.key !== m.priorReview.key || !m.reason
+            || researchFingerprint(additionalCrosswalk.previous.filter(r => r.rewardItemId === m.priorReview.itemId
+                && r.sourceId === m.priorReview.sourceId).sort((a,b) => a.id.localeCompare(b.id))) !== m.priorReview.fingerprint
+            || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== m.currentFingerprint))
+        throw new Error("Stale additional resource cache review migration.");
+    const rareCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/rare-resource-cache-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+        officialSha256: string; previous: typeof routes; removed: ReturnType<typeof reconcileRareResourceCaches>["removed"] };
+    const rareExpected = reconcileRareResourceCaches(rareCrosswalk.previous, familyOfficial.rows, familyOfficial.sha256,
+        JSON.parse(await readFile("external/warframe-items/raw/Node.json", "utf8")));
+    const rareActual = routes.filter(r => RARE_RESOURCE_CACHE_FAMILIES.some(f =>
+        r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/" + f.path) && r.context.gameMode === "Caches");
+    const byRouteId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);
+    if (rareCrosswalk.officialSha256 !== familyOfficial.sha256 || rareCrosswalk.previous.length !== 94
+        || rareCrosswalk.removed.length !== 3 || rareActual.length !== 91
+        || researchFingerprint(rareExpected.removed) !== researchFingerprint(rareCrosswalk.removed)
+        || researchFingerprint(rareExpected.routes.sort(byRouteId)) !== researchFingerprint(rareActual.sort(byRouteId)))
+        throw new Error("Stale rare resource cache crosswalk.");
     const cacheCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/orokin-cell-cache-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
         officialSha256: string; previous: typeof routes };
     const cacheOfficial = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8")) as {
@@ -994,7 +1024,7 @@ if (candidate) {
     if (cacheCrosswalk.officialSha256 !== cacheOfficial.sha256 || researchFingerprint(expectedCaches) !== researchFingerprint(actualCaches))
         throw new Error("Stale Orokin Cell cache crosswalk.");
     auditVoidTraces(routes);
-    for (const expected of [...buildEarthPlantReviews(routes), ...buildRegionalPlantReviews(routes), ...buildVoidTracesReviews(routes), ...buildOrokinCellCacheReviews(routes), ...buildResourceCacheFamilyReviews(routes)]) {
+    for (const expected of [...buildEarthPlantReviews(routes), ...buildRegionalPlantReviews(routes), ...buildVoidTracesReviews(routes), ...buildOrokinCellCacheReviews(routes), ...buildResourceCacheFamilyReviews(routes), ...buildResourceCacheFamilyReviews(routes, ADDITIONAL_RESOURCE_CACHE_FAMILIES), ...buildResourceCacheFamilyReviews(routes, RARE_RESOURCE_CACHE_FAMILIES)]) {
         const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope
             || JSON.stringify(saved.routeIds) !== JSON.stringify(expected.routeIds))
@@ -1332,10 +1362,21 @@ if (candidate) {
     // current facts are independently checked against the official crosswalk above.
     const priorCacheRows = (JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/resource-cache-families-crosswalk.v1.auto.json.gz")).toString("utf8")) as { previous: typeof routes }).previous;
-    const priorCacheById = new Map(priorCacheRows.map(r => [r.id, r]));
-    if (priorCacheById.size !== 23 || priorCacheRows.some(r => !routes.some(current => current.id === r.id)))
+    const priorAdditionalCacheRows = (JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/additional-resource-cache-crosswalk.v1.auto.json.gz")).toString("utf8")) as { previous: typeof routes }).previous;
+    const priorRareCacheCrosswalk = (JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/rare-resource-cache-crosswalk.v1.auto.json.gz")).toString("utf8"))) as {
+            previous: typeof routes; removed: Array<{ previousId: string }> };
+    const priorCacheRowsAll = [...priorCacheRows, ...priorAdditionalCacheRows, ...priorRareCacheCrosswalk.previous];
+    const priorCacheById = new Map(priorCacheRowsAll.map(r => [r.id, r]));
+    const currentIds = new Set(routes.map(r => r.id));
+    const removedIds = new Set(priorRareCacheCrosswalk.removed.map(r => r.previousId));
+    if (priorCacheById.size !== 238 || removedIds.size !== 3
+        || priorCacheRowsAll.some(r => !currentIds.has(r.id) && !removedIds.has(r.id))
+        || [...removedIds].some(id => currentIds.has(id) || !priorCacheById.has(id)))
         throw new Error("Invalid historical resource cache coverage.");
-    const historicalCoverageRoutes = routes.map(r => priorCacheById.get(r.id) ?? r);
+    const historicalCoverageRoutes = [...routes.map(r => priorCacheById.get(r.id) ?? r),
+        ...priorRareCacheCrosswalk.previous.filter(r => removedIds.has(r.id))];
     const coverage = JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-source-coverage.v1.json", "utf8")) as {
         schemaVersion: number; items: Array<{ itemId: string; status: string; routeFingerprint: string;
             sources: Array<{ sourceId: string; reviewKey: string }>; findings: Array<{ url: string }>; openQuestions: string[]; nextAction: string }>;
