@@ -52,6 +52,10 @@ Corpus Power Carrier, Hellion Power Carrier, Orm Crewman, Orm Detron Crewman and
 
 Four additional source families retain their distinct published mod tables. The separately verified Bailiff Flow route remains unchanged. Full-table fingerprints and exact slot audits pass, along with focused tests, search, availability, obtainability, production build, scoped lint and progress checks.
 
+## Nav Coordinate container rolls
+
+Three container sources retain the two published 25% resource rolls with 22.56% and 22.11% Nav Coordinate selections. The complete WFCD container distributions are checked. The matching container variants remain unknown, so these routes remain informational. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.

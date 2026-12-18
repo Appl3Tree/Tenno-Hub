@@ -15,13 +15,16 @@ describe("conflicting published drop tables", () => {
     it("preserves the published resource rolls and unresolved variant access", () => {
         auditConflictingTables(routes, rows, rawResources);
         const reviews = buildConflictingTableReviews(routes);
-        expect(reviews).toHaveLength(20);
+        expect(reviews).toHaveLength(23);
         const juggernaut = routes.find(r => r.sourceId === "data:enemydrop/deimos-juggernaut" && r.rewardAlias.value === "Pherliac Pods Blueprint")!;
         expect(describeAcquisitionChance(juggernaut.chance)).toContain("intended chance");
         expect(juggernaut.evidence.some(e => e.dataset === "Warframe Hotfix 29.0.7")).toBe(true);
         const exo = routes.filter(r => r.sourceId === "data:resourcebyavatar/exo-butcher" && r.rewardAlias.value === "Tellurium");
         expect(exo.map(r => r.chance.kind === "conditional" && r.chance.trigger.kind === "known" ? r.chance.trigger.value : null).sort()).toEqual([.01, .07]);
         expect(exo.every(r => r.availability === "unknown" && r.context.variant?.includes("unconfirmed"))).toBe(true);
+        const containers = routes.filter(r => r.sourceId === "data:resourcebyavatar/common-corpus-storage-container" && r.rewardAlias.value === "Nav Coordinate");
+        expect(containers.map(r => r.chance.kind === "conditional" ? r.chance.value : null).sort()).toEqual([.2211, .2256]);
+        expect(containers.every(r => r.availability === "unknown")).toBe(true);
     });
     it("rejects changed source data and duplicate routes", () => {
         const changed = rows.filter(r => !(r.sourceId === "data:enemydrop/deimos-juggernaut" && r.trigger === .05 && r.label === "Pherliac Pods Blueprint"));

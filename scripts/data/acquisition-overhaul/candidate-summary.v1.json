@@ -26,19 +26,19 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "b1c28f44b63b70e5aa83243b018b6cd45b45cec9727dfd83df412d13f9a3e2a4",
+  "routeSnapshotSha256": "1344ba8128440c84c8f11feb61ddb4585ca7676145c5d02b5e779cd733f3446a",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 52280,
+  "totalRoutes": 52283,
   "recipeCount": 1890,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
       "mission": 13190,
-      "enemy": 9110,
+      "enemy": 9113,
       "relic": 20144,
       "vendor": 2950,
       "other": 573,
@@ -54,29 +54,29 @@
     },
     "chance": {
       "known": 39319,
-      "unknown": 3461,
-      "conditional": 9500
+      "unknown": 3458,
+      "conditional": 9506
     },
     "availability": {
       "available": 29524,
-      "unknown": 22659,
+      "unknown": 22662,
       "retired": 30,
       "temporarily-unavailable": 67
     },
     "cost": {
-      "none": 40255,
+      "none": 40258,
       "unknown": 4389,
       "known": 7592,
       "partially-known": 44
     },
     "prerequisites": {
       "partially-known": 23888,
-      "unknown": 22313,
+      "unknown": 22316,
       "known": 6058,
       "none": 21
     },
     "quantity": {
-      "unrecorded": 13019,
+      "unrecorded": 13022,
       "recorded": 39261
     },
     "categories": {
@@ -1037,7 +1037,7 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 37,
-    "fieldReviews": 11629,
+    "fieldReviews": 11632,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,7 +1053,7 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4177,
-    "reviewedRoutes": 14410,
+    "reviewedRoutes": 14413,
     "itemStatuses": {
       "pending": 19013,
       "in progress": 4583,

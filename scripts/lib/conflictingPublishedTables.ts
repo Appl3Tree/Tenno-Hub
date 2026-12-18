@@ -34,32 +34,47 @@ function validateRows(rows: readonly OfficialRow[]) {
     }
 }
 
-const resourceSources = new Set(exo.map(slug => "data:resourcebyavatar/" + slug));
+const resourceSources = new Set([...exo, ...containers].map(slug => "data:resourcebyavatar/" + slug));
 const resourceEvidence: SourceEvidence = { source: "wfcd", dataset: "external/warframe-drop-data/raw/resourceByAvatar.json",
-    sourceUrl: "https://github.com/WFCD/warframe-drop-data", field: "Published Tellurium resource table", confidence: "verified" };
+    sourceUrl: "https://github.com/WFCD/warframe-drop-data", field: "Published resource table and selection", confidence: "verified" };
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
 /** The two published rolls are distinct, but their enemy variants remain unidentified.
  * Keep them informational until access can be established. */
-function splitResourceRoute(route: AcquisitionRoute): AcquisitionRoute[] {
-    return [.01, .07].map(trigger => ({ ...route,
-        id: "resource-roll:" + researchFingerprint([route.id, trigger]).slice(0, 24),
-        context: { ...route.context, variant: `Published ${trigger * 100}% resource roll, enemy variant unconfirmed` },
-        chance: { kind: "conditional", value: .0258, semantics: "table-slot", condition: "Resource table selection",
-            trigger: { kind: "known", value: trigger, semantics: "independent-roll" } },
-        evidence: [...route.evidence.filter(e => e.field !== "drop chance conflict"), official, resourceEvidence],
-    }));
+function splitResourceRoute(route: AcquisitionRoute, spec: Spec): AcquisitionRoute[] {
+    const isExo = spec.label === "Tellurium";
+    return spec.values.map(([value, trigger], index) => {
+        if (trigger === undefined) throw new Error("Missing resource trigger: " + spec.source);
+        return { ...route,
+            id: "resource-roll:" + researchFingerprint(isExo ? [route.id, trigger] : [route.id, trigger, value]).slice(0, 24),
+            context: { ...route.context, variant: isExo ? `Published ${trigger * 100}% resource roll, enemy variant unconfirmed`
+                : `Published resource table ${index + 1}, container variant unconfirmed` },
+            chance: { kind: "conditional", value, semantics: "table-slot", condition: "Resource table selection",
+                trigger: { kind: "known", value: trigger, semantics: "independent-roll" } },
+            evidence: [...route.evidence.filter(e => e.field !== "drop chance conflict"), official, resourceEvidence],
+        };
+    });
 }
 export function validateResourceRollTables(raw: unknown) {
     const root = record(raw) ? raw.resourceByAvatar : raw;
     if (!Array.isArray(root)) throw new Error("Missing resource table source");
-    for (const slug of exo) {
+    for (const slug of [...exo, ...containers]) {
+        const isExo = exo.includes(slug), label = isExo ? "Tellurium" : "Nav Coordinate";
         const matches = root.filter(record).filter(r => typeof r.source === "string"
-            && "data:resourcebyavatar/" + r.source.toLowerCase().replace(/ /g, "-") === "data:resourcebyavatar/" + slug);
+            && r.source.toLowerCase().replace(/ /g, "-") === slug && Array.isArray(r.items)
+            && r.items.some(item => record(item) && item.item === label));
         const values = matches.flatMap(r => Array.isArray(r.items) ? r.items.filter(record)
-            .filter(item => item.item === "Tellurium").map(item => Number(item.chance)) : []);
-        if (matches.length !== 2 || values.length !== 2 || !values.some(v => Math.abs(v - .18) < 1e-8)
-            || !values.some(v => Math.abs(v - .03) < 1e-8)) throw new Error("Resource source table changed: " + slug);
+            .filter(item => item.item === label).map(item => Number(item.chance)) : []);
+        const expected = isExo ? [.18, .03] : [5.64, 5.53];
+        if (matches.length !== 2 || values.length !== 2 || expected.some(v => !values.some(actual => Math.abs(actual - v) < 1e-8)))
+            throw new Error("Resource source table changed: " + slug);
+        if (!isExo) {
+            const signatures = matches.map(r => (r.items as unknown[]).filter(record)
+                .map(item => `${item.item}:${item.chance}`).sort().join("|"));
+            if (!signatures.includes("Nav Coordinate:5.64|Region Resource:19.36")
+                || !signatures.includes("Nav Coordinate:5.53|Oxium:0.5|Region Resource:18.97"))
+                throw new Error("Container distribution changed: " + slug);
+        }
     }
 }
 
@@ -73,7 +88,7 @@ export function annotateConflictingTables(routes: readonly AcquisitionRoute[], r
         if (matches.length !== 1 || matches[0]!.chance.kind !== "unknown" || matches[0]!.availability !== "unknown")
             throw new Error("Conflicting route changed: " + spec.source);
         const route = matches[0]!;
-        replacements.set(route.id, resourceSources.has(spec.source) ? splitResourceRoute(route) : [{ ...route,
+        replacements.set(route.id, resourceSources.has(spec.source) ? splitResourceRoute(route, spec) : [{ ...route,
             chance: { kind: "unknown", reasonCode: "unresolved", reason: spec.reason },
             evidence: [...route.evidence.filter(e => e.field !== "drop chance conflict"), official,
                 ...(spec.source === "data:enemydrop/deimos-juggernaut" ? [patch] : [])] }]);
@@ -86,8 +101,10 @@ export function buildConflictingTableReviews(routes: readonly AcquisitionRoute[]
         const matches = routes.filter(r => r.sourceId === spec.source && r.rewardAlias.value === spec.label)
             .sort((a, b) => a.id.localeCompare(b.id));
         if (resourceSources.has(spec.source)) {
-            const triggers = matches.map(r => r.chance.kind === "conditional" && r.chance.trigger.kind === "known" ? r.chance.trigger.value : null).sort();
-            if (JSON.stringify(triggers) !== JSON.stringify([.01, .07]) || matches.some(r => r.availability !== "unknown"
+            const rolls = matches.map(r => r.chance.kind === "conditional" && r.chance.trigger.kind === "known"
+                ? [r.chance.value, r.chance.trigger.value] : null).sort((a, b) => (a?.[0] ?? 0) - (b?.[0] ?? 0) || (a?.[1] ?? 0) - (b?.[1] ?? 0));
+            const expected = [...spec.values].sort((a, b) => a[0] - b[0] || (a[1] ?? 0) - (b[1] ?? 0));
+            if (JSON.stringify(rolls) !== JSON.stringify(expected) || matches.some(r => r.availability !== "unknown"
                 || !r.context.variant?.includes("unconfirmed") || !r.evidence.some(e => e.field === resourceEvidence.field)))
                 throw new Error("Invalid resource roll review: " + spec.source);
         } else if (matches.length !== 1 || matches[0]!.chance.kind !== "unknown" || matches[0]!.chance.reason !== spec.reason
@@ -101,7 +118,7 @@ export function buildConflictingTableReviews(routes: readonly AcquisitionRoute[]
 export function auditConflictingTables(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[], rawResources: unknown) {
     validateRows(rows);
     validateResourceRollTables(rawResources);
-    if (buildConflictingTableReviews(routes).length !== 20) throw new Error("Conflicting table review count changed.");
+    if (buildConflictingTableReviews(routes).length !== 23) throw new Error("Conflicting table review count changed.");
     const juggernaut = routes.find(r => r.sourceId === "data:enemydrop/deimos-juggernaut" && r.rewardAlias.value === "Pherliac Pods Blueprint");
     if (!juggernaut?.evidence.some(e => e.dataset === patch.dataset && e.sourceUrl === patch.sourceUrl))
         throw new Error("Missing Deimos Juggernaut patch evidence.");

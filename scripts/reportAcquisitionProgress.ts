@@ -70,6 +70,7 @@ const report = {
         peritaSupersededProjections: JSON.parse(readFileSync(dir + "perita-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         jadeSupersededProjections: JSON.parse(readFileSync(dir + "jade-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         distinctEnemyModSlots: routes.filter(r => r.evidence.some(e => e.field === "Distinct enemy mod table distribution")).length,
+        navCoordinateContainerRolls: routes.filter(r => r.id.startsWith("resource-roll:") && r.rewardAlias.value === "Nav Coordinate").length,
         exoTelluriumPublishedRolls: routes.filter(r => /^data:resourcebyavatar\/exo-/.test(r.sourceId) && r.id.startsWith("resource-roll:")).length,
         linkedEnemySupersededProjections: readGz(dir + "linked-enemy-mod-crosswalk.v1.auto.json.gz").entries.length,
         syzygySupersededProjections: JSON.parse(readFileSync(dir + "syzygy-mod-table-crosswalk.v1.auto.json", "utf8")).entries.length,
