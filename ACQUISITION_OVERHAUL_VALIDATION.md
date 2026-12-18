@@ -32,6 +32,10 @@ Six component and weapon blueprints now have verified source reviews and exact r
 
 The main Jade blueprint now records its guaranteed first-completion quest reward, The New War prerequisite and repeatable Ordis alternative. Completed quests no longer present the first-completion reward as claimable. The exact blueprint is certified after both routes were reviewed. Eleven focused tests passed across two files. Deterministic generation, candidate and search audits, availability and obtainability audits, production build, scoped lint and progress checks passed.
 
+## Terra Manker and Plasmor Crewman tables
+
+Twenty-two redundant projections were archived. The two sources retain 44 linked slots with their distinct 10%/20% and 5%/20% trigger rolls. Full official and WFCD distributions match, while enemy variant access remains open. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.

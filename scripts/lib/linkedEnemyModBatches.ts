@@ -3,6 +3,8 @@ import type { OfficialRow } from "./officialDropTables";
 import { researchFingerprint } from "./researchFingerprint";
 
 const specs = [
+    { source: "data:enemymod/terra-manker", slots: 11, triggers: [.1, .2] },
+    { source: "data:enemymod/terra-plasmor-crewman", slots: 11, triggers: [.05, .2] },
     { source: "data:enemymod/terra-trencher", slots: 11, triggers: [.1, .2] },
     { source: "data:enemymod/scrofa-shield-osprey", slots: 12, triggers: [.05, .2] },
     { source: "data:enemymod/terra-oxium-osprey", slots: 12, triggers: [.05, .2] },

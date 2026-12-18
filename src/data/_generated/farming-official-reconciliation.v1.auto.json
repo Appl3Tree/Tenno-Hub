@@ -18,15 +18,15 @@
     "Resource Drops by Source": 1711,
     "Additional Item Drops by Source": 76
   },
-  "matched": 34915,
-  "unchangedRoutes": 32782,
-  "unmatched": 9035,
+  "matched": 34949,
+  "unchangedRoutes": 32826,
+  "unmatched": 9001,
   "ambiguous": 0,
-  "correctedRoutes": 1662,
+  "correctedRoutes": 1652,
   "conflictingOfficialContexts": 16,
   "gapCountsByReason": {
     "reward-label-not-mapped": 4335,
-    "reward-route-missing": 3182,
+    "reward-route-missing": 3148,
     "context-mismatch": 295,
     "source-route-missing": 1211,
     "ambiguous-reward-identity": 2,
@@ -35,7 +35,7 @@
   },
   "gapCountsByIdentityResolution": {
     "canonical-missing": 5029,
-    "canonical-exact": 3907,
+    "canonical-exact": 3873,
     "source-alias-exact": 112,
     "canonical-ambiguous": 3
   },
@@ -96,8 +96,8 @@
       "ambiguous": 0
     },
     "Mod Drops by Source": {
-      "matched": 5386,
-      "unmatched": 2121,
+      "matched": 5420,
+      "unmatched": 2087,
       "ambiguous": 0
     },
     "Blueprint/Item Drops by Source": {
@@ -116,9 +116,9 @@
       "ambiguous": 0
     }
   },
-  "addedRoutes": 3915,
+  "addedRoutes": 3881,
   "additionsWithheldForOfficialConflicts": 0,
-  "rowsResolvedByOfficialAdditions": 3977,
+  "rowsResolvedByOfficialAdditions": 3943,
   "rowsResolvedByRelicReconciliation": 1534,
   "rowsResolvedByCurrencyPayouts": 2649,
   "rowsResolvedByNarmerBounties": 18,
