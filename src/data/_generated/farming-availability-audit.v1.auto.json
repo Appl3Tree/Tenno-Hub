@@ -6,10 +6,10 @@
   "byAvailability": {
     "currently-inaccessible": 67,
     "event-limited": 1601,
-    "permanent": 36273,
+    "permanent": 36279,
     "retired": 30,
-    "rotational": 392,
-    "unknown": 13760
+    "rotational": 400,
+    "unknown": 13746
   },
   "byPrerequisites": {
     "known": 6004,
@@ -76,9 +76,9 @@
     },
     "vendor": {
       "event-limited": 37,
-      "permanent": 624,
-      "rotational": 76,
-      "unknown": 2206
+      "permanent": 630,
+      "rotational": 84,
+      "unknown": 2192
     }
   },
   "unknownSources": [

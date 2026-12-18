@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "previousRoute": {
+        "id": "route:da8a6e480d500cef71ee6d69",
+        "rewardItemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/DaughterTokenShipDeco",
+        "rewardAlias": {
+          "value": "Daughter Token Ornament",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentCommonC",
+            "count": 10
+          },
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 5
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/ShipDecos/Deimos/DaughterTokenShipDeco",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:adf81288763125a543b39405",
+      "currentFingerprint": "5212f210c23badaeb7fcaaf251b1b2d40756e656b944768a88eb42f73f812c57",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:7d68dc3f1308ea6f4b65da34",
+        "rewardItemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/FatherTokenShipDeco",
+        "rewardAlias": {
+          "value": "Father Token Ornament",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 5
+          },
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentUncommonA",
+            "count": 10
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/ShipDecos/Deimos/FatherTokenShipDeco",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:206f51385e7315cdb8599739",
+      "currentFingerprint": "eec576a72c0e91690dd59e9ac082c4f610ba870161b57a3cf8ae07752b9e00d2",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:5f5c3548e61e9d71c8364ecd",
+        "rewardItemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/MotherTokenShipDeco",
+        "rewardAlias": {
+          "value": "Mother Token Ornament",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 5
+          },
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentUncommonB",
+            "count": 10
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/ShipDecos/Deimos/MotherTokenShipDeco",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:7ed47ff38ba0c7deffb263e0",
+      "currentFingerprint": "eb944baf23eae177f87120b6d628dc5708f60d41f0b0f932ce74b2ebdb8818aa",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:d75505803a57c42c127b2e99",
+        "rewardItemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/OtakTokenShipDeco",
+        "rewardAlias": {
+          "value": "Otak Token Ornament",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentCommonA",
+            "count": 10
+          },
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 5
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/ShipDecos/Deimos/OtakTokenShipDeco",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:0e128319de38ac1535a28c67",
+      "currentFingerprint": "4b6c43ab05dfe5a08c1da43f9ed76441ccbf5a648dfed0db20b1dfdb96bb9ef2",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:f3e47365c6759d7247524825",
+        "rewardItemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/SonTokenShipDeco",
+        "rewardAlias": {
+          "value": "Son Token Ornament",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentCommonB",
+            "count": 10
+          },
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 5
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/ShipDecos/Deimos/SonTokenShipDeco",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:e1d9cc502fb321d95c4b6df6",
+      "currentFingerprint": "46904461a788e66a86d5d0d2ed60fb271b66818866cbab302b68731cf12758d6",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:67f272aa8eeb7f22e68ac9fe",
+        "rewardItemId": "items:/Lotus/Types/Items/ShipDecos/Deimos/GrandmotherTokenShipDeco",
+        "rewardAlias": {
+          "value": "Grandmother Token Ornament",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 10
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/Items/ShipDecos/Deimos/GrandmotherTokenShipDeco",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:cae4aaeb1e8a9a241ef50c32",
+      "currentFingerprint": "e30fe7875bac922e95c9412153dc1735de639f516dd7a08d9e0dbcc0b639552c",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:c0b813af57cde5d2363f9a7e",
+        "rewardItemId": "items:/Lotus/Types/StoreItems/AvatarImages/RequiemFassGlyph",
+        "rewardAlias": {
+          "value": "Fass Glyph",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 15
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/StoreItems/AvatarImages/RequiemFassGlyph",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:a9c34e52a15596104f67d460",
+      "currentFingerprint": "0897315ea967822951539ae96a638ca334bbc1086b3e203f991fccfade6f44b8",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:c9bc91d15c66eaf3ada8c737",
+        "rewardItemId": "items:/Lotus/Types/StoreItems/AvatarImages/RequiemJahuGlyph",
+        "rewardAlias": {
+          "value": "Jahu Glyph",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 15
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/StoreItems/AvatarImages/RequiemJahuGlyph",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:8f4a3ff394f40b787a34395a",
+      "currentFingerprint": "56af7c58e1abfcf8abaf391ec401b7f099825258096d0927d80411280e2cebe1",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:86b50e4fecd0bada93b8a5d1",
+        "rewardItemId": "items:/Lotus/Types/StoreItems/AvatarImages/RequiemKhraGlyph",
+        "rewardAlias": {
+          "value": "Khra Glyph",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 15
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/StoreItems/AvatarImages/RequiemKhraGlyph",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:31db657470bf3089ece0d265",
+      "currentFingerprint": "a3bdba486324a87a04d001801b5d84ee14db2433459deeb600dd2df5c36fda41",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:508b697d72c5f89bbdcda36c",
+        "rewardItemId": "items:/Lotus/Types/StoreItems/AvatarImages/RequiemLohkGlyph",
+        "rewardAlias": {
+          "value": "Lohk Glyph",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 15
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/StoreItems/AvatarImages/RequiemLohkGlyph",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:5157f5b7a0324dab3b4149a4",
+      "currentFingerprint": "d5c22396d89b3dc3a3d8f90d9fbe79dd25b6330a3aaa775c386c098d117312f0",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:8e562c175b45d33452b71fad",
+        "rewardItemId": "items:/Lotus/Types/StoreItems/AvatarImages/RequiemNetraGlyph",
+        "rewardAlias": {
+          "value": "Netra Glyph",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 15
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/StoreItems/AvatarImages/RequiemNetraGlyph",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:d2be53d0b9edac58c1eebee5",
+      "currentFingerprint": "2b8c878a3509047a127261ce59b43f7889bfa8894986f42b5d39ae8b8460580e",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:05b87773fe0a33b38aa75760",
+        "rewardItemId": "items:/Lotus/Types/StoreItems/AvatarImages/RequiemRisGlyph",
+        "rewardAlias": {
+          "value": "Ris Glyph",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 15
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/StoreItems/AvatarImages/RequiemRisGlyph",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:ffae636916eaf9a9a3b628ad",
+      "currentFingerprint": "6269392311467361c81118a2cc3956a84e8d26e17bec1823d21ec32b25e2cc20",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:072a4bf4030332b178be07f2",
+        "rewardItemId": "items:/Lotus/Types/StoreItems/AvatarImages/RequiemVomeGlyph",
+        "rewardAlias": {
+          "value": "Vome Glyph",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 15
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/StoreItems/AvatarImages/RequiemVomeGlyph",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:1dc53e0eaffaa7bbc8b9809e",
+      "currentFingerprint": "a734a1922be33ce5ce748e1bca9033bfe5491446c5886afeb5d37764835d1cdc",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    },
+    {
+      "previousRoute": {
+        "id": "route:219e74a044241fce93b0d42d",
+        "rewardItemId": "items:/Lotus/Types/StoreItems/AvatarImages/RequiemXataGlyph",
+        "rewardAlias": {
+          "value": "Xata Glyph",
+          "scope": "exact-source",
+          "sourceDataset": "Warframe Wiki: Entrati",
+          "rationale": "The named vendor listing resolves to one exact catalog identity.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:vendor/deimos/grandmother",
+        "sourceKind": "vendor",
+        "context": {
+          "vendorId": "data:vendor/deimos/grandmother",
+          "locationLabel": "Buy from Grandmother (Necralisk)"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "known",
+          "value": 1,
+          "semantics": "guaranteed"
+        },
+        "inputDisposition": "known",
+        "inputs": [
+          {
+            "itemId": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
+            "count": 15
+          }
+        ],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "known",
+        "prerequisites": [],
+        "availability": "available",
+        "evidence": [
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/All.json",
+            "recordPath": "/Lotus/Types/StoreItems/AvatarImages/RequiemXataGlyph",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          },
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Entrati",
+            "recordKey": "Grandmother wares",
+            "field": "vendor, availability, and token cost",
+            "sourceUrl": "https://wiki.warframe.com/w/Entrati",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "currentRouteId": "route:5030b890c9c65260ba1b71d2",
+      "currentFingerprint": "4fd006da48922ee86396005377512b12c4f15f50d37e5923d0c91b0eb340b235",
+      "reason": "Verified purchase quantity and access or daily rotation for the exact Grandmother offer."
+    }
+  ]
+}

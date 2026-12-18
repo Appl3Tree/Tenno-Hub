@@ -1,0 +1,68 @@
+import type { AcquisitionRoute, SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
+import { researchFingerprint } from "./researchFingerprint";
+import { PR } from "../../src/domain/ids/prereqIds";
+
+const tokenPrefix = "items:/Lotus/Types/Items/Deimos/EntratiFragment";
+const grandma = tokenPrefix + "RareA";
+const tokens: Record<string, string> = {
+    Daughter: tokenPrefix + "CommonC", Father: tokenPrefix + "UncommonA",
+    Mother: tokenPrefix + "UncommonB", Otak: tokenPrefix + "CommonA", Son: tokenPrefix + "CommonB",
+};
+const glyphs = ["Fass", "Jahu", "Khra", "Lohk", "Netra", "Ris", "Vome", "Xata"];
+export const GRANDMOTHER_FIXED_OFFERS = [
+    ...Object.entries(tokens).map(([name, token]) => ({
+        name: name + " Token Ornament", id: "items:/Lotus/Types/Items/ShipDecos/Deimos/" + name + "TokenShipDeco",
+        inputs: [{ itemId: grandma, count: 5 }, { itemId: token, count: 10 }],
+        url: "https://warplantool.com/decorate/" + name.toLowerCase() + "-token-ornament", rotating: false,
+    })),
+    { name: "Grandmother Token Ornament", id: "items:/Lotus/Types/Items/ShipDecos/Deimos/GrandmotherTokenShipDeco",
+        inputs: [{ itemId: grandma, count: 10 }], url: "https://warplantool.com/decorate/grandmother-token-ornament", rotating: false },
+    ...glyphs.map(name => ({
+        name: name + " Glyph", id: "items:/Lotus/Types/StoreItems/AvatarImages/Requiem" + name + "Glyph",
+        inputs: [{ itemId: grandma, count: 15 }], url: "https://warplantool.com/codex/" + name.toLowerCase() + "-glyph", rotating: true,
+    })),
+];
+
+/** Verify the exact identity and token costs before enriching a maintained vendor listing. */
+export function grandmotherFixedOffer(name: string, id: string, inputs: AcquisitionRoute["inputs"]) {
+    const offer = GRANDMOTHER_FIXED_OFFERS.find(entry => entry.name === name);
+    if (!offer) return null;
+    const sort = (rows: AcquisitionRoute["inputs"]) => [...rows].sort((a, b) => a.itemId.localeCompare(b.itemId));
+    if (offer.id !== id || JSON.stringify(sort(inputs)) !== JSON.stringify(sort(offer.inputs)))
+        throw new Error("Review Grandmother fixed offer: " + name);
+    const evidence: SourceEvidence[] = [
+        { source: "official", dataset: "Warframe Update 29: Heart of Deimos",
+            field: "Grandmother vendor access", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/29-0-0", confidence: "verified" },
+        { source: "maintainer", dataset: "Warplan: Grandmother fixed offers",
+            field: offer.rotating ? "Daily glyph exchange and token cost" : "Token ornament exchange and cost",
+            sourceUrl: offer.url, confidence: "inferred" },
+    ];
+    return { ...offer, evidence, prerequisites: [{ kind: "quest" as const, id: PR.HEART_OF_DEIMOS }] };
+}
+
+export function buildGrandmotherFixedReviews(routes: readonly AcquisitionRoute[]) {
+    return routes.filter(r => r.sourceId === "data:vendor/deimos/grandmother"
+        && r.evidence.some(e => e.dataset === "Warplan: Grandmother fixed offers"))
+        .sort((a, b) => a.id.localeCompare(b.id, "en")).map(r => ({
+            key: r.rewardItemId + "|" + r.sourceId + "|grandmother-fixed-offer",
+            routeIds: [r.id], itemId: r.rewardItemId, sourceId: r.sourceId,
+            fingerprint: researchFingerprint([r]), scope: "grandmother-fixed-offer", status: "in progress",
+            nextAction: "Verify other acquisition methods for this exact cosmetic identity.",
+        }));
+}
+
+export function auditGrandmotherFixedOffers(routes: readonly AcquisitionRoute[]) {
+    const rows = buildGrandmotherFixedReviews(routes);
+    if (rows.length !== GRANDMOTHER_FIXED_OFFERS.length || new Set(rows.map(r => r.itemId)).size !== rows.length)
+        throw new Error("Grandmother fixed exchange coverage changed.");
+    for (const offer of GRANDMOTHER_FIXED_OFFERS) {
+        const route = routes.find(r => r.rewardItemId === offer.id && r.sourceId === "data:vendor/deimos/grandmother");
+        if (!route || !rows.some(r => r.itemId === offer.id) || route.quantityMin !== 1 || route.quantityMax !== 1
+            || route.chance.kind !== "known" || route.chance.value !== 1
+            || !route.prerequisites.some(p => p.kind === "quest" && p.id === PR.HEART_OF_DEIMOS)
+            || classifyRouteAvailability(route) !== (offer.rotating ? "rotational" : "permanent"))
+            throw new Error("Invalid Grandmother fixed exchange: " + offer.name);
+        grandmotherFixedOffer(offer.name, route.rewardItemId, route.inputs);
+    }
+}

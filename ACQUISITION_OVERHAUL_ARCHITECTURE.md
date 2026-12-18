@@ -219,3 +219,8 @@ Circuit and Descendia booster routes identify weekly reward slots and retain the
 ## Market blueprint certifications
 
 Blueprint ownership and Foundry output quantity are distinct. The exact single and ten-output identities retain separate Market purchase costs, and the 100-output Cipher uses Clan research.
+
+
+## Grandmother fixed exchanges
+
+The vendor projection validates exact item and token IDs against the maintained fixed-offer table. The shared availability classifier distinguishes permanent ornaments from rotating glyphs. Route identity changes are preserved in a versioned crosswalk.

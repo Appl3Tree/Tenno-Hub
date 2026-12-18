@@ -28,6 +28,7 @@ import { auditProfitTakerPhase3, buildProfitTakerPhase3Reviews } from "./lib/pro
 import { auditVoidSurplus, buildVoidSurplusReviews } from "./lib/voidSurplus";
 import { auditNetracellLanthorn, buildNetracellLanthornReviews } from "./lib/netracellLanthorn";
 import { auditVendorIdentityOffers, buildVendorIdentityReviews } from "./lib/vendorIdentityReviews";
+import { auditGrandmotherFixedOffers, buildGrandmotherFixedReviews } from "./lib/grandmotherFixedOffers";
 import { auditGrandmotherDecorationOffers, buildGrandmotherDecorationReviews } from "./lib/grandmotherDecorationReviews";
 import { auditSyndicatePackAya, buildSyndicatePackAyaReviews, buildSyndicatePackPoolResearch } from "./lib/reconcileSyndicatePackAya";
 import { auditFactionSpecters, buildFactionSpecterReviews } from "./lib/reconcileFactionSpecters";
@@ -531,6 +532,19 @@ if (candidate) {
         "scripts/data/acquisition-overhaul/vendor-identity-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(vendorIdentityLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildVendorIdentityReviews(routes) }))
         throw new Error("Stale vendor identity reviews.");
+    auditGrandmotherFixedOffers(routes);
+    const fixedCrosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/grandmother-fixed-route-crosswalk.v1.json", "utf8")) as {
+        schemaVersion: number; entries: Array<{ previousRoute: AcquisitionRoute; currentRouteId: string; currentFingerprint: string; reason: string }>;
+    };
+    const fixedById = new Map(routes.map(route => [route.id, route]));
+    if (fixedCrosswalk.schemaVersion !== 1 || fixedCrosswalk.entries.length !== 14
+        || new Set(fixedCrosswalk.entries.map(entry => entry.previousRoute.id)).size !== 14
+        || fixedCrosswalk.entries.some(entry => {
+            const current = fixedById.get(entry.currentRouteId);
+            return fixedById.has(entry.previousRoute.id) || !current || !entry.reason
+                || current.rewardItemId !== entry.previousRoute.rewardItemId || current.sourceId !== entry.previousRoute.sourceId
+                || researchFingerprint(current) !== entry.currentFingerprint;
+        })) throw new Error("Stale Grandmother fixed offer crosswalk.");
     auditGrandmotherDecorationOffers(routes);
     const grandmotherLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/grandmother-decoration-reviews.v1.auto.json.gz")).toString("utf8"));
@@ -851,7 +865,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const scopedReviews = candidate ? [...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {

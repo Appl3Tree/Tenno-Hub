@@ -165,6 +165,13 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && e.dataset === "Warframe Wiki: Vendor identity crosswalk" && e.field === "Vendor reward identity and offer"
             && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/deimos/grandmother"
+        && route.availability === "available" && route.evidence.some(e => e.dataset === "Warplan: Grandmother fixed offers"
+            && e.field === "Token ornament exchange and cost")) return "permanent";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/deimos/grandmother"
+        && route.availability === "available" && route.context.rotation === "Daily"
+        && route.evidence.some(e => e.dataset === "Warplan: Grandmother fixed offers"
+            && e.field === "Daily glyph exchange and token cost")) return "rotational";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/deimos/grandmother"
         && route.availability === "available" && route.context.rotation === "Daily"
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Grandmother decorations"
             && e.field === "Daily rotation and randomized Entrati Token prices" && e.confidence === "verified")) return "rotational";

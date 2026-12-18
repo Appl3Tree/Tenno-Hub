@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { grandmotherFixedOffer } from "./grandmotherFixedOffers";
 import { SY, type SyndicateId } from "../../src/domain/ids/syndicateIds";
 import { PR } from "../../src/domain/ids/prereqIds";
 import vendorIdentities from "../data/vendor-identity-crosswalk.v1.json";
@@ -210,8 +211,10 @@ export function buildCuratedSyndicateVendorRoutes(
                 .sort((a, b) => a.itemId.localeCompare(b.itemId));
             const normalizedCosts = costs.sort((a, b) => String(a.currencyId).localeCompare(String(b.currencyId))
                 || Number(a.amount) - Number(b.amount));
+            const fixedGrandmother = configuredSource.sourceId === "data:vendor/deimos/grandmother"
+                ? grandmotherFixedOffer(offering.name, reward.candidate.catalogId, normalizedInputs) : null;
             const rank = offering.rankRequired ?? 0;
-            const prerequisites: AcquisitionRoute["prerequisites"] = decorationId ? [{ kind: "quest", id: PR.HEART_OF_DEIMOS }] : rank > 0
+            const prerequisites: AcquisitionRoute["prerequisites"] = fixedGrandmother ? fixedGrandmother.prerequisites : decorationId ? [{ kind: "quest", id: PR.HEART_OF_DEIMOS }] : rank > 0
                 ? configuredSource.offeringType === "prospecting-blueprint" || configuredSource.completeRankedVendor
                     ? [{ kind: "syndicate-rank", id: `${configuredSource.syndicateId}_rank${rank}` }]
                     : [{ kind: "syndicate-rank", id: configuredSource.syndicateId, minimum: rank }]
@@ -221,6 +224,7 @@ export function buildCuratedSyndicateVendorRoutes(
             const routeContext: AcquisitionRoute["context"] = {
                 vendorId: configuredSource.sourceId,
                 locationLabel: source.label,
+                ...(fixedGrandmother?.rotating ? { rotation: "Daily", availabilityWindow: "Daily rotation; limit 1 per day" } : {}),
                 ...(decorationId ? { rotation: "Daily", availabilityWindow: "Daily rotation",
                     variant: "Randomized price: 5–20 Entrati Tokens across up to two types" } : {}),
                 ...(rank > 0 ? { variant: `Syndicate rank ${rank}` } : {}),
@@ -245,8 +249,8 @@ export function buildCuratedSyndicateVendorRoutes(
                 sourceId: configuredSource.sourceId,
                 sourceKind: configuredSource.offeringType === "nightwave-alt-helmet" ? "nightwave" : "vendor",
                 context: routeContext,
-                quantityMin: vendorIdentity?.offer === "Kuva" ? 14000 : vendorIdentity || decorationId || configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
-                quantityMax: vendorIdentity?.offer === "Kuva" ? 14000 : vendorIdentity || decorationId || configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
+                quantityMin: vendorIdentity?.offer === "Kuva" ? 14000 : fixedGrandmother || vendorIdentity || decorationId || configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
+                quantityMax: vendorIdentity?.offer === "Kuva" ? 14000 : fixedGrandmother || vendorIdentity || decorationId || configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
                 chance: { kind: "known", value: 1, semantics: "guaranteed" },
                 inputDisposition: normalizedInputs.length ? "known" : "none",
                 inputs: normalizedInputs,
@@ -256,7 +260,7 @@ export function buildCuratedSyndicateVendorRoutes(
                     && !configuredSource.completeRankedVendor ? "partially-known" : "known",
                 prerequisites,
                 availability: "available",
-                evidence: [evidence, reward.candidate.evidence, ...(vendorIdentity ? [{
+                evidence: [evidence, reward.candidate.evidence, ...(fixedGrandmother?.evidence ?? []), ...(vendorIdentity ? [{
                     source: "warframe-wiki" as const, dataset: "Warframe Wiki: Vendor identity crosswalk",
                     recordPath: vendorIdentity.path, field: "Vendor reward identity and offer",
                     sourceUrl: configuredSource.sourceUrl, confidence: "verified" as const,
