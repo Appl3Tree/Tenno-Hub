@@ -8,18 +8,18 @@ The baseline is `54eea79a168747c2e6124b9d162d778914f87c82`. The audit unions can
 | --- | ---: | ---: |
 | Canonical identities | 24,550 | 24,550 |
 | Displayable inventory | 5,998 | 5,997 |
-| Routes | 46,588 | 52,030 |
+| Routes | 46,588 | 52,035 |
 | Recipes | 1,829 | 1,876 |
 | Direct route identities | 5,167 | 9,136 |
 | Recipe-only identities | 1,296 | 1,308 |
 | Neither recorded | 18,087 | 14,106 |
-| Unknown chance routes | 6,940 | 3,866 |
+| Unknown chance routes | 6,940 | 3,865 |
 | Conditional chance routes | 4,704 | 8,807 |
-| Unknown availability routes | 42,346 | 22,746 |
-| Unknown prerequisite routes | 45,155 | 22,382 |
-| Unrecorded quantity routes | 40,554 | 13,614 |
+| Unknown availability routes | 42,346 | 22,745 |
+| Unknown prerequisite routes | 45,155 | 22,381 |
+| Unrecorded quantity routes | 40,554 | 13,613 |
 
-Qualitative dependency closure finds 594 permanent and 361 conditional paths at baseline, and 1,845 permanent and 490 conditional paths in the candidate. It follows recipe and relic dependencies and excludes unclassified or unavailable routes. It ignores quantities, balances, progression and live windows. These paths do not establish completeness.
+Qualitative dependency closure finds 594 permanent and 361 conditional paths at baseline, and 1,845 permanent and 491 conditional paths in the candidate. It follows recipe and relic dependencies and excludes unclassified or unavailable routes. It ignores quantities, balances, progression and live windows. These paths do not establish completeness.
 
 ## Reconciliation
 
@@ -249,3 +249,8 @@ The candidate has 52,022 item routes, 24,550 identities and 1,876 recipes. The l
 ## Icebind independent rolls
 
 The published A and B headings are separate additional reward and guaranteed Kuva rolls for both chest types. The reconciled routes preserve each Kuva quantity and chance, 200 Vosfor, the exact Archgun Riven identity and the completion grants. First completion remains distinct from repeat completion. Four three-day boosters and the Forma Bundle remain blocked until exact importable identities or bundle contents can be verified. The previous duplicate companion Riven projection has an evidence crosswalk.
+
+
+## Kullervo’s Hold reward distributions
+
+The published source omits difficulty headings. Update 33.5 establishes the Normal and Steel Path quantity ranges, and the official table supplies their 30/40/30 weights. Six routes retain the mode, quantity, access and completion condition.

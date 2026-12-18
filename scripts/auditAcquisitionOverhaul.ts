@@ -1,4 +1,5 @@
 import { currencyRewardBucket, currencyRewardBucketPath } from "../src/domain/items/currencyRewardData";
+import { auditKullervoBane, buildKullervoBaneReviews } from "./lib/kullervoBane";
 import { auditIcebind, buildIcebindReviews } from "./lib/icebindRewards";
 import { auditOrphix, buildOrphixCurrencyRewards, buildOrphixReviews, ORPHIX_VENOM, type OrphixProjection } from "./lib/orphixVenom";
 import { auditGhoulWeaponDrops, buildGhoulWeaponReviews } from "./lib/ghoulWeaponDrops";
@@ -368,6 +369,9 @@ if (candidate) {
         "scripts/data/acquisition-overhaul/profit-taker-phase-3-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(profitTakerLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildProfitTakerPhase3Reviews(routes) }))
         throw new Error("Stale Profit-Taker Phase 3 reviews.");
+    auditKullervoBane(routes, official.rows);
+    const kullervoLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/kullervo-bane-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(kullervoLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildKullervoBaneReviews(routes) })) throw new Error("Stale Kullervo's Bane reviews.");
     const icebindCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/icebind-crosswalk.v1.auto.json.gz")).toString("utf8"));
     if (icebindCrosswalk.schemaVersion !== 1) throw new Error("Invalid Icebind crosswalk version.");
     auditIcebind(routes, official.rows, icebindCrosswalk.removed);
@@ -712,7 +716,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const factionByItem = new Map<string, typeof factionReviews>();
 const factionByRoute = new Map<string, string>();
 for (const review of factionReviews) {

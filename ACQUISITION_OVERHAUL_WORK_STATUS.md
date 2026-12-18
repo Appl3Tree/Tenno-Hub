@@ -4,12 +4,12 @@
 
 The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding validated commit is `30b9f699`.
 
-The candidate contains 24,550 identities, 52,030 routes and 1,876 recipes. There are 10,416 scoped field reviews covering 13,312 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,458 identities are in progress, 19,166 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is `91952b0ce8ed02097f7820ace22768ca011a50b19a244070fc2ca55f4da05779`; the uncompressed audit SHA256 is `51447cbd96a62e78264f20482bcc00c682400806d12db611ef19883c372f0f3c`.
+The candidate contains 24,550 identities, 52,035 routes and 1,876 recipes. There are 10,422 scoped field reviews covering 13,318 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,459 identities are in progress, 19,165 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is `12095219d234d157974f3159f23908cc2ed652ee699486d4e2fb0d6e30104135`; the uncompressed audit SHA256 is `7a82e49fe139931dbb9d8ac0fc82ed7efa0622de5478225906695d9ba217102d`.
 
 | Milestone | State |
 | --- | --- |
 | M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
-| M1 | In progress. The source queue has 908 records, including 641 pending, 237 in progress, 18 blocked and 12 verified. |
+| M1 | In progress. The source queue has 902 records, including 635 pending, 237 in progress, 18 blocked and 12 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
 | M4 | In progress. Shared details, grouped regional methods and the Void Surplus reward table exist. Broader journeys remain open. |
@@ -19,7 +19,9 @@ The candidate contains 24,550 identities, 52,030 routes and 1,876 recipes. There
 
 Inspect git status and read the goal. Continue the pending source queue, then the exact-ID item queue. The Icebind chest and completion rewards are reconciled. The Galleon of Ghouls historical alerts and current Ghoul drops are reconciled. Review remaining conflicting or incomplete source tables against their authoritative context before assigning routes.
 
-The latest batch separates the Icebind chest Kuva and additional reward rolls, records the completion and first-completion grants, and migrates ten prior scoped reviews. Four timed boosters and the Forma Bundle remain blocked pending exact catalog evidence.
+The latest batch separates the Kullervo's Hold Normal and Steel Path reward distributions and records the Kullervo and Orowyrm completion condition.
+
+The preceding batch separates the Icebind chest Kuva and additional reward rolls, records the completion and first-completion grants, and migrates ten prior scoped reviews. Four timed boosters and the Forma Bundle remain blocked pending exact catalog evidence.
 
 The preceding batch reconciles Orphix Venom’s three distinct published distributions, eight Endo outcomes and 28 superseded projections. The original heading omits difficulty labels; two distributions retain that uncertainty. Ended Galleon and Orphix routes are explicitly unavailable. The preceding batch separates Galleon of Ghouls weekly repeat tables and inbox grants, and verifies 14 Ghoul drops with their 5% outer roll and Olympus access. The preceding batch combines six Hallowed Flame Kuva slot pairs and records historical event access for all its item and currency routes. The preceding batch corrects Cannon Battery resource rolls and archives three misattributed projections. The preceding batch removes the misnamed Mutalist Cannon Battery duplicate table and three corresponding item projections, with evidence crosswalks. It also combines repeated Hallowed Flame currency slots within complete rotations. The preceding batch reconciles Phases 1, 2 and 4, including direct radiant rewards and 52 superseded projections. The preceding batch reconciles the Phase 3 first and repeat rewards and the separate Archgun Deployer inbox grant. It removes nine superseded projections with a provenance crosswalk. The preceding batch corrects Void Surplus vendor rewards, the paid Endo payout, and the independent escalating Signa roll. Six Orokin blueprint StoreItems projections were consolidated with an evidence crosswalk. Five timed booster identities remain blocked because the pinned catalog does not identify the 24-hour variants. Their published table facts are visible in the source details. Six individual Syndicate Relic Pack pools remain blocked. Grandmother decoration prices and the disputed Vapor Specter rank remain partially documented.
 

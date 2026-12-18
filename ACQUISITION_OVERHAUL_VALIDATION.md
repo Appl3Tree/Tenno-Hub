@@ -293,3 +293,8 @@ Sixteen focused tests across four files passed. Candidate and both baseline audi
 ## Icebind checkpoint
 
 Ten focused tests across five files passed. Candidate and both baseline audits, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, scoped ESLint, and TypeScript/Vite build passed. Production validation initially exposed the missing compiled source identity, which was corrected by regenerating the source catalog. Repeat generation reproduced compressed SHA256 `91952b0ce8ed02097f7820ace22768ca011a50b19a244070fc2ca55f4da05779`. Full regression, independent review and browser comparisons remain open.
+
+
+## Kullervo’s Hold checkpoint
+
+Four focused tests across two files passed. Candidate and both baseline audits, production build, source and prerequisite checks, farming audits, snapshot and recommendation/production validators, and scoped ESLint passed. Repeat generation reproduced compressed SHA256 `12095219d234d157974f3159f23908cc2ed652ee699486d4e2fb0d6e30104135`. Full regression, independent review and browser comparisons remain open.

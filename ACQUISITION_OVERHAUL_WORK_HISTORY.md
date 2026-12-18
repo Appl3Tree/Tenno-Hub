@@ -258,3 +258,8 @@ The official heading contains five blocks and three distinct distributions. Pres
 ## Icebind chest and completion rewards
 
 The two chest tables contain separate guaranteed Kuva and additional reward rolls. The central chest requires a Crested Key from completion, while optional squad objectives award up to three Frozen Keys. The mission grants a Riven Splicer and the first completion grants the Cryobell Sumdali. The weekly Cryobell limit and the Elite Deep or Temporal Archimedea access requirement are recorded. One duplicate companion Riven projection is crosswalked. Four timed boosters and the Forma Bundle lack a verified exact catalog identity and remain blocked. The ten prior scoped reviews retain their original facts and fingerprints. [Official Update 44.1](https://www.warframe.com/en/patch-notes/pc/44-1-0) and [published drop tables](https://www.warframe.com/droptables).
+
+
+## Kullervo’s Hold distributions
+
+The six published Kullervo’s Bane rows form two independent difficulty distributions. Normal awards 4/5/6 and Steel Path awards 6/7/8 at 30/40/30 percent. The two six-Bane outcomes retain their separate contexts. The current access is through the Anger, Fear and Sorrow Spirals, with both Kullervo and the Orowyrm defeated. The historical special node’s five-Clamp entry fee does not apply to the permanent island. [Official Update 33.5](https://www.warframe.com/en/patch-notes/pc/33-5-0) and [published drop tables](https://www.warframe.com/droptables).
