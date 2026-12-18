@@ -320,3 +320,7 @@ A partial-catalog alias fixture exposed an unconditional Orokin identity require
 ## Reusable blueprint and Nightwave certification
 
 Neural Sensors and Neurodes blueprints each have one documented 100 Platinum Market purchase. The pinned export verifies the exact reusable recipe identities and the Market eligibility. The Nightwave Landing Craft blueprint has one current 35 Cred offering, made permanent by Update 43.5. The three exact-ID reviews and fingerprints passed the candidate audit. The certified acquisition item count is now seven.
+
+## 100x Cipher Blueprint
+
+The official Update 27.2 identifies the Tenno Lab source. The pinned recipe establishes the reusable 100-Cipher output. The new route records the research requirement and leaves the replication price unknown. Its exact-ID review remains in progress.

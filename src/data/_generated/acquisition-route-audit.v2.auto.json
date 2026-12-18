@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13514,
     "unmatchedLabels": -7860,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 16712,
-    "allRouteCount": 17717,
-    "routeRewardCatalogIds": 6555,
+    "rawDropRouteCount": 16713,
+    "allRouteCount": 17718,
+    "routeRewardCatalogIds": 6556,
     "displayableCoverage": null
   },
   "current": {
@@ -418,19 +418,19 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52101,
-    "routeRewardCatalogIds": 9147,
+    "routeCount": 52102,
+    "routeRewardCatalogIds": 9148,
     "routeRewardCatalogIdsOutsideDisplayable": 6038,
     "displayableCatalogItems": 5996,
-    "catalogItemsWithRoutes": 3109,
-    "catalogItemsWithoutRoutes": 2887,
+    "catalogItemsWithRoutes": 3110,
+    "catalogItemsWithoutRoutes": 2886,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 27,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 2880
+      "unclassifiedGap": 2879
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -460,8 +460,8 @@
       },
       "blueprint": {
         "total": 565,
-        "withRoutes": 287,
-        "withoutRoutes": 278
+        "withRoutes": 288,
+        "withoutRoutes": 277
       },
       "component": {
         "total": 1376,
@@ -730,8 +730,8 @@
       },
       "Recipes": {
         "total": 213,
-        "withRoutes": 40,
-        "withoutRoutes": 173
+        "withRoutes": 41,
+        "withoutRoutes": 172
       },
       "resource": {
         "total": 323,
@@ -817,7 +817,7 @@
     "bySourceKind": {
       "alert": 2,
       "circuit": 60,
-      "clan": 198,
+      "clan": 199,
       "crafting": 5010,
       "enemy": 8753,
       "event": 170,
@@ -832,23 +832,23 @@
     },
     "byChanceKnowledge": {
       "conditional": 8810,
-      "known": 39433,
+      "known": 39434,
       "unknown": 3858
     },
     "byCostKnowledge": {
       "known": 7572,
       "none": 39878,
       "partially-known": 44,
-      "unknown": 4607
+      "unknown": 4608
     },
     "byPrerequisiteKnowledge": {
       "known": 5990,
       "none": 21,
-      "partially-known": 23757,
+      "partially-known": 23758,
       "unknown": 22333
     },
     "byAvailability": {
-      "available": 29307,
+      "available": 29308,
       "retired": 30,
       "temporarily-unavailable": 67,
       "unknown": 22697

@@ -116,6 +116,12 @@ export function rebuildFullCatalogFromRecords(input: Record<string, unknown>): F
         recordsById[key as CatalogId] = record;
     }
 
+    // The exported 100x Cipher recipe has a distinct blueprint identity.
+    const cipherBatchId = "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint" as CatalogId;
+    const cipherBatch = recordsById[cipherBatchId];
+    if (cipherBatch && !cipherBatch.displayAliasOf)
+        recordsById[cipherBatchId] = { ...cipherBatch, displayName: "100x Cipher Blueprint", isDisplayable: true };
+
     const tauBase = recordsById[TAU_SPECIMEN_BASE_ID as CatalogId];
     const tauSpecimen = recordsById[TAU_COLEOPTERA_ID as CatalogId];
     if (tauBase) {

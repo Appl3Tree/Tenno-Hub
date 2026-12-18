@@ -1,3 +1,4 @@
+import { buildCipherResearchRoute, CIPHER_BATCH_ID } from "./lib/cipherResearch";
 import { auditConflictingTables, buildConflictingTableReviews } from "./lib/conflictingPublishedTables";
 import { auditCorpusRamsled, buildCorpusRamsledReviews, type RamsledProjection } from "./lib/corpusRamsledResources";
 import { validateTauSpecimenSource, auditTauSpecimen, buildTauSpecimenReviews } from "./lib/tauSpecimenIdentity";
@@ -262,6 +263,13 @@ if (candidate) {
                 && target.chance.kind === "known" && Math.abs(target.chance.value - r.chance / 100) <= 1e-6))
             throw new Error("Stale Lith G12 crosswalk: " + e.originalId);
     }
+    const cipherResearch = buildCipherResearchRoute(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), FULL_CATALOG.recordsById);
+    const actualCipherResearch = routes.filter(r => r.rewardItemId === cipherResearch.rewardItemId);
+    const cipherFacts = (route: typeof cipherResearch) => ({ ...route, id: undefined,
+        evidence: [...route.evidence].sort((a, b) => a.dataset.localeCompare(b.dataset)) });
+    if (actualCipherResearch.length !== 1 || !actualCipherResearch[0]
+        || researchFingerprint(cipherFacts(actualCipherResearch[0])) !== researchFingerprint(cipherFacts(cipherResearch)))
+        throw new Error("Invalid 100x Cipher blueprint research route.");
     auditRegionalBossResourceRoutes(routes, official.rows, FULL_CATALOG.recordsById);
     auditRegionalEnemyResourceRoutes(routes, official.rows, FULL_CATALOG.recordsById, SOURCE_INDEX_BASE, official.sha256);
     auditResearchDante(routes, official.rows, official.sha256);
@@ -640,6 +648,11 @@ if (candidate) {
 
 const auditCatalog = candidate ? FULL_CATALOG : applyGeneratedItemOverrides(FULL_CATALOG_BASE,
     JSON.parse((await snapshot("src/data/_generated/farming-item-overrides.v1.auto.json")).toString("utf8")));
+// Historical snapshots retain their original catalog labels.
+if (!candidate && auditCatalog.recordsById[CIPHER_BATCH_ID]) {
+    const record = auditCatalog.recordsById[CIPHER_BATCH_ID]!;
+    auditCatalog.recordsById[CIPHER_BATCH_ID] = { ...record, displayName: "Cipher Blueprint" };
+}
 const catalog = auditCatalog.recordsById;
 type Entry = { id: string; name: string | null; categories: string[]; inCatalog: boolean; roles: Set<string>; routes: string[]; recipes: string[]; dependents: Set<string> };
 const entries = new Map<string, Entry>();

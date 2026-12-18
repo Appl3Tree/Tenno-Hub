@@ -51,6 +51,7 @@ import { reconcileFormaActivities } from "../lib/reconcileFormaActivities";
 import { normalizeFormaContainerRows, reconcileFormaContainers } from "../lib/reconcileFormaContainers";
 import { reconcileOperationalSupply } from "../lib/reconcileOperationalSupply";
 import { reconcileFormaMarket } from "../lib/reconcileFormaMarket";
+import { buildCipherResearchRoute } from "../lib/cipherResearch";
 import { buildNitainHistoricalSources } from "../lib/nitainHistoricalSources";
 import { reconcileNitainMissionSources } from "../lib/reconcileNitainMissionSources";
 import { reconcileFixedOrokinCellSources } from "../lib/reconcileFixedOrokinCellSources";
@@ -534,6 +535,7 @@ async function main(): Promise<void> {
         ...uniqueMaintainerRoutes,
         ...uniqueCuratedVendorRoutes,
         buildNitainCredOffering(effectiveCatalog.recordsById),
+        buildCipherResearchRoute(await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")), effectiveCatalog.recordsById),
         ...uniqueMarketBlueprintRoutes,
         ...buildCuratedGrendelRoutes(effectiveCatalog.recordsById),
         ...miningRoutes,

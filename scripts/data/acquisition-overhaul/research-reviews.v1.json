@@ -87091,6 +87091,37 @@
       "nextAction": "Verify mission-specific enemy access and review remaining acquisition methods for the item.",
       "reviewedAt": "2026-12-17",
       "fingerprint": "15570de8dd55af459c135485ba6eb03100204b6a2043ea1fc7ccde3de066fa08"
+    },
+    {
+      "key": "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint|data:clan/tenno-lab",
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint",
+      "sourceId": "data:clan/tenno-lab",
+      "scope": "route",
+      "status": "in progress",
+      "reviewedAt": "2026-12-17",
+      "fingerprint": "77614cca18f23374318de9c6215491b93edaf7a243ce992b7d199cec19d443f9",
+      "disposition": "Tenno Lab research source documented",
+      "fields": {
+        "identity": "100x Cipher Blueprint",
+        "quantity": "1 reusable blueprint per replication",
+        "chance": "guaranteed after research",
+        "costs": "Replication price unverified",
+        "prerequisites": "Clan Dojo and completed Tenno Lab research",
+        "availability": "current clan research"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/27-2-0",
+          "scope": "100x Cipher Blueprint added to the Clan Dojo Tenno Lab",
+          "version": "Update 27.2"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact 100-Cipher output and reusable recipe",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "nextAction": "Verify the exact replication cost and remaining clan access requirements."
     }
   ]
 }

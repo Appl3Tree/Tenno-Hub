@@ -308,3 +308,7 @@ The compressed route snapshot SHA256 is 8a432be8d144a73077ec806af6fc0e335dcce34d
 ## Blueprint certification update
 
 Three additional items have complete current-source certificates. Seven acquisition items are certified, 919 non-item entities have verified dispositions, 4,490 items are in progress, 19,136 are pending and 3 remain blocked. The route snapshot and source census are unchanged.
+
+## Cipher research update
+
+The new Tenno Lab route raises the candidate to 52,102 routes and 10,572 scoped reviews covering 13,452 routes. Seven acquisition items are certified, 4,491 are in progress, 19,135 are pending and 3 are blocked. The source queue remains at 852. The compressed SHA256 is d9895b2a05055b4f5de5956918177e09403a3db232e79cfa8582b74b2a447c3e and the uncompressed SHA256 is 6c9f0b33f514272919b4f823eebc26ac72aec9a94f304ec8bc17cac512e7e3cd.

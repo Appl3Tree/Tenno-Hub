@@ -357,3 +357,7 @@ The in-app production preview showed distinct 24-hour Void Surplus and 72-hour I
 ## Blueprint certification checkpoint
 
 The candidate audit passed after adding the two reusable resource blueprint certificates and the Nightwave Landing Craft blueprint certificate. Each certificate checks the full recorded route set and its fingerprint. No production route data changed.
+
+## Cipher research checkpoint
+
+The candidate audit, two focused tests, TypeScript and scoped lint passed. The catalog file retains 42 pre-existing no-explicit-any lint errors; its scoped check disables that existing rule. An initial audit treated the new recipe evidence as Market evidence. The source label was separated and the semantic route audit now passes. The exact replication cost remains unverified.
