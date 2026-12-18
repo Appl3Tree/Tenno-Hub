@@ -21080,8 +21080,8 @@
       "disposition": "Documented source fields reviewed",
       "fields": {
         "quantity": "[[null,null],[null,null]]",
-        "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range.\"},{\"kind\":\"unknown\",\"reason\":\"Wiki sample of 100 Titan runs observed 52% and 654–1173 units. Exact rate and bounds are unpublished.\"}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicUcResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]},{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
+        "chance": "The cited sources do not publish the Salvage-specific Distilling selection probability or yield bounds. | The Wiki reports 52 successes in 100 Titan deployments and observed yields of 654–1173. Exact probability and guaranteed yield bounds are unpublished.",
+        "prerequisites": "junction_ceres_jupiter, items:/Lotus/Types/Ship/BasicUcResourceDrone | junction_ceres_jupiter, items:/Lotus/Types/Ship/BasicResourceDrone",
         "costs": "[{\"disposition\":\"none\",\"costs\":[]},{\"disposition\":\"none\",\"costs\":[]}]",
         "availability": "Requires unlocked planet nodes and a built extractor"
       },
@@ -21095,11 +21095,16 @@
           "url": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
           "scope": "Unlocked planet nodes, built reusable extractor and deployment time",
           "version": "Official support page observed 2026-12-16"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Extractor?oldid=2834359",
+          "scope": "Salvage extraction regions, deployment and observed Titan sample",
+          "version": "Wiki revision 2834359"
         }
       ],
       "nextAction": "Determine exact yield bounds and selection rates if published. Track all-node unlock and extractor ownership before recommending.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "2771469ada288507282e3f32335b741a28652be44f531b834376d8ec4756092d"
+      "fingerprint": "d9ef70f0c76eda16147494f0aa42fd25115cd7f04e6b38c0ea12be90fbdb07aa"
     },
     {
       "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:extractor/kuva-fortress",
@@ -21110,8 +21115,8 @@
       "disposition": "Documented source fields reviewed",
       "fields": {
         "quantity": "[[null,null],[null,null]]",
-        "chance": "[{\"kind\":\"unknown\",\"reason\":\"Wiki sample of 100 Titan runs observed 60% and 602–1187 units. Exact rate and bounds are unpublished.\"},{\"kind\":\"unknown\",\"reason\":\"The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range.\"}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicResourceDrone\"},{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]},{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicUcResourceDrone\"},{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]}]",
+        "chance": "The Wiki reports 60 successes in 100 Titan deployments and observed yields of 602–1187. Exact probability and guaranteed yield bounds are unpublished. | The cited sources do not publish the Salvage-specific Distilling selection probability or yield bounds.",
+        "prerequisites": "quest_the_war_within, items:/Lotus/Types/Ship/BasicResourceDrone | quest_the_war_within, items:/Lotus/Types/Ship/BasicUcResourceDrone",
         "costs": "[{\"disposition\":\"none\",\"costs\":[]},{\"disposition\":\"none\",\"costs\":[]}]",
         "availability": "Requires unlocked planet nodes and a built extractor"
       },
@@ -21125,11 +21130,16 @@
           "url": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
           "scope": "Unlocked planet nodes, built reusable extractor and deployment time",
           "version": "Official support page observed 2026-12-16"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Extractor?oldid=2834359",
+          "scope": "Salvage extraction regions, deployment and observed Titan sample",
+          "version": "Wiki revision 2834359"
         }
       ],
       "nextAction": "Determine exact yield bounds and selection rates if published. Track all-node unlock and extractor ownership before recommending.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "d913e330f9dac635f59cfa696b469aba37587c395a0f39846e7e51a13cf40491"
+      "fingerprint": "f024dca6b25c8ec23def8138497042d0b42bbe91f53ad1865f316a87eab1c95d"
     },
     {
       "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:extractor/mars",
@@ -21140,8 +21150,8 @@
       "disposition": "Documented source fields reviewed",
       "fields": {
         "quantity": "[[null,null],[null,null]]",
-        "chance": "[{\"kind\":\"unknown\",\"reason\":\"Wiki sample of 100 Titan runs observed 67% and 616–1197 units. Exact rate and bounds are unpublished.\"},{\"kind\":\"unknown\",\"reason\":\"The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range.\"}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]},{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicUcResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+        "chance": "The Wiki reports 67 successes in 100 Titan deployments and observed yields of 616–1197. Exact probability and guaranteed yield bounds are unpublished. | The cited sources do not publish the Salvage-specific Distilling selection probability or yield bounds.",
+        "prerequisites": "junction_earth_mars, items:/Lotus/Types/Ship/BasicResourceDrone | junction_earth_mars, items:/Lotus/Types/Ship/BasicUcResourceDrone",
         "costs": "[{\"disposition\":\"none\",\"costs\":[]},{\"disposition\":\"none\",\"costs\":[]}]",
         "availability": "Requires unlocked planet nodes and a built extractor"
       },
@@ -21155,11 +21165,16 @@
           "url": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
           "scope": "Unlocked planet nodes, built reusable extractor and deployment time",
           "version": "Official support page observed 2026-12-16"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Extractor?oldid=2834359",
+          "scope": "Salvage extraction regions, deployment and observed Titan sample",
+          "version": "Wiki revision 2834359"
         }
       ],
       "nextAction": "Determine exact yield bounds and selection rates if published. Track all-node unlock and extractor ownership before recommending.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b9d50478d1be47ef3aeecf9027d0a7c4b903254b6a514490edb7d5531e0d5db3"
+      "fingerprint": "54681c8b431d35bf3a160337f34f38e55a5f76f70eae16c70c91102bd88c1b6a"
     },
     {
       "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:extractor/sedna",
@@ -21170,8 +21185,8 @@
       "disposition": "Documented source fields reviewed",
       "fields": {
         "quantity": "[[null,null],[null,null]]",
-        "chance": "[{\"kind\":\"unknown\",\"reason\":\"Wiki sample of 100 Titan runs observed 34% and 614–1196 units. Exact rate and bounds are unpublished.\"},{\"kind\":\"unknown\",\"reason\":\"The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range.\"}]",
-        "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]},{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicUcResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
+        "chance": "The Wiki reports 34 successes in 100 Titan deployments and observed yields of 614–1196. Exact probability and guaranteed yield bounds are unpublished. | The cited sources do not publish the Salvage-specific Distilling selection probability or yield bounds.",
+        "prerequisites": "junction_sedna_eris, items:/Lotus/Types/Ship/BasicResourceDrone | junction_sedna_eris, items:/Lotus/Types/Ship/BasicUcResourceDrone",
         "costs": "[{\"disposition\":\"none\",\"costs\":[]},{\"disposition\":\"none\",\"costs\":[]}]",
         "availability": "Requires unlocked planet nodes and a built extractor"
       },
@@ -21185,11 +21200,16 @@
           "url": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
           "scope": "Unlocked planet nodes, built reusable extractor and deployment time",
           "version": "Official support page observed 2026-12-16"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Extractor?oldid=2834359",
+          "scope": "Salvage extraction regions, deployment and observed Titan sample",
+          "version": "Wiki revision 2834359"
         }
       ],
       "nextAction": "Determine exact yield bounds and selection rates if published. Track all-node unlock and extractor ownership before recommending.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "bc609b4ccc5dc0396924b4fee9feb6ebaf0835f6f57efd3f56709a3f33c03542"
+      "fingerprint": "ea753eeae4971b1133affd1904f2ce39c1afb43a89a098d0235893aefdcc54d6"
     },
     {
       "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:junction/phobos/refine-relic",

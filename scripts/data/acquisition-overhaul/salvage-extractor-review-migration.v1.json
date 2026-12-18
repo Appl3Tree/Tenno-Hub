@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "f71d848f",
+  "migrations": [
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:extractor/mars",
+      "previousReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:extractor/mars",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "sourceId": "data:extractor/mars",
+        "scope": "extractor-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "quantity": "[[null,null],[null,null]]",
+          "chance": "[{\"kind\":\"unknown\",\"reason\":\"Wiki sample of 100 Titan runs observed 67% and 616–1197 units. Exact rate and bounds are unpublished.\"},{\"kind\":\"unknown\",\"reason\":\"The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range.\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]},{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicUcResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_earth_mars\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]},{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Requires unlocked planet nodes and a built extractor"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Extractor",
+            "scope": "Titan sample and resource pool, including deployment exceptions",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+            "scope": "Unlocked planet nodes, built reusable extractor and deployment time",
+            "version": "Official support page observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Determine exact yield bounds and selection rates if published. Track all-node unlock and extractor ownership before recommending.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "b9d50478d1be47ef3aeecf9027d0a7c4b903254b6a514490edb7d5531e0d5db3"
+      },
+      "previousRoutes": [
+        {
+          "id": "route:04d86b389315ffbd7c7827da",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "rewardAlias": {
+            "value": "Salvage",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Extractor",
+            "rationale": "The Extractor page lists Salvage as a possible resource on this region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:extractor/mars",
+          "sourceKind": "other",
+          "context": {
+            "stageLabel": "Unlock the region’s mission nodes, build an extractor and deploy it",
+            "locationLabel": "Mars",
+            "variant": "Titan Extractor",
+            "availabilityWindow": "4-hour deployment"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Wiki sample of 100 Titan runs observed 67% and 616–1197 units. Exact rate and bounds are unpublished."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "items:/Lotus/Types/Ship/BasicResourceDrone"
+            },
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Warframe Support: Extractors",
+              "field": "Deployment requires unlocked planet nodes and a built extractor",
+              "sourceUrl": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:81e7bcbd0f2bda6f276977fd",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "rewardAlias": {
+            "value": "Salvage",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Extractor",
+            "rationale": "The Extractor page lists Salvage as a possible resource on this region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:extractor/mars",
+          "sourceKind": "other",
+          "context": {
+            "stageLabel": "Unlock the region’s mission nodes, build an extractor and deploy it",
+            "locationLabel": "Mars",
+            "variant": "Distilling Extractor",
+            "availabilityWindow": "8-hour deployment"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "items:/Lotus/Types/Ship/BasicUcResourceDrone"
+            },
+            {
+              "kind": "node",
+              "id": "junction_earth_mars"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Warframe Support: Extractors",
+              "field": "Deployment requires unlocked planet nodes and a built extractor",
+              "sourceUrl": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "54681c8b431d35bf3a160337f34f38e55a5f76f70eae16c70c91102bd88c1b6a",
+      "reason": "Pin extractor deployment evidence and mark the exact selection rate and yield bounds unpublished."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:extractor/jupiter",
+      "previousReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:extractor/jupiter",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "sourceId": "data:extractor/jupiter",
+        "scope": "extractor-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "quantity": "[[null,null],[null,null]]",
+          "chance": "[{\"kind\":\"unknown\",\"reason\":\"The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range.\"},{\"kind\":\"unknown\",\"reason\":\"Wiki sample of 100 Titan runs observed 52% and 654–1173 units. Exact rate and bounds are unpublished.\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicUcResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]},{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_ceres_jupiter\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]},{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Requires unlocked planet nodes and a built extractor"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Extractor",
+            "scope": "Titan sample and resource pool, including deployment exceptions",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+            "scope": "Unlocked planet nodes, built reusable extractor and deployment time",
+            "version": "Official support page observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Determine exact yield bounds and selection rates if published. Track all-node unlock and extractor ownership before recommending.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "2771469ada288507282e3f32335b741a28652be44f531b834376d8ec4756092d"
+      },
+      "previousRoutes": [
+        {
+          "id": "route:5f12d523d45b715ef30bf17f",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "rewardAlias": {
+            "value": "Salvage",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Extractor",
+            "rationale": "The Extractor page lists Salvage as a possible resource on this region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:extractor/jupiter",
+          "sourceKind": "other",
+          "context": {
+            "stageLabel": "Unlock the region’s mission nodes, build an extractor and deploy it",
+            "locationLabel": "Jupiter",
+            "variant": "Distilling Extractor",
+            "availabilityWindow": "8-hour deployment"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "items:/Lotus/Types/Ship/BasicUcResourceDrone"
+            },
+            {
+              "kind": "node",
+              "id": "junction_ceres_jupiter"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Warframe Support: Extractors",
+              "field": "Deployment requires unlocked planet nodes and a built extractor",
+              "sourceUrl": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:ece64770a5972b791456aa5d",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "rewardAlias": {
+            "value": "Salvage",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Extractor",
+            "rationale": "The Extractor page lists Salvage as a possible resource on this region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:extractor/jupiter",
+          "sourceKind": "other",
+          "context": {
+            "stageLabel": "Unlock the region’s mission nodes, build an extractor and deploy it",
+            "locationLabel": "Jupiter",
+            "variant": "Titan Extractor",
+            "availabilityWindow": "4-hour deployment"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Wiki sample of 100 Titan runs observed 52% and 654–1173 units. Exact rate and bounds are unpublished."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "items:/Lotus/Types/Ship/BasicResourceDrone"
+            },
+            {
+              "kind": "node",
+              "id": "junction_ceres_jupiter"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Warframe Support: Extractors",
+              "field": "Deployment requires unlocked planet nodes and a built extractor",
+              "sourceUrl": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "d9ef70f0c76eda16147494f0aa42fd25115cd7f04e6b38c0ea12be90fbdb07aa",
+      "reason": "Pin extractor deployment evidence and mark the exact selection rate and yield bounds unpublished."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:extractor/sedna",
+      "previousReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:extractor/sedna",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "sourceId": "data:extractor/sedna",
+        "scope": "extractor-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "quantity": "[[null,null],[null,null]]",
+          "chance": "[{\"kind\":\"unknown\",\"reason\":\"Wiki sample of 100 Titan runs observed 34% and 614–1196 units. Exact rate and bounds are unpublished.\"},{\"kind\":\"unknown\",\"reason\":\"The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range.\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]},{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicUcResourceDrone\"},{\"kind\":\"node\",\"id\":\"junction_sedna_eris\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]},{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Requires unlocked planet nodes and a built extractor"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Extractor",
+            "scope": "Titan sample and resource pool, including deployment exceptions",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+            "scope": "Unlocked planet nodes, built reusable extractor and deployment time",
+            "version": "Official support page observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Determine exact yield bounds and selection rates if published. Track all-node unlock and extractor ownership before recommending.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "bc609b4ccc5dc0396924b4fee9feb6ebaf0835f6f57efd3f56709a3f33c03542"
+      },
+      "previousRoutes": [
+        {
+          "id": "route:c48a875b15451432235f03e1",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "rewardAlias": {
+            "value": "Salvage",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Extractor",
+            "rationale": "The Extractor page lists Salvage as a possible resource on this region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:extractor/sedna",
+          "sourceKind": "other",
+          "context": {
+            "stageLabel": "Unlock the region’s mission nodes, build an extractor and deploy it",
+            "locationLabel": "Sedna",
+            "variant": "Titan Extractor",
+            "availabilityWindow": "4-hour deployment"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Wiki sample of 100 Titan runs observed 34% and 614–1196 units. Exact rate and bounds are unpublished."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "items:/Lotus/Types/Ship/BasicResourceDrone"
+            },
+            {
+              "kind": "node",
+              "id": "junction_sedna_eris"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Warframe Support: Extractors",
+              "field": "Deployment requires unlocked planet nodes and a built extractor",
+              "sourceUrl": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:df329529f7497aa58a234903",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "rewardAlias": {
+            "value": "Salvage",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Extractor",
+            "rationale": "The Extractor page lists Salvage as a possible resource on this region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:extractor/sedna",
+          "sourceKind": "other",
+          "context": {
+            "stageLabel": "Unlock the region’s mission nodes, build an extractor and deploy it",
+            "locationLabel": "Sedna",
+            "variant": "Distilling Extractor",
+            "availabilityWindow": "8-hour deployment"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "items:/Lotus/Types/Ship/BasicUcResourceDrone"
+            },
+            {
+              "kind": "node",
+              "id": "junction_sedna_eris"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Warframe Support: Extractors",
+              "field": "Deployment requires unlocked planet nodes and a built extractor",
+              "sourceUrl": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "ea753eeae4971b1133affd1904f2ce39c1afb43a89a098d0235893aefdcc54d6",
+      "reason": "Pin extractor deployment evidence and mark the exact selection rate and yield bounds unpublished."
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:extractor/kuva-fortress",
+      "previousReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Salvage|data:extractor/kuva-fortress",
+        "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "sourceId": "data:extractor/kuva-fortress",
+        "scope": "extractor-resource",
+        "status": "in progress",
+        "disposition": "Documented source fields reviewed",
+        "fields": {
+          "quantity": "[[null,null],[null,null]]",
+          "chance": "[{\"kind\":\"unknown\",\"reason\":\"Wiki sample of 100 Titan runs observed 60% and 602–1187 units. Exact rate and bounds are unpublished.\"},{\"kind\":\"unknown\",\"reason\":\"The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range.\"}]",
+          "prerequisites": "[{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicResourceDrone\"},{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]},{\"disposition\":\"partially-known\",\"gates\":[{\"kind\":\"other\",\"id\":\"items:/Lotus/Types/Ship/BasicUcResourceDrone\"},{\"kind\":\"quest\",\"id\":\"quest_the_war_within\"}]}]",
+          "costs": "[{\"disposition\":\"none\",\"costs\":[]},{\"disposition\":\"none\",\"costs\":[]}]",
+          "availability": "Requires unlocked planet nodes and a built extractor"
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/Extractor",
+            "scope": "Titan sample and resource pool, including deployment exceptions",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+            "scope": "Unlocked planet nodes, built reusable extractor and deployment time",
+            "version": "Official support page observed 2026-12-16"
+          }
+        ],
+        "nextAction": "Determine exact yield bounds and selection rates if published. Track all-node unlock and extractor ownership before recommending.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "d913e330f9dac635f59cfa696b469aba37587c395a0f39846e7e51a13cf40491"
+      },
+      "previousRoutes": [
+        {
+          "id": "route:15ac0744f0ead108d8660ff6",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "rewardAlias": {
+            "value": "Salvage",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Extractor",
+            "rationale": "The Extractor page lists Salvage as a possible resource on this region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:extractor/kuva-fortress",
+          "sourceKind": "other",
+          "context": {
+            "stageLabel": "Unlock the region’s mission nodes, build an extractor and deploy it",
+            "locationLabel": "Kuva Fortress",
+            "variant": "Titan Extractor",
+            "availabilityWindow": "4-hour deployment"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Wiki sample of 100 Titan runs observed 60% and 602–1187 units. Exact rate and bounds are unpublished."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "items:/Lotus/Types/Ship/BasicResourceDrone"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Warframe Support: Extractors",
+              "field": "Deployment requires unlocked planet nodes and a built extractor",
+              "sourceUrl": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:d0d6259dc0d7252511689cc7",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "rewardAlias": {
+            "value": "Salvage",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Extractor",
+            "rationale": "The Extractor page lists Salvage as a possible resource on this region.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:extractor/kuva-fortress",
+          "sourceKind": "other",
+          "context": {
+            "stageLabel": "Unlock the region’s mission nodes, build an extractor and deploy it",
+            "locationLabel": "Kuva Fortress",
+            "variant": "Distilling Extractor",
+            "availabilityWindow": "8-hour deployment"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The Wiki does not publish a Salvage-specific Distilling Extractor rate or yield range."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "items:/Lotus/Types/Ship/BasicUcResourceDrone"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Warframe Support: Extractors",
+              "field": "Deployment requires unlocked planet nodes and a built extractor",
+              "sourceUrl": "https://support.warframe.com/hc/en-us/articles/200492204-Extractors",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Extractor",
+              "field": "Titan Extractor sample and deployment requirements",
+              "sourceUrl": "https://wiki.warframe.com/w/Extractor",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "f024dca6b25c8ec23def8138497042d0b42bbe91f53ad1865f316a87eab1c95d",
+      "reason": "Pin extractor deployment evidence and mark the exact selection rate and yield bounds unpublished."
+    }
+  ]
+}

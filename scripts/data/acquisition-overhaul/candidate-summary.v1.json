@@ -26,7 +26,7 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "307397f6fe4383370dbe279172e631317ed5a0fc7340a7cb17828615d1a21f67",
+  "routeSnapshotSha256": "644c44bbb814e4efebb4a4fc36e11743bf7e6b6885b305b38550eccf3976766e",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
@@ -1037,7 +1037,7 @@
     },
     "verifiedNonItemEntities": 919,
     "verifiedAcquisitionItems": 69,
-    "fieldReviews": 11818,
+    "fieldReviews": 11826,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,

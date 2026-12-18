@@ -4,6 +4,12 @@
 
 Acceptance remains open. The full catalog and source research, independent review, browser performance comparison and review-ready PR remain outstanding. No merge or deployment has been performed.
 
+## Salvage and Deimos Juggernaut batch
+
+The Salvage extractor crosswalk pins Wiki evidence and records eight regional equipment routes. The observed Titan samples are not treated as exact probabilities or quantities. The Deimos Juggernaut probability remains unresolved because the official table and patch notes disagree with a reported live behavior. The pinned evidence and conflict are retained. Four legacy extractor field reviews and the original coverage snapshot are preserved by audited migrations.
+
+Focused extractor tests, candidate and search audits, availability and obtainability audits, production build, scoped lint and progress checks passed. The optimizer queue was preserved without new runs. Full acceptance remains open.
+
 ## Normal Circuit and Conclave batch
 
 Wiki revisions are pinned in the structured Normal Circuit and Conclave snapshots. The batch certifies 32 augment identities, adds 33 weekly choices and two Enduring Bastille purchases, and reconciles 29 Conclave projections with 26 separate one-time promotion choices. Promotion claim state remains unknown and is excluded from recommendations.

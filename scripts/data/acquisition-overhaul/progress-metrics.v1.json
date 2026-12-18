@@ -25,7 +25,7 @@
     "routes": 52315,
     "recipes": 1890,
     "unknownChanceRoutes": 3400,
-    "explicitlyUnpublishedChanceRoutes": 15,
+    "explicitlyUnpublishedChanceRoutes": 23,
     "missingDocumentedProbabilityLeads": 1,
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
@@ -40,6 +40,10 @@
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
     "distinctEnemyModSlots": 117,
+    "salvageRegionalPickupProjections": 47,
+    "salvageRegionalEnemyRoutes": 66,
+    "salvageExtractorRoutes": 8,
+    "deimosJuggernautConflictEvidence": 1,
     "conclaveSupersededProjections": 29,
     "conclavePromotionChoices": 26,
     "normalCircuitAugmentRewards": 33,
@@ -64,7 +68,7 @@
       "pending": 18987
     },
     "itemCompletionPercent": 4.024,
-    "scopedFieldReviews": 11818,
+    "scopedFieldReviews": 11826,
     "reviewedRoutes": 14503,
     "sourceQueue": 840,
     "sourceStatuses": {
@@ -93,7 +97,7 @@
     },
     "fields": {
       "unknownChanceRoutes": 3400,
-      "unpublishedChanceRoutes": 15,
+      "unpublishedChanceRoutes": 23,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
       "unrecordedQuantityRoutes": 12964
@@ -103,7 +107,7 @@
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 11818,
+      "scopedFieldReviews": 11826,
       "reviewedRoutes": 14503,
       "deterministicCheck": "required"
     },

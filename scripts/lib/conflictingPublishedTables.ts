@@ -18,12 +18,21 @@ const specs: Spec[] = [
     { source: "data:enemydrop/deimos-juggernaut", label: "Pherliac Pods Blueprint", section: "Blueprint/Item Drops by Source",
         values: [[1, .9], [1, .05]],
         reason: "The published tables list 90% and 5%. Hotfix 29.0.7 specifies 5% as the intended chance; the live chance is unverified.",
-        next: "Verify the live Deimos Juggernaut blueprint chance against the intended 5% after Hotfix 29.0.7." },
+        next: "Obtain controlled live Deimos Juggernaut drop evidence. The official 5% intent conflicts with the 90% table and Wiki bug report; keep the route unverified until resolved." },
 ];
 const official: SourceEvidence = { source: "official", dataset: "Digital Extremes published drop tables",
     sourceUrl: "https://www.warframe.com/droptables", field: "Conflicting published source tables", confidence: "verified" };
 const patch: SourceEvidence = { source: "official", dataset: "Warframe Hotfix 29.0.7",
     sourceUrl: "https://www.warframe.com/en/patch-notes/pc/29-0-7", field: "Intended Deimos Juggernaut blueprint chance of 5%", confidence: "verified" };
+
+const juggernautWiki: SourceEvidence[] = [
+    { source: "warframe-wiki", dataset: "Warframe Wiki: Juggernaut",
+        sourceUrl: "https://wiki.warframe.com/w/Juggernaut?oldid=2825458",
+        field: "Reports a possible live 90% Deimos Juggernaut blueprint chance", confidence: "verified" },
+    { source: "warframe-wiki", dataset: "Warframe Wiki: Pherliac Pod",
+        sourceUrl: "https://wiki.warframe.com/w/Pherliac_Pod?oldid=2821190",
+        field: "Reports the intended 5% and possible unresolved 90% bug", confidence: "verified" },
+];
 
 function validateRows(rows: readonly OfficialRow[]) {
     for (const spec of specs) {
@@ -91,7 +100,7 @@ export function annotateConflictingTables(routes: readonly AcquisitionRoute[], r
         replacements.set(route.id, resourceSources.has(spec.source) ? splitResourceRoute(route, spec) : [{ ...route,
             chance: { kind: "unknown", reasonCode: "unresolved", reason: spec.reason },
             evidence: [...route.evidence.filter(e => e.field !== "drop chance conflict"), official,
-                ...(spec.source === "data:enemydrop/deimos-juggernaut" ? [patch] : [])] }]);
+                ...(spec.source === "data:enemydrop/deimos-juggernaut" ? [patch, ...juggernautWiki] : [])] }]);
     }
     return routes.flatMap(r => replacements.get(r.id) ?? [r]);
 }
@@ -120,6 +129,7 @@ export function auditConflictingTables(routes: readonly AcquisitionRoute[], rows
     validateResourceRollTables(rawResources);
     if (buildConflictingTableReviews(routes).length !== 23) throw new Error("Conflicting table review count changed.");
     const juggernaut = routes.find(r => r.sourceId === "data:enemydrop/deimos-juggernaut" && r.rewardAlias.value === "Pherliac Pods Blueprint");
-    if (!juggernaut?.evidence.some(e => e.dataset === patch.dataset && e.sourceUrl === patch.sourceUrl))
+    if (!juggernaut?.evidence.some(e => e.dataset === patch.dataset && e.sourceUrl === patch.sourceUrl)
+        || juggernautWiki.some(expected => !juggernaut.evidence.some(e => e.sourceUrl === expected.sourceUrl)))
         throw new Error("Missing Deimos Juggernaut patch evidence.");
 }

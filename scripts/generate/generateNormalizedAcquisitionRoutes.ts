@@ -1,3 +1,4 @@
+import { reconcileSalvageExtractors } from "../lib/salvageExtractors";
 import { reconcileConclaveTempest } from "../lib/conclaveTempest";
 import { buildNormalCircuitAugments, normalCircuitAugmentIdentities } from "../lib/normalCircuitAugments";
 import { reconcileDistinctEnemyModTables } from "../lib/distinctEnemyModTables";
@@ -1054,6 +1055,7 @@ async function main(): Promise<void> {
     publishableRoutes.push(...buildNormalCircuitAugments(publishableRoutes, effectiveCatalog.recordsById));
     const conclave = reconcileConclaveTempest(publishableRoutes);
     publishableRoutes.splice(0, publishableRoutes.length, ...conclave.routes);
+    publishableRoutes.splice(0, publishableRoutes.length, ...reconcileSalvageExtractors(publishableRoutes));
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-tempest-crosswalk.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, entries: conclave.removed }), 9);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json"),

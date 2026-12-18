@@ -1,3 +1,4 @@
+import { auditSalvageExtractors, buildSalvageExtractorReviews } from "./lib/salvageExtractors";
 import { auditConclaveTempest, buildConclaveTempestReviews } from "./lib/conclaveTempest";
 import { auditNormalCircuitAugments, buildNormalCircuitAugmentReviews } from "./lib/normalCircuitAugments";
 import { auditDistinctEnemyModTables, buildDistinctEnemyModReviews } from "./lib/distinctEnemyModTables";
@@ -944,10 +945,11 @@ const refinementByItem = new Map(refinementReviews.map(review => [review.itemId,
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
 if (candidate) {
     auditNormalCircuitAugments(routes);
+    auditSalvageExtractors(routes);
     const crosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/conclave-tempest-crosswalk.v1.auto.json.gz")).toString("utf8"));
     auditConclaveTempest(routes, crosswalk.entries);
 }
-const scopedReviews = candidate ? [...buildConclaveTempestReviews(routes), ...buildNormalCircuitAugmentReviews(routes), ...buildDistinctEnemyModReviews(routes), ...buildLinkedEnemyModReviews(routes), ...buildHydrolystFuryReviews(routes), ...buildBailiffFlowReviews(routes), ...buildVayHekModReviews(routes), ...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildCetusGatheringReviews(routes), ...buildThumperResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildSalvageExtractorReviews(routes), ...buildConclaveTempestReviews(routes), ...buildNormalCircuitAugmentReviews(routes), ...buildDistinctEnemyModReviews(routes), ...buildLinkedEnemyModReviews(routes), ...buildHydrolystFuryReviews(routes), ...buildBailiffFlowReviews(routes), ...buildVayHekModReviews(routes), ...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildCetusGatheringReviews(routes), ...buildThumperResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {
@@ -988,6 +990,19 @@ for (const route of [...routes, ...aliasRoutes]) {
     const rows = routeFacts.get(key) ?? []; rows.push(route); routeFacts.set(key, rows);
 }
 const recipesById = new Map(Object.values(auditRecipes).flat().map(recipe => [recipe.id, recipe]));
+
+if (candidate) {
+    const migration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/salvage-extractor-review-migration.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{ key: string; previousReview: { key: string; fingerprint: string };
+            previousRoutes: typeof routes; currentFingerprint: string; reason: string }> };
+    if (migration.schemaVersion !== 1 || migration.migrations.length !== 4) throw new Error("Invalid Salvage review migration.");
+    for (const entry of migration.migrations) {
+        const review = reviews.reviews.find((r: { key: string }) => r.key === entry.key);
+        if (entry.previousReview.key !== entry.key || researchFingerprint(entry.previousRoutes) !== entry.previousReview.fingerprint
+            || review?.fingerprint !== entry.currentFingerprint || researchFingerprint(routeFacts.get(entry.key)) !== entry.currentFingerprint
+            || !entry.reason) throw new Error("Stale Salvage review migration: " + entry.key);
+    }
+}
 const landingCraftBytes = candidate && reviews.reviews.some((review: { scope?: string }) => review.scope === "landing-craft-drop")
     ? await readFile("external/warframe-items/raw/All.json") : null;
 const landingCraftRecipeBytes = landingCraftBytes ? await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json") : null;
@@ -1266,11 +1281,22 @@ if (candidate) {
     }
     if (coverage.schemaVersion !== 1 || new Set(coverage.items.map(item => item.itemId)).size !== coverage.items.length)
         throw new Error("Invalid item source coverage");
+    const salvageCoverage = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/salvage-coverage-migration.v1.json.gz")).toString("utf8")) as {
+            schemaVersion: number; itemId: string; previousCoverage: typeof coverage.items[number];
+            previousRoutes: typeof routes; currentFingerprint: string; reason: string };
+    const salvageItem = coverage.items.find(item => item.itemId === salvageCoverage.itemId);
+    const salvageRoutes = routes.filter(r => r.rewardItemId === salvageCoverage.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    if (salvageCoverage.schemaVersion !== 1 || !salvageItem || !salvageCoverage.reason
+        || researchFingerprint(salvageCoverage.previousRoutes) !== salvageCoverage.previousCoverage.routeFingerprint
+        || researchFingerprint(salvageRoutes) !== salvageCoverage.currentFingerprint
+        || JSON.stringify(salvageItem) !== JSON.stringify(salvageCoverage.previousCoverage))
+        throw new Error("Stale Salvage coverage migration.");
     for (const item of coverage.items) {
         const facts = routes.filter(route => route.rewardItemId === item.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
         const sourceIds = [...new Set(facts.map(route => route.sourceId))].sort();
         const reviewedSources = item.sources.map(source => source.sourceId).sort();
-        if (item.status !== "in progress" || !facts.length || researchFingerprint(facts) !== item.routeFingerprint
+        if (item.status !== "in progress" || !facts.length || researchFingerprint(facts) !== (item.itemId === salvageCoverage.itemId ? salvageCoverage.currentFingerprint : item.routeFingerprint)
             || JSON.stringify(sourceIds) !== JSON.stringify(reviewedSources) || !item.findings.length || !item.openQuestions.length || !item.nextAction
             || item.sources.some(source => !reviews.reviews.some((review: { key: string; itemId: string; sourceId: string; fingerprint?: string }) =>
                 review.key === source.reviewKey && review.itemId === item.itemId && review.sourceId === source.sourceId && review.fingerprint)))

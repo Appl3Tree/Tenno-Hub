@@ -100,6 +100,14 @@ const report = {
         peritaSupersededProjections: JSON.parse(readFileSync(dir + "perita-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         jadeSupersededProjections: JSON.parse(readFileSync(dir + "jade-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         distinctEnemyModSlots: routes.filter(r => r.evidence.some(e => e.field === "Distinct enemy mod table distribution")).length,
+        salvageRegionalPickupProjections: routes.filter(r => r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Salvage"
+            && r.context.stageLabel === "Regional enemy and container pickups").length,
+        salvageRegionalEnemyRoutes: routes.filter(r => r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Salvage"
+            && r.id.startsWith("route:regional-enemy-resource/")).length,
+        salvageExtractorRoutes: routes.filter(r => r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Salvage"
+            && r.evidence.some(e => e.field === "Regional extraction and reusable extractor deployment")).length,
+        deimosJuggernautConflictEvidence: routes.filter(r => r.sourceId === "data:enemydrop/deimos-juggernaut"
+            && r.evidence.some(e => e.dataset === "Warframe Wiki: Juggernaut")).length,
         conclaveSupersededProjections: JSON.parse(gunzipSync(readFileSync(dir + "conclave-tempest-crosswalk.v1.auto.json.gz")).toString("utf8")).entries.length,
         conclavePromotionChoices: routes.filter(r => r.id.startsWith("route:conclave-tempest-promotion/")).length,
         normalCircuitAugmentRewards: routes.filter(r => r.id.startsWith("route:normal-circuit-augment/")).length,
