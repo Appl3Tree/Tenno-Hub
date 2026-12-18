@@ -1,3 +1,4 @@
+import { reconcileIsolationVaultRelicSummaries } from "../lib/isolationVaultRelicSummaries";
 import { normalizeResolvedConclaveVariantSlots, buildConclaveVariantSlotCrosswalk } from "../lib/conclaveResourceRewards";
 import { normalizeWeeklyTrackBoosters, buildWeeklyTrackBoosters, buildWeeklyTrackBoosterReviews } from "../lib/weeklyTrackBoosters";
 import { annotateConflictingTables, buildConflictingTableReviews } from "../lib/conflictingPublishedTables";
@@ -918,7 +919,13 @@ async function main(): Promise<void> {
         fillOfficialMissionModQuantities(enemyQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256),
         officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256, protectedItems);
     const arcaneQuantities = fillOfficialArcaneQuantities(itemQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256, protectedItems);
-    const vaultedLocations = reconcileVaultedRelicLocations(arcaneQuantities, officialSnapshot.rows,
+    const vaultRelics = reconcileIsolationVaultRelicSummaries(arcaneQuantities, officialSnapshot.rows,
+        JSON.parse(relicBytes.toString("utf8")), protectedItems);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/isolation-vault-relic-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            relicDefinitionsSha256: sha256SourceText(relicBytes.toString("utf8")),
+            officialSource: "https://www.warframe.com/droptables", entries: vaultRelics.entries }), 9);
+    const vaultedLocations = reconcileVaultedRelicLocations(vaultRelics.routes, officialSnapshot.rows,
         JSON.parse(relicBytes.toString("utf8")), relicVaultStatus, protectedItems);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/vaulted-relic-location-crosswalk.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, vaultSnapshotSha256: relicVaultStatus.sha256,

@@ -229,3 +229,7 @@ The vendor projection validates exact item and token IDs against the maintained 
 ## Fixed Grandmother exchanges
 
 The fixed-offer table also covers Captura scenes and Seriglass Shard. Exact token IDs and quantities are checked before route projection. The shard retains official price evidence.
+
+## Isolation Vault summary reconciliation
+
+Category-file names are provenance and do not identify separate bounty rolls. `reconcileBountySummaries` accepts the published Isolation Vault Final Stage without assigning a numeric stage. `isolationVaultRelicSummaries` checks complete source tables, exact relic definitions and published stage targets before archiving unverified location projections. Protected items and independently supported routes remain intact. The crosswalk preserves original evidence and table fingerprints.

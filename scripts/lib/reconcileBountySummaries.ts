@@ -3,6 +3,12 @@ import { parseQuantityLabel, type OfficialRow } from "./officialDropTables";
 import { researchFingerprint } from "./researchFingerprint";
 
 export type BountySummaryCrosswalk = { summaryId: string; summaryFingerprint: string; rewardItemId: string; sourceId: string; rotation: string; quantity: number | null; stageRouteIds: string[] };
+// Isolation Vault category exports omit the final-stage label. The official
+// table identifies that roll as Final Stage without a numeric stage index.
+const hasPublishedStage = (route: AcquisitionRoute) => Boolean(route.context.stageLabel &&
+    (route.context.bountyStage || (route.sourceId.startsWith("data:bounty/deimos/")
+        && /^data:bounty\/deimos\/level-\d+-\d+-isolation-vault$/.test(route.sourceId)
+        && route.context.stageLabel.toLowerCase() === "final stage")));
 const normalizeName = (name: string) => (parseQuantityLabel(name)?.rewardLabel ?? name).normalize("NFKC").trim().toLowerCase();
 
 /** A category-only bounty summary has no independent reward roll. Remove it only
@@ -19,7 +25,7 @@ export function reconcileBountySummaries(routes: AcquisitionRoute[], official: r
     }
     for (const route of routes) {
         const c = route.context;
-        if (route.sourceKind !== "mission" || !route.sourceId.startsWith("data:bounty/") || !c.rotation || !c.bountyStage
+        if (route.sourceKind !== "mission" || !route.sourceId.startsWith("data:bounty/") || !c.rotation || !hasPublishedStage(route)
             || !c.stageLabel || route.chance.kind !== "known" || route.quantityMin !== route.quantityMax
             || !route.evidence.some(e => e.source === "official")) continue;
         const rowKey = JSON.stringify([route.sourceId, c.rotation, c.stageLabel, normalizeName(route.rewardAlias.value)]);
@@ -61,7 +67,7 @@ export function auditBountySummaryCrosswalk(routes: readonly AcquisitionRoute[],
         for (const id of entry.stageRouteIds) {
             const route = byId.get(id);
             if (!route || route.rewardItemId !== entry.rewardItemId || route.sourceId !== entry.sourceId
-                || route.context.rotation !== entry.rotation || !route.context.bountyStage || !route.context.stageLabel
+                || route.context.rotation !== entry.rotation || !hasPublishedStage(route) || !route.context.stageLabel
                 || route.quantityMin !== entry.quantity || route.quantityMax !== entry.quantity || route.chance.kind !== "known")
                 throw new Error("Invalid bounty stage target: " + id);
             const chance = route.chance.value;

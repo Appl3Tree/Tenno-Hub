@@ -11,11 +11,11 @@
     "candidateDenominator": 5213,
     "supported": 3390,
     "byStatus": {
-      "alternative": 1592,
-      "craftable": 648,
+      "alternative": 1595,
+      "craftable": 647,
       "currently-inaccessible": 4,
       "direct": 965,
-      "event-or-rotation": 185,
+      "event-or-rotation": 183,
       "inherent": 37,
       "internal": 723,
       "missing-blueprint": 86,
@@ -26,18 +26,18 @@
       "vaulted-relic-required": 567
     }
   },
-  "routeSnapshotSha256": "bf847d833cff0b3f95197e3ec739b81353509b46c4c4467cf7feef862f93a181",
+  "routeSnapshotSha256": "5ee44a2ce24ed457d9cc62b0d3bd40776c68450aca751043125db84ef9602500",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 52136,
+  "totalRoutes": 51958,
   "recipeCount": 1890,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
-      "mission": 13411,
+      "mission": 13233,
       "enemy": 8753,
       "relic": 20144,
       "vendor": 2943,
@@ -54,30 +54,30 @@
     },
     "chance": {
       "known": 39311,
-      "unknown": 4015,
+      "unknown": 3837,
       "conditional": 8810
     },
     "availability": {
       "available": 29473,
-      "unknown": 22566,
+      "unknown": 22388,
       "retired": 30,
       "temporarily-unavailable": 67
     },
     "cost": {
       "none": 39900,
-      "unknown": 4607,
+      "unknown": 4429,
       "known": 7585,
       "partially-known": 44
     },
     "prerequisites": {
       "partially-known": 23852,
-      "unknown": 22219,
+      "unknown": 22041,
       "known": 6044,
       "none": 21
     },
     "quantity": {
-      "unrecorded": 13561,
-      "recorded": 38575
+      "unrecorded": 13413,
+      "recorded": 38545
     },
     "categories": {
       "Skins": 6879,
@@ -172,8 +172,8 @@
       "arcane": 140
     },
     "itemRoutePresence": {
-      "neither": 14087,
-      "direct": 9160,
+      "neither": 14095,
+      "direct": 9152,
       "recipe-only": 1308
     }
   },

@@ -360,3 +360,9 @@ Ten Plains resources have separately identified vein routes after Cetus access. 
 ## Thumper access
 
 The official economy announcement lists resource tiers. Update 24.6 documents Tusk variants, and Updates 31.1 and 31 document Narmer counterpart tables and bounty access. The exact identity crosswalk is restricted to the intersection of the announced tiers and current feed. Per-defeat chances and variant spawn conditions remain unresolved.
+
+## Isolation Vault projection reconciliation
+
+The complete official Isolation and Arcana Vault tables contain 501 rows across 45 source, rotation and stage distributions. Each sums to 100% within published rounding. The pinned and current official snapshots agree on these rows. Category exports repeated 118 final-stage opportunities, including ten pairs differing only by category file. The bounty crosswalk preserves all superseded IDs and fingerprints.
+
+A further 60 relic-location summaries were checked against exact catalog definitions and the published tables. Twenty-four have exact published stage targets. Thirty-six are absent from the corresponding complete source tables. Their original records and evidence remain in `isolation-vault-relic-crosswalk.v1.auto.json.gz`. No global relic availability disposition follows from this source-specific finding. Digital Extremes described the shared tier rotations in [Update 29.6.5](https://www.warframe.com/fr/patch-notes/switch/29-6-5).

@@ -425,3 +425,7 @@ The candidate audit, production build, source and prerequisite checks, availabil
 The production application was reviewed at 390 × 740, 768 × 900 and 1280 × 800. Phone search, expanded Pyrol acquisition methods, goal creation and the populated Farming Planner were checked. Tablet and desktop document widths matched their viewports. The temporary goal used the isolated local preview. Browser viewport settings were restored.
 
 All 231 non-optimizer test files passed across 20 shards, with 1,694 tests. The result is recorded in scripts/data/acquisition-overhaul/non-optimizer-regression.v1.json. The optimizer-only shard run is in progress. Browser performance comparison remains open.
+
+## Isolation Vault reconciliation validation
+
+Six focused bounty and relic reconciliation tests pass. The candidate audit validates the 118 bounty summary removals and 60 relic projection dispositions against the pinned official rows and exact target routes. The source, snapshot, prerequisite, availability, obtainability, production and recommendation validators pass. The production build and scoped ESLint pass. Full optimizer regression remains in progress and its failed cases require baseline comparison.

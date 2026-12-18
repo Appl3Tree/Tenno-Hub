@@ -2,9 +2,9 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. The isolated worktree is `C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub`. At checkpoint `9a96a848`, it was clean and 57 commits ahead of `origin/main`. The original checkout contains unrelated changes and remains untouched.
+The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. The isolated worktree is `C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub`. The original checkout contains unrelated changes and remains untouched.
 
-The candidate contains 24,555 identities, 52,136 routes and 1,890 recipes. There are 10,819 scoped field reviews covering 13,686 routes. Thirty acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,545 identities are in progress, 19,058 pending and three blocked. Scoped reviews do not certify items. Structural paths are 1,918 permanent, 495 conditional and 22,142 unproven. The uncompressed route snapshot SHA256 is `bf847d833cff0b3f95197e3ec739b81353509b46c4c4467cf7feef862f93a181` and the compressed SHA256 is `864dcc7e919eadfab83ab4eec4adb43dd946d74cee2ded8184ae981b9bd49917`.
+The candidate contains 24,555 identities, 51,958 routes and 1,890 recipes. There are 10,819 scoped field reviews covering 13,686 routes. Thirty acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,545 identities are in progress, 19,058 pending and three blocked. Scoped reviews do not certify items. Structural paths are 1,918 permanent, 495 conditional and 22,142 unproven. The uncompressed route snapshot SHA256 is `5ee44a2ce24ed457d9cc62b0d3bd40776c68450aca751043125db84ef9602500` and the compressed SHA256 is `2934bba7c312deb1e5826ad0e3058db1a0a9e87c6b53354619abbd29b9974b10`.
 
 | Milestone | State |
 | --- | --- |
@@ -17,11 +17,11 @@ The candidate contains 24,555 identities, 52,136 routes and 1,890 recipes. There
 
 ## Resume
 
-Read the goal and inspect git status in the isolated worktree. Continue the source queue in `scripts/data/acquisition-overhaul/candidate-research-queue.v1.jsonl.gz` and the source-gap ledger, then exact-ID item completeness reviews in transitive-impact order. Preserve field evidence and fingerprints. Do not certify an item until alternative methods have been checked.
+Continue the source queue in `scripts/data/acquisition-overhaul/candidate-source-gaps.v1.jsonl.gz` and its review ledger, then exact-ID item completeness reviews in transitive-impact order. Preserve field evidence and fingerprints. Do not certify an item until alternative methods have been checked. The three blocked identities are ControlModuleResourceBlueprint, GalliumResourceBlueprint and MorphicsResourceBlueprint. Their exported recipes exist, but current player acquisition remains unverified.
 
-The three blocked identities are ControlModuleResourceBlueprint, GalliumResourceBlueprint and MorphicsResourceBlueprint. Their exported recipes exist, but current player acquisition remains unverified. Do not infer availability from recipe existence.
+The latest batch removes 118 Isolation Vault category summaries covered by published final-stage routes. It also archives 60 relic-location projections, including 24 covered by published stages and 36 absent from the complete published source tables. The crosswalk retains the original evidence and fingerprints. These dispositions describe the source projections and make no claim that the relics are globally unobtainable. The pinned and current official snapshots agree on all 501 Isolation and Arcana Vault rows.
 
-The latest batch documents Plains mining and Thumper resource routes with evidence and uncertainty. Browser checks covered search, source details and a populated planner at phone, tablet and desktop widths. The non-optimizer regression passed 1,694 tests across 231 files in 20 shards. The separate optimizer regression is running with incremental results in the temporary report and is not yet a pass. Controlled browser performance comparison and the remaining source and item audits are open. No PR has been opened, merged or deployed. Do not mark the goal complete until all acceptance gates pass.
+Browser checks covered search, source details and a populated planner at phone, tablet and desktop widths. The non-optimizer regression passed 1,694 tests across 231 files in 20 shards before the latest focused changes. The six focused bounty and relic tests pass. Source, snapshot, prerequisite, availability, obtainability, production, recommendation, build and scoped lint checks pass. The separate optimizer regression is running with two failures under comparison against the clean baseline. Controlled browser performance comparison remains open. No PR has been opened, merged or deployed. Do not mark the goal complete until all acceptance gates pass.
 
 ## Earlier checkpoints
 

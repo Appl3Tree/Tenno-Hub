@@ -273,6 +273,17 @@
       ]
     },
     {
+      "summaryId": "local-route:063a05b04c50f047036fc9ea",
+      "summaryFingerprint": "3613116bc5e5eb8c5c575b91e205ef6525e10492660cc25623e029adb1170250",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlamDamageMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:3c688f00ec1c476ffc6d0f4b"
+      ]
+    },
+    {
       "summaryId": "local-route:06a77330cbd2e6a812aeab85",
       "summaryFingerprint": "f0636d1a4907ef411ff73acab363d925af11de46097635c281468999eb812fd2",
       "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/InfMapricoFruitItem",
@@ -296,6 +307,17 @@
         "route:0d6ddd19f56923d291a4207b",
         "route:48acc1771324ff72a6d7d74a",
         "route:7f4c45cae5ae8ea13d7fa64b"
+      ]
+    },
+    {
+      "summaryId": "local-route:076150ec1ec3c45529fff4ff",
+      "summaryFingerprint": "d90a9f1713837e2ab0c438671684f14d859e1946f8a6253db7e0730399e4a430",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/InfWarFanBlueprint",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:d7003dacd1e2f962dd5feab7"
       ]
     },
     {
@@ -492,6 +514,17 @@
       ]
     },
     {
+      "summaryId": "local-route:0ae892da701e2e59f80bdd14",
+      "summaryFingerprint": "be7731d70849ea77d27be2f2c52d443e2a4b1be4c770c7bca503d911f63e0038",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechAbilityRangeMod",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:7e4b1b9861996c28ce57892c"
+      ]
+    },
+    {
       "summaryId": "local-route:0b91e4f0f495e8f82e9cf619",
       "summaryFingerprint": "dcb330889e942e83831f2d3e33e02e790bdd6358101a9043b2a03714d233bab6",
       "rewardItemId": "items:/Lotus/Types/Items/Solaris/DebtTokenE",
@@ -501,6 +534,17 @@
       "stageRouteIds": [
         "route:8d60202ae732a20ecaac5014",
         "route:98a067967b3356cfd780e9ad"
+      ]
+    },
+    {
+      "summaryId": "local-route:0bc3c17652f3d890eba9bebb",
+      "summaryFingerprint": "a125e7d2daaf1085d0284a8cdec88b38b511fd498f45d0fe1805bdc2395bde25",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechAbilityEfficiencyMod",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:26f004076c4e107faaf4b946"
       ]
     },
     {
@@ -612,6 +656,17 @@
       ]
     },
     {
+      "summaryId": "local-route:0da7b6b37d04f82e83cf1149",
+      "summaryFingerprint": "18c54398292399caadf2f8dd5def749e818e658cad747c6b7852b18bd68a9b56",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechArmourMaxMod",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:a5c7c01ae3169c1c13986d88"
+      ]
+    },
+    {
       "summaryId": "local-route:0daf370efe28cb3849df4fa0",
       "summaryFingerprint": "719e67b0de691720fa1352f41ee311b768f50f18959a9cd1cebc0bfccad8fad8",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/SchismKey",
@@ -700,6 +755,17 @@
       ]
     },
     {
+      "summaryId": "local-route:0f17db364183c1163fab99b1",
+      "summaryFingerprint": "9dcbce3c0009086dc67fffe12986b90cce455272b6e185c66f1509f5fadc532a",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlamDamageMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:a23b51c7a2eee90e1704675f"
+      ]
+    },
+    {
       "summaryId": "local-route:0f415ddff14ea3fc85d94c26",
       "summaryFingerprint": "167f0bb48561ab5b6c2a10b5c787acaec45912b1cab85596960d080895998561",
       "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponStockItem",
@@ -778,6 +844,17 @@
       "quantity": 2,
       "stageRouteIds": [
         "route:cd412921b559f4eaee77eca2"
+      ]
+    },
+    {
+      "summaryId": "local-route:11c47136ee5e1e9a3777bb42",
+      "summaryFingerprint": "e71142b7cb1470bcae4c9fb921c1e0ac2e9f01ba415a0cc6cce87508884bbad8",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfSniperRifleReceiver",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:1596855f8abbbfd6b3fd4932"
       ]
     },
     {
@@ -875,6 +952,17 @@
         "route:01ca88ce85c1f62a834c6b2a",
         "route:05ca1668366f5733e0a3a367",
         "route:acc84503fbe352bc5a8f5c8e"
+      ]
+    },
+    {
+      "summaryId": "local-route:12c88c1f96e0e1cad396e760",
+      "summaryFingerprint": "14ad6b34afff91019b3df2ec1d7d713c5efff306eb30678b0833e4b89bae7827",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechAbilityEfficiencyMod",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:8ab4097b9450f4b8d0941742"
       ]
     },
     {
@@ -1000,6 +1088,17 @@
         "route:2779573ae5696d6b34fcef43",
         "route:a7538b7f00b662b17322fd81",
         "route:e231655ed96106fb4389c2c2"
+      ]
+    },
+    {
+      "summaryId": "local-route:183cad055de871a673306b94",
+      "summaryFingerprint": "a7e5e1e34e9a6923b51ac068635362bf1840cf19fe162ef7ce41b494a3125bab",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechMeleeRangeMod",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:c5a33ac706cd650ad73d5b9b"
       ]
     },
     {
@@ -1286,6 +1385,28 @@
       ]
     },
     {
+      "summaryId": "local-route:1fd2e304b13929c908c918e4",
+      "summaryFingerprint": "93f88afa91c515419d840f84cf887eb2c733599480a4b67a4862691e558922a7",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfWarFanGuard",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:ebdbeabf19687c1a98c3c34b"
+      ]
+    },
+    {
+      "summaryId": "local-route:1fd8ae7b0a54467e417fe792",
+      "summaryFingerprint": "0c72cdb09aa44afb982bb184709b2e800df5df92e6ec846e541e793c723eae20",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfSniperRifleStock",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:17ba70343e0b2294220701b7"
+      ]
+    },
+    {
       "summaryId": "local-route:200ebfbe554dc0e744ba7511",
       "summaryFingerprint": "157f91ce17ee00fc0203dbcb4253432efd7ccfe5f9622d8dbc74ad47694e0f93",
       "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SentientChassisBlueprint",
@@ -1355,6 +1476,17 @@
         "route:47fd179d94240f4fa764a942",
         "route:5f2191fd1210bf801f97ceed",
         "route:a45294788436e004948b9d51"
+      ]
+    },
+    {
+      "summaryId": "local-route:21b2301c447a3af31ee190c8",
+      "summaryFingerprint": "a32eb318e5857547188bf17bd3724e8e9acf6bf8f12218e41cf59fbe68d98345",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfSniperRifleBarrel",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:c5d60545254dc7a73b079205"
       ]
     },
     {
@@ -1503,6 +1635,17 @@
       ]
     },
     {
+      "summaryId": "local-route:28067e7be7d121c14cb4eab8",
+      "summaryFingerprint": "2929d1d65f42ec591557890019f1ac15f8caad97c73be453fb8ed3e369506260",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:eccb137cbbeebe03aeed95f6"
+      ]
+    },
+    {
       "summaryId": "local-route:28205d37223b856f2fb7fcc4",
       "summaryFingerprint": "d6cd7e6292a58ab09d25f4abcfe2ebbca24c255367eda0c627da475a237389a0",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/Sets/Ashen/AshenMandibleMod",
@@ -1576,6 +1719,28 @@
       ]
     },
     {
+      "summaryId": "local-route:291baed065b1f309058a12b4",
+      "summaryFingerprint": "af798e749e8180a4f6f5f901ff55398e169665a175284034e3f167947934ba95",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/IceMistOnKill",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:e1e18f4e9273b909be0e9435"
+      ]
+    },
+    {
+      "summaryId": "local-route:29e5c5b78895bc0ea6b1e345",
+      "summaryFingerprint": "3b76a5720708c8ad65551b8f9419462821a43c62b21d7e245e61fc8518d25a98",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:7971dca8f0bf1f8275653e31"
+      ]
+    },
+    {
       "summaryId": "local-route:2a7a400569923162155b0b11",
       "summaryFingerprint": "4acf01eedad4e823962c690a6e4c5ba70ea7bc75897e7617d7b2b82ea2b1e909",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/SchismKey",
@@ -1624,6 +1789,17 @@
       ]
     },
     {
+      "summaryId": "local-route:2bbd1009ceb8c28cc348fbd5",
+      "summaryFingerprint": "89fc3a91a49d4efd09a68d8115d87d9be88c23a0e3b8bdd580c12e199306a516",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingRareItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": 2,
+      "stageRouteIds": [
+        "route:e6626fc4a80f18c04c6f990c"
+      ]
+    },
+    {
       "summaryId": "local-route:2bdb15a87fa639d3f357fa12",
       "summaryFingerprint": "6c2326c4a7d03ca6d137da5a398265f2faf7ff7d242c2e525eb2dadde7023b38",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/Shotgun/Event/FireRateWhileAimingShotgunMod",
@@ -1645,6 +1821,17 @@
       "stageRouteIds": [
         "route:5656c8f2804205fa9ba21b3b",
         "route:7d2bb752146aaa4e76c46428"
+      ]
+    },
+    {
+      "summaryId": "local-route:2c25693b44096b3584b48927",
+      "summaryFingerprint": "dd5e093c4e5826fb2fba14d97f7978e4d53778a882a1d68e0280add187d4c77c",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/InfWarFanBlueprint",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:3e2b7e19c04fc4ee091ca806"
       ]
     },
     {
@@ -1733,6 +1920,17 @@
       ]
     },
     {
+      "summaryId": "local-route:2e4108a5371358db3e147750",
+      "summaryFingerprint": "e3279b5fcfbd9b4d6fe264a265e0ab1f979497bdbc5e180076747cd0433b8756",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlamDamageMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:3c688f00ec1c476ffc6d0f4b"
+      ]
+    },
+    {
       "summaryId": "local-route:2eae3ab03ee4718f060c09c9",
       "summaryFingerprint": "6200bc2cae7cc81713a3d851765157750dca0476d07e9ada85ed6fdcf9334588",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechBoostMaxMod",
@@ -1741,6 +1939,17 @@
       "quantity": null,
       "stageRouteIds": [
         "route:fc4d939a3529f6011a06e034"
+      ]
+    },
+    {
+      "summaryId": "local-route:2f2e78851ffd1f2e567e5338",
+      "summaryFingerprint": "fb8b9f14ccf282ca69d1a0a71d89b2d256471b6a9f9ef0fbd55355691bddb028",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechMeleeSpeedMod",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:4a6fd96df987414175eb69cd"
       ]
     },
     {
@@ -1789,6 +1998,17 @@
         "route:44a2e228967a6c64256901ef",
         "route:571affb6c8da604b458e3815",
         "route:dc39aae410027b1bbd3def20"
+      ]
+    },
+    {
+      "summaryId": "local-route:30ce298a8b5cbbe33823026f",
+      "summaryFingerprint": "99e419bac2e890ac28c0ef45f90c2e3be17ffbd22f14db24dfa59272c795be28",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfWarFanGuard",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:de7ce6a5cbd2916beafee04a"
       ]
     },
     {
@@ -1877,6 +2097,17 @@
       ]
     },
     {
+      "summaryId": "local-route:355aa1492cd62e27ac8bd9d8",
+      "summaryFingerprint": "fa5b079146d52bfdf7e7a39abef58d1e223526bab34a4c5f323a4f27004489a9",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechMeleeSpeedMod",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:6cee3ea590f79397518a7311"
+      ]
+    },
+    {
       "summaryId": "local-route:35f8ef2a9422f63e90ef33eb",
       "summaryFingerprint": "cbe09ef05c121a91493e1a656c489df1f59a78202c16a01cf21ec57aabca8d05",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
@@ -1898,6 +2129,17 @@
       "quantity": null,
       "stageRouteIds": [
         "route:ff4e1e5760fa06621b67a52d"
+      ]
+    },
+    {
+      "summaryId": "local-route:363b96d594125cacb9f8d3fe",
+      "summaryFingerprint": "ccde3c42dd868871ce62f7d975701da499861cb2a5298ab6f1d4b0a6e7a28c8e",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechShieldMaxMod",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:3629570f7ec3c84d91552522"
       ]
     },
     {
@@ -1933,6 +2175,17 @@
       "stageRouteIds": [
         "route:85b167e1dc7bf733ac00cf2a",
         "route:e950a2e0f2142f7595d6e80b"
+      ]
+    },
+    {
+      "summaryId": "local-route:375c7da084ab0f5c44fe33d0",
+      "summaryFingerprint": "d010f34dcc9745e74a7f59b0aabf1a52108c3bc00b1b0fe0d73eb192b0a88871",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/BurningCystOnKill",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:bda82a4829179cc7f9941095"
       ]
     },
     {
@@ -2058,6 +2311,17 @@
       ]
     },
     {
+      "summaryId": "local-route:3cbc9d8b173002ff499d15c4",
+      "summaryFingerprint": "4005d538042cbbb51fd9ebc88f4578c0a6661aa03609a3a7cbbb025309bb0ce4",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/LightningStrikeOnKill",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:aa98dc47cdd38135067326b4"
+      ]
+    },
+    {
       "summaryId": "local-route:3ce3b1370ca62468b8776d21",
       "summaryFingerprint": "8af4a2803f3beeea7f30c650b8cd52c326405b8006436a15eb69fdf6c74ea73f",
       "rewardItemId": "items:/Lotus/Upgrades/Focus/PowerLens",
@@ -2093,6 +2357,17 @@
         "route:6a8c30bd609849d37ec513e1",
         "route:bac5375e448776c1882a1590",
         "route:c047e7234019392b10cad03c"
+      ]
+    },
+    {
+      "summaryId": "local-route:3d6e70bc0ecdb1c3f7fe55c1",
+      "summaryFingerprint": "da78370cb8b30d62be3825200c23bb772222a95c3025fe51269064eb4aeebeec",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingRareItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": 4,
+      "stageRouteIds": [
+        "route:a713457a7e6a111dd4acec2a"
       ]
     },
     {
@@ -2155,6 +2430,17 @@
       ]
     },
     {
+      "summaryId": "local-route:3ffdd2304761be659718d436",
+      "summaryFingerprint": "bb451365c715a23474d2b659a6f8c9019a309b8dbeae69afc48456ead40817f6",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlamDamageMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:0a5f6be2334738118c7c8332"
+      ]
+    },
+    {
       "summaryId": "local-route:403724fd07c665a670c146dc",
       "summaryFingerprint": "3ac6cf3206a0c32a052d8bed69da0c00f70b99a0d11036b95cc6d41f6432285e",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/Pistol/Event/StatusProcWhileAimingPistolMod",
@@ -2164,6 +2450,17 @@
       "stageRouteIds": [
         "route:11003f41151709ff14ecf947",
         "route:7b157b3f5811b08404f48f61"
+      ]
+    },
+    {
+      "summaryId": "local-route:40479e0079e7b5d101733c9e",
+      "summaryFingerprint": "a8a3af980692535618c3650623ec1e9639878373d6d986c3296ecd2b8cc9395f",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/InfSniperRifleBlueprint",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:a7640994f33868273bfe2060"
       ]
     },
     {
@@ -2222,6 +2519,17 @@
       "quantity": null,
       "stageRouteIds": [
         "route:cace976690eaa62543340dd9"
+      ]
+    },
+    {
+      "summaryId": "local-route:42def8503c5635d2cefd63cd",
+      "summaryFingerprint": "f9010f8b6b83c78e396d13d8a9f3623089e64a227d3fe47cb30bb4c1d5c93c77",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingUncommonItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:c21a6f7d70d9f8fdcc7baee2"
       ]
     },
     {
@@ -2290,6 +2598,17 @@
       "quantity": null,
       "stageRouteIds": [
         "route:28b56b6747c7fe58841df5bf"
+      ]
+    },
+    {
+      "summaryId": "local-route:461ffff8f903219b20873d94",
+      "summaryFingerprint": "dc256522841bbd8ebdff5e76202ddf97830f3785fbaa13ab755d0f4ae8f848a5",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:e07f6d00c4725cfff25fcae3"
       ]
     },
     {
@@ -2427,6 +2746,28 @@
       ]
     },
     {
+      "summaryId": "local-route:4b654aa4826701196e4b796e",
+      "summaryFingerprint": "87d834e6680abac5f44cefb195c6f30361f84ed89c84c44a679a6497d4740b2e",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechBoostMaxMod",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:056a347bf4fdb549e13323b6"
+      ]
+    },
+    {
+      "summaryId": "local-route:4c22d13a7ec6867f655778a2",
+      "summaryFingerprint": "2203364e59442a4ca9193daa94f9fae66c1aa0bcd8c35ca30e106e641f105926",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechHoverEfficiencyMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:f8f40fd4d1bd973586e3c656"
+      ]
+    },
+    {
       "summaryId": "local-route:4d38ff1ce2b8d43d8d09c590",
       "summaryFingerprint": "26a97957232362ac07ae428fe18cac55de64a59d5bd3256d0063318d66d1dd05",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/Pistol/Event/CritChanceWhileAimingPistolMod",
@@ -2449,6 +2790,17 @@
       "stageRouteIds": [
         "route:d4130d0c9b754b281aec3c95",
         "route:d630e7ed0cc30480c3c1bba9"
+      ]
+    },
+    {
+      "summaryId": "local-route:4d954f1442f2d217ac03319e",
+      "summaryFingerprint": "ac17e5c05f54e345435efb0fcd13336729ffe932c6e8af04698b8e73604b13f0",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingUncommonItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:22be621e03a804be8bcc5707"
       ]
     },
     {
@@ -2498,6 +2850,17 @@
       "stageRouteIds": [
         "route:b21cc9b656aec54256becfdc",
         "route:eb082eceb770ee106deb3610"
+      ]
+    },
+    {
+      "summaryId": "local-route:4ee329d0626d026f5e89c77a",
+      "summaryFingerprint": "c47ed2f7a3a4cd8e6f44411ee6b172c2b85ba732e61bf26a27b33145ce555756",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponBarrelItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:5df9134dee1bfe3485f1860f"
       ]
     },
     {
@@ -2617,6 +2980,17 @@
       "quantity": null,
       "stageRouteIds": [
         "route:cdc8ca2f592a81874c3b429c"
+      ]
+    },
+    {
+      "summaryId": "local-route:55e5d74cede8136ebee53125",
+      "summaryFingerprint": "d667613093b359a2b6f625dfd75dc410ae9a5c967a83e2599176fa10e17e6f2f",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingCommonItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "A",
+      "quantity": 2,
+      "stageRouteIds": [
+        "route:ad5c6e9158586e5c82de6755"
       ]
     },
     {
@@ -2879,6 +3253,28 @@
       ]
     },
     {
+      "summaryId": "local-route:604edb1d67d65fe796b5a44c",
+      "summaryFingerprint": "5cb72a7f761273270da35a34e7562764a414961843e6774f42df868403ed364f",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingRareItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:64b6bc923fbfe02a2ec5fe75"
+      ]
+    },
+    {
+      "summaryId": "local-route:60b7c1f0a7ec3eb1dd59a0e9",
+      "summaryFingerprint": "643914c9bfe200f91d10fad4f476db9a645d6c7e97497f32c8fdc41a22aa94cd",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponStockItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:acfd4353f09bf0f8935d5f83"
+      ]
+    },
+    {
       "summaryId": "local-route:60d9254cf4211f016cac2d10",
       "summaryFingerprint": "28f10a1246497174ab8a95d6c59a8da989b689883030fac2041e3c52c32b864f",
       "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfWarFanRivet",
@@ -2911,6 +3307,17 @@
       "stageRouteIds": [
         "route:653a7c5d4ac870e5f53f15c8",
         "route:9c25bcaa43b17cbb96f56864"
+      ]
+    },
+    {
+      "summaryId": "local-route:62cbe182c9b22a3c98905196",
+      "summaryFingerprint": "b4ee2dc70a8ee41662b13e2e9042d9aec94beea790e5880e103426f7f8778170",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfWarFanRivet",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:3002859fd0d03604a4aa58b7"
       ]
     },
     {
@@ -2959,6 +3366,28 @@
       "stageRouteIds": [
         "route:d6664e031e32852ae3aed1cf",
         "route:f6f32ced9473adecf171fa71"
+      ]
+    },
+    {
+      "summaryId": "local-route:63dd09ee22323c5d61f4abd1",
+      "summaryFingerprint": "6a42a70ab7f5f5fb35b3ceabf007e0eac7689b7b1692d89916e86da3e065568d",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechAbilityEfficiencyMod",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:248c9a602909ef395716d88f"
+      ]
+    },
+    {
+      "summaryId": "local-route:6421965d4565ab8407af8007",
+      "summaryFingerprint": "4ee8163d8f0899cbea9ab8ab4c71c2c2f931714a1c51a9852ce3bef4e258cdd6",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfSniperRifleStock",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:17ba70343e0b2294220701b7"
       ]
     },
     {
@@ -3034,6 +3463,17 @@
       ]
     },
     {
+      "summaryId": "local-route:66382fb5528a9859481d11db",
+      "summaryFingerprint": "d1ceb628b147e22bc7c376400b458d40a5852c09f36af27660c89366518236f3",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponStockItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:0618ab31c8a8942502acb9a5"
+      ]
+    },
+    {
       "summaryId": "local-route:6661d567faa93e1ad7357d92",
       "summaryFingerprint": "f737fa5d74e3ec813d6750df42bee8462f805e8950565c051996f6c534cb348f",
       "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
@@ -3042,6 +3482,17 @@
       "quantity": null,
       "stageRouteIds": [
         "route:9a4920837599ca6aba0bc350"
+      ]
+    },
+    {
+      "summaryId": "local-route:6663d15c3759fa6a4e0b36d5",
+      "summaryFingerprint": "7e1b879529551ff3da989038b0ed7f8737585331cb1f4c1eb3ada54014b99120",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponReceiverItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:cfca4e2708043e2f3e73ff96"
       ]
     },
     {
@@ -3054,6 +3505,17 @@
       "stageRouteIds": [
         "route:27d82073f64703ee4a12381b",
         "route:92f2854322ec5368203341e4"
+      ]
+    },
+    {
+      "summaryId": "local-route:66c75c6b9c0ba51e41084d8e",
+      "summaryFingerprint": "9ce6bf21d02fdbf518c0e1790b0daba8182373cba7309767821d8ba840990202",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponStockItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:f22b369bc982aed80ae96224"
       ]
     },
     {
@@ -3105,6 +3567,17 @@
       ]
     },
     {
+      "summaryId": "local-route:68e5e2ec64b5206ec62adfb8",
+      "summaryFingerprint": "1f193bcd49223507d4ce2b3d2c9b70ea32b02724ca1e5e35dc7c0908e14ec735",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechAbilityDurationMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:13a45ed372f07f5d446a728e"
+      ]
+    },
+    {
       "summaryId": "local-route:694f5b372fa13942a9e9fe52",
       "summaryFingerprint": "478b6145287b87bd4e020c26c04a2512765cd83ce0ef516bdc5a1228ff1f7e65",
       "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingRareItem",
@@ -3124,6 +3597,17 @@
       "quantity": null,
       "stageRouteIds": [
         "route:a18971b2d7b53629b2cdc0aa"
+      ]
+    },
+    {
+      "summaryId": "local-route:6aadeb06bd390313f8cd3785",
+      "summaryFingerprint": "9b68ae6a788f23c3c5895bde5aa24b3b86646654221f0cf2509c6383966a530d",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingUncommonItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:d63b8dd20ebdcf0aa7e51ede"
       ]
     },
     {
@@ -3166,6 +3650,17 @@
       ]
     },
     {
+      "summaryId": "local-route:6e1cd1c6f9ef8f6b0f233dd8",
+      "summaryFingerprint": "22e6a0398307ccf17da72e01865115102a920d9c080f100ad84867f4b391cbe1",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/WeaponDamageOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:90147682b0d75e6e8d1eb279"
+      ]
+    },
+    {
       "summaryId": "local-route:6e3d1890592b604596b37f77",
       "summaryFingerprint": "ba01b3995ba2139bd22c225f1eef9e23b9261f84ee626bd14f0877641973ae5a",
       "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingUncommonItem",
@@ -3201,6 +3696,39 @@
       ]
     },
     {
+      "summaryId": "local-route:71f3d6ed7cfc5a64e00463c8",
+      "summaryFingerprint": "04d39c4413694b443921f2106f36015a0716e7d7e52bee44d8568e2aa5abc079",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechBoostMaxMod",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:33d50a629f11c96e04927281"
+      ]
+    },
+    {
+      "summaryId": "local-route:72524d2a1b01b63d000d99b2",
+      "summaryFingerprint": "db383bd5a49ac02a02773e846d20023f2588188f76624142c941cd5bb18cdc13",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:26c3a4faac503441630b5305"
+      ]
+    },
+    {
+      "summaryId": "local-route:7261b0aed5d43b29da4c8eba",
+      "summaryFingerprint": "2aea0d2260c9557ceeaefdedbb185000d097f0fbd31667cdf6f661ae60d82bc2",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/InfSniperRifleBlueprint",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:fa76f7f40fb34463648a31a8"
+      ]
+    },
+    {
       "summaryId": "local-route:731a8ef89dd14fa8283aa899",
       "summaryFingerprint": "575876204b10bdb004f30e0f0b9495adac9c1373f7f52edefb1dc2158fdd9a0f",
       "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingRareItem",
@@ -3209,6 +3737,17 @@
       "quantity": 3,
       "stageRouteIds": [
         "route:af505beea48f600e57eb3fac"
+      ]
+    },
+    {
+      "summaryId": "local-route:739d8ad9d773856e77a8586e",
+      "summaryFingerprint": "71ba820377d8346cd66065153e01a15ad36211fe133253e813740700c373ceca",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechMeleeSpeedMod",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:9b1021198ac5b3334778cef1"
       ]
     },
     {
@@ -3222,6 +3761,17 @@
         "route:2bde8d2984f6e223e6b111d8",
         "route:61a04d18c87460b62a933e1c",
         "route:a26091851cc5c980e40a29b9"
+      ]
+    },
+    {
+      "summaryId": "local-route:74d1a71a5529d8e50ea86931",
+      "summaryFingerprint": "0ec937172159790fc475d4da4417fd5710875eec7e3695f977e1b17028c7c165",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingRareItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:e8996ac4cb708055ca18fa75"
       ]
     },
     {
@@ -3284,6 +3834,28 @@
       ]
     },
     {
+      "summaryId": "local-route:794499e9f770ec01768d0919",
+      "summaryFingerprint": "51813adf1d692a11b890f7fb84eba1b9c6185fa05bbf3b359731d6442b3fdb54",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/LightningStrikeOnKill",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:72043ecd583a72e693cd7a4d"
+      ]
+    },
+    {
+      "summaryId": "local-route:799e78a592e2d3824fb39245",
+      "summaryFingerprint": "dba6ea88e657fb7fe38e2bd3126b460466264d3894e881ab1f4084a68ec46e1b",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechShieldMaxMod",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:44ef27ce7fcc7f263d29c857"
+      ]
+    },
+    {
       "summaryId": "local-route:79a05c80a7167738050fd716",
       "summaryFingerprint": "21519dd3659eed113bbc096d3bcf6626d504800ae2cd9b650f5b628fcce6e592",
       "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
@@ -3330,6 +3902,17 @@
       ]
     },
     {
+      "summaryId": "local-route:7b61722035af02afaa90cb64",
+      "summaryFingerprint": "0e9924674384f79e0d8837c8488fc8bbaabce76d15697d62df95151c241e5118",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/ToxicBloodOnKill",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:0000edff159fc1722c299717"
+      ]
+    },
+    {
       "summaryId": "local-route:7b7d82688e285aabc0436ae7",
       "summaryFingerprint": "40dfd9146a8a782c4c8e6ae21990d84881e6ade003e7f413d29369b249a42998",
       "rewardItemId": "items:/Lotus/Types/Items/Solaris/DebtTokenC",
@@ -3355,6 +3938,17 @@
       ]
     },
     {
+      "summaryId": "local-route:7c0e4137ac814ffb088f0cd7",
+      "summaryFingerprint": "67c43afdd15f459d047b19dbdc480fe949a4c4c3559686f97c80ad2d49b9016e",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlideDamageMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:919bc468eea60b6795614bfa"
+      ]
+    },
+    {
       "summaryId": "local-route:7d06910063156c55996e0084",
       "summaryFingerprint": "01929367447e303980c7e0ef97851423f99405fd9a7395ca362b6a2ea694ce72",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/SchismKey",
@@ -3364,6 +3958,17 @@
       "stageRouteIds": [
         "route:7b22fe89b1356dd7ba4a244c",
         "route:9fd9d49d16a7e1f443088ae4"
+      ]
+    },
+    {
+      "summaryId": "local-route:7d2c6056f408c1a111ca2da2",
+      "summaryFingerprint": "dcb5122a226838144a25f6e4ef01a5f7803f22e16818a781a31793e3c8797a4a",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/BurningCystOnKill",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:ca20169f3f7f76ce674e55d2"
       ]
     },
     {
@@ -3377,6 +3982,17 @@
         "route:48bfde8193ffff9b5360dff0",
         "route:8eb4c2c7ce874997813e6304",
         "route:f21a59fc411083bb82f6c621"
+      ]
+    },
+    {
+      "summaryId": "local-route:7dd09d6bb0f18e34ccd5568c",
+      "summaryFingerprint": "c063f31bc5c72c799ee77bb0f511b7b0e8b455b210df383dc96b8946ae292667",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechShieldMaxMod",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:79937afe0f8e18e1b0e83c77"
       ]
     },
     {
@@ -3400,6 +4016,17 @@
       "quantity": null,
       "stageRouteIds": [
         "route:559121b74d27e44d777dc759"
+      ]
+    },
+    {
+      "summaryId": "local-route:7fff52f3253ea8d55cb5a12f",
+      "summaryFingerprint": "fee6df9ec88973eebe1350b063e845ff469d6a5906258e2b6aafe88cf3973fab",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingRareItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": 4,
+      "stageRouteIds": [
+        "route:e8550c2c0c074224c654065c"
       ]
     },
     {
@@ -3453,6 +4080,28 @@
       ]
     },
     {
+      "summaryId": "local-route:862113047aa68258f9ed1fe0",
+      "summaryFingerprint": "f6ac886362bff830dede14551eb492be223b7abf39adb86faf9def8e94771aaa",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechJumpHeightMod",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:2efa5be6146439aa446f0c29"
+      ]
+    },
+    {
+      "summaryId": "local-route:8688e7fbe35903d2de5fbddc",
+      "summaryFingerprint": "8499e5c9003c6e7cd846ad743d17351dbaca7b455fba2a7cdb5ade334d333185",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfWarFanGuard",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:cb07c25164c9153ea3b152ce"
+      ]
+    },
+    {
       "summaryId": "local-route:86df8348b195964e36143a1e",
       "summaryFingerprint": "8b2028439b09cfac0be46c65fe50edcbfbd6c17c869e576942dffee77718d697",
       "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisBlueprint",
@@ -3462,6 +4111,17 @@
       "stageRouteIds": [
         "route:3510887326a444468ef93cc4",
         "route:4dea9db205e8d72329c09089"
+      ]
+    },
+    {
+      "summaryId": "local-route:87774b4361f0e31016f4e224",
+      "summaryFingerprint": "f5de4ce418bb3f22f93d56bc43766125027ca6fd21776e33efaf916a996766af",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingUncommonItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": 2,
+      "stageRouteIds": [
+        "route:ab6fb366e3d5cc789eba927c"
       ]
     },
     {
@@ -3524,6 +4184,28 @@
       ]
     },
     {
+      "summaryId": "local-route:8c323ac2c2b110858f1a44ec",
+      "summaryFingerprint": "2bce729caf4c67eec069d3a1ce5d8c1a2eead8f8ca71f2dbafcd611657f54af4",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfWarFanRivet",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:34cafc32cc745aa44cb3e68c"
+      ]
+    },
+    {
+      "summaryId": "local-route:8c55f7a14c810a0d965db148",
+      "summaryFingerprint": "6269f511c7a83afed4b2ac7dd2e90d7b7a1fe828ba93717543640bd9ff13c4e4",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingRareItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "A",
+      "quantity": 2,
+      "stageRouteIds": [
+        "route:a8db2b5385891dcc8c199742"
+      ]
+    },
+    {
       "summaryId": "local-route:8c90f086c5b7a7bd325424f9",
       "summaryFingerprint": "7df0a73d9129db236608dfcb45297d3d6178cf38739073fce5a7dc69635a569a",
       "rewardItemId": "items:/Lotus/Types/Items/Solaris/DebtTokenC",
@@ -3574,6 +4256,28 @@
       ]
     },
     {
+      "summaryId": "local-route:93f140b0812838f3f53bf3fc",
+      "summaryFingerprint": "34a4c87c56c3025c59946891bc840fb4ab09e13b11c069be980e612986175a43",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/LightningStrikeOnKill",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:4ba1bfbc16685541803d6e0f"
+      ]
+    },
+    {
+      "summaryId": "local-route:96500524482f1f3872f6726f",
+      "summaryFingerprint": "856648f6dcb8e729c2de16cb28f6b53e47b46545f774d3da790b053039f407bd",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingCommonItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": 4,
+      "stageRouteIds": [
+        "route:d217add23c7d0eb68c757dc2"
+      ]
+    },
+    {
       "summaryId": "local-route:97962f23f087ae6073cc0583",
       "summaryFingerprint": "315f633e497786ff36f4545e057ca10970a74f9561324ffaea62409999a8ba75",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/SchismKey",
@@ -3583,6 +4287,17 @@
       "stageRouteIds": [
         "route:1124ad6bac3be5025f1ed6f3",
         "route:87617ab4a61ce83631f43ca7"
+      ]
+    },
+    {
+      "summaryId": "local-route:982cff7d92487b110938ee1d",
+      "summaryFingerprint": "66f1ee0ce680cf75a58e782dbe29c53b14d671b5e00754d2ff400997249fd2a3",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:c52658bd7c46781051c8c59d"
       ]
     },
     {
@@ -3609,6 +4324,28 @@
       ]
     },
     {
+      "summaryId": "local-route:99e8639990d1a19dddf06f14",
+      "summaryFingerprint": "be66d0d35e8a1e1b4354012498d9170cd1e8b4960b4cf224181bc6f69a5bbe86",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "B",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:eec91e694bd5205c64f09872"
+      ]
+    },
+    {
+      "summaryId": "local-route:9c1ce66e6b021c211279afd6",
+      "summaryFingerprint": "2cec122eb5fdb6fbe845d0228bdfd80aaed300b48c20de29b58960483d28ced5",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingCommonItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": 2,
+      "stageRouteIds": [
+        "route:09d3f62f271df222036aea1d"
+      ]
+    },
+    {
       "summaryId": "local-route:9c1eb98a3c40966b1688aa11",
       "summaryFingerprint": "7453f0acf38ddbeffe00ab364853f11ea26ddf06ad7992642d5026051f68fbe7",
       "rewardItemId": "items:/Lotus/Upgrades/Focus/PowerLens",
@@ -3619,6 +4356,17 @@
         "route:7fe701f6f98d3fe0abbb7e12",
         "route:bc6f8e0fb36cc3bc83b2b298",
         "route:dfd81a73b75babef55b8166a"
+      ]
+    },
+    {
+      "summaryId": "local-route:9c686587aae28c0fbcd82e5e",
+      "summaryFingerprint": "ff4d328cfdbe0202a2f425ac5b19ea892c50d2e1fa8351e8465d000d6488ee46",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingRareItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:c8dab23fa45d6a9cf2a5190b"
       ]
     },
     {
@@ -3647,6 +4395,28 @@
       ]
     },
     {
+      "summaryId": "local-route:9e3f99437ad102ff66185fa2",
+      "summaryFingerprint": "707470cbd4d6848f250c10268ac6c4a3f67b34512c919032735c9f6ddde1ade6",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingRareItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "B",
+      "quantity": 2,
+      "stageRouteIds": [
+        "route:241380798d000f2387fa2e42"
+      ]
+    },
+    {
+      "summaryId": "local-route:a03b1e6c7d21933721676090",
+      "summaryFingerprint": "62ac98d2220d4d7e104d86947b99bb100c01208f508bcc635b4b1b278b3c7f3a",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponStockItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:f22b369bc982aed80ae96224"
+      ]
+    },
+    {
       "summaryId": "local-route:a055110452dd3c19f5c77b9d",
       "summaryFingerprint": "bb6f6284250c8ccb165a7f9102e30ef8247f3145c5957b73605d2d7b87d9c638",
       "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsBlueprint",
@@ -3656,6 +4426,28 @@
       "stageRouteIds": [
         "route:770eb54cd8556563261d8297",
         "route:a8fae5005dbaaf4a8ccd4b0e"
+      ]
+    },
+    {
+      "summaryId": "local-route:a0f9b4fc0186ed9d6002ce1d",
+      "summaryFingerprint": "a87a7f03a6eafb17f5dd7af8b3d4108b36d89ee506e629ee18670396314d8e5d",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/IceMistOnKill",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:7078f783dfdb310be35445be"
+      ]
+    },
+    {
+      "summaryId": "local-route:a2e1d0c0fba3409424fc6d7f",
+      "summaryFingerprint": "b9374362c2618b61111caae31c26953b54f1d02fd33e2c4287251df406d000b4",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "A",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:1f84b86f81db11a14f3650dc"
       ]
     },
     {
@@ -3708,6 +4500,17 @@
       ]
     },
     {
+      "summaryId": "local-route:a5aad1a66b354c28ec9e3549",
+      "summaryFingerprint": "a618e4c31fa7f294cec451f981424c6bbcebcfe838025858910f4fc4a418f0b4",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/InfWarFanBlueprint",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:26a57048bfd963ccd22df362"
+      ]
+    },
+    {
       "summaryId": "local-route:a5e5e7f62a93cd7840aba341",
       "summaryFingerprint": "ea605c6721423d7187f8388abe749dd7c070481a9056f3ce1451755c610dfb3f",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/Rifle/Event/StatusProcWhileAimingRifleMod",
@@ -3721,6 +4524,28 @@
       ]
     },
     {
+      "summaryId": "local-route:a5f96ab9fff744a95d6793f3",
+      "summaryFingerprint": "ad49d7f808b3cf5cbcf14774780f742141480884157c548fe87e08d42c5583cb",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingCommonItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:ff3018c595523fbd95413bae"
+      ]
+    },
+    {
+      "summaryId": "local-route:a691eb4f6d71e04ec54b3ec4",
+      "summaryFingerprint": "d25163449e821c3b5e9469811b372b634a29b7ad4dc6b4df190f9d2c0c34abcc",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingRareItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": 4,
+      "stageRouteIds": [
+        "route:dac53b8ccc5d29c2ea1d95ca"
+      ]
+    },
+    {
       "summaryId": "local-route:a6fea329d03c6cb6d7a4fc87",
       "summaryFingerprint": "1944ed9b1d098553cd2e584297a8fb5989455d105a75010938b2b3db7e567069",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/Sets/Tek/MeleeTekGravityMod",
@@ -3729,6 +4554,17 @@
       "quantity": null,
       "stageRouteIds": [
         "route:e9a27e09f0ee473d734b6058"
+      ]
+    },
+    {
+      "summaryId": "local-route:a736ea13468f34b1f5726963",
+      "summaryFingerprint": "f9877dceb497cd5c081e7d51689abfe5fb859abbe9c125fa342c6c1ca90cca1b",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:6a004047c8e738c7dc836dd8"
       ]
     },
     {
@@ -3766,6 +4602,28 @@
       ]
     },
     {
+      "summaryId": "local-route:aa1fbfad03c555c4b73df103",
+      "summaryFingerprint": "a70f850fb3ff528251c9d250986e0b224a56333ddd334c87e063b889c75c0946",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlamDamageMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:0a5f6be2334738118c7c8332"
+      ]
+    },
+    {
+      "summaryId": "local-route:aa6a3e2e0cf2ed8f5ac2cc44",
+      "summaryFingerprint": "0d166657dfbc4cacba4b3483bea015a0d1c79156c138cc23561496881a26ffdb",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechBoostEfficiencyMod",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:89c0b3deee1b3f9c34413915"
+      ]
+    },
+    {
       "summaryId": "local-route:ab473f58571fd4f42a159080",
       "summaryFingerprint": "ac3a74333b44759769f25d21e250334bcc0decb3ce10797e6a34119b0cc9fecb",
       "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingCommonItem",
@@ -3788,6 +4646,39 @@
       "stageRouteIds": [
         "route:13ffff08b81b0af8926ab74e",
         "route:a909416a9f7ecb86398f45cb"
+      ]
+    },
+    {
+      "summaryId": "local-route:abc42d7a3dea63e883bd2400",
+      "summaryFingerprint": "7aae6e1f45bf8bf68eefedbe55fc40636becdded778bd08be253b9ada291550d",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlideEfficiencyMod",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:b84e5cff2022891443d01f4c"
+      ]
+    },
+    {
+      "summaryId": "local-route:ac3daa750e9767a71be23794",
+      "summaryFingerprint": "368bbc63ea2a736834e7b210f38627ed30fe020598bb3bbbc611dfd6cdb871c0",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponReceiverItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:835491ec5433bc685512a407"
+      ]
+    },
+    {
+      "summaryId": "local-route:aca42d3376daa7109802e17c",
+      "summaryFingerprint": "e0134fd5a67611a2ccdf79683760553c3c4cbb7df6620930ee9dccc5f61a425a",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingCommonItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": 4,
+      "stageRouteIds": [
+        "route:668ba4ee250c76a41277134c"
       ]
     },
     {
@@ -3827,6 +4718,17 @@
       ]
     },
     {
+      "summaryId": "local-route:b62c3c6cbfb3c469d3076544",
+      "summaryFingerprint": "bced76a3e6915104568a5ecd59210ac39551de66e409d706d0a8242d1f5c763b",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:e487d478d0e36d7697a3b761"
+      ]
+    },
+    {
       "summaryId": "local-route:b685afd5c4ce252d3629ab10",
       "summaryFingerprint": "4d7ff60b5207d4fb8205a255b093f3114059363a7738f22727b51e4e398dd4de",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechBoostMaxMod",
@@ -3846,6 +4748,39 @@
       "quantity": null,
       "stageRouteIds": [
         "route:d3e49273f31293e68404cfbd"
+      ]
+    },
+    {
+      "summaryId": "local-route:b7eb24e142959162ba0f7265",
+      "summaryFingerprint": "018b154a4721e216cc07f3a5d2c939b6c78c3a7a8c58612313004584248f3dfa",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/ToxicBloodOnKill",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:c4ae8f2888544e3b87603526"
+      ]
+    },
+    {
+      "summaryId": "local-route:bb42f85d7b7e569ec699f04f",
+      "summaryFingerprint": "1632bab835babd27a135d8f8579a84cd465948dd472d8c7b31ab20ad2c23e3cf",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:ea64cdfc7686f6865d17dd32"
+      ]
+    },
+    {
+      "summaryId": "local-route:bbaa52b38b85a338c94dc038",
+      "summaryFingerprint": "fb9f276af63ff1bc956c3fa1578ebc541bc7e9316c9d668b88761029204a61e7",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:e487d478d0e36d7697a3b761"
       ]
     },
     {
@@ -3896,6 +4831,83 @@
       ]
     },
     {
+      "summaryId": "local-route:c60167ae4a79aa8a78c6cb97",
+      "summaryFingerprint": "882e42a53dcdb09f373df520fbe8eba2b2fedb5399e67bc4e59a1d6bf961f707",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/WeaponDamageOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:69354d6eacc0eb75786d4b1a"
+      ]
+    },
+    {
+      "summaryId": "local-route:c63c7d870ca1f84d3092c9b9",
+      "summaryFingerprint": "d5235173357c5608373939b2f3de3b563c32d56f817afbc8e6749305c4e9d09b",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingCommonItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:d8d39806bd8198198f458373"
+      ]
+    },
+    {
+      "summaryId": "local-route:c6d1f711b967ebccee23a9d1",
+      "summaryFingerprint": "b80235811c6841eb9dddc85d8407851e95a2ec3c804069667b2a2e48d155aee0",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingCommonItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": 4,
+      "stageRouteIds": [
+        "route:ab615f3ef19229dfa1d4715f"
+      ]
+    },
+    {
+      "summaryId": "local-route:c9f5afc7c800bf24912b994c",
+      "summaryFingerprint": "59a69fd36ea90310c03e08524a031c1bb448429bd0d4fcb73da8f745a353426a",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponReceiverItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:854d83525b9237b33c1e0584"
+      ]
+    },
+    {
+      "summaryId": "local-route:caca6e2bb6a17f7b649c7f63",
+      "summaryFingerprint": "5cdeeb5698924e0f4f460d5a40459a148ee735afff9fca548c96f0340f614356",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:4a8aff4aadc80f834f701045"
+      ]
+    },
+    {
+      "summaryId": "local-route:cb42633ea0a205734914ca75",
+      "summaryFingerprint": "4241e44e126c1154951c603c68efc57389f10eb1f1f394081361b99ba63ac239",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponStockItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:acfd4353f09bf0f8935d5f83"
+      ]
+    },
+    {
+      "summaryId": "local-route:cdd6b7b69d3edd406f5f14d3",
+      "summaryFingerprint": "471b53d3d39ccc9c25abaa5df4e4eb75716027703a198e6d2ab62362b77eccf7",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingCommonItem",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": 3,
+      "stageRouteIds": [
+        "route:4d3a368620a97e872e5a068d"
+      ]
+    },
+    {
       "summaryId": "local-route:d017a930969123cd7fb735f1",
       "summaryFingerprint": "125bcd0620944af208354ca3cc95b18c6d0a609b9e3aea82e3adfc03e3cafa87",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlamDamageMod",
@@ -3918,6 +4930,39 @@
       ]
     },
     {
+      "summaryId": "local-route:d1f63d0e42f36cef522403b7",
+      "summaryFingerprint": "a8f236f415e7301046e77116b5735feb5b012481d14762584ce0b8c71774f372",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponStockItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:0618ab31c8a8942502acb9a5"
+      ]
+    },
+    {
+      "summaryId": "local-route:d2344c92a8a4c80f5790d883",
+      "summaryFingerprint": "ce284d99a9e4a83ef7729642ad08c45dbed219f4a8ca402b13557ff876e4a2c6",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingUncommonItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "B",
+      "quantity": 2,
+      "stageRouteIds": [
+        "route:b17fb1854ee363704c896011"
+      ]
+    },
+    {
+      "summaryId": "local-route:d5559d4b5a5bf0148250ce0e",
+      "summaryFingerprint": "a0f807507218de710786849d7710c895608f5e4d4cc7c0c2862e6ad013bf3c90",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingCommonItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "B",
+      "quantity": 2,
+      "stageRouteIds": [
+        "route:c608d433509ffa4e967686d0"
+      ]
+    },
+    {
       "summaryId": "local-route:d71d1d287bfeca78f38ef06c",
       "summaryFingerprint": "ab94b566815dfc9d64683e916253c29a5fc789753fdfa0f3464a5ffabb59abe0",
       "rewardItemId": "items:/Lotus/Upgrades/Focus/AttackLens",
@@ -3928,6 +4973,259 @@
         "route:7222b00175ae3d20bfff07f6",
         "route:98b51599bcf4c8cf52ebe8d8",
         "route:a887d5a17cb1fbae7b75ed3f"
+      ]
+    },
+    {
+      "summaryId": "local-route:d861127a9b4f3ff6a4d26553",
+      "summaryFingerprint": "54dd70de902931359b0cf929e688d5c4f149335d38addaf05c21fe8d559cb7e4",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/ToxicBloodOnKill",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:0755145256993ae88e485467"
+      ]
+    },
+    {
+      "summaryId": "local-route:dab04a19634d9bf177b6dc20",
+      "summaryFingerprint": "357db70a7a7506322f5abcf748d6736e007753063a3fdb5e53e165be475c51d7",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingUncommonItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": 4,
+      "stageRouteIds": [
+        "route:7f580f5b789675d5e422184e"
+      ]
+    },
+    {
+      "summaryId": "local-route:dafed609f2911fe4c3ddbdd0",
+      "summaryFingerprint": "0b87ed3c8c83586a0ef0741cb91ca00a14472fd0af56b1293225107218c8dbe3",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfWarFanRivet",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:70c28c89916a1a7f620c6c58"
+      ]
+    },
+    {
+      "summaryId": "local-route:db38a7d348bfec49c71356c0",
+      "summaryFingerprint": "1c0fbe9b54686337c1dfeb1f5fee4d0a871a60d13cc11552b88849aede140994",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:eccb137cbbeebe03aeed95f6"
+      ]
+    },
+    {
+      "summaryId": "local-route:dce2f9c065606c0a41e576b8",
+      "summaryFingerprint": "104a156fb8f450d5dc19f7ad213a632af8ae36b86da63ce411b6e1f068dca546",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingUncommonItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "C",
+      "quantity": 4,
+      "stageRouteIds": [
+        "route:26193c766433dce978f58c5b"
+      ]
+    },
+    {
+      "summaryId": "local-route:e09c5ea2fee7ee577417c0b4",
+      "summaryFingerprint": "bf648538deb9bb61fff26a7d72887c1912f6566c097b28797296ccb5d7dbaee2",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:f12afe44705293ce3e77f6c0"
+      ]
+    },
+    {
+      "summaryId": "local-route:e0c9a88eb93d2ade79e032ca",
+      "summaryFingerprint": "1fd46408a4b895ee36e4a7777c9473df0c215b18d8c26e33b6a2e90e62642cbc",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/WeaponDamageOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:928ab28133a7804ad71927f0"
+      ]
+    },
+    {
+      "summaryId": "local-route:e5d8c72b0936fd356e3dd73c",
+      "summaryFingerprint": "6a8462002be59381d63ba1f2020018931295f8314f08ec9e601aadc9f2753934",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechBoostMaxMod",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:99632438af44d98ffec5d966"
+      ]
+    },
+    {
+      "summaryId": "local-route:e7ab97e540cfdb4d65167664",
+      "summaryFingerprint": "f9634bc434c017554ddbc8398a0bdd914b91ec05874bf02ed882c15fc063033c",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:4049a536b0285a1357ed731d"
+      ]
+    },
+    {
+      "summaryId": "local-route:e95b0c8ca47e0b29232f60d3",
+      "summaryFingerprint": "84d5f59f82853ad08314881fdb10961da0e60eabc49bf7481cce407ad0c30b71",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/BurningCystOnKill",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:0d66b74df0ccbcc437a19eeb"
+      ]
+    },
+    {
+      "summaryId": "local-route:eaf5bb273a3caf05c512bcb7",
+      "summaryFingerprint": "098efe764f31d7180ce87082bc0e6452a0bb4ae3e3ee06f32779e08b22c2fe2d",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:c82b0bfa507cfbcba8213f94"
+      ]
+    },
+    {
+      "summaryId": "local-route:ebd5072a846387dfe4271f48",
+      "summaryFingerprint": "43b3ee7d28cf5672defbade36a383253d95158254b3f4aa6a0c5425759fb08e1",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/InfSniperRifleBlueprint",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:754062b0af338c000f2ce927"
+      ]
+    },
+    {
+      "summaryId": "local-route:efc98b6d38cbded232e19bd2",
+      "summaryFingerprint": "d9361b563d318f2fe308ab36278c82f7acbb301bfa461ad7c40e6cbd4b71d17b",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlideDamageMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:804b8c52b96756eb47d063fb"
+      ]
+    },
+    {
+      "summaryId": "local-route:f1c0f53e0a7ab73cb486567d",
+      "summaryFingerprint": "8095f22c0e64bb378401423eb5dc1d0ae911808dc85cb771a24f279dd8715a91",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:9ac1c0828a3edef7987d6828"
+      ]
+    },
+    {
+      "summaryId": "local-route:f6398ed64d12f87ec072e647",
+      "summaryFingerprint": "f975fbe3f766d1854b42255cf2516b9a68dcb2a0cf6b7deb1ec3d49be16b7273",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponBarrelItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:1eabc95210c61707534a3d23"
+      ]
+    },
+    {
+      "summaryId": "local-route:f65b3193efb0a610903e19bb",
+      "summaryFingerprint": "41234eb2ba8320e0526ae823b8db6409a4209db9c9c497b93b8d6a567bf9d8f4",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingUncommonItem",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "A",
+      "quantity": 2,
+      "stageRouteIds": [
+        "route:0dbcb255f5afc44ba26612dc"
+      ]
+    },
+    {
+      "summaryId": "local-route:f7e535cad056f271219fc497",
+      "summaryFingerprint": "f5e98ef8c7a7ef0f0649faa52c3daf62c5a76bc066a86f2acfeb91670d31eed4",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlideSpeedMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:014f0d4f457bc109c8ba9da9"
+      ]
+    },
+    {
+      "summaryId": "local-route:f91c33b0998fe0653a0aa35a",
+      "summaryFingerprint": "009f6a718b8ddc2b0e5192ecc34f3da8dc5ab889ad02ca78e2d27c7fb874aa92",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponBarrelItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:c3a6143c3dc75b402aa6519e"
+      ]
+    },
+    {
+      "summaryId": "local-route:fa5fc669a906fd08b2a1df10",
+      "summaryFingerprint": "84091dcf0b06279d8bbbf64d94eb8e785937b12aa6b126f7b3ba16ed66b3cf21",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Necraloids/NecraloidStandingUncommonItem",
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "rotation": "A",
+      "quantity": 4,
+      "stageRouteIds": [
+        "route:4dfbbe3132d76655cd715fcc"
+      ]
+    },
+    {
+      "summaryId": "local-route:fb50a66c046edf0732cedc88",
+      "summaryFingerprint": "5b0bdc247f78368b5f825aadd8b6ffc30974cd4a6948c612ac7a35ccfbfeae8d",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnResidualContact",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "C",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:c82b0bfa507cfbcba8213f94"
+      ]
+    },
+    {
+      "summaryId": "local-route:fc8b2a3ee123e722efede231",
+      "summaryFingerprint": "dc57e0ab409b5823921be6095d3a0bdfca34d59b14ea74173ae7f28c5c2d3302",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlideDamageMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:b86b9b56f4923a57d0f59542"
+      ]
+    },
+    {
+      "summaryId": "local-route:fdbef303d6f72a82fc590099",
+      "summaryFingerprint": "dfeca0636620c8817b870e281126d70c3731a11764fa1a98572773ff64461ac7",
+      "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/IceMistOnKill",
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "rotation": "B",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:11d8bc4d461d79eff85e048b"
+      ]
+    },
+    {
+      "summaryId": "local-route:ffb91ae68779e09b51c152cd",
+      "summaryFingerprint": "18b9045d46f4e6164d8be65b800b1b113171e82f5b410ea8f5f73b9ef7a83d08",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlamDamageMod",
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "rotation": "A",
+      "quantity": null,
+      "stageRouteIds": [
+        "route:a23b51c7a2eee90e1704675f"
       ]
     }
   ]

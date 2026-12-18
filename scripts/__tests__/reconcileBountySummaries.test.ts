@@ -41,3 +41,19 @@ describe("bounty summary reconciliation", () => {
             expect(reconcileBountySummaries([summary, stage(1, .25)], [row(1, .25)])).toContain(summary);
     });
 });
+
+
+describe("Isolation Vault final-stage summaries", () => {
+    it("reconciles a published final stage without inventing a numeric stage", () => {
+        const id = "data:bounty/deimos/level-30-40-isolation-vault";
+        const summary = { ...legacy, sourceId: id };
+        const final = { ...stage(1, .25), sourceId: id, context: { rotation: "C", stageLabel: "Final Stage" } };
+        const official = { ...row(1, .25), sourceId: id, section: "Cambion Drift Bounty Rewards", stage: "Final Stage" };
+        const crosswalk: BountySummaryCrosswalk[] = [];
+        expect(reconcileBountySummaries([summary, final], [official], e => crosswalk.push(e))).toEqual([final]);
+        expect(() => auditBountySummaryCrosswalk([final], [official], crosswalk)).not.toThrow();
+        expect(reconcileBountySummaries([summary, final], [{ ...official, chance: .5 }])).toContain(summary);
+        const other = { ...final, sourceId };
+        expect(reconcileBountySummaries([{ ...summary, sourceId }, other], [row(1, .25)])).toHaveLength(2);
+    });
+});

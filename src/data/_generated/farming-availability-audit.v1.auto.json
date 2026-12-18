@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 15356,
-  "routeCount": 52136,
+  "routesWithInheritedGates": 15178,
+  "routeCount": 51958,
   "byAvailability": {
     "currently-inaccessible": 67,
     "event-limited": 1601,
     "permanent": 36373,
     "retired": 30,
     "rotational": 457,
-    "unknown": 13608
+    "unknown": 13430
   },
   "byPrerequisites": {
     "known": 6058,
-    "partially-known": 17060,
+    "partially-known": 16882,
     "unknown": 29018
   },
   "bySourceKind": {
@@ -54,7 +54,7 @@
       "event-limited": 1451,
       "permanent": 8567,
       "rotational": 34,
-      "unknown": 3359
+      "unknown": 3181
     },
     "nightwave": {
       "permanent": 6,
@@ -101,19 +101,15 @@
     },
     {
       "sourceId": "data:bounty/deimos/level-40-50-arcana-isolation-vault",
-      "routes": 139
+      "routes": 129
     },
     {
       "sourceId": "data:bounty/deimos/level-50-60-arcana-isolation-vault",
-      "routes": 133
+      "routes": 123
     },
     {
       "sourceId": "data:bounty/deimos/level-30-40-arcana-isolation-vault",
-      "routes": 121
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
-      "routes": 103
+      "routes": 111
     },
     {
       "sourceId": "data:vendor/syndicate/solaris-united",
@@ -124,20 +120,12 @@
       "routes": 98
     },
     {
-      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
-      "routes": 95
-    },
-    {
       "sourceId": "data:dojo/research",
       "routes": 94
     },
     {
       "sourceId": "data:bounty/deimos/level-25-30-cambion-drift-bounty",
       "routes": 93
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
-      "routes": 88
     },
     {
       "sourceId": "data:vendor/syndicate/entrati",
@@ -236,8 +224,16 @@
       "routes": 51
     },
     {
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
+      "routes": 49
+    },
+    {
       "sourceId": "data:vendor/syndicate/cephalon-suda",
       "routes": 48
+    },
+    {
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "routes": 46
     },
     {
       "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
@@ -262,6 +258,10 @@
     {
       "sourceId": "data:vendor/syndicate/the-quills",
       "routes": 44
+    },
+    {
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "routes": 43
     },
     {
       "sourceId": "data:conclave/typhoon",

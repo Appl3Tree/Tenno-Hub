@@ -1,3 +1,4 @@
+import { auditIsolationVaultRelicSummaries, type VaultRelicSummary } from "./lib/isolationVaultRelicSummaries";
 import { buildConclaveVariantSlotCrosswalk } from "./lib/conclaveResourceRewards";
 import { buildWeeklyTrackBoosters, buildWeeklyTrackBoosterReviews } from "./lib/weeklyTrackBoosters";
 import { buildRestorativeBatchRecipes } from "./lib/restorativeBatchRecipes";
@@ -227,6 +228,12 @@ if (candidate) {
         || vaultedCrosswalk.relicDefinitionsSha256 !== sha256SourceText(relicBytes.toString("utf8"))
         || vaultedCrosswalk.officialSource !== "https://www.warframe.com/droptables") throw new Error("Stale vaulted relic crosswalk.");
     auditVaultedRelicLocations(vaultedCrosswalk.entries, routes, official.rows, JSON.parse(relicBytes.toString("utf8")), relicVaultStatus);
+    const isolationRelics = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/isolation-vault-relic-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+        schemaVersion: number; officialSha256: string; relicDefinitionsSha256: string; officialSource: string; entries: VaultRelicSummary[] };
+    if (isolationRelics.schemaVersion !== 1 || isolationRelics.officialSha256 !== official.sha256
+        || isolationRelics.relicDefinitionsSha256 !== sha256SourceText(relicBytes.toString("utf8"))
+        || isolationRelics.officialSource !== "https://www.warframe.com/droptables") throw new Error("Stale Isolation Vault relic crosswalk.");
+    auditIsolationVaultRelicSummaries(isolationRelics.entries, routes, official.rows, JSON.parse(relicBytes.toString("utf8")));
     const relicReport = JSON.parse(await readFile("scripts/data/acquisition-overhaul/relic-opening-facts.v1.auto.json", "utf8"));
     if (JSON.stringify(relicFacts.report) !== JSON.stringify(relicReport)
         || JSON.stringify(relicFacts.routes) !== JSON.stringify(routes))
