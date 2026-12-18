@@ -10,6 +10,9 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.sourceKind === "mission" && route.sourceId === "data:key/abyssal-beacon" && route.availability === "available"
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 34: Abyss of Dagath" && e.confidence === "verified")
+        && route.prerequisites.some(p => p.id === "activity_abyssal_zone")) return "permanent";
     if (route.sourceKind === "mission" && route.sourceId === "data:sortie" && route.availability === "available"
         && route.evidence.some(e => e.source === "official" && e.dataset === "Sortie published reward table" && e.confidence === "verified")
         && route.evidence.some(e => e.dataset === "Warframe Wiki: Sortie" && e.confidence === "verified")) return "rotational";

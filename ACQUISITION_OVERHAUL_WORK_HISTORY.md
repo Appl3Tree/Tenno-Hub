@@ -272,3 +272,7 @@ The official table repeats the 2X label for the common and uncommon Forma Bluepr
 ## Sortie daily reward table
 
 Reconciled 12 mapped item rewards and the separate 4,000 Endo payout against all 17 published rows. Seven prior reviews have traceable migrations. The official Update 35 notes establish The War Within and Mastery Rank 5 requirements. No Oro node requirement is established. Three booster labels and Legendary Core remain blocked for exact identity research. See the Sortie review and source-gap ledgers.
+
+## Abyssal Zone and Scaldra objectives
+
+Reconciled three Normal Vainthorn slots and added three Steel Path outcomes from the official Update 34 quantities. Steel Path probabilities remain unpublished. The Beacon is a host-consumed access condition with a 5,000 Standing purchase price. Two Scaldra Gas Can rows are verified as mission-local pickups from the official Update 38 Faceoff objective description.

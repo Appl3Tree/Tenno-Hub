@@ -20,14 +20,14 @@
   },
   "matched": 34843,
   "unchangedRoutes": 32642,
-  "unmatched": 9184,
+  "unmatched": 9181,
   "ambiguous": 0,
   "correctedRoutes": 1686,
   "conflictingOfficialContexts": 26,
   "gapCountsByReason": {
     "reward-label-not-mapped": 4352,
     "reward-route-missing": 3276,
-    "context-mismatch": 309,
+    "context-mismatch": 306,
     "ambiguous-reward-identity": 14,
     "source-route-missing": 1223,
     "source-identity-unregistered": 10,
@@ -35,9 +35,9 @@
   },
   "gapCountsByIdentityResolution": {
     "canonical-missing": 5046,
-    "canonical-exact": 4023,
+    "canonical-exact": 4021,
     "canonical-ambiguous": 15,
-    "source-alias-exact": 126
+    "source-alias-exact": 125
   },
   "bySection": {
     "Missions": {
@@ -52,7 +52,7 @@
     },
     "Keys": {
       "matched": 258,
-      "unmatched": 302,
+      "unmatched": 299,
       "ambiguous": 0
     },
     "Dynamic Location Rewards": {
@@ -117,7 +117,7 @@
     }
   },
   "addedRoutes": 4021,
-  "additionsWithheldForOfficialConflicts": 2,
+  "additionsWithheldForOfficialConflicts": 0,
   "rowsResolvedByOfficialAdditions": 4083,
   "rowsResolvedByRelicReconciliation": 1534,
   "rowsResolvedByCurrencyPayouts": 2649,
@@ -125,11 +125,11 @@
   "rowsResolvedByRegionalBosses": 10,
   "ambiguousRelicLocations": 0,
   "rowsCoveredByOfficialEvidence": 43137,
-  "unmatchedAfterOfficialAdditions": 890,
+  "unmatchedAfterOfficialAdditions": 887,
   "unresolvedGapCountsByReason": {
     "ambiguous-reward-identity": 14,
-    "conflicting-official-rows": 24,
-    "context-mismatch": 12,
+    "conflicting-official-rows": 22,
+    "context-mismatch": 11,
     "reward-label-not-mapped": 261,
     "source-route-missing": 587
   },

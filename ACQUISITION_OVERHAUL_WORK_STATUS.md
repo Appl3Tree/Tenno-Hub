@@ -4,12 +4,12 @@
 
 The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding validated commit is `5d0937b2`.
 
-The candidate contains 24,550 identities, 52,035 routes and 1,876 recipes. There are 10,442 scoped field reviews covering 13,331 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,459 identities are in progress, 19,165 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is `a7ceed1d84ded6bcb8d42d185b21384339adf0b45ee7b60852e958752b8ed00a`; the uncompressed audit SHA256 is `01eee4411a181244e3ff8aee58c19ed729002e47745acc2f7826359e8578c652`.
+The candidate contains 24,550 identities, 52,040 routes and 1,876 recipes. There are 10,448 scoped field reviews covering 13,337 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,461 identities are in progress, 19,163 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is `1044b072aab3e26c48b848c75f9c596387841fa449dc4d80e7f67a7fc1528b36`; the uncompressed audit SHA256 is `de457af4405c8b0609ccb137b09025b0e4bbde03ec9a087da27b7c4706b3a992`.
 
 | Milestone | State |
 | --- | --- |
 | M0 | In progress. Census and dependency closure exist. Browser performance comparison remains open. |
-| M1 | In progress. The source queue has 898 records, including 627 pending, 237 in progress, 22 blocked and 12 verified. |
+| M1 | In progress. The source queue has 895 records, including 622 pending, 237 in progress, 22 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
 | M4 | In progress. Shared details, grouped regional methods and the Void Surplus reward table exist. Broader journeys remain open. |

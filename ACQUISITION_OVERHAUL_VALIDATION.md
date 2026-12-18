@@ -307,3 +307,7 @@ Six focused tests across three files passed. Candidate and both baseline audits,
 ## Sortie checkpoint
 
 Three Sortie tests and nine availability/recommendation tests passed. The production build, candidate and both baseline audits, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, and scoped ESLint passed. An initial test caught the Endo availability being overwritten; the generator was corrected. A second audit caught an initialization-order error, which was corrected. Full regression and independent/browser acceptance remain open.
+
+## Abyssal Zone checkpoint
+
+Nine focused tests across three files passed. Production build, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, scoped ESLint, and candidate and both baseline audits passed. Steel Path relative odds remain unpublished in the reviewed sources. Full regression and independent/browser acceptance remain open.

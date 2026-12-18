@@ -1,3 +1,4 @@
+import { normalizeAbyssalRows, reconcileAbyssalVainthorn, buildAbyssalReviews } from "../lib/abyssalVainthorn";
 import { normalizeKullervoRows, reconcileKullervoBane, buildKullervoBaneReviews } from "../lib/kullervoBane";
 import { reconcileSortie, buildSortieReviews } from "../lib/sortieRewards";
 import { normalizeIcebindRows, reconcileIcebind, buildIcebindReviews } from "../lib/icebindRewards";
@@ -353,7 +354,7 @@ async function main(): Promise<void> {
         });
     }
 
-    const officialRows = normalizeMesoD1FormaRows(normalizeKullervoRows(normalizeIcebindRows(normalizeOrphixRows(normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"])))))));
+    const officialRows = normalizeAbyssalRows(normalizeMesoD1FormaRows(normalizeKullervoRows(normalizeIcebindRows(normalizeOrphixRows(normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"]))))))));
     const hallowedSlots = new Map<string, { sourceId: string; rotation?: string; label: string; slotChances: number[]; chance: number }>();
     for (const row of officialRows) {
         if (row.originalSlotChance === undefined || !row.combinedSlotChances) continue;
@@ -969,7 +970,9 @@ async function main(): Promise<void> {
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
     const icebind = reconcileIcebind(applyHallowedFlameAccess(arcaneProjections.routes), officialRows, effectiveCatalog.recordsById);
     const kullervo = reconcileKullervoBane(icebind.routes, officialRows);
-    const publishableRoutes = reconcileSortie(kullervo.routes, officialRows);
+    const publishableRoutes = reconcileSortie(reconcileAbyssalVainthorn(kullervo.routes, officialRows), officialRows);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/abyssal-vainthorn-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildAbyssalReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/sortie-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildSortieReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/meso-d1-forma-reviews.v1.auto.json.gz"),

@@ -8,16 +8,16 @@ The baseline is `54eea79a168747c2e6124b9d162d778914f87c82`. The audit unions can
 | --- | ---: | ---: |
 | Canonical identities | 24,550 | 24,550 |
 | Displayable inventory | 5,998 | 5,997 |
-| Routes | 46,588 | 52,035 |
+| Routes | 46,588 | 52,040 |
 | Recipes | 1,829 | 1,876 |
 | Direct route identities | 5,167 | 9,136 |
 | Recipe-only identities | 1,296 | 1,308 |
 | Neither recorded | 18,087 | 14,106 |
 | Unknown chance routes | 6,940 | 3,865 |
 | Conditional chance routes | 4,704 | 8,807 |
-| Unknown availability routes | 42,346 | 22,734 |
-| Unknown prerequisite routes | 45,155 | 22,381 |
-| Unrecorded quantity routes | 40,554 | 13,603 |
+| Unknown availability routes | 42,346 | 22,733 |
+| Unknown prerequisite routes | 45,155 | 22,369 |
+| Unrecorded quantity routes | 40,554 | 13,602 |
 
 Qualitative dependency closure finds 594 permanent and 361 conditional paths at baseline, and 1,845 permanent and 491 conditional paths in the candidate. It follows recipe and relic dependencies and excludes unclassified or unavailable routes. It ignores quantities, balances, progression and live windows. These paths do not establish completeness.
 
@@ -263,3 +263,7 @@ The common and uncommon Forma Blueprint slots retain their distinct quantities a
 ## Sortie reward table
 
 All 17 published rows reconcile to 12 exact item identities, one 4,000 Endo payout and four unresolved identities. The daily completion table totals 100%. The item routes record quantities, eligibility and daily access; the Endo payout is stored separately. Three booster labels and Legendary Core remain blocked until exact importable identities can be established. Seven prior reviews retain their original fingerprints in the migration ledger. [Published drop tables](https://www.warframe.com/droptables) and [Update 35 access changes](https://www.warframe.com/en/patch-notes/pc/35-0-0).
+
+## Abyssal Zone and Scaldra objectives
+
+The published Normal Vainthorn slots award 6, 7 or 8 at 33.3%, 33.4% and 33.3%. Update 34 separately lists Steel Path quantities of 8, 11 and 12 without relative probabilities. The Steel Path routes retain unpublished odds. A Rank 2 pledged Syndicate sells the Beacon for 5,000 Standing, and the host consumes one on completion. Extra Defixios do not increase the reward. The two Scaldra Gas Can drops are mission-local Faceoff objectives. [Update 34](https://www.warframe.com/en/patch-notes/pc/34-0-0), [Update 38](https://www.warframe.com/en/patch-notes/pc/38-0-0), [published drop tables](https://www.warframe.com/droptables).

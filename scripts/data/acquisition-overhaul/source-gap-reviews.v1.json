@@ -630,6 +630,40 @@
         }
       ],
       "nextAction": "Find an authoritative exact catalog identity for Resource Drop Chance Booster before creating an item route. Do not substitute a generic booster or another core."
+    },
+    {
+      "key": "official-drop-table:2c41ac54a1179f32a61564ef26a61057a48a7c74579ad285c9c17a14a385caac:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Scaldra gas carrier guarantees a Gas Can"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+          "scope": "Faceoff Data Burn requires delivering dropped Gas Cans to the generator"
+        }
+      ],
+      "nextAction": "Recheck if Gas Cans become persistent inventory items or the published drop changes."
+    },
+    {
+      "key": "official-drop-table:52dfd20413cb27a9a8809417f704c7694e5da6d3ffbcfe2644d4cdfd27ce9df9:1",
+      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "status": "verified",
+      "disposition": "mission-local pickup",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Scaldra gas carrier guarantees a Gas Can"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+          "scope": "Faceoff Data Burn requires delivering dropped Gas Cans to the generator"
+        }
+      ],
+      "nextAction": "Recheck if Gas Cans become persistent inventory items or the published drop changes."
     }
   ]
 }
