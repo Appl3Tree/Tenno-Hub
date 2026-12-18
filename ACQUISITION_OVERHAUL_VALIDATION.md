@@ -16,6 +16,10 @@ Two mod slots now retain the published 4.42% conditional chance and 100% source 
 
 The Flow slot preserves its 1.01% conditional probability and 3% source trigger. Arcane Fury retains separate 13.76% kill and 11.24% capture outcomes. The redundant local kill projection is archived with its fingerprint. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed. The published-probability lead report excludes explicitly unpublished chances.
 
+## Syzygy table separation
+
+Full-table fingerprints link the two Syzygy distributions to exact WFCD table IDs. Eleven redundant item projections were archived and 22 table-specific slots retained. The source rolls are 5% and 20%; enemy variant access remains unconfirmed. Focused tests, candidate and search audits, availability and obtainability checks, production build, scoped lint and progress checks passed.
+
 ## Checks
 
 - Baseline and candidate audits use the pinned base and current recipes respectively. Candidate generation and fingerprint validation pass.

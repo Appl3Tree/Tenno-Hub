@@ -1,0 +1,1373 @@
+{
+  "schemaVersion": 1,
+  "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "entries": [
+    {
+      "original": {
+        "id": "local-route:50e1c7759a060ffcb1fd4e66",
+        "rewardItemId": "mods:/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+        "rewardAlias": {
+          "value": "Metal Fiber",
+          "scope": "exact-source",
+          "sourceDataset": "json/Mods.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemymod/syzygy-sniper-ranger",
+        "sourceKind": "enemy",
+        "context": {
+          "tableId": "json/Mods.json",
+          "enemyId": "data:enemymod/syzygy-sniper-ranger",
+          "locationLabel": "Syzygy Sniper Ranger"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+            "field": "drops[19].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+            "field": "drops[19].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+            "field": "drops[19].rarity",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+            "field": "drops[19].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+            "field": "drops[31].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+            "field": "drops[31].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+            "field": "drops[31].rarity",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+            "field": "drops[31].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          }
+        ]
+      },
+      "fingerprint": "259ed5047b5dad44e903431fc683a0d87db7b9f3162e5a80827b88af66084d3c",
+      "targetIds": [
+        "route:53003ef99da76773ebfc5cba",
+        "route:b304993fa8315ca9bfa2f389"
+      ]
+    },
+    {
+      "original": {
+        "id": "local-route:8dce3bd99294f083db3f30bb",
+        "rewardItemId": "mods:/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+        "rewardAlias": {
+          "value": "Guardian Derision",
+          "scope": "exact-source",
+          "sourceDataset": "json/Mods.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemymod/syzygy-sniper-ranger",
+        "sourceKind": "enemy",
+        "context": {
+          "tableId": "json/Mods.json",
+          "enemyId": "data:enemymod/syzygy-sniper-ranger",
+          "locationLabel": "Syzygy Sniper Ranger"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Types/Sentinels/SentinelPrecepts/Guardian",
+            "field": "drops[18].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Types/Sentinels/SentinelPrecepts/Guardian",
+            "field": "drops[18].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Types/Sentinels/SentinelPrecepts/Guardian",
+            "field": "drops[18].rarity",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Types/Sentinels/SentinelPrecepts/Guardian",
+            "field": "drops[18].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Types/Sentinels/SentinelPrecepts/Guardian",
+            "field": "drops[31].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Types/Sentinels/SentinelPrecepts/Guardian",
+            "field": "drops[31].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Types/Sentinels/SentinelPrecepts/Guardian",
+            "field": "drops[31].rarity",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Types/Sentinels/SentinelPrecepts/Guardian",
+            "field": "drops[31].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+            "field": "drops[18].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+            "field": "drops[18].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+            "field": "drops[18].rarity",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+            "field": "drops[18].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+            "field": "drops[31].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+            "field": "drops[31].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+            "field": "drops[31].rarity",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+            "field": "drops[31].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          }
+        ]
+      },
+      "fingerprint": "aab785cb7e30d55028b83dfa5c0ec7dd18318950b27191f30b4395e95ffd6afe",
+      "targetIds": [
+        "route:d9bcdf8a9d4315be4f3584a3",
+        "route:e24e6e0550e042ea14f8e6e2"
+      ]
+    },
+    {
+      "original": {
+        "id": "local-route:9f0c4ea763546fdff76823d9",
+        "rewardItemId": "mods:/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+        "rewardAlias": {
+          "value": "Rapid Resilience",
+          "scope": "exact-source",
+          "sourceDataset": "json/Mods.json",
+          "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+          "evidence": {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+            "field": "items display metadata",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemymod/syzygy-sniper-ranger",
+        "sourceKind": "enemy",
+        "context": {
+          "tableId": "json/Mods.json",
+          "enemyId": "data:enemymod/syzygy-sniper-ranger",
+          "locationLabel": "Syzygy Sniper Ranger"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "unknown",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "alecaframe",
+            "dataset": "custom/basic.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+            "field": "items display metadata",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+            "field": "drops[18].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+            "field": "drops[18].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+            "field": "drops[18].rarity",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+            "field": "drops[18].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+            "field": "drops[30].chance",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+            "field": "drops[30].location",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+            "field": "drops[30].rarity",
+            "confidence": "verified"
+          },
+          {
+            "source": "alecaframe",
+            "dataset": "json/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+            "field": "drops[30].type",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-items/raw/Mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
+            "field": "name",
+            "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "confidence": "inferred"
+          }
+        ]
+      },
+      "fingerprint": "102d74d4b0394437f023e89a18db14e5e64c5afe67013b9099b34e2f0195c261",
+      "targetIds": [
+        "route:f13815057812f61dba74c34e",
+        "route:bcdf8c864faf8fdd7896752a"
+      ]
+    },
+    {
+      "original": {
+        "id": "route:085673b2665430cf01b5afaa",
+        "rewardItemId": "mods:/Lotus/Upgrades/Mods/Shotgun/WeaponStunChanceMod",
+        "rewardAlias": {
+          "value": "Shotgun Savvy",
+          "scope": "exact-source",
+          "sourceDataset": "external/warframe-drop-data/raw/modLocations.json",
+          "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+          "evidence": {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Shotgun/WeaponStunChanceMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemymod/syzygy-sniper-ranger",
+        "sourceKind": "enemy",
+        "context": {
+          "tableId": "modLocations/Syzygy Sniper Ranger/09f50147262a986f8c2ce365a5ebd663",
+          "enemyId": "data:enemymod/syzygy-sniper-ranger"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Shotgun/WeaponStunChanceMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "7e5b4b13cb5e2ec4aef65b5bfa82e7f27ea6dd5171a74af90ecd3bfa8760ae4e",
+      "targetIds": [
+        "route:3d24b16962b953a73ba2d37e",
+        "route:b59a907d91e3ec62631de0da"
+      ]
+    },
+    {
+      "original": {
+        "id": "route:10836382389eabecffb05877",
+        "rewardItemId": "mods:/Lotus/Upgrades/Mods/Melee/WeaponSlashDamageMod",
+        "rewardAlias": {
+          "value": "Jagged Edge",
+          "scope": "exact-source",
+          "sourceDataset": "external/warframe-drop-data/raw/modLocations.json",
+          "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+          "evidence": {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponSlashDamageMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemymod/syzygy-sniper-ranger",
+        "sourceKind": "enemy",
+        "context": {
+          "tableId": "modLocations/Syzygy Sniper Ranger/07c3d230f47f4ce18e46a4116fb3ef1f",
+          "enemyId": "data:enemymod/syzygy-sniper-ranger"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponSlashDamageMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "5d56cbb6700e528806428a48e9e59b19055fa205cae099bb7afab424ba384ace",
+      "targetIds": [
+        "route:a310cbc41808f143f6c2abf8",
+        "route:156acbc31f794505709d41c7"
+      ]
+    },
+    {
+      "original": {
+        "id": "route:24b0d77be821f05b49b5f558",
+        "rewardItemId": "mods:/Lotus/Upgrades/Mods/Shotgun/WeaponFreezeDamageMod",
+        "rewardAlias": {
+          "value": "Chilling Grasp",
+          "scope": "exact-source",
+          "sourceDataset": "external/warframe-drop-data/raw/modLocations.json",
+          "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+          "evidence": {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Shotgun/WeaponFreezeDamageMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemymod/syzygy-sniper-ranger",
+        "sourceKind": "enemy",
+        "context": {
+          "tableId": "modLocations/Syzygy Sniper Ranger/09f50147262a986f8c2ce365a5ebd663",
+          "enemyId": "data:enemymod/syzygy-sniper-ranger"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Shotgun/WeaponFreezeDamageMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "5cfbad033bc13db30c8d72a50e2ab79ef9b8821adf3e8dd93d8ac7e9039b29b3",
+      "targetIds": [
+        "route:9fbb3c1821d7c4c59fc8c466",
+        "route:f66e193de423407afde67081"
+      ]
+    },
+    {
+      "original": {
+        "id": "route:2ab9b7a66894e9f091de3bb6",
+        "rewardItemId": "mods:/Lotus/Upgrades/Mods/Rifle/WeaponCritDamageMod",
+        "rewardAlias": {
+          "value": "Vital Sense",
+          "scope": "exact-source",
+          "sourceDataset": "external/warframe-drop-data/raw/modLocations.json",
+          "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+          "evidence": {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Rifle/WeaponCritDamageMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemymod/syzygy-sniper-ranger",
+        "sourceKind": "enemy",
+        "context": {
+          "tableId": "modLocations/Syzygy Sniper Ranger/07c3d230f47f4ce18e46a4116fb3ef1f",
+          "enemyId": "data:enemymod/syzygy-sniper-ranger"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Rifle/WeaponCritDamageMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "9c64256da41016e07597a0b67e55f81a8681adc8b9977c56af957f05fd67ff0f",
+      "targetIds": [
+        "route:a64fc2199aa7b3219a021dbf",
+        "route:8a8173c284bdf9dff28673b2"
+      ]
+    },
+    {
+      "original": {
+        "id": "route:5ee722a106af4ec4ff48d582",
+        "rewardItemId": "mods:/Lotus/Upgrades/Mods/Pistol/WeaponArmorPiercingDamageMod",
+        "rewardAlias": {
+          "value": "No Return",
+          "scope": "exact-source",
+          "sourceDataset": "external/warframe-drop-data/raw/modLocations.json",
+          "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+          "evidence": {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Pistol/WeaponArmorPiercingDamageMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemymod/syzygy-sniper-ranger",
+        "sourceKind": "enemy",
+        "context": {
+          "tableId": "modLocations/Syzygy Sniper Ranger/09f50147262a986f8c2ce365a5ebd663",
+          "enemyId": "data:enemymod/syzygy-sniper-ranger"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Pistol/WeaponArmorPiercingDamageMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "6cb4c0a35be65cb17152ae58ee6f988c1af2eac2fecb0a0f8325934236cbbc9a",
+      "targetIds": [
+        "route:3154ddedec07f09fde43728a",
+        "route:11df4fdf5411530585f19819"
+      ]
+    },
+    {
+      "original": {
+        "id": "route:625303b6703b1496abd90371",
+        "rewardItemId": "mods:/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+        "rewardAlias": {
+          "value": "Fury",
+          "scope": "exact-source",
+          "sourceDataset": "external/warframe-drop-data/raw/modLocations.json",
+          "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+          "evidence": {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemymod/syzygy-sniper-ranger",
+        "sourceKind": "enemy",
+        "context": {
+          "tableId": "modLocations/Syzygy Sniper Ranger/09f50147262a986f8c2ce365a5ebd663",
+          "enemyId": "data:enemymod/syzygy-sniper-ranger"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "a010461b25496f810a84db0a69c7006f46f6aabff9a794c55061e1e95ecf1f49",
+      "targetIds": [
+        "route:0edf2fcd815b7f22e41b2361",
+        "route:b9e88c7833e8b4c94d882bb7"
+      ]
+    },
+    {
+      "original": {
+        "id": "route:9589f0a4a2c62cc721f1989b",
+        "rewardItemId": "mods:/Lotus/Upgrades/Mods/Pistol/WeaponCritChanceMod",
+        "rewardAlias": {
+          "value": "Pistol Gambit",
+          "scope": "exact-source",
+          "sourceDataset": "external/warframe-drop-data/raw/modLocations.json",
+          "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+          "evidence": {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Module:Mods/data",
+            "recordPath": "/Lotus/Upgrades/Mods/Pistol/WeaponCritChanceMod",
+            "field": "Name and InternalName",
+            "sourceUrl": "https://wiki.warframe.com/w/Module:Mods/data",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemymod/syzygy-sniper-ranger",
+        "sourceKind": "enemy",
+        "context": {
+          "tableId": "modLocations/Syzygy Sniper Ranger/09f50147262a986f8c2ce365a5ebd663",
+          "enemyId": "data:enemymod/syzygy-sniper-ranger"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "warframe-wiki",
+            "dataset": "Warframe Wiki: Module:Mods/data",
+            "recordPath": "/Lotus/Upgrades/Mods/Pistol/WeaponCritChanceMod",
+            "field": "Name and InternalName",
+            "sourceUrl": "https://wiki.warframe.com/w/Module:Mods/data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "2b345faf09cda38483ef458f509a9ebb9e062e13ca138c8273f4e1b73d7444e4",
+      "targetIds": [
+        "route:b9ed273ecc5e6081c7c5bbce",
+        "route:140367ec6126b26485b224d7"
+      ]
+    },
+    {
+      "original": {
+        "id": "route:a81ea7476bc43f3229fe4ac6",
+        "rewardItemId": "mods:/Lotus/Upgrades/Mods/Rifle/WeaponToxinDamageMod",
+        "rewardAlias": {
+          "value": "Infected Clip",
+          "scope": "exact-source",
+          "sourceDataset": "external/warframe-drop-data/raw/modLocations.json",
+          "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+          "evidence": {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Rifle/WeaponToxinDamageMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          }
+        },
+        "sourceId": "data:enemymod/syzygy-sniper-ranger",
+        "sourceKind": "enemy",
+        "context": {
+          "tableId": "modLocations/Syzygy Sniper Ranger/07c3d230f47f4ce18e46a4116fb3ef1f",
+          "enemyId": "data:enemymod/syzygy-sniper-ranger"
+        },
+        "quantityMin": null,
+        "quantityMax": null,
+        "chance": {
+          "kind": "unknown",
+          "reason": "No consistent probability evidence for this context."
+        },
+        "inputDisposition": "none",
+        "inputs": [],
+        "costsDisposition": "none",
+        "costs": [],
+        "prerequisitesDisposition": "unknown",
+        "prerequisites": [],
+        "availability": "unknown",
+        "evidence": [
+          {
+            "source": "overframe",
+            "dataset": "external/overframe-gg/mods.json",
+            "recordPath": "/Lotus/Upgrades/Mods/Rifle/WeaponToxinDamageMod",
+            "field": "name and path",
+            "sourceUrl": "https://overframe.gg/",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "07c3d230f47f4ce18e46a4116fb3ef1f",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "chance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "enemyModDropChance",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          },
+          {
+            "source": "wfcd",
+            "dataset": "external/warframe-drop-data/raw/modLocations.json",
+            "recordKey": "09f50147262a986f8c2ce365a5ebd663",
+            "field": "modName",
+            "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "fingerprint": "632dde0fa41f86762e5700d85a64dfea98dcd0a4e9b9b7b7b7609fb19917a15f",
+      "targetIds": [
+        "route:a3741bc1da671a88aaf8cf33",
+        "route:722109526dce9c9a3c213f87"
+      ]
+    }
+  ]
+}

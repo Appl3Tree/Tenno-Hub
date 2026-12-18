@@ -69,6 +69,7 @@ const report = {
     correctionsAgainstBaseline: { addedRouteIds: added, removedRouteIds: removed, changedExistingRouteIds: changed,
         peritaSupersededProjections: JSON.parse(readFileSync(dir + "perita-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
         jadeSupersededProjections: JSON.parse(readFileSync(dir + "jade-projection-crosswalk.v1.auto.json", "utf8")).entries.length,
+        syzygySupersededProjections: JSON.parse(readFileSync(dir + "syzygy-mod-table-crosswalk.v1.auto.json", "utf8")).entries.length,
         hydrolystFurySupersededProjections: JSON.parse(readFileSync(dir + "hydrolyst-fury-crosswalk.v1.auto.json", "utf8")).original ? 1 : 0,
         bailiffFlowProbabilityCorrections: routes.filter(r => r.sourceId === "data:enemymod/bailiff" && r.evidence.some(e => e.field === "Bailiff Flow mod slot and source roll")).length,
         vayHekProbabilityCorrections: routes.filter(r => r.sourceId === "data:enemymod/councilor-vay-hek" && r.evidence.some(e => e.field === "Councilor Vay Hek mod slot and source roll")).length,

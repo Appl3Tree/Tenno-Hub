@@ -22,23 +22,24 @@
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 51950,
+    "routes": 51961,
     "recipes": 1890,
-    "unknownChanceRoutes": 3790,
+    "unknownChanceRoutes": 3779,
     "explicitlyUnpublishedChanceRoutes": 15,
-    "missingDocumentedProbabilityLeads": 333,
-    "conflictingProbabilityLeads": 333,
+    "missingDocumentedProbabilityLeads": 322,
+    "conflictingProbabilityLeads": 322,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22330,
-    "unrecordedQuantityRoutes": 13360
+    "unknownAvailabilityRoutes": 22341,
+    "unrecordedQuantityRoutes": 13349
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 13374,
+    "addedRouteIds": 13385,
     "removedRouteIds": 8012,
     "changedExistingRouteIds": 30273,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
+    "syzygySupersededProjections": 11,
     "hydrolystFurySupersededProjections": 1,
     "bailiffFlowProbabilityCorrections": 1,
     "vayHekProbabilityCorrections": 2,
@@ -54,8 +55,8 @@
       "pending": 19055
     },
     "itemCompletionPercent": 3.865,
-    "scopedFieldReviews": 10856,
-    "reviewedRoutes": 13721,
+    "scopedFieldReviews": 10859,
+    "reviewedRoutes": 13727,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,

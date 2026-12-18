@@ -1,3 +1,4 @@
+import { reconcileSyzygyTables } from "../lib/syzygyModTables";
 import { reconcileHydrolystFury } from "../lib/hydrolystFury";
 import { reconcileBailiffFlow } from "../lib/bailiffFlow";
 import { reconcileVayHekMods } from "../lib/vayHekModDrops";
@@ -667,10 +668,21 @@ async function main(): Promise<void> {
         Object.values(effectiveCatalog.recordsById).map((item) => ({ catalogId: item.id, displayName: item.displayName })));
     console.log(`Wiki Circuit rewards: ${wikiCircuit.routes.length} routes, ${wikiCircuit.unresolved.length} unresolved identities.`);
     const landingCraftRewards = buildLandingCraftRewardIndex(identitiesRecords);
+    const linkedModRolls = new Map<string, Set<string>>();
+    for (const row of officialRows) if (row.section === "Mod Drops by Source" && row.sourceTableId) {
+        const key = row.sourceId + "|" + row.label.normalize("NFKC").trim().toLowerCase();
+        const rolls = linkedModRolls.get(key) ?? new Set<string>();
+        rolls.add(JSON.stringify([Math.round(row.chance * 10000), row.trigger])); linkedModRolls.set(key, rolls);
+    }
+    // Enable table separation only for reviewed source families. Extend this list
+    // after checking each source's full published and WFCD distributions.
+    const reviewedTableSources = new Set(["data:enemymod/syzygy-sniper-ranger"]);
+    const linkedEnemyTables = new Set([...linkedModRolls].filter(([key, rolls]) => rolls.size > 1
+        && reviewedTableSources.has(key.split("|")[0]!)).map(([key]) => key));
     const productionReconciliation = reconcileProductionAcquisition([
         ...reconcileEternaRelic(reconcileRequiemRelics(reconcileLandingCraftBlueprints([...overriddenRoutes, ...preparedAlecaRoutes.filter((route) => route.sourceKind !== "unknown")], landingCraftRewards),
             effectiveCatalog.recordsById), effectiveCatalog.recordsById), ...wikiCircuit.routes,
-    ]);
+    ], { linkedEnemyTables });
     const names = new Map<string, Map<string, typeof effectiveCatalog.recordsById[string]>>();
     for (const record of Object.values(effectiveCatalog.recordsById)) {
         if (!record.isDisplayable || !["items", "mods"].includes(record.source) || record.path.startsWith("/Lotus/StoreItems/") || record.categories.includes("Timed effects")) continue;
@@ -830,7 +842,7 @@ async function main(): Promise<void> {
         counts[gap.reason] = (counts[gap.reason] ?? 0) + 1;
         return counts;
     }, {});
-    const finalReconciliation = reconcileProductionAcquisition([...relicReconciliation.routes, ...storeRoutes, ...relicReconciliation.additions], { preserveCacheBundles: true });
+    const finalReconciliation = reconcileProductionAcquisition([...relicReconciliation.routes, ...storeRoutes, ...relicReconciliation.additions], { preserveCacheBundles: true, linkedEnemyTables });
     const finalRouteOverrides = applyFarmingPlannerOverrides({
         route: Object.fromEntries(reconcileSteelEssence(finalReconciliation.routes, effectiveCatalog.recordsById).map((route) => [route.id, route])),
     }, overrideSet, { onlyEntities: ["route"] });
@@ -1014,7 +1026,10 @@ async function main(): Promise<void> {
     const ramsled = reconcileCorpusRamsled(beforeRamsled);
     const thumperResources = reconcileThumperResourceTables(ramsled.routes);
     if (officialSnapshot.sha256 !== PERITA_OFFICIAL_SHA256) throw new Error("Review Perita projections after official table refresh.");
-    const fury = reconcileHydrolystFury(thumperResources.routes, officialSnapshot.rows);
+    const syzygy = reconcileSyzygyTables(thumperResources.routes, officialRows);
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/syzygy-mod-table-crosswalk.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: syzygy.removed }, null, 2) + "\n");
+    const fury = reconcileHydrolystFury(syzygy.routes, officialSnapshot.rows);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/hydrolyst-fury-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, ...fury.removed }, null, 2) + "\n");
     const jade = reconcileJadeAscension(reconcileJadeWeapons(reconcileBailiffFlow(reconcileVayHekMods(fury.routes, officialSnapshot.rows), officialSnapshot.rows), officialSnapshot.rows), officialSnapshot.rows);

@@ -1,3 +1,4 @@
+import { auditSyzygyTables, type SyzygyProjection } from "./lib/syzygyModTables";
 import { auditHydrolystFury, buildHydrolystFuryReviews, type FuryCrosswalk } from "./lib/hydrolystFury";
 import { auditBailiffFlow, buildBailiffFlowReviews } from "./lib/bailiffFlow";
 import { auditVayHekMods, buildVayHekModReviews } from "./lib/vayHekModDrops";
@@ -130,6 +131,9 @@ if (candidate) {
     const fury = JSON.parse((await readFile("scripts/data/acquisition-overhaul/hydrolyst-fury-crosswalk.v1.auto.json")).toString("utf8")) as FuryCrosswalk & { officialSha256: string };
     if (fury.officialSha256 !== peritaOfficial.sha256) throw new Error("Stale Hydrolyst Fury snapshot");
     auditHydrolystFury(routes, peritaOfficial.rows, fury);
+    const syzygy = JSON.parse((await readFile("scripts/data/acquisition-overhaul/syzygy-mod-table-crosswalk.v1.auto.json")).toString("utf8")) as { entries: SyzygyProjection[]; officialSha256: string };
+    if (syzygy.officialSha256 !== peritaOfficial.sha256) throw new Error("Stale Syzygy snapshot");
+    auditSyzygyTables(routes, peritaOfficial.rows, syzygy.entries);
     auditWikiMarketEvidence(routes, await readFile("scripts/data/acquisition-overhaul/wiki-market-evidence.v1.json"));
     auditPlatinumMarket(routes, await readFile("external/warframe-items/raw/All.json"));
     auditMarketBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));

@@ -104,7 +104,7 @@ function resolveAlecaFrameEnemyLocation(
     return null;
 }
 
-function contextKey(route: AcquisitionRoute): string {
+function contextKey(route: AcquisitionRoute, linkedEnemyTables?: ReadonlySet<string>): string {
     const c = route.context;
     // A table filename is provenance, and does not identify a mission or relic.
     // Keep the distinctions that change the actual reward roll.
@@ -116,15 +116,19 @@ function contextKey(route: AcquisitionRoute): string {
         isEvent: c.isEvent, difficulty: c.difficulty,
         ...(!c.baseRelicId ? { variant: c.variant } : {}),
     } : c;
-    return JSON.stringify([route.rewardItemId, route.sourceId, route.sourceKind, identity]);
+    // A published enemy name can cover multiple distinct complete drop tables.
+    // Keep the linked table identity when the official crosswalk proves more than one.
+    const table = linkedEnemyTables?.has(route.sourceId + "|" + route.rewardAlias.value.normalize("NFKC").trim().toLowerCase())
+        ? c.tableId?.match(/^enemyModTables\/.+\/([a-f0-9]{32})(?:\/mods)?$/i)?.[1] : undefined;
+    return JSON.stringify([route.rewardItemId, route.sourceId, route.sourceKind, identity, ...(table ? [table.toLowerCase()] : [])]);
 }
 
 /** Reconcile fields independently and retain all evidence for the same exact context. */
-export function reconcileProductionAcquisition(routes: AcquisitionRoute[], options: { preserveCacheBundles?: boolean } = {}) {
+export function reconcileProductionAcquisition(routes: AcquisitionRoute[], options: { preserveCacheBundles?: boolean; linkedEnemyTables?: ReadonlySet<string> } = {}) {
     const groups = new Map<string, AcquisitionRoute[]>();
     for (const route of routes) {
         const key = options.preserveCacheBundles && route.context.gameMode === "Caches" && route.quantityMin !== null
-            ? JSON.stringify([contextKey(route), route.quantityMin, route.quantityMax]) : contextKey(route);
+            ? JSON.stringify([contextKey(route, options.linkedEnemyTables), route.quantityMin, route.quantityMax]) : contextKey(route, options.linkedEnemyTables);
         const group = groups.get(key) ?? [];
         group.push(route);
         groups.set(key, group);
