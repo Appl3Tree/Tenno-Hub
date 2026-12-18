@@ -1,3 +1,4 @@
+import { applyHallowedFlameAccess } from "../lib/hallowedFlameAccess";
 import { normalizeCannonBatteryResourceRows, reconcileCannonBatteryResources } from "../lib/cannonBatteryResources";
 import { reconcileProfitTakerPhases124, buildProfitTakerPhases124Reviews, type HeistProjection } from "../lib/profitTakerPhases124";
 import { profitTakerPhase3Rows, reconcileProfitTakerPhase3, buildProfitTakerPhase3Reviews, type ProfitTakerProjection } from "../lib/profitTakerPhase3";
@@ -116,7 +117,7 @@ import { buildRetiredRelicOpeningRoutes } from "../lib/retiredRelicOpeningRoutes
 import relicVaultStatus from "../../src/data/_generated/relic-vault-status.v1.auto.json";
 import { buildFarmingRouteAccess } from "../lib/buildFarmingRouteAccess";
 import { packFarmingRouteAccess } from "../../src/domain/items/compactFarmingRouteAccess";
-import { applyOfficialDropPatches, buildOfficialRouteAdditionReport, combineVerifiedMissionSlots, normalizeOfficialMissionRows, reconcileOfficialDropTables, type OfficialRow } from "../lib/officialDropTables";
+import { applyOfficialDropPatches, buildOfficialRouteAdditionReport, combineHallowedFlameItemSlots, combineVerifiedMissionSlots, normalizeOfficialMissionRows, reconcileOfficialDropTables, type OfficialRow } from "../lib/officialDropTables";
 import { ACQUISITION_BUCKET_COUNT, acquisitionBucketForId, acquisitionBucketPath } from "../../src/domain/items/acquisitionRouteBuckets";
 import { classifyRouteAvailability, type AcquisitionAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { writeFileAtomically } from "../lib/warframeItemsData";
@@ -346,10 +347,18 @@ async function main(): Promise<void> {
         });
     }
 
-    const officialRows = normalizeCannonBatteryResourceRows(linkOfficialModTables(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows)), rawFiles["enemyModTables.json"]));
+    const officialRows = normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"]));
+    const hallowedSlots = new Map<string, { sourceId: string; rotation?: string; label: string; slotChances: number[]; chance: number }>();
+    for (const row of officialRows) {
+        if (row.originalSlotChance === undefined || !row.combinedSlotChances) continue;
+        hallowedSlots.set(JSON.stringify([row.sourceId, row.rotation, row.label]), {
+            sourceId: row.sourceId, rotation: row.rotation, label: row.label, slotChances: row.combinedSlotChances, chance: row.chance });
+    }
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/hallowed-flame-item-slots.v1.auto.json"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, rewards: [...hallowedSlots.values()] }, null, 2) + "\n");
     const combinedSlots = new Map<string, { sourceId: string; gameMode?: string; isEvent?: boolean; rotation?: string; label: string; slotChances: number[]; chance: number }>();
     for (const row of officialRows) {
-        if (!row.combinedSlotChances) continue;
+        if (row.section !== "Missions" || !row.combinedSlotChances) continue;
         const key = JSON.stringify([row.sourceId, row.gameMode, row.isEvent, row.rotation, row.label]);
         combinedSlots.set(key, { sourceId: row.sourceId, gameMode: row.gameMode, isEvent: row.isEvent,
             rotation: row.rotation, label: row.label, slotChances: row.combinedSlotChances, chance: row.chance });
@@ -946,7 +955,7 @@ async function main(): Promise<void> {
     const arcaneProjections = reconcileOfficialArcaneProjections(
         [...factionSpecters, ...syndicatePackAya, ...buildRelicRefinementRoutes(relicBytes, effectiveCatalog.recordsById)],
         officialSnapshot.rows, effectiveCatalog.recordsById, protectedItems);
-    const publishableRoutes = arcaneProjections.routes;
+    const publishableRoutes = applyHallowedFlameAccess(arcaneProjections.routes);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phases-124-projections.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, entries: otherHeistProjections.sort((a, b) => a.removedId.localeCompare(b.removedId, "en")) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phases-124-reviews.v1.auto.json.gz"),

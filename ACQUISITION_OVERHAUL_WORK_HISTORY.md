@@ -239,3 +239,7 @@ Validation passed for the focused tests, acquisition audits, production checks a
 ## Cannon Battery resource variants
 
 Reconciled the complete published resource table for Cannon Battery. The official heading repeats the Dreg and Bladeswarm distributions and two regional rolls. The named source tables retain those outcomes. Four Cannon Battery resource routes now use the 80% trigger, and three misattributed projections retain their canonical target crosswalk.
+
+## Hallowed Flame cache rotations
+
+Combined the six repeated Kuva reward pairs in the complete cache rotations. Preserved the original slot probabilities in the evidence report. All Hallowed Flame item and currency routes now identify the historical tactical alert and its access requirement. Seven scoped reviews and the Nanospores item-wide coverage were migrated with their prior route facts. The Norg size remains unresolved.

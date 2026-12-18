@@ -29,7 +29,7 @@
       ],
       "nextAction": "Verify event access, payout quantities and availability before recommendation.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "df82496b1b262fdd70259a1525f487528c702eb7024702cbc65a68b7fd2aa76a"
+      "fingerprint": "f080f0aa31ed2d2c267fdff6247e6136ea15df57f3575022d191936b6293a61b"
     },
     {
       "key": "items:/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature|data:transient/hallowed-flame-mission-caches",
@@ -58,7 +58,7 @@
       ],
       "nextAction": "Verify event access, payout quantities and availability before recommendation.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "331edcc911bf1e318dc7b29b28efcb0defacb13a59021e17dd8a31a574756480"
+      "fingerprint": "13ed75b95fac10ec7c9a38f1996dd8c6a7cbc85b59d75c024bf007cff32aafa4"
     },
     {
       "key": "items:/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeABronze|data:relic/meso/v20",
@@ -564,7 +564,7 @@
       ],
       "nextAction": "Verify event access, payout quantities and availability before recommendation.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "daa67fd572e70aafc32057d9d4b1c967a23fabfb60ecebe3bb1db004d0e4633a"
+      "fingerprint": "f61b79106679c15c78897c72287a8102f211345b70b720447be0ea1e43c63ec8"
     },
     {
       "key": "items:/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem|data:transient/hallowed-flame-mission-caches",
@@ -593,7 +593,7 @@
       ],
       "nextAction": "Verify event access, payout quantities and availability before recommendation.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "0a51325820360dc09eb31b87ad92fb1411a779f8efd708036125dfa1a8233796"
+      "fingerprint": "dc7c3350bad735ae2d0246a8ebbc6032bfd1847b38bfa7b3a4f2bd36f175027a"
     },
     {
       "key": "items:/Lotus/Types/Items/FusionTreasures/OroFusexOrnamentB|data:relic/requiem/i",
@@ -12008,7 +12008,7 @@
       ],
       "nextAction": "Verify access, event timing and any additional mission or bounty conditions.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b4ddb387b60388bfe85c56bdd046f7a127db794af45ec3fa47fe947af0a27573"
+      "fingerprint": "3544fbf18fb045c9ea72628e4fd35ccff9fdf74e06f204be47c33720ae51c1d3"
     },
     {
       "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|planet:deimos",

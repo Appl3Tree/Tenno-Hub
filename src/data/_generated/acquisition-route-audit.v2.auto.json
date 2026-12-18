@@ -405,8 +405,8 @@
     "resolvedSourceRows": 13514,
     "unmatchedLabels": -7860,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 16601,
-    "allRouteCount": 17606,
+    "rawDropRouteCount": 16602,
+    "allRouteCount": 17607,
     "routeRewardCatalogIds": 6537,
     "displayableCoverage": null
   },
@@ -418,7 +418,7 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 51990,
+    "routeCount": 51991,
     "routeRewardCatalogIds": 9129,
     "routeRewardCatalogIdsOutsideDisplayable": 6024,
     "displayableCatalogItems": 5997,
@@ -825,33 +825,33 @@
       "market": 609,
       "mission": 13329,
       "nightwave": 141,
-      "other": 528,
+      "other": 529,
       "quest": 62,
       "relic": 20144,
       "vendor": 2937
     },
     "byChanceKnowledge": {
       "conditional": 8807,
-      "known": 39296,
+      "known": 39297,
       "unknown": 3887
     },
     "byCostKnowledge": {
       "known": 7567,
-      "none": 39760,
+      "none": 39770,
       "partially-known": 38,
-      "unknown": 4625
+      "unknown": 4616
     },
     "byPrerequisiteKnowledge": {
       "known": 5981,
       "none": 5,
-      "partially-known": 23521,
-      "unknown": 22483
+      "partially-known": 23557,
+      "unknown": 22448
     },
     "byAvailability": {
       "available": 29146,
       "retired": 30,
       "temporarily-unavailable": 3,
-      "unknown": 22811
+      "unknown": 22812
     },
     "maintainerOverrides": {
       "schemaVersion": 1,

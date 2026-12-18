@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "reason": "Historical event access verified against the official Hallowed Flame announcement.",
+  "migrations": [
+    {
+      "key": "items:/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature|data:transient/hallowed-flame-endurance-caches",
+      "from": "df82496b1b262fdd70259a1525f487528c702eb7024702cbc65a68b7fd2aa76a",
+      "to": "f080f0aa31ed2d2c267fdff6247e6136ea15df57f3575022d191936b6293a61b",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature|data:transient/hallowed-flame-endurance-caches",
+        "scope": "hallowed-flame-identity",
+        "fingerprint": "df82496b1b262fdd70259a1525f487528c702eb7024702cbc65a68b7fd2aa76a"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:6154c34dfc7fbad77f818ac0",
+          "rewardItemId": "items:/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature",
+          "rewardAlias": {
+            "value": "Kavat Genetic Code",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature",
+              "field": "Exact item name, excluding separately named component or starter pack",
+              "sourceUrl": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/All.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/hallowed-flame-endurance-caches",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/hallowed-flame-endurance-caches",
+            "rotation": "C",
+            "locationLabel": "Transient Reward: Hallowed Flame Endurance Caches",
+            "variant": "Hallowed Flame Endurance Caches"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1106,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature",
+              "field": "Exact item name, excluding separately named component or starter pack",
+              "sourceUrl": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/All.json",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature|data:transient/hallowed-flame-mission-caches",
+      "from": "331edcc911bf1e318dc7b29b28efcb0defacb13a59021e17dd8a31a574756480",
+      "to": "13ed75b95fac10ec7c9a38f1996dd8c6a7cbc85b59d75c024bf007cff32aafa4",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature|data:transient/hallowed-flame-mission-caches",
+        "scope": "hallowed-flame-identity",
+        "fingerprint": "331edcc911bf1e318dc7b29b28efcb0defacb13a59021e17dd8a31a574756480"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:90a78d6cd9a79abcae113cbb",
+          "rewardItemId": "items:/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature",
+          "rewardAlias": {
+            "value": "Kavat Genetic Code",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature",
+              "field": "Exact item name, excluding separately named component or starter pack",
+              "sourceUrl": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/All.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/hallowed-flame-mission-caches",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/hallowed-flame-mission-caches",
+            "rotation": "C",
+            "locationLabel": "Transient Reward: Hallowed Flame Mission Caches",
+            "variant": "Hallowed Flame Mission Caches"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0553,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature",
+              "field": "Exact item name, excluding separately named component or starter pack",
+              "sourceUrl": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/All.json",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem|data:transient/hallowed-flame-endurance-caches",
+      "from": "daa67fd572e70aafc32057d9d4b1c967a23fabfb60ecebe3bb1db004d0e4633a",
+      "to": "f61b79106679c15c78897c72287a8102f211345b70b720447be0ea1e43c63ec8",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem|data:transient/hallowed-flame-endurance-caches",
+        "scope": "hallowed-flame-identity",
+        "fingerprint": "daa67fd572e70aafc32057d9d4b1c967a23fabfb60ecebe3bb1db004d0e4633a"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:882147ee658638e0250570fa",
+          "rewardItemId": "items:/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem",
+          "rewardAlias": {
+            "value": "Boot",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem",
+              "field": "Exact item name, excluding separately named component or starter pack",
+              "sourceUrl": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/All.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/hallowed-flame-endurance-caches",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/hallowed-flame-endurance-caches",
+            "rotation": "A",
+            "locationLabel": "Transient Reward: Hallowed Flame Endurance Caches",
+            "variant": "Hallowed Flame Endurance Caches"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0101,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem",
+              "field": "Exact item name, excluding separately named component or starter pack",
+              "sourceUrl": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/All.json",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem|data:transient/hallowed-flame-mission-caches",
+      "from": "0a51325820360dc09eb31b87ad92fb1411a779f8efd708036125dfa1a8233796",
+      "to": "dc7c3350bad735ae2d0246a8ebbc6032bfd1847b38bfa7b3a4f2bd36f175027a",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem|data:transient/hallowed-flame-mission-caches",
+        "scope": "hallowed-flame-identity",
+        "fingerprint": "0a51325820360dc09eb31b87ad92fb1411a779f8efd708036125dfa1a8233796"
+      },
+      "priorRoutes": [
+        {
+          "id": "official-route:d9a8b5353105f7f7ad98a357",
+          "rewardItemId": "items:/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem",
+          "rewardAlias": {
+            "value": "Boot",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem",
+              "field": "Exact item name, excluding separately named component or starter pack",
+              "sourceUrl": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/All.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:transient/hallowed-flame-mission-caches",
+          "sourceKind": "other",
+          "context": {
+            "tableId": "dynamic-location/data:transient/hallowed-flame-mission-caches",
+            "rotation": "A",
+            "locationLabel": "Transient Reward: Hallowed Flame Mission Caches",
+            "variant": "Hallowed Flame Mission Caches"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0101,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem",
+              "field": "Exact item name, excluding separately named component or starter pack",
+              "sourceUrl": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/All.json",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:transient/hallowed-flame-mission-caches",
+      "from": "b4ddb387b60388bfe85c56bdd046f7a127db794af45ec3fa47fe947af0a27573",
+      "to": "3544fbf18fb045c9ea72628e4fd35ccff9fdf74e06f204be47c33720ae51c1d3",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Nanospores|data:transient/hallowed-flame-mission-caches",
+        "scope": "published-resource-reward",
+        "fingerprint": "b4ddb387b60388bfe85c56bdd046f7a127db794af45ec3fa47fe947af0a27573"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:0477cb61e06a6d96e4e72a64",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+          "rewardAlias": {
+            "value": "500X Nano Spores",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "An explicit quantity prefix from this source row was preserved; the remaining label matched one exact source-scoped Lotus-path alias.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/hallowed-flame-mission-caches",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "transientRewards/Hallowed Flame Mission Caches/A",
+            "rotation": "A"
+          },
+          "quantityMin": 500,
+          "quantityMax": 500,
+          "chance": {
+            "kind": "known",
+            "value": 0.1518,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "608013254d1a1141140112df90387186",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "608013254d1a1141140112df90387186",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/Nanospores",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Alertium|data:transient/hallowed-flame-endurance-caches",
+      "from": "112e350fafeea95b789b44430ea17a14c6725389b29e17028928be59683a76c5",
+      "to": "112e350fafeea95b789b44430ea17a14c6725389b29e17028928be59683a76c5",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Alertium|data:transient/hallowed-flame-endurance-caches",
+        "scope": "nitain-hallowed-flame",
+        "fingerprint": "112e350fafeea95b789b44430ea17a14c6725389b29e17028928be59683a76c5"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:963b58bd41a26ce79e64e8ab",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Alertium",
+          "rewardAlias": {
+            "value": "Nitain Extract",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/Alertium",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/hallowed-flame-endurance-caches",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "transientRewards/Hallowed Flame Endurance Caches/C",
+            "rotation": "C",
+            "isEvent": true,
+            "availabilityWindow": "Hallowed Flame Tactical Alert"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0101,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "activity_hallowed_flame"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "05b92a3cdb8a2236201f386769bcc82c",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "05b92a3cdb8a2236201f386769bcc82c",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/Alertium",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Official Nitain mission rewards",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Per-stage or cache reward slot",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Hallowed Flame Tactical Alert",
+              "field": "Historical limited-time alert with caches",
+              "sourceUrl": "https://www.warframe.com/en/news/hallowed-flame-tactical-alert",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/Alertium|data:transient/hallowed-flame-mission-caches",
+      "from": "8ee50e28c8a96af6c4727b1c5e4b5921f6a51ec8caa5e3997c9667e7e07755b5",
+      "to": "8ee50e28c8a96af6c4727b1c5e4b5921f6a51ec8caa5e3997c9667e7e07755b5",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Items/MiscItems/Alertium|data:transient/hallowed-flame-mission-caches",
+        "scope": "nitain-hallowed-flame",
+        "fingerprint": "8ee50e28c8a96af6c4727b1c5e4b5921f6a51ec8caa5e3997c9667e7e07755b5"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:f7760e8d849914c1baea2dfc",
+          "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Alertium",
+          "rewardAlias": {
+            "value": "Nitain Extract",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/Alertium",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/hallowed-flame-mission-caches",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "transientRewards/Hallowed Flame Mission Caches/C",
+            "rotation": "C",
+            "isEvent": true,
+            "availabilityWindow": "Hallowed Flame Tactical Alert"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0101,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "activity_hallowed_flame"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "05b92a3cdb8a2236201f386769bcc82c",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "05b92a3cdb8a2236201f386769bcc82c",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-items/raw/All.json",
+              "recordPath": "/Lotus/Types/Items/MiscItems/Alertium",
+              "field": "name",
+              "sourceUrl": "https://github.com/WFCD/warframe-items",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Official Nitain mission rewards",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Per-stage or cache reward slot",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Hallowed Flame Tactical Alert",
+              "field": "Historical limited-time alert with caches",
+              "sourceUrl": "https://www.warframe.com/en/news/hallowed-flame-tactical-alert",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { applyHallowedFlameCurrencyAccess } from "./hallowedFlameAccess";
 import { createHash } from "node:crypto";
 import { VOID_SURPLUS_SOURCE } from "../../src/domain/items/voidSurplus";
 import { CurrencyRewardSchema, type CurrencyReward } from "../../src/domain/items/currencyRewardData";
@@ -66,7 +67,7 @@ function hallowedFlameCurrencySlots(rows: OfficialRow[]) {
     }
     const slots = new Map<number, { indexes: number[]; chances: number[] }>();
     for (const indexes of tables.values()) {
-        const total = indexes.reduce((sum, index) => sum + rows[index]!.chance, 0);
+        const total = indexes.reduce((sum, index) => sum + (rows[index]!.originalSlotChance ?? rows[index]!.chance), 0);
         if (Math.abs(total - 1) > indexes.length * .00005001 || indexes.some(index => rows[index]!.trigger !== undefined))
             throw new Error("Hallowed Flame cache table changed.");
         const labels = new Map<string, number[]>();
@@ -160,7 +161,7 @@ export function buildOfficialCurrencyRewards(rows: OfficialRow[], sources: Reado
                     field: "Credits displayed as Höllars in Höllvania at 1:1",
                     sourceUrl: "https://www.warframe.com/en/patch-notes/pc/38-0-0", confidence: "verified" as const }] : [])],
         });
-        entries.set(key, { reward, indexes: slots?.indexes ?? [index] });
+        entries.set(key, { reward: applyHallowedFlameCurrencyAccess(reward), indexes: slots?.indexes ?? [index] });
     }
     return { rewards: [...entries.values()].map(x => x.reward).concat(indexReport.rewards).sort((a, b) => a.id.localeCompare(b.id)),
         coveredRowIndexes: new Set([...entries.values()].flatMap(x => x.indexes).concat([...indexReport.coveredRowIndexes])),

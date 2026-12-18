@@ -540,7 +540,7 @@
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
       "status": "in progress",
-      "routeFingerprint": "90e17d23c31b30d33eb7fd1bb018f4bf9897f07f8e7250ff585e751c315376af",
+      "routeFingerprint": "19e0c6e82d305a38ec854360b2a632d09c92788638640b19be3b33d4960492b0",
       "sources": [
         {
           "sourceId": "data:bounty/solaris/level-10-30-orb-vallis-bounty",

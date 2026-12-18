@@ -1,3 +1,5 @@
+import { applyHallowedFlameAccess } from "./lib/hallowedFlameAccess";
+import { auditHallowedFlameItemSlots } from "./lib/officialDropTables";
 import { auditCannonBatteryResources, type CannonResourceProjection } from "./lib/cannonBatteryResources";
 import { auditProfitTakerPhases124, buildProfitTakerPhases124Reviews } from "./lib/profitTakerPhases124";
 import { auditProfitTakerPhase3, buildProfitTakerPhase3Reviews } from "./lib/profitTakerPhase3";
@@ -316,6 +318,7 @@ if (candidate) {
                 || !/^[a-f0-9]{64}$/.test(e.fingerprint)
                 || e.evidence.some(proof => !target.evidence.some(actual => researchFingerprint(actual) === researchFingerprint(proof)));
         })) throw new Error("Invalid Orokin blueprint projection crosswalk.");
+    auditHallowedFlameItemSlots(routes, official.rows);
     const cannonResourceProjection = JSON.parse(await readFile("scripts/data/acquisition-overhaul/cannon-battery-resource-crosswalk.v1.auto.json", "utf8")) as {
         schemaVersion: number; officialSha256: string; removed: CannonResourceProjection[] };
     if (cannonResourceProjection.schemaVersion !== 1 || cannonResourceProjection.officialSha256 !== official.sha256)
@@ -761,6 +764,22 @@ for (const review of reviews.reviews) {
     }
 }
 if (candidate) {
+    const migration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/hallowed-flame-access-review-migration.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{ key: string; from: string; to: string;
+            priorReview: { key: string; scope: string; fingerprint: string }; priorRoutes: typeof routes }> };
+    if (migration.schemaVersion !== 1 || migration.migrations.length !== 7 || new Set(migration.migrations.map(m => m.key)).size !== 7)
+        throw new Error("Invalid Hallowed Flame review migration.");
+    for (const entry of migration.migrations) {
+        const review = reviews.reviews.find(r => r.key === entry.key);
+        if (entry.priorReview.key !== entry.key || entry.priorReview.fingerprint !== entry.from
+            || researchFingerprint(entry.priorRoutes) !== entry.from
+            || researchFingerprint(applyHallowedFlameAccess(entry.priorRoutes)) !== entry.to
+            || researchFingerprint(routeFacts.get(entry.key)) !== entry.to || review?.fingerprint !== entry.to
+            || review.scope !== entry.priorReview.scope)
+            throw new Error("Stale Hallowed Flame review migration: " + entry.key);
+    }
+}
+if (candidate) {
     const migration = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/landing-craft-drop-review-migration.v1.json.gz")).toString("utf8")) as {
         schemaVersion: number; migrations: Array<{ key: string; from: string; to: string;
             priorReview: { key: string; fingerprint: string; scope: string }; priorRoutes: typeof routes }>;
@@ -921,6 +940,18 @@ if (candidate) {
             || item.sources.some(source => !reviews.reviews.some((review: { key: string; itemId: string; sourceId: string; fingerprint?: string }) =>
                 review.key === source.reviewKey && review.itemId === item.itemId && review.sourceId === source.sourceId && review.fingerprint)))
             throw new Error("Stale item source coverage: " + item.itemId);
+    }
+    const hallowedCoverage = JSON.parse(gunzipSync(await readFile(
+        "scripts/data/acquisition-overhaul/hallowed-flame-coverage-migration.v1.json.gz")).toString("utf8")) as {
+        schemaVersion: number; migrations: Array<{ itemId: string; from: string; to: string; priorRoutes: typeof routes }> };
+    if (hallowedCoverage.schemaVersion !== 1 || hallowedCoverage.migrations.length !== 1)
+        throw new Error("Invalid Hallowed Flame coverage migration.");
+    for (const entry of hallowedCoverage.migrations) {
+        const current = routes.filter(r => r.rewardItemId === entry.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        const covered = coverage.items.find(item => item.itemId === entry.itemId);
+        if (!covered || covered.routeFingerprint !== entry.to || researchFingerprint(entry.priorRoutes) !== entry.from
+            || researchFingerprint(applyHallowedFlameAccess(entry.priorRoutes)) !== entry.to || researchFingerprint(current) !== entry.to)
+            throw new Error("Stale Hallowed Flame coverage migration: " + entry.itemId);
     }
     const tusk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/regional-tusk-review-migration.v1.json", "utf8")) as {
         schemaVersion: number; itemId: string; previousFingerprint: string; currentFingerprint: string;

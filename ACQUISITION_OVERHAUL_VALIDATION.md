@@ -276,3 +276,7 @@ Repeat generation reproduced compressed route SHA256 `1a1f8338704a5e27036c69ded4
 ## Cannon Battery resource checkpoint
 
 Two focused tests passed. Candidate and baseline audits, the four-route resource audit, source and prerequisite checks, farming audits, snapshot and recommendation/production validators, scoped ESLint and the production build passed. Repeat generation reproduced compressed route SHA256 `6c97030932bf4a6a84144c12460240a37603baee42075f307506310c8428dadf`. Full acceptance remains open.
+
+## Hallowed Flame cache checkpoint
+
+Twelve focused tests passed across two files. The candidate audit verifies the six combined Kuva routes, event access and the seven scoped and one item-wide review migrations. Both baseline audits, source and prerequisite checks, farming audits, snapshot and recommendation/production validators, scoped ESLint and the production build passed. Repeat generation reproduced compressed route SHA256 `505474f9047fe056ba286fc42543403786445b919e955fea3e74649f43d5db01`. Full acceptance remains open.

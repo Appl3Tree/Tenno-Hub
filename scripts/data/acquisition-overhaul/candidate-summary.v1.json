@@ -3,8 +3,8 @@
   "canonicalNamespaceAliases": 2073,
   "structuralPaths": {
     "permanent": 1836,
-    "conditional": 495,
-    "unproven": 22219
+    "conditional": 496,
+    "unproven": 22218
   },
   "plannerObtainability": {
     "total": 5997,
@@ -26,12 +26,12 @@
       "vaulted-relic-required": 567
     }
   },
-  "routeSnapshotSha256": "c9d62148d9ac5cb04c557863be845af0ee488a2f4403249152eac7a5b499dff2",
+  "routeSnapshotSha256": "855c2d6990d1bb373c9ab6df6ab64aec504a30b393fb21b2e097355c4c1381a2",
   "totalIdentities": 24550,
   "canonicalCatalog": 24550,
   "displayableInventory": 5997,
   "missingCatalogReferences": [],
-  "totalRoutes": 51990,
+  "totalRoutes": 51991,
   "recipeCount": 1876,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
@@ -41,7 +41,7 @@
       "enemy": 8755,
       "relic": 20144,
       "vendor": 2937,
-      "other": 528,
+      "other": 529,
       "market": 609,
       "event": 144,
       "clan": 198,
@@ -53,31 +53,31 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39296,
+      "known": 39297,
       "unknown": 3887,
       "conditional": 8807
     },
     "availability": {
       "available": 29146,
-      "unknown": 22811,
+      "unknown": 22812,
       "retired": 30,
       "temporarily-unavailable": 3
     },
     "cost": {
-      "none": 39760,
-      "unknown": 4625,
+      "none": 39770,
+      "unknown": 4616,
       "known": 7567,
       "partially-known": 38
     },
     "prerequisites": {
-      "partially-known": 23521,
-      "unknown": 22483,
+      "partially-known": 23557,
+      "unknown": 22448,
       "known": 5981,
       "none": 5
     },
     "quantity": {
       "unrecorded": 13665,
-      "recorded": 38325
+      "recorded": 38326
     },
     "categories": {
       "Skins": 6879,
@@ -1019,10 +1019,10 @@
         "ambiguous": 0
       }
     },
-    "officialUnmatched": 915,
+    "officialUnmatched": 913,
     "officialConflictingContexts": 46,
     "vendorUnresolved": {},
-    "queuedSourceRecords": 943
+    "queuedSourceRecords": 941
   },
   "note": "Candidate duplicates require context review. Existing evidence is indexed, not independently verified. Categories overlap.",
   "research": {
@@ -1030,7 +1030,7 @@
     "regionalEnemySourceCount": 710,
     "sourceWorkStatuses": {
       "blocked": 13,
-      "pending": 681,
+      "pending": 679,
       "in progress": 237,
       "verified": 12
     },

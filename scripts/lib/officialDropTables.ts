@@ -19,6 +19,7 @@ export type OfficialRow = {
     suppressedDuplicate?: true;
     /** Published mutually exclusive mission slots combined for this reward. */
     combinedSlotChances?: number[];
+    originalSlotChance?: number;
     /** Distinct bundle sizes in the same cache reward table. */
     cacheQuantity?: number;
 };
@@ -198,6 +199,63 @@ export function combineVerifiedMissionSlots(rows: OfficialRow[]): OfficialRow[] 
         }
     }
     return rows.map((row, index) => combined.get(index) ?? row);
+}
+
+/** Combine repeated non-currency rewards in the complete Hallowed Flame
+ * cache rotations. Keep each original row and its published slot chance. */
+export function combineHallowedFlameItemSlots(rows: OfficialRow[]): OfficialRow[] {
+    const tables = new Map<string, number[]>();
+    for (const [index, row] of rows.entries()) {
+        if (row.section !== "Dynamic Location Rewards"
+            || !["data:transient/hallowed-flame-mission-caches", "data:transient/hallowed-flame-endurance-caches"].includes(row.sourceId)) continue;
+        const key = JSON.stringify([row.sourceId, row.rotation]);
+        const table = tables.get(key) ?? []; table.push(index); tables.set(key, table);
+    }
+    const replacements = new Map<number, OfficialRow>();
+    for (const indexes of tables.values()) {
+        const total = indexes.reduce((sum, index) => sum + rows[index]!.chance, 0);
+        if (Math.abs(total - 1) > indexes.length * .00005001 || indexes.some(index => rows[index]!.trigger !== undefined))
+            throw new Error("Hallowed Flame item table changed.");
+        const labels = new Map<string, number[]>();
+        for (const index of indexes) {
+            const row = rows[index]!;
+            if (/\b(?:Endo|Credits(?: Cache)?)$/i.test(row.label)) continue;
+            const group = labels.get(norm(row.label)) ?? []; group.push(index); labels.set(norm(row.label), group);
+        }
+        for (const group of labels.values()) {
+            if (group.length < 2) continue;
+            const chances = group.map(index => rows[index]!.chance);
+            const chance = chances.reduce((sum, value) => sum + value, 0);
+            if (chance > 1) throw new Error("Invalid Hallowed Flame item slots.");
+            for (const index of group) replacements.set(index, { ...rows[index]!, chance,
+                originalSlotChance: rows[index]!.chance, combinedSlotChances: chances });
+        }
+    }
+    return rows.map((row, index) => replacements.get(index) ?? row);
+}
+
+export function auditHallowedFlameItemSlots(routes: readonly AcquisitionRoute[], official: OfficialRow[]): void {
+    const combined = combineHallowedFlameItemSlots(official);
+    const seen = new Set<string>();
+    for (const row of combined) {
+        if (row.originalSlotChance === undefined) continue;
+        const key = JSON.stringify([row.sourceId, row.rotation, row.label]);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const parsed = parseQuantityLabel(row.label);
+        const label = parsed?.rewardLabel ?? row.label;
+        const quantity = parsed?.quantity ?? 1;
+        const matches = routes.filter(r => r.sourceId === row.sourceId && r.context.rotation === row.rotation
+            && r.rewardAlias.value.toLowerCase() === label.toLowerCase());
+        if (matches.length !== 1 || matches[0]!.context.isEvent !== true || matches[0]!.quantityMin !== quantity || matches[0]!.quantityMax !== quantity
+            || matches[0]!.chance.kind !== "known" || Math.abs(matches[0]!.chance.value - row.chance) > 1e-8)
+            throw new Error("Invalid Hallowed Flame item slots: " + key);
+    }
+    if (seen.size !== 6) throw new Error("Hallowed Flame item slot inventory changed.");
+    for (const route of routes.filter(r => ["data:transient/hallowed-flame-mission-caches", "data:transient/hallowed-flame-endurance-caches"].includes(r.sourceId))) {
+        if (route.context.isEvent !== true || !route.prerequisites.some(p => p.id === "activity_hallowed_flame"))
+            throw new Error("Missing Hallowed Flame event access: " + route.id);
+    }
 }
 
 /** Fingerprint the complete table, preserving repeated slots and published precision. */

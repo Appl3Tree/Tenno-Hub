@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "rewards": [
+    {
+      "sourceId": "data:transient/hallowed-flame-mission-caches",
+      "rotation": "A",
+      "label": "125X Kuva",
+      "slotChances": [
+        0.1518,
+        0.0737
+      ],
+      "chance": 0.22549999999999998
+    },
+    {
+      "sourceId": "data:transient/hallowed-flame-mission-caches",
+      "rotation": "B",
+      "label": "175X Kuva",
+      "slotChances": [
+        0.1265,
+        0.1265
+      ],
+      "chance": 0.253
+    },
+    {
+      "sourceId": "data:transient/hallowed-flame-mission-caches",
+      "rotation": "C",
+      "label": "225X Kuva",
+      "slotChances": [
+        0.1518,
+        0.1518
+      ],
+      "chance": 0.3036
+    },
+    {
+      "sourceId": "data:transient/hallowed-flame-endurance-caches",
+      "rotation": "A",
+      "label": "150X Kuva",
+      "slotChances": [
+        0.1518,
+        0.1518
+      ],
+      "chance": 0.3036
+    },
+    {
+      "sourceId": "data:transient/hallowed-flame-endurance-caches",
+      "rotation": "B",
+      "label": "200X Kuva",
+      "slotChances": [
+        0.1265,
+        0.1265
+      ],
+      "chance": 0.253
+    },
+    {
+      "sourceId": "data:transient/hallowed-flame-endurance-caches",
+      "rotation": "C",
+      "label": "250X Kuva",
+      "slotChances": [
+        0.1265,
+        0.1265
+      ],
+      "chance": 0.253
+    }
+  ]
+}
