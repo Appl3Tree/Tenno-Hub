@@ -49,7 +49,7 @@ jobs:
           npm run build
         env:
           # TypeScript's default heap limit is too small for the current project graph.
-          NODE_OPTIONS: --max-old-space-size=4096
+          NODE_OPTIONS: --max-old-space-size=6144
           # Repository variable — safe to expose, not a secret.
           # See the comment at the top of the file for setup instructions.
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
