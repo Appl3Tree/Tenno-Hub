@@ -353,3 +353,7 @@ The candidate audit, historical and current-main audits, production build, sourc
 The non-optimizer run passed 17 of 19 shards initially. Shard 0 passed after correcting the partial-catalog alias fixture, and shard 15 passed all 101 tests on a 360-second retry. These runs preceded the final Sortie changes, which received focused tests. The optimizer comparison remains inconclusive with 53 of 85 candidate cases and 54 of 85 base cases timing out in the matched individual run. The existing mixed-defense assertion reproduced on the base. Independent review and browser performance comparison remain open.
 
 The in-app production preview showed distinct 24-hour Void Surplus and 72-hour Icebind methods for Affinity Booster, with no inventory ownership controls. The existing SearchDetail lint errors were confirmed against the preceding commit. The production build retains its existing large-chunk warning.
+
+## Blueprint certification checkpoint
+
+The candidate audit passed after adding the two reusable resource blueprint certificates and the Nightwave Landing Craft blueprint certificate. Each certificate checks the full recorded route set and its fingerprint. No production route data changed.

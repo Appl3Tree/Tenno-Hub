@@ -2,9 +2,9 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was bb824f19. The original checkout contains unrelated changes and remains untouched.
+The overhaul remains in progress on codex/acquisition-data-overhaul-current-main, based on c76cedf4dfbcbff49242c74205b7eb015e7dcf62. The isolated worktree is C:/Users/forrest/.codex/worktrees/acquisition-data-overhaul/Tenno-Hub. The previous commit was c748881c. The original checkout contains unrelated changes and remains untouched.
 
-The candidate contains 24,555 identities, 52,101 routes and 1,876 recipes. There are 10,571 scoped field reviews covering 13,451 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,493 identities are in progress, 19,136 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is 7d274c03a33566929e29e0391823b0609d5b034fadddf714256d1f2cdad37711 and the compressed SHA256 is 8a432be8d144a73077ec806af6fc0e335dcce34d0870203026b1a04d361c8058.
+The candidate contains 24,555 identities, 52,101 routes and 1,876 recipes. There are 10,571 scoped field reviews covering 13,451 routes. Seven acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,490 identities are in progress, 19,136 pending and three blocked. Scoped reviews do not certify items. The uncompressed route snapshot SHA256 is 7d274c03a33566929e29e0391823b0609d5b034fadddf714256d1f2cdad37711 and the compressed SHA256 is 8a432be8d144a73077ec806af6fc0e335dcce34d0870203026b1a04d361c8058.
 
 | Milestone | State |
 | --- | --- |

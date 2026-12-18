@@ -304,3 +304,7 @@ The two published Forma rows are linked to the existing distinct container and L
 The candidate has 24,555 exact identities, 52,101 routes and 1,876 recipes. Its 10,571 scoped reviews cover 13,451 routes. The item ledger contains 4 certified acquisition items, 919 verified non-item dispositions, 4,493 in progress, 19,136 pending and 3 blocked. The source queue has 852 records, with 580 pending, 249 in progress, 9 blocked and 14 verified. Scoped field review does not establish item completeness.
 
 The compressed route snapshot SHA256 is 8a432be8d144a73077ec806af6fc0e335dcce34d0870203026b1a04d361c8058. The uncompressed SHA256 is 7d274c03a33566929e29e0391823b0609d5b034fadddf714256d1f2cdad37711. These are intermediate figures. The zero-gap acceptance gate remains open.
+
+## Blueprint certification update
+
+Three additional items have complete current-source certificates. Seven acquisition items are certified, 919 non-item entities have verified dispositions, 4,490 items are in progress, 19,136 are pending and 3 remain blocked. The route snapshot and source census are unchanged.

@@ -1036,7 +1036,7 @@
       "verified": 14
     },
     "verifiedNonItemEntities": 919,
-    "verifiedAcquisitionItems": 4,
+    "verifiedAcquisitionItems": 7,
     "fieldReviews": 10571,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
@@ -1056,8 +1056,8 @@
     "reviewedRoutes": 13451,
     "itemStatuses": {
       "pending": 19136,
-      "in progress": 4493,
-      "verified": 923,
+      "in progress": 4490,
+      "verified": 926,
       "blocked": 3
     },
     "queuedItems": 24555,

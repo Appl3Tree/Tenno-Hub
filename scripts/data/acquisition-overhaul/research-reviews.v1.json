@@ -28567,10 +28567,10 @@
       "itemId": "items:/Lotus/Types/Recipes/Components/NeuralSensorResourceBlueprint",
       "sourceId": "data:market/platinum",
       "scope": "route",
-      "status": "in progress",
-      "reviewedAt": "2026-12-16",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
       "fingerprint": "ce6020434afb526d430f9f20cc6914b1620a6396a77ee5fc8a94d72105e28278",
-      "disposition": "documented Market purchase",
+      "disposition": "Documented reusable blueprint Market purchase",
       "fields": {
         "quantity": "1 per purchase",
         "cost": "100 Platinum",
@@ -28588,19 +28588,29 @@
           "url": "https://wiki.warframe.com/w/Neural_Sensors",
           "scope": "Direct resource purchase and reusable blueprint",
           "version": "Indexed page observed 2026-12-16, revision not pinned"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint path, output, 100 Platinum price and Market eligibility",
+          "version": "Pinned ExportRecipes.json"
+        },
+        {
+          "url": "https://www.gamesradar.com/warframe-crafting-guide/",
+          "scope": "Identifies Neural Sensors, Neurodes and Orokin Cells as permanent 100 Platinum blueprints",
+          "version": "Observed 2026-12-17"
         }
       ],
-      "nextAction": "Review other acquisition methods and progression requirements for this exact identity."
+      "nextAction": "Recheck when the pinned recipe or Market evidence changes."
     },
     {
       "key": "items:/Lotus/Types/Recipes/Components/NeurodeResourceBlueprint|data:market/platinum",
       "itemId": "items:/Lotus/Types/Recipes/Components/NeurodeResourceBlueprint",
       "sourceId": "data:market/platinum",
       "scope": "route",
-      "status": "in progress",
-      "reviewedAt": "2026-12-16",
+      "status": "verified",
+      "reviewedAt": "2026-12-17",
       "fingerprint": "0a3fd292f6c51934370fd54379ccb4dac600a6844723af4cf39b9bf2ca4d5d09",
-      "disposition": "documented Market purchase",
+      "disposition": "Documented reusable blueprint Market purchase",
       "fields": {
         "quantity": "1 per purchase",
         "cost": "100 Platinum",
@@ -28618,9 +28628,19 @@
           "url": "https://wiki.warframe.com/w/Neurodes",
           "scope": "Direct resource purchase and reusable blueprint",
           "version": "Indexed page observed 2026-12-16, revision not pinned"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact reusable blueprint path, output, 100 Platinum price and Market eligibility",
+          "version": "Pinned ExportRecipes.json"
+        },
+        {
+          "url": "https://www.gamesradar.com/warframe-crafting-guide/",
+          "scope": "Identifies Neural Sensors, Neurodes and Orokin Cells as permanent 100 Platinum blueprints",
+          "version": "Observed 2026-12-17"
         }
       ],
-      "nextAction": "Review other acquisition methods and progression requirements for this exact identity."
+      "nextAction": "Recheck when the pinned recipe or Market evidence changes."
     },
     {
       "key": "items:/Lotus/Types/Recipes/Components/OrokinCellResourceBlueprint|data:market/platinum",
@@ -30287,7 +30307,7 @@
       "key": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint|data:nightwave/cred-offerings",
       "itemId": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
       "sourceId": "data:nightwave/cred-offerings",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "permanent Cred purchase",
       "fields": {
         "identity": "Nightwave Landing Craft Blueprint",
@@ -30309,8 +30329,8 @@
           "version": "Live page observed 2026-12-16"
         }
       ],
-      "nextAction": "Verify remaining item methods and exact progression conditions before item certification.",
-      "reviewedAt": "2026-12-16",
+      "nextAction": "Recheck when Nightwave offerings or access rules change.",
+      "reviewedAt": "2026-12-17",
       "fingerprint": "67bb4d3a64b1e021bd0f1797854ac0871a43567d1b88232c567e25175047362f"
     },
     {

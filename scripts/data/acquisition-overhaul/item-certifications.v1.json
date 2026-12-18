@@ -95,6 +95,76 @@
         }
       ],
       "fingerprint": "b41a3033732a335a6633b5cb3c97d3a091d4a42c012c9145f5d96eb807e31158"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Components/NeuralSensorResourceBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Components/NeuralSensorResourceBlueprint|data:market/platinum"
+      ],
+      "scope": "All current acquisition methods for the reusable resource blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Neural_Sensors",
+          "scope": "Reusable blueprint and Market purchase",
+          "version": "Indexed page observed 2026-12-16"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact blueprint path, output, price and reusable status",
+          "version": "Pinned ExportRecipes.json"
+        },
+        {
+          "url": "https://www.gamesradar.com/warframe-crafting-guide/",
+          "scope": "Three permanent 100 Platinum resource blueprints",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "fingerprint": "7b3799f7cf7bce349ee519f21f6828dba0fac49c471f3165f9834e7c6e6ec790"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Components/NeurodeResourceBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Components/NeurodeResourceBlueprint|data:market/platinum"
+      ],
+      "scope": "All current acquisition methods for the reusable resource blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Neurodes",
+          "scope": "Reusable blueprint and Market purchase",
+          "version": "Indexed page observed 2026-12-16"
+        },
+        {
+          "url": "https://github.com/calamity-inc/warframe-public-export-plus/blob/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
+          "scope": "Exact blueprint path, output, price and reusable status",
+          "version": "Pinned ExportRecipes.json"
+        },
+        {
+          "url": "https://www.gamesradar.com/warframe-crafting-guide/",
+          "scope": "Three permanent 100 Platinum resource blueprints",
+          "version": "Observed 2026-12-17"
+        }
+      ],
+      "fingerprint": "fb3f492c98e7da8fa105e44fe8d11ec4a0d30d41a128a09a8dc67aae4e57f289"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint|data:nightwave/cred-offerings"
+      ],
+      "scope": "All current acquisition methods for the landing craft blueprint",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/43-5-0",
+          "scope": "Permanent Nightwave offerings",
+          "version": "Update 43.5"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nightwave/Offerings",
+          "scope": "35 Cred price per blueprint",
+          "version": "Live page observed 2026-12-16"
+        }
+      ],
+      "fingerprint": "391652d5aec2493c61700bf25c69ade5d1e99bfd5d7382cc0bbb18671afa49c5"
     }
   ]
 }

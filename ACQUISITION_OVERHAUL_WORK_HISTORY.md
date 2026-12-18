@@ -316,3 +316,7 @@ The two published Forma rows are linked to the existing distinct container and L
 The candidate now records five 24-hour Void Surplus booster effects from the pinned booster-pack export and four 72-hour Icebind effects from the official patch. Three Sortie boosters and the Legendary Core are linked to exact effect or item identities. Sortie booster duration evidence is official for Mod Drop Chance and corroborated by Warframe Today for the three-booster pool. Each displaced blocked review is preserved in a migration record. Applied effects remain separate from inventory ownership.
 
 A partial-catalog alias fixture exposed an unconditional Orokin identity requirement. The guard now skips the alias reconciliation when neither identity is present and still rejects a partial pair. The timed-out non-optimizer shard passed on retry, including the shared optimizer rank oracle.
+
+## Reusable blueprint and Nightwave certification
+
+Neural Sensors and Neurodes blueprints each have one documented 100 Platinum Market purchase. The pinned export verifies the exact reusable recipe identities and the Market eligibility. The Nightwave Landing Craft blueprint has one current 35 Cred offering, made permanent by Update 43.5. The three exact-ID reviews and fingerprints passed the candidate audit. The certified acquisition item count is now seven.
