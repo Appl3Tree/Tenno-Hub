@@ -92,6 +92,7 @@ import { buildCommonResourceExtractorRoutes } from "../lib/commonResourceExtract
 import { buildNanoSporesExtractorRoutes } from "../lib/nanoSporesExtractorRoutes";
 import { consolidateConclaveResourceTables, reconcileConclaveResourceRewards, type ConclaveCrosswalkEntry } from "../lib/conclaveResourceRewards";
 import { OROKIN_BLUEPRINT_STORE_ALIASES, buildCatalogAcquisitionAliases, canonicalizeAcquisitionRewards, hasVerifiedFormaStoreAlias } from "../lib/catalogAcquisitionAliases";
+import { reconcileOrokinCellCaches } from "../lib/orokinCellCaches";
 import { reconcileVoidTraces } from "../lib/voidTracesAcquisition";
 import { reconcileSteelEssence } from "../lib/steelEssenceAcquisition";
 import { reconcileEternaRelic } from "../lib/eternaRelicAcquisition";
@@ -855,8 +856,13 @@ async function main(): Promise<void> {
         return counts;
     }, {});
     const finalReconciliation = reconcileProductionAcquisition([...relicReconciliation.routes, ...storeRoutes, ...relicReconciliation.additions], { preserveCacheBundles: true, linkedEnemyTables });
+    const orokinCellCaches = reconcileOrokinCellCaches(finalReconciliation.routes, officialSnapshot.rows, officialSnapshot.sha256,
+        JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Node.json"), "utf8")));
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/orokin-cell-cache-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
+            previous: orokinCellCaches.previous.sort((a,b) => a.id.localeCompare(b.id)) }), 9);
     const finalRouteOverrides = applyFarmingPlannerOverrides({
-        route: Object.fromEntries(reconcileVoidTraces(reconcileSteelEssence(finalReconciliation.routes, effectiveCatalog.recordsById), effectiveCatalog.recordsById, officialSnapshot.rows).map((route) => [route.id, route])),
+        route: Object.fromEntries(reconcileVoidTraces(reconcileSteelEssence(orokinCellCaches.routes, effectiveCatalog.recordsById), effectiveCatalog.recordsById, officialSnapshot.rows).map((route) => [route.id, route])),
     }, overrideSet, { onlyEntities: ["route"] });
     const staleRoutes = finalRouteOverrides.diagnostics.filter((entry) => entry.status === "stale");
     if (staleRoutes.length) throw new Error(`Stale route overrides: ${staleRoutes.map((entry) => `${entry.id}: ${entry.message}`).join("; ")}`);

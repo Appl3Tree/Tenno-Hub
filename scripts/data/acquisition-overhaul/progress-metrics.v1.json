@@ -30,18 +30,20 @@
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22627,
+    "unknownAvailabilityRoutes": 22605,
     "unrecordedQuantityRoutes": 12965
   },
   "correctionsAgainstBaseline": {
     "addedRouteIds": 13759,
     "removedRouteIds": 8052,
-    "changedExistingRouteIds": 30294,
+    "changedExistingRouteIds": 30296,
     "peritaSupersededProjections": 40,
     "jadeSupersededProjections": 3,
     "distinctEnemyModSlots": 117,
     "silverGroveLegacyRecipeOverrides": 1,
     "silverGroveInternalIdentities": 2,
+    "orokinCellCacheSlots": 34,
+    "orokinCellUnconfirmedCacheSlots": 12,
     "voidTracesRoutes": 7,
     "voidTracesAddedMethods": 4,
     "regionalPlantGatheringRoutes": 9,
@@ -77,8 +79,8 @@
       "pending": 18973
     },
     "itemCompletionPercent": 4.032,
-    "scopedFieldReviews": 11805,
-    "reviewedRoutes": 14486,
+    "scopedFieldReviews": 11823,
+    "reviewedRoutes": 14520,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -112,12 +114,12 @@
       "unrecordedQuantityRoutes": 12965
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22627,
+      "unknownAvailabilityRoutes": 22605,
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 11805,
-      "reviewedRoutes": 14486,
+      "scopedFieldReviews": 11823,
+      "reviewedRoutes": 14520,
       "deterministicCheck": "required"
     },
     "practicalQuality": {

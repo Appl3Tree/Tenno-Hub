@@ -8,11 +8,11 @@ The ledger contains 24,555 identities. 990 are fully verified, including 69 acqu
 
 The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,404 unknown-chance routes, including 24 explicitly unpublished chances. The strict published-probability lead count is 1, with 1 conflicting lead.
 
-The Void Traces batch enriches three Granum Void rewards and adds fissure base yields, squad selection bonuses, the Varzia exchange and Isolation Vault containers. The container probability and quantity remain unpublished. The plant batches record six Earth and nine regional routes, and retire the legacy Silver Grove key recipe.
+The Orokin Cell batch matches 34 cache slots to published quantities and probabilities across 18 labels. Twenty-two slots have current chart identities and necessary regional gates. Twelve slots lack matching current nodes and remain excluded from recommendations. The original projections are archived in the crosswalk. The Void Traces batch adds four methods and enriches the three Granum rewards.
 
-Against the pinned baseline, 13,759 route IDs were added, 8,052 removed, and 30,294 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+Against the pinned baseline, 13,759 route IDs were added, 8,052 removed, and 30,296 changed. These deltas include migrations and enrichment. Detailed acceptance measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: examine Orokin Cell's 210 existing routes and 406 dependent identities, separating documented resource sources and checking semantic overlap and regional access. Continue exact-ID completeness reviews in transitive-impact order. The optimizer queue remains unchanged.
+Next task: examine Alloy Plate's 182 existing routes and 348 dependent identities, beginning with published cache quantities and source overlap. Continue exact-ID completeness reviews in transitive-impact order. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

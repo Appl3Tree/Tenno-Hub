@@ -1,3 +1,4 @@
+import { reconcileOrokinCellCaches, buildOrokinCellCacheReviews } from "./lib/orokinCellCaches";
 import { auditVoidTraces, buildVoidTracesReviews } from "./lib/voidTracesAcquisition";
 import { buildRegionalPlantGathering, buildRegionalPlantReviews } from "./lib/regionalPlantGathering";
 import { buildEarthPlantGathering, buildEarthPlantReviews } from "./lib/earthPlantGathering";
@@ -961,12 +962,22 @@ function transitiveRecipeImpact(id: string): number {
 }
 const reviews = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) : { reviews: [] };
 if (candidate) {
+    const cacheCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/orokin-cell-cache-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
+        officialSha256: string; previous: typeof routes };
+    const cacheOfficial = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8")) as {
+        rows: Parameters<typeof reconcileOrokinCellCaches>[1]; sha256: string };
+    const expectedCaches = reconcileOrokinCellCaches(cacheCrosswalk.previous, cacheOfficial.rows, cacheOfficial.sha256,
+        JSON.parse(await readFile("external/warframe-items/raw/Node.json", "utf8"))).routes.sort((a,b) => a.id.localeCompare(b.id));
+    const actualCaches = routes.filter(r => r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/OrokinCell"
+        && r.context.gameMode === "Caches").sort((a,b) => a.id.localeCompare(b.id));
+    if (cacheCrosswalk.officialSha256 !== cacheOfficial.sha256 || researchFingerprint(expectedCaches) !== researchFingerprint(actualCaches))
+        throw new Error("Stale Orokin Cell cache crosswalk.");
     auditVoidTraces(routes);
-    for (const expected of [...buildEarthPlantReviews(routes), ...buildRegionalPlantReviews(routes), ...buildVoidTracesReviews(routes)]) {
+    for (const expected of [...buildEarthPlantReviews(routes), ...buildRegionalPlantReviews(routes), ...buildVoidTracesReviews(routes), ...buildOrokinCellCacheReviews(routes)]) {
         const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope
             || JSON.stringify(saved.routeIds) !== JSON.stringify(expected.routeIds))
-            throw new Error("Stale plant gathering review: " + expected.key);
+            throw new Error("Stale scoped acquisition review: " + expected.key);
     }
 }
 const modQuantityReviews = candidate ? buildOfficialModQuantityReviewLedger(routes, official.sha256).reviews : [];

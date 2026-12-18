@@ -102,6 +102,8 @@ const report = {
         distinctEnemyModSlots: routes.filter(r => r.evidence.some(e => e.field === "Distinct enemy mod table distribution")).length,
         silverGroveLegacyRecipeOverrides: (JSON.parse(readFileSync("scripts/data/farmingPlannerOverrides.v1.json", "utf8")) as { overrides: { id: string }[] }).overrides.filter(o => o.id === "recipe.silver-grove-legacy-quest-key").length,
         silverGroveInternalIdentities: items.filter(i => ["items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain", "items:/Lotus/Types/Keys/FairyQuestKeyBlueprint"].includes(i.id) && i.disposition === "verified non-item entity").length,
+        orokinCellCacheSlots: routes.filter(r => r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/OrokinCell" && r.context.gameMode === "Caches").length,
+        orokinCellUnconfirmedCacheSlots: routes.filter(r => r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/OrokinCell" && r.context.gameMode === "Caches" && r.availability === "unknown").length,
         voidTracesRoutes: routes.filter(r => r.rewardItemId === "items:/Lotus/Types/Items/MiscItems/VoidTearDrop").length,
         voidTracesAddedMethods: routes.filter(r => r.id.startsWith("route:void-traces/")).length,
         regionalPlantGatheringRoutes: routes.filter(r => r.sourceId.startsWith("data:plant/") && r.sourceId !== "data:plant/earth/grineer-forest").length,

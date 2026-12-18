@@ -91898,6 +91898,1492 @@
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/ceres/ker-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/ceres/ker-caches",
+      "routeIds": [
+        "local-route:36ee6f5dac20dc23f38b575d",
+        "official-route:1eae23ec30eaa65eaae71788"
+      ],
+      "fingerprint": "86f259a7e31f1ef9d0073ee4c4bf66ad107c59b597e5dd1d47948bc216853f31",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:36ee6f5dac20dc23f38b575d\",\"official-route:1eae23ec30eaa65eaae71788\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.044000000000000004,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.151,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[68].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[68].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[68].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[68].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/ceres/thon-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/ceres/thon-caches",
+      "routeIds": [
+        "local-route:2f8ab477390bb6facaf3b093",
+        "official-route:d6a3636ea0a90855d7e124a7"
+      ],
+      "fingerprint": "f262b4cbd960aa0883cfa5be80761f755917ba37fdca5ee97c7f9f8f36bb4072",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:2f8ab477390bb6facaf3b093\",\"official-route:d6a3636ea0a90855d7e124a7\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.044000000000000004,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.151,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[69].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[69].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[69].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[69].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/deimos/formido-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/deimos/formido-caches",
+      "routeIds": [
+        "local-route:127e479059ec7285d6ad6c4b",
+        "official-route:22fde51ec36aae8f36cdbf75"
+      ],
+      "fingerprint": "01dcc35d1ed33899037bd6b386e558af651f29a639cb325c47095d6209cb227b",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:127e479059ec7285d6ad6c4b\",\"official-route:22fde51ec36aae8f36cdbf75\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.037599999999999995,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.1936,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[80].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[80].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[80].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[80].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/jupiter/adrastea-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/jupiter/adrastea-caches",
+      "routeIds": [
+        "local-route:33abe2bc086351cd4daac751",
+        "official-route:9847f8e1e8e556f4b5b44e8a"
+      ],
+      "fingerprint": "c1052b4a1c5195417377b7a9c1645d17c3160c41463163c56ad83529504c0dd7",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:33abe2bc086351cd4daac751\",\"official-route:9847f8e1e8e556f4b5b44e8a\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.044000000000000004,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.151,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[70].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[70].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[70].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[70].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/jupiter/carpo-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/jupiter/carpo-caches",
+      "routeIds": [
+        "local-route:e4eb59d41827ef7445344928",
+        "official-route:960ec5d01be352b12a5d5727"
+      ],
+      "fingerprint": "db9ce7d4eab5f73e574ddadc652ee1eb36c1759544466e58a39ccf4a89a0bce8",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:e4eb59d41827ef7445344928\",\"official-route:960ec5d01be352b12a5d5727\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.044000000000000004,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.151,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[71].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[71].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[71].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[71].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/kuva-fortress/dakata-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/kuva-fortress/dakata-caches",
+      "routeIds": [
+        "local-route:e80a908d6b87ae72ec5b9968",
+        "official-route:97a640540dff1021e7924824"
+      ],
+      "fingerprint": "34ef21f60a5037c8363b0e676c2ffe84aa347e6ac1451a32555b74d009d33f22",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:e80a908d6b87ae72ec5b9968\",\"official-route:97a640540dff1021e7924824\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.036699999999999997,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.1079,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[56].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[56].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[56].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[56].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/lua/plato-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/lua/plato-caches",
+      "routeIds": [
+        "local-route:bbaaeecf5cc9a8b29c0bd7f9",
+        "official-route:f1830c8ed14b69becb64ebd0"
+      ],
+      "fingerprint": "e6bce39c9a8939f694b556243223ba78b62c66d16507ac9292ce85ec11e7eae9",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:bbaaeecf5cc9a8b29c0bd7f9\",\"official-route:f1830c8ed14b69becb64ebd0\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.1082,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.1082,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[57].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[57].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[57].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[57].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/neptune/halimede-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/neptune/halimede-caches",
+      "routeIds": [
+        "local-route:742cbe6f20f2310c5cd4ebe6",
+        "official-route:1c4d0af989295b15902fb2b7"
+      ],
+      "fingerprint": "4fd526a7c3b4b848443cdf79c4709647361e4efea9902aaee26572d581bc616c",
+      "scope": "orokin-cell-cache-slots",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:742cbe6f20f2310c5cd4ebe6\",\"official-route:1c4d0af989295b15902fb2b7\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.036699999999999997,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.1258,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node not identified",
+        "availability": "Current access unconfirmed",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[60].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[60].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[60].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[60].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/neptune/thalassa-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/neptune/thalassa-caches",
+      "routeIds": [
+        "local-route:b12b35d2e2ea9c87e69f4adf",
+        "official-route:e53c69096fbfa3ba00e7e892"
+      ],
+      "fingerprint": "21cca7c34ebb8fcfea393021502f44124d41c55c8d971943967ec2aaa06179a1",
+      "scope": "orokin-cell-cache-slots",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:b12b35d2e2ea9c87e69f4adf\",\"official-route:e53c69096fbfa3ba00e7e892\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.036699999999999997,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.1258,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node not identified",
+        "availability": "Current access unconfirmed",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[61].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[61].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[61].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[61].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/pluto/charon-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/pluto/charon-caches",
+      "routeIds": [
+        "local-route:ab5a8445010fc09142c40539",
+        "official-route:c7d0d572e61bf02c2f4fca96"
+      ],
+      "fingerprint": "3fb37dcbe8b2d49d8b353b7224b2aa79aa0fcfce8c06e7f5766397d72fab5b4f",
+      "scope": "orokin-cell-cache-slots",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:ab5a8445010fc09142c40539\",\"official-route:c7d0d572e61bf02c2f4fca96\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.036699999999999997,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.1258,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node not identified",
+        "availability": "Current access unconfirmed",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[62].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[62].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[62].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[62].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/pluto/cypress-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/pluto/cypress-caches",
+      "routeIds": [
+        "local-route:e0803658b9c275d6c897853d",
+        "official-route:f22b6f0b3d17ddde8f5a68ad"
+      ],
+      "fingerprint": "1552fe2abba1053edd435201777ec78ec2ab3891cd52b1723615a0a68bfd46e8",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:e0803658b9c275d6c897853d\",\"official-route:f22b6f0b3d17ddde8f5a68ad\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.036699999999999997,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.1258,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[63].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[63].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[63].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[63].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/saturn/calypso-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/saturn/calypso-caches",
+      "routeIds": [
+        "local-route:fd3acee226d41a265a07c9ed",
+        "official-route:11d0ab2f04aac60d719c1010"
+      ],
+      "fingerprint": "49fc6c12d5f64187229dedee65e373d65c61835afee83b877133d78b2e346112",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:fd3acee226d41a265a07c9ed\",\"official-route:11d0ab2f04aac60d719c1010\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.044000000000000004,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.151,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[72].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[72].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[72].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[72].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/saturn/pallene-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/saturn/pallene-caches",
+      "routeIds": [
+        "local-route:f13080be472f43154239a422",
+        "official-route:e5e7755bbb00c4f893391b91"
+      ],
+      "fingerprint": "3c5065714bcfba3162d9c3d9f6aaec64cdc58858a7e8bacb6820fc83cfe683ec",
+      "scope": "orokin-cell-cache-slots",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:f13080be472f43154239a422\",\"official-route:e5e7755bbb00c4f893391b91\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.044000000000000004,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.151,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node not identified",
+        "availability": "Current access unconfirmed",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[73].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[73].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[73].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[73].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/sedna/phithale-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/sedna/phithale-caches",
+      "routeIds": [
+        "local-route:6afae3a4e65d919c65a59dde",
+        "official-route:3dd04c1643247af74ef040c6"
+      ],
+      "fingerprint": "dc10ab092f6be1ac147c8fa4693f6199f1d58a01d0268405bf12c3dbdec3e0c9",
+      "scope": "orokin-cell-cache-slots",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:6afae3a4e65d919c65a59dde\",\"official-route:3dd04c1643247af74ef040c6\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.036699999999999997,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.1258,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node not identified",
+        "availability": "Current access unconfirmed",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[64].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[64].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[64].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[64].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/sedna/rusalka-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/sedna/rusalka-caches",
+      "routeIds": [
+        "local-route:d5a0124740973c0b1fcffedc",
+        "official-route:efe8afcf48ff15872020d8cc"
+      ],
+      "fingerprint": "fe370649805d3a1a852a49ae08427629067ec9bc5d2e1bae30d25e51804d61a1",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:d5a0124740973c0b1fcffedc\",\"official-route:efe8afcf48ff15872020d8cc\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.036699999999999997,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.1258,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[65].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[65].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[65].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[65].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/uranus/portia-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/uranus/portia-caches",
+      "routeIds": [
+        "local-route:a761d98deeebb61ce7574db2",
+        "official-route:3f8bb6ee65ef483799dd34ae"
+      ],
+      "fingerprint": "a4a5ff4ff5a5de402c2603e8adcf6dc775678c0f94a3bb800cce60c0496f69a1",
+      "scope": "orokin-cell-cache-slots",
+      "status": "blocked",
+      "nextAction": "Verify a current node for this published cache source.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"local-route:a761d98deeebb61ce7574db2\",\"official-route:3f8bb6ee65ef483799dd34ae\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.036699999999999997,\"semantics\":\"table-slot\"},{\"kind\":\"known\",\"value\":0.1258,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Current node not identified",
+        "availability": "Current access unconfirmed",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "scope": "items display metadata",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[66].chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[66].location",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[66].rarity",
+          "version": "Pinned source evidence"
+        },
+        {
+          "scope": "drops[66].type",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/void/marduk-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/void/marduk-caches",
+      "routeIds": [
+        "route:dacb1dfc757226f7bba99d60"
+      ],
+      "fingerprint": "546898e9573460d9bdd265b154ce69c8120efd9f6128881a931374f5ec3aa786",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"route:dacb1dfc757226f7bba99d60\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.044199999999999996,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/MiscItems/OrokinCell|data:node/void/stribog-caches",
+      "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+      "sourceId": "data:node/void/stribog-caches",
+      "routeIds": [
+        "route:705bdeaf4b570a5546095bb0"
+      ],
+      "fingerprint": "e120bd67ac6a010526e67fb03fec70ee75e8a7531460ff3124fd53ce86d13fdf",
+      "scope": "orokin-cell-cache-slots",
+      "status": "in progress",
+      "nextAction": "Verify node-level access and remaining Orokin Cell alternatives.",
+      "disposition": "Published cache quantity slots reconciled",
+      "fields": {
+        "routeIds": "[\"route:705bdeaf4b570a5546095bb0\"]",
+        "quantity": "Published one-cell and two-cell slots where listed",
+        "chance": "[{\"kind\":\"known\",\"value\":0.036699999999999997,\"semantics\":\"table-slot\"}]",
+        "costs": "None",
+        "prerequisites": "Necessary regional gate recorded",
+        "availability": "Current chart node, cache rotation C",
+        "scope": "Open all three resource caches. Distinct quantity slots remain separate."
+      },
+      "evidence": [
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "itemName",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-items",
+          "scope": "name",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orokin Cell cache slot, snapshot 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+          "version": "Pinned source evidence"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Resource_Cache?oldid=2787973",
+          "scope": "Three caches award rotation C",
+          "version": "Pinned source evidence"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }
