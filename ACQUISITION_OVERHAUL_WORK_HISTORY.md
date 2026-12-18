@@ -292,3 +292,6 @@ The three Deepmines bounties each grant a common, uncommon and rare reward on co
 ## Isleweaver rewards
 
 Update 39 distinguishes the final chest from guaranteed completion rewards and requires The Hex. The Normal and Steel Path Scuttler Husk tables now retain their five quantity slots each. Twenty-six chest routes are classified as Isleweaver mission rewards, with separate chest-opening conditions. [Update 39](https://www.warframe.com/en/patch-notes/pc/39-0-0).
+
+
+Presentation checkpoint: grouped quantities from the same table, added method filters and chance sorting, and clarified Isleweaver and Nokko source names. Regional and quantity grouping preserve individual evidence.

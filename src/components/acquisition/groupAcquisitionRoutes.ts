@@ -26,3 +26,37 @@ export function groupAcquisitionRoutes(routes: readonly AcquisitionRoute[]): Acq
     }
     return groups;
 }
+
+/** Group quantity outcomes only when they belong to the same documented reward table. */
+export function groupRewardQuantityRoutes(groups: readonly AcquisitionRoute[][]): AcquisitionRoute[][] {
+    const candidates = new Map<string, AcquisitionRoute[]>();
+    const keys = new Map<string, string>();
+    for (const group of groups) {
+        const r = group[0];
+        if (group.length !== 1 || !r || !r.context.tableId || r.chance.kind !== "known"
+            || r.chance.semantics !== "table-slot" || r.quantityMin === null || r.quantityMin !== r.quantityMax) continue;
+        const key = JSON.stringify([r.rewardItemId, r.sourceId, r.sourceKind, r.context, r.chance.semantics,
+            r.inputs, r.inputDisposition, r.costs, r.costsDisposition, r.prerequisites,
+            r.prerequisitesDisposition, r.availability, r.refinementCostFromIntact]);
+        keys.set(r.id, key);
+        const rows = candidates.get(key) ?? [];
+        rows.push(r);
+        candidates.set(key, rows);
+    }
+    const emitted = new Set<string>();
+    return groups.flatMap(group => {
+        const key = group.length === 1 ? keys.get(group[0]!.id) : undefined;
+        const rows = key ? candidates.get(key) : undefined;
+        if (!key || !rows || rows.length < 2 || new Set(rows.map(r => r.quantityMin)).size !== rows.length) return [group];
+        if (emitted.has(key)) return [];
+        emitted.add(key);
+        return [[...rows].sort((a, b) => a.quantityMin! - b.quantityMin!)];
+    });
+}
+
+export function isRewardQuantityGroup(rows: readonly AcquisitionRoute[]): boolean {
+    return rows.length > 1 && new Set(rows.map(r => r.quantityMin)).size === rows.length
+        && rows.every(r => r.sourceId === rows[0]!.sourceId && r.context.tableId === rows[0]!.context.tableId
+            && r.quantityMin !== null && r.quantityMin === r.quantityMax
+            && r.chance.kind === "known" && r.chance.semantics === "table-slot");
+}

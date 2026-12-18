@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding validated commit is `5d0937b2`.
+The overhaul remains in progress on `codex/acquisition-data-overhaul-current-main`, based on `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`. Work is isolated from the original checkout. The preceding validated data commit is `f2a11321`.
 
 The candidate contains 24,550 identities, 52,085 routes and 1,876 recipes. There are 10,536 scoped field reviews covering 13,416 routes. Four acquisition items are certified and 919 non-item entities have verified dispositions. Another 4,481 identities are in progress, 19,143 pending and three blocked. Scoped reviews do not certify items. The compressed route snapshot SHA256 is 5b630c7571fc9d8175c6fa895b3915fc1bd8fc985c4b625cd4a387f07065deb8; the uncompressed audit SHA256 is fe7435c0ff42e0e025bd2a6336e855abb56434844d7eba2b2974d0e7b6f09c31.
 
@@ -12,7 +12,7 @@ The candidate contains 24,550 identities, 52,085 routes and 1,876 recipes. There
 | M1 | In progress. The source queue has 895 records, including 600 pending, 237 in progress, 22 blocked and 14 verified. |
 | M2 | Open. Most item completeness reviews and field verification remain outstanding. |
 | M3 | In progress. Shared availability and relic gates exist. Full consumer verification remains open. |
-| M4 | In progress. Shared details, grouped regional methods and the Void Surplus reward table exist. Broader journeys remain open. |
+| M4 | In progress. Shared details, grouped regional methods and quantity tables, filters, sorting and the Void Surplus reward table exist. Broader journeys remain open. |
 | M5 | Open. Full regression, independent review, browser comparison and review-ready PR remain outstanding. |
 
 ## Resume

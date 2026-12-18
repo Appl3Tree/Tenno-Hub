@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeAcquisitionSource, describeAcquisitionRouteTitle, describeAcquisitionContext, describeAcquisitionCurrency, describeAcquisitionPrerequisite } from "./acquisitionPresentation";
+import { describeAcquisitionSource, describeAcquisitionRouteTitle, describeAcquisitionContext, describeAcquisitionCurrency, describeAcquisitionPrerequisite, describeAcquisitionChance } from "./acquisitionPresentation";
 
 describe("acquisition currency labels", () => {
     it("formats currencies and standing without exposing internal identifiers", () => {
@@ -64,4 +64,16 @@ it("distinguishes Railjack cache objectives from ground resource lockers", () =>
     expect(describeAcquisitionContext({ ...context, rotation: "A" })[1]).toBe("Complete a Point of Interest");
     expect(describeAcquisitionContext({ ...context, nodeId: "data:node/veil-proxima/nsu-grid-caches" })[1])
         .toBe("Cache reward · Rotation B");
+});
+
+it("explains deterministic conditional rewards and names Isleweaver", () => {
+    expect(describeAcquisitionChance({ kind: "conditional", value: 1, semantics: "independent-roll",
+        condition: "Collect 50 remnants", trigger: { kind: "unknown", reason: "Alternates" } }))
+        .toBe("Guaranteed when the condition is met · Collect 50 remnants");
+    expect(describeAcquisitionSource("data:transient/duviri-murmur-invasion-rewards")).toBe("Isleweaver, Duviri");
+});
+
+it("names Nokko bounty sources without internal prefixes", () => {
+    expect(describeAcquisitionSource("data:transient/nokko-corporate-restructuring-steel-path")).toBe("Nokko: Corporate Restructuring, Deepmines");
+    expect(describeAcquisitionSource("data:transient/nokko-critter-liberation-rewards-steel-path")).toBe("Nokko: Critter Liberation, Deepmines");
 });

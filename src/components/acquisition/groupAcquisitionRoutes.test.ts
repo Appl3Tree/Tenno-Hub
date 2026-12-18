@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
-import { groupAcquisitionRoutes } from "./groupAcquisitionRoutes";
+import { groupAcquisitionRoutes, groupRewardQuantityRoutes, isRewardQuantityGroup } from "./groupAcquisitionRoutes";
 
 function route(id: string, mode = "Capture"): AcquisitionRoute {
     return { id, rewardItemId: "items:/Lotus/Test", sourceId: "data:node/" + id, sourceKind: "mission",
@@ -28,4 +28,23 @@ it("keeps different access gates separate and retains per-node evidence", () => 
     const a = route("a"), b = { ...route("b", "Defense"), evidence: [{ ...a.evidence[0]!, field: "node-specific" }] };
     const c = { ...route("c"), prerequisites: [{ kind: "quest" as const, id: "quest_test" }] };
     expect(groupAcquisitionRoutes([a, b, c])).toEqual([[a, b], [c]]);
+});
+
+it("groups quantity outcomes only within the same table and access conditions", () => {
+    const base = { ...route("a"), sourceId: "data:mission", context: { tableId: "table/a" },
+        chance: { kind: "known" as const, value: .2, semantics: "table-slot" as const } };
+    const second = { ...base, id: "b", quantityMin: 2, quantityMax: 2 };
+    const other = { ...base, id: "c", quantityMin: 3, quantityMax: 3, prerequisites: [{ kind: "quest" as const, id: "quest_test" }] };
+    const groups = groupRewardQuantityRoutes([[second], [base], [other]]);
+    expect(groups).toEqual([[base, second], [other]]);
+    expect(isRewardQuantityGroup(groups[0]!)).toBe(true);
+    expect(isRewardQuantityGroup([base, { ...second, quantityMin: 1, quantityMax: 1 }])).toBe(false);
+});
+it("keeps independent rolls, duplicate quantities and different tables separate", () => {
+    const base = { ...route("a"), context: { tableId: "table/a" },
+        chance: { kind: "known" as const, value: .2, semantics: "table-slot" as const } };
+    const duplicate = { ...base, id: "b" };
+    const other = { ...base, id: "c", quantityMin: 2, quantityMax: 2, context: { tableId: "table/b" } };
+    const independent = { ...base, id: "d", chance: { kind: "known" as const, value: .2, semantics: "independent-roll" as const } };
+    expect(groupRewardQuantityRoutes([[base], [duplicate], [other], [independent]])).toEqual([[base], [duplicate], [other], [independent]]);
 });

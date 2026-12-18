@@ -1,12 +1,19 @@
 import { VoidSurplusRewards } from "./VoidSurplusRewards";
 import { VOID_SURPLUS_SOURCE } from "../../domain/items/voidSurplus";
-import { groupAcquisitionRoutes } from "./groupAcquisitionRoutes";
+import { groupAcquisitionRoutes, groupRewardQuantityRoutes, isRewardQuantityGroup } from "./groupAcquisitionRoutes";
 import { useMemo, useState } from "react";
 
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { acquisitionRouteGroup, describeAcquisitionSource, describeAcquisitionRouteTitle, describeAcquisitionContext, describeAcquisitionChance, describeAcquisitionCurrency, describeAcquisitionPrerequisite } from "./acquisitionPresentation";
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
 
+const methodNames: Record<AcquisitionRoute["sourceKind"], string> = {
+    mission: "Missions", enemy: "Enemies", relic: "Relics", vendor: "Vendors", quest: "Quests", clan: "Clan research",
+    market: "Market", invasion: "Invasions", alert: "Alerts", circuit: "Circuit", nightwave: "Nightwave",
+    event: "Events", crafting: "Crafting", other: "Other", unknown: "Unverified method",
+};
+type MethodFilter = "all" | AcquisitionRoute["sourceKind"];
+type RouteSort = "source" | "chance";
 const headings = { current: "Current methods", owned: "Owned relic openings", limited: "Time-limited or rotating methods",
     unverified: "Availability unverified", historical: "Unavailable methods" };
 function itemName(id: string | null): string {
@@ -25,12 +32,21 @@ export function AcquisitionRouteList({ routes, relicMissionStatus }: {
 }) {
     const [query, setQuery] = useState("");
     const [limit, setLimit] = useState(20);
+    const [method, setMethod] = useState<MethodFilter>("all");
+    const [sort, setSort] = useState<RouteSort>("source");
+    const methods = useMemo(() => [...new Set(routes.map(r => r.sourceKind))]
+        .sort((a, b) => methodNames[a].localeCompare(methodNames[b])), [routes]);
     const groups = useMemo(() => {
         const needle = query.trim().toLowerCase();
         const result: Record<ReturnType<typeof acquisitionRouteGroup>, AcquisitionRoute[]> = {
             current: [], owned: [], limited: [], unverified: [], historical: [],
         };
-        for (const route of [...routes].sort((a, b) => a.sourceId.localeCompare(b.sourceId) || a.id.localeCompare(b.id))) {
+        const chanceValue = (r: AcquisitionRoute) => r.chance.kind === "known" ? r.chance.value : -1;
+        const titles = new Map(routes.map(r => [r.id, describeAcquisitionRouteTitle(r)]));
+        const ordered = [...routes].sort((a, b) => (sort === "chance" ? chanceValue(b) - chanceValue(a) : 0)
+            || titles.get(a.id)!.localeCompare(titles.get(b.id)!) || a.id.localeCompare(b.id));
+        for (const route of ordered) {
+            if (method !== "all" && route.sourceKind !== method) continue;
             const labels = [describeAcquisitionRouteTitle(route), ...describeAcquisitionContext(route.context),
                 describeAcquisitionSource(route.sourceId), ...Object.values(route.context), route.sourceKind];
             if (needle && !labels.join(" ").toLowerCase().includes(needle)) continue;
@@ -40,29 +56,47 @@ export function AcquisitionRouteList({ routes, relicMissionStatus }: {
             result[group].push(route);
         }
         return result;
-    }, [routes, query, relicMissionStatus]);
+    }, [routes, query, method, sort, relicMissionStatus]);
     const grouped = useMemo(() => Object.fromEntries(
-        Object.entries(groups).map(([key, rows]) => [key, groupAcquisitionRoutes(rows)]),
+        Object.entries(groups).map(([key, rows]) => [key, groupRewardQuantityRoutes(groupAcquisitionRoutes(rows))]),
     ) as Record<keyof typeof headings, AcquisitionRoute[][]>, [groups]);
     let remaining = limit;
     return <div className="space-y-3">
-        {routes.length > 20 && <label className="block text-xs text-[color:var(--wf-text-muted)]">
-            Filter methods
-            <input value={query} onChange={event => { setQuery(event.target.value); setLimit(20); }}
-                className="ml-2 rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] px-2 py-1"
-                placeholder="Location, rotation or method" />
-        </label>}
+        {routes.length > 1 && <div className="flex flex-wrap items-end gap-2 text-xs text-[color:var(--wf-text-muted)]">
+            {routes.length > 6 && <label className="block">
+                Search methods
+                <input value={query} onChange={event => { setQuery(event.target.value); setLimit(20); }}
+                    className="mt-1 block rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] px-2 py-1"
+                    placeholder="Location or condition" />
+            </label>}
+            {methods.length > 1 && <label className="block">Method
+                <select value={method} onChange={event => { setMethod(event.target.value as MethodFilter); setLimit(20); }}
+                    className="mt-1 block rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] px-2 py-1">
+                    <option value="all">All methods</option>
+                    {methods.map(m => <option key={m} value={m}>{methodNames[m]}</option>)}
+                </select>
+            </label>}
+            <label className="block">Sort
+                <select value={sort} onChange={event => { setSort(event.target.value as RouteSort); setLimit(20); }}
+                    className="mt-1 block rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] px-2 py-1">
+                    <option value="source">Source name</option>
+                    <option value="chance">Published chance</option>
+                </select>
+            </label>
+            {sort === "chance" && <p className="w-full">Chances apply to the listed roll. Conditions and reward tables can differ.</p>}
+        </div>}
         {(Object.keys(headings) as Array<keyof typeof headings>).map(group => {
             const rows = grouped[group];
             const visible = rows.slice(0, Math.max(0, remaining));
             remaining -= visible.length;
             if (!rows.length) return null;
             return <section key={group} className="space-y-2">
-                <h4 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{headings[group]} · {groups[group].length}</h4>
+                <h4 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{headings[group]} · {rows.length}</h4>
                 {group === "owned" && <p className="text-xs text-[color:var(--wf-text-muted)]">Opening requires the listed relic and a matching Void Fissure. Its acquisition is tracked separately.</p>}
                 {group === "historical" && <p className="text-xs text-[color:var(--wf-text-muted)]">These sources cannot currently be farmed. Owned vaulted relics can still be opened.</p>}
                 {group === "limited" && <p className="text-xs text-[color:var(--wf-text-muted)]">Availability depends on the active event or rotation.</p>}
                 {visible.map(rows => rows.length === 1 ? <RouteCard key={rows[0]!.id} route={rows[0]!} /> :
+                    isRewardQuantityGroup(rows) ? <QuantityTable key={rows[0]!.id} routes={rows} /> :
                     <details key={rows[0]!.id} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] p-3 text-xs text-[color:var(--wf-text-muted)]">
                         <summary className="cursor-pointer font-semibold text-[color:var(--wf-text-strong)]">
                             {rows[0]!.context.locationLabel} · {rows.length} missions
@@ -72,10 +106,33 @@ export function AcquisitionRouteList({ routes, relicMissionStatus }: {
                     </details>)}
             </section>;
         })}
-        {!Object.values(groups).some(rows => rows.length) && <p className="text-xs">No matching methods.</p>}
+        {!Object.values(groups).some(rows => rows.length) && <div className="text-xs">
+            No matching methods. {(query || method !== "all") && <button type="button" className="underline"
+                onClick={() => { setQuery(""); setMethod("all"); setLimit(20); }}>Clear filters</button>}
+        </div>}
         {Object.values(grouped).reduce((sum, rows) => sum + rows.length, 0) > limit &&
             <button type="button" onClick={() => setLimit(limit + 20)} className="text-xs underline">Show more methods</button>}
     </div>;
+}
+
+function QuantityTable({ routes }: { routes: readonly AcquisitionRoute[] }) {
+    const first = routes[0]!;
+    const context = describeAcquisitionContext(first.context).filter(part => part !== describeAcquisitionRouteTitle(first)).join(" · ");
+    return <article className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] p-3 text-xs text-[color:var(--wf-text-muted)]">
+        <h5 className="font-semibold text-[color:var(--wf-text-strong)]">{describeAcquisitionRouteTitle(first)}</h5>
+        {context && <p className="mt-1">{context}</p>}
+        <table className="mt-2 w-full max-w-sm text-left">
+            <caption className="sr-only">Reward quantities and chances</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Chance</th></tr></thead>
+            <tbody>{routes.map(r => <tr key={r.id}>
+                <td>{r.quantityMin?.toLocaleString()}</td><td>{describeAcquisitionChance(r.chance)}</td>
+            </tr>)}</tbody>
+        </table>
+        <details className="mt-2">
+            <summary className="cursor-pointer">Requirements and evidence</summary>
+            <div className="mt-2 space-y-2">{routes.map(r => <RouteCard key={r.id} route={r} />)}</div>
+        </details>
+    </article>;
 }
 
 function RouteCard({ route }: { route: AcquisitionRoute }) {

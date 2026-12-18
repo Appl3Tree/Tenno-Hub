@@ -23,6 +23,8 @@ export function describeAcquisitionChance(chance: AcquisitionRoute["chance"]): s
     const percent = (chance.value * 100).toLocaleString(undefined, { maximumFractionDigits: 3 }) + "%";
     const unit = chance.semantics === "table-slot" ? "of this reward table" : "per independent roll";
     if (chance.kind === "conditional") {
+        if (chance.value === 1 && chance.trigger.kind === "unknown")
+            return "Guaranteed when the condition is met · " + chance.condition;
         const trigger = chance.trigger.kind === "known"
             ? `${(chance.trigger.value * 100).toLocaleString(undefined, { maximumFractionDigits: 3 })}% trigger chance`
             : "trigger chance not established";
@@ -43,6 +45,11 @@ export function acquisitionRouteGroup(route: AcquisitionRoute): "current" | "own
 export function describeAcquisitionSource(id: string): string {
     const heist = id.match(/^data:bounty\/solaris\/level-(?:40|50)-60-profittaker-phase-([1-4])$/);
     if (heist) return "Profit-Taker Phase " + heist[1] + ", Orb Vallis";
+    if (["data:transient/duviri-murmur-invasion-rewards", "data:transient/duviri-murmur-invasion-rewards-steel-path"].includes(id))
+        return "Isleweaver, Duviri";
+    const nokko = id.match(/^data:transient\/nokko-(corporate-restructuring|critter-liberation|weed-the-gardens)(?:-rewards)?(?:-steel-path)?$/);
+    if (nokko) return "Nokko: " + ({ "corporate-restructuring": "Corporate Restructuring", "critter-liberation": "Critter Liberation",
+        "weed-the-gardens": "Weed the Gardens" } as Record<string, string>)[nokko[1]] + ", Deepmines";
     if (id === "data:vendor/baro-ki-teer/void-surplus") return "Baro Ki’Teer · Void Surplus";
     if (id === "data:additionalitembyavatar/entrati-netracell-coffer") return "Netracells, Sanctum Anatomica";
     const label = SOURCE_INDEX[id as keyof typeof SOURCE_INDEX]?.label;

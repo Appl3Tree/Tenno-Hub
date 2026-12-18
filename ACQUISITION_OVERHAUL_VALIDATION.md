@@ -327,3 +327,6 @@ Focused tests, candidate and both baseline audits, build, source and farming aud
 ## Isleweaver checkpoint
 
 Focused Isleweaver and Fergolyte tests, candidate and both baseline audits, build, source and farming audits, snapshot and recommendation/production validators, scoped ESLint and deterministic regeneration passed. Compressed SHA256 5b630c7571fc9d8175c6fa895b3915fc1bd8fc985c4b625cd4a387f07065deb8. Full regression and independent/browser acceptance remain open.
+
+
+Presentation checkpoint: 16 focused tests, scoped ESLint and production build passed. Preview checked Isleweaver and Fergolyte on desktop and phone, including dark theme. These checks cover the inspected journeys only.
