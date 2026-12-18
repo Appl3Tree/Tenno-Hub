@@ -1,3 +1,4 @@
+import { auditProfitTakerRadiantRewards } from "./lib/profitTakerRadiantRewards";
 import { auditRadiantVoidStormRewards } from "./lib/radiantVoidStormRewards";
 import { buildSolsticeRewards, buildSolsticeRewardReviews, type SolsticeRewards } from "./lib/solsticeRewards";
 import { buildSeasonalVendorCosmetics, buildSeasonalVendorCosmeticReviews, type SeasonalVendorCosmetics } from "./lib/seasonalVendorCosmetics";
@@ -745,6 +746,8 @@ if (candidate) {
     const relicDefinitionBytes = await readFile("external/warframe-items/raw/Relics.json");
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
     auditRadiantVoidStormRewards(routes, official.rows, JSON.parse(relicDefinitionBytes.toString("utf8")));
+    auditProfitTakerRadiantRewards(routes, official.rows, JSON.parse(relicDefinitionBytes.toString("utf8")),
+        JSON.parse(await readFile("external/warframe-drop-data/raw/solarisBountyRewards.json", "utf8")));
     const refinementFamilies = buildRelicRefinementFamilies(routes);
     const publishedFamilies = JSON.parse(await readFile(
         "src/data/_generated/farming-relic-refinement-families.v1.auto.json", "utf8"));

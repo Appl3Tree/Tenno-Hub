@@ -647,3 +647,7 @@ Seventeen focused tests passed. Candidate audit, access and obtainability audits
 ## Void Storm Radiant checkpoint
 
 Eight focused tests passed. Candidate audit, availability and obtainability audits, scoped lint, TypeScript and progress check passed. All 45 published regional rewards were reconciled with exact definitions and access evidence.
+
+## Profit-Taker Radiant crosswalk checkpoint
+
+Eight exact phase slots were checked against raw phase tables, official probabilities, relic definitions and rank requirements. Two focused tests, candidate audit, scoped lint and progress check passed.

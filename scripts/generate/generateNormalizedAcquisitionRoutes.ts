@@ -1,3 +1,4 @@
+import { reconcileProfitTakerRadiantRewards } from "../lib/profitTakerRadiantRewards";
 import { reconcileRadiantVoidStormRewards } from "../lib/radiantVoidStormRewards";
 import { buildSolsticeRewards, type SolsticeRewards } from "../lib/solsticeRewards";
 import { buildSeasonalVendorCosmetics, type SeasonalVendorCosmetics } from "../lib/seasonalVendorCosmetics";
@@ -1097,6 +1098,8 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: perita.removed }, null, 2) + "\n");
     const publishableRoutes = [...annotateConflictingTables(reconcileDistinctEnemyModTables(perita.routes, officialRows), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
         ...buildWeeklyTrackBoosters(officialRows, effectiveCatalog.recordsById)];
+    publishableRoutes.splice(0, publishableRoutes.length, ...reconcileProfitTakerRadiantRewards(publishableRoutes, officialSnapshot.rows,
+        JSON.parse(relicBytes.toString("utf8")), JSON.parse(await readFile(path.join(ROOT, "external/warframe-drop-data/raw/solarisBountyRewards.json"), "utf8"))));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileRadiantVoidStormRewards(publishableRoutes, officialSnapshot.rows, JSON.parse(relicBytes.toString("utf8"))));
     publishableRoutes.push(...buildNormalCircuitAugments(publishableRoutes, effectiveCatalog.recordsById));
     const conclave = reconcileConclaveTempest(publishableRoutes);
