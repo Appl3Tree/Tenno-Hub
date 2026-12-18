@@ -284,3 +284,7 @@ Twelve focused tests passed across two files. The candidate audit verifies the s
 ## Galleon of Ghouls and Ghoul drop checkpoint
 
 Thirteen focused tests passed across three files. The candidate audit, both pinned baseline audits, source and prerequisite checks, farming availability and obtainability audits, snapshot and recommendation/production validators, scoped ESLint, and the TypeScript/Vite build passed. The existing large-chunk warning remains. Repeat generation reproduced snapshot SHA256 `cbe283cdf4b6f99b02132b47361618d37a8934db0457d5deed46cb130c5b7aff`. Full regression, independent review and browser comparisons remain open.
+
+## Orphix Venom checkpoint
+
+Sixteen focused tests across four files passed. Candidate and both baseline audits, production build, source and prerequisite checks, farming audits, snapshot and recommendation/production validators, and scoped ESLint passed. The candidate audit compares the eight generated currency records with the expected published distributions. Repeat generation produced compressed SHA256 `48c3c34481e427ba24c707c548c38a460ba403edbfaeb04280acfd90e755bd26`. Full regression, independent review and browser comparisons remain open.

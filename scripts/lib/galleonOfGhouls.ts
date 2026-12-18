@@ -64,7 +64,7 @@ export function reconcileGalleon(routes: readonly AcquisitionRoute[], rows: Offi
                 stageLabel: week ? "Weekend " + week : "Event access", variant },
             quantityMin: 1, quantityMax: 1, chance, inputDisposition: "none", inputs: [],
             costsDisposition: "none", costs: [], prerequisitesDisposition: "none", prerequisites: [],
-            availability: "unknown", evidence: [event, details, ...(variant === "Repeat completion" ? [table] : [])] });
+            availability: "temporarily-unavailable", evidence: [event, details, ...(variant === "Repeat completion" ? [table] : [])] });
     };
     const result: AcquisitionRoute[] = [];
     for (const w of weeks) for (const i of w.indexes) {
@@ -106,7 +106,7 @@ export function auditGalleon(routes: readonly AcquisitionRoute[], rows: Official
             "galleon-of-ghouls/week-" + w.week + "/Repeat completion");
         const r = matches[0];
         if (matches.length !== 1 || !r || r.chance.kind !== "known" || r.chance.value !== w.chance
-            || !r.context.isEvent || r.context.availabilityWindow !== w.window || r.sourceKind !== "event")
+            || r.availability !== "temporarily-unavailable" || !r.context.isEvent || r.context.availabilityWindow !== w.window || r.sourceKind !== "event")
             throw new Error("Invalid Galleon repeat reward.");
     }
     for (const [, id] of inbox) {

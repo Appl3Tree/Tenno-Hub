@@ -18,26 +18,26 @@
     "Resource Drops by Source": 1711,
     "Additional Item Drops by Source": 76
   },
-  "matched": 34931,
-  "unchangedRoutes": 32654,
-  "unmatched": 9209,
+  "matched": 34851,
+  "unchangedRoutes": 32642,
+  "unmatched": 9197,
   "ambiguous": 0,
   "correctedRoutes": 1686,
-  "conflictingOfficialContexts": 46,
+  "conflictingOfficialContexts": 30,
   "gapCountsByReason": {
-    "reward-label-not-mapped": 4364,
+    "reward-label-not-mapped": 4352,
     "reward-route-missing": 3282,
     "context-mismatch": 315,
     "ambiguous-reward-identity": 15,
     "source-route-missing": 1223,
     "source-identity-unregistered": 10,
-    "conflicting-official-rows": 46
+    "conflicting-official-rows": 30
   },
   "gapCountsByIdentityResolution": {
-    "canonical-missing": 5058,
+    "canonical-missing": 5046,
     "canonical-exact": 4034,
     "canonical-ambiguous": 16,
-    "source-alias-exact": 147
+    "source-alias-exact": 131
   },
   "bySection": {
     "Missions": {
@@ -51,8 +51,8 @@
       "ambiguous": 0
     },
     "Keys": {
-      "matched": 338,
-      "unmatched": 320,
+      "matched": 258,
+      "unmatched": 308,
       "ambiguous": 0
     },
     "Dynamic Location Rewards": {
@@ -120,15 +120,15 @@
   "additionsWithheldForOfficialConflicts": 8,
   "rowsResolvedByOfficialAdditions": 4083,
   "rowsResolvedByRelicReconciliation": 1534,
-  "rowsResolvedByCurrencyPayouts": 2661,
+  "rowsResolvedByCurrencyPayouts": 2649,
   "rowsResolvedByNarmerBounties": 18,
   "rowsResolvedByRegionalBosses": 10,
   "ambiguousRelicLocations": 0,
-  "rowsCoveredByOfficialEvidence": 43237,
+  "rowsCoveredByOfficialEvidence": 43145,
   "unmatchedAfterOfficialAdditions": 903,
   "unresolvedGapCountsByReason": {
     "ambiguous-reward-identity": 15,
-    "conflicting-official-rows": 50,
+    "conflicting-official-rows": 34,
     "context-mismatch": 16,
     "reward-label-not-mapped": 261,
     "reward-route-missing": 2,

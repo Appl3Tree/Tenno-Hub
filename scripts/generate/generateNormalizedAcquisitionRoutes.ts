@@ -1,3 +1,4 @@
+import { normalizeOrphixRows, reconcileOrphix, buildOrphixReviews } from "../lib/orphixVenom";
 import { reconcileGhoulWeaponDrops, buildGhoulWeaponReviews } from "../lib/ghoulWeaponDrops";
 import { normalizeGalleonRows, reconcileGalleon, buildGalleonReviews } from "../lib/galleonOfGhouls";
 import { applyHallowedFlameAccess } from "../lib/hallowedFlameAccess";
@@ -349,7 +350,7 @@ async function main(): Promise<void> {
         });
     }
 
-    const officialRows = normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"])));
+    const officialRows = normalizeOrphixRows(normalizeGalleonRows(normalizeCannonBatteryResourceRows(linkOfficialModTables(combineHallowedFlameItemSlots(combineVerifiedMissionSlots(normalizeOfficialMissionRows(triggerRefresh.rows))), rawFiles["enemyModTables.json"]))));
     const hallowedSlots = new Map<string, { sourceId: string; rotation?: string; label: string; slotChances: number[]; chance: number }>();
     for (const row of officialRows) {
         if (row.originalSlotChance === undefined || !row.combinedSlotChances) continue;
@@ -870,6 +871,10 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             aliases: OFFICIAL_MOD_TABLE_DUPLICATE_ALIASES, removed: cannonBatteryProjections }, null, 2) + "\n");
     basePublishableRoutes.push(netracellLanthorn.route);
+    const orphix = reconcileOrphix(basePublishableRoutes, officialRows);
+    basePublishableRoutes = orphix.routes;
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/orphix-venom-crosswalk.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, removed: orphix.removed }), 9);
     basePublishableRoutes = reconcileGhoulWeaponDrops(basePublishableRoutes, officialRows);
     basePublishableRoutes = reconcileGalleon(basePublishableRoutes, officialRows, effectiveCatalog.recordsById);
     basePublishableRoutes = reconcileVoidSurplus(basePublishableRoutes, officialRows, effectiveCatalog.recordsById);
@@ -968,6 +973,8 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, entries: profitTakerProjections.sort((a, b) => a.removedId.localeCompare(b.removedId, "en")) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/profit-taker-phase-3-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildProfitTakerPhase3Reviews(publishableRoutes) }), 9);
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/orphix-venom-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, reviews: buildOrphixReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/ghoul-weapon-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildGhoulWeaponReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/galleon-of-ghouls-reviews.v1.auto.json.gz"),

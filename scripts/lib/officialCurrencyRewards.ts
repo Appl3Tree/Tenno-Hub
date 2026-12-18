@@ -1,3 +1,4 @@
+import { buildOrphixCurrencyRewards } from "./orphixVenom";
 import { applyHallowedFlameCurrencyAccess } from "./hallowedFlameAccess";
 import { createHash } from "node:crypto";
 import { VOID_SURPLUS_SOURCE } from "../../src/domain/items/voidSurplus";
@@ -90,6 +91,7 @@ function hallowedFlameCurrencySlots(rows: OfficialRow[]) {
  * contexts in the same source index without manufacturing catalog items. */
 export function buildOfficialCurrencyRewards(rows: OfficialRow[], sources: Readonly<Record<string, { label: string }>>) {
     const indexReport = buildIndexCurrencyRewards(rows, sources);
+    const orphix = buildOrphixCurrencyRewards(rows);
     const cacheSlots = hallowedFlameCurrencySlots(rows);
     const entries = new Map<string, { reward: CurrencyReward; indexes: number[] }>();
     const conflicts = new Set<string>();
@@ -97,7 +99,7 @@ export function buildOfficialCurrencyRewards(rows: OfficialRow[], sources: Reado
     const parsedIndexes: number[] = [];
     const reasons = new Map<number, string>();
     for (const [index, original] of rows.entries()) {
-        if (original.suppressedDuplicate) continue;
+        if (original.suppressedDuplicate || original.handledCurated) continue;
         const slots = cacheSlots.get(index);
         if (slots && slots.indexes[0] !== index) continue;
         const row = slots ? { ...original, chance: slots.chances.reduce((sum, chance) => sum + chance, 0) } : original;
@@ -163,8 +165,8 @@ export function buildOfficialCurrencyRewards(rows: OfficialRow[], sources: Reado
         });
         entries.set(key, { reward: applyHallowedFlameCurrencyAccess(reward), indexes: slots?.indexes ?? [index] });
     }
-    return { rewards: [...entries.values()].map(x => x.reward).concat(indexReport.rewards).sort((a, b) => a.id.localeCompare(b.id)),
-        coveredRowIndexes: new Set([...entries.values()].flatMap(x => x.indexes).concat([...indexReport.coveredRowIndexes])),
+    return { rewards: [...entries.values()].map(x => x.reward).concat(indexReport.rewards, orphix.rewards).sort((a, b) => a.id.localeCompare(b.id)),
+        coveredRowIndexes: new Set([...entries.values()].flatMap(x => x.indexes).concat([...indexReport.coveredRowIndexes, ...orphix.coveredRowIndexes])),
         withheld: reasons.size, withheldDetails: parsedIndexes.filter(index => reasons.has(index))
             .map(index => ({ rowIndex: index, reason: reasons.get(index)!, row: rows[index]! })) };
 }

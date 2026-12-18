@@ -1,3 +1,5 @@
+import { currencyRewardBucket, currencyRewardBucketPath } from "../src/domain/items/currencyRewardData";
+import { auditOrphix, buildOrphixCurrencyRewards, buildOrphixReviews, ORPHIX_VENOM, type OrphixProjection } from "./lib/orphixVenom";
 import { auditGhoulWeaponDrops, buildGhoulWeaponReviews } from "./lib/ghoulWeaponDrops";
 import { auditGalleon, buildGalleonReviews } from "./lib/galleonOfGhouls";
 import { applyHallowedFlameAccess } from "./lib/hallowedFlameAccess";
@@ -365,6 +367,17 @@ if (candidate) {
         "scripts/data/acquisition-overhaul/profit-taker-phase-3-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(profitTakerLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildProfitTakerPhase3Reviews(routes) }))
         throw new Error("Stale Profit-Taker Phase 3 reviews.");
+    const orphixCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/orphix-venom-crosswalk.v1.auto.json.gz")).toString("utf8")) as { schemaVersion: number; removed: OrphixProjection[] };
+    if (orphixCrosswalk.schemaVersion !== 1) throw new Error("Invalid Orphix crosswalk version.");
+    auditOrphix(routes, official.rows, orphixCrosswalk.removed);
+    const orphixCurrencyBucket = JSON.parse(gunzipSync(await readFile("public/" + currencyRewardBucketPath(currencyRewardBucket(ORPHIX_VENOM)))).toString("utf8"));
+    const actualOrphixCurrency = orphixCurrencyBucket[ORPHIX_VENOM] as unknown[];
+    const expectedOrphixCurrency = buildOrphixCurrencyRewards(official.rows).rewards.sort((a, b) => a.id.localeCompare(b.id));
+    if (!actualOrphixCurrency || JSON.stringify(actualOrphixCurrency) !== JSON.stringify(expectedOrphixCurrency))
+        throw new Error("Stale Orphix currency rewards.");
+    const orphixLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/orphix-venom-reviews.v1.auto.json.gz")).toString("utf8"));
+    if (JSON.stringify(orphixLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildOrphixReviews(routes) }))
+        throw new Error("Stale Orphix reviews.");
     auditGhoulWeaponDrops(routes, official.rows);
     const ghoulLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/ghoul-weapon-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(ghoulLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildGhoulWeaponReviews(routes) }))
@@ -693,7 +706,7 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
     await readFile("external/warframe-items/raw/Relics.json")).reviews : [];
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
-const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const factionReviews = candidate ? [...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const factionByItem = new Map<string, typeof factionReviews>();
 const factionByRoute = new Map<string, string>();
 for (const review of factionReviews) {

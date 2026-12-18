@@ -249,3 +249,7 @@ Combined the six repeated Kuva reward pairs in the complete cache rotations. Pre
 The ten flattened event slots are separated into three historical weekend tables. First-completion inbox rewards, the Stratos Emblem and the Volatile Ogris Skin are distinct from repeat rewards. The official announcement and forum schedule supply the event windows and delivery conditions.
 
 Update 38.6 added the component and blueprint drops to Ghouls. Four enemy tables provide 14 slots with a 5% outer trigger. The current published tables and weapon pages agree on the enemy mapping, which differs from the earlier forum announcement. Olympus, Mars supplies a permanent alternative to the recurring Ghoul Purge. The Mars junction is a necessary access condition; remaining node prerequisites are not claimed complete.
+
+## Orphix Venom reward distributions
+
+The official heading contains five blocks and three distinct distributions. Preserve the three repeated copies of the second distribution as a recorded multiplicity without assigning an unsupported difficulty. The original event table is corroborated by the Warframe Wiki. Replaced 28 collapsed item projections with 48 scoped item routes and eight Endo outcomes. The crosswalk retains prior IDs, fingerprints and exact-item targets. All event item routes are currently inaccessible, including the preceding Galleon routes.
