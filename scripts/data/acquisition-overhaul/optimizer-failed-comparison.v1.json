@@ -1,0 +1,76 @@
+[
+  {
+    "shard": 118,
+    "originalShard": 34,
+    "name": "build optimizer scoring finds a coordinated mod-and-Arcane move exposed by the full-pool audit",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 310 skipped (311)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > finds a coordinated mod-and-Arcane move exposed by the full-pool audit"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "assertionMessages": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 310 skipped (311)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > finds a coordinated mod-and-Arcane move exposed by the full-pool audit"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ],
+      "assertionMessages": []
+    }
+  },
+  {
+    "shard": 119,
+    "originalShard": 40,
+    "name": "build optimizer scoring keeps chained elemental and critical-status transitions in mixed-defense TTK",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 310 skipped (311)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps chained elemental and critical-status transitions in mixed-defense TTK"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "assertionMessages": [
+      "expected 5.5364616360177585 to be close to 6.1705770450221955, received difference is 0.634115409004437, but expected 5e-9"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 310 skipped (311)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps chained elemental and critical-status transitions in mixed-defense TTK"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ],
+      "assertionMessages": [
+        "expected 5.5364616360177585 to be close to 6.1705770450221955, received difference is 0.634115409004437, but expected 5e-9"
+      ]
+    }
+  }
+]
