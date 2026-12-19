@@ -646,6 +646,51 @@
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint|data:market/credits",
       "from": "fba2b5e00601b6867aa6133d6948e857628b0526e5e711474a9c09ecb7419c31",
       "to": "a01ea3b015c78f64586f2290c8e50d36b0cfb2cfe320c99839e2cbe1e8b70355"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint|data:market/credits",
+      "from": "363a899e09352ab40835d276dc96ce81460281bf55d2488abb459f09cdafc025",
+      "to": "9f8fa72f70048ec48abdb1d34aa43dd1b4a2bc0ee2e14a8e3d4f07c5bccae883"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint|data:market/credits",
+      "from": "73cb865469c5118bf3d15c363e7d4b9e5caf0f4032c8c4396d675d92e73e75ed",
+      "to": "7425fcf19f2306b4388271d48abea0f4a00480d432795fb9c8c3ccb6bbc6f593"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint|data:market/credits",
+      "from": "5c25f09ad75ecfa9748bcf4c5b9973629bdc17d62b353364b244055dcf512309",
+      "to": "f88b243e2b0af9692dc6ebb401afaa8c99ac0a469f862a5e0ea2549cf21b3304"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint|data:market/credits",
+      "from": "a4a4de1105c77285df2255130daea0d887d57aec0aee57d43068695cc458f4e3",
+      "to": "af4fa15c6f4e7f413fbbb08fafddf637898fe2275879b223cd732e6c2f51253c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint|data:market/credits",
+      "from": "07968632e51341cf07698ad295c2d368a035af925bb1e0b1ae9914f018ade755",
+      "to": "32ccc0c535b7419b7cd3a51816014696da49d1faa148f3b0fa19308614a25f1e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint|data:market/credits",
+      "from": "977332fb08f95699e82d838e2b97ba3363ef360f72bef6beea2f535ad79ea65e",
+      "to": "99ba8473d373cd604b39a5789d2a34b3f4f53eb72844765364d7089c063494d1"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint|data:market/credits",
+      "from": "6889db6b642527a6701b04d76121c9c2a250f224743f9443807b8090fddd3f1d",
+      "to": "02706a4d201579bd7c9209d08f47b6a145ac522c0d2d3dde4b1005dbaf8f6914"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint|data:market/credits",
+      "from": "4d93b85606797e2bf53b7000a297a86534a0292c78bf396233eb10ad013c13e8",
+      "to": "e6e3b4d0530e905d1cb0f88338efab9381372d843d07e7924b5b47b543cbc92c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint|data:market/credits",
+      "from": "de222cd3218ef2ec16ef74d12313e40e389b8c903ac3b9d69efce3bfdf69fbdc",
+      "to": "7ec4ce4b991f28f40a20944696f0f931d647849920775412bcbc80797dea8ac9"
     }
   ]
 }

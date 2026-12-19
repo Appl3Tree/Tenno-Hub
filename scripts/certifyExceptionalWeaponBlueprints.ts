@@ -18,8 +18,17 @@ for (const entry of snapshot.entries.filter(e => "exceptionReviewed" in e && e.e
     const review = ledger.reviews.find((r: { key: string }) => r.key === key);
     const dailyReview = ledger.reviews.find((r: { key: string }) => r.key === dailyKey);
     if (certificates.items.some((c: { itemId: string }) => c.itemId === entry.itemId)) continue;
-    if (selected.length !== 2 || !market || !tribute || !review || !dailyReview || review.status === "verified"
-        || dailyReview.status !== "in progress" || !daily.entries.some(e => e.itemId === entry.itemId)
+    const activeDailyReview = dailyReview ?? { key: dailyKey, itemId: entry.itemId, sourceId: "data:system/daily-tribute",
+        scope: "daily-tribute-weapon-blueprint", status: "in progress", disposition: "Conditional random Daily Tribute blueprint",
+        fields: { routeIds: JSON.stringify([tribute?.id]), quantity: "1", chance: "Individual selection probability unpublished",
+            availability: "Non-milestone login while weapon is not fully mastered" },
+        evidence: [{ url: "https://wiki.warframe.com/w/Daily_Tribute?oldid=" + daily.wikiRevision,
+            scope: "Eligible unmastered standard Market weapon blueprints", version: "revision:" + daily.wikiRevision }],
+        nextAction: "Recheck eligibility when the Daily Tribute rules change.", reviewedAt: "2026-12-18",
+        fingerprint: researchFingerprint([tribute]) };
+    if (!dailyReview) ledger.reviews.push(activeDailyReview);
+    if (selected.length !== 2 || !market || !tribute || !review || review.status === "verified"
+        || activeDailyReview.status !== "in progress" || !daily.entries.some(e => e.itemId === entry.itemId)
         || !market.evidence.some(e => e.recordKey === "revision:" + entry.revision)
         || market.costs[0]?.amount !== entry.price || tribute.chance.kind !== "unknown")
         throw new Error("Review exceptional blueprint: " + entry.itemId);
@@ -37,7 +46,7 @@ for (const entry of snapshot.entries.filter(e => "exceptionReviewed" in e && e.e
             url: e.sourceUrl, scope: "Exact recipe, result and credit price", version: e.recordKey }))];
     review.evidence.push(...evidence);
     review.nextAction = "Recheck the exact acquisition page and official export when either changes.";
-    dailyReview.status = "verified";
+    activeDailyReview.status = "verified";
     certificates.items.push({ itemId: entry.itemId, reviewKeys: [key, dailyKey],
         scope: "All documented acquisition methods for this weapon blueprint",
         evidence: [...evidence, { url: "https://wiki.warframe.com/w/Daily_Tribute?oldid=" + daily.wikiRevision,

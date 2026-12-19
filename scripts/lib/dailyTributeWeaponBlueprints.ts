@@ -12,12 +12,12 @@ const wiki: SourceEvidence = { source: "warframe-wiki", dataset: "Warframe Wiki:
 export function buildDailyTributeWeaponBlueprints(routes: readonly AcquisitionRoute[], recipeBytes: Buffer, weaponBytes: Buffer) {
     const recipes = JSON.parse(recipeBytes.toString("utf8")) as Record<string, Recipe>;
     const weapons = JSON.parse(weaponBytes.toString("utf8")) as Record<string, Weapon>;
-    if (snapshot.schemaVersion !== 1 || snapshot.entries.length !== 126) throw new Error("Review Daily Tribute weapon pool.");
+    if (snapshot.schemaVersion !== 1 || snapshot.entries.length !== 135) throw new Error("Review Daily Tribute weapon pool.");
     return snapshot.entries.map(entry => {
         const recipe = recipes[entry.itemId.slice("items:".length)], weapon = weapons[entry.result];
         const market = routes.filter(r => r.rewardItemId === entry.itemId && r.sourceId === "data:market/credits");
         if (recipe?.resultType !== entry.result || !recipe.creditsCost || recipe.excludeFromMarket
-            || weapon?.variantType !== "VT_NORMAL" || !["Melee", "Pistols", "LongGuns"].includes(weapon.productCategory ?? "")
+            || weapon?.variantType !== "VT_NORMAL" || !["Melee", "Pistols", "LongGuns", "SpaceGuns", "SpaceMelee"].includes(weapon.productCategory ?? "")
             || market.length !== 1 || market[0]?.availability !== "available")
             throw new Error("Review Daily Tribute blueprint eligibility: " + entry.itemId);
         const marketEvidence = market[0]!.evidence.filter(e => e.source === "public-export" && e.dataset === "Warframe Public Export: ExportRecipes");

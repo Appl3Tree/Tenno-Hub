@@ -25,7 +25,7 @@ describe("credit blueprint acquisitions", () => {
             && r.sourceId !== "data:market/credits")), bytes)).toThrow();
     });
     it("includes conditional Daily Tribute for every reviewed exceptional standard blueprint", () => {
-        expect(exceptions.entries).toHaveLength(23);
+        expect(exceptions.entries).toHaveLength(32);
         for (const entry of exceptions.entries) {
             const methods = routes.filter(r => r.rewardItemId === entry.itemId);
             expect(methods.map(r => r.sourceId).sort()).toEqual(["data:market/credits", "data:system/daily-tribute"]);

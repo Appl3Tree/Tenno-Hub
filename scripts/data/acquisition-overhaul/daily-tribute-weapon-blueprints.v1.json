@@ -631,6 +631,51 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint",
       "name": "Zhuge Blueprint",
       "result": "/Lotus/Weapons/Tenno/LongGuns/RepeatingCrossbow/RepeatingCrossbow"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint",
+      "name": "Agkuza Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/ArchSwordHook/ArchHookSwordWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint",
+      "name": "Centaur Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/Archswordandshield/ArchSwordShield"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint",
+      "name": "Corvas Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/LaunchGrenade/ArchCannon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint",
+      "name": "Cyngas Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/ArchBurstGun/ArchBurstGun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint",
+      "name": "Dual Decurion Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/ArchwingHeavyPistols/ArchHeavyPistols"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint",
+      "name": "Kaszas Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/ArchScythe/ArchScythe"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint",
+      "name": "Onorix Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/Archaxe/ArchAxeWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint",
+      "name": "Phaedra Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/ArchLongRifle/ArchLongRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint",
+      "name": "Rathbone Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/ArchHammer/ArchHammer"
     }
   ]
 }

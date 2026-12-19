@@ -27,7 +27,9 @@ export function auditPlatinumMarket(routes: readonly AcquisitionRoute[], bytes: 
     if (retired.length !== 2 || retired.some(r => classifyRouteAvailability(r) !== "retired"
         || !r.evidence.some(e => e.dataset === "Warframe Wiki: Machete"))
         || simaris.length !== 1 || simaris[0]?.costs[0]?.amount !== 100000
-        || simaris[0]?.prerequisitesDisposition !== "partially-known"
+        || simaris[0]?.prerequisitesDisposition !== "known"
+        || !simaris[0]?.context.variant?.includes("after obtaining Machete")
+        || !simaris[0]?.evidence.some(e => e.dataset === "Warframe Wiki: Simaris Machete offering")
         || tribute.length !== 1 || tribute[0]?.chance.kind !== "unknown"
         || machete.some(r => r.sourceId === "data:vendor/syndicate/cephalon-simaris"))
         throw new Error("Machete acquisition history changed.");

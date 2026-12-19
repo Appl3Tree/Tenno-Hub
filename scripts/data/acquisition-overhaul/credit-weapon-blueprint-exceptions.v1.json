@@ -161,6 +161,69 @@
       "result": "/Lotus/Weapons/Grineer/LongGuns/GrnCannon/GrnCannonWeapon",
       "price": 30000,
       "excerpt": "The Zarr's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint",
+      "revision": 2791576,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/ArchSwordHook/ArchHookSwordWeapon",
+      "price": 35000,
+      "excerpt": "The Agkuza's blueprint can be purchased from the [[Market]]. Its parts can be purchased from various [[Syndicate]]s. All parts, except for the blueprint, are [[Trading|tradeable]].\n\n{| class=\"wikitable\" style=\"text-align:center;\"\n|-\n! Item || Location\n|-\n| Blueprint || [[Market]]\n|-\n| [[File:GenericWeaponBlade.png|40px]] Blade || {{Faction|New Loka}} Offering<br/>3 - '''Benevolent''' {{sc|20,000}}\n|-\n| [[File:GenericWeaponHilt.png|40px]] Handle || {{Faction|Red Veil}} Offering<br/>3 - '''Esteemed''' {{sc|20,000}}\n|-\n| [[File:GenericComponentLatch.png|40px]] Guard || {{Faction|Steel Meridian}} Offering<br/>3 - '''Defender''' {{sc|20,000}}\n|-\n|}\n\n{{BuildAutomatic|type=Weapon}}"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint",
+      "revision": 2796637,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/Archswordandshield/ArchSwordShield",
+      "price": 35000,
+      "excerpt": "The Centaur's blueprint can be purchased from the [[Market]]. Its parts can be purchased from various [[Syndicate]]s. All parts, except for the blueprint, are [[Trading|tradeable]].\n\n{| class=\"wikitable\" style=\"text-align:center;\"\n|-\n! Item || Location\n|-\n| Blueprint || [[Market]]\n|-\n| [[File:GenericWeaponBlade.png|40px]] Blade || {{Faction|The Perrin Sequence}} Offering<br/>3 - '''Executive''' {{sc|20,000}}\n|-\n| [[File:GenericWeaponHilt.png|40px]] Handle || {{Faction|New Loka}} Offering<br/>3 - '''Benevolent''' {{sc|20,000}}\n|-\n| [[File:GenericComponentLatch.png|40px]] Aegis || {{Faction|Arbiters of Hexis}} Offering<br/>3 - '''Lawful''' {{sc|20,000}}\n|-\n|}\n\n{{BuildAutomatic|type=Weapon}}"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint",
+      "revision": 2817550,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/LaunchGrenade/ArchCannon",
+      "price": 35000,
+      "excerpt": "The Corvas's blueprint can be purchased from the [[Market]]. Its parts can be purchased from various [[Syndicate]]s. All parts, except for the blueprint, are [[Trading|tradeable]].\n\n{| class=\"wikitable\" style=\"text-align:center;\"\n|-\n! Item || Location\n|-\n| Blueprint || [[Market]]\n|-\n| [[File:GenericGunBarrel.png|40px]] Barrel || {{Faction|Arbiters of Hexis}} Offering<br/>2 - '''Authentic''' {{sc|20,000}}\n|-\n| [[File:GenericGunReceiver.png|40px]] Receiver || {{Faction|Cephalon Suda}} Offering<br/>2 - '''Intriguing''' {{sc|20,000}}\n|-\n| [[File:GenericGunStock.png|40px]] Stock || {{Faction|Steel Meridian}} Offering<br/>2 - '''Valiant''' {{sc|20,000}}\n|-\n|}\n\n{{BuildAutomatic|type=Weapon}}"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint",
+      "revision": 2817558,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/ArchBurstGun/ArchBurstGun",
+      "price": 35000,
+      "excerpt": "The Cyngas's blueprint can be purchased from the [[Market]]. Its parts can be purchased from various [[Syndicate]]s. All parts, except for the blueprint, are [[Trading|tradeable]].\n\n{| class=\"wikitable\" style=\"text-align:center;\"\n|-\n! Item || Location\n|-\n| Blueprint || [[Market]]\n|-\n| [[File:GenericGunBarrel.png|40px]] Barrel || {{Faction|Arbiters of Hexis}} Offering<br/>3 - '''Lawful''' {{sc|20,000}}\n|-\n| [[File:GenericGunReceiver.png|40px]] Receiver || {{Faction|Cephalon Suda}} Offering<br/>3 - '''Intelligent''' {{sc|20,000}}\n|-\n| [[File:GenericGunStock.png|40px]] Stock || {{Faction|The Perrin Sequence}} Offering<br/>3 - '''Executive''' {{sc|25,000}}\n|-\n|}\n\n{{BuildAutomatic|type=Weapon}}"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint",
+      "revision": 2817544,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/ArchwingHeavyPistols/ArchHeavyPistols",
+      "price": 35000,
+      "excerpt": "The Dual Decurion's blueprint can be purchased from the [[Market]]. Its parts can be purchased from various [[Syndicate]]s. All parts, except for the blueprint, are [[Trading|tradeable]].\n\n{| class=\"wikitable\" style=\"text-align:center;\"\n|-\n! Item || Location\n|-\n| Blueprint || [[Market]]\n|-\n| [[File:GenericGunBarrel.png|40px]] Barrel || {{Faction|Arbiters of Hexis}} Offering<br/>2 - '''Authentic''' {{sc|20,000}}\n|-\n| [[File:GenericGunReceiver.png|40px]] Receiver || {{Faction|Cephalon Suda}} Offering<br/>2 - '''Intriguing''' {{sc|20,000}}\n|-\n|}\n\n{{BuildAutomatic|type=Weapon}}"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint",
+      "revision": 2785141,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/ArchScythe/ArchScythe",
+      "price": 35000,
+      "excerpt": "The Kaszas's blueprint can be purchased from the [[Market]]. Its parts can be purchased from various [[Syndicate]]s. All parts, except for the blueprint, are [[Trading|tradeable]].\n\n{| class=\"wikitable\" style=\"text-align:center;\"\n|-\n! Item || Location\n|-\n| Blueprint || [[Market]]\n|-\n| [[File:GenericWeaponBlade.png|40px]] Blade || {{Faction|Red Veil}} Offering<br/>2 - '''Honored''' {{sc|20,000}}\n|-\n| [[File:GenericGunReceiver.png|40px]] Handle || {{Faction|Steel Meridian}} Offering<br/>2 - '''Valiant''' {{sc|20,000}}\n|-\n|}\n\n{{BuildAutomatic|type=Weapon}}"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint",
+      "revision": 2791577,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/Archaxe/ArchAxeWeapon",
+      "price": 35000,
+      "excerpt": "The Onorix's blueprint can be purchased from the [[Market]]. Its parts can be purchased from various [[Syndicate]]s. All parts, except for the blueprint, are [[Trading|tradeable]].\n\n{| class=\"wikitable\" style=\"text-align:center;\"\n|-\n! Item || Location\n|-\n| Blueprint || [[Market]]\n|-\n| [[File:GenericWeaponBlade.png|40px]] Blade || {{Faction|New Loka}} Offering<br/>2 - '''Bountiful''' {{sc|20,000}}\n|-\n| [[File:GenericWeaponHilt.png|40px]] Handle || {{Faction|The Perrin Sequence}} Offering<br/>2 - '''Senior Associate''' {{sc|20,000}}\n|-\n|}\n\n{{BuildAutomatic|type=Weapon}}"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint",
+      "revision": 2817554,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/ArchLongRifle/ArchLongRifle",
+      "price": 35000,
+      "excerpt": "{{Acquisition|header=no|The Phaedra's blueprint can be purchased from the [[Market]]. Its parts can be purchased from various [[Syndicate]]s, with the receiver also being rare drop from [[Archwing]] [[Exterminate]] on Montes, [[Venus]] and Syrtis, [[Mars]]. All parts, except for the blueprint, are [[Trading|tradeable]].}}\n{| class=\"wikitable\" style=\"text-align:center;\"\n|-\n! Item || Location\n|-\n| Blueprint || [[Market]]\n|-\n| [[File:GenericGunBarrel.png|40px]] Barrel || {{Faction|Arbiters of Hexis}} Offering<br/>2 - '''Authentic''' {{sc|20,000}}\n|-\n| [[File:GenericGunReceiver.png|40px]] Receiver || [[Archwing]] Exterminate (5.64%)<br /><br />{{Faction|The Perrin Sequence}} Offering<br/>2 - '''Senior Associate''' {{sc|20,000}}\n|-\n| [[File:GenericGunStock.png|40px]] Stock || {{Faction|New Loka}} Offering<br/>2 - '''Bountiful''' {{sc|20,000}}\n|-\n|}\n\n{{BuildAutomatic|type=Weapon}}"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint",
+      "revision": 2791578,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/ArchHammer/ArchHammer",
+      "price": 35000,
+      "excerpt": "The Rathbone's blueprint can be purchased from the [[Market]]. Its parts can be purchased from various [[Syndicate]]s. All parts, except for the blueprint, are [[Trading|tradeable]].\n\n{| class=\"wikitable\" style=\"text-align:center;\"\n|-\n! Item || Location\n|-\n| Blueprint || [[Market]]\n|-\n| [[File:GenericWeaponBlade.png|40px]] Head || {{Faction|New Loka}} Offering<br/>2 - '''Bountiful''' {{sc|20,000}}\n|-\n| [[File:GenericWeaponHilt.png|40px]] Handle || {{Faction|Red Veil}} Offering<br/>2 - '''Honored''' {{sc|20,000}}\n|-\n|}\n\n{{BuildAutomatic|type=Weapon}}"
     }
   ]
 }

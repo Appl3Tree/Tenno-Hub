@@ -26,12 +26,12 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "3c5db76e62af9c5254809767388aaccc244cd245666a828a66adea793d996bbb",
+  "routeSnapshotSha256": "026ce21ec9e744cee4b1808b2f5f765ebfa3ef88933828c7feb2c412537071ba",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 52840,
+  "totalRoutes": 52849,
   "recipeCount": 1889,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
@@ -41,7 +41,7 @@
       "enemy": 9121,
       "relic": 20144,
       "vendor": 2962,
-      "other": 754,
+      "other": 763,
       "circuit": 93,
       "market": 1000,
       "event": 176,
@@ -54,30 +54,30 @@
     },
     "chance": {
       "known": 39852,
-      "unknown": 3524,
+      "unknown": 3533,
       "conditional": 9464
     },
     "availability": {
-      "available": 30475,
+      "available": 30484,
       "unknown": 22223,
       "retired": 75,
       "temporarily-unavailable": 67
     },
     "cost": {
-      "none": 40566,
+      "none": 40575,
       "unknown": 4307,
       "known": 7790,
       "partially-known": 177
     },
     "prerequisites": {
-      "partially-known": 24163,
-      "unknown": 21722,
-      "known": 6895,
+      "partially-known": 24162,
+      "unknown": 21712,
+      "known": 6915,
       "none": 60
     },
     "quantity": {
       "unrecorded": 12803,
-      "recorded": 40037
+      "recorded": 40046
     },
     "categories": {
       "Skins": 6879,
@@ -1036,8 +1036,8 @@
       "verified": 14
     },
     "verifiedNonItemEntities": 921,
-    "verifiedAcquisitionItems": 214,
-    "fieldReviews": 12573,
+    "verifiedAcquisitionItems": 224,
+    "fieldReviews": 12582,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,11 +1053,11 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4093,
-    "reviewedRoutes": 15345,
+    "reviewedRoutes": 15354,
     "itemStatuses": {
       "pending": 18777,
-      "in progress": 4640,
-      "verified": 1135,
+      "in progress": 4630,
+      "verified": 1145,
       "blocked": 3
     },
     "queuedItems": 24555,

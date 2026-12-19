@@ -1,3 +1,4 @@
+import { auditMacheteBlueprint, macheteBlueprintId } from "./lib/macheteBlueprint";
 import { auditDailyTributeWeaponBlueprints } from "./lib/dailyTributeWeaponBlueprints";
 import { auditJunctionWeaponRewards } from "./lib/junctionWeaponRewards";
 import { auditCircuitBlueprints } from "./lib/duviriCircuitBlueprints";
@@ -749,6 +750,7 @@ if (candidate) {
     auditQuestBossCellSources(routes, official.rows);
     const relicDefinitionBytes = await readFile("external/warframe-items/raw/Relics.json");
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
+    auditMacheteBlueprint(routes);
     auditDailyTributeWeaponBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWeapons.json"));
     auditJunctionWeaponRewards(routes, FULL_CATALOG.recordsById);
@@ -1255,11 +1257,16 @@ const creditBlueprintMigrations = candidate ? JSON.parse(await readFile(
     "scripts/data/acquisition-overhaul/credit-blueprint-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; reason: string; migrations: Array<{ key: string; from: string; to: string }> } : null;
 const creditBlueprintByKey = new Map((creditBlueprintMigrations?.migrations ?? []).map(m => [m.key, m]));
+const macheteMigrations = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/machete-review-migration.v1.json", "utf8")) as {
+    schemaVersion: number; migrations: Array<{ key: string; from: string; to: string; previousRoutes: typeof routes }> } : null;
+const macheteByKey = new Map((macheteMigrations?.migrations ?? []).map(m => [m.key, m]));
 function followMarketRefresh(key: string, fingerprint: string): string {
     const migration = marketRefreshByKey.get(key);
     const refreshed = migration?.from === fingerprint ? migration.to : fingerprint;
     const blueprint = creditBlueprintByKey.get(key);
-    return blueprint?.from === refreshed ? blueprint.to : refreshed;
+    const certified = blueprint?.from === refreshed ? blueprint.to : refreshed;
+    const machete = macheteByKey.get(key);
+    return machete?.from === certified ? machete.to : certified;
 }
 const reviewKeys = new Set<string>();
 for (const review of reviews.reviews) {
@@ -1779,7 +1786,7 @@ for (const recipe of Object.values(auditRecipes).flat()) {
 }
 if (candidate) {
     if (creditBlueprintMigrations?.schemaVersion !== 1 || !creditBlueprintMigrations.reason
-        || creditBlueprintByKey.size !== 129) throw new Error("Invalid credit blueprint review migrations.");
+        || creditBlueprintByKey.size !== 138) throw new Error("Invalid credit blueprint review migrations.");
     for (const m of creditBlueprintMigrations.migrations) {
         const group = routeFacts.get(m.key) as AcquisitionRoute[] | undefined;
         const previous = group?.map(r => ({ ...r, prerequisitesDisposition: "unknown",
@@ -1790,6 +1797,13 @@ if (candidate) {
             throw new Error("Stale credit blueprint review migration: " + m.key);
     }
 }
+if (candidate) {
+    if (macheteMigrations?.schemaVersion !== 1 || macheteMigrations.migrations.length !== 3) throw new Error("Invalid Machete review migration.");
+    for (const m of macheteMigrations.migrations) {
+        if (researchFingerprint(m.previousRoutes) !== m.from || researchFingerprint(routeFacts.get(m.key)) !== m.to
+            || reviewsByKey.get(m.key)?.fingerprint !== m.to) throw new Error("Stale Machete review migration: " + m.key);
+    }
+}
 for (const certificate of certifications.items) {
     const itemRoutes = [...(routesByItem.get(certificate.itemId) ?? [])].sort((a, b) => a.id.localeCompare(b.id));
     const itemRecipes = [...(recipesByOutput.get(certificate.itemId) ?? [])].sort((a, b) => a.id.localeCompare(b.id));
@@ -1798,13 +1812,18 @@ for (const certificate of certifications.items) {
         || JSON.stringify(keys) !== JSON.stringify([...certificate.reviewKeys].sort())
         || keys.some(key => reviewsByKey.get(key)?.status !== "verified")
         || itemRoutes.some(route => !(classifyRouteAvailability(route) === "permanent"
+            || (route.rewardItemId === macheteBlueprintId && route.availability === "retired" && route.sourceId === "data:market/credits"
+                && route.evidence.some(e => e.dataset === "Warframe Wiki: Machete blueprint acquisition"))
             || (route.id.startsWith("route:normal-circuit-augment/") && classifyRouteAvailability(route) === "rotational")
             || (route.id.startsWith("route:daily-tribute-weapon-blueprint/") && route.sourceId === "data:system/daily-tribute"
                 && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
                 && route.evidence.some(e => e.dataset === "Warframe Wiki: Daily Tribute blueprint eligibility"))
             || (route.id.startsWith("route:junction-weapon-reward/") && route.evidence.some(e => e.dataset === "Warframe Update 39: Junction completion rewards"))
             || (route.id === "route:vors-prize/burston-blueprint" && route.evidence.some(e => e.dataset === "Warframe Hotfix 36.0.5"))
-            || (route.sourceId === "data:node/duviri/endless-tier-6" && route.evidence.some(e => e.field === "Normal Circuit Tier 6 blueprint reward and chance"))) || (route.chance.kind !== "known" && !route.id.startsWith("route:daily-tribute-weapon-blueprint/"))
+            || (route.sourceId === "data:node/duviri/endless-tier-6" && route.evidence.some(e => e.field === "Normal Circuit Tier 6 blueprint reward and chance"))) || (route.chance.kind !== "known" && !route.id.startsWith("route:daily-tribute-weapon-blueprint/")
+                && !(route.rewardItemId === macheteBlueprintId && route.sourceId === "data:system/daily-tribute"
+                    && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
+                    && route.evidence.some(e => e.dataset === "Warframe Wiki: Machete blueprint acquisition")))
             || route.quantityMin === null || route.quantityMax === null
             || !["none", "known"].includes(route.inputDisposition) || !["none", "known"].includes(route.costsDisposition)
             || !["none", "known"].includes(route.prerequisitesDisposition))

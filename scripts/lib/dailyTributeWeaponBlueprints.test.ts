@@ -13,8 +13,8 @@ describe("Daily Tribute weapon blueprints", () => {
     it("records the eligible pool without inventing individual chances", () => {
         auditDailyTributeWeaponBlueprints(routes, recipes, weapons);
         const rewards = buildDailyTributeWeaponBlueprints(routes, recipes, weapons);
-        expect(rewards).toHaveLength(126);
-        expect(new Set(rewards.map(r => r.rewardItemId)).size).toBe(126);
+        expect(rewards).toHaveLength(135);
+        expect(new Set(rewards.map(r => r.rewardItemId)).size).toBe(135);
         for (const reward of rewards) {
             expect(reward.chance).toMatchObject({ kind: "unknown", reasonCode: "not-published" });
             expect(reward.context.variant).toContain("not fully mastered");

@@ -5,27 +5,27 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 214,
+    "certifiedAcquisition": 224,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 1135,
-    "remainingUnverified": 23420,
+    "fullyVerifiedIncludingNonItems": 1145,
+    "remainingUnverified": 23410,
     "statuses": {
       "pending": 18777,
-      "in progress": 4640,
-      "verified": 1135,
+      "in progress": 4630,
+      "verified": 1145,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13886,
     "unprovenStructuralPath": 21740,
-    "unknownAcquisitionDisposition": 23420,
+    "unknownAcquisitionDisposition": 23410,
     "noRecordedMethodExcludingNonItems": 12965,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52840,
+    "routes": 52849,
     "recipes": 1889,
-    "unknownChanceRoutes": 3524,
-    "explicitlyUnpublishedChanceRoutes": 150,
+    "unknownChanceRoutes": 3533,
+    "explicitlyUnpublishedChanceRoutes": 160,
     "missingDocumentedProbabilityLeads": 1,
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
@@ -34,14 +34,14 @@
     "unrecordedQuantityRoutes": 12803
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 14342,
+    "addedRouteIds": 14351,
     "removedRouteIds": 8090,
     "changedExistingRouteIds": 30518,
-    "dailyTributeWeaponBlueprintsAdded": 126,
+    "dailyTributeWeaponBlueprintsAdded": 135,
     "burstonQuestRewardAdded": 1,
     "junctionWeaponRewardsAdded": 13,
     "circuitBlueprintSlotsCorrected": 29,
-    "creditBlueprintsCertified": 129,
+    "creditBlueprintsCertified": 138,
     "radiantProfitTakerSlotsReviewed": 8,
     "radiantVoidStormRewardsCorrected": 45,
     "radiantMissionIdentityCorrections": 29,
@@ -113,19 +113,19 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4640,
-      "verified": 1135,
+      "in progress": 4630,
+      "verified": 1145,
       "blocked": 3,
       "pending": 18777
     },
     "creditWeaponBlueprintInventory": {
       "total": 136,
-      "certified": 126,
-      "remaining": 10
+      "certified": 135,
+      "remaining": 1
     },
-    "itemCompletionPercent": 4.622,
-    "scopedFieldReviews": 12573,
-    "reviewedRoutes": 15345,
+    "itemCompletionPercent": 4.663,
+    "scopedFieldReviews": 12582,
+    "reviewedRoutes": 15354,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -138,8 +138,8 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 1135,
-      "unverified": 23420,
+      "verified": 1145,
+      "unverified": 23410,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
@@ -152,8 +152,8 @@
       "verifiedSourceReviews": 14
     },
     "fields": {
-      "unknownChanceRoutes": 3524,
-      "unpublishedChanceRoutes": 150,
+      "unknownChanceRoutes": 3533,
+      "unpublishedChanceRoutes": 160,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
       "unrecordedQuantityRoutes": 12803
@@ -163,8 +163,8 @@
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 12573,
-      "reviewedRoutes": 15345,
+      "scopedFieldReviews": 12582,
+      "reviewedRoutes": 15354,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
@@ -405,8 +405,8 @@
     },
     "Components": {
       "identities": 2258,
-      "verified": 139,
-      "unverified": 2119,
+      "verified": 149,
+      "unverified": 2109,
       "noRecordedMethod": 353
     },
     "Resources": {

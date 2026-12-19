@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint|data:market/credits",
+      "from": "e2cdf6affa71413fbb3e701cc922e0a34201443911c5af66a004afbeb8348b51",
+      "to": "362444a57a610c5bac2c47b8df4e2961518e77598a7d99a4fa328dedb9b3dcfa",
+      "previousRoutes": [
+        {
+          "id": "route:aa4e49edd2fb1db2f9a9f00a",
+          "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
+          "rewardAlias": {
+            "value": "Machete Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Machete",
+            "rationale": "The Wiki identifies the blueprint and its acquisition history.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Machete",
+              "field": "Blueprint acquisition",
+              "sourceUrl": "https://wiki.warframe.com/w/Machete",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits",
+            "isEvent": true,
+            "availabilityWindow": "May 25–June 1, 2017 only"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 25000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "retired",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Machete",
+              "field": "Market sale limited to May 25–June 1, 2017",
+              "sourceUrl": "https://wiki.warframe.com/w/Machete",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint|data:vendor/simaris",
+      "from": "6f311d4a2e77f98c6b734064aaf25ec7da13e92609693594d696aada06db398d",
+      "to": "3081694d54f8fc7d9390c5cacd451b5b9b9ff2788fe73f5cc5257e2c858eb27e",
+      "previousRoutes": [
+        {
+          "id": "route:b200569f113e731d6d3c2e29",
+          "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
+          "rewardAlias": {
+            "value": "Machete Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Machete",
+            "rationale": "The Wiki identifies the blueprint and its acquisition history.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Machete",
+              "field": "Blueprint acquisition",
+              "sourceUrl": "https://wiki.warframe.com/w/Machete",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "vendorId": "data:vendor/simaris",
+            "locationLabel": "Cephalon Simaris, Relay",
+            "variant": "Available after first obtaining Machete"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 100000
+            }
+          ],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "hub_relay"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "8500c9a022c073ea9cbbbc2424275a99",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "8500c9a022c073ea9cbbbc2424275a99",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Machete",
+              "field": "Simaris price and first-acquisition restriction",
+              "sourceUrl": "https://wiki.warframe.com/w/Machete",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint|data:system/daily-tribute",
+      "from": "9bd7ecbf41bcba3a6a7cdc3ec5d25eaf4a97ae7fc3a1a27bf87ed4bea2098d9a",
+      "to": "1a1d388ae7da18d333805a6f0d3f354ec6ae7cd69eb79aa3a436086243382f02",
+      "previousRoutes": [
+        {
+          "id": "route:machete/daily-tribute",
+          "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
+          "rewardAlias": {
+            "value": "Machete Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Machete",
+            "rationale": "The Wiki identifies the blueprint and its acquisition history.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Machete",
+              "field": "Blueprint acquisition",
+              "sourceUrl": "https://wiki.warframe.com/w/Machete",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:system/daily-tribute",
+          "sourceKind": "other",
+          "context": {
+            "locationLabel": "Daily Tribute",
+            "availabilityWindow": "Random non-milestone login"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The complete conditional login reward probability is unpublished."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Machete",
+              "field": "Random Daily Tribute blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Machete",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

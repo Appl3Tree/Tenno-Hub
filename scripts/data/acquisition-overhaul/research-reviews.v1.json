@@ -37240,14 +37240,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37269,11 +37271,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Cyngas Blueprint at items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cyngas?oldid=2817558",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2817558"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "a4a4de1105c77285df2255130daea0d887d57aec0aee57d43068695cc458f4e3"
+      "fingerprint": "af4fa15c6f4e7f413fbbb08fafddf637898fe2275879b223cd732e6c2f51253c"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint|data:market/credits",
@@ -37640,14 +37652,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37669,11 +37683,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Corvas Blueprint at items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Corvas?oldid=2817550",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2817550"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "5c25f09ad75ecfa9748bcf4c5b9973629bdc17d62b353364b244055dcf512309"
+      "fingerprint": "f88b243e2b0af9692dc6ebb401afaa8c99ac0a469f862a5e0ea2549cf21b3304"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint|data:market/credits",
@@ -39514,14 +39538,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39543,11 +39569,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Centaur Blueprint at items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Centaur?oldid=2796637",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2796637"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "73cb865469c5118bf3d15c363e7d4b9e5caf0f4032c8c4396d675d92e73e75ed"
+      "fingerprint": "7425fcf19f2306b4388271d48abea0f4a00480d432795fb9c8c3ccb6bbc6f593"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint|data:market/credits",
@@ -40026,14 +40062,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -40055,11 +40093,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Onorix Blueprint at items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Onorix?oldid=2791577",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2791577"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "6889db6b642527a6701b04d76121c9c2a250f224743f9443807b8090fddd3f1d"
+      "fingerprint": "02706a4d201579bd7c9209d08f47b6a145ac522c0d2d3dde4b1005dbaf8f6914"
     },
     {
       "key": "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint|data:market/credits",
@@ -40880,14 +40928,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -40909,11 +40959,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Dual Decurion Blueprint at items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Decurion?oldid=2817544",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2817544"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "07968632e51341cf07698ad295c2d368a035af925bb1e0b1ae9914f018ade755"
+      "fingerprint": "32ccc0c535b7419b7cd3a51816014696da49d1faa148f3b0fa19308614a25f1e"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Kubrow/EggHatcherBlueprint|data:market/credits",
@@ -41325,14 +41385,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -41354,11 +41416,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Agkuza Blueprint at items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Agkuza?oldid=2791576",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2791576"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "363a899e09352ab40835d276dc96ce81460281bf55d2488abb459f09cdafc025"
+      "fingerprint": "9f8fa72f70048ec48abdb1d34aa43dd1b4a2bc0ee2e14a8e3d4f07c5bccae883"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint|data:market/credits",
@@ -42029,14 +42101,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42058,25 +42132,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Rathbone Blueprint at items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Rathbone?oldid=2791578",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2791578"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "de222cd3218ef2ec16ef74d12313e40e389b8c903ac3b9d69efce3bfdf69fbdc"
+      "fingerprint": "7ec4ce4b991f28f40a20944696f0f931d647849920775412bcbc80797dea8ac9"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42098,11 +42184,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Kaszas Blueprint at items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kaszas?oldid=2785141",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2785141"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "977332fb08f95699e82d838e2b97ba3363ef360f72bef6beea2f535ad79ea65e"
+      "fingerprint": "99ba8473d373cd604b39a5789d2a34b3f4f53eb72844765364d7089c063494d1"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint|data:market/credits",
@@ -42321,11 +42417,11 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
       "sourceId": "data:market/credits",
       "scope": "machete-acquisition-history",
-      "status": "in progress",
-      "disposition": "Machete source history reconciled",
+      "status": "verified",
+      "disposition": "Historical Market sale, May 25–June 1, 2017",
       "fields": {
         "quantity": "[1,1]",
-        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "chance": "Guaranteed purchase",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
         "availability": "retired"
@@ -42335,11 +42431,16 @@
           "url": "https://wiki.warframe.com/w/Machete",
           "scope": "Warframe Wiki: Machete Â· Market sale limited to May 25â€“June 1, 2017 Â· items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
           "version": "Observed 2026-12-16"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Machete?oldid=2826172",
+          "scope": "Daily Tribute blueprint and historical Market sale",
+          "version": "revision:2826172"
         }
       ],
-      "nextAction": "Verify remaining acquisition alternatives and progression gates before item certification.",
+      "nextAction": "Recheck the pinned Wiki and official patch when acquisition rules change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "e2cdf6affa71413fbb3e701cc922e0a34201443911c5af66a004afbeb8348b51"
+      "fingerprint": "362444a57a610c5bac2c47b8df4e2961518e77598a7d99a4fa328dedb9b3dcfa"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint|data:market/credits",
@@ -44532,14 +44633,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -44561,11 +44664,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2817554",
           "scope": "Item infobox Â· Phaedra Blueprint at items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint",
           "version": "revision:2817554"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Phaedra?oldid=2817554",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2817554"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "4d93b85606797e2bf53b7000a297a86534a0292c78bf396233eb10ad013c13e8"
+      "fingerprint": "e6e3b4d0530e905d1cb0f88338efab9381372d843d07e7924b5b47b543cbc92c"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint|data:market/credits",
@@ -52555,11 +52668,11 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
       "sourceId": "data:vendor/simaris",
       "scope": "machete-acquisition-history",
-      "status": "in progress",
-      "disposition": "Machete source history reconciled",
+      "status": "verified",
+      "disposition": "100,000 Standing after first acquisition",
       "fields": {
         "quantity": "[1,1]",
-        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "chance": "Guaranteed purchase",
         "cost": "[{\"currencyId\":\"currency:standing/cephalon-simaris\",\"amount\":100000}]",
         "access": "[{\"kind\":\"other\",\"id\":\"hub_relay\"}] (partially-known)",
         "availability": "available"
@@ -52569,11 +52682,26 @@
           "url": "https://wiki.warframe.com/w/Machete",
           "scope": "Warframe Wiki: Machete Â· Simaris price and first-acquisition restriction Â· items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
           "version": "Observed 2026-12-16"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Machete?oldid=2826172",
+          "scope": "Daily Tribute blueprint and historical Market sale",
+          "version": "revision:2826172"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "100,000 Standing blueprint unlocked through Daily Tribute",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://forums.warframe.com/topic/1236257-update-295-deimos-arcana/page/4/",
+          "scope": "Machete Blueprint added to Simaris offerings",
+          "version": "Update 29.5"
         }
       ],
-      "nextAction": "Verify remaining acquisition alternatives and progression gates before item certification.",
+      "nextAction": "Recheck the pinned Wiki and official patch when acquisition rules change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "6f311d4a2e77f98c6b734064aaf25ec7da13e92609693594d696aada06db398d"
+      "fingerprint": "3081694d54f8fc7d9390c5cacd451b5b9b9ff2788fe73f5cc5257e2c858eb27e"
     },
     {
       "key": "items:/Lotus/Powersuits/Devourer/Devourer|data:market/platinum",
@@ -55730,11 +55858,11 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "machete-acquisition-history",
-      "status": "in progress",
-      "disposition": "Machete source history reconciled",
+      "status": "verified",
+      "disposition": "Random Daily Tribute blueprint",
       "fields": {
         "quantity": "[1,1]",
-        "chance": "{\"kind\":\"unknown\",\"reason\":\"The complete conditional login reward probability is unpublished.\"}",
+        "chance": "Individual selection probability unpublished",
         "cost": "[]",
         "access": "[] (known)",
         "availability": "available"
@@ -55744,11 +55872,16 @@
           "url": "https://wiki.warframe.com/w/Machete",
           "scope": "Warframe Wiki: Machete Â· Random Daily Tribute blueprint Â· items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
           "version": "Observed 2026-12-16"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Machete?oldid=2826172",
+          "scope": "Daily Tribute blueprint and historical Market sale",
+          "version": "revision:2826172"
         }
       ],
-      "nextAction": "Verify remaining acquisition alternatives and progression gates before item certification.",
+      "nextAction": "Recheck the pinned Wiki and official patch when acquisition rules change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "9bd7ecbf41bcba3a6a7cdc3ec5d25eaf4a97ae7fc3a1a27bf87ed4bea2098d9a"
+      "fingerprint": "1a1d388ae7da18d333805a6f0d3f354ec6ae7cd69eb79aa3a436086243382f02"
     },
     {
       "key": "items:/Lotus/Powersuits/Archwing/DemolitionJetPack/DemolitionJetPack|data:market/platinum",
@@ -129903,6 +130036,222 @@
       "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "df46470a0af1a3b8493396d1dcb07e5af4c3c9bfd71a4b65f87746502c505357"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/849947ebefe82f92242afaa0\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "48fd44179e2555ea2110b8b362701e94c6fd0d8297fef4358ecae9360f2d831b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/a6ad36f02b552b9d3107f591\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6aa05a0a98477a0948da6e6ce4381d3c97a00cb057efbafc8eb04542e1f9b72c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/e952413a12193626e4f74c6a\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "4e169d8c1a79ec88f7e27f263049d32f45913595c070ea5f33f9b2d96cc187dd"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/59d48f8b88f9375d8c612bb2\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8d2d731004a28f3b2b9bba6b83c3f22d930edef41b02cf74a5f12ce4dc30819e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/bfa50bf0868241a6438e5e9f\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f9199b8890deac48634eaef6418cbd1bb46cee04b692c4c1cf6a0dd549ead750"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/a0d03bcad5880362e31a5e4a\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7d120c26ddd4b173d97058941184eae2384956d42a12e1d1ce501b3cae1d8115"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/cd6099ee793cb68ef520ab47\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "4b369c29232461bd7fc1805e515c9008860465a134d1cdfbd6364bd796e6bb03"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/0dec5f06dee18b55164576c8\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "59f107bc47f7ddd4657c3990e14a5d278fcf42dcaacbcb9aeb41fe03c7b192f8"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/1e920889cb6f93fae0c3a0ec\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "065ebe10683f3cfb01b8ed364062a5e250197b360b35b31278cd7d70b09f2033"
     }
   ]
 }

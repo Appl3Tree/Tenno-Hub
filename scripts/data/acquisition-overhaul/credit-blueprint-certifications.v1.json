@@ -1322,6 +1322,96 @@
       "page": "Zarr",
       "consumed": true,
       "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint",
+      "name": "Agkuza Blueprint",
+      "revision": 2791576,
+      "price": 35000,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/ArchSwordHook/ArchHookSwordWeapon",
+      "page": "Agkuza",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint",
+      "name": "Centaur Blueprint",
+      "revision": 2796637,
+      "price": 35000,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/Archswordandshield/ArchSwordShield",
+      "page": "Centaur",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint",
+      "name": "Corvas Blueprint",
+      "revision": 2817550,
+      "price": 35000,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/LaunchGrenade/ArchCannon",
+      "page": "Corvas",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint",
+      "name": "Cyngas Blueprint",
+      "revision": 2817558,
+      "price": 35000,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/ArchBurstGun/ArchBurstGun",
+      "page": "Cyngas",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint",
+      "name": "Dual Decurion Blueprint",
+      "revision": 2817544,
+      "price": 35000,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/ArchwingHeavyPistols/ArchHeavyPistols",
+      "page": "Dual_Decurion",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint",
+      "name": "Kaszas Blueprint",
+      "revision": 2785141,
+      "price": 35000,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/ArchScythe/ArchScythe",
+      "page": "Kaszas",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint",
+      "name": "Onorix Blueprint",
+      "revision": 2791577,
+      "price": 35000,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/Archaxe/ArchAxeWeapon",
+      "page": "Onorix",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint",
+      "name": "Phaedra Blueprint",
+      "revision": 2817554,
+      "price": 35000,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Primary/ArchLongRifle/ArchLongRifle",
+      "page": "Phaedra",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint",
+      "name": "Rathbone Blueprint",
+      "revision": 2791578,
+      "price": 35000,
+      "result": "/Lotus/Weapons/Tenno/Archwing/Melee/ArchHammer/ArchHammer",
+      "page": "Rathbone",
+      "consumed": true,
+      "exceptionReviewed": true
     }
   ]
 }

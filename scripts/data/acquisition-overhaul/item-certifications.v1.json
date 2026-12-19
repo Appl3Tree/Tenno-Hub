@@ -5500,6 +5500,262 @@
         }
       ],
       "fingerprint": "1da4c43beda9dc5bcafe50044419a8e8dbdfaec855b13169768c21cd31eb67ee"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint|data:system/daily-tribute"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Agkuza?oldid=2791576",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2791576"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
+        }
+      ],
+      "fingerprint": "bfe10c11220ac9224e342079afa2ae661b20a4368a30c0cb250bc2bfe77ce8a4"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ArchSwordShieldBlueprint|data:system/daily-tribute"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Centaur?oldid=2796637",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2796637"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
+        }
+      ],
+      "fingerprint": "62ca7629ccce6ce00f79adc0e7aa3434ee08f9ebda96391af9b2e0c941cc15d7"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint|data:system/daily-tribute"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Corvas?oldid=2817550",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2817550"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
+        }
+      ],
+      "fingerprint": "2e5011dfea682a6c5a46e4c69caf4a836a5ddc42a90dc1c71e1cfb2ab78b98f1"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint|data:system/daily-tribute"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Cyngas?oldid=2817558",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2817558"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
+        }
+      ],
+      "fingerprint": "c139795da176122d5b647ccfcef42498b76903afae11a8ac412486da84395d45"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ArchHeavyPistolsBlueprint|data:system/daily-tribute"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Decurion?oldid=2817544",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2817544"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
+        }
+      ],
+      "fingerprint": "fcfcbb85f17c2ef204f070da2f09a0320fa2600ad147e3b909679fe165315294"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ArchScytheBlueprint|data:system/daily-tribute"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Kaszas?oldid=2785141",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2785141"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
+        }
+      ],
+      "fingerprint": "0fcb18417f959b7a511829d023c8f5291707d4fef7a28ec0539afe3197609fa7"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ArchAxeBlueprint|data:system/daily-tribute"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Onorix?oldid=2791577",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2791577"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
+        }
+      ],
+      "fingerprint": "af4ff72473c6da5d4b6f4b81764c148e547a898b79e1cb72e133c389e88daefd"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint|data:system/daily-tribute"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Phaedra?oldid=2817554",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2817554"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
+        }
+      ],
+      "fingerprint": "f29b4c92f5237a7d3b197c07c1135838d38807b89bd7c58bbc7c12fd5dcc81ee"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ArchHammerBlueprint|data:system/daily-tribute"
+      ],
+      "scope": "All documented acquisition methods for this weapon blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Rathbone?oldid=2791578",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2791578"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
+        }
+      ],
+      "fingerprint": "787732d3c97417e41ea615c27116109e7ce088de62925bab6161f865f6b0daa7"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint|data:vendor/simaris",
+        "items:/Lotus/Types/Recipes/Weapons/MacheteBlueprint|data:system/daily-tribute"
+      ],
+      "scope": "Current conditional acquisition and retired Market sale",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Machete?oldid=2826172",
+          "scope": "Daily Tribute and historical sale",
+          "version": "revision:2826172"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Simaris price and unlock",
+          "version": "revision:2827805"
+        }
+      ],
+      "fingerprint": "c6ef1066d9d23156e2b1ee5c6ab73d873502ff604ec2be30887013d7612c9298"
     }
   ]
 }

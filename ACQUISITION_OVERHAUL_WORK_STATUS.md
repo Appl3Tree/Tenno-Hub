@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,135 are fully verified, including 214 acquisition dispositions and 921 non-item dispositions. 23,420 remain unverified with unknown acquisition dispositions. 12,965 lack a recorded direct method or recipe. Ledger completion is 4.622%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,145 are fully verified, including 224 acquisition dispositions and 921 non-item dispositions. 23,410 remain unverified with unknown acquisition dispositions. Ledger completion is 4.663%. The source queue is 14 of 840 verified.
 
-The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,524 unknown-chance routes, including 150 explicitly unpublished chances. 1 documented probability lead remains conflicting. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
+The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. The ledger records 3,524 unknown-chance routes, including 160 explicitly unpublished chances and 1 conflicting documented probability lead. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
 
-The Credit Market weapon blueprint inventory contains 136 identities, with 126 certified and 10 awaiting individual review. This batch verifies 23 standard weapon blueprints using pinned Wiki acquisition sections and official recipes. Their conditional Daily Tribute alternatives are included in the certificates. Starter weapon grants and separately acquired component parts do not grant the blueprint.
+All 136 Credit Market weapon blueprint identities now have reviewed dispositions. Nine normal Archwing blueprints have conditional Daily Tribute alternatives under the documented Market eligibility rule. Phaedra also has a player report supporting Archgun eligibility. The Machete retains its retired 2017 sale, conditional Daily Tribute reward and 100,000-Standing Simaris offer after first acquisition. The retired sale is excluded from farming recommendations.
 
-Against the pinned baseline, 14,342 route IDs were added, 8,090 removed, and 30,518 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+Against the pinned baseline, 14,351 route IDs were added, 8,090 removed, and 30,518 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: resolve Daily Tribute eligibility for the nine remaining Archwing weapon blueprints, then reconcile the retired Market and current Simaris routes for Machete. Continue the full item and source queues. The optimizer queue remains unchanged.
+Next task: inventory normal Warframe main blueprints sold for Credits and verify conditional Daily Tribute alternatives against exact recipes and acquisition pages. Continue the full item and source queues. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 
