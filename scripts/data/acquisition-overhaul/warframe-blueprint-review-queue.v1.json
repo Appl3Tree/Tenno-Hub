@@ -1,0 +1,794 @@
+{
+  "schemaVersion": 1,
+  "recipeSha256": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+  "warframeSha256": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224",
+  "total": 66,
+  "certified": 26,
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+      "name": "Ash Blueprint",
+      "result": "/Lotus/Powersuits/Ninja/Ninja",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+      "name": "Atlas Blueprint",
+      "result": "/Lotus/Powersuits/Brawler/Brawler",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint",
+      "name": "Banshee Blueprint",
+      "result": "/Lotus/Powersuits/Banshee/Banshee",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:dojo/research"
+      ],
+      "routeCount": 1
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint",
+      "name": "Baruuk Blueprint",
+      "result": "/Lotus/Powersuits/Pacifist/Pacifist",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/vox-solaris"
+      ],
+      "routeCount": 1
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
+      "name": "Caliban Blueprint",
+      "result": "/Lotus/Powersuits/Sentient/Sentient",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+      "name": "Chroma Blueprint",
+      "result": "/Lotus/Powersuits/Dragon/Dragon",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:duviri/circuit/warframe-rewards",
+        "data:quest/the-new-strange",
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 4
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+      "name": "Citrine Blueprint",
+      "result": "/Lotus/Powersuits/Geode/Geode",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:node/mars/tyana-pass"
+      ],
+      "routeCount": 1
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09Blueprint",
+      "name": "Cyte-09 Blueprint",
+      "result": "/Lotus/Powersuits/Frumentarius/Frumentarius",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [],
+      "routeCount": 0
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint",
+      "name": "Dagath Blueprint",
+      "result": "/Lotus/Powersuits/Dagath/Dagath",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:dojo/dagaths-hollow"
+      ],
+      "routeCount": 1
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+      "name": "Dante Blueprint",
+      "result": "/Lotus/Powersuits/Pagemaster/Pagemaster",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:node/deimos/armatus",
+        "data:vendor/sanctum/loid"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+      "name": "Ember Blueprint",
+      "result": "/Lotus/Powersuits/Ember/Ember",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
+      "name": "Equinox Blueprint",
+      "result": "/Lotus/Powersuits/YinYang/YinYang",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
+      "name": "Excalibur Blueprint",
+      "result": "/Lotus/Powersuits/Excalibur/Excalibur",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+      "name": "Follie Blueprint",
+      "result": "/Lotus/Powersuits/Inkblot/Inkblot",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:node/venus/vesper-relay",
+        "data:node/venus/vesper-relay-extra"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
+      "name": "Frost Blueprint",
+      "result": "/Lotus/Powersuits/Frost/Frost",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+      "name": "Gara Blueprint",
+      "result": "/Lotus/Powersuits/Glass/Glass",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+      "name": "Garuda Blueprint",
+      "result": "/Lotus/Powersuits/Garuda/Garuda",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
+      "name": "Gauss Blueprint",
+      "result": "/Lotus/Powersuits/Runner/Runner",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
+      "name": "Grendel Blueprint",
+      "result": "/Lotus/Powersuits/Devourer/Devourer",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+      "name": "Gyre Blueprint",
+      "result": "/Lotus/Powersuits/Gyre/Gyre",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:bounty/zariman/level-110-115-zariman-bounty",
+        "data:bounty/zariman/level-90-95-zariman-bounty"
+      ],
+      "routeCount": 4
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+      "name": "Harrow Blueprint",
+      "result": "/Lotus/Powersuits/Priest/Priest",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint",
+      "name": "Hildryn Blueprint",
+      "result": "/Lotus/Powersuits/IronFrame/IronFrame",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/vox-solaris"
+      ],
+      "routeCount": 1
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
+      "name": "Hydroid Blueprint",
+      "result": "/Lotus/Powersuits/Pirate/Pirate",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+      "name": "Inaros Blueprint",
+      "result": "/Lotus/Powersuits/Sandman/Sandman",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
+      "name": "Ivara Blueprint",
+      "result": "/Lotus/Powersuits/Ranger/Ranger",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirBlueprint",
+      "name": "Jade Blueprint",
+      "result": "/Lotus/Powersuits/Choir/Choir",
+      "excludedFromMarket": true,
+      "certified": true,
+      "sourceIds": [
+        "data:quest/jade-shadows",
+        "data:vendor/earth/ordis/vestigial-motes"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
+      "name": "Khora Blueprint",
+      "result": "/Lotus/Powersuits/Khora/Khora",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiBlueprint",
+      "name": "Koumei Blueprint",
+      "result": "/Lotus/Powersuits/Koumei/Koumei",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:node/earth/sayas-visions"
+      ],
+      "routeCount": 1
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusBlueprint",
+      "name": "Kullervo Blueprint",
+      "result": "/Lotus/Powersuits/PaxDuviricus/PaxDuviricus",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [],
+      "routeCount": 0
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+      "name": "Lavos Blueprint",
+      "result": "/Lotus/Powersuits/Alchemist/Alchemist",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:key/operation-orphix-venom",
+        "data:vendor/deimos/father",
+        "data:vendor/syndicate/entrati"
+      ],
+      "routeCount": 5
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
+      "name": "Limbo Blueprint",
+      "result": "/Lotus/Powersuits/Magician/Magician",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
+      "name": "Loki Blueprint",
+      "result": "/Lotus/Powersuits/Loki/Loki",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
+      "name": "Mag Blueprint",
+      "result": "/Lotus/Powersuits/Mag/Mag",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
+      "name": "Mesa Blueprint",
+      "result": "/Lotus/Powersuits/Cowgirl/Cowgirl",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
+      "name": "Mirage Blueprint",
+      "result": "/Lotus/Powersuits/Harlequin/Harlequin",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+      "name": "Narin Blueprint",
+      "result": "/Lotus/Powersuits/Duelist/Duelist",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:node/zariman/halako-perimeter",
+        "data:node/zariman/the-greenway"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
+      "name": "Nekros Blueprint",
+      "result": "/Lotus/Powersuits/Necro/Necro",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint",
+      "name": "Nezha Blueprint",
+      "result": "/Lotus/Powersuits/Nezha/Nezha",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:dojo/research"
+      ],
+      "routeCount": 1
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+      "name": "Nidus Blueprint",
+      "result": "/Lotus/Powersuits/Infestation/Infestation",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+      "name": "Nokko Blueprint",
+      "result": "/Lotus/Powersuits/Nokko/Nokko",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:transient/nokko-corporate-restructuring-rewards",
+        "data:transient/nokko-corporate-restructuring-steel-path",
+        "data:transient/nokko-critter-liberation-rewards",
+        "data:transient/nokko-critter-liberation-rewards-steel-path",
+        "data:transient/nokko-weed-the-gardens-rewards",
+        "data:transient/nokko-weed-the-gardens-rewards-steel-path",
+        "data:vendor/fortuna/nightcap"
+      ],
+      "routeCount": 7
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
+      "name": "Nova Blueprint",
+      "result": "/Lotus/Powersuits/AntiMatter/Anti",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
+      "name": "Nyx Blueprint",
+      "result": "/Lotus/Powersuits/Jade/Jade",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
+      "name": "Oberon Blueprint",
+      "result": "/Lotus/Powersuits/Paladin/Paladin",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+      "name": "Octavia Blueprint",
+      "result": "/Lotus/Powersuits/Bard/Bard",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+      "name": "Oraxia Blueprint",
+      "result": "/Lotus/Powersuits/Oraxia/Oraxia",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:transient/duviri-murmur-invasion-rewards",
+        "data:transient/duviri-murmur-invasion-rewards-steel-path"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+      "name": "Protea Blueprint",
+      "result": "/Lotus/Powersuits/Odalisk/Odalisk",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameBlueprint",
+      "name": "Qorvex Blueprint",
+      "result": "/Lotus/Powersuits/ConcreteFrame/ConcreteFrame",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [],
+      "routeCount": 0
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+      "name": "Revenant Blueprint",
+      "result": "/Lotus/Powersuits/Revenant/Revenant",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+      "name": "Rhino Blueprint",
+      "result": "/Lotus/Powersuits/Rhino/Rhino",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
+      "name": "Saryn Blueprint",
+      "result": "/Lotus/Powersuits/Saryn/Saryn",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+      "name": "Sevagoth Blueprint",
+      "result": "/Lotus/Powersuits/Wraith/Wraith",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionBlueprint",
+      "name": "Sirius & Orion Blueprint",
+      "result": "/Lotus/Powersuits/SiriusOrion/SiriusSuit",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:node/uranus/scorias-angel",
+        "data:node/uranus/the-kuva-wytch",
+        "data:quest/jade-shadows-constellations",
+        "data:vendor/uranus-proxima/hunhow"
+      ],
+      "routeCount": 5
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxBlueprint",
+      "name": "Styanax Blueprint",
+      "result": "/Lotus/Powersuits/Hoplite/Hoplite",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/kahls-garrison"
+      ],
+      "routeCount": 1
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TempleBlueprint",
+      "name": "Temple Blueprint",
+      "result": "/Lotus/Powersuits/Temple/Temple",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:node/hollvania/solstice-square"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+      "name": "Titania Blueprint",
+      "result": "/Lotus/Powersuits/Fairy/Fairy",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
+      "name": "Trinity Blueprint",
+      "result": "/Lotus/Powersuits/Trinity/Trinity",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/UrielBlueprint",
+      "name": "Uriel Blueprint",
+      "result": "/Lotus/Powersuits/DemonFrame/DemonFrame",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [],
+      "routeCount": 0
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
+      "name": "Valkyr Blueprint",
+      "result": "/Lotus/Powersuits/Berserker/Berserker",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+      "name": "Vauban Blueprint",
+      "result": "/Lotus/Powersuits/Trapper/Trapper",
+      "excludedFromMarket": false,
+      "certified": true,
+      "sourceIds": [
+        "data:market/credits",
+        "data:node/duviri/the-circuit",
+        "data:system/daily-tribute"
+      ],
+      "routeCount": 3
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint",
+      "name": "Volt Blueprint",
+      "result": "/Lotus/Powersuits/Volt/Volt",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:dojo/research"
+      ],
+      "routeCount": 1
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint",
+      "name": "Voruna Blueprint",
+      "result": "/Lotus/Powersuits/Werewolf/Werewolf",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:node/lua/circulus",
+        "data:node/lua/yuvarium"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+      "name": "Wisp Blueprint",
+      "result": "/Lotus/Powersuits/Wisp/Wisp",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:node/jupiter/the-ropalolyst",
+        "data:node/jupiter/the-ropalolyst-extra"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint",
+      "name": "Wukong Blueprint",
+      "result": "/Lotus/Powersuits/MonkeyKing/MonkeyKing",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:dojo/research"
+      ],
+      "routeCount": 1
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+      "name": "Xaku Blueprint",
+      "result": "/Lotus/Powersuits/BrokenFrame/BrokenFrame",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+      "name": "Yareli Blueprint",
+      "result": "/Lotus/Powersuits/Yareli/Yareli",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:vendor/syndicate/cephalon-simaris"
+      ],
+      "routeCount": 2
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint",
+      "name": "Zephyr Blueprint",
+      "result": "/Lotus/Powersuits/Tengu/Tengu",
+      "excludedFromMarket": true,
+      "certified": false,
+      "sourceIds": [
+        "data:dojo/research"
+      ],
+      "routeCount": 1
+    }
+  ]
+}

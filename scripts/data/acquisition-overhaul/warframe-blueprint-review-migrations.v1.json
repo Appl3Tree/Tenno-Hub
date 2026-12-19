@@ -1,0 +1,2130 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint|data:market/credits",
+      "from": "c20564e134e33b28d03c658c21a4d44c5eedc51a2971d541254b34aae1514952",
+      "to": "d0b1ddd001199b4f4c41a74e96b8c95b23649d7fb72ba3e1a4efc9a9521475a3",
+      "previousRoutes": [
+        {
+          "id": "route:0aa460b2b9f92e55176e2283",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
+          "rewardAlias": {
+            "value": "Equinox Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 25000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Equinox Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint|data:market/credits",
+      "from": "2705937e1630b16242e27032a51c3475f826b7e0b839fc79ffce338704017a4e",
+      "to": "eb706ba755e7a4ca7c47edefe5aac74b94fca620baabbcd00d644063405a8e99",
+      "previousRoutes": [
+        {
+          "id": "route:dc23b536e1dbc54beb46071a",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+          "rewardAlias": {
+            "value": "Ash Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Ash Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint|data:market/credits",
+      "from": "90fe12d2d12924dc03701db45212c933ba5fab5fcf2fa590c8b4f020555286a0",
+      "to": "a7429de4cb304291621c2dde3b5d494e14e8ad7a43fc5a5520b4b4254f54d2bc",
+      "previousRoutes": [
+        {
+          "id": "route:2f1316d4f803b2644b1ee198",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
+          "rewardAlias": {
+            "value": "Valkyr Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Valkyr Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint|data:market/credits",
+      "from": "c9e461152eadc4a39804293c960356fe56671375f38d1eaf3ca485245a8c46d9",
+      "to": "602b7da497b3271804b0e4bd51233a310a2bfe71c6280da40412850ef48f699c",
+      "previousRoutes": [
+        {
+          "id": "route:57987304a2261eb7eca8708b",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+          "rewardAlias": {
+            "value": "Ember Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 25000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Ember Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint|data:market/credits",
+      "from": "03d08eec9f4b5178fa504179d1f0ee592477ccacd8557e50c06612c3d65a54e8",
+      "to": "c86d9f89821d0a65e8021f601a4096617e01da812efea7482accc344384316f6",
+      "previousRoutes": [
+        {
+          "id": "route:6669f274329d59cde82b9e8a",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
+          "rewardAlias": {
+            "value": "Excalibur Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Excalibur Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint|data:market/credits",
+      "from": "341f4069fa01c0a155ec3574fac9d3bdd890850c031e56b598fab53591577dcc",
+      "to": "426ad6f55de47e836ac9e92603c228c0fbc14cc1f5391f7cb62376f5745538ba",
+      "previousRoutes": [
+        {
+          "id": "route:1e2f86effd39da0ec1f0bfda",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
+          "rewardAlias": {
+            "value": "Frost Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 25000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Frost Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint|data:market/credits",
+      "from": "22e9fd951b242524ba47fe7c8f7e53bba27d1d4f2b9e17d91581f5c5f643dd99",
+      "to": "2824a4e38708fb42f381e13bff4db8ada51e18f22fa39134267099e4498f82fd",
+      "previousRoutes": [
+        {
+          "id": "route:e04bfdea21401cbe16165316",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
+          "rewardAlias": {
+            "value": "Gauss Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 30000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Gauss Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint|data:market/credits",
+      "from": "00e940dc55b022fcf0217d27eee40f3a38643087528af46ff5cf0f41619b353f",
+      "to": "21a09b2d59673c6c00b6b5887c8af3724241ddda6c556567966f969c2c6403ad",
+      "previousRoutes": [
+        {
+          "id": "route:6aafbb769d6357f742d0020b",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
+          "rewardAlias": {
+            "value": "Grendel Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Grendel Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint|data:market/credits",
+      "from": "497f384fa8410f7c600ebe5f83e50b2de55f9af35b2afd5bfd56fe7a7395276b",
+      "to": "5341f1944c92a95a079d91f4616b2555c0c1d1a326089af4165fd5fd46015762",
+      "previousRoutes": [
+        {
+          "id": "route:3e116bea10dd980362e70b06",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
+          "rewardAlias": {
+            "value": "Mesa Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 30000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Mesa Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint|data:market/credits",
+      "from": "258b69cd63182e14fdc58580bfa67a1e988a1c017d5fb7e5c27811827221c8b7",
+      "to": "53d5c1187172b470c4f7098b46bfc299c409b0406aa6491140014f3150ef68fb",
+      "previousRoutes": [
+        {
+          "id": "route:f52ac19d70e3fe5d4b6a7773",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
+          "rewardAlias": {
+            "value": "Mirage Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Mirage Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint|data:market/credits",
+      "from": "caaf8e86545acbca31bf1b858be7ea2e515faae1a4596196b5fdc7292aad9da3",
+      "to": "17c4fe1b019f409f54a37f6e1676b8cf70b0867a59c344672ccdaeef8198e86e",
+      "previousRoutes": [
+        {
+          "id": "route:0b87b81d87ddb1b0c50526c5",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
+          "rewardAlias": {
+            "value": "Hydroid Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Hydroid Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint|data:market/credits",
+      "from": "8bf54558699129ab9103174dbb3fd8cb47909050fdabefedcc37a46835ad2e47",
+      "to": "6e81bf3805f21bfa1cbe8bb4d9891db57b1772574f96f8ebc8a0f0767fee93db",
+      "previousRoutes": [
+        {
+          "id": "route:d29cf8e0dca658b09f12a10a",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
+          "rewardAlias": {
+            "value": "Khora Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Khora Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint|data:market/credits",
+      "from": "ef7668e49ba6d20d6a8d5cf7ff54653e5e93eb430b10510f2350142e4e9de36b",
+      "to": "51630efc193c9e8075644990461fc2355429313648eda641ee4425964d0998af",
+      "previousRoutes": [
+        {
+          "id": "route:8d60f8cc22ca74939f0e76f6",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
+          "rewardAlias": {
+            "value": "Loki Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Loki Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint|data:market/credits",
+      "from": "11ff7323eb22e8d323b2533d2914b0752906e454f7f52bb82ca5e992486fb3b5",
+      "to": "6d9e499dff107f71bd5d40aadf20c11ee009840025ae5e609f687defa6eca470",
+      "previousRoutes": [
+        {
+          "id": "route:de5fe8ef099eb9cecea5d90c",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
+          "rewardAlias": {
+            "value": "Mag Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 25000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Mag Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint|data:market/credits",
+      "from": "0e666cd017037ce0bb6dd21432357c5508232b1993aa7db9ef1551b2f331737c",
+      "to": "eae086b7b9b229d49d304984911c6a21363d63a02131e0cdf8fc69b73b5b2f3e",
+      "previousRoutes": [
+        {
+          "id": "route:2b2a18e3a63d1fae7fe034e4",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
+          "rewardAlias": {
+            "value": "Limbo Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Limbo Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint|data:market/credits",
+      "from": "466d14317b6d1b72c893a121a619d3fd327c17915251f1ee92b3a92d0a77d535",
+      "to": "d16c59ce7e91dcd22a837aa3b1d2c4d6bba6c1707eaedaa4b7db9ddba3057acc",
+      "previousRoutes": [
+        {
+          "id": "route:1186514abfa5990a3ea363c5",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
+          "rewardAlias": {
+            "value": "Nekros Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 100000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Nekros Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint|data:market/credits",
+      "from": "8d82f75250c4a0e1c500b2278d5e6088db3b5cf64eb65431bd433f9612805976",
+      "to": "eba1f25ccaf4c9b2912514bc6533010e7b55e605b64a723eb96f6dc1dbb1ba2b",
+      "previousRoutes": [
+        {
+          "id": "route:39883d4515bcfc907302ca79",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
+          "rewardAlias": {
+            "value": "Nova Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Nova Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint|data:market/credits",
+      "from": "5e7d0a04fb381f5cc0ed0b8617033687657b025bd065e7af3df6de7feae673b2",
+      "to": "bee2cb72baa8c1a0ab130ee671822a6bd8e8fcda96c30b1eec517a4b3c256f40",
+      "previousRoutes": [
+        {
+          "id": "route:6b544c902975d6f78390b9dd",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
+          "rewardAlias": {
+            "value": "Nyx Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 25000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Nyx Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint|data:market/credits",
+      "from": "206bb5164343d8d10e28d5322e7bf646f736846e8b6ed4aa5f3ad4d0aed5554d",
+      "to": "258ddc4a70b66cd978571400f24773ab23b98d06d0a3e1e722397fdd030b1c5d",
+      "previousRoutes": [
+        {
+          "id": "route:5abbe71b565b3c7f10535c41",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
+          "rewardAlias": {
+            "value": "Oberon Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 30000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Oberon Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint|data:market/credits",
+      "from": "fed8903c4f70226053a1dc66ad115222f12904afa9ec318874dab98cd5976144",
+      "to": "5ef81db0145f6ff32d76609e3728a7054035c44548ecd39c3c8238008cb92c98",
+      "previousRoutes": [
+        {
+          "id": "route:64d83a2f0309d7bd45066b79",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
+          "rewardAlias": {
+            "value": "Ivara Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Ivara Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint|data:market/credits",
+      "from": "b1ee0f55bda59f982c31f861047218901b2e360f757221e331d356d5e4bfeb03",
+      "to": "893e116e30977a5f32006df1aa4893e71d5dc7e1c7131991b9b7cfa3695c3f38",
+      "previousRoutes": [
+        {
+          "id": "route:3a2ad4fc03fde53a39dcc22a",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+          "rewardAlias": {
+            "value": "Rhino Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Rhino Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint|data:market/credits",
+      "from": "b85a308bd93427e616f84b564e579946f5598d0f1b7d128411336cd3a37f0260",
+      "to": "6fd0bdaeb535af895693810dfaa8614fad6732fa4adf1a9433943550c1dbaf1f",
+      "previousRoutes": [
+        {
+          "id": "route:ff85f1b99590de8684245cab",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
+          "rewardAlias": {
+            "value": "Saryn Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Saryn Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint|data:market/credits",
+      "from": "d658eb28da1e2054362838630d2333c822dd74dc870bb26a1e623e64ed2e2318",
+      "to": "2cdfaee237c5fa0fd89b378a8238e17146cef19f8f7b2294b0e3916ad2975c81",
+      "previousRoutes": [
+        {
+          "id": "route:5a57ccbaee7e850eec7c77de",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
+          "rewardAlias": {
+            "value": "Caliban Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Caliban Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint|data:market/credits",
+      "from": "77f4bbc5a6d05f7e1c33607e3973eea8894c4dacb45a03dc8c38a101bff22ea6",
+      "to": "f1fa368834296d078de502ed9ebb3cc9ff94e350bb7e016e5eaf1b5b1f975ec7",
+      "previousRoutes": [
+        {
+          "id": "route:51a9c412df5ecacc28cd463b",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+          "rewardAlias": {
+            "value": "Vauban Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 35000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Vauban Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint|data:market/credits",
+      "from": "1e668e1025b1f42fd03adce56a6378176c59f44f2e171d958f0a068a36599f42",
+      "to": "e0bc2bd64dd608bcc7cf4e1e13dfb599e45381d11050b5dfebc4de4df42c8d2e",
+      "previousRoutes": [
+        {
+          "id": "route:de754348d35897e470889e98",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
+          "rewardAlias": {
+            "value": "Trinity Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Public Export: ExportRecipes",
+            "rationale": "The exact exported recipe and Market price match the catalog identity.",
+            "evidence": {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/credits",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/credits"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:credits",
+              "amount": 25000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
+              "field": "data.RegularPrice",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "Warframe Public Export: ExportRecipes",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
+              "recordKey": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
+              "field": "creditsCost and excludeFromMarket",
+              "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2808502",
+              "field": "Market listing · Trinity Blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2808502",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

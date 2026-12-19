@@ -699,7 +699,7 @@
   },
   "bySourceKind": {
     "alert": 2,
-    "circuit": 56,
+    "circuit": 77,
     "clan": 209,
     "enemy": 292,
     "event": 60,
@@ -707,7 +707,7 @@
     "market": 604,
     "mission": 617,
     "nightwave": 62,
-    "other": 363,
+    "other": 388,
     "quest": 64,
     "relic": 607,
     "vendor": 730

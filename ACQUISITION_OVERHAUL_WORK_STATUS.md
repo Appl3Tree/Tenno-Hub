@@ -4,17 +4,17 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,145 are fully verified, including 224 acquisition dispositions and 921 non-item dispositions. 23,410 remain unverified with unknown acquisition dispositions. Ledger completion is 4.663%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,170 are fully verified, including 249 acquisition dispositions and 921 non-item dispositions. 23,385 remain unverified with unknown acquisition dispositions. 12,965 lack a recorded direct method or recipe. Ledger completion is 4.765%. The source queue is 14 of 840 verified.
 
-The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. The ledger records 3,524 unknown-chance routes, including 160 explicitly unpublished chances and 1 conflicting documented probability lead. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
+The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. The ledger records 3,558 unknown-chance routes, including 185 explicitly unpublished chances. One documented probability lead remains conflicting. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
 
-All 136 Credit Market weapon blueprint identities now have reviewed dispositions. Nine normal Archwing blueprints have conditional Daily Tribute alternatives under the documented Market eligibility rule. Phaedra also has a player report supporting Archgun eligibility. The Machete retains its retired 2017 sale, conditional Daily Tribute reward and 100,000-Standing Simaris offer after first acquisition. The retired sale is excluded from farming recommendations.
+The latest batch verifies 25 Market Warframe main blueprints, 25 conditional Daily Tribute alternatives and 21 weekly Normal Circuit choices. The presentation marks conditional login rewards as limited. The reproducible Warframe blueprint queue contains 66 identities, with 26 certified. The Credit Market weapon blueprint queue is fully reviewed at 136 of 136.
 
-Against the pinned baseline, 14,351 route IDs were added, 8,090 removed, and 30,518 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+The programmatic baseline comparison records 14,397 added, 8,090 removed and 30,518 changed route IDs, totaling 53,005 route changes. This count includes migrations and enrichment. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: inventory normal Warframe main blueprints sold for Credits and verify conditional Daily Tribute alternatives against exact recipes and acquisition pages. Continue the full item and source queues. The optimizer queue remains unchanged.
+Next task: reconcile the five Tenno Lab main blueprints for Banshee, Nezha, Zephyr, Volt and Wukong. Verify individual replication costs, research conditions and any alternative grants. Nezha's exported 100,000-Credit field conflicts with current 35,000-Credit replication references. Continue the remaining Warframe and full-catalog queues. The optimizer queue remains unchanged.
 
-Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
+Reproduce with npx tsx scripts/buildWarframeBlueprintReviewQueue.ts --check and npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 
 ## Earlier checkpoint
 

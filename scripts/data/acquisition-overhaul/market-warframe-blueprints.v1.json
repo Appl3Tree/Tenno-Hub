@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "dailyTributeRevision": 2826496,
+  "circuitRevision": 2832575,
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
+      "name": "Equinox Blueprint",
+      "page": "Equinox",
+      "revision": 2586777,
+      "result": "/Lotus/Powersuits/YinYang/YinYang",
+      "price": 25000,
+      "circuit": false,
+      "renderedAcquisitionSha256": "f64a7f5af113364a43ad2895fa254de2cf20e81085fbfcf0ce78fa65b4e3ef7f"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+      "name": "Ash Blueprint",
+      "page": "Ash",
+      "revision": 2760486,
+      "result": "/Lotus/Powersuits/Ninja/Ninja",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "b7c63749cf3f2e6dde34625defe902262cbea26005ecd914262177593966aed9"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
+      "name": "Valkyr Blueprint",
+      "page": "Valkyr",
+      "revision": 2760657,
+      "result": "/Lotus/Powersuits/Berserker/Berserker",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "a8cbd5b3431ae0c565346a5fe77ea215eb482bce45320de91b3af77f98a748df"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+      "name": "Ember Blueprint",
+      "page": "Ember",
+      "revision": 2760527,
+      "result": "/Lotus/Powersuits/Ember/Ember",
+      "price": 25000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "f768df936cef51c782234ec531bc2aadbdffe6297179a0c7bfb38f89d8838f6b"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
+      "name": "Excalibur Blueprint",
+      "page": "Excalibur",
+      "revision": 2827753,
+      "result": "/Lotus/Powersuits/Excalibur/Excalibur",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "761626b4904ea5b8111ab9e887ef3d8ad2fc155a823b8e97df4d4ac64faceeb6"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
+      "name": "Frost Blueprint",
+      "page": "Frost",
+      "revision": 2760545,
+      "result": "/Lotus/Powersuits/Frost/Frost",
+      "price": 25000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "4f70d9cdf31c47df64cfa8e40b5a1d358f6ba5a20b1225a8947540bff6bcb73e"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
+      "name": "Gauss Blueprint",
+      "page": "Gauss",
+      "revision": 2795752,
+      "result": "/Lotus/Powersuits/Runner/Runner",
+      "price": 30000,
+      "circuit": false,
+      "renderedAcquisitionSha256": "42e0e01f7777532563357b1f1b7c0047855de68fe74a36863184c9dbbcf2137f"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
+      "name": "Grendel Blueprint",
+      "page": "Grendel",
+      "revision": 2612053,
+      "result": "/Lotus/Powersuits/Devourer/Devourer",
+      "price": 35000,
+      "circuit": false,
+      "renderedAcquisitionSha256": "c06dc59de89320e2d3ed2d0556cae653c87ade01e39eb6d32f60b8f3bb0ce115"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
+      "name": "Mesa Blueprint",
+      "page": "Mesa",
+      "revision": 2795761,
+      "result": "/Lotus/Powersuits/Cowgirl/Cowgirl",
+      "price": 30000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "8265c8abef2f04b51f9b7a4b467450daa528a6c7219f8c777c2a7c6341cc404e"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
+      "name": "Mirage Blueprint",
+      "page": "Mirage",
+      "revision": 2760576,
+      "result": "/Lotus/Powersuits/Harlequin/Harlequin",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "35006239abab9f30d7fc6cc2e68c03f456e6de548a1a2caeea6f5e145df18d5e"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
+      "name": "Hydroid Blueprint",
+      "page": "Hydroid",
+      "revision": 2760554,
+      "result": "/Lotus/Powersuits/Pirate/Pirate",
+      "price": 50000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "6272d45cceeb02876e228602c92064003cdde3488200e3e8de87678a73d85f3c"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
+      "name": "Khora Blueprint",
+      "page": "Khora",
+      "revision": 2795758,
+      "result": "/Lotus/Powersuits/Khora/Khora",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "e4bc82fb5b5e084f55c3892aef2def4c488c1ae8c7513021ddc1cf04d5694b2b"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
+      "name": "Loki Blueprint",
+      "page": "Loki",
+      "revision": 2760559,
+      "result": "/Lotus/Powersuits/Loki/Loki",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "9c0266f0145d02f0098a290b1d3cda0394223108375912ea73f97abc2f1b491c"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
+      "name": "Mag Blueprint",
+      "page": "Mag",
+      "revision": 2760585,
+      "result": "/Lotus/Powersuits/Mag/Mag",
+      "price": 25000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "41acd0b5b51977c3236a0b31dbbfd032fa3bc1b0641f3c87dd4c80311d7e2d97"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
+      "name": "Limbo Blueprint",
+      "page": "Limbo",
+      "revision": 2760561,
+      "result": "/Lotus/Powersuits/Magician/Magician",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "94248711c0c5ae10c474100e5a11729235cbd3fc17ed1a6e4d2e89e823c863b2"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
+      "name": "Nekros Blueprint",
+      "page": "Nekros",
+      "revision": 2760586,
+      "result": "/Lotus/Powersuits/Necro/Necro",
+      "price": 100000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "0b4bdfcd3376ccc64346fc60834090ce0c7ddba534c6808b30d3ea389445a03a"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
+      "name": "Nova Blueprint",
+      "page": "Nova",
+      "revision": 2760593,
+      "result": "/Lotus/Powersuits/AntiMatter/Anti",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "1a2c9a6b62d0796520a06a51446f0c2bf86433dbf7e552e1e955d033bdc201d6"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
+      "name": "Nyx Blueprint",
+      "page": "Nyx",
+      "revision": 2760598,
+      "result": "/Lotus/Powersuits/Jade/Jade",
+      "price": 25000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "8e441b99a464ef1693f102720952477772eaa5731fb34bcbeb1ad13df1236bf4"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
+      "name": "Oberon Blueprint",
+      "page": "Oberon",
+      "revision": 2760606,
+      "result": "/Lotus/Powersuits/Paladin/Paladin",
+      "price": 30000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "c948d001bf61d6dbc5a15b1e34a42eab772de90ae4d71e20b40a347fd6cbba56"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
+      "name": "Ivara Blueprint",
+      "page": "Ivara",
+      "revision": 2795756,
+      "result": "/Lotus/Powersuits/Ranger/Ranger",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "ff6f9875a84cc0bd41292eefeb60b8cda59fedeb6694a661d9fb7e42334068f1"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+      "name": "Rhino Blueprint",
+      "page": "Rhino",
+      "revision": 2760620,
+      "result": "/Lotus/Powersuits/Rhino/Rhino",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "396994db62124ea575995b89622d132b5a28354cee6f85077fb1f302154ccf9c"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
+      "name": "Saryn Blueprint",
+      "page": "Saryn",
+      "revision": 2760626,
+      "result": "/Lotus/Powersuits/Saryn/Saryn",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "6b2b0e1b8c30021eb8f03f075ed7b51072af50063f23cf3ae15c9d063bced035"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
+      "name": "Caliban Blueprint",
+      "page": "Caliban",
+      "revision": 2795747,
+      "result": "/Lotus/Powersuits/Sentient/Sentient",
+      "price": 50000,
+      "circuit": false,
+      "renderedAcquisitionSha256": "2d129a57d508c80d9b06ad713c239d13f4502d48d3e17bba55060368a7def2f7"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+      "name": "Vauban Blueprint",
+      "page": "Vauban",
+      "revision": 2760654,
+      "result": "/Lotus/Powersuits/Trapper/Trapper",
+      "price": 35000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "e4444bea19884973a7ed7d2d8411ed6746c738b912e030be78c806455881510c"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
+      "name": "Trinity Blueprint",
+      "page": "Trinity",
+      "revision": 2760642,
+      "result": "/Lotus/Powersuits/Trinity/Trinity",
+      "price": 25000,
+      "circuit": true,
+      "renderedAcquisitionSha256": "d403b4a8821d1fb9bf1291f50d15e0f9843932f38f2b6beb9d59ca50efbe07cb"
+    }
+  ]
+}

@@ -26,12 +26,12 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "026ce21ec9e744cee4b1808b2f5f765ebfa3ef88933828c7feb2c412537071ba",
+  "routeSnapshotSha256": "72756cec91ae7e2d6f2feaf3245df181e1a41d5768ff72381214eb776eef31cd",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 52849,
+  "totalRoutes": 52895,
   "recipeCount": 1889,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
@@ -41,8 +41,8 @@
       "enemy": 9121,
       "relic": 20144,
       "vendor": 2962,
-      "other": 763,
-      "circuit": 93,
+      "other": 788,
+      "circuit": 114,
       "market": 1000,
       "event": 176,
       "clan": 211,
@@ -53,31 +53,31 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39852,
-      "unknown": 3533,
+      "known": 39873,
+      "unknown": 3558,
       "conditional": 9464
     },
     "availability": {
-      "available": 30484,
+      "available": 30530,
       "unknown": 22223,
       "retired": 75,
       "temporarily-unavailable": 67
     },
     "cost": {
-      "none": 40575,
+      "none": 40621,
       "unknown": 4307,
       "known": 7790,
       "partially-known": 177
     },
     "prerequisites": {
       "partially-known": 24162,
-      "unknown": 21712,
-      "known": 6915,
+      "unknown": 21687,
+      "known": 6986,
       "none": 60
     },
     "quantity": {
       "unrecorded": 12803,
-      "recorded": 40046
+      "recorded": 40092
     },
     "categories": {
       "Skins": 6879,
@@ -1036,8 +1036,8 @@
       "verified": 14
     },
     "verifiedNonItemEntities": 921,
-    "verifiedAcquisitionItems": 224,
-    "fieldReviews": 12582,
+    "verifiedAcquisitionItems": 249,
+    "fieldReviews": 12628,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,11 +1053,11 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4093,
-    "reviewedRoutes": 15354,
+    "reviewedRoutes": 15400,
     "itemStatuses": {
       "pending": 18777,
-      "in progress": 4630,
-      "verified": 1145,
+      "in progress": 4605,
+      "verified": 1170,
       "blocked": 3
     },
     "queuedItems": 24555,

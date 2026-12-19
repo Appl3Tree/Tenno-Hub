@@ -1,3 +1,4 @@
+import { auditMarketWarframeBlueprints } from "./lib/marketWarframeBlueprints";
 import { auditMacheteBlueprint, macheteBlueprintId } from "./lib/macheteBlueprint";
 import { auditDailyTributeWeaponBlueprints } from "./lib/dailyTributeWeaponBlueprints";
 import { auditJunctionWeaponRewards } from "./lib/junctionWeaponRewards";
@@ -750,6 +751,8 @@ if (candidate) {
     auditQuestBossCellSources(routes, official.rows);
     const relicDefinitionBytes = await readFile("external/warframe-items/raw/Relics.json");
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
+    auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
+        await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
     auditMacheteBlueprint(routes);
     auditDailyTributeWeaponBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWeapons.json"));
@@ -1260,13 +1263,18 @@ const creditBlueprintByKey = new Map((creditBlueprintMigrations?.migrations ?? [
 const macheteMigrations = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/machete-review-migration.v1.json", "utf8")) as {
     schemaVersion: number; migrations: Array<{ key: string; from: string; to: string; previousRoutes: typeof routes }> } : null;
 const macheteByKey = new Map((macheteMigrations?.migrations ?? []).map(m => [m.key, m]));
+const frameBlueprintMigrations = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/warframe-blueprint-review-migrations.v1.json", "utf8")) as {
+    schemaVersion: number; migrations: Array<{ key: string; from: string; to: string; previousRoutes: typeof routes }> } : null;
+const frameBlueprintByKey = new Map((frameBlueprintMigrations?.migrations ?? []).map(m => [m.key, m]));
 function followMarketRefresh(key: string, fingerprint: string): string {
     const migration = marketRefreshByKey.get(key);
     const refreshed = migration?.from === fingerprint ? migration.to : fingerprint;
     const blueprint = creditBlueprintByKey.get(key);
     const certified = blueprint?.from === refreshed ? blueprint.to : refreshed;
     const machete = macheteByKey.get(key);
-    return machete?.from === certified ? machete.to : certified;
+    const corrected = machete?.from === certified ? machete.to : certified;
+    const frame = frameBlueprintByKey.get(key);
+    return frame?.from === corrected ? frame.to : corrected;
 }
 const reviewKeys = new Set<string>();
 for (const review of reviews.reviews) {
@@ -1798,6 +1806,12 @@ if (candidate) {
     }
 }
 if (candidate) {
+    if (frameBlueprintMigrations?.schemaVersion !== 1 || frameBlueprintMigrations.migrations.length !== 25)
+        throw new Error("Invalid Warframe blueprint review migration.");
+    for (const m of frameBlueprintMigrations.migrations) {
+        if (researchFingerprint(m.previousRoutes) !== m.from || researchFingerprint(routeFacts.get(m.key)) !== m.to
+            || reviewsByKey.get(m.key)?.fingerprint !== m.to) throw new Error("Stale Warframe blueprint migration: " + m.key);
+    }
     if (macheteMigrations?.schemaVersion !== 1 || macheteMigrations.migrations.length !== 3) throw new Error("Invalid Machete review migration.");
     for (const m of macheteMigrations.migrations) {
         if (researchFingerprint(m.previousRoutes) !== m.from || researchFingerprint(routeFacts.get(m.key)) !== m.to
@@ -1812,6 +1826,10 @@ for (const certificate of certifications.items) {
         || JSON.stringify(keys) !== JSON.stringify([...certificate.reviewKeys].sort())
         || keys.some(key => reviewsByKey.get(key)?.status !== "verified")
         || itemRoutes.some(route => !(classifyRouteAvailability(route) === "permanent"
+            || (route.id.startsWith("route:normal-circuit-warframe-blueprint/") && classifyRouteAvailability(route) === "rotational")
+            || (route.id.startsWith("route:daily-tribute-warframe-blueprint/") && route.sourceId === "data:system/daily-tribute"
+                && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
+                && route.evidence.some(e => e.dataset === "Warframe Wiki: Daily Tribute Warframe blueprints"))
             || (route.rewardItemId === macheteBlueprintId && route.availability === "retired" && route.sourceId === "data:market/credits"
                 && route.evidence.some(e => e.dataset === "Warframe Wiki: Machete blueprint acquisition"))
             || (route.id.startsWith("route:normal-circuit-augment/") && classifyRouteAvailability(route) === "rotational")
@@ -1821,6 +1839,9 @@ for (const certificate of certifications.items) {
             || (route.id.startsWith("route:junction-weapon-reward/") && route.evidence.some(e => e.dataset === "Warframe Update 39: Junction completion rewards"))
             || (route.id === "route:vors-prize/burston-blueprint" && route.evidence.some(e => e.dataset === "Warframe Hotfix 36.0.5"))
             || (route.sourceId === "data:node/duviri/endless-tier-6" && route.evidence.some(e => e.field === "Normal Circuit Tier 6 blueprint reward and chance"))) || (route.chance.kind !== "known" && !route.id.startsWith("route:daily-tribute-weapon-blueprint/")
+                && !(route.id.startsWith("route:daily-tribute-warframe-blueprint/") && route.sourceId === "data:system/daily-tribute"
+                    && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
+                    && route.evidence.some(e => e.dataset === "Warframe Wiki: Daily Tribute Warframe blueprints"))
                 && !(route.rewardItemId === macheteBlueprintId && route.sourceId === "data:system/daily-tribute"
                     && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
                     && route.evidence.some(e => e.dataset === "Warframe Wiki: Machete blueprint acquisition")))

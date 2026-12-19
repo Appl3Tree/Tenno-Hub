@@ -97,6 +97,11 @@ const report = {
         unknownAvailabilityRoutes: routes.filter(r => r.availability === "unknown").length,
         unrecordedQuantityRoutes: routes.filter(r => r.quantityMin === null || r.quantityMax === null).length },
     correctionsAgainstBaseline: { addedRouteIds: added, removedRouteIds: removed, changedExistingRouteIds: changed,
+        implementedRouteChangesIncludingMigrations: added + removed + changed,
+        dailyTributeWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:daily-tribute-warframe-blueprint/")).length,
+        normalCircuitWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:normal-circuit-warframe-blueprint/")).length,
+        marketWarframeBlueprintsReviewed: routes.filter(r => r.evidence.some(e => e.dataset === "Warframe Wiki: Market Warframe blueprint acquisition")
+            && r.sourceId === "data:market/credits").length,
         dailyTributeWeaponBlueprintsAdded: routes.filter(r => r.id.startsWith("route:daily-tribute-weapon-blueprint/")).length,
         burstonQuestRewardAdded: routes.filter(r => r.id === "route:vors-prize/burston-blueprint").length,
         junctionWeaponRewardsAdded: routes.filter(r => r.id.startsWith("route:junction-weapon-reward/")).length,
@@ -189,12 +194,15 @@ const report = {
     research: { itemQueue: queue.length, itemStatuses: histogram(queue.map(x => x.status)),
         creditWeaponBlueprintInventory: (() => {
             const inventory = JSON.parse(readFileSync(dir + "credit-weapon-blueprint-review-queue.v1.json", "utf8")) as { entries: { itemId: string }[] };
-            const pinned = JSON.parse(readFileSync(dir + "credit-blueprint-certifications.v1.json", "utf8")) as { entries: { itemId: string; consumed?: boolean }[] };
             const certificates = JSON.parse(readFileSync(dir + "item-certifications.v1.json", "utf8")) as { items: { itemId: string }[] };
             const verified = new Set(certificates.items.map(e => e.itemId));
-            const done = new Set(pinned.entries.filter(e => e.consumed && verified.has(e.itemId)).map(e => e.itemId));
+            const done = verified;
             return { total: inventory.entries.length, certified: inventory.entries.filter(e => done.has(e.itemId)).length,
                 remaining: inventory.entries.filter(e => !done.has(e.itemId)).length };
+        })(),
+        warframeBlueprintInventory: (() => {
+            const inventory = JSON.parse(readFileSync(dir + "warframe-blueprint-review-queue.v1.json", "utf8")) as { total: number; certified: number };
+            return { total: inventory.total, certified: inventory.certified, remaining: inventory.total - inventory.certified };
         })(),
         itemCompletionPercent: Number((100 * (certified + nonItems) / items.length).toFixed(3)),
         scopedFieldReviews: summary.research.fieldReviews, reviewedRoutes: summary.research.reviewedRoutes,

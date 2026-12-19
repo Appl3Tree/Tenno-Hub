@@ -36908,14 +36908,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -36937,25 +36938,45 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Equinox Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Equinox?oldid=2586777",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2586777"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "c20564e134e33b28d03c658c21a4d44c5eedc51a2971d541254b34aae1514952"
+      "fingerprint": "d0b1ddd001199b4f4c41a74e96b8c95b23649d7fb72ba3e1a4efc9a9521475a3"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 50,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":50000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -36977,11 +36998,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Hydroid Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hydroid?oldid=2760554",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760554"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "caaf8e86545acbca31bf1b858be7ea2e515faae1a4596196b5fdc7292aad9da3"
+      "fingerprint": "17c4fe1b019f409f54a37f6e1676b8cf70b0867a59c344672ccdaeef8198e86e"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint|data:market/credits",
@@ -37200,14 +37245,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 100,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":100000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -37229,11 +37275,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Nekros Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nekros?oldid=2760586",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760586"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "466d14317b6d1b72c893a121a619d3fd327c17915251f1ee92b3a92d0a77d535"
+      "fingerprint": "d16c59ce7e91dcd22a837aa3b1d2c4d6bba6c1707eaedaa4b7db9ddba3057acc"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ArchBurstGunBlueprint|data:market/credits",
@@ -37612,14 +37682,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -37641,11 +37712,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Frost Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Frost?oldid=2760545",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760545"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "341f4069fa01c0a155ec3574fac9d3bdd890850c031e56b598fab53591577dcc"
+      "fingerprint": "426ad6f55de47e836ac9e92603c228c0fbc14cc1f5391f7cb62376f5745538ba"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ArchCannonBlueprint|data:market/credits",
@@ -38133,14 +38228,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -38162,11 +38258,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Limbo Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Limbo?oldid=2760561",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760561"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "0e666cd017037ce0bb6dd21432357c5508232b1993aa7db9ef1551b2f331737c"
+      "fingerprint": "eae086b7b9b229d49d304984911c6a21363d63a02131e0cdf8fc69b73b5b2f3e"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint|data:market/credits",
@@ -38225,14 +38345,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -38254,11 +38375,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Valkyr Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Valkyr?oldid=2760657",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760657"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "90fe12d2d12924dc03701db45212c933ba5fab5fcf2fa590c8b4f020555286a0"
+      "fingerprint": "a7429de4cb304291621c2dde3b5d494e14e8ad7a43fc5a5520b4b4254f54d2bc"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint|data:market/credits",
@@ -38894,14 +39039,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -38923,11 +39069,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Nova Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nova?oldid=2760593",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760593"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "8d82f75250c4a0e1c500b2278d5e6088db3b5cf64eb65431bd433f9612805976"
+      "fingerprint": "eba1f25ccaf4c9b2912514bc6533010e7b55e605b64a723eb96f6dc1dbb1ba2b"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint|data:market/credits",
@@ -38990,14 +39160,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -39019,11 +39190,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Rhino Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Rhino?oldid=2760620",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760620"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b1ee0f55bda59f982c31f861047218901b2e360f757221e331d356d5e4bfeb03"
+      "fingerprint": "893e116e30977a5f32006df1aa4893e71d5dc7e1c7131991b9b7cfa3695c3f38"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint|data:market/credits",
@@ -39082,14 +39277,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -39111,11 +39307,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Mesa Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mesa?oldid=2795761",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795761"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "497f384fa8410f7c600ebe5f83e50b2de55f9af35b2afd5bfd56fe7a7395276b"
+      "fingerprint": "5341f1944c92a95a079d91f4616b2555c0c1d1a326089af4165fd5fd46015762"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint|data:market/credits",
@@ -39746,14 +39966,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -39775,11 +39996,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Vauban Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vauban?oldid=2760654",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760654"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "77f4bbc5a6d05f7e1c33607e3973eea8894c4dacb45a03dc8c38a101bff22ea6"
+      "fingerprint": "f1fa368834296d078de502ed9ebb3cc9ff94e350bb7e016e5eaf1b5b1f975ec7"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint|data:market/credits",
@@ -39838,14 +40083,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -39867,11 +40113,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Ember Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ember?oldid=2760527",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760527"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "c9e461152eadc4a39804293c960356fe56671375f38d1eaf3ca485245a8c46d9"
+      "fingerprint": "602b7da497b3271804b0e4bd51233a310a2bfe71c6280da40412850ef48f699c"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint|data:market/credits",
@@ -39930,14 +40200,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 50,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":50000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -39959,25 +40230,45 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Caliban Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Caliban?oldid=2795747",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795747"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "d658eb28da1e2054362838630d2333c822dd74dc870bb26a1e623e64ed2e2318"
+      "fingerprint": "2cdfaee237c5fa0fd89b378a8238e17146cef19f8f7b2294b0e3916ad2975c81"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -39999,11 +40290,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Oberon Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Oberon?oldid=2760606",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760606"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "206bb5164343d8d10e28d5322e7bf646f736846e8b6ed4aa5f3ad4d0aed5554d"
+      "fingerprint": "258ddc4a70b66cd978571400f24773ab23b98d06d0a3e1e722397fdd030b1c5d"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint|data:market/credits",
@@ -40378,14 +40693,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -40407,11 +40723,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Ivara Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ivara?oldid=2795756",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795756"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "fed8903c4f70226053a1dc66ad115222f12904afa9ec318874dab98cd5976144"
+      "fingerprint": "5ef81db0145f6ff32d76609e3728a7054035c44548ecd39c3c8238008cb92c98"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint|data:market/credits",
@@ -40587,14 +40927,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -40616,11 +40957,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Excalibur Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Excalibur?oldid=2827753",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2827753"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "03d08eec9f4b5178fa504179d1f0ee592477ccacd8557e50c06612c3d65a54e8"
+      "fingerprint": "c86d9f89821d0a65e8021f601a4096617e01da812efea7482accc344384316f6"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint|data:market/credits",
@@ -40683,14 +41048,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -40712,25 +41078,45 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Grendel Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Grendel?oldid=2612053",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2612053"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "00e940dc55b022fcf0217d27eee40f3a38643087528af46ff5cf0f41619b353f"
+      "fingerprint": "21a09b2d59673c6c00b6b5887c8af3724241ddda6c556567966f969c2c6403ad"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -40752,11 +41138,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Nyx Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nyx?oldid=2760598",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760598"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "5e7d0a04fb381f5cc0ed0b8617033687657b025bd065e7af3df6de7feae673b2"
+      "fingerprint": "bee2cb72baa8c1a0ab130ee671822a6bd8e8fcda96c30b1eec517a4b3c256f40"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint|data:market/credits",
@@ -41653,14 +42063,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -41682,11 +42093,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Loki Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Loki?oldid=2760559",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760559"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "ef7668e49ba6d20d6a8d5cf7ff54653e5e93eb430b10510f2350142e4e9de36b"
+      "fingerprint": "51630efc193c9e8075644990461fc2355429313648eda641ee4425964d0998af"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint|data:market/credits",
@@ -43335,14 +43770,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -43364,11 +43800,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Khora Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Khora?oldid=2795758",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795758"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "8bf54558699129ab9103174dbb3fd8cb47909050fdabefedcc37a46835ad2e47"
+      "fingerprint": "6e81bf3805f21bfa1cbe8bb4d9891db57b1772574f96f8ebc8a0f0767fee93db"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint|data:market/credits",
@@ -43544,14 +44004,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -43573,11 +44034,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Ash Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ash?oldid=2760486",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760486"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "2705937e1630b16242e27032a51c3475f826b7e0b839fc79ffce338704017a4e"
+      "fingerprint": "eb706ba755e7a4ca7c47edefe5aac74b94fca620baabbcd00d644063405a8e99"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint|data:market/credits",
@@ -43636,14 +44121,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -43665,25 +44151,50 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Mag Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mag?oldid=2760585",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760585"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "11ff7323eb22e8d323b2533d2914b0752906e454f7f52bb82ca5e992486fb3b5"
+      "fingerprint": "6d9e499dff107f71bd5d40aadf20c11ee009840025ae5e609f687defa6eca470"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -43705,25 +44216,50 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Trinity Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Trinity?oldid=2760642",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760642"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "1e668e1025b1f42fd03adce56a6378176c59f44f2e171d958f0a068a36599f42"
+      "fingerprint": "e0bc2bd64dd608bcc7cf4e1e13dfb599e45381d11050b5dfebc4de4df42c8d2e"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -43745,11 +44281,30 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Gauss Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Gauss?oldid=2795752",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795752"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "22e9fd951b242524ba47fe7c8f7e53bba27d1d4f2b9e17d91581f5c5f643dd99"
+      "fingerprint": "2824a4e38708fb42f381e13bff4db8ada51e18f22fa39134267099e4498f82fd"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint|data:market/credits",
@@ -44593,14 +45148,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -44622,11 +45178,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Mirage Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mirage?oldid=2760576",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760576"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "258b69cd63182e14fdc58580bfa67a1e988a1c017d5fb7e5c27811827221c8b7"
+      "fingerprint": "53d5c1187172b470c4f7098b46bfc299c409b0406aa6491140014f3150ef68fb"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ArchLongRifleBlueprint|data:market/credits",
@@ -44949,14 +45529,15 @@
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market main blueprint for 35,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned acquisition page, official recipe, Daily Tribute and any weekly Circuit alternative checked."
       },
       "evidence": [
         {
@@ -44978,11 +45559,35 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Saryn Blueprint at items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Saryn?oldid=2760626",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760626"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the acquisition page and official exports when they change.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b85a308bd93427e616f84b564e579946f5598d0f1b7d128411336cd3a37f0260"
+      "fingerprint": "6fd0bdaeb535af895693810dfaa8614fad6732fa4adf1a9433943550c1dbaf1f"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint|data:market/credits",
@@ -130252,6 +130857,1964 @@
       "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "065ebe10683f3cfb01b8ed364062a5e250197b360b35b31278cd7d70b09f2033"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/55f0c73b1875a64b5af83196\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Equinox?oldid=2586777",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2586777"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f6971f6d33b9a59f5daa82286ad8c70e06fb0b564c876df9f39841063ff4ef4e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/ae6cbb511d4a2b1b63b74af4\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ash?oldid=2760486",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760486"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f56870ee43c82788617bb6a1e12c55901b213e8770e2f7b7fdfff0e64b87107f"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/ae6cbb511d4a2b1b63b74af4\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ash?oldid=2760486",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760486"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cf79b0e61c4fb71516dd2f8b4bddc456cadf8ba7dd77fb15feed3100d462d636"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/fa5fb4fc92d44e970931e239\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Valkyr?oldid=2760657",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760657"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "804ab79b35a073d0125f2f253e9a03b5adffae2e1d4cf637ee431a7db622fb14"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/fa5fb4fc92d44e970931e239\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Valkyr?oldid=2760657",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760657"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3916104171cdee14c864fde0b571981ebe8c715781ac700ca1c6f2c913ddcd68"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/d34f8c56b9f640c090f8b027\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ember?oldid=2760527",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760527"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0159420a87a5be89064e4db4b2e9da90aeff7ca552f8d4297164e7061f165a70"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/d34f8c56b9f640c090f8b027\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ember?oldid=2760527",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760527"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b09f2596c059f1e31fb06e4af4786afdf963753fb68a0a6c8d9e471473ccbb56"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/bc43d21ff4e45b9e582860ad\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Excalibur?oldid=2827753",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2827753"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8794ee6f7434d06af7a7a11afb8e9704291e8e0889beec6dd575910dfe53d4a0"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/bc43d21ff4e45b9e582860ad\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Excalibur?oldid=2827753",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2827753"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "770d98c11a50d0d367e0eaa68162a6737fe9a2d94e8aca9d7eb16c08e10f4469"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/f85b78a009cc93008846b1f8\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Frost?oldid=2760545",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760545"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b0497f9b2bf953f821d03be33d0714d03a22bcb4b2e386bc4ea947e6759f37a7"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/f85b78a009cc93008846b1f8\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Frost?oldid=2760545",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760545"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cadb5571c1dbd5fc9471a4283c96c6ee0392995fc1c7affca3d82e9892394076"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/b0f7aa5308549861138f2801\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Gauss?oldid=2795752",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795752"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f6cd681d971b7141acecba98177d8dcbbcb644e0016c922005a2803fdbf5e111"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/3357955ccf4e32319612bae1\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Grendel?oldid=2612053",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2612053"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f00b52d173f39a21e2d22973e220b3871d83d5e735889bf1c969a72c4134e2f5"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/862668817fdb4a6ab2295d4d\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Mesa?oldid=2795761",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795761"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "892ac7d8862c9fc08686009c8f3aa91608c2757e36688c318f583c308fb45788"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/862668817fdb4a6ab2295d4d\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Mesa?oldid=2795761",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795761"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ff004c39bdcb7773f8fe162de9a65f09f4ea63b4cd103ed51da60fcb4f061567"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/a5cb5721c6d4fe0580136149\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Mirage?oldid=2760576",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760576"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "1f0632cf391a38e082b2db36135c7845361d00efadf2cd7cd1cbe66946ae12c1"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/a5cb5721c6d4fe0580136149\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Mirage?oldid=2760576",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760576"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d1cb1d959e4d0a5f6d4026e6c127e0fb3b2c0879383c387b639e49a2ecb8302a"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/b3afaebdb1925d8b8b58887c\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Hydroid?oldid=2760554",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760554"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "943c8fa2a578c9bf3085461591968d19b2d32db088506ba105fe2456ba566e19"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/b3afaebdb1925d8b8b58887c\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Hydroid?oldid=2760554",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760554"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2f196982db128ce222c00d1b471cf0ad3cf073ef6b3e3196fc75e48ef6865638"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/927a0cf19b0845e294c849d2\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Khora?oldid=2795758",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795758"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7ea81d5250990d8e0474b348ef4aaba964af2c58476e7e4d229e77ec262e7f56"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/927a0cf19b0845e294c849d2\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Khora?oldid=2795758",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795758"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ec3519dc34576a383bdd54e427c555be79f0f85a3a1daa1015e5b264957bbec8"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/ccae5f4479b15571f3158c6e\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Loki?oldid=2760559",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760559"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "944888f12d1d54f5384a616c3fa171a86ed6c2b5d4021935932a21540caef566"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/ccae5f4479b15571f3158c6e\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Loki?oldid=2760559",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760559"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f4ab1ea93b9a687fbb009565b333c3547b0aca108d88bf22235eff30c3b1664e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/cc94ab39869519a79873c024\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Mag?oldid=2760585",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760585"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ad386cc5f152f706cf4fd02adf077c53ddc8d40b8b866e1dda993a8c4123e396"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/cc94ab39869519a79873c024\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Mag?oldid=2760585",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760585"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e09a051e5d1a52123b31c825bca29038c58c5a9be52e012461c230d7d12cd2fc"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/7f2653989e1f72e71d0a5ca6\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Limbo?oldid=2760561",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760561"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ea91f34b51ed6146bd79794d445f7e80551765c66b8c31636d0a76f3c1ac90e9"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/7f2653989e1f72e71d0a5ca6\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Limbo?oldid=2760561",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760561"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "59b53dbf95bbe3709c91b99500d9213b91ca849368d0fdc4819d2daa40519ef4"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/8ebf304296fba8727c85374c\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Nekros?oldid=2760586",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760586"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c2c6cd064c355ad1a4a5c02d043598fb351bf6613020ee5822f8f0a32a0f20cf"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/8ebf304296fba8727c85374c\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Nekros?oldid=2760586",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760586"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7fcb8eec5e69b5b5d0a98ecf2f7642f22f45129a50af4aca65ea3d1342e61c45"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/20601e2600861d8eecbedd6e\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Nova?oldid=2760593",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760593"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "45c31c6210da4fa6ea478d5588afc9bd544e56bc8adbc143db41377bdb8c1098"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/20601e2600861d8eecbedd6e\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Nova?oldid=2760593",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760593"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5df64f031fe5fcd4b5129a9f63f056b89a8ac9c8c94c9f9879783f6731006909"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/b232494c29ec26b375c635dc\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Nyx?oldid=2760598",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760598"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3be23e4c4a0df29bd2f369926bf73c53a6b067ff326c3a0ee52ddc558668e85f"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/b232494c29ec26b375c635dc\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Nyx?oldid=2760598",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760598"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "4d556253c33b3e43793d602a987b909d529bb4a649252c7f71daf88494355b91"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/f0936c2b46137d203b935058\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Oberon?oldid=2760606",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760606"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "02d4b31e595dc5aff2a7e71e18138fb42d9e06782f65428722f3e66fd9ff1e9f"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/f0936c2b46137d203b935058\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Oberon?oldid=2760606",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760606"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "901ad9475608bc687039d35e304551d9ef5568fb2c236764b60101191f6e05b9"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/f784248deb12a503d3d9eda4\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ivara?oldid=2795756",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795756"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "57370d8b363ecc07dee1116f01a229c8cab93223d275f3bc007e87d145b02b6c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/f784248deb12a503d3d9eda4\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ivara?oldid=2795756",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795756"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f5b739cee0dcf5d7f538be27695bf9aeb0444b7d2b640945006f34ced533b0f1"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/bfc7af263632a1917596a5fc\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Rhino?oldid=2760620",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760620"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "900eea4f24037ebc9a03234b107605537a86ed451868a9b36247f670c01d3ae7"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/bfc7af263632a1917596a5fc\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Rhino?oldid=2760620",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760620"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e8d865463142621db56941d22454df424c01db4cc017a411800c0db0ff9136cb"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/ee4ace2982b77c1d25f6f227\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Saryn?oldid=2760626",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760626"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "375ca510a9733ac0290aa0f027122af49beb800b753d15887bca675f478f28d9"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/ee4ace2982b77c1d25f6f227\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Saryn?oldid=2760626",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760626"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b66562cfccc6d11386e7a9a9f358f718c1da8bbb0c90c9b32566ff0df7950533"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/5df6b75e2915952049b8301e\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Caliban?oldid=2795747",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2795747"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "899f9baa9145e0f7a177f4ad52027a9c8e00b1b4d108e6aa156f011e32b0987c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/fa37360e0163fd77948f9a9e\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Vauban?oldid=2760654",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760654"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "da7b74102754ee46795d37782b1ffe9e683907faae2d23ba0c798e056d2d35ea"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/fa37360e0163fd77948f9a9e\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Vauban?oldid=2760654",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760654"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f44bfca145c855ae0b0d5044a5f20a203e056160ed1f633a649b675205861265"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-warframe-blueprint/9b495923387166f6bb45a33c\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while Warframe is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Trinity?oldid=2760642",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760642"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "54c0863b42f1198acd05360cac9e952b4fdec1620fd0d881a0a81569aaa06ed6"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "normal-circuit-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Weekly selected Warframe Tier 10 reward",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/9b495923387166f6bb45a33c\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after selection and Tier 10",
+        "availability": "Weekly Warframe choice after The Duviri Paradox"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Trinity?oldid=2760642",
+          "scope": "Exact main blueprint Market acquisition and alternatives",
+          "version": "revision:2760642"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market Warframe blueprint",
+          "version": "revision:2826496"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "creditsCost and excludeFromMarket",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "scope": "Normal Warframe identity",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+          "scope": "Selected Normal Circuit Warframe main blueprint at Tier 10",
+          "version": "Update 33"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the source rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "701d2c5b06aae6af70f2d0b513bf74ea2af7ca633a355422e47ad3667b216f02"
     }
   ]
 }
