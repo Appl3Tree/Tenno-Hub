@@ -1,4 +1,5 @@
 import { auditSimarisVendorAliases, readSimarisVendorAliasCrosswalk } from "./lib/reconcileSimarisVendorAliases";
+import { auditDanteBlueprints } from "./lib/danteBlueprints";
 import { auditWispBlueprints } from "./lib/wispBlueprints";
 import { auditVorunaBlueprints } from "./lib/vorunaBlueprints";
 import { auditQorvexBlueprints } from "./lib/qorvexBlueprints";
@@ -764,6 +765,7 @@ if (candidate) {
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
     auditSimarisVendorAliases(routes, readSimarisVendorAliasCrosswalk());
+    auditDanteBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditWispBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-drop-data/raw/missionRewards.json"));
     auditVorunaBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
@@ -1846,6 +1848,12 @@ if (candidate) {
             researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
             throw new Error("Stale Dagath migration: " + migration.itemId);
     }
+    const dante = JSON.parse(await readFile("scripts/data/acquisition-overhaul/dante-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{key: string; priorReview: {fingerprint: string}; priorRoutes: typeof routes; currentFingerprint: string}> };
+    if (dante.schemaVersion !== 1 || dante.migrations.length !== 8 || new Set(dante.migrations.map(m => m.key)).size !== 8
+        || dante.migrations.some(m => researchFingerprint(m.priorRoutes) !== m.priorReview.fingerprint
+            || researchFingerprint(routeFacts.get(m.key)) !== m.currentFingerprint
+            || reviewsByKey.get(m.key)?.fingerprint !== m.currentFingerprint)) throw new Error("Stale Dante review migration.");
     const wisp = JSON.parse(await readFile("scripts/data/acquisition-overhaul/wisp-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (wisp.schemaVersion !== 1 || wisp.migrations.length !== 4) throw new Error("Invalid Wisp migrations.");

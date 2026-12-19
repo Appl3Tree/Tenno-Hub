@@ -488,6 +488,14 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: PvP and Duelling")
             ? "permanent" : "unknown";
     }
+    if (route.availability === "available" && route.prerequisites.some(p => p.id === "quest_the_deadlock_protocol")
+        && route.prerequisites.some(p => p.id === "quest_whispers_in_the_walls")
+        && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Pagemaster(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 35.5: Dante Unbound" && e.confidence === "verified")
+        && ((route.sourceKind === "mission" && route.sourceId === "data:node/deimos/armatus" && route.context.rotation === "C")
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/sanctum/loid"
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Research Dante" && e.confidence === "verified"))))
+        return "permanent";
     if (route.sourceKind === "mission" && route.sourceId === "data:node/jupiter/the-ropalolyst"
         && route.availability === "available" && route.context.isEvent === false
         && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Wisp(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)

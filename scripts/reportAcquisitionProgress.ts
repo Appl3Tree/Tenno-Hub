@@ -105,6 +105,7 @@ const report = {
         implementedRouteChangesIncludingMigrations: added + removed + changed,
         dailyTributeWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:daily-tribute-warframe-blueprint/")).length,
         normalCircuitWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:normal-circuit-warframe-blueprint/")).length,
+        danteBlueprintsReviewed: routes.filter(r => r.sourceId === "data:vendor/sanctum/loid" && r.evidence.some(e => e.dataset === "Warframe Wiki: Dante acquisition")).length,
         wispBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:wisp-ropalolyst/")).length,
         vorunaBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:yonta-voruna-blueprint/")).length,
         qorvexBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:qorvex-cavia/")).length,

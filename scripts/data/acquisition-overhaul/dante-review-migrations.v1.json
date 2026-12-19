@@ -1,0 +1,1274 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint|data:node/deimos/armatus",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint|data:node/deimos/armatus",
+        "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+        "sourceId": "data:node/deimos/armatus",
+        "scope": "research-dante",
+        "status": "in progress",
+        "disposition": "Armatus and Research Dante source facts reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:856fa590bd0d7e7bf5351d80\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.0682,\"semantics\":\"table-slot\"}]",
+          "costs": "[[]]",
+          "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_the_deadlock_protocol\"},{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]]",
+          "scope": "This source only. Other acquisition methods and the full item remain under review."
+        },
+        "evidence": [
+          {
+            "scope": "items display metadata",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].chance",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].location",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].rarity",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].type",
+            "version": "Official patch notes"
+          },
+          {
+            "url": "https://github.com/WFCD/warframe-drop-data",
+            "scope": "chance",
+            "version": "SHA-256 599c6b8bcc3f323885518985f280732b"
+          },
+          {
+            "url": "https://github.com/WFCD/warframe-drop-data",
+            "scope": "itemName",
+            "version": "SHA-256 599c6b8bcc3f323885518985f280732b"
+          },
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "drop chance",
+            "version": "SHA-256 Missions"
+          },
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Armatus reward and rotation",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+            "scope": "Armatus and Research Dante acquisition",
+            "version": "Official patch notes"
+          }
+        ],
+        "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "93c8a40e722f288bf31e666d44b53bc955a0974e1f30384eb4b4fefeaffefe4a"
+      },
+      "priorRoutes": [
+        {
+          "id": "local-route:856fa590bd0d7e7bf5351d80",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+          "rewardAlias": {
+            "value": "Dante Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "The source identifies this exact reward.",
+            "evidence": {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Armatus reward and rotation",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/deimos/armatus",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/armatus",
+            "rotation": "C",
+            "gameMode": "Disruption",
+            "isEvent": false,
+            "locationLabel": "Armatus, Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0682,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_deadlock_protocol"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_whispers_in_the_walls"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "599c6b8bcc3f323885518985f280732b",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "599c6b8bcc3f323885518985f280732b",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Armatus reward and rotation",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 35.5: Dante Unbound",
+              "field": "Armatus and Research Dante acquisition",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "9e84558570c3e197159addf9915873d3124a23d72616262c5939c5706bbf4cb1",
+      "reason": "Verified the complete Dante blueprint methods and access conditions."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint|data:vendor/sanctum/loid",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint|data:vendor/sanctum/loid",
+        "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+        "sourceId": "data:vendor/sanctum/loid",
+        "scope": "research-dante",
+        "status": "in progress",
+        "disposition": "Armatus and Research Dante source facts reviewed",
+        "fields": {
+          "routeIds": "[\"route:research-dante/vendor/dante\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}]",
+          "costs": "[[{\"currencyId\":\"items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries\",\"amount\":270}]]",
+          "prerequisites": "[[{\"kind\":\"other\",\"id\":\"hub_sanctum_anatomica\"}]]",
+          "scope": "This source only. Other acquisition methods and the full item remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+            "scope": "Vessel Capillaries offerings",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+            "scope": "Armatus and Research Dante acquisition",
+            "version": "Official patch notes"
+          }
+        ],
+        "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "7e8fd6bf9972e69539f7c45621e56f3ceeeaf96aa7e854bf46b64b46fb1c3490"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:research-dante/vendor/dante",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+          "rewardAlias": {
+            "value": "Dante Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Research Dante",
+            "rationale": "The source identifies this exact reward.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Research Dante",
+              "field": "Vessel Capillaries offerings",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/sanctum/loid",
+          "sourceKind": "vendor",
+          "context": {
+            "vendorId": "data:vendor/sanctum/loid",
+            "locationLabel": "Loid, Sanctum Anatomica",
+            "variant": "Research Dante"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries",
+              "amount": 270
+            }
+          ],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "hub_sanctum_anatomica"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Research Dante",
+              "field": "Vessel Capillaries offerings",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 35.5: Dante Unbound",
+              "field": "Armatus and Research Dante acquisition",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "572da114b488e231af823c8318bf5212a59c4c61a2eaa49587fe0b52fcd2d229",
+      "reason": "Verified the complete Dante blueprint methods and access conditions."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint|data:node/deimos/armatus",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint|data:node/deimos/armatus",
+        "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+        "sourceId": "data:node/deimos/armatus",
+        "scope": "research-dante",
+        "status": "in progress",
+        "disposition": "Armatus and Research Dante source facts reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:0cedd834067e2a333629ad61\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.0455,\"semantics\":\"table-slot\"}]",
+          "costs": "[[]]",
+          "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_the_deadlock_protocol\"},{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]]",
+          "scope": "This source only. Other acquisition methods and the full item remain under review."
+        },
+        "evidence": [
+          {
+            "scope": "components[0].componentType",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "explicit recipe blueprint requirement",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].chance",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].location",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].rarity",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].type",
+            "version": "Official patch notes"
+          },
+          {
+            "url": "https://github.com/WFCD/warframe-drop-data",
+            "scope": "chance",
+            "version": "SHA-256 1e7c3786799fd2154a8d697bcade1b35"
+          },
+          {
+            "url": "https://github.com/WFCD/warframe-drop-data",
+            "scope": "itemName",
+            "version": "SHA-256 1e7c3786799fd2154a8d697bcade1b35"
+          },
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "drop chance",
+            "version": "SHA-256 Missions"
+          },
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Armatus reward and rotation",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+            "scope": "Armatus and Research Dante acquisition",
+            "version": "Official patch notes"
+          }
+        ],
+        "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "5ba6b5db86ed34831ecfcc6ef170d6a3a7051f3cc287d353969a2b50a056c73c"
+      },
+      "priorRoutes": [
+        {
+          "id": "local-route:0cedd834067e2a333629ad61",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+          "rewardAlias": {
+            "value": "Dante Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "The source identifies this exact reward.",
+            "evidence": {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Armatus reward and rotation",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/deimos/armatus",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/armatus",
+            "rotation": "C",
+            "gameMode": "Disruption",
+            "isEvent": false,
+            "locationLabel": "Armatus, Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0455,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_deadlock_protocol"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_whispers_in_the_walls"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "1e7c3786799fd2154a8d697bcade1b35",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "1e7c3786799fd2154a8d697bcade1b35",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Armatus reward and rotation",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 35.5: Dante Unbound",
+              "field": "Armatus and Research Dante acquisition",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "bbc04c9a11380110c02a632989ad6033ab037680f587081d6101ee37de609aa5",
+      "reason": "Verified the complete Dante blueprint methods and access conditions."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint|data:vendor/sanctum/loid",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint|data:vendor/sanctum/loid",
+        "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+        "sourceId": "data:vendor/sanctum/loid",
+        "scope": "research-dante",
+        "status": "in progress",
+        "disposition": "Armatus and Research Dante source facts reviewed",
+        "fields": {
+          "routeIds": "[\"route:research-dante/vendor/dante-chassis\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}]",
+          "costs": "[[{\"currencyId\":\"items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries\",\"amount\":90}]]",
+          "prerequisites": "[[{\"kind\":\"other\",\"id\":\"hub_sanctum_anatomica\"}]]",
+          "scope": "This source only. Other acquisition methods and the full item remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+            "scope": "Vessel Capillaries offerings",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+            "scope": "Armatus and Research Dante acquisition",
+            "version": "Official patch notes"
+          }
+        ],
+        "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "2e51d2fb3f5eddf0fff3921c8bf4649aa33f5c92f6e5527501ba674bbd1853c1"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:research-dante/vendor/dante-chassis",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+          "rewardAlias": {
+            "value": "Dante Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Research Dante",
+            "rationale": "The source identifies this exact reward.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Research Dante",
+              "field": "Vessel Capillaries offerings",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/sanctum/loid",
+          "sourceKind": "vendor",
+          "context": {
+            "vendorId": "data:vendor/sanctum/loid",
+            "locationLabel": "Loid, Sanctum Anatomica",
+            "variant": "Research Dante"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries",
+              "amount": 90
+            }
+          ],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "hub_sanctum_anatomica"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Research Dante",
+              "field": "Vessel Capillaries offerings",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 35.5: Dante Unbound",
+              "field": "Armatus and Research Dante acquisition",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "554761f30363cadd70beb71e71ff45e3579cad1ba610d19149dbd30a6302676f",
+      "reason": "Verified the complete Dante blueprint methods and access conditions."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint|data:node/deimos/armatus",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint|data:node/deimos/armatus",
+        "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+        "sourceId": "data:node/deimos/armatus",
+        "scope": "research-dante",
+        "status": "in progress",
+        "disposition": "Armatus and Research Dante source facts reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:6ccf247599820df4c73d0263\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.0455,\"semantics\":\"table-slot\"}]",
+          "costs": "[[]]",
+          "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_the_deadlock_protocol\"},{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]]",
+          "scope": "This source only. Other acquisition methods and the full item remain under review."
+        },
+        "evidence": [
+          {
+            "scope": "components[0].componentType",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "explicit recipe blueprint requirement",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].chance",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].location",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].rarity",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].type",
+            "version": "Official patch notes"
+          },
+          {
+            "url": "https://github.com/WFCD/warframe-drop-data",
+            "scope": "chance",
+            "version": "SHA-256 f2c8f7c1f1e260d3b073c004be824457"
+          },
+          {
+            "url": "https://github.com/WFCD/warframe-drop-data",
+            "scope": "itemName",
+            "version": "SHA-256 f2c8f7c1f1e260d3b073c004be824457"
+          },
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "drop chance",
+            "version": "SHA-256 Missions"
+          },
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Armatus reward and rotation",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+            "scope": "Armatus and Research Dante acquisition",
+            "version": "Official patch notes"
+          }
+        ],
+        "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "b4fd9815582ea37e333a59d9a4f778d326effa6ad86984f6fea53c755530b0a7"
+      },
+      "priorRoutes": [
+        {
+          "id": "local-route:6ccf247599820df4c73d0263",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Dante Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "The source identifies this exact reward.",
+            "evidence": {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Armatus reward and rotation",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/deimos/armatus",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/armatus",
+            "rotation": "C",
+            "gameMode": "Disruption",
+            "isEvent": false,
+            "locationLabel": "Armatus, Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0455,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_deadlock_protocol"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_whispers_in_the_walls"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "f2c8f7c1f1e260d3b073c004be824457",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "f2c8f7c1f1e260d3b073c004be824457",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Armatus reward and rotation",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 35.5: Dante Unbound",
+              "field": "Armatus and Research Dante acquisition",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "f09ccf19e5f55510cc49fb1554eefb8a8ed1d10520881baebd20e2a523d8dbc4",
+      "reason": "Verified the complete Dante blueprint methods and access conditions."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint|data:vendor/sanctum/loid",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint|data:vendor/sanctum/loid",
+        "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+        "sourceId": "data:vendor/sanctum/loid",
+        "scope": "research-dante",
+        "status": "in progress",
+        "disposition": "Armatus and Research Dante source facts reviewed",
+        "fields": {
+          "routeIds": "[\"route:research-dante/vendor/dante-neuroptics\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}]",
+          "costs": "[[{\"currencyId\":\"items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries\",\"amount\":90}]]",
+          "prerequisites": "[[{\"kind\":\"other\",\"id\":\"hub_sanctum_anatomica\"}]]",
+          "scope": "This source only. Other acquisition methods and the full item remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+            "scope": "Vessel Capillaries offerings",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+            "scope": "Armatus and Research Dante acquisition",
+            "version": "Official patch notes"
+          }
+        ],
+        "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "f6fc0d0334c6ba1888ed15d5bc6ecf815977658ad162c99ccf3012e16a51e8db"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:research-dante/vendor/dante-neuroptics",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Dante Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Research Dante",
+            "rationale": "The source identifies this exact reward.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Research Dante",
+              "field": "Vessel Capillaries offerings",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/sanctum/loid",
+          "sourceKind": "vendor",
+          "context": {
+            "vendorId": "data:vendor/sanctum/loid",
+            "locationLabel": "Loid, Sanctum Anatomica",
+            "variant": "Research Dante"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries",
+              "amount": 90
+            }
+          ],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "hub_sanctum_anatomica"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Research Dante",
+              "field": "Vessel Capillaries offerings",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 35.5: Dante Unbound",
+              "field": "Armatus and Research Dante acquisition",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "e4b1b77659a53ee99f189174af51514af160d788c04ddb81c64a0d22d2ca460b",
+      "reason": "Verified the complete Dante blueprint methods and access conditions."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint|data:node/deimos/armatus",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint|data:node/deimos/armatus",
+        "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+        "sourceId": "data:node/deimos/armatus",
+        "scope": "research-dante",
+        "status": "in progress",
+        "disposition": "Armatus and Research Dante source facts reviewed",
+        "fields": {
+          "routeIds": "[\"local-route:271f8a9f7bef3f6a99bc0e81\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"known\",\"value\":0.0455,\"semantics\":\"table-slot\"}]",
+          "costs": "[[]]",
+          "prerequisites": "[[{\"kind\":\"quest\",\"id\":\"quest_the_deadlock_protocol\"},{\"kind\":\"quest\",\"id\":\"quest_whispers_in_the_walls\"}]]",
+          "scope": "This source only. Other acquisition methods and the full item remain under review."
+        },
+        "evidence": [
+          {
+            "scope": "components[0].componentType",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "explicit recipe blueprint requirement",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].chance",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].location",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].rarity",
+            "version": "Official patch notes"
+          },
+          {
+            "scope": "drops[0].type",
+            "version": "Official patch notes"
+          },
+          {
+            "url": "https://github.com/WFCD/warframe-drop-data",
+            "scope": "chance",
+            "version": "SHA-256 42e77831c4ec6191623e7e269033c635"
+          },
+          {
+            "url": "https://github.com/WFCD/warframe-drop-data",
+            "scope": "itemName",
+            "version": "SHA-256 42e77831c4ec6191623e7e269033c635"
+          },
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "drop chance",
+            "version": "SHA-256 Missions"
+          },
+          {
+            "url": "https://www.warframe.com/droptables",
+            "scope": "Armatus reward and rotation",
+            "version": "SHA-256 310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+            "scope": "Armatus and Research Dante acquisition",
+            "version": "Official patch notes"
+          }
+        ],
+        "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "2004c9e4fad6a39174c0e7c41e525c9d8aae70e58187989fad675fbeac6204f8"
+      },
+      "priorRoutes": [
+        {
+          "id": "local-route:271f8a9f7bef3f6a99bc0e81",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Dante Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "The source identifies this exact reward.",
+            "evidence": {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Armatus reward and rotation",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/deimos/armatus",
+          "sourceKind": "mission",
+          "context": {
+            "nodeId": "data:node/deimos/armatus",
+            "rotation": "C",
+            "gameMode": "Disruption",
+            "isEvent": false,
+            "locationLabel": "Armatus, Deimos"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0455,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_deadlock_protocol"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_whispers_in_the_walls"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "42e77831c4ec6191623e7e269033c635",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "42e77831c4ec6191623e7e269033c635",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "Armatus reward and rotation",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 35.5: Dante Unbound",
+              "field": "Armatus and Research Dante acquisition",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "4d6363d995ab0dfcfdbddb74d22adfdc1408726589cf0b006d7242d31474b710",
+      "reason": "Verified the complete Dante blueprint methods and access conditions."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint|data:vendor/sanctum/loid",
+      "priorReview": {
+        "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint|data:vendor/sanctum/loid",
+        "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+        "sourceId": "data:vendor/sanctum/loid",
+        "scope": "research-dante",
+        "status": "in progress",
+        "disposition": "Armatus and Research Dante source facts reviewed",
+        "fields": {
+          "routeIds": "[\"route:research-dante/vendor/dante-systems\"]",
+          "quantity": "[[1,1]]",
+          "chance": "[{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}]",
+          "costs": "[[{\"currencyId\":\"items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries\",\"amount\":90}]]",
+          "prerequisites": "[[{\"kind\":\"other\",\"id\":\"hub_sanctum_anatomica\"}]]",
+          "scope": "This source only. Other acquisition methods and the full item remain under review."
+        },
+        "evidence": [
+          {
+            "url": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+            "scope": "Vessel Capillaries offerings",
+            "version": "Pinned Wiki revision"
+          },
+          {
+            "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+            "scope": "Armatus and Research Dante acquisition",
+            "version": "Official patch notes"
+          }
+        ],
+        "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
+        "reviewedAt": "2026-12-17",
+        "fingerprint": "7c980077f6a3c5294e1eda3a557e796bb41f9f1fdea2f3feb00ac157432be913"
+      },
+      "priorRoutes": [
+        {
+          "id": "route:research-dante/vendor/dante-systems",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Dante Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Research Dante",
+            "rationale": "The source identifies this exact reward.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Research Dante",
+              "field": "Vessel Capillaries offerings",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/sanctum/loid",
+          "sourceKind": "vendor",
+          "context": {
+            "vendorId": "data:vendor/sanctum/loid",
+            "locationLabel": "Loid, Sanctum Anatomica",
+            "variant": "Research Dante"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries",
+              "amount": 90
+            }
+          ],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "hub_sanctum_anatomica"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Research Dante",
+              "field": "Vessel Capillaries offerings",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 35.5: Dante Unbound",
+              "field": "Armatus and Research Dante acquisition",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "currentFingerprint": "73d11e551bf67b0d8ffb18e3bd8c15fa94cfae9ed144ac30d166933d4faf0e39",
+      "reason": "Verified the complete Dante blueprint methods and access conditions."
+    }
+  ]
+}

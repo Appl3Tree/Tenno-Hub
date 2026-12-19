@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,215 are fully verified, including 294 acquisition dispositions and 921 non-item dispositions. 23,340 remain unverified. 12,964 lack a recorded direct method or recipe. Ledger completion is 4.948%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,219 are fully verified, including 298 acquisition dispositions and 921 non-item dispositions. 23,336 remain unverified. 12,964 lack a recorded direct method or recipe. Ledger completion is 4.964%. The source queue is 14 of 840 verified.
 
 The exact-key detector reports 0 groups. The Simaris reconciliation removed 28 generic projections with priced counterparts. The contextual audit finds 39 quantity-distinct collisions and 0 unresolved same-context groups. Broader cross-source semantic clearance remains open. There are 3,476 unknown-chance routes, including 185 explicitly unpublished chances. 1 documented probability lead remains, with conflicting evidence for the Deimos Juggernaut.
 
-Wisp's four blueprints now use one Ropalolyst reward slot each. The historical Market listing was removed in Hotfix 25.0.1. The routes include the Chimera Prologue and Ganymede access requirements. The Warframe blueprint queue is 53 of 66 verified.
+Dante's four blueprints retain their Armatus Rotation C and Loid exchanges. Both quest prerequisites are now explicit for both routes, with Sanctum access preserved for Loid. Wisp's four blueprints use one Ropalolyst reward slot each. The historical Market listing was removed in Hotfix 25.0.1. The Warframe blueprint queue is 54 of 66 verified.
 
 The programmatic baseline comparison records 14,462 added, 8,167 removed and 30,578 changed route IDs, totaling 53,207 changes including migrations. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Current batch and next task: verify Dante's Armatus reward rotations and Loid exchange, including alternative sources and access requirements. Continue the remaining Warframe, catalog and source queues. The optimizer queue remains unchanged.
+Current batch and next task: investigate Cyte-09's blueprint and components, including the Hex quest reward and recurring bounty opportunities. Continue the remaining Warframe, catalog and source queues. The optimizer queue remains unchanged.
 
 Reproduce with npx tsx scripts/buildAcquisitionSemanticReview.ts --check and npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

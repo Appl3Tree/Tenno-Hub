@@ -8001,6 +8001,130 @@
         }
       ],
       "fingerprint": "43233572975f7dfbcf2efd84eb2608bb944d3b41ad05633f0a06d7d1013ab695"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint|data:node/deimos/armatus",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint|data:vendor/sanctum/loid"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Armatus reward and rotation",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Armatus and Research Dante acquisition",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Armatus and Research Dante acquisition",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "6c6c1b7360bd82fcf61a49156ccbd6f721dbefd38b710b35478ed290dc4ad557"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint|data:node/deimos/armatus",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint|data:vendor/sanctum/loid"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Armatus reward and rotation",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Armatus and Research Dante acquisition",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Armatus and Research Dante acquisition",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "2608d10b8c40271e0fed43c7cecdadf1272f2a818c9ce9b7691c9e1325ec9eaa"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint|data:node/deimos/armatus",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint|data:vendor/sanctum/loid"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Armatus reward and rotation",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Armatus and Research Dante acquisition",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Armatus and Research Dante acquisition",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "f5293c26dc5cb579dfd7fbb85c5b792420728b63ff187f49e6681d78a0ae39d3"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint|data:node/deimos/armatus",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint|data:vendor/sanctum/loid"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Armatus reward and rotation",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Armatus and Research Dante acquisition",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Armatus and Research Dante acquisition",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "bbd449fb9ff52dda6900e5f54cb51fb88f3c80a1d80c53c8cec5d08bed1a4440"
     }
   ]
 }
