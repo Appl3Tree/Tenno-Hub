@@ -391,7 +391,7 @@ function renderStatString(stat: string): React.ReactNode {
       nodes.push(
         <span
           key={i}
-          className="inline-flex items-center rounded px-1 py-0 text-[10px] font-mono bg-slate-700/60 text-slate-400 border border-slate-600/50 mx-0.5"
+          className="inline-flex items-center rounded px-1 py-0 text-[10px] font-mono bg-slate-700/60 text-[color:var(--wf-text-muted)] border border-slate-600/50 mx-0.5"
           title="Exact value scales with Warframe stats and mods"
         >
           {label}
@@ -763,7 +763,7 @@ function getFlawedModCreditCost(rarity: string | undefined): number {
 function rarityColor(rarity: string | undefined): string {
   switch (rarity) {
     case "COMMON":
-      return "text-slate-400";
+      return "text-[color:var(--wf-text-muted)]";
     case "UNCOMMON":
       return "text-amber-400";
     case "RARE":
@@ -771,7 +771,7 @@ function rarityColor(rarity: string | undefined): string {
     case "LEGENDARY":
       return "text-cyan-300";
     default:
-      return "text-slate-400";
+      return "text-[color:var(--wf-text-muted)]";
   }
 }
 
@@ -1135,8 +1135,8 @@ function SubPill({
       className={[
         "px-2.5 py-1 rounded-md text-xs border transition-colors whitespace-nowrap",
         active
-          ? "bg-slate-700 text-slate-100 border-slate-500"
-          : "bg-transparent text-slate-400 border-slate-700 hover:bg-slate-800 hover:text-slate-200",
+          ? "bg-slate-700 text-[color:var(--wf-text-strong)] border-slate-500"
+          : "bg-transparent text-[color:var(--wf-text-muted)] border-slate-700 hover:bg-slate-800 hover:text-[color:var(--wf-text)]",
       ].join(" ")}
       onClick={onClick}
     >
@@ -1181,7 +1181,7 @@ function FilterTagPill({
           ? "bg-slate-100 text-slate-900 border-slate-100"
           : state === "exclude"
             ? "bg-rose-950/30 text-rose-200 border-rose-800/70"
-            : "bg-transparent text-slate-400 border-slate-700 hover:bg-slate-800 hover:text-slate-200",
+            : "bg-transparent text-[color:var(--wf-text-muted)] border-slate-700 hover:bg-slate-800 hover:text-[color:var(--wf-text)]",
       ].join(" ")}
       onClick={onClick}
     >
@@ -1292,11 +1292,11 @@ function RankCostCalculator({
 
   return (
     <div className="rounded-xl bg-slate-900/70 border border-slate-700 p-3 space-y-3">
-      <div className="text-xs font-semibold text-slate-300">
+      <div className="text-xs font-semibold text-[color:var(--wf-text)]">
         Upgrade Cost Calculator
       </div>
       <div className="flex flex-wrap items-center gap-3 text-xs">
-        <label className="flex items-center gap-1.5 text-slate-400">
+        <label className="flex items-center gap-1.5 text-[color:var(--wf-text-muted)]">
           From rank
           <select
             value={fromRank}
@@ -1305,7 +1305,7 @@ function RankCostCalculator({
               setFromRank(v);
               if (toRank <= v) setToRank(Math.min(v + 1, maxRank));
             }}
-            className="rounded bg-slate-800 border border-slate-600 px-1.5 py-0.5 text-slate-100"
+            className="rounded bg-slate-800 border border-slate-600 px-1.5 py-0.5 text-[color:var(--wf-text-strong)]"
           >
             {rankOptions.slice(0, maxRank).map((r) => (
               <option key={r} value={r}>
@@ -1314,7 +1314,7 @@ function RankCostCalculator({
             ))}
           </select>
         </label>
-        <label className="flex items-center gap-1.5 text-slate-400">
+        <label className="flex items-center gap-1.5 text-[color:var(--wf-text-muted)]">
           to rank
           <select
             value={toRank}
@@ -1323,7 +1323,7 @@ function RankCostCalculator({
               setToRank(v);
               if (fromRank >= v) setFromRank(Math.max(0, v - 1));
             }}
-            className="rounded bg-slate-800 border border-slate-600 px-1.5 py-0.5 text-slate-100"
+            className="rounded bg-slate-800 border border-slate-600 px-1.5 py-0.5 text-[color:var(--wf-text-strong)]"
           >
             {rankOptions.slice(1).map((r) => (
               <option key={r} value={r}>
@@ -1336,20 +1336,20 @@ function RankCostCalculator({
       {fromRank < toRank ? (
         <div className="flex flex-wrap gap-4 text-sm">
           <div className="flex items-center gap-2">
-            <span className="text-slate-400 text-xs">Endo</span>
+            <span className="text-[color:var(--wf-text-muted)] text-xs">Endo</span>
             <span className="font-mono font-semibold text-amber-300">
               {endoCost.toLocaleString()}
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-slate-400 text-xs">Credits</span>
+            <span className="text-[color:var(--wf-text-muted)] text-xs">Credits</span>
             <span className="font-mono font-semibold text-yellow-400">
               {creditCost.toLocaleString()}
             </span>
           </div>
         </div>
       ) : (
-        <div className="text-xs text-slate-500">
+        <div className="text-xs text-[color:var(--wf-text-dim)]">
           Select a target rank higher than starting rank.
         </div>
       )}
@@ -1361,10 +1361,10 @@ function RankCostCalculator({
 function DropsSection({ drops, name }: { drops: AllModDrop[]; name: string }) {
   if (drops.length === 0) {
     return (
-      <div className="text-xs text-slate-500 flex items-center gap-2">
+      <div className="text-xs text-[color:var(--wf-text-dim)] flex items-center gap-2">
         No drop data available.
         <a href={wikiUrl(name) + "#Acquisition"} target="_blank" rel="noopener noreferrer"
-          className="text-slate-600 hover:text-slate-300 transition-colors flex items-center gap-1">
+          className="text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] transition-colors flex items-center gap-1">
           <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
             <polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" />
@@ -1414,7 +1414,7 @@ function WikiLink({ name }: { name: string }) {
       rel="noopener noreferrer"
       title={`${name} on Warframe Wiki`}
       onClick={(e) => e.stopPropagation()}
-      className="shrink-0 text-slate-600 hover:text-slate-300 transition-colors"
+      className="shrink-0 text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] transition-colors"
       aria-label={`${name} wiki`}
     >
       <svg
@@ -1511,7 +1511,7 @@ function ModModal({
         {/* ── Modal header ── */}
         <div className={["flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-800 shrink-0", rarityBg(rarity)].join(" ")}>
           <div className="flex items-center gap-2 flex-wrap min-w-0">
-            <span className="text-base font-bold text-slate-100">{displayName}</span>
+            <span className="text-base font-bold text-[color:var(--wf-text-strong)]">{displayName}</span>
             <WikiLink name={entry.name} />
             <span className={["text-xs font-semibold px-2 py-0.5 rounded-full border", rarityColor(rarity), rarityBg(rarity)].join(" ")}>
               {rarityLabel}
@@ -1523,16 +1523,16 @@ function ModModal({
                   <img src={img} alt={polarityLabel(polarity)} className="w-4 h-4 object-contain pol-icon" />
                 </span>
               ) : (
-                <span className="text-xs rounded-full px-2 py-0.5 border border-slate-600 bg-slate-800 text-slate-300">{polarityLabel(polarity)}</span>
+                <span className="text-xs rounded-full px-2 py-0.5 border border-slate-600 bg-slate-800 text-[color:var(--wf-text)]">{polarityLabel(polarity)}</span>
               );
             })()}
-            {maxRank > 0 && <span className="text-xs text-slate-400">Max Rank {maxRank}</span>}
+            {maxRank > 0 && <span className="text-xs text-[color:var(--wf-text-muted)]">Max Rank {maxRank}</span>}
             {allEntry?.isExilus    && <span className="text-[10px] px-1.5 py-0.5 rounded border border-sky-700/50    bg-sky-950/30    text-sky-300    font-semibold">EXILUS</span>}
             {allEntry?.isUtility   && <span className="text-[10px] px-1.5 py-0.5 rounded border border-green-700/50  bg-green-950/30  text-green-300  font-semibold">UTILITY</span>}
             {allEntry?.isPrime     && <span className="text-[10px] px-1.5 py-0.5 rounded border border-amber-600/50  bg-amber-950/30  text-amber-300  font-semibold">PRIME</span>}
             {isWarframeAugment     && <span className="text-[10px] px-1.5 py-0.5 rounded border border-purple-700/50 bg-purple-950/30 text-purple-300 font-semibold">AUGMENT</span>}
-            {allEntry?.tradable    && <span className="text-[10px] px-1.5 py-0.5 rounded border border-slate-600    bg-slate-800    text-slate-400">Tradable</span>}
-            {allEntry?.transmutable && <span className="text-[10px] px-1.5 py-0.5 rounded border border-slate-600   bg-slate-800    text-slate-400">Transmutable</span>}
+            {allEntry?.tradable    && <span className="text-[10px] px-1.5 py-0.5 rounded border border-slate-600    bg-slate-800    text-[color:var(--wf-text-muted)]">Tradable</span>}
+            {allEntry?.transmutable && <span className="text-[10px] px-1.5 py-0.5 rounded border border-slate-600   bg-slate-800    text-[color:var(--wf-text-muted)]">Transmutable</span>}
           </div>
           <div className="shrink-0 flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
             {!isRiven && (
@@ -1544,23 +1544,23 @@ function ModModal({
                 Add Goal
               </button>
             )}
-            <span className="text-[10px] text-slate-500 mr-1">Owned</span>
+            <span className="text-[10px] text-[color:var(--wf-text-dim)] mr-1">Owned</span>
             <button
-              className="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm flex items-center justify-center"
+              className="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-[color:var(--wf-text)] font-bold text-sm flex items-center justify-center"
               onClick={() => isRiven
                 ? setCount(key, Math.max(0, owned - 1))
                 : setModCount(entry.path, Math.max(0, owned - 1), ownedRank)} title="Decrease count"
             >−</button>
-            <span className={["w-7 text-center text-sm font-mono font-semibold", owned > 0 ? "text-emerald-400" : "text-slate-500"].join(" ")}>{owned}</span>
+            <span className={["w-7 text-center text-sm font-mono font-semibold", owned > 0 ? "text-emerald-400" : "text-[color:var(--wf-text-dim)]"].join(" ")}>{owned}</span>
             <button
-              className="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm flex items-center justify-center"
+              className="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-[color:var(--wf-text)] font-bold text-sm flex items-center justify-center"
               onClick={() => {
                 if (isRiven) setCount(key, owned + 1);
                 else setModCount(entry.path, owned + 1, maxRank);
               }} title="Increase count"
             >+</button>
           </div>
-          <button className="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800" onClick={onClose}>Close</button>
+          <button className="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-slate-800" onClick={onClose}>Close</button>
         </div>
 
         {/* ── Modal body ── */}
@@ -1568,12 +1568,12 @@ function ModModal({
 
           {/* Description */}
           {allEntry?.description && (
-            <p className="text-sm text-slate-400 leading-relaxed">{renderStatString(allEntry.description)}</p>
+            <p className="text-sm text-[color:var(--wf-text-muted)] leading-relaxed">{renderStatString(allEntry.description)}</p>
           )}
 
           {!isRiven && (
             <section className="rounded-xl border border-slate-800 bg-slate-900/30 p-4">
-              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Owned rank inventory</div>
+              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">Owned rank inventory</div>
               <ModRankInventoryEditor
                 key={entry.path}
                 defaultExpanded
@@ -1583,12 +1583,12 @@ function ModModal({
                 totalCount={rankInventory.totalCount}
                 onChange={(nextRanks, nextUnknown) => setModRankInventory(entry.path, nextRanks, nextUnknown)}
               />
-              <p className="mt-2 text-[11px] leading-4 text-slate-500">Record each rank you own. Owned Only optimization will use only these ranks.</p>
+              <p className="mt-2 text-[11px] leading-4 text-[color:var(--wf-text-dim)]">Record each rank you own. Owned Only optimization will use only these ranks.</p>
             </section>
           )}
 
           {/* Meta tags row */}
-          <div className="flex flex-wrap gap-2 text-[11px] text-slate-500">
+          <div className="flex flex-wrap gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
             {allEntry?.type        && <span className="rounded border border-slate-800 bg-slate-900 px-2 py-0.5">{allEntry.type}</span>}
             {allEntry?.compatName  && <span className="rounded border border-slate-800 bg-slate-900 px-2 py-0.5">Fits: {allEntry.compatName}</span>}
             {isWarframeAugment     && allEntry?.compatName && <span className="rounded border border-purple-900/50 bg-purple-950/20 px-2 py-0.5 text-purple-400">Augment for: {allEntry.compatName}</span>}
@@ -1608,7 +1608,7 @@ function ModModal({
                     loading="lazy"
                   />
                 ) : (
-                  <div className="flex min-h-[260px] items-center justify-center px-6 text-center text-sm text-slate-500">
+                  <div className="flex min-h-[260px] items-center justify-center px-6 text-center text-sm text-[color:var(--wf-text-dim)]">
                     No artwork available for this mod.
                   </div>
                 )}
@@ -1621,14 +1621,14 @@ function ModModal({
               {/* Per-rank effects from levelStats */}
               {levelStats.length > 0 && (
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Effects per Rank</div>
+                  <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Effects per Rank</div>
                   <div className="space-y-1">
                     {levelStats.map((ls, r) => (
                       <div key={r} className={["flex items-start gap-2 rounded px-2 py-1.5 text-xs",
                         r === levelStats.length - 1 ? "bg-cyan-950/30 border border-cyan-800/40" : "bg-slate-800/50"
                       ].join(" ")}>
-                        <span className="shrink-0 text-slate-500 font-mono w-5">R{r}</span>
-                        <span className="text-slate-200">
+                        <span className="shrink-0 text-[color:var(--wf-text-dim)] font-mono w-5">R{r}</span>
+                        <span className="text-[color:var(--wf-text)]">
                           {ls.stats.map((s, si) => (
                             <span key={si}>{si > 0 && "  ·  "}{renderStatString(s)}</span>
                           ))}
@@ -1642,7 +1642,7 @@ function ModModal({
               {/* Fallback: raw upgrade values */}
               {levelStats.length === 0 && upgrades.length > 0 && (
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Effects</div>
+                  <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Effects</div>
                   <div className="space-y-1.5">
                     {upgrades.slice(0, 4).map((u, i) => {
                       if (!u.UpgradeType || u.Value === undefined) return null;
@@ -1652,8 +1652,8 @@ function ModModal({
                       return (
                         <div key={i} className="rounded-lg bg-slate-800/80 border border-slate-700 px-3 py-2">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <span className="text-xs text-slate-300">{label}</span>
-                            <span className="text-xs font-mono text-slate-200">
+                            <span className="text-xs text-[color:var(--wf-text)]">{label}</span>
+                            <span className="text-xs font-mono text-[color:var(--wf-text)]">
                               {formatValue(perRank, u.DisplayAsPercent)}&nbsp;/&nbsp;rank&nbsp;→&nbsp;
                               <span className="text-cyan-300 font-semibold">{formatValue(maxVal, u.DisplayAsPercent)}&nbsp;at&nbsp;R{maxRank}</span>
                             </span>
@@ -1668,12 +1668,12 @@ function ModModal({
               {/* Capacity cost per rank */}
               {baseDrain > 0 && maxRank > 0 && (
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Mod Capacity Cost</div>
+                  <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Mod Capacity Cost</div>
                   <div className="flex flex-wrap gap-1.5">
                     {Array.from({ length: maxRank + 1 }, (_, r) => (
                       <div key={r} className="text-center">
-                        <div className="text-[10px] text-slate-500 mb-0.5">R{r}</div>
-                        <div className="w-8 text-center rounded bg-slate-800 border border-slate-600 py-1 text-xs text-slate-200 font-mono">{baseDrain + r}</div>
+                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mb-0.5">R{r}</div>
+                        <div className="w-8 text-center rounded bg-slate-800 border border-slate-600 py-1 text-xs text-[color:var(--wf-text)] font-mono">{baseDrain + r}</div>
                       </div>
                     ))}
                   </div>
@@ -2292,7 +2292,7 @@ function ModsPage() {
 
             {modGroup === "rivens" ? (
               filteredCustomRivens.length === 0 && filteredRivenStacks.length === 0 ? (
-                <div className="flex min-h-0 flex-1 items-center justify-center border-t border-dashed border-slate-800 bg-slate-950/30 p-8 text-sm text-slate-400">
+                <div className="flex min-h-0 flex-1 items-center justify-center border-t border-dashed border-slate-800 bg-slate-950/30 p-8 text-sm text-[color:var(--wf-text-muted)]">
                   No owned rivens match the current filters.
                 </div>
               ) : (
@@ -2303,21 +2303,21 @@ function ModsPage() {
                         <div key={riven.id} className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-900/40 px-3 py-3">
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                              <span className="truncate text-sm font-medium text-slate-100">{riven.name}</span>
+                              <span className="truncate text-sm font-medium text-[color:var(--wf-text-strong)]">{riven.name}</span>
                               <span className="shrink-0 text-[11px] font-medium text-amber-300">Riven</span>
                             </div>
-                            <div className="mt-1 text-[11px] text-slate-500">
+                            <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">
                               {riven.sourceWeaponName} · {riven.sourceWeaponDisposition > 0 && Math.abs(riven.sourceWeaponDisposition - CURRENT_RIVEN_STAT_MULTIPLIER) > 1e-6
                                 ? `Legacy ${riven.sourceWeaponDisposition.toFixed(2)}× → current ${CURRENT_RIVEN_STAT_MULTIPLIER.toFixed(2)}×`
                                 : `Current shared ${CURRENT_RIVEN_STAT_MULTIPLIER.toFixed(2)}× factor`} · Drain {riven.drain}
                             </div>
-                            <div className="mt-1 text-[11px] leading-relaxed text-slate-300">
+                            <div className="mt-1 text-[11px] leading-relaxed text-[color:var(--wf-text)]">
                               {riven.stats.length > 0
                                 ? formatCustomRivenStatsLabel(riven.stats)
                                 : "Personalized stats retained, but unavailable for build math until source rank or catalog details are verified."}
                             </div>
                             {riven.importSource === "alecaframe" ? (
-                              <div className="mt-1 text-[10px] text-slate-500">
+                              <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">
                                 AlecaFrame · {riven.sourceRank === null || riven.sourceRank === undefined ? "rank not recorded" : "rank " + riven.sourceRank}
                                 {riven.rerolls === null || riven.rerolls === undefined ? "" : " · " + riven.rerolls + " rerolls"}
                                 {riven.importStatus && riven.importStatus !== "ready" ? " · " + riven.importStatus.replaceAll("-", " ") : ""}
@@ -2329,13 +2329,13 @@ function ModsPage() {
                               setEditingRiven(riven);
                               setRivenModalOpen(true);
                             }}
-                            className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-300 hover:border-slate-500"
+                            className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-[color:var(--wf-text)] hover:border-slate-500"
                           >
                             Edit
                           </button>
                           <button
                             onClick={() => deleteCustomRiven(riven.id)}
-                            className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-400 hover:border-red-700/60 hover:text-red-300"
+                            className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-[color:var(--wf-text-muted)] hover:border-red-700/60 hover:text-red-300"
                           >
                             Delete
                           </button>
@@ -2364,7 +2364,7 @@ function ModsPage() {
                 </div>
               )
             ) : filteredMods.length === 0 ? (
-              <div className="flex min-h-0 flex-1 items-center justify-center border-t border-dashed border-slate-800 bg-slate-950/30 p-8 text-sm text-slate-400">
+              <div className="flex min-h-0 flex-1 items-center justify-center border-t border-dashed border-slate-800 bg-slate-950/30 p-8 text-sm text-[color:var(--wf-text-muted)]">
                 No mods match the current filters.
               </div>
             ) : (
@@ -2459,18 +2459,18 @@ function ModsPage() {
                               className={[
                                 "flex min-w-0 items-center gap-3 rounded-lg border px-3 py-2.5 text-left text-sm transition-colors",
                                 isSelected
-                                  ? "border-slate-500 bg-slate-700 text-slate-100"
-                                  : "border-slate-800/50 bg-slate-900/40 text-slate-300 hover:border-slate-700 hover:bg-slate-800/60 hover:text-slate-100",
+                                  ? "border-slate-500 bg-slate-700 text-[color:var(--wf-text-strong)]"
+                                  : "border-slate-800/50 bg-slate-900/40 text-[color:var(--wf-text)] hover:border-slate-700 hover:bg-slate-800/60 hover:text-[color:var(--wf-text-strong)]",
                               ].join(" ")}
                               onClick={() => setSelectedMod(isSelected ? null : entry)}
                             >
                               <span className="truncate font-medium">{getDisplayModName(entry)}</span>
                             </button>
                             </div>
-                            <div role="cell" className="px-2 text-sm text-slate-300">
+                            <div role="cell" className="px-2 text-sm text-[color:var(--wf-text)]">
                               {formatReleaseDate(allEntry?.releaseDate) ?? "—"}
                             </div>
-                            <div role="cell" className="px-2 text-sm text-slate-300">
+                            <div role="cell" className="px-2 text-sm text-[color:var(--wf-text)]">
                               <div className="flex items-center gap-2">
                                 {polarity ? (
                                   <>
@@ -2497,17 +2497,17 @@ function ModsPage() {
                             <div role="cell" className="flex shrink-0 flex-col items-center" onClick={(event) => event.stopPropagation()}>
                               <div className="flex items-center">
                                 <button
-                                  className="flex h-[38px] w-6 items-center justify-center rounded-l border border-r-0 border-slate-700 bg-slate-900 text-sm leading-none text-slate-400 hover:bg-slate-800 hover:text-slate-100 disabled:opacity-30"
+                                  className="flex h-[38px] w-6 items-center justify-center rounded-l border border-r-0 border-slate-700 bg-slate-900 text-sm leading-none text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)] disabled:opacity-30"
                                   disabled={ownedCount <= 0}
                                   onClick={() => setModCount(entry.path, Math.max(0, ownedCount - 1), ownedRank)}
                                 >
                                   −
                                 </button>
-                                <span className={["flex h-[38px] w-8 items-center justify-center border-y border-slate-700 bg-slate-900 text-sm font-mono", ownedCount > 0 ? "text-emerald-400" : "text-slate-600"].join(" ")}>
+                                <span className={["flex h-[38px] w-8 items-center justify-center border-y border-slate-700 bg-slate-900 text-sm font-mono", ownedCount > 0 ? "text-emerald-400" : "text-[color:var(--wf-text-dim)]"].join(" ")}>
                                   {ownedCount}
                                 </span>
                                 <button
-                                  className="flex h-[38px] w-6 items-center justify-center rounded-r border border-l-0 border-slate-700 bg-slate-900 text-sm leading-none text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+                                  className="flex h-[38px] w-6 items-center justify-center rounded-r border border-l-0 border-slate-700 bg-slate-900 text-sm leading-none text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)]"
                                   onClick={() => {
                                     setModCount(entry.path, ownedCount + 1, maxRank);
                                   }}
@@ -2517,7 +2517,7 @@ function ModsPage() {
                               </div>
                               {rankDistribution ? (
                                 <span
-                                  className="max-w-[120px] overflow-hidden text-ellipsis whitespace-nowrap text-[9px] leading-3 text-slate-500"
+                                  className="max-w-[120px] overflow-hidden text-ellipsis whitespace-nowrap text-[9px] leading-3 text-[color:var(--wf-text-dim)]"
                                   title={rankDistribution}
                                   aria-label={"Copies by rank: " + rankDistribution}
                                 >
@@ -2525,7 +2525,7 @@ function ModsPage() {
                                 </span>
                               ) : null}
                             </div>
-                            <div role="cell" className="relative min-w-0 px-2 text-[10px] text-slate-400" title={rankDistribution || (ownedCount > 0 ? `R${ownedRank} ×${ownedCount}` : "No owned copies")}>
+                            <div role="cell" className="relative min-w-0 px-2 text-[10px] text-[color:var(--wf-text-muted)]" title={rankDistribution || (ownedCount > 0 ? `R${ownedRank} ×${ownedCount}` : "No owned copies")}>
                               <div className="max-w-[128px] truncate">{rankDistribution || (ownedCount > 0 ? `R${ownedRank} ×${ownedCount}` : "—")}</div>
                               <ModRankInventoryEditor
                                 key={entry.path}

@@ -494,7 +494,7 @@ export default function WarframeResetTracker() {
             <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-start md:justify-between">
                 <div className="min-w-0 flex-1">
                     <div className="text-lg font-semibold">Reset Tracker</div>
-                    <div className="text-sm text-slate-400 mt-1">
+                    <div className="text-sm text-[color:var(--wf-text-muted)] mt-1">
                         {layoutMode === "tracker"
                             ? "Click a timer to view its tasks · completed tasks sink to bottom · auto-clears on rollover"
                             : "A planning view for daily, weekly, monthly, and live rotations with a persistent now-line for what is ending soon."}
@@ -506,7 +506,7 @@ export default function WarframeResetTracker() {
                         <WorkspaceSegmentedButton active={layoutMode === "calendar"} onClick={() => setLayoutMode("calendar")} className="px-3 py-1.5 font-medium">Calendar</WorkspaceSegmentedButton>
                     </WorkspaceSegmented>
                     <button
-                        className={["shrink-0 whitespace-nowrap text-xs font-medium border rounded px-3 py-1.5 transition-colors", showCustomize ? "bg-slate-700 border-slate-600 text-slate-100" : "border-slate-700 text-slate-400 hover:text-slate-200 hover:border-slate-500"].join(" ")}
+                        className={["shrink-0 whitespace-nowrap text-xs font-medium border rounded px-3 py-1.5 transition-colors", showCustomize ? "bg-slate-700 border-slate-600 text-[color:var(--wf-text-strong)]" : "border-slate-700 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-slate-500"].join(" ")}
                         onClick={() => {
                             setCustomize((v) => !v);
                             setHelp(false);
@@ -514,13 +514,13 @@ export default function WarframeResetTracker() {
                     >
                         Customize
                         {rc.hiddenTaskIds.length > 0 && (
-                            <span className="ml-1.5 rounded-full bg-slate-600 px-1.5 py-0.5 text-[10px] text-slate-300">
+                            <span className="ml-1.5 rounded-full bg-slate-600 px-1.5 py-0.5 text-[10px] text-[color:var(--wf-text)]">
                                 {rc.hiddenTaskIds.length} hidden
                             </span>
                         )}
                     </button>
                     <button
-                        className={["h-9 w-9 shrink-0 rounded-full border text-xs flex items-center justify-center transition-colors", showHelp ? "bg-slate-700 border-slate-600 text-slate-100" : "border-slate-700 text-slate-400 hover:text-slate-200 hover:border-slate-500"].join(" ")}
+                        className={["h-9 w-9 shrink-0 rounded-full border text-xs flex items-center justify-center transition-colors", showHelp ? "bg-slate-700 border-slate-600 text-[color:var(--wf-text-strong)]" : "border-slate-700 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-slate-500"].join(" ")}
                         onClick={() => {
                             setHelp((v) => !v);
                             setCustomize(false);
@@ -563,22 +563,22 @@ export default function WarframeResetTracker() {
             )}
 
             {!anyPledged && (
-                <div className="rounded-xl border border-slate-700 bg-slate-900/30 px-4 py-2.5 text-xs text-slate-400">
-                    <span className="text-slate-300 font-medium">Tip:</span>{" "}
+                <div className="rounded-xl border border-slate-700 bg-slate-900/30 px-4 py-2.5 text-xs text-[color:var(--wf-text-muted)]">
+                    <span className="text-[color:var(--wf-text)] font-medium">Tip:</span>{" "}
                     All 6 relay faction standing tasks are shown because no pledge is set.
-                    Mark your pledged faction(s) on the <span className="text-slate-300">Syndicates</span> page to show only those here.
+                    Mark your pledged faction(s) on the <span className="text-[color:var(--wf-text)]">Syndicates</span> page to show only those here.
                 </div>
             )}
 
             {showHelp && (
-                <div className="rounded-xl border border-slate-700 bg-slate-900/40 px-4 py-3 text-sm text-slate-400 leading-relaxed">
+                <div className="rounded-xl border border-slate-700 bg-slate-900/40 px-4 py-3 text-sm text-[color:var(--wf-text-muted)] leading-relaxed">
                     Each bucket auto-clears when its window rolls over. Countdown colors shift from{" "}
                     <span className="text-emerald-400 font-medium">green</span> →{" "}
                     <span className="text-amber-400 font-medium">amber</span> →{" "}
                     <span className="text-red-400 font-medium">red</span>{" "}
                     as the reset approaches (35% and 10% thresholds). The 8-hour bucket rotates at 00:00, 08:00, and 16:00 UTC.
                     Conclave runs its own daily reset at 16:00 UTC and a weekly reset every Friday. The Rotations bucket follows live world-state expiries for things like Arbitration, Kuva, Baro, and Varzia. Relay faction standing filters to your pledged faction(s).
-                    Use <strong className="text-slate-300">Customize</strong> to permanently hide tasks — if you hide
+                    Use <strong className="text-[color:var(--wf-text)]">Customize</strong> to permanently hide tasks — if you hide
                     every task in a bucket, that timer card is suppressed entirely.
                 </div>
             )}
@@ -623,27 +623,27 @@ export default function WarframeResetTracker() {
                                     onClick={() => setSel(b)}
                                     className={["rounded-xl border-l-[3px] p-3 text-left transition-all", URG_BORDER_L[tier], effectiveSelectedBucket === b ? "border border-slate-600 bg-slate-900" : "border border-slate-800 bg-slate-950/40 hover:border-slate-700 hover:bg-slate-900/60"].join(" ")}
                                 >
-                                    <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                                    <div className="text-[10px] font-semibold uppercase tracking-widest text-[color:var(--wf-text-dim)]">
                                         {BUCKET_LABEL[b]}
                                     </div>
                                     <div className={`text-xl font-semibold mt-1.5 tabular-nums ${URG_COUNTDOWN[tier]}`}>
                                         {fmtMs(ms)}
                                     </div>
-                                    <div className="text-[11px] text-slate-500 mt-0.5">
+                                    <div className="text-[11px] text-[color:var(--wf-text-dim)] mt-0.5">
                                         {isConclave ? `Next daily ${fmtAbs(nextResets.conclave_daily, rc.timeMode)}` : isRotation ? fmtAbs(rotationNextReset, rc.timeMode) : fmtAbs(nextResets[b], rc.timeMode)}
                                     </div>
                                     <div className="flex items-center gap-2 mt-2">
                                         <div className="flex-1 h-1 rounded-full bg-slate-800 overflow-hidden">
                                             <div className={`h-full rounded-full transition-all ${URG_BAR[tier]}`} style={{ width: `${pct}%` }} />
                                         </div>
-                                        <span className={`text-[11px] tabular-nums ${allDone ? "text-emerald-400" : "text-slate-500"}`}>
+                                        <span className={`text-[11px] tabular-nums ${allDone ? "text-emerald-400" : "text-[color:var(--wf-text-dim)]"}`}>
                                             {done}/{tasks}
                                         </span>
                                     </div>
                                     {allDone ? (
                                         <div className="text-[10px] text-emerald-600 mt-1.5 leading-tight">All done</div>
                                     ) : pendingTasks.length > 0 && (
-                                        <div className="text-[10px] text-slate-600 mt-1.5 leading-tight truncate">
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1.5 leading-tight truncate">
                                             {pendingTasks.slice(0, 2).map((t) => t.label).join(" · ")}
                                             {pendingTasks.length > 2 && <span> +{pendingTasks.length - 2}</span>}
                                         </div>
@@ -693,9 +693,9 @@ export default function WarframeResetTracker() {
                     <div className="rounded-[30px] border border-slate-800 bg-[radial-gradient(circle_at_top_left,rgba(251,191,36,0.09),transparent_34%),linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.95))] p-4">
                         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800/80 pb-4">
                             <div>
-                                <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">Operations Calendar</div>
-                                <div className="mt-2 text-3xl font-semibold text-slate-100">{calendarWindow.label}</div>
-                                <div className="mt-1 max-w-2xl text-sm text-slate-400">
+                                <div className="text-[11px] uppercase tracking-[0.24em] text-[color:var(--wf-text-dim)]">Operations Calendar</div>
+                                <div className="mt-2 text-3xl font-semibold text-[color:var(--wf-text-strong)]">{calendarWindow.label}</div>
+                                <div className="mt-1 max-w-2xl text-sm text-[color:var(--wf-text-muted)]">
                                     Plotted availability windows across the selected time range, with the live time marker showing what is active now and what expires next.
                                 </div>
                             </div>
@@ -707,7 +707,7 @@ export default function WarframeResetTracker() {
                                 </WorkspaceSegmented>
                                 <div className="flex items-center gap-1 rounded-full border border-slate-700 bg-slate-950/30 p-1">
                                     <button
-                                        className="rounded-full px-3 py-1.5 text-xs text-slate-300 transition-colors hover:bg-slate-800 hover:text-slate-100"
+                                        className="rounded-full px-3 py-1.5 text-xs text-[color:var(--wf-text)] transition-colors hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)]"
                                         onClick={() => moveCalendarAnchor(-1)}
                                     >
                                         Prev
@@ -719,7 +719,7 @@ export default function WarframeResetTracker() {
                                         Today
                                     </button>
                                     <button
-                                        className="rounded-full px-3 py-1.5 text-xs text-slate-300 transition-colors hover:bg-slate-800 hover:text-slate-100"
+                                        className="rounded-full px-3 py-1.5 text-xs text-[color:var(--wf-text)] transition-colors hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)]"
                                         onClick={() => moveCalendarAnchor(1)}
                                     >
                                         Next

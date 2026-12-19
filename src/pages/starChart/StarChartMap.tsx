@@ -363,18 +363,50 @@ export default function StarChartMap(props: {
     // hide heavy HTML labels while dragging
     const [isDragging, setIsDragging] = useState(false);
 
-    // Panel UX state (end-user friendly)
+    // Panel UX state (end-user friendly), scoped to the active node/tab selection
     const [showLegend, setShowLegend] = useState(false);
-    const [showDebugSources, setShowDebugSources] = useState(false);
-    const [itemFilter, setItemFilter] = useState("");
-    const [rotationFilter, setRotationFilter] = useState<"A" | "B" | "C" | null>(null);
-
-    useEffect(() => {
-        // When node selection changes, reset UX state
-        setShowDebugSources(false);
-        setItemFilter("");
-        setRotationFilter(null);
-    }, [selectedGroupKey, selectedTab]);
+    const panelSelectionKey = `${selectedGroupKey ?? ""}:${selectedTab}`;
+    const [panelUxState, setPanelUxState] = useState<{
+        key: string;
+        showDebugSources: boolean;
+        itemFilter: string;
+        rotationFilter: "A" | "B" | "C" | null;
+    }>({
+        key: panelSelectionKey,
+        showDebugSources: false,
+        itemFilter: "",
+        rotationFilter: null,
+    });
+    const showDebugSources = panelUxState.key === panelSelectionKey ? panelUxState.showDebugSources : false;
+    const itemFilter = panelUxState.key === panelSelectionKey ? panelUxState.itemFilter : "";
+    const rotationFilter = panelUxState.key === panelSelectionKey ? panelUxState.rotationFilter : null;
+    const setShowDebugSources = (next: boolean | ((prev: boolean) => boolean)) => {
+        setPanelUxState((prev) => {
+            const current = prev.key === panelSelectionKey ? prev.showDebugSources : false;
+            return {
+                key: panelSelectionKey,
+                showDebugSources: typeof next === "function" ? next(current) : next,
+                itemFilter: prev.key === panelSelectionKey ? prev.itemFilter : "",
+                rotationFilter: prev.key === panelSelectionKey ? prev.rotationFilter : null,
+            };
+        });
+    };
+    const setItemFilter = (next: string) => {
+        setPanelUxState((prev) => ({
+            key: panelSelectionKey,
+            showDebugSources: prev.key === panelSelectionKey ? prev.showDebugSources : false,
+            itemFilter: next,
+            rotationFilter: prev.key === panelSelectionKey ? prev.rotationFilter : null,
+        }));
+    };
+    const setRotationFilter = (next: "A" | "B" | "C" | null) => {
+        setPanelUxState((prev) => ({
+            key: panelSelectionKey,
+            showDebugSources: prev.key === panelSelectionKey ? prev.showDebugSources : false,
+            itemFilter: prev.key === panelSelectionKey ? prev.itemFilter : "",
+            rotationFilter: next,
+        }));
+    };
 
     useEffect(() => {
         const svg = svgRef.current;

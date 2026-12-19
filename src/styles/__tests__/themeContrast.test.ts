@@ -18,6 +18,7 @@ const themeBlocks = {
     dark: extractBlock(":root {"),
     light: extractBlock(".theme-light {"),
 };
+const lightPalette = extractBlock(".theme-light {\n    --color-slate-50");
 
 function getToken(block: string, token: string): string {
     const match = block.match(new RegExp(`${token}:\\s*([^;]+);`));
@@ -71,7 +72,13 @@ describe("semantic theme contrast", () => {
         const canvas = parseColor(getToken(block, "--wf-bg-app"));
         const panel = composite(parseColor(getToken(block, "--wf-surface-1")), canvas);
 
-        it(`${themeName} primary and muted text meet WCAG AA on the canvas and panel`, () => {
+        it(`${themeName} primary and muted text meet WCAG AA on every primary surface`, () => {
+            const surfaces = [
+                ["canvas", canvas],
+                ["panel", panel],
+                ["dialog", composite(parseColor(getToken(block, "--wf-surface-dialog")), canvas)],
+                ["input", composite(parseColor(getToken(block, "--wf-surface-input")), canvas)],
+            ] as const;
             for (const token of [
                 "--wf-text-strong",
                 "--wf-text",
@@ -85,8 +92,17 @@ describe("semantic theme contrast", () => {
                 "--wf-info",
             ]) {
                 const foreground = parseColor(getToken(block, token));
-                expect(contrastRatio(foreground, canvas), `${themeName} ${token} on canvas`).toBeGreaterThanOrEqual(4.5);
-                expect(contrastRatio(foreground, panel), `${themeName} ${token} on panel`).toBeGreaterThanOrEqual(4.5);
+                for (const [surfaceName, surface] of surfaces) {
+                    expect(contrastRatio(foreground, surface), `${themeName} ${token} on ${surfaceName}`).toBeGreaterThanOrEqual(4.5);
+                }
+            }
+        });
+
+        it(`${themeName} primary elevated surfaces remain distinguishable from the canvas`, () => {
+            const minRatio = themeName === "dark" ? 1.1 : 1.08;
+            for (const token of ["--wf-surface-1", "--wf-surface-dialog"]) {
+                const surface = composite(parseColor(getToken(block, token)), canvas);
+                expect(contrastRatio(surface, canvas), `${themeName} ${token} surface separation`).toBeGreaterThanOrEqual(minRatio);
             }
         });
 
@@ -105,23 +121,61 @@ describe("semantic theme contrast", () => {
         });
     }
 
-    it("remaps pale legacy accent text to readable light-theme colors", () => {
-        const white = { r: 255, g: 255, b: 255, a: 1 };
-        const mappings = [
-            ["text-sky-100", "#0c4a6e"],
-            ["text-sky-200", "#075985"],
-            ["text-yellow-100", "#78350f"],
-            ["text-yellow-200", "#854d0e"],
-            ["text-yellow-300", "#a16207"],
-            ["text-yellow-400", "#a16207"],
-            ["text-lime-300", "#3f6212"],
-            ["text-rose-100", "#9f1239"],
-            ["text-violet-400", "#6d28d9"],
+    it("maps legacy light-theme slate and accent text through Tailwind color variables with WCAG AA contrast", () => {
+        const lightCanvas = parseColor(getToken(themeBlocks.light, "--wf-bg-app"));
+        const lightPanel = composite(parseColor(getToken(themeBlocks.light, "--wf-surface-1")), lightCanvas);
+        const textTokens = [
+            "--color-slate-400",
+            "--color-slate-500",
+            "--color-green-300",
+            "--color-green-400",
+            "--color-cyan-300",
+            "--color-cyan-400",
+            "--color-emerald-300",
+            "--color-emerald-400",
+            "--color-blue-300",
+            "--color-blue-400",
+            "--color-sky-100",
+            "--color-sky-200",
+            "--color-sky-300",
+            "--color-sky-400",
+            "--color-amber-300",
+            "--color-amber-400",
+            "--color-orange-400",
+            "--color-rose-100",
+            "--color-rose-200",
+            "--color-rose-300",
+            "--color-red-200",
+            "--color-red-300",
+            "--color-red-400",
+            "--color-purple-300",
+            "--color-purple-400",
+            "--color-indigo-300",
+            "--color-violet-300",
+            "--color-violet-400",
+            "--color-yellow-100",
+            "--color-yellow-200",
+            "--color-yellow-300",
+            "--color-yellow-400",
+            "--color-lime-300",
         ] as const;
 
-        for (const [utility, color] of mappings) {
-            expect(stylesheet).toContain(`.theme-light [class*="${utility}"] { color: ${color} !important; }`);
-            expect(contrastRatio(parseColor(color), white), `${utility} on light canvas`).toBeGreaterThanOrEqual(4.5);
+        for (const token of textTokens) {
+            const color = parseColor(getToken(lightPalette, token));
+            expect(contrastRatio(color, lightCanvas), `${token} on light canvas`).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(color, lightPanel), `${token} on light panel`).toBeGreaterThanOrEqual(4.5);
         }
+    });
+
+    it("preserves dark-theme palette inside dark-preserved regions", () => {
+        const darkPreserved = extractBlock(".theme-light .wf-preserve-dark,\n.theme-light .portau-match,");
+        expect(getToken(darkPreserved, "--color-slate-100")).toBe("#f1f5f9");
+        expect(getToken(darkPreserved, "--color-slate-950")).toBe("#020617");
+        expect(getToken(darkPreserved, "--color-cyan-400")).toBe("#22d3ee");
+    });
+
+    it("avoids !important overrides in src/styles.css", () => {
+        const importantMatches = stylesheet.match(/!important/g) ?? [];
+        expect(importantMatches.length).toBeLessThanOrEqual(5);
     });
 });

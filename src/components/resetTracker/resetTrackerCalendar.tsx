@@ -145,7 +145,7 @@ function TimelineSpan({
                         e.stopPropagation();
                         onOpenDetails(event.id);
                     }}
-                    className="absolute top-1.5 flex shrink-0 items-center justify-center rounded-[14px] border border-slate-700/80 bg-slate-950/52 text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm transition-all hover:border-slate-500 hover:bg-slate-900/78 hover:text-white"
+                    className="absolute top-1.5 flex shrink-0 items-center justify-center rounded-[14px] border border-slate-700/80 bg-slate-950/52 text-[color:var(--wf-text)] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm transition-all hover:border-slate-500 hover:bg-slate-900/78 hover:text-white"
                     style={{ left: buttonLeft, width: buttonWidth, height: buttonHeight }}
                     title="View details"
                     aria-label={`View details for ${event.task.label}`}
@@ -166,7 +166,7 @@ function TimelineSpan({
                     {event.task.label}
                 </div>
                 {!compact && (
-                    <div className="mt-1 truncate text-[10px] text-slate-300/80">
+                    <div className="mt-1 truncate text-[10px] text-[color:var(--wf-text)]/80">
                         {formatTimelineTime(event.startAt, "utc")} - {formatTimelineTime(event.endAt, "utc")} UTC
                     </div>
                 )}
@@ -300,7 +300,7 @@ function ScheduleCanvas({
             <div className="grid grid-cols-[220px_minmax(0,1fr)]">
                 <div className="border-r border-slate-800/80 bg-slate-950/45">
                     <div className="flex h-[78px] items-end border-b border-slate-800/80 px-5 pb-4">
-                        <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">Tracked Tasks</div>
+                        <div className="text-[11px] uppercase tracking-[0.24em] text-[color:var(--wf-text-dim)]">Tracked Tasks</div>
                     </div>
                     {rows.map((task) => (
                         <div
@@ -335,8 +335,8 @@ function ScheduleCanvas({
                                 {taskStateById[task.id] === "auto_blocked" && <span className="text-xs">/</span>}
                             </button>
                             <div className="min-w-0">
-                                <div className="truncate text-sm font-medium text-slate-100">{task.label}</div>
-                                <div className="mt-1 text-[11px] text-slate-500">{BUCKET_LABEL[task.bucket]}</div>
+                                <div className="truncate text-sm font-medium text-[color:var(--wf-text-strong)]">{task.label}</div>
+                                <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">{BUCKET_LABEL[task.bucket]}</div>
                             </div>
                         </div>
                     ))}
@@ -354,18 +354,18 @@ function ScheduleCanvas({
                         {header.map((tick) => (
                             <div key={tick.toISOString()} className="border-l border-slate-800/80 px-2 py-4 text-center first:border-l-0">
                                 {scale === "day" ? (
-                                    <div className="pt-1 text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                                    <div className="pt-1 text-[10px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
                                         {formatTimelineTime(tick, timeMode)}
                                     </div>
                                 ) : scale === "week" ? (
                                     <div className="pt-1">
-                                        <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                                        <div className="text-[10px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
                                             {tick.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" })}
                                         </div>
-                                        <div className="mt-1 text-sm font-medium text-slate-100">{formatTimelineDate(tick)}</div>
+                                        <div className="mt-1 text-sm font-medium text-[color:var(--wf-text-strong)]">{formatTimelineDate(tick)}</div>
                                     </div>
                                 ) : (
-                                    <div className="pt-1 text-[10px] text-slate-500">{tick.getUTCDate()}</div>
+                                    <div className="pt-1 text-[10px] text-[color:var(--wf-text-dim)]">{tick.getUTCDate()}</div>
                                 )}
                             </div>
                         ))}
@@ -497,7 +497,7 @@ export function CalendarAgenda({
     if (scale === "day") {
         return (
             events.length === 0 ? (
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/30 px-4 py-8 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/30 px-4 py-8 text-center text-sm text-[color:var(--wf-text-dim)]">
                     No reset windows in this day.
                 </div>
             ) : (
@@ -589,9 +589,9 @@ export function CalendarDetailModal({
             >
                 <div className="flex items-start justify-between gap-4 border-b border-slate-800/80 px-6 py-5">
                     <div>
-                        <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">{event.bucketLabel}</div>
-                        <div className="mt-2 text-3xl font-semibold text-slate-100">{event.task.label}</div>
-                        <div className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">{event.task.description}</div>
+                        <div className="text-[11px] uppercase tracking-[0.24em] text-[color:var(--wf-text-dim)]">{event.bucketLabel}</div>
+                        <div className="mt-2 text-3xl font-semibold text-[color:var(--wf-text-strong)]">{event.task.label}</div>
+                        <div className="mt-2 max-w-2xl text-sm leading-relaxed text-[color:var(--wf-text-muted)]">{event.task.description}</div>
                     </div>
                     <div className="flex items-center gap-2">
                         <button
@@ -603,7 +603,7 @@ export function CalendarDetailModal({
                                     ? "border-emerald-700/60 text-emerald-300 hover:bg-emerald-950/20"
                                     : taskState === "auto_blocked"
                                         ? "border-amber-700/60 text-amber-300"
-                                        : "border-slate-700 text-slate-300 hover:bg-slate-900/70",
+                                        : "border-slate-700 text-[color:var(--wf-text)] hover:bg-slate-900/70",
                                 event.task.id === NETRACELLS_TASK_ID ? "opacity-40 cursor-not-allowed" : "",
                             ].join(" ")}
                         >
@@ -611,7 +611,7 @@ export function CalendarDetailModal({
                         </button>
                         <button
                             onClick={onClose}
-                            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 text-slate-300 transition-colors hover:border-slate-500 hover:text-slate-100"
+                            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 text-[color:var(--wf-text)] transition-colors hover:border-slate-500 hover:text-[color:var(--wf-text-strong)]"
                             aria-label="Close details"
                         >
                             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none">
@@ -634,11 +634,11 @@ export function CalendarDetailModal({
                         )}
                     </div>
                     <div className="rounded-[24px] border border-slate-800 bg-slate-950/35 p-4">
-                        <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Availability</div>
+                        <div className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Availability</div>
                         <div className="mt-4 font-mono text-base text-amber-300">{fmtAbs(event.startAt, timeMode)}</div>
-                        <div className="font-mono text-base text-slate-300">{fmtAbs(event.endAt, timeMode)}</div>
-                        <div className="mt-4 text-sm text-slate-400">{liveLabel}</div>
-                        <div className="mt-1 text-sm text-slate-500">{deadlineLine ?? "Scheduled reset window"}</div>
+                        <div className="font-mono text-base text-[color:var(--wf-text)]">{fmtAbs(event.endAt, timeMode)}</div>
+                        <div className="mt-4 text-sm text-[color:var(--wf-text-muted)]">{liveLabel}</div>
+                        <div className="mt-1 text-sm text-[color:var(--wf-text-dim)]">{deadlineLine ?? "Scheduled reset window"}</div>
                     </div>
                 </div>
             </div>

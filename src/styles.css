@@ -123,9 +123,9 @@ body,
 
 .theme-light .wf-search-trigger input,
 .theme-light .wf-inline-stat input {
-    background-color: transparent !important;
-    border-color: transparent !important;
-    color: var(--wf-text-strong) !important;
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--wf-text-strong);
 }
 
 .wf-inline-stat input:focus-visible {
@@ -174,7 +174,7 @@ body,
 }
 
 .wf-starchart-label {
-    color: #f8fafc !important;
+    color: #f8fafc;
     pointer-events: none;
 }
 
@@ -192,10 +192,10 @@ body,
     *,
     *::before,
     *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        scroll-behavior: auto;
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+        transition-duration: 0.01ms;
     }
 }
 
@@ -232,7 +232,7 @@ body,
    ───────────────────────────────────────────────────────────────────────── */
 
 .theme-light {
-    /* NOTE: color is intentionally NOT !important here — inline style={{color}}
+    /* NOTE: color is intentionally NOT here — inline style={{color}}
        on syndicate cards (canon.fg) must be able to override it. */
     color-scheme: light;
     background-color: var(--wf-bg-app);
@@ -294,306 +294,155 @@ body,
         radial-gradient(circle at right top, rgba(14, 116, 144, 0.03), transparent 25%);
 }
 
-/* ── Panel surface scale ── */
-.theme-light .bg-slate-950,
-.theme-light [class*="bg-slate-950\/"] { background-color: #ffffff !important; }
-.theme-light .bg-slate-900,
-.theme-light [class*="bg-slate-900\/"] { background-color: #f4f6fa !important; }
-.theme-light .bg-slate-800,
-.theme-light [class*="bg-slate-800\/"] { background-color: #e8ecf2 !important; }
-.theme-light .bg-slate-700,
-.theme-light [class*="bg-slate-700\/"] { background-color: #d8dfe8 !important; }
-.theme-light .bg-slate-600 { background-color: #9aafc0 !important; }
+/* ── Tailwind v4 semantic palette ──
+   Tailwind color utilities resolve through these variables. Keeping the
+   palette here means legacy utilities inherit the light theme without the
+   selector-per-utility overrides that previously made state variants brittle. */
+.theme-light {
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #d8e4ee;
+    --color-slate-200: #e8eef4;
+    --color-slate-300: #d8dfe8;
+    --color-slate-400: #4e6880;
+    --color-slate-500: #536d82;
+    --color-slate-600: #637d93;
+    --color-slate-700: #637d93;
+    --color-slate-800: #a5b9cd;
+    --color-slate-900: #f4f6fa;
+    --color-slate-950: #ffffff;
 
-/* ── Text hierarchy ── */
-.theme-light .text-slate-100 { color: #0d1421 !important; }
-.theme-light .text-slate-200 { color: #1e3045 !important; }
-.theme-light .text-slate-300 { color: #344f68 !important; }
-.theme-light .text-slate-400 { color: #4e6880 !important; }
-.theme-light .text-slate-500 { color: #536d82 !important; }
-.theme-light .text-slate-600 { color: #9aafc0 !important; }
+    --color-green-300: #166534;
+    --color-green-400: #147236;
+    --color-green-500: #16a34a;
+    --color-cyan-300: #0e7490;
+    --color-cyan-400: #0e7490;
+    --color-cyan-500: #0e7490;
+    --color-emerald-100: #064e3b;
+    --color-emerald-200: #065f46;
+    --color-emerald-300: #047857;
+    --color-emerald-400: #047857;
+    --color-emerald-500: #059669;
+    --color-blue-200: #1e40af;
+    --color-blue-300: #1d4ed8;
+    --color-blue-400: #2563eb;
+    --color-blue-500: #2563eb;
+    --color-blue-600: #2563eb;
+    --color-sky-100: #0c4a6e;
+    --color-sky-200: #075985;
+    --color-sky-300: #0369a1;
+    --color-sky-400: #0369a1;
+    --color-sky-500: #0284c7;
+    --color-amber-200: #78350f;
+    --color-amber-300: #92400e;
+    --color-amber-400: #92400e;
+    --color-orange-400: #c2410c;
+    --color-rose-100: #9f1239;
+    --color-rose-200: #9f1239;
+    --color-rose-300: #be123c;
+    --color-red-200: #b91c1c;
+    --color-red-300: #b91c1c;
+    --color-red-400: #991b1b;
+    --color-purple-300: #7e22ce;
+    --color-purple-400: #6b21a8;
+    --color-indigo-300: #4338ca;
+    --color-violet-300: #6d28d9;
+    --color-violet-400: #6d28d9;
+    --color-yellow-100: #78350f;
+    --color-yellow-200: #854d0e;
+    --color-yellow-300: #854d0e;
+    --color-yellow-400: #854d0e;
+    --color-lime-300: #3f6212;
+}
 
-/* ── Borders — visible but not heavy ── */
-.theme-light .border-slate-800,
-.theme-light [class*="border-slate-800\/"] { border-color: rgba(165,185,205,0.7) !important; }
-.theme-light .border-slate-700,
-.theme-light [class*="border-slate-700\/"] { border-color: rgba(140,165,188,0.65) !important; }
-.theme-light .border-slate-600 { border-color: #9aafc0 !important; }
+/* Foreground uses of the darkest legacy shades need a readable ink value;
+   surfaces continue to use the shared palette above. */
+.theme-light .text-slate-950,
+.theme-light .text-slate-900 { color: var(--wf-text-strong); }
+.theme-light .text-slate-800 { color: var(--wf-text); }
+.theme-light .text-slate-700,
+.theme-light .text-slate-600 { color: var(--wf-text-dim); }
+.theme-light .text-slate-500 { color: var(--wf-text-muted); }
 
-/* ── Divide ── */
-.theme-light [class*="divide-slate-800"] > * + * { border-color: rgba(165,185,205,0.5) !important; }
-
-/* ── Inputs ── */
 .theme-light input,
 .theme-light textarea,
 .theme-light select {
-    background-color: #ffffff !important;
-    color: #0d1421 !important;
-    border-color: #a0b8cc !important;
+    background-color: var(--wf-surface-input);
+    color: var(--wf-text-strong);
+    border-color: var(--wf-border-input);
 }
 .theme-light select option {
-    background-color: #ffffff;
-    color: #0d1421;
+    background-color: var(--wf-surface-input);
+    color: var(--wf-text-strong);
+}
+.theme-light .wf-search-trigger input,
+.theme-light .wf-inline-stat input {
+    background-color: transparent;
+    border-color: transparent;
+}
+.theme-light nav:not(.wf-rail):not(.wf-sidebar-nav),
+.theme-light aside:not(.wf-rail) {
+    background-color: var(--wf-bg-navigation);
+}
+.theme-light ::-webkit-scrollbar-thumb { background: var(--wf-border-input); }
+.theme-light ::-webkit-scrollbar-track { background: var(--wf-bg-canvas); }
+
+/* Card-local gradients and the Star Chart remain deliberately dark in light
+   mode. Variables are inherited by every utility, including opacity/state
+   variants, so this needs no declarations. */
+.theme-light .wf-preserve-dark,
+.theme-light .portau-match,
+.theme-light [class*="h-\\[72vh\\]"] {
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+    --color-slate-950: #020617;
+    --color-cyan-300: #67e8f9;
+    --color-cyan-400: #22d3ee;
+    --color-emerald-100: #d1fae5;
+    --color-emerald-200: #a7f3d0;
+    --color-emerald-300: #6ee7b7;
+    --color-emerald-400: #34d399;
+    --color-amber-200: #fde68a;
+    --color-amber-300: #fcd34d;
+    --color-amber-400: #fbbf24;
+    --color-rose-200: #fecdd3;
+    --color-rose-300: #fda4af;
+    --color-red-200: #fecaca;
+    --color-red-300: #fca5a5;
+    --color-red-400: #f87171;
+    --color-blue-400: #60a5fa;
+    --color-green-400: #4ade80;
 }
 
-/* ── Low-opacity slate overlays → elevated button surfaces ──
-   bg-slate-950/20 and /30 are used as button backgrounds in dark mode.
-   In light mode they must become real elevated surfaces. */
-.theme-light [class*="bg-slate-950\/20"],
-.theme-light [class*="bg-slate-900\/20"] { background-color: #f4f6fa !important; }
-.theme-light [class*="bg-slate-950\/30"],
-.theme-light [class*="bg-slate-900\/30"] { background-color: #e8ecf2 !important; }
-.theme-light [class*="hover:bg-slate-950\/"],
-.theme-light [class*="hover:bg-slate-900\/40"]:hover { background-color: #d8dfe8 !important; }
-
-/* ── Sidebar and navigation ── */
-.theme-light nav:not(.wf-rail):not(.wf-sidebar-nav),
-.theme-light aside:not(.wf-rail) { background-color: #dce3ed !important; }
-
-/* Active nav item — subtle cyan tint matching the app's primary accent */
-.theme-light .bg-slate-800\/60 { background-color: rgba(14,165,233,0.12) !important; }
-
-/* ── Hover states ── */
-.theme-light [class*="hover:bg-slate-950"]:hover { background-color: #d0d8e4 !important; }
-.theme-light [class*="hover:bg-slate-900"]:hover  { background-color: #dce3ed !important; }
-.theme-light [class*="hover:bg-slate-800"]:hover  { background-color: #e4e9f2 !important; }
-.theme-light [class*="hover:bg-slate-700"]:hover  { background-color: #d0d8e4 !important; }
-
-.theme-light [class*="hover:text-slate-100"]:hover { color: #0d1421 !important; }
-.theme-light [class*="hover:text-slate-200"]:hover { color: #1e3045 !important; }
-.theme-light [class*="hover:text-slate-300"]:hover { color: #344f68 !important; }
-
-.theme-light [class*="hover:border-slate-700"]:hover { border-color: #637d93 !important; }
-.theme-light [class*="hover:border-slate-600"]:hover { border-color: #9aafc0 !important; }
-
-/* group-hover text */
-.theme-light [class*="group-hover:text-slate-200"] { color: #1e3045 !important; }
-.theme-light [class*="group-hover:text-slate-300"] { color: #344f68 !important; }
-
-/* ── Focus states ── */
-.theme-light [class*="focus:border-slate-700"]:focus { border-color: #637d93 !important; }
-.theme-light [class*="focus:border-slate-600"]:focus { border-color: #9aafc0 !important; }
-.theme-light [class*="focus:border-slate-500"]:focus { border-color: #637d93 !important; }
-
-/* ── bg-slate-100 used as selected-state indicator ──
-   Remap to a mid blue-gray so it contrasts clearly against white panels. */
-.theme-light .bg-slate-100 { background-color: #b8ccdc !important; }
-
-/* ── Scrollbars ── */
-.theme-light ::-webkit-scrollbar-thumb { background: #a8bccc; }
-.theme-light ::-webkit-scrollbar-track { background: #f0f4f8; }
-
-/* ═══════════════════════════════════════════════════════════════════════
-   ACCENT COLORS
-   All remapped to darker, WCAG-compliant values on the light background.
-   ═══════════════════════════════════════════════════════════════════════ */
-
-/* Green */
-.theme-light .text-green-400 { color: #16a34a !important; }
-.theme-light .text-green-300 { color: #15803d !important; }
-.theme-light [class*="bg-green-950\/"] { background-color: rgba(220,252,231,0.75) !important; }
-.theme-light .border-green-600\/50 { border-color: rgba(22,163,74,0.4) !important; }
-.theme-light .bg-green-500 { background-color: #22c55e !important; }
-.theme-light .from-green-600 { --tw-gradient-from: #16a34a !important; }
-.theme-light .to-green-400  { --tw-gradient-to:   #4ade80 !important; }
-
-/* Cyan — primary accent color for Warframe; keeps it vivid and legible */
-.theme-light .text-cyan-400 { color: #0e7490 !important; }
-.theme-light .text-cyan-300 { color: #0e7490 !important; }
-.theme-light [class*="bg-cyan-950\/"] { background-color: rgba(207,250,254,0.75) !important; }
-.theme-light [class*="bg-cyan-900\/"] { background-color: rgba(207,250,254,0.75) !important; }
-.theme-light .bg-cyan-900 { background-color: rgba(207,250,254,0.75) !important; }
-.theme-light [class*="hover:bg-cyan-9"]:hover { background-color: rgba(165,240,252,0.9) !important; }
-.theme-light .border-cyan-700 { border-color: #0e7490 !important; }
-.theme-light [class*="border-cyan-8"] { border-color: rgba(14,116,144,0.4) !important; }
-.theme-light [class*="border-cyan-5"] { border-color: #06b6d4 !important; }
-
-/* Emerald */
-.theme-light .text-emerald-400 { color: #059669 !important; }
-.theme-light .text-emerald-500 { color: #047857 !important; }
-.theme-light .text-emerald-300 { color: #047857 !important; }
-.theme-light .text-emerald-200 { color: #065f46 !important; }
-.theme-light .text-emerald-100 { color: #064e3b !important; }
-.theme-light [class*="bg-emerald-950\/"] { background-color: rgba(209,250,229,0.75) !important; }
-.theme-light [class*="bg-emerald-400\/"] { background-color: rgba(52,211,153,0.15) !important; }
-.theme-light .bg-emerald-500 { background-color: #10b981 !important; }
-.theme-light [class*="border-emerald-700\/"],
-.theme-light [class*="border-emerald-800\/"] { border-color: rgba(4,120,87,0.5) !important; }
-.theme-light .border-emerald-900\/30 { border-color: rgba(6,78,59,0.2) !important; }
-
-/* Blue */
-.theme-light .text-blue-400 { color: #2563eb !important; }
-.theme-light .text-blue-300 { color: #1d4ed8 !important; }
-.theme-light .text-blue-200 { color: #1e40af !important; }
-.theme-light [class*="bg-blue-950\/"] { background-color: rgba(219,234,254,0.75) !important; }
-.theme-light [class*="bg-blue-9"]     { background-color: rgba(219,234,254,0.65) !important; }
-.theme-light [class*="border-blue-9"] { border-color: rgba(37,99,235,0.35) !important; }
-.theme-light .border-blue-700\/60 { border-color: rgba(29,78,216,0.45) !important; }
-.theme-light .border-blue-600 { border-color: #2563eb !important; }
-.theme-light .bg-blue-600 { background-color: #2563eb !important; }
-.theme-light .bg-blue-500 { background-color: #3b82f6 !important; }
-.theme-light .from-blue-600 { --tw-gradient-from: #2563eb !important; }
-.theme-light .to-blue-400  { --tw-gradient-to:   #60a5fa !important; }
-
-/* Sky */
-.theme-light [class*="text-sky-100"] { color: #0c4a6e !important; }
-.theme-light [class*="text-sky-200"] { color: #075985 !important; }
-.theme-light .text-sky-300  { color: #0369a1 !important; }
-.theme-light .text-sky-400  { color: #0284c7 !important; }
-.theme-light .text-sky-500  { color: #0ea5e9 !important; }
-.theme-light .bg-sky-950,
-.theme-light [class*="bg-sky-950\/"] { background-color: rgba(224,242,254,0.85) !important; }
-.theme-light [class*="bg-sky-9"]     { background-color: rgba(224,242,254,0.65) !important; }
-.theme-light .border-sky-700 { border-color: #0369a1 !important; }
-.theme-light [class*="border-sky-7"] { border-color: rgba(3,105,161,0.5) !important; }
-.theme-light [class*="border-sky-8"] { border-color: rgba(7,89,133,0.4) !important; }
-
-/* Amber */
-.theme-light .text-amber-300 { color: #b45309 !important; }
-.theme-light .text-amber-400 { color: #92400e !important; }
-.theme-light .text-amber-200 { color: #78350f !important; }
-.theme-light [class*="bg-amber-950\/"] { background-color: rgba(254,243,199,0.75) !important; }
-.theme-light [class*="bg-amber-900\/"] { background-color: rgba(254,243,199,0.65) !important; }
-.theme-light [class*="border-amber-7"],
-.theme-light [class*="border-amber-8"],
-.theme-light [class*="border-amber-9"] { border-color: rgba(180,83,9,0.45) !important; }
-.theme-light .bg-amber-500 { background-color: #f59e0b !important; }
-
-/* Orange */
-.theme-light .text-orange-400 { color: #c2410c !important; }
-.theme-light [class*="bg-orange-950\/"] { background-color: rgba(255,237,213,0.65) !important; }
-.theme-light .border-orange-700\/50 { border-color: rgba(194,65,12,0.35) !important; }
-.theme-light [class*="border-orange-8"] { border-color: rgba(194,65,12,0.4) !important; }
-
-/* Rose */
-.theme-light [class*="text-rose-100"] { color: #9f1239 !important; }
-.theme-light .text-rose-200 { color: #be123c !important; }
-.theme-light .text-rose-300 { color: #e11d48 !important; }
-.theme-light [class*="bg-rose-950\/"] { background-color: rgba(255,228,230,0.75) !important; }
-.theme-light [class*="border-rose-700\/"],
-.theme-light [class*="border-rose-800\/"],
-.theme-light [class*="border-rose-900\/"] { border-color: rgba(159,18,57,0.45) !important; }
-.theme-light .border-rose-700 { border-color: #be123c !important; }
-.theme-light .bg-rose-500 { background-color: #f43f5e !important; }
-
-/* Red — used by Remove buttons, danger states, Diagnostics.
-   Dark mode red-300/#fca5a5 is too light to read on white; remap to vivid crimson. */
-.theme-light .text-red-200 { color: #dc2626 !important; }
-.theme-light .text-red-300 { color: #b91c1c !important; }
-.theme-light .text-red-400 { color: #991b1b !important; }
-.theme-light [class*="bg-red-950\/"] { background-color: rgba(254,226,226,0.65) !important; }
-.theme-light [class*="bg-red-900\/"]  { background-color: rgba(254,215,215,0.6) !important; }
-.theme-light [class*="hover:bg-red-950\/"]:hover { background-color: rgba(252,200,200,0.8) !important; }
-.theme-light .bg-red-500 { background-color: #ef4444 !important; }
-.theme-light .bg-red-400 { background-color: #f87171 !important; }
-.theme-light .border-red-700 { border-color: #dc2626 !important; }
-.theme-light [class*="border-red-7"] { border-color: rgba(220,38,38,0.6) !important; }
-.theme-light [class*="border-red-8"] { border-color: rgba(185,28,28,0.5) !important; }
-.theme-light [class*="border-red-9"] { border-color: rgba(153,27,27,0.45) !important; }
-
-/* Purple / Indigo / Violet */
-.theme-light .text-purple-300 { color: #7e22ce !important; }
-.theme-light .text-purple-400 { color: #6b21a8 !important; }
-.theme-light [class*="bg-purple-950\/"] { background-color: rgba(245,243,255,0.75) !important; }
-.theme-light [class*="bg-purple-9"]     { background-color: rgba(245,243,255,0.65) !important; }
-.theme-light .border-purple-700\/60 { border-color: rgba(126,34,206,0.45) !important; }
-.theme-light [class*="border-purple-8"],
-.theme-light [class*="border-purple-9"] { border-color: rgba(126,34,206,0.4) !important; }
-.theme-light .text-indigo-300 { color: #4338ca !important; }
-.theme-light [class*="bg-indigo-950\/"] { background-color: rgba(238,242,255,0.75) !important; }
-.theme-light .bg-purple-500 { background-color: #a855f7 !important; }
-.theme-light .bg-indigo-500 { background-color: #6366f1 !important; }
-.theme-light .text-violet-300 { color: #6d28d9 !important; }
-.theme-light [class*="text-violet-400"] { color: #6d28d9 !important; }
-.theme-light [class*="bg-violet-9"]  { background-color: rgba(237,233,254,0.65) !important; }
-.theme-light [class*="border-violet-8"] { border-color: rgba(109,40,217,0.4) !important; }
-
-/* Yellow */
-.theme-light [class*="text-yellow-100"] { color: #78350f !important; }
-.theme-light [class*="text-yellow-200"] { color: #854d0e !important; }
-.theme-light [class*="text-yellow-300"] { color: #a16207 !important; }
-.theme-light [class*="text-yellow-400"] { color: #a16207 !important; }
-
-/* Lime */
-.theme-light [class*="text-lime-300"] { color: #3f6212 !important; }
-
-/* ═══════════════════════════════════════════════════════════════════════
-   SYNDICATE CARD DARK SUB-PANELS
-   bg-black/10–29 → icon containers and info sub-panels inside syndicate
-   cards (which have a colored gradient via inline style).
-   bg-black/60 → the dropdown select inside those same cards.
-   These must stay dark so the syndicate card content remains readable
-   against its colored background.
-   bg-black/70+ → full-screen modal dim overlays — not touched here.
-   ═══════════════════════════════════════════════════════════════════════ */
+/* Dark sub-panels inside light syndicate cards retain their local text
+   contrast while the surrounding card follows the light semantic palette. */
 .theme-light [class*="bg-black\/1"],
 .theme-light [class*="bg-black\/2"],
 .theme-light [class*="bg-black\/6"] {
-    background-color: rgba(15,23,42,0.80) !important;
-    color: #f1f5f9 !important;
+    background-color: rgba(15, 23, 42, 0.8);
+    color: #f1f5f9;
 }
-
-/* Inputs/selects inside dark sub-panels must stay dark too */
+.theme-light .wf-preserve-dark,
+.theme-light [class*="bg-black\/"] {
+    color: #f1f5f9;
+}
+.theme-light .wf-preserve-dark input,
+.theme-light .wf-preserve-dark textarea,
+.theme-light .wf-preserve-dark select,
 .theme-light [class*="bg-black\/"] input,
 .theme-light [class*="bg-black\/"] textarea,
-.theme-light [class*="bg-black\/"] select,
-.theme-light input[class*="bg-black\/"],
-.theme-light select[class*="bg-black\/"] {
-    background-color: rgba(15,23,42,0.85) !important;
-    color: #f1f5f9 !important;
-    border-color: rgba(255,255,255,0.20) !important;
+.theme-light [class*="bg-black\/"] select {
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #f1f5f9;
+    border-color: rgba(255, 255, 255, 0.2);
 }
-
-/* Restore dark-mode text values inside dark sub-panels */
-.theme-light [class*="bg-black\/"] .text-slate-100 { color: #f1f5f9 !important; }
-.theme-light [class*="bg-black\/"] .text-slate-200 { color: #e2e8f0 !important; }
-.theme-light [class*="bg-black\/"] .text-slate-300 { color: #cbd5e1 !important; }
-.theme-light [class*="bg-black\/"] .text-slate-400 { color: #94a3b8 !important; }
-.theme-light [class*="bg-black\/"] .text-slate-500 { color: #64748b !important; }
-.theme-light [class*="bg-black\/"] .text-emerald-400 { color: #34d399 !important; }
-.theme-light [class*="bg-black\/"] .text-emerald-300 { color: #6ee7b7 !important; }
-.theme-light [class*="bg-black\/"] .text-emerald-200 { color: #a7f3d0 !important; }
-.theme-light [class*="bg-black\/"] .text-emerald-100 { color: #d1fae5 !important; }
-.theme-light [class*="bg-black\/"] .text-amber-400  { color: #fbbf24 !important; }
-.theme-light [class*="bg-black\/"] .text-amber-300  { color: #fcd34d !important; }
-.theme-light [class*="bg-black\/"] .text-amber-200  { color: #fde68a !important; }
-.theme-light [class*="bg-black\/"] .text-rose-300   { color: #fda4af !important; }
-.theme-light [class*="bg-black\/"] .text-rose-200   { color: #fecdd3 !important; }
-.theme-light [class*="bg-black\/"] .text-red-400    { color: #f87171 !important; }
-.theme-light [class*="bg-black\/"] .text-red-300    { color: #fca5a5 !important; }
-.theme-light [class*="bg-black\/"] .text-red-200    { color: #fecaca !important; }
-.theme-light [class*="bg-black\/"] .text-cyan-400   { color: #22d3ee !important; }
-.theme-light [class*="bg-black\/"] .text-blue-400   { color: #60a5fa !important; }
-.theme-light [class*="bg-black\/"] .text-green-400  { color: #4ade80 !important; }
-
-/* ═══════════════════════════════════════════════════════════════════════
-   STAR CHART — always dark (SVG map has a hardcoded dark background)
-   ═══════════════════════════════════════════════════════════════════════ */
-.theme-light [class*="h-\[72vh\]"] .text-slate-100 { color: #f1f5f9 !important; }
-.theme-light [class*="h-\[72vh\]"] .text-slate-200 { color: #e2e8f0 !important; }
-.theme-light [class*="h-\[72vh\]"] .text-slate-300 { color: #cbd5e1 !important; }
-.theme-light [class*="h-\[72vh\]"] .text-slate-400 { color: #94a3b8 !important; }
-.theme-light [class*="h-\[72vh\]"] .text-slate-500 { color: #64748b !important; }
-.theme-light [class*="h-\[72vh\]"] .bg-slate-950,
-.theme-light [class*="h-\[72vh\]"] [class*="bg-slate-950\/"],
-.theme-light [class*="h-\[72vh\]"] [class*="bg-slate-900\/"] { background-color: rgba(2,6,23,0.9) !important; }
-.theme-light [class*="h-\[72vh\]"] .border-slate-800 { border-color: #1e293b !important; }
-.theme-light [class*="h-\[72vh\]"] .border-slate-700 { border-color: #334155 !important; }
-
-/* ═══════════════════════════════════════════════════════════════════════
-   RING / FOCUS RING COLORS
-   ═══════════════════════════════════════════════════════════════════════ */
-/* ring-slate-950 is used as a separation ring on badge overlays — remap to the page bg */
-.theme-light [class*="ring-slate-950"] { --tw-ring-color: #f0f4f8 !important; }
-.theme-light [class*="ring-slate-900"] { --tw-ring-color: #f4f6fa !important; }
-.theme-light [class*="ring-slate-700"] { --tw-ring-color: rgba(140,165,188,0.5) !important; }
-.theme-light [class*="ring-slate-600"] { --tw-ring-color: #9aafc0 !important; }
-.theme-light [class*="ring-slate-500"] { --tw-ring-color: rgba(100,140,165,0.4) !important; }
-
-/* ═══════════════════════════════════════════════════════════════════════
-   SHADOW OVERRIDES
-   ═══════════════════════════════════════════════════════════════════════ */
-.theme-light [class*="shadow-black"] { --tw-shadow-color: rgba(0,0,0,0.12) !important; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    POLARITY ICONS
@@ -843,9 +692,9 @@ body,
 .portau-details summary:hover { color: #d7f5ff; }
 .theme-light .portau-match .text-slate-300,
 .theme-light .portau-match .text-slate-400,
-.theme-light .portau-match .text-slate-500 { color: #b3c9d5 !important; }
-.theme-light .portau-match .text-slate-200 { color: #d8e8f0 !important; }
-.theme-light .portau-match .text-white { color: #fff !important; }
+.theme-light .portau-match .text-slate-500 { color: #b3c9d5; }
+.theme-light .portau-match .text-slate-200 { color: #d8e8f0; }
+.theme-light .portau-match .text-white { color: #fff; }
 @media (max-width: 380px) {
     .portau-seat-row { grid-template-columns: 4.15rem minmax(0, 1fr); gap: 0.45rem; padding: 0.48rem; }
     .portau-board-cell { width: 3.05rem; flex-basis: 3.05rem; }
@@ -855,8 +704,8 @@ body,
 }
 
 /* Compact phone layout and direct card interactions. */
-.portau-page > :not([hidden]) ~ :not([hidden]) { margin-top: 0.4rem !important; }
-.portau-match > :not([hidden]) ~ :not([hidden]) { margin-top: 0.45rem !important; }
+.portau-page > :not([hidden]) ~ :not([hidden]) { margin-top: 0.4rem; }
+.portau-match > :not([hidden]) ~ :not([hidden]) { margin-top: 0.45rem; }
 .portau-hero { min-height: 2.8rem; padding: 0.42rem 0.55rem; }
 .portau-turn-toggle {
     justify-self: start;
@@ -885,7 +734,7 @@ body,
 .portau-fresh-badge { position: absolute; z-index: 9; bottom: 0.16rem; left: 0.16rem; display: grid; width: 0.9rem; height: 0.9rem; place-items: center; border: 1px solid rgba(22, 135, 170, 0.34); border-radius: 50%; color: #168aad; background: rgba(225, 250, 255, 0.9); font-size: 0.58rem; font-weight: 900; line-height: 1; }
 .portau-fresh-badge.is-active { border-color: #4ad4f6; color: #042432; background: #79e7ff; box-shadow: 0 0 8px rgba(65, 207, 245, 0.6); }
 .portau-table-surface { padding: 0.42rem 0.35rem 0.28rem; }
-.portau-table-surface > div:first-child { margin-bottom: 0.25rem !important; }
+.portau-table-surface > div:first-child { margin-bottom: 0.25rem; }
 .portau-board-scroll { overflow: visible; padding: 0; }
 .portau-board-rail { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); width: 100%; min-width: 0; align-items: stretch; gap: 0.03rem; padding: 0.08rem 0.04rem 0; }
 .portau-board-cell { width: auto; height: 4.55rem; min-width: 0; flex: initial; }
@@ -917,8 +766,8 @@ body,
 .portau-trades-input { width: 1.55rem; padding: 0.16rem 0.05rem; font-size: 0.7rem; }
 .portau-find-button { min-height: 2.55rem; padding: 0.35rem; border-radius: 0.65rem; font-size: 0.62rem; letter-spacing: 0.045em; }
 .portau-recommendation { gap: 0.5rem; padding: 0.65rem; border-radius: 0.8rem; }
-.portau-recommendation h2 { margin-top: 0.12rem !important; font-size: 1rem; }
-.portau-recommendation p { margin-top: 0.12rem !important; font-size: 0.65rem; }
+.portau-recommendation h2 { margin-top: 0.12rem; font-size: 1rem; }
+.portau-recommendation p { margin-top: 0.12rem; font-size: 0.65rem; }
 .portau-win-chance { width: 3.6rem; height: 3.6rem; }
 .portau-win-chance > span:first-child { font-size: 1.15rem; }
 .portau-win-chance > span:last-child { font-size: 0.43rem; }
@@ -938,7 +787,7 @@ body,
 @media (max-height: 760px) {
     .portau-hero { min-height: 2.4rem; padding-block: 0.25rem; }
     .portau-match { padding-block: 0.4rem; }
-    .portau-match > :not([hidden]) ~ :not([hidden]) { margin-top: 0.34rem !important; }
+    .portau-match > :not([hidden]) ~ :not([hidden]) { margin-top: 0.34rem; }
     .portau-seat-row { padding-block: 0.28rem; }
     .portau-board-cell { height: 4rem; }
     .portau-slot-frame { height: 3.25rem; }
@@ -1110,8 +959,8 @@ body,
 .komi-apply-button { width: 100%; margin-top: 0.58rem; border: 1px solid rgba(72, 207, 241, 0.48); border-radius: 0.65rem; padding: 0.5rem 0.6rem; color: #cdf7ff; background: linear-gradient(100deg, rgba(23, 105, 132, 0.58), rgba(18, 67, 90, 0.65)); font-size: 0.68rem; font-weight: 900; }
 .komi-apply-button:not(:disabled):hover { border-color: rgba(113, 236, 255, 0.85); background: rgba(25, 123, 153, 0.65); }
 .komi-apply-button:disabled { opacity: 0.43; }
-.komi-analysis-note, .komi-cpu-note { border-left: 2px solid rgba(101, 181, 206, 0.46); padding-left: 0.5rem; color: #7894a4 !important; font-size: 0.54rem !important; }
-.komi-cpu-note { margin-top: 0.55rem !important; }
+.komi-analysis-note, .komi-cpu-note { border-left: 2px solid rgba(101, 181, 206, 0.46); padding-left: 0.5rem; color: #7894a4; font-size: 0.54rem; }
+.komi-cpu-note { margin-top: 0.55rem; }
 .komi-rules-card { padding: 0.6rem 0.75rem; }
 .komi-rules-card summary { cursor: pointer; color: #bfd6e0; font-size: 0.67rem; font-weight: 850; }
 .komi-rules-card ul { display: grid; gap: 0.32rem; margin: 0.5rem 0 0; padding-left: 1rem; color: #8faab7; font-size: 0.58rem; line-height: 1.42; }
@@ -1176,4 +1025,4 @@ body,
 .komi-recommendation-action-slot { display: flex; min-height: 3.8rem; align-items: flex-start; box-sizing: border-box; }
 .komi-recommendation-action-slot .komi-apply-button,
 .komi-recommendation-action-slot .komi-cpu-note { margin-top: 0.55rem; }
-.komi-recommendation-action-slot .komi-cpu-note { margin-top: 0.55rem !important; }
+.komi-recommendation-action-slot .komi-cpu-note { margin-top: 0.55rem; }

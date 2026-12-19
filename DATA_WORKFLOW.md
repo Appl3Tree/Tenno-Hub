@@ -1,8 +1,9 @@
 # Data Workflow
 
 Tenno Hub keeps upstream source files in `external/` and derived application
-data in `src/data/_generated/`. The workflow is designed for Node.js 20 or
-newer and does not require `curl` or `jq`.
+data in `src/data/_generated/`. The workflow requires Node.js 24.12 or
+newer (CI pins 24.24.0; see `package.json` `engines.node`) and does not require
+`curl` or `jq`.
 
 ## Catalog search index
 

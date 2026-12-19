@@ -167,7 +167,7 @@ export default function Prerequisites() {
             <WorkspaceHero
                 eyebrow="Progression Workspace"
                 title="Prerequisites"
-                description="Track unlock gates across quests and systems, surface what is immediately actionable, and see which blocks still stand between you and the next progression jump."
+                description="See actionable unlocks and the gates blocking your next progression jump."
                 actions={
                     <>
                         <WorkspaceAction onClick={() => setActivePage("syndicates")}>Open Syndicates</WorkspaceAction>

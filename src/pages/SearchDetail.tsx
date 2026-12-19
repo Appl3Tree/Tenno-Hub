@@ -36,6 +36,7 @@ import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { CURRENT_RIVEN_STAT_MULTIPLIER } from "../domain/rivens";
 import {
     buildSearchDetailHash,
+    buildSearchDetailHref,
     ensureGlobalSearchMeta,
     getCatalogIdForPath,
     getSearchDetailRefForCatalogId,
@@ -870,6 +871,12 @@ export default function SearchDetail(props: {
     const activeRequirement = catalogId ? activeRequirementById.get(String(catalogId)) : undefined;
     const [asyncCraftedWith, setAsyncCraftedWith] = useState<{ catalogId: CatalogId; entries: CraftedWithEntry[] } | null>(null);
     const [expandedCraftedWithCatalogId, setExpandedCraftedWithCatalogId] = useState<CatalogId | null>(null);
+    const [copiedLink, setCopiedLink] = useState(false);
+    const copyTimerRef = useRef<number | null>(null);
+
+    useEffect(() => () => {
+        if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    }, []);
 
     const imageUrl = getSearchEntityImageUrl(entry);
     const isBlueprint = isBlueprintName(entity?.name ?? null) || (catalogId ? String(catalogId).toLowerCase().endsWith("blueprint") : false);
@@ -982,6 +989,15 @@ export default function SearchDetail(props: {
         window.location.hash = buildSearchDetailHash(nextRef);
     }
 
+    function copyDetailLink() {
+        if (!detailRef) return;
+        navigator.clipboard.writeText(buildSearchDetailHref(detailRef)).then(() => {
+            setCopiedLink(true);
+            if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+            copyTimerRef.current = window.setTimeout(() => setCopiedLink(false), 1800);
+        }).catch(() => undefined);
+    }
+
     function toggleOwnedState() {
         if (!detailRef) return;
         if (detailRef.kind === "arcane") {
@@ -1018,7 +1034,7 @@ export default function SearchDetail(props: {
     }
 
     return (
-        <div ref={rootRef} className="space-y-5">
+        <div ref={rootRef} className="min-w-0 space-y-5">
             <WorkspaceHero
                 eyebrow={isAppliedEffect ? "Booster effect" : detailRef.kind === "item" ? "Item Dossier" : detailRef.kind === "mod" ? "Mod Dossier" : "Arcane Dossier"}
                 title={entity.name}
@@ -1036,6 +1052,9 @@ export default function SearchDetail(props: {
                         {!isAppliedEffect && <WorkspaceAction onClick={toggleOwnedState}>
                             {isOwned ? "Mark Unowned" : "Mark Owned"}
                         </WorkspaceAction>}
+                        <WorkspaceAction onClick={copyDetailLink}>
+                            {copiedLink ? "Copied!" : "Copy Link"}
+                        </WorkspaceAction>
                         {wikiUrl ? (
                             <WorkspaceAction onClick={() => window.open(wikiUrl, "_blank", "noopener,noreferrer")}>Wiki</WorkspaceAction>
                         ) : null}
@@ -1179,7 +1198,7 @@ export default function SearchDetail(props: {
                                             loading="lazy"
                                         />
                                     ) : (
-                                        <div className="relative z-[1] rounded-full border border-white/10 bg-slate-950/35 px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-slate-200/80">
+                                        <div className="relative z-[1] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-[color:var(--wf-text-strong)]">
                                             Blueprint
                                         </div>
                                     )}
@@ -1223,12 +1242,10 @@ export default function SearchDetail(props: {
                             </WorkspaceAction>
                         </>}
                         <WorkspaceAction
-                            onClick={() => {
-                                navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}${window.location.search}${buildSearchDetailHash(detailRef)}`).catch(() => undefined);
-                            }}
+                            onClick={copyDetailLink}
                             className="justify-start"
                         >
-                            Copy Deep Link
+                            {copiedLink ? "Link Copied!" : "Copy Deep Link"}
                         </WorkspaceAction>
                         <div className="rounded-2xl border border-dashed border-[color:var(--wf-border-subtle)] px-4 py-3 text-sm leading-relaxed text-[color:var(--wf-text-muted)]">
                             Keep the inspector open while browsing builds, drops, or mods in the background.

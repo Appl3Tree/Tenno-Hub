@@ -857,7 +857,9 @@ export default function PortauSolver() {
 
     useEffect(() => {
         if (!practiceMode || turnOwner !== "house" || matchComplete) return;
-        setIsHouseThinking(true);
+        const startTimer = window.setTimeout(() => {
+            setIsHouseThinking(true);
+        }, 0);
         const timeout = window.setTimeout(() => {
             try {
                 const action = chooseHouseAction();
@@ -873,35 +875,35 @@ export default function PortauSolver() {
                 setIsHouseThinking(false);
             }
         }, 420);
-        return () => window.clearTimeout(timeout);
+        return () => {
+            window.clearTimeout(startTimer);
+            window.clearTimeout(timeout);
+        };
     }, [
         practiceMode, turnOwner, matchComplete, applyActionForSide, chooseHouseAction, setFresh,
     ]);
 
     useEffect(() => {
         if (!showMovePanel) return;
-        if (matchComplete) {
-            setEvaluations(null);
-            setMovePanelMessage("Match complete.");
-            setIsAnalyzing(false);
-            return;
-        }
-        if (!isYourTurn) {
-            setEvaluations(null);
-            setMovePanelMessage(practiceMode ? "House is taking its turn." : "House turn. Record the House move to continue.");
-            setIsAnalyzing(false);
-            return;
-        }
-        if (!analysisInput || validationErrors.length > 0) {
-            setEvaluations(null);
-            setMovePanelMessage(validationErrors[0] ?? "Complete the board and both hands to find a move.");
-            setIsAnalyzing(false);
-            return;
+        if (matchComplete || !isYourTurn || !analysisInput || validationErrors.length > 0) {
+            const msg = matchComplete
+                ? "Match complete."
+                : !isYourTurn
+                    ? (practiceMode ? "House is taking its turn." : "House turn. Record the House move to continue.")
+                    : (validationErrors[0] ?? "Complete the board and both hands to find a move.");
+            const clearTimer = window.setTimeout(() => {
+                setEvaluations(null);
+                setMovePanelMessage(msg);
+                setIsAnalyzing(false);
+            }, 0);
+            return () => window.clearTimeout(clearTimer);
         }
 
-        setAnalyzeError("");
-        setIsAnalyzing(true);
-        setMovePanelMessage("Finding a move…");
+        const startTimer = window.setTimeout(() => {
+            setAnalyzeError("");
+            setIsAnalyzing(true);
+            setMovePanelMessage("Finding a move…");
+        }, 0);
         const timeout = window.setTimeout(() => {
             try {
                 const nextEvaluations = analyzePortauMoves(analysisInput);
@@ -916,6 +918,7 @@ export default function PortauSolver() {
             }
         }, 100);
         return () => {
+            window.clearTimeout(startTimer);
             window.clearTimeout(timeout);
             setIsAnalyzing(false);
         };

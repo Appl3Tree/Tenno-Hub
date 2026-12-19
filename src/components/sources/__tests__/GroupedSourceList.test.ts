@@ -506,4 +506,36 @@ describe("inventory cache normalization", () => {
             ]),
         }));
     });
+
+    it("collapses legacy and canonical vendor aliases in grouped entries and inventory source builder", () => {
+        const entries = [
+            {
+                id: "catalog:data:vendor/syndicate/ostron",
+                family: "vendor" as const,
+                title: "Buy from Ostrons (Cetus)",
+            },
+            {
+                id: "catalog:data:vendor/cetus/ostron",
+                family: "vendor" as const,
+                title: "Ostrons",
+                meta: "5,000 Standing",
+            },
+        ];
+
+        expect(dedupeGroupedSourceEntries(entries)).toEqual([
+            expect.objectContaining({
+                id: "catalog:data:vendor/cetus/ostron",
+                meta: "5,000 Standing",
+            }),
+        ]);
+
+        const built = buildInventorySourceEntries({
+            itemName: "Mote Amp",
+            sourceIds: [
+                "data:vendor/sanctum/cavia",
+                "data:vendor/syndicate/cavia",
+            ],
+        });
+        expect(dedupeGroupedSourceEntries(built)).toHaveLength(1);
+    });
 });

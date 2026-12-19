@@ -60,6 +60,19 @@ function getEntityKind(entry: SearchEntityRecord): SearchEntityKind {
     return "item";
 }
 
+function isNonPlayerInternalPath(path: string): boolean {
+    return path.startsWith("/Lotus/StoreItems/") || /(?:utilityunlocker|debug|placeholder|testitem)/i.test(path);
+}
+
+function duplicateVariant(path: string): string {
+    const model = path.match(/ZanukaPet([ABC])PowerSuit$/i)?.[1]?.toUpperCase()
+        ?? path.match(/ZanukaPetCompleteHead([ABC])Blueprint$/i)?.[1]?.toUpperCase()
+        ?? path.match(/ZanukaPetPartHead([ABC])(?:Blueprint)?$/i)?.[1]?.toUpperCase();
+    if (model) return `${({ A: "Dorma", B: "Bhaira", C: "Hec" } as Record<string, string>)[model] ?? model} Model`;
+    const tail = path.split("/").pop()?.replace(/Blueprint$/i, "");
+    return tail ? `Variant ${tail}` : "Distinct catalog entry";
+}
+
 function buildSubtitle(entry: SearchEntityRecord, kind: SearchEntityKind): string {
     if (kind === "mod") {
         return [entry.compatName, entry.rarity, entry.type].filter((part): part is string => typeof part === "string" && part.trim().length > 0).join(" · ") || "Mod";
@@ -117,7 +130,7 @@ function ensureHydratedMeta(): void {
         const raw = withManualReleaseDateFallback(rawEntry);
         const id = typeof raw.uniqueName === "string" ? raw.uniqueName.trim() : "";
         const name = typeof raw.name === "string" ? raw.name.trim() : "";
-        if (!id || !name) continue;
+        if (!id || !name || isNonPlayerInternalPath(id)) continue;
 
         if (!entityDataById.has(id)) entityDataById.set(id, raw);
 
@@ -193,6 +206,7 @@ function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<strin
         if (!record) continue;
         if (getResourceRewardInventoryId(catalogId)) continue;
         const path = record.path;
+        if (isNonPlayerInternalPath(path)) continue;
         if (!record.categories.includes("resource") && (["item", "mod", "arcane"] as const).some(kind => byKey.has(`${kind}:${path}`))) continue;
         const kind: SearchEntityKind = record.categories.includes("Arcanes") ? "arcane" : "item";
         const entity = getFallbackSearchEntity({ kind, id: path });
@@ -202,6 +216,7 @@ function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<strin
         const record = FULL_CATALOG.recordsById[item.catalogId as CatalogId];
         if (!record?.isDisplayable || !item.displayName) continue;
         const path = item.lotusPath;
+        if (isNonPlayerInternalPath(path)) continue;
         const existing = (["item", "mod", "arcane"] as const)
             .map((kind) => byKey.get(`${kind}:${path}`)).find(Boolean);
         const kind: SearchEntityKind = existing?.kind
@@ -213,7 +228,27 @@ function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<strin
             keywords: [...new Set([...(existing?.keywords ?? []), ...record.categories, ...item.aliases])],
         });
     }
-    searchOverlay = { revision: 0, entities: [...byKey.values()].filter(entity => !getResourceRewardInventoryId(entity.id)), byKey };
+    const entities = [...byKey.values()].filter(entity => !getResourceRewardInventoryId(entity.id));
+    const duplicateSubtitles = new Map<string, number>();
+    for (const entity of entities) {
+        const key = `${entity.kind}:${entity.name.normalize("NFKD").toLowerCase()}|${entity.subtitle}`;
+        duplicateSubtitles.set(key, (duplicateSubtitles.get(key) ?? 0) + 1);
+    }
+    const finalEntities = entities.map((entity) => {
+        const key = `${entity.kind}:${entity.name.normalize("NFKD").toLowerCase()}|${entity.subtitle}`;
+        if ((duplicateSubtitles.get(key) ?? 0) < 2) return entity;
+        const variant = duplicateVariant(entity.id);
+        const subtitle = `${entity.subtitle} · ${variant}`;
+        const updated: SearchEntityResult = {
+            ...entity,
+            subtitle,
+            summary: entity.summary === entity.subtitle ? subtitle : entity.summary,
+            keywords: entity.keywords.includes(variant) ? entity.keywords : [...entity.keywords, variant],
+        };
+        byKey.set(`${entity.kind}:${entity.id}`, updated);
+        return updated;
+    });
+    searchOverlay = { revision: 0, entities: finalEntities, byKey };
     return searchOverlay;
 }
 

@@ -13,7 +13,7 @@ export function WorkspacePanel(props: {
     return (
         <section
             className={joinClasses(
-                "rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]",
+                "rounded-[24px] border border-[color:var(--wf-border-subtle)] border-t-[color:var(--wf-border-accent)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]",
                 props.className
             )}
             aria-labelledby={props["aria-labelledby"]}
@@ -37,7 +37,7 @@ export function WorkspaceStat(props: {
             )}
         >
             <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">{props.label}</div>
-            <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{props.value}</div>
+            <div className="mt-1 font-mono text-lg tabular-nums text-[color:var(--wf-text-strong)]">{props.value}</div>
             {props.hint ? <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{props.hint}</div> : null}
         </div>
     );
@@ -87,7 +87,7 @@ export function WorkspaceHero(props: {
                         {props.eyebrow}
                     </div>
                     <h1 id={titleId} className="mt-1 text-xl font-semibold tracking-tight text-[color:var(--wf-text-strong)] sm:text-2xl">{props.title}</h1>
-                    <p className="mt-1 max-w-2xl text-sm text-[color:var(--wf-text-muted)]">{props.description}</p>
+                    <p className="mt-1 max-w-2xl text-sm leading-5 text-[color:var(--wf-text-muted)]">{props.description}</p>
                 </div>
                 {props.actions ? <div className="flex flex-wrap items-center gap-2">{props.actions}</div> : null}
             </div>
@@ -98,7 +98,7 @@ export function WorkspaceHero(props: {
                         "mt-3 flex flex-wrap gap-x-6 gap-y-3 border-t border-[color:var(--wf-border-subtle)] pt-3",
                         "[&>*]:min-w-[120px] [&>*]:flex-1 [&>*]:rounded-none [&>*]:border-0 [&>*]:bg-transparent [&>*]:px-0 [&>*]:py-0 [&>*]:shadow-none",
                         "[&>*_div:first-child]:text-[10px] [&>*_div:first-child]:tracking-[0.18em]",
-                        "[&>*_div:nth-child(2)]:mt-0.5 [&>*_div:nth-child(2)]:font-sans [&>*_div:nth-child(2)]:text-base [&>*_div:nth-child(2)]:font-semibold",
+                        "[&>*_div:nth-child(2)]:mt-0.5 [&>*_div:nth-child(2)]:font-sans [&>*_div:nth-child(2)]:text-base [&>*_div:nth-child(2)]:font-semibold [&>*_div:nth-child(2)]:tabular-nums",
                         "[&>*_div:nth-child(3)]:mt-1 [&>*_div:nth-child(3)]:text-[11px] [&>*_div:nth-child(3)]:leading-5"
                     )}
                 >

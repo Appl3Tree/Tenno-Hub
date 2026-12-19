@@ -146,22 +146,22 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                 </div>
 
                 {/* Plain-language explanation */}
-                <div className="mt-2 rounded-xl border border-slate-700/60 bg-slate-900/40 px-3 py-2.5 text-sm text-slate-400 space-y-1.5">
+                <div className="mt-2 rounded-xl border border-slate-700/60 bg-slate-900/40 px-3 py-2.5 text-sm text-[color:var(--wf-text-muted)] space-y-1.5">
                     <p>
-                        <span className="text-slate-200 font-medium">What this does: </span>
-                        Your progress is normally stored only in <span className="text-slate-300">this browser</span>.
+                        <span className="text-[color:var(--wf-text)] font-medium">What this does: </span>
+                        Your progress is normally stored only in <span className="text-[color:var(--wf-text)]">this browser</span>.
                         If you clear your browser data, it's gone. Google Drive Backup saves a copy of your progress
-                        to a file in <span className="text-slate-300">your own Google Drive</span> so you can
+                        to a file in <span className="text-[color:var(--wf-text)]">your own Google Drive</span> so you can
                         restore it anytime — or pick it up on another device.
                     </p>
                     <p>
-                        <span className="text-slate-200 font-medium">Privacy: </span>
+                        <span className="text-[color:var(--wf-text)] font-medium">Privacy: </span>
                         The app only gets permission to access the single file it creates
-                        (<span className="font-mono text-slate-300 text-xs">wf-tracker-progress.json</span>).
+                        (<span className="font-mono text-[color:var(--wf-text)] text-xs">wf-tracker-progress.json</span>).
                         It cannot read, modify, or see anything else in your Drive.
                     </p>
-                    <p className="text-xs text-slate-500">
-                        Saves are <span className="text-slate-400">manual</span> — your Drive file only updates when you click
+                    <p className="text-xs text-[color:var(--wf-text-dim)]">
+                        Saves are <span className="text-[color:var(--wf-text-muted)]">manual</span> — your Drive file only updates when you click
                         "Save to Drive". Nothing is sent automatically.
                         The Drive connection lasts for the current browser session only; you'll need to reconnect after a page reload.
                     </p>
@@ -210,7 +210,7 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
                                     {busy ? "Connecting…" : "Connect Google Drive"}
                                 </button>
-                                <span className="text-xs text-slate-500">
+                                <span className="text-xs text-[color:var(--wf-text-dim)]">
                                     A Google sign-in window will open.
                                 </span>
                             </div>
@@ -227,7 +227,7 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                     {busy ? "Saving…" : "Save to Drive"}
                                 </button>
                                 <button
-                                    className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950/30 px-4 py-2 text-sm text-slate-200 hover:bg-slate-900 transition-colors disabled:opacity-50"
+                                    className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950/30 px-4 py-2 text-sm text-[color:var(--wf-text)] hover:bg-slate-900 transition-colors disabled:opacity-50"
                                     onClick={handleRestore}
                                     disabled={busy}
                                 >
@@ -236,11 +236,11 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                 </button>
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
+                            <div className="flex flex-wrap items-center gap-4 text-xs text-[color:var(--wf-text-dim)]">
                                 {lastSync && (
                                     <span>
-                                        Last saved: <span className="text-slate-400">{formatRelativeTime(lastSync)}</span>
-                                        <span className="text-slate-600 ml-1">({new Date(lastSync).toLocaleString()})</span>
+                                        Last saved: <span className="text-[color:var(--wf-text-muted)]">{formatRelativeTime(lastSync)}</span>
+                                        <span className="text-[color:var(--wf-text-dim)] ml-1">({new Date(lastSync).toLocaleString()})</span>
                                     </span>
                                 )}
                                 {lastSyncLink && (
@@ -254,7 +254,7 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                     </a>
                                 )}
                                 <button
-                                    className="text-slate-600 hover:text-rose-400 transition-colors"
+                                    className="text-[color:var(--wf-text-dim)] hover:text-rose-400 transition-colors"
                                     onClick={handleDisconnect}
                                     disabled={busy}
                                 >
@@ -342,16 +342,16 @@ export default function ExportImport() {
     return (
         <div className="space-y-4">
             {/* Progress Pack */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
+            <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4">
                 <div className="text-lg font-semibold">Progress Pack</div>
-                <div className="text-sm text-slate-400 mt-1">
+                <div className="text-sm text-[color:var(--wf-text-muted)] mt-1">
                     Export your entire local progress to JSON so you can back it up or move it to another device.
                     Merge another pack with this browser, or replace local progress from a backup file.
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2">
                     <button
-                        className="rounded-lg bg-slate-100 px-4 py-2 text-slate-900 text-sm font-semibold hover:bg-white transition-colors"
+                        className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-primary)] px-4 py-2 text-white text-sm font-semibold hover:opacity-90 transition-opacity"
                         onClick={() => {
                             const json = exportProgressPackJson();
                             const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
@@ -361,13 +361,13 @@ export default function ExportImport() {
                         Download Backup
                     </button>
                     <button
-                        className="rounded-lg border border-slate-700 px-4 py-2 text-slate-100 text-sm hover:bg-slate-900 transition-colors"
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-[color:var(--wf-text-strong)] text-sm hover:bg-[color:var(--wf-hover)] transition-colors"
                         onClick={() => setText(exportProgressPackJson())}
                     >
                         Copy to Text Area
                     </button>
                     <button
-                        className="rounded-lg border border-slate-700 px-4 py-2 text-slate-100 text-sm hover:bg-slate-900 transition-colors"
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-[color:var(--wf-text-strong)] text-sm hover:bg-[color:var(--wf-hover)] transition-colors"
                         onClick={() => openFilePicker("merge")}
                     >
                         Merge from File
@@ -428,7 +428,7 @@ export default function ExportImport() {
                             Download a backup first if you need to keep the current state.
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
-                            <button ref={replaceCancelRef} type="button" className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-100"
+                            <button ref={replaceCancelRef} type="button" className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-[color:var(--wf-text-strong)]"
                                 onClick={() => {
                                     setPendingRestore(null);
                                     replaceButtonRef.current?.focus();
@@ -447,7 +447,7 @@ export default function ExportImport() {
                 ) : null}
 
                 <textarea
-                    className="mt-4 w-full min-h-[180px] rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-slate-100 font-mono text-xs resize-y focus:outline-none focus:border-slate-500"
+                    className="mt-4 w-full min-h-[180px] rounded-xl bg-[color:var(--wf-surface-input)] border border-[color:var(--wf-border-input)] px-3 py-2 text-[color:var(--wf-text-strong)] font-mono text-xs resize-y focus:outline-none focus:border-[color:var(--wf-accent-border)]"
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     placeholder="Paste a Progress Pack here to merge, or use 'Copy to Text Area' to export…"
@@ -455,14 +455,14 @@ export default function ExportImport() {
 
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                     <button
-                        className="rounded-lg border border-slate-700 px-4 py-2 text-slate-100 text-sm hover:bg-slate-900 transition-colors"
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-[color:var(--wf-text-strong)] text-sm hover:bg-[color:var(--wf-hover)] transition-colors"
                         onClick={handleImportText}
                     >
                         Merge from Text
                     </button>
                     {text && (
                         <button
-                            className="rounded-lg border border-slate-700 px-4 py-2 text-slate-400 text-sm hover:bg-slate-900 transition-colors"
+                            className="rounded-lg border border-slate-700 px-4 py-2 text-[color:var(--wf-text-muted)] text-sm hover:bg-slate-900 transition-colors"
                             onClick={() => { setText(""); setStatus(null); }}
                         >
                             Clear
@@ -480,15 +480,15 @@ export default function ExportImport() {
             <GoogleDriveSection exportJson={exportProgressPackJson} />
 
             {/* Help */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4 text-sm text-slate-400 space-y-2">
-                <div className="font-semibold text-slate-200 text-base">How to back up & restore</div>
-                <ol className="list-decimal list-inside space-y-1.5 text-slate-400">
-                    <li>Click <span className="text-slate-200 font-medium">Download Backup</span> to save a JSON file to your computer.</li>
-                    <li>To combine a file with current progress, click <span className="text-slate-200 font-medium">Merge from File</span>. To restore a backup exactly, click <span className="text-slate-200 font-medium">Replace from Backup File</span> and confirm the replacement.</li>
-                    <li>Alternatively, use <span className="text-slate-200 font-medium">Copy to Text Area</span> to get the JSON, paste it elsewhere, then use <span className="text-slate-200 font-medium">Merge from Text</span> to combine it with current progress.</li>
-                    <li>For seamless cross-device sync, connect <span className="text-slate-200 font-medium">Google Drive Backup</span> above and click <span className="text-slate-200 font-medium">Save to Drive</span> after sessions you want to preserve.</li>
+            <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4 text-sm text-[color:var(--wf-text-muted)] space-y-2">
+                <div className="font-semibold text-[color:var(--wf-text)] text-base">How to back up & restore</div>
+                <ol className="list-decimal list-inside space-y-1.5 text-[color:var(--wf-text-muted)]">
+                    <li>Click <span className="text-[color:var(--wf-text)] font-medium">Download Backup</span> to save a JSON file to your computer.</li>
+                    <li>To combine a file with current progress, click <span className="text-[color:var(--wf-text)] font-medium">Merge from File</span>. To restore a backup exactly, click <span className="text-[color:var(--wf-text)] font-medium">Replace from Backup File</span> and confirm the replacement.</li>
+                    <li>Alternatively, use <span className="text-[color:var(--wf-text)] font-medium">Copy to Text Area</span> to get the JSON, paste it elsewhere, then use <span className="text-[color:var(--wf-text)] font-medium">Merge from Text</span> to combine it with current progress.</li>
+                    <li>For seamless cross-device sync, connect <span className="text-[color:var(--wf-text)] font-medium">Google Drive Backup</span> above and click <span className="text-[color:var(--wf-text)] font-medium">Save to Drive</span> after sessions you want to preserve.</li>
                 </ol>
-                <p className="text-xs text-slate-500 pt-1">
+                <p className="text-xs text-[color:var(--wf-text-dim)] pt-1">
                     Your progress is stored in your browser's local storage. Clearing browser data will erase it — keep a backup file or use Google Drive Backup.
                 </p>
             </div>

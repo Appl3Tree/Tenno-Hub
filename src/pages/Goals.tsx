@@ -56,13 +56,13 @@ function InlineCountEditor(props: { catalogId: string; have: number; totalNeed: 
                     autoFocus
                     type="number"
                     min={0}
-                    className="w-20 rounded border border-slate-600 bg-slate-900 px-2 py-0.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-slate-400"
+                    className="w-20 rounded border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-xs font-mono text-[color:var(--wf-text-strong)] focus:outline-none focus:border-[color:var(--wf-text-muted)]"
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter") commit(); if (e.key === "Escape") setEditing(false); }}
                     onBlur={commit}
                 />
-                <span className="text-[11px] text-slate-500">/ {props.totalNeed.toLocaleString()}</span>
+                <span className="text-[11px] text-[color:var(--wf-text-dim)]">/ {props.totalNeed.toLocaleString()}</span>
             </div>
         );
     }
@@ -73,10 +73,10 @@ function InlineCountEditor(props: { catalogId: string; have: number; totalNeed: 
             onClick={() => { setDraft(String(props.have)); setEditing(true); }}
             title="Click to update your count"
         >
-            <span className="text-[11px] text-slate-400 font-mono group-hover:text-slate-200 transition-colors">
+            <span className="text-[11px] text-[color:var(--wf-text-muted)] font-mono group-hover:text-[color:var(--wf-text)] transition-colors">
                 {props.have.toLocaleString()} / {props.totalNeed.toLocaleString()}
             </span>
-            <svg className="w-3 h-3 text-slate-600 group-hover:text-slate-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="w-3 h-3 text-[color:var(--wf-text-disabled)] group-hover:text-[color:var(--wf-text-muted)] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                 <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
             </svg>
@@ -105,7 +105,7 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
     const done = remaining === 0;
 
     return (
-        <div className={["rounded-xl border bg-slate-950/30 p-3", done ? "border-slate-800/40 opacity-60" : "border-slate-800"].join(" ")}>
+        <div className={["rounded-xl border bg-[color:var(--wf-surface-input)]/30 p-3", done ? "border-[color:var(--wf-border-subtle)]/40 opacity-60" : "border-[color:var(--wf-border-subtle)]"].join(" ")}>
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
@@ -113,11 +113,11 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                         {done && <span className="text-[10px] text-green-500 font-mono">✓ done</span>}
                     </div>
                     {syndicateLabel && (
-                        <div className="text-[11px] text-slate-500 mt-0.5">{syndicateLabel}</div>
+                        <div className="text-[11px] text-[color:var(--wf-text-dim)] mt-0.5">{syndicateLabel}</div>
                     )}
                     {/* Progress bar */}
                     <div className="mt-1.5 flex items-center gap-2">
-                        <div className="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                        <div className="flex-1 h-1.5 rounded-full bg-[color:var(--wf-surface-strong)] overflow-hidden">
                             <div className="h-full rounded-full bg-sky-500 transition-all" style={{ width: `${pct}%` }} />
                         </div>
                         <InlineCountEditor catalogId={String(catalogId)} have={have} totalNeed={totalNeed} />
@@ -125,13 +125,13 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                    <div className="text-xs font-mono text-slate-100 font-semibold text-right">
+                    <div className="text-xs font-mono text-[color:var(--wf-text-strong)] font-semibold text-right">
                         {remaining.toLocaleString()} left
                     </div>
                     {ingredients.length > 0 && (
                         <button
                             onClick={() => setExpanded((v) => !v)}
-                            className="text-[10px] rounded-full border border-slate-700 bg-slate-900 px-2 py-0.5 text-slate-400 hover:text-slate-200 hover:border-slate-600 transition-colors"
+                            className="text-[10px] rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] transition-colors"
                             title={expanded ? "Hide crafting ingredients" : "Show crafting ingredients"}
                         >
                             {expanded ? "▲ hide" : "▼ crafting"}
@@ -143,11 +143,11 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
             <div className="mt-2"><ItemAcquisitionMethods catalogId={catalogId} /></div>
             {/* Flat ingredient list */}
             {expanded && ingredients.length > 0 && (
-                <div className="mt-2 ml-4 space-y-1 border-l-2 border-slate-800 pl-3">
+                <div className="mt-2 ml-4 space-y-1 border-l-2 border-[color:var(--wf-border-subtle)] pl-3">
                     {ingredients.map((ing) => (
-                        <div key={String(ing.catalogId)} className="flex items-center justify-between gap-2 text-xs text-slate-300">
+                        <div key={String(ing.catalogId)} className="flex items-center justify-between gap-2 text-xs text-[color:var(--wf-text)]">
                             <span className="truncate">{ing.name}</span>
-                            <span className="font-mono text-slate-400 shrink-0">×{ing.count.toLocaleString()}</span>
+                            <span className="font-mono text-[color:var(--wf-text-muted)] shrink-0">×{ing.count.toLocaleString()}</span>
                         </div>
                     ))}
                 </div>
@@ -359,7 +359,7 @@ export default function Goals() {
                         </div>
                         <h1 className="mt-1 text-2xl font-semibold text-[color:var(--wf-text-strong)]">Goals</h1>
                         <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                            Track personal objectives, syndicate-driven requirements, and the combined pressure on your inventory in one progression portfolio.
+                            Track personal objectives and the inventory pressure behind every progression goal.
                         </p>
                     </div>
 
@@ -405,7 +405,7 @@ export default function Goals() {
 
             <Section
                 title="Goals"
-                subtitle="Track items you're farming and see what your next syndicate rank-ups require. Add personal goals from the Inventory page."
+                subtitle="Track farming targets and upcoming syndicate requirements."
             >
                 <WorkspaceFilterBar>
                     <WorkspaceFilterGroup>
@@ -416,14 +416,14 @@ export default function Goals() {
 
                     <WorkspaceFilterGroup>
                         <WorkspaceAction
-                            className="rounded-lg border-slate-700 bg-slate-950/20 text-slate-100 hover:bg-slate-900/40"
+                            className="rounded-lg border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/20 text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]/40"
                             onClick={() => setActivePage("inventory")}
                         >
                             Open Inventory (manage Personal Goals)
                         </WorkspaceAction>
 
                         <WorkspaceAction
-                            className="rounded-lg border-slate-700 bg-slate-950/20 text-slate-100 hover:bg-slate-900/40"
+                            className="rounded-lg border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/20 text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]/40"
                             onClick={() => setActivePage("requirements")}
                         >
                             Open Farming
@@ -449,7 +449,7 @@ export default function Goals() {
                             placeholder="Search by name…"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="flex-1 min-w-[160px] rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-500"
+                            className="flex-1 min-w-[160px] rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)]"
                         />
 
                         {/* Active filter */}
@@ -487,7 +487,7 @@ export default function Goals() {
                             <select
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                                className="rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200"
+                                className="rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-2.5 py-1.5 text-xs text-[color:var(--wf-text)]"
                             >
                                 <option value="default">Active first</option>
                                 <option value="nameAZ">Name A → Z</option>
@@ -501,14 +501,14 @@ export default function Goals() {
                     </WorkspaceFilterBar>
 
                     {totalGoalCount === 0 ? (
-                        <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-slate-400">
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
                             No personal goals yet. Add them from Inventory.
                         </div>
                     ) : sortedGoalIds.length === 0 ? (
-                        <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-slate-400">
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
                             No goals match the current filters.{" "}
                             <button
-                                className="underline text-slate-300 hover:text-slate-100"
+                                className="underline text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)]"
                                 onClick={() => { setSearch(""); setFilterStatus("all"); setFilterDone("all"); }}
                             >
                                 Clear filters
@@ -531,7 +531,7 @@ export default function Goals() {
                 >
                     {/* Scope toggle */}
                     <div className="mb-3 flex flex-wrap items-center gap-2">
-                        <span className="text-xs text-slate-500 font-medium">Rank scope:</span>
+                        <span className="text-xs text-[color:var(--wf-text-dim)] font-medium">Rank scope:</span>
                         <PillButton
                             label="Next rank only"
                             active={reqScope === "nextOnly"}
@@ -545,7 +545,7 @@ export default function Goals() {
                     </div>
 
                     {requirementsLines.length === 0 ? (
-                        <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-slate-400">
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
                             No requirements right now. Make sure syndicates are configured on the Syndicates page.
                         </div>
                     ) : (
@@ -576,35 +576,35 @@ export default function Goals() {
             )}
 
             {tab === "total" && (
-                <Section title="Total Goals" subtitle="Personal + Requirements combined into a single list (summed by item).">
+                    <Section title="Total Goals" subtitle="Personal and requirements combined by item.">
                     {totalLines.length === 0 ? (
-                        <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-slate-400">
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
                             No goals to compile yet.
                         </div>
                     ) : (
-                        <div className="max-h-[70vh] overflow-auto rounded-xl border border-slate-800 bg-slate-950/30">
+                        <div className="max-h-[70vh] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30">
                             <table className="w-full text-sm">
-                                <thead className="sticky top-0 bg-slate-950/90">
-                                    <tr className="border-b border-slate-800">
-                                        <th className="text-left px-3 py-2 text-slate-300 font-semibold">Item</th>
-                                        <th className="text-right px-3 py-2 text-slate-300 font-semibold w-[140px]">Personal</th>
-                                        <th className="text-right px-3 py-2 text-slate-300 font-semibold w-[160px]">Requirements</th>
-                                        <th className="text-right px-3 py-2 text-slate-300 font-semibold w-[140px]">Total</th>
-                                        <th className="text-right px-3 py-2 text-slate-300 font-semibold w-[120px]">Have</th>
-                                        <th className="text-right px-3 py-2 text-slate-300 font-semibold w-[140px]">Remaining</th>
+                                <thead className="sticky top-0 bg-[color:var(--wf-surface-input)]/90">
+                                    <tr className="border-b border-[color:var(--wf-border-subtle)]">
+                                        <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Item</th>
+                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-[140px]">Personal</th>
+                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-[160px]">Requirements</th>
+                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-[140px]">Total</th>
+                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-[120px]">Have</th>
+                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-[140px]">Remaining</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {totalLines.map((r) => (
-                                        <tr key={String(r.catalogId)} className="border-b border-slate-800/70">
-                                            <td className="px-3 py-2 text-slate-100">
+                                        <tr key={String(r.catalogId)} className="border-b border-[color:var(--wf-border-subtle)]/70">
+                                            <td className="px-3 py-2 text-[color:var(--wf-text-strong)]">
                                                 <div className="font-semibold">{r.name}</div>
                                             </td>
-                                            <td className="px-3 py-2 text-right text-slate-200">{r.personalNeed.toLocaleString()}</td>
-                                            <td className="px-3 py-2 text-right text-slate-200">{r.requirementsNeed.toLocaleString()}</td>
-                                            <td className="px-3 py-2 text-right text-slate-100 font-semibold">{r.totalNeed.toLocaleString()}</td>
-                                            <td className="px-3 py-2 text-right text-slate-200">{r.have.toLocaleString()}</td>
-                                            <td className="px-3 py-2 text-right text-slate-100 font-semibold">{r.remaining.toLocaleString()}</td>
+                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.personalNeed.toLocaleString()}</td>
+                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.requirementsNeed.toLocaleString()}</td>
+                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text-strong)] font-semibold">{r.totalNeed.toLocaleString()}</td>
+                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.have.toLocaleString()}</td>
+                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text-strong)] font-semibold">{r.remaining.toLocaleString()}</td>
                                         </tr>
                                     ))}
                                 </tbody>

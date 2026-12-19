@@ -70,13 +70,13 @@ function renderDesc(text: string, values?: Record<string, string | number>): Rea
       const varName = part.slice(1, -1);
       const resolved = values?.[varName] ?? values?.[varName.toLowerCase()];
       if (resolved !== undefined) {
-        nodes.push(<span key={i} className="text-slate-100 font-semibold">{resolved}</span>);
+        nodes.push(<span key={i} className="text-[color:var(--wf-text-strong)] font-semibold">{resolved}</span>);
       } else {
         const label = varName.toLowerCase().replace(/_/g, " ");
         nodes.push(
           <span
             key={i}
-            className="inline-flex items-center rounded px-1 text-[10px] font-mono bg-slate-700/60 text-slate-400 border border-slate-600/50 mx-0.5"
+            className="inline-flex items-center rounded px-1 text-[10px] font-mono bg-slate-700/60 text-[color:var(--wf-text-muted)] border border-slate-600/50 mx-0.5"
             title="Exact value scales with Warframe stats and mods"
           >
             {label}
@@ -173,7 +173,7 @@ export function InventoryDetailPanel({
   const blockingReasons = sourceAccess.missing.map(describeAcquisitionPrerequisite);
   const isOwned = safeInt(counts[String(selectedDetailId)] ?? 0, 0) > 0;
   const isMastered = checkMastered(mastered, overLevelMastered, String(selectedDetailId), resolveRecordPath(rec));
-  const availColor = avail === "available" ? "text-emerald-400" : avail === "partial" ? "text-amber-400" : avail === "unknown" ? "text-slate-400" : "text-rose-400";
+  const availColor = avail === "available" ? "text-emerald-400" : avail === "partial" ? "text-amber-400" : avail === "unknown" ? "text-[color:var(--wf-text-muted)]" : "text-rose-400";
   const availLabel = avail === "available" ? "Available" : avail === "partial" ? "Partial Access" : avail === "unknown" ? "Unverified" : "Blocked";
   const accessExplanation = avail === "available" ? "The recorded source requirements are satisfied for your current progression." : avail === "partial" ? "At least one source is accessible. Other methods may be gated or unverified." : avail === "unknown" ? "Source access could not be verified from the recorded progression." : "Recorded sources are unavailable or require additional progression.";
   const cat = allE?.category ?? "";
@@ -217,10 +217,10 @@ export function InventoryDetailPanel({
                   className="overflow-hidden"
                 />
                 {allE?.description ? (
-                  <div className="-mt-2 px-1 text-sm leading-7 text-slate-300">
+                  <div className="-mt-2 px-1 text-sm leading-7 text-[color:var(--wf-text)]">
                     {renderDesc(allE.description, allE.required !== undefined ? { COUNT: allE.required } : undefined)}
                     {allE?.passiveDescription ? (
-                      <div className="mt-2 text-xs italic text-slate-500">
+                      <div className="mt-2 text-xs italic text-[color:var(--wf-text-dim)]">
                         Passive: {renderDesc(allE.passiveDescription)}
                       </div>
                     ) : null}
@@ -237,14 +237,14 @@ export function InventoryDetailPanel({
                       loading="lazy"
                     />
                   ) : (
-                    <div className="flex min-h-[380px] items-center justify-center px-6 text-center text-sm text-slate-500">
+                    <div className="flex min-h-[380px] items-center justify-center px-6 text-center text-sm text-[color:var(--wf-text-dim)]">
                       No artwork available for this item.
                     </div>
                   )}
                 </div>
                 <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5">
                   <div className="flex items-center justify-between gap-3">
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Status + Availability</div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Status + Availability</div>
                     <WikiLink name={name} />
                   </div>
                   <div className="mt-4 flex items-center gap-2 flex-wrap">
@@ -264,7 +264,7 @@ export function InventoryDetailPanel({
                       </span>
                     )}
                     {allE?.tradable && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded border border-slate-600 bg-slate-800 text-slate-400">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded border border-slate-600 bg-slate-800 text-[color:var(--wf-text-muted)]">
                         Tradable
                       </span>
                     )}
@@ -390,15 +390,15 @@ export function InventoryDetailPanel({
                             className="rounded-lg border border-slate-800 bg-slate-900/40 px-3 py-2"
                           >
                             <div className="flex items-center gap-2 mb-0.5">
-                              <span className="text-[10px] text-slate-600 font-mono">
+                              <span className="text-[10px] text-[color:var(--wf-text-dim)] font-mono">
                                 {i + 1}
                               </span>
-                              <span className="text-xs font-semibold text-slate-200">
+                              <span className="text-xs font-semibold text-[color:var(--wf-text)]">
                                 {ab.name}
                               </span>
                               <WikiLink name={ab.name} />
                             </div>
-                            <p className="text-[11px] text-slate-400 leading-relaxed">
+                            <p className="text-[11px] text-[color:var(--wf-text-muted)] leading-relaxed">
                               {renderDesc(ab.description)}
                             </p>
                           </div>
@@ -417,13 +417,13 @@ export function InventoryDetailPanel({
                           {allE.polarities.map((p, i) => (
                             <span
                               key={i}
-                              className="text-xs rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-slate-300"
+                              className="text-xs rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[color:var(--wf-text)]"
                             >
                               {POLARITY_LABELS[p] ?? p}
                             </span>
                           ))}
                           {allE.aura && (
-                            <span className="text-xs rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-slate-300">
+                            <span className="text-xs rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[color:var(--wf-text)]">
                               Aura: {POLARITY_LABELS[allE.aura] ?? allE.aura}
                             </span>
                           )}
@@ -555,10 +555,10 @@ export function InventoryDetailPanel({
                             key={type}
                             className="flex items-center justify-between rounded border border-slate-800 bg-slate-900/40 px-2 py-1"
                           >
-                            <span className="text-[11px] text-slate-400 capitalize">
+                            <span className="text-[11px] text-[color:var(--wf-text-muted)] capitalize">
                               {type}
                             </span>
-                            <span className="text-[11px] font-mono text-slate-200">
+                            <span className="text-[11px] font-mono text-[color:var(--wf-text)]">
                               {val.toFixed(1)}
                             </span>
                           </div>
@@ -690,8 +690,8 @@ export function InventoryDetailPanel({
                 <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5 2xl:col-span-2">
                   <div className="flex flex-wrap items-end justify-between gap-3">
                     <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Components</div>
-                      <div className="mt-1 text-sm text-slate-400">Scan the crafting pieces up top, then inspect one shared acquisition panel below instead of parsing a mini source browser in every card.</div>
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Components</div>
+                      <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Scan the crafting pieces up top, then inspect one shared acquisition panel below instead of parsing a mini source browser in every card.</div>
                     </div>
                   </div>
                   <div className="mt-5">
@@ -716,9 +716,9 @@ export function InventoryDetailPanel({
                                   <div className="flex items-start justify-between gap-3">
                                     <div className="min-w-0">
                                       <div className="flex items-center gap-2">
-                                        <span className="truncate text-lg font-semibold text-slate-100">{comp.name}</span>
+                                        <span className="truncate text-lg font-semibold text-[color:var(--wf-text-strong)]">{comp.name}</span>
                                         {comp.itemCount && comp.itemCount > 1 ? (
-                                          <span className="rounded-full border border-slate-700/70 bg-slate-950/70 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                                          <span className="rounded-full border border-slate-700/70 bg-slate-950/70 px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
                                             ×{comp.itemCount}
                                           </span>
                                         ) : null}
@@ -729,7 +729,7 @@ export function InventoryDetailPanel({
                                             rel="noopener noreferrer"
                                             title={`Find ${comp.name} on the ${name} wiki page`}
                                             onClick={(event) => event.stopPropagation()}
-                                            className="shrink-0 text-slate-600 hover:text-slate-300 transition-colors"
+                                            className="shrink-0 text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] transition-colors"
                                           >
                                             <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -752,25 +752,25 @@ export function InventoryDetailPanel({
                                         className="mb-3 flex items-center justify-between gap-3"
                                         onClick={(event) => event.stopPropagation()}
                                       >
-                                        <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                        <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
                                           Owned
                                         </div>
                                         <div className="flex items-center overflow-hidden rounded-xl border border-slate-700 bg-slate-950/80">
                                           <button
                                             type="button"
-                                            className="flex h-8 w-8 items-center justify-center text-base text-slate-400 transition hover:bg-slate-900 hover:text-slate-100 disabled:opacity-35"
+                                            className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-slate-900 hover:text-[color:var(--wf-text-strong)] disabled:opacity-35"
                                             onClick={() => setCount(String(model.catalogId), Math.max(0, model.ownedCount - 1))}
                                             disabled={model.ownedCount <= 0}
                                             aria-label={`Decrease owned ${comp.name}`}
                                           >
                                             -
                                           </button>
-                                          <div className="min-w-[3rem] px-3 text-center text-sm font-semibold text-slate-100">
+                                          <div className="min-w-[3rem] px-3 text-center text-sm font-semibold text-[color:var(--wf-text-strong)]">
                                             {model.ownedCount}
                                           </div>
                                           <button
                                             type="button"
-                                            className="flex h-8 w-8 items-center justify-center text-base text-slate-400 transition hover:bg-slate-900 hover:text-slate-100"
+                                            className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-slate-900 hover:text-[color:var(--wf-text-strong)]"
                                             onClick={() => setCount(String(model.catalogId), model.ownedCount + 1)}
                                             aria-label={`Increase owned ${comp.name}`}
                                           >
@@ -791,9 +791,9 @@ export function InventoryDetailPanel({
                               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800/70 px-5 py-4">
                                 <div>
                                   <div className="flex items-center gap-2">
-                                    <div className="text-lg font-semibold text-slate-100">{activeComponent.component.name}</div>
+                                    <div className="text-lg font-semibold text-[color:var(--wf-text-strong)]">{activeComponent.component.name}</div>
                                     {activeComponent.component.itemCount && activeComponent.component.itemCount > 1 ? (
-                                      <span className="rounded-full border border-slate-700/70 bg-slate-950/70 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                                      <span className="rounded-full border border-slate-700/70 bg-slate-950/70 px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
                                         ×{activeComponent.component.itemCount}
                                       </span>
                                     ) : null}
@@ -801,25 +801,25 @@ export function InventoryDetailPanel({
 
                                   {activeComponent.catalogId ? (
                                     <div className="mt-3 flex items-center gap-3">
-                                      <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                      <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
                                         Owned
                                       </div>
                                       <div className="flex items-center overflow-hidden rounded-xl border border-slate-700 bg-slate-950/80">
                                         <button
                                           type="button"
-                                          className="flex h-8 w-8 items-center justify-center text-base text-slate-400 transition hover:bg-slate-900 hover:text-slate-100 disabled:opacity-35"
+                                          className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-slate-900 hover:text-[color:var(--wf-text-strong)] disabled:opacity-35"
                                           onClick={() => setCount(String(activeComponent.catalogId), Math.max(0, activeComponent.ownedCount - 1))}
                                           disabled={activeComponent.ownedCount <= 0}
                                           aria-label={`Decrease owned ${activeComponent.component.name}`}
                                         >
                                           -
                                         </button>
-                                        <div className="min-w-[3rem] px-3 text-center text-sm font-semibold text-slate-100">
+                                        <div className="min-w-[3rem] px-3 text-center text-sm font-semibold text-[color:var(--wf-text-strong)]">
                                           {activeComponent.ownedCount}
                                         </div>
                                         <button
                                           type="button"
-                                          className="flex h-8 w-8 items-center justify-center text-base text-slate-400 transition hover:bg-slate-900 hover:text-slate-100"
+                                          className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-slate-900 hover:text-[color:var(--wf-text-strong)]"
                                           onClick={() => setCount(String(activeComponent.catalogId), activeComponent.ownedCount + 1)}
                                           aria-label={`Increase owned ${activeComponent.component.name}`}
                                         >
@@ -843,7 +843,7 @@ export function InventoryDetailPanel({
                           ) : null}
                         </div>
                       ) : (
-                        <div className="rounded-[24px] border border-dashed border-slate-800/60 px-4 py-6 text-sm text-slate-500">
+                        <div className="rounded-[24px] border border-dashed border-slate-800/60 px-4 py-6 text-sm text-[color:var(--wf-text-dim)]">
                           No component data available.
                         </div>
                       )}

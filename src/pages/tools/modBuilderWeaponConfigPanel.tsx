@@ -3,6 +3,7 @@ import type { IncarnonTier, IncarnonWeaponRecord } from "../../domain/catalog/in
 import type { WeaponEntry } from "../../domain/catalog/weaponCatalog";
 import { maxWeaponRank } from "../../domain/logic/capacityCalc";
 import { fmt } from "./modBuilderExport";
+import { InfoHint } from "../../ui/components/InfoHint";
 import {
     INCARNON_TIER_LABELS,
     INCARNON_TIER_ORDER,
@@ -88,38 +89,33 @@ export function ModBuilderWeaponConfigPanel({
                         <div
                             key={t.label}
                             title={t.desc}
-                            onClick={() => t.set(!t.active)}
                             className={[
-                                "cursor-pointer rounded-lg border px-2.5 py-1.5 text-[11px] transition-colors",
-                                t.active ? "border-sky-700/60 bg-sky-950/20 text-sky-300" : "border-slate-700 bg-slate-900/40 text-slate-500 hover:border-slate-600 hover:text-slate-300",
+                                "rounded-lg border px-2.5 py-1.5 text-[11px] transition-colors",
+                                t.active ? "border-sky-700/60 bg-sky-950/20 text-sky-300" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text)]",
                             ].join(" ")}
                         >
-                            <div className="flex items-center justify-between gap-3">
-                                <button
-                                    type="button"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        t.set(!t.active);
-                                    }}
-                                    className="flex min-w-0 items-center gap-1.5 text-left"
-                                >
-                                    <span className={["w-3 h-3 rounded-full border flex items-center justify-center shrink-0",
-                                        t.active ? "border-sky-400 bg-sky-400" : "border-slate-600"].join(" ")}>
-                                        {t.active && <span className="text-slate-900 text-[8px]">&#10003;</span>}
-                                    </span>
-                                    <span className="font-semibold">{t.label}</span>
-                                </button>
-                                {t.active && (
-                                    <label
-                                        className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-sky-200/85"
-                                        onClick={(e) => e.stopPropagation()}
+                            <div className="flex items-center justify-between gap-2">
+                                <div className="flex min-w-0 items-center gap-1.5">
+                                    <button
+                                        type="button"
+                                        onClick={() => t.set(!t.active)}
+                                        className="flex min-w-0 items-center gap-1.5 text-left"
                                     >
+                                        <span className={["w-3 h-3 rounded-full border flex items-center justify-center shrink-0",
+                                            t.active ? "border-sky-400 bg-sky-400" : "border-[color:var(--wf-border-strong)]"].join(" ")}>
+                                            {t.active && <span className="text-[color:var(--wf-bg-app)] text-[8px]">&#10003;</span>}
+                                        </span>
+                                        <span className="font-semibold">{t.label}</span>
+                                    </button>
+                                    <InfoHint label={`${t.label} details`}>{t.desc}</InfoHint>
+                                </div>
+                                {t.active && (
+                                    <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-sky-200/85">
                                         <span>Max:</span>
                                         <select
                                             value={maxFormaAllowed}
                                             onChange={(e) => setMaxFormaAllowed(Math.max(1, Math.min(maxOptimizerForma, Number(e.target.value) || 1)))}
-                                            onClick={(e) => e.stopPropagation()}
-                                            className="rounded-md border border-sky-700/60 bg-slate-950/85 px-2 py-1 text-[11px] font-semibold text-slate-100 outline-none transition-colors focus:border-sky-500"
+                                            className="rounded-md border border-sky-700/60 bg-[color:var(--wf-surface-input)]/85 px-2 py-1 text-[11px] font-semibold text-[color:var(--wf-text-strong)] outline-none transition-colors focus:border-sky-500"
                                         >
                                             {Array.from({ length: maxOptimizerForma }, (_, index) => index + 1).map((count) => (
                                                 <option key={count} value={count}>
@@ -132,45 +128,55 @@ export function ModBuilderWeaponConfigPanel({
                             </div>
                         </div>
                     ) : (
-                        <button key={t.label} onClick={() => t.set(!t.active)} title={t.desc}
-                            disabled={t.label === "Optimize Valence Element" && buildCfg.weaponRank < 40}
-                            className={["rounded-lg border px-2.5 py-1.5 text-[11px] text-left transition-colors",
-                                t.active ? "border-sky-700/60 bg-sky-950/20 text-sky-300" : "border-slate-700 bg-slate-900/40 text-slate-500 hover:border-slate-600 hover:text-slate-300",
-                                t.label === "Optimize Valence Element" && buildCfg.weaponRank < 40 ? "opacity-50 cursor-not-allowed" : "",
-                            ].join(" ")}>
-                            <div className="flex items-center gap-1.5">
+                        <div
+                            key={t.label}
+                            title={t.desc}
+                            className={["flex items-center justify-between gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] transition-colors",
+                                t.active ? "border-sky-700/60 bg-sky-950/20 text-sky-300" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text)]",
+                                t.label === "Optimize Valence Element" && buildCfg.weaponRank < 40 ? "opacity-50" : "",
+                            ].join(" ")}
+                        >
+                            <button
+                                type="button"
+                                onClick={() => t.set(!t.active)}
+                                disabled={t.label === "Optimize Valence Element" && buildCfg.weaponRank < 40}
+                                className={["flex min-w-0 flex-1 items-center gap-1.5 text-left",
+                                    t.label === "Optimize Valence Element" && buildCfg.weaponRank < 40 ? "cursor-not-allowed" : "",
+                                ].join(" ")}
+                            >
                                 <span className={["w-3 h-3 rounded-full border flex items-center justify-center shrink-0",
-                                    t.active ? "border-sky-400 bg-sky-400" : "border-slate-600"].join(" ")}>
-                                    {t.active && <span className="text-slate-900 text-[8px]">&#10003;</span>}
+                                    t.active ? "border-sky-400 bg-sky-400" : "border-[color:var(--wf-border-strong)]"].join(" ")}>
+                                    {t.active && <span className="text-[color:var(--wf-bg-app)] text-[8px]">&#10003;</span>}
                                 </span>
                                 <span className="font-semibold">{t.label}</span>
-                            </div>
-                        </button>
+                            </button>
+                            <InfoHint label={`${t.label} details`}>{t.desc}</InfoHint>
+                        </div>
                     )
                 ))}
             </div>
             <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                     <div>
-                        <label className="text-[10px] uppercase tracking-wide text-slate-500 block mb-1.5">Weapon Rank</label>
+                        <label className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-muted)] block mb-1.5">Weapon Rank</label>
                         <div className="flex items-center gap-2">
                             <input type="range" min={0} max={maxWeaponRank(weapon?.canOverLevel ?? false)} value={buildCfg.weaponRank}
                                 onChange={e => setBuildCfg(p => ({ ...p, weaponRank: +e.target.value }))} className="flex-1 accent-sky-500" />
-                            <span className="text-sm font-mono text-slate-200 w-7 text-right">{buildCfg.weaponRank}</span>
+                            <span className="text-sm font-mono text-[color:var(--wf-text)] w-7 text-right">{buildCfg.weaponRank}</span>
                         </div>
                     </div>
                     <div>
-                        <label className="text-[10px] uppercase tracking-wide text-slate-500 block mb-1.5">Mastery Rank</label>
+                        <label className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-muted)] block mb-1.5">Mastery Rank</label>
                         <div className="flex items-center gap-2">
                             <input type="range" min={0} max={40} value={buildCfg.masteryRank}
                                 onChange={e => setBuildCfg(p => ({ ...p, masteryRank: +e.target.value }))} className="flex-1 accent-sky-500" />
-                            <span className="text-sm font-mono text-slate-200 w-7 text-right">{buildCfg.masteryRank}</span>
+                            <span className="text-sm font-mono text-[color:var(--wf-text)] w-7 text-right">{buildCfg.masteryRank}</span>
                         </div>
                     </div>
                     {weapon?.isProgenitorWeapon && (
                         <>
                             <div>
-                                <label className="text-[10px] uppercase tracking-wide text-slate-500 block mb-1.5">Valence Bonus</label>
+                                <label className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-muted)] block mb-1.5">Valence Bonus</label>
                                 <div className="flex items-center gap-2">
                                     <input
                                         type="range"
@@ -181,15 +187,15 @@ export function ModBuilderWeaponConfigPanel({
                                         onChange={e => setBuildCfg(p => ({ ...p, valenceBonusPct: Math.max(0, Math.min(0.6, +e.target.value / 100)) }))}
                                         className="flex-1 accent-sky-500"
                                     />
-                                    <span className="text-sm font-mono text-slate-200 w-12 text-right">{Math.round(buildCfg.valenceBonusPct * 100)}%</span>
+                                    <span className="text-sm font-mono text-[color:var(--wf-text)] w-12 text-right">{Math.round(buildCfg.valenceBonusPct * 100)}%</span>
                                 </div>
                             </div>
                             <div>
-                                <label className="text-[10px] uppercase tracking-wide text-slate-500 block mb-1.5">Valence Element</label>
+                                <label className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-muted)] block mb-1.5">Valence Element</label>
                                 <select
                                     value={buildCfg.valenceElement}
                                     onChange={e => setBuildCfg(p => ({ ...p, valenceElement: e.target.value as ValenceElement }))}
-                                    className="w-full rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-100"
+                                    className="w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/70 px-3 py-2 text-sm text-[color:var(--wf-text-strong)]"
                                 >
                                     {VALENCE_ELEMENTS.map(option => (
                                         <option key={option.key} value={option.key}>{option.label}</option>
@@ -204,13 +210,13 @@ export function ModBuilderWeaponConfigPanel({
                                 <div className="flex flex-wrap items-center justify-between gap-4">
                                     <div>
                                         <div className="text-[10px] uppercase tracking-[0.3em] text-[color:var(--wf-accent-text)]">Incarnon Evolution Path</div>
-                                        <div className="mt-1 text-xs text-slate-400">
+                                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
                                             Choose a path; only modeled effects change stats or optimizer scores. Unmodeled lines are marked in each perk.
                                         </div>
                                         {incarnonRecord.incarnonAmmoCapacity !== undefined && (
-                                            <div className="mt-2 text-xs leading-relaxed text-slate-400">
-                                                Wiki-listed Incarnon capacity: {fmt(incarnonRecord.incarnonAmmoCapacity, 0)} rounds. The encounter uses one full charge, stops firing when it is spent, and resolves status effects already applied. Reversion and charge-building are not simulated.{" "}
-                                                <a href={incarnonRecord.wikiUrl} target="_blank" rel="noreferrer" className="text-sky-400 underline underline-offset-2">Wiki source</a>
+                                            <div className="mt-2 flex items-center gap-1.5 text-xs text-[color:var(--wf-text-muted)]">
+                                                <span>Incarnon capacity: {fmt(incarnonRecord.incarnonAmmoCapacity, 0)} rounds</span>
+                                                <InfoHint label="Incarnon capacity details">Wiki-listed Incarnon capacity: {fmt(incarnonRecord.incarnonAmmoCapacity, 0)} rounds. The encounter uses one full charge, stops firing when it is spent, and resolves status effects already applied. Reversion and charge-building are not simulated. <a href={incarnonRecord.wikiUrl} target="_blank" rel="noreferrer" className="text-[color:var(--wf-accent-text)] underline">Wiki source</a></InfoHint>
                                             </div>
                                         )}
                                     </div>
@@ -224,7 +230,7 @@ export function ModBuilderWeaponConfigPanel({
                                                 return (
                                                     <span
                                                         key={tierNumber}
-                                                        className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-800 bg-slate-950/40 text-sm font-semibold tracking-[0.14em] text-slate-600"
+                                                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/40 text-sm font-semibold tracking-[0.14em] text-[color:var(--wf-text-dim)]"
                                                     >
                                                         {INCARNON_TIER_LABELS[tierNumber]}
                                                     </span>

@@ -15,6 +15,7 @@ export type PageKey =
     | "prereqs"
     | "syndicates"
     | "goals"
+    | "mastery"
     | "requirements"
     | "handbook"
     | "imports"

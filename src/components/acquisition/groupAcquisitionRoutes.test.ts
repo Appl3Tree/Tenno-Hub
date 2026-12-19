@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
-import { groupAcquisitionRoutes, groupRewardQuantityRoutes, isRewardQuantityGroup } from "./groupAcquisitionRoutes";
+import { dedupeAcquisitionRoutes, groupAcquisitionRoutes, groupRewardQuantityRoutes, isRewardQuantityGroup } from "./groupAcquisitionRoutes";
 
 function route(id: string, mode = "Capture"): AcquisitionRoute {
     return { id, rewardItemId: "items:/Lotus/Test", sourceId: "data:node/" + id, sourceKind: "mission",
@@ -48,4 +48,33 @@ it("keeps independent rolls, duplicate quantities and different tables separate"
     const timed = { ...base, id: "timed", quantityMin: 4, quantityMax: 4, rewardDurationSeconds: 86400 };
     const independent = { ...base, id: "d", chance: { kind: "known" as const, value: .2, semantics: "independent-roll" as const } };
     expect(groupRewardQuantityRoutes([[base], [duplicate], [other], [independent], [timed]])).toEqual([[base], [duplicate], [other], [independent], [timed]]);
+});
+
+it("collapses legacy and canonical vendor source aliases into a single route while keeping distinct offers", () => {
+    const vendorBase = {
+        ...route("v1"),
+        sourceKind: "vendor" as const,
+        sourceId: "data:vendor/syndicate/ostron",
+        context: { vendorId: "data:vendor/syndicate/ostron" },
+        chance: { kind: "known" as const, value: 1, semantics: "guaranteed" as const },
+        costs: [{ currencyId: "currency:standing/ostron", amount: 5000 }],
+        costsDisposition: "known" as const,
+        evidence: [],
+    } as AcquisitionRoute;
+    const vendorCanonicalDuplicate = {
+        ...vendorBase,
+        id: "v2",
+        sourceId: "data:vendor/cetus/ostron",
+        context: { vendorId: "data:vendor/cetus/ostron" },
+    };
+    const distinctCost = {
+        ...vendorCanonicalDuplicate,
+        id: "v3",
+        costs: [{ currencyId: "currency:standing/ostron", amount: 10000 }],
+    };
+
+    const deduped = dedupeAcquisitionRoutes([vendorBase, vendorCanonicalDuplicate, distinctCost]);
+    expect(deduped).toHaveLength(2);
+    expect(deduped[0]!.sourceId).toBe("data:vendor/cetus/ostron");
+    expect(groupAcquisitionRoutes([vendorBase, vendorCanonicalDuplicate, distinctCost])).toHaveLength(2);
 });

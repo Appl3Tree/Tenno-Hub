@@ -108,6 +108,11 @@ const PAGE_ICONS: Record<string, React.ReactNode> = {
             <path d="M15 7a4 4 0 1 0-6 3.46V14h4v-3.54A4 4 0 0 0 15 7z" />
         </svg>
     ),
+    mastery: (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 2l3.5 7 7.5 1-5.5 5.2 1.3 7.3L12 19l-6.8 3.5 1.3-7.3L1 10l7.5-1L12 2z" />
+        </svg>
+    ),
     intrinsics: (
         <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />

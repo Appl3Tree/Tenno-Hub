@@ -16,6 +16,7 @@ export const NAV_ROUTES: NavRoute[] = [
     { key: "world_state", label: "World State", shortLabel: "World", desc: "Live cycles, missions, fissures, and events.", mode: "command" },
 
     { key: "goals", label: "Goals", desc: "Personal goal portfolio.", mode: "progression" },
+    { key: "mastery", label: "Mastery", shortLabel: "MR", desc: "XP to next Mastery Rank and unmastered items ready to craft now.", mode: "progression" },
     { key: "prereqs", label: "Prerequisites", shortLabel: "Prereqs", desc: "Quest and system unlock tracking.", mode: "progression" },
     { key: "syndicates", label: "Syndicates", shortLabel: "Syndis", desc: "Syndicate standing and ranks.", mode: "progression" },
     { key: "intrinsics", label: "Intrinsics", desc: "Railjack and Duviri intrinsic progression.", mode: "progression" },

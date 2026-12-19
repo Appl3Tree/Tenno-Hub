@@ -7,9 +7,11 @@ import { CloudBoundary } from "../cloud/CloudAccount";
 import type { PageKey } from "../domain/models/userState";
 import { buildSearchDetailHash, parseSearchDetailHash, type SearchDetailRef } from "../domain/search/searchDetailHash";
 import { appendSearchDetailRef, searchDetailRefsEqual, syncSearchDetailStack } from "../domain/search/searchDetailNavigation";
+import { buildRouteHash, normalizePageKey, parseRouteHash } from "./routeHash";
 
 const Dashboard = lazy(() => import("../pages/Dashboard"));
 const AccountProfile = lazy(() => import("../pages/AccountProfile"));
+const Mastery = lazy(() => import("../pages/Mastery"));
 const WorldState = lazy(() => import("../pages/WorldState"));
 const SearchDetail = lazy(() => import("../pages/SearchDetail"));
 const Inventory = lazy(() => import("../pages/Inventory"));
@@ -43,6 +45,7 @@ const PAGE_COMPONENTS: Record<PageKey, React.ComponentType> = {
     prereqs: Prerequisites,
     syndicates: Syndicates,
     goals: Goals,
+    mastery: Mastery,
     requirements: Requirements,
     handbook: Handbook,
     imports: Imports,
@@ -96,7 +99,7 @@ function useDevStartupValidation() {
     }
 }
 
-function useSearchDetailState(): [SearchDetailRef | null, () => void, (ref: SearchDetailRef, options?: { reset?: boolean }) => void, boolean, () => void] {
+function useSearchDetailState(activePage: PageKey): [SearchDetailRef | null, () => void, (ref: SearchDetailRef, options?: { reset?: boolean }) => void, boolean, () => void] {
     const [stack, setStack] = useState<SearchDetailRef[]>(() => {
         const initial = parseSearchDetailHash(window.location.hash);
         return initial ? [initial] : [];
@@ -121,7 +124,12 @@ function useSearchDetailState(): [SearchDetailRef | null, () => void, (ref: Sear
         if (historyState?.tennoHubSearchDetail) {
             window.history.go(-Math.max(stack.length, 1));
         } else {
-            window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+            const fallbackHash = buildRouteHash(activePage);
+            window.history.replaceState(
+                { tennoHubRoute: normalizePageKey(activePage) },
+                "",
+                `${window.location.pathname}${window.location.search}${fallbackHash}`,
+            );
         }
         setStack([]);
     }
@@ -259,11 +267,68 @@ function SearchDetailPanel(props: { detailRef: SearchDetailRef; onClose: () => v
     );
 }
 
+function useRouteHashSync(activePage: PageKey, setActivePage: (page: PageKey) => void) {
+    const initializedRef = useRef(false);
+    const activePageRef = useRef(activePage);
+
+    useEffect(() => {
+        activePageRef.current = activePage;
+    }, [activePage]);
+
+    // 1. Hydrate from incoming hash URL on mount + keep store synced on Back/Forward
+    useEffect(() => {
+        function applyHashToStore() {
+            if (parseSearchDetailHash(window.location.hash)) return;
+            const parsed = parseRouteHash(window.location.hash);
+            if (!parsed) return;
+            if (normalizePageKey(activePageRef.current) !== parsed.page) {
+                setActivePage(parsed.page);
+            }
+        }
+
+        applyHashToStore();
+        window.addEventListener("hashchange", applyHashToStore);
+        window.addEventListener("popstate", applyHashToStore);
+        return () => {
+            window.removeEventListener("hashchange", applyHashToStore);
+            window.removeEventListener("popstate", applyHashToStore);
+        };
+    }, [setActivePage]);
+
+    // 2. Push/replace hash URL when activePage changes in Zustand
+    useEffect(() => {
+        const normalized = normalizePageKey(activePage);
+        if (parseSearchDetailHash(window.location.hash)) {
+            initializedRef.current = true;
+            return;
+        }
+        const parsed = parseRouteHash(window.location.hash);
+        if (parsed && parsed.page === normalized) {
+            initializedRef.current = true;
+            return;
+        }
+        // On initial mount with an incoming valid hash route, wait for mount hydration above
+        if (!initializedRef.current && parsed) {
+            initializedRef.current = true;
+            return;
+        }
+        const nextUrl = `${window.location.pathname}${window.location.search}${buildRouteHash(normalized)}`;
+        if (!initializedRef.current) {
+            initializedRef.current = true;
+            window.history.replaceState({ tennoHubRoute: normalized }, "", nextUrl);
+        } else {
+            window.history.pushState({ tennoHubRoute: normalized }, "", nextUrl);
+        }
+    }, [activePage]);
+}
+
 function AppWorkspace() {
     useDevStartupValidation();
-    const [searchDetailRef, closeSearchDetail, navigateSearchDetail, canGoBackSearchDetail, goBackSearchDetail] = useSearchDetailState();
     const activePage = useTrackerStore((s) => s.state.ui.activePage);
-    const ActivePage = PAGE_COMPONENTS[activePage];
+    const setActivePage = useTrackerStore((s) => s.setActivePage);
+    useRouteHashSync(activePage, setActivePage);
+    const [searchDetailRef, closeSearchDetail, navigateSearchDetail, canGoBackSearchDetail, goBackSearchDetail] = useSearchDetailState(activePage);
+    const ActivePage = PAGE_COMPONENTS[activePage] ?? Dashboard;
 
     return (
         <div className="wf-app-root min-h-screen bg-[color:var(--wf-bg-app)] text-[color:var(--wf-text)]">

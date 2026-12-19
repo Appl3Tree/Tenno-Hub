@@ -10,6 +10,8 @@ import DailyAllowanceSummary from "../components/account/DailyAllowanceSummary";
 import DashboardWorldState from "../components/DashboardWorldState";
 import DashboardWeeklyInitiative from "../components/DashboardWeeklyInitiative";
 const DashboardProgressionSection = lazy(() => import("../components/DashboardProgressionSection"));
+const DashboardMasteryStrip = lazy(() => import("../components/DashboardMasteryStrip"));
+import DashboardOnboardingCard from "../components/DashboardOnboardingCard";
 import DailyChecklist from "../components/DailyChecklist";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
@@ -42,7 +44,7 @@ export default function Dashboard() {
                         <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-accent-primary)]">Dashboard</div>
                         <h1 id="dashboard-page-title" className="mt-1 text-xl font-semibold tracking-tight text-[color:var(--wf-text-strong)] sm:text-2xl">Progress and tasks for today</h1>
                         <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                            Pick up a progression unlock, update your checklist, or review daily resets. Live activity details are in World State.
+                            Plan your next unlock, checklist, and daily reset at a glance.
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -50,6 +52,7 @@ export default function Dashboard() {
                         <WorkspaceAction onClick={() => setActivePage("requirements")}>Farming</WorkspaceAction>
                         <WorkspaceAction onClick={() => setActivePage("build_planner")}>Build Planner</WorkspaceAction>
                         <WorkspaceAction onClick={() => setActivePage("world_state")}>World State</WorkspaceAction>
+                        <WorkspaceAction onClick={() => setActivePage("mastery")}>Mastery</WorkspaceAction>
                     </div>
                 </div>
 
@@ -85,11 +88,17 @@ export default function Dashboard() {
                 </div>
             </WorkspacePanel>
 
+            <DashboardOnboardingCard />
+
             <DashboardWeeklyInitiative onImport={() => setActivePage("imports")} />
 
             <WorkspacePanel className="overflow-hidden rounded-[32px] px-5 py-5 lg:px-6">
                 <div className="grid gap-8 xl:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)]">
-                    <Suspense
+                    <div className="flex min-w-0 flex-col gap-6">
+                        <Suspense fallback={null}>
+                            <DashboardMasteryStrip onOpenMastery={() => setActivePage("mastery")} />
+                        </Suspense>
+                        <Suspense
                         fallback={
                             <div className="min-w-0" aria-busy="true">
                                 <div className="mb-5 flex items-end justify-between gap-4 border-b border-[color:var(--wf-border-subtle)] pb-4">
@@ -111,7 +120,8 @@ export default function Dashboard() {
                             onNavigate={setActivePage}
                             onStepCountChange={setProgressionStepCount}
                         />
-                    </Suspense>
+                        </Suspense>
+                    </div>
 
                     <div className="min-w-0 border-t border-[color:var(--wf-border-subtle)] pt-6 xl:border-l xl:border-t-0 xl:pl-8 xl:pt-0">
                         <div className="mb-5 border-b border-[color:var(--wf-border-subtle)] pb-4">

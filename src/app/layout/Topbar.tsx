@@ -342,14 +342,14 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
 
             {open && (
                 <div id="world-events-popover" role="region" aria-label="World events" className="wf-popover absolute right-0 top-full z-50 mt-1 flex max-h-[85vh] w-80 flex-col overflow-hidden rounded-xl border">
-                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800 shrink-0">
+                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)] shrink-0">
                         <div className="min-w-0">
-                            <span className="text-xs font-semibold text-slate-200">World Events</span>
-                            {fetchedAt && <div className="mt-0.5 text-[9px] text-slate-500">Fetched {new Date(fetchedAt).toLocaleTimeString()}</div>}
-                            {data?.alertsApiTimestamp && <div className="text-[9px] text-slate-500">Alerts API {new Date(data.alertsApiTimestamp).toLocaleString()}</div>}
+                            <span className="text-xs font-semibold text-[color:var(--wf-text)]">World Events</span>
+                            {fetchedAt && <div className="mt-0.5 text-[9px] text-[color:var(--wf-text-dim)]">Fetched {new Date(fetchedAt).toLocaleTimeString()}</div>}
+                            {data?.alertsApiTimestamp && <div className="text-[9px] text-[color:var(--wf-text-dim)]">Alerts API {new Date(data.alertsApiTimestamp).toLocaleString()}</div>}
                         </div>
                         {loading && (
-                            <svg className="w-3 h-3 animate-spin text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <svg className="w-3 h-3 animate-spin text-[color:var(--wf-text-dim)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 .49-4" />
                             </svg>
                         )}
@@ -358,12 +358,12 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                     <div className="p-2 space-y-1 overflow-y-auto flex-1 min-h-0">
                         {error && <div className="rounded-lg border border-amber-800/40 bg-amber-950/20 px-2.5 py-2 text-[10px] text-amber-200">Showing the last successful World State snapshot. Refresh failed.</div>}
                         {!data && !loading && (
-                            <div className="px-2 py-3 text-xs text-slate-500 text-center">No data available.</div>
+                            <div className="px-2 py-3 text-xs text-[color:var(--wf-text-dim)] text-center">No data available.</div>
                         )}
 
                         {!!currentAlerts.length && !isWorldStateCategoryHidden("alerts") && (
-                            <div className="rounded-lg px-3 py-2 bg-slate-900/60">
-                                <div className="text-[10px] font-semibold text-slate-400 mb-1 uppercase tracking-wide">Alerts ({pendingAlerts} pending)</div>
+                            <div className="rounded-lg px-3 py-2 bg-[color:var(--wf-surface-2)]">
+                                <div className="text-[10px] font-semibold text-[color:var(--wf-text-muted)] mb-1 uppercase tracking-wide">Alerts ({pendingAlerts} pending)</div>
                                 <div className="space-y-1.5">
                                     {currentAlerts.slice(0, 5).map((alert) => {
                                         const completionKey = alertCompletionKey(alert);
@@ -371,36 +371,36 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                         const label = alert.description || alert.missionType || "Alert";
                                         if (done) {
                                             return (
-                                                <div key={alert.id} className="border-t border-slate-800/60 pt-1 first:border-0 first:pt-0 flex items-center gap-1.5">
+                                                <div key={alert.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0 flex items-center gap-1.5">
                                                     <span className="text-green-500 text-xs shrink-0" aria-hidden="true">✓</span>
-                                                    <span className="text-[10px] text-slate-500 truncate flex-1 line-through">{label} · {alert.node || "Unknown node"}</span>
-                                                    {alert.expiry && <span className="shrink-0 font-mono text-[9px] text-slate-700">{msToHms(new Date(alert.expiry).getTime() - now)}</span>}
+                                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] truncate flex-1 line-through">{label} · {alert.node || "Unknown node"}</span>
+                                                    {alert.expiry && <span className="shrink-0 font-mono text-[9px] text-[color:var(--wf-text-dim)]">{msToHms(new Date(alert.expiry).getTime() - now)}</span>}
                                                     {completionKey && <button
                                                         type="button"
                                                         onClick={() => setWorldStateActivityInstanceDone(completionKey, false)}
                                                         aria-label={`Mark as not done: ${label}`}
                                                         title="Mark as not done"
-                                                        className="shrink-0 text-[9px] text-slate-700 hover:text-slate-400 transition-colors"
+                                                        className="shrink-0 text-[9px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-muted)] transition-colors"
                                                     >✕</button>}
                                                 </div>
                                             );
                                         }
-                                        return <div key={alert.id} className="border-t border-slate-800/60 pt-1 first:border-0 first:pt-0">
+                                        return <div key={alert.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0">
                                             <div className="flex items-center justify-between gap-2">
-                                                <span className="text-[10px] text-slate-200 truncate">{label} · {alert.node || "Unknown node"}</span>
+                                                <span className="text-[10px] text-[color:var(--wf-text)] truncate">{label} · {alert.node || "Unknown node"}</span>
                                                 <div className="flex items-center gap-1 shrink-0">
-                                                    {alert.expiry && <span className="font-mono text-[9px] text-slate-500">{msToHms(new Date(alert.expiry).getTime() - now)}</span>}
+                                                    {alert.expiry && <span className="font-mono text-[9px] text-[color:var(--wf-text-dim)]">{msToHms(new Date(alert.expiry).getTime() - now)}</span>}
                                                     {completionKey && <button
                                                         type="button"
                                                         onClick={() => setWorldStateActivityInstanceDone(completionKey, true)}
                                                         aria-pressed={false}
                                                         aria-label={`Mark as done: ${label}`}
                                                         title="Mark as done"
-                                                        className="rounded border border-transparent px-1 py-0.5 text-[9px] text-slate-600 transition-colors hover:border-emerald-700/60 hover:text-green-400"
+                                                        className="rounded border border-transparent px-1 py-0.5 text-[9px] text-[color:var(--wf-text-dim)] transition-colors hover:border-emerald-700/60 hover:text-green-400"
                                                     >✓</button>}
                                                 </div>
                                             </div>
-                                            <div className="text-[9px] text-slate-500">{alert.faction}{alert.minEnemyLevel != null ? ` · ${alert.minEnemyLevel}–${alert.maxEnemyLevel ?? alert.minEnemyLevel}` : ""}{alert.reward ? ` · ${alert.reward}` : ""}</div>
+                                            <div className="text-[9px] text-[color:var(--wf-text-dim)]">{alert.faction}{alert.minEnemyLevel != null ? ` · ${alert.minEnemyLevel}–${alert.maxEnemyLevel ?? alert.minEnemyLevel}` : ""}{alert.reward ? ` · ${alert.reward}` : ""}</div>
                                         </div>;
                                     })}
                                 </div>
@@ -411,14 +411,14 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                         {data?.voidTrader && !isWorldStateCategoryHidden("baro") && (
                             <div className={[
                                 "rounded-lg px-3 py-2",
-                                baroActive ? "bg-amber-950/30 border border-amber-800/40" : "bg-slate-900/60",
+                                baroActive ? "bg-amber-950/30 border border-amber-800/40" : "bg-[color:var(--wf-surface-2)]",
                             ].join(" ")}>
                                 <div className="flex items-center justify-between gap-2">
                                     <div>
-                                        <div className={["text-xs font-semibold", baroActive ? "text-amber-300" : "text-slate-300"].join(" ")}>
+                                        <div className={["text-xs font-semibold", baroActive ? "text-amber-300" : "text-[color:var(--wf-text)]"].join(" ")}>
                                             {baroActive ? "● Baro Ki'Teer is HERE" : "Baro Ki'Teer"}
                                         </div>
-                                        <div className="text-[10px] text-slate-500 mt-0.5">
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">
                                             {data.voidTrader.location}
                                         </div>
                                         {baroActive && data.voidTrader.inventory.length > 0 && (
@@ -429,14 +429,14 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                     </div>
                                     <div className="text-right shrink-0">
                                         {baroActive ? (
-                                            <div className="text-[10px] text-slate-400">
+                                            <div className="text-[10px] text-[color:var(--wf-text-muted)]">
                                                 Leaves<br />
                                                 <span className="font-mono text-amber-300/80">{msToHms(new Date(data.voidTrader.expiry).getTime() - now)}</span>
                                             </div>
                                         ) : baroDue ? (
-                                            <div className="text-[10px] text-slate-400">
+                                            <div className="text-[10px] text-[color:var(--wf-text-muted)]">
                                                 Arrives<br />
-                                                <span className="font-mono text-slate-300">{msToHms(baroMs)}</span>
+                                                <span className="font-mono text-[color:var(--wf-text)]">{msToHms(baroMs)}</span>
                                             </div>
                                         ) : null}
                                     </div>
@@ -465,7 +465,7 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                                     const free = item.ducats === 0;
                                                     return (
                                                         <div key={i} className={["flex items-center justify-between gap-1 rounded px-1.5 py-0.5", free ? "bg-green-950/30" : ""].join(" ")}>
-                                                            <span className={["text-[10px] min-w-0 truncate", free ? "text-green-200" : "text-slate-300"].join(" ")}>{item.item}</span>
+                                                            <span className={["text-[10px] min-w-0 truncate", free ? "text-green-200" : "text-[color:var(--wf-text)]"].join(" ")}>{item.item}</span>
                                                             <span className={["text-[10px] shrink-0 whitespace-nowrap", free ? "text-green-300 font-semibold" : "text-amber-300/70"].join(" ")}>
                                                                 {free ? "FREE" : `${item.ducats}duc`} +{item.credits.toLocaleString()}cr
                                                             </span>
@@ -483,15 +483,15 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                         {data?.vaultTrader && !isWorldStateCategoryHidden("varzia") && (
                             <div className={[
                                 "rounded-lg px-3 py-2",
-                                varziaActive ? "bg-violet-950/30 border border-violet-800/40" : "bg-slate-900/60",
+                                varziaActive ? "bg-violet-950/30 border border-violet-800/40" : "bg-[color:var(--wf-surface-2)]",
                             ].join(" ")}>
                                 <div className="flex items-center justify-between gap-2">
                                     <div>
-                                        <div className={["text-xs font-semibold", varziaActive ? "text-violet-300" : "text-slate-400"].join(" ")}>
+                                        <div className={["text-xs font-semibold", varziaActive ? "text-violet-300" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
                                             {varziaActive ? "● Varzia Active" : "Varzia"} — Primed Resurgence
                                         </div>
                                         {data.vaultTrader.location && (
-                                            <div className="text-[10px] text-slate-500 mt-0.5">{data.vaultTrader.location}</div>
+                                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{data.vaultTrader.location}</div>
                                         )}
                                         {varziaActive && data.vaultTrader.inventory.length > 0 && (
                                             <div className="text-[10px] text-violet-400/70 mt-0.5">
@@ -501,7 +501,7 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                     </div>
                                     {(varziaMs > 0 || varziaDue) && (
                                         <div className="text-right shrink-0">
-                                            <div className="text-[10px] text-slate-400">
+                                            <div className="text-[10px] text-[color:var(--wf-text-muted)]">
                                                 {varziaActive ? "Ends" : "Returns"}<br />
                                                 <span className="font-mono text-violet-300/80">{msToHms(varziaActive ? varziaMs : varziaStartMs)}</span>
                                             </div>
@@ -535,7 +535,7 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                                     const discounted = (item.discount ?? 0) > 0;
                                                     return (
                                                         <div key={i} className={["flex items-center justify-between gap-1 rounded px-1.5 py-0.5", discounted ? "bg-cyan-950/20" : ""].join(" ")}>
-                                                            <span className="text-[10px] min-w-0 truncate text-slate-300">{item.item}</span>
+                                                            <span className="text-[10px] min-w-0 truncate text-[color:var(--wf-text)]">{item.item}</span>
                                                             <span className="text-[10px] shrink-0 whitespace-nowrap text-violet-300/80">
                                                                 {(item.ducats ?? 0) > 0 ? `${item.ducats ?? 0} Regal Aya` : ""}
                                                                 {(item.ducats ?? 0) > 0 && (item.credits ?? 0) > 0 ? " +" : ""}
@@ -557,11 +557,11 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                             <div className="rounded-lg px-3 py-2 bg-red-950/30 border border-red-800/40">
                                 <div className="text-xs font-semibold text-red-300">● Sentient Outpost Active</div>
                                 {data?.sentientOutposts?.missionType && (
-                                    <div className="text-[10px] text-slate-500 mt-0.5">{data.sentientOutposts.missionType}</div>
+                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{data.sentientOutposts.missionType}</div>
                                 )}
                                 {data?.sentientOutposts?.expiry && (
-                                    <div className="text-[10px] text-slate-500 mt-0.5">
-                                        Ends <span className="font-mono text-slate-300">{msToHms(new Date(data.sentientOutposts.expiry).getTime() - now)}</span>
+                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">
+                                        Ends <span className="font-mono text-[color:var(--wf-text)]">{msToHms(new Date(data.sentientOutposts.expiry).getTime() - now)}</span>
                                     </div>
                                 )}
                             </div>
@@ -576,8 +576,8 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                 return completion || aDone - bDone;
                             });
                             return (
-                                <div className="rounded-lg px-3 py-2 bg-slate-900/60">
-                                    <div className="text-[10px] font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">
+                                <div className="rounded-lg px-3 py-2 bg-[color:var(--wf-surface-2)]">
+                                    <div className="text-[10px] font-semibold text-[color:var(--wf-text-muted)] mb-1.5 uppercase tracking-wide">
                                         Invasions ({sorted.length})
                                     </div>
                                     <div className="space-y-2">
@@ -587,18 +587,18 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                             const pct = inv.requiredRuns > 0 ? (runsCompleted / inv.requiredRuns * 100) : inv.completion;
                                             if (done) {
                                                 return (
-                                                    <div key={inv.id} className="border-t border-slate-800/60 pt-1.5 first:border-0 first:pt-0 flex items-center gap-1.5">
+                                                    <div key={inv.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1.5 first:border-0 first:pt-0 flex items-center gap-1.5">
                                                         <span className="text-green-500 text-xs shrink-0">✓</span>
-                                                        <span className="text-[10px] text-slate-500 truncate flex-1">{inv.displayLabel}</span>
-                                                        <span className="text-[10px] font-mono text-slate-600 shrink-0">{pct.toFixed(1)}%</span>
+                                                        <span className="text-[10px] text-[color:var(--wf-text-dim)] truncate flex-1">{inv.displayLabel}</span>
+                                                        <span className="text-[10px] font-mono text-[color:var(--wf-text-dim)] shrink-0">{pct.toFixed(1)}%</span>
                                                         {inv.requiredRuns > 0 && (
-                                                            <span className="text-[10px] font-mono text-slate-700 shrink-0">
+                                                            <span className="text-[10px] font-mono text-[color:var(--wf-text-dim)] shrink-0">
                                                                 {runsCompleted.toLocaleString()}/{inv.requiredRuns.toLocaleString()}
                                                             </span>
                                                         )}
                                                         <button
                                                             onClick={() => toggleInvasionDone(inv.id)}
-                                                            className="shrink-0 text-[9px] text-slate-700 hover:text-slate-400 transition-colors"
+                                                            className="shrink-0 text-[9px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-muted)] transition-colors"
                                                             title="Mark as not done"
                                                         >
                                                             ✕
@@ -607,19 +607,19 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                                 );
                                             }
                                             return (
-                                                <div key={inv.id} className="border-t border-slate-800/60 pt-1.5 first:border-0 first:pt-0">
+                                                <div key={inv.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1.5 first:border-0 first:pt-0">
                                                     <div className="flex items-center justify-between gap-1 mb-1">
-                                                        <span className="text-[11px] text-slate-200 font-medium min-w-0 truncate">{inv.displayLabel}</span>
+                                                        <span className="text-[11px] text-[color:var(--wf-text)] font-medium min-w-0 truncate">{inv.displayLabel}</span>
                                                         <div className="flex items-center gap-1 shrink-0">
-                                                            <span className="text-[10px] font-mono text-slate-500">{pct.toFixed(1)}%</span>
+                                                            <span className="text-[10px] font-mono text-[color:var(--wf-text-dim)]">{pct.toFixed(1)}%</span>
                                                             {inv.requiredRuns > 0 && (
-                                                                <span className="text-[10px] font-mono text-slate-600">
+                                                                <span className="text-[10px] font-mono text-[color:var(--wf-text-dim)]">
                                                                     {runsCompleted.toLocaleString()}/{inv.requiredRuns.toLocaleString()}
                                                                 </span>
                                                             )}
                                                             <button
                                                                 onClick={() => toggleInvasionDone(inv.id)}
-                                                                className="text-[9px] text-slate-600 hover:text-green-400 transition-colors px-0.5"
+                                                                className="text-[9px] text-[color:var(--wf-text-dim)] hover:text-green-400 transition-colors px-0.5"
                                                                 title="Mark as done"
                                                             >
                                                                 ✓
@@ -634,16 +634,16 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                                     </div>
                                                     <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-0.5 text-[10px]">
                                                         <div>
-                                                            <div className={BELL_FACTION_COLORS[inv.attackingFaction] ?? "text-slate-400"}>
+                                                            <div className={BELL_FACTION_COLORS[inv.attackingFaction] ?? "text-[color:var(--wf-text-muted)]"}>
                                                                 {inv.attackingFaction}
                                                             </div>
                                                             {inv.attackerReward?.asString && (
                                                                 <div className="text-amber-300/70 leading-tight mt-0.5">{inv.attackerReward.asString}</div>
                                                             )}
                                                         </div>
-                                                        <div className="text-slate-600 px-0.5">vs</div>
+                                                        <div className="text-[color:var(--wf-text-dim)] px-0.5">vs</div>
                                                         <div className="text-right">
-                                                            <div className={BELL_FACTION_COLORS[inv.defendingFaction] ?? "text-slate-400"}>
+                                                            <div className={BELL_FACTION_COLORS[inv.defendingFaction] ?? "text-[color:var(--wf-text-muted)]"}>
                                                                 {inv.defendingFaction}
                                                             </div>
                                                             {inv.defenderReward?.asString && (
@@ -673,13 +673,13 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                 });
                             const doneCount = sorted.filter((a) => isNightwaveChallengeDone(a.id)).length;
                             return (
-                            <div className="rounded-lg px-3 py-2 bg-slate-900/60">
+                            <div className="rounded-lg px-3 py-2 bg-[color:var(--wf-surface-2)]">
                                 <div className="flex items-center justify-between mb-1.5">
-                                    <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">
+                                    <div className="text-[10px] font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wide">
                                         Nightwave S{data.nightwave.season}
                                         {doneCount > 0 && <span className="normal-case font-normal text-green-500/70 ml-1">· {doneCount}/{sorted.length}</span>}
                                     </div>
-                                    <div className="text-[9px] text-slate-500 font-mono">
+                                    <div className="text-[9px] text-[color:var(--wf-text-dim)] font-mono">
                                         {msToHms(new Date(data.nightwave.expiry).getTime() - now)}
                                     </div>
                                 </div>
@@ -690,39 +690,39 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                             ? <span className="shrink-0 rounded border border-amber-700/50 bg-amber-950/30 px-0.5 text-[8px] font-bold text-amber-300">ELITE</span>
                                             : act.isDaily
                                                 ? <span className="shrink-0 rounded border border-sky-700/50 bg-sky-950/30 px-0.5 text-[8px] font-bold text-sky-300">DAILY</span>
-                                                : <span className="shrink-0 rounded border border-slate-700 bg-slate-800/60 px-0.5 text-[8px] font-bold text-slate-400">WK</span>;
+                                                : <span className="shrink-0 rounded border border-slate-700 bg-slate-800/60 px-0.5 text-[8px] font-bold text-[color:var(--wf-text-muted)]">WK</span>;
                                         if (done) {
                                             return (
-                                                <div key={act.id} className="border-t border-slate-800/60 pt-1 first:border-0 first:pt-0 flex items-center gap-1.5">
+                                                <div key={act.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0 flex items-center gap-1.5">
                                                     <span className="text-green-500 text-xs shrink-0">✓</span>
                                                     {typeBadge}
-                                                    <span className="text-[10px] text-slate-500 truncate flex-1 line-through">{act.title}</span>
-                                                    <span className="text-[10px] text-slate-700 line-through shrink-0">{act.reputation.toLocaleString()}</span>
+                                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] truncate flex-1 line-through">{act.title}</span>
+                                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] line-through shrink-0">{act.reputation.toLocaleString()}</span>
                                                     <button
                                                         onClick={() => toggleNightwaveChallengeDone(act.id)}
-                                                        className="shrink-0 text-[9px] text-slate-700 hover:text-slate-400 transition-colors"
+                                                        className="shrink-0 text-[9px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-muted)] transition-colors"
                                                         title="Mark as not done"
                                                     >✕</button>
                                                 </div>
                                             );
                                         }
                                         return (
-                                            <div key={act.id} className="border-t border-slate-800/60 pt-1 first:border-0 first:pt-0">
+                                            <div key={act.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0">
                                                 <div className="flex items-center justify-between gap-1">
                                                     <div className="flex items-center gap-1 min-w-0">
                                                         {typeBadge}
-                                                        <span className="text-[10px] text-slate-200 truncate">{act.title}</span>
+                                                        <span className="text-[10px] text-[color:var(--wf-text)] truncate">{act.title}</span>
                                                     </div>
                                                     <div className="flex items-center gap-1 shrink-0">
                                                         <span className="text-[10px] font-bold text-blue-300">{act.reputation.toLocaleString()}</span>
                                                         <button
                                                             onClick={() => toggleNightwaveChallengeDone(act.id)}
-                                                            className="text-[9px] text-slate-600 hover:text-green-400 transition-colors px-0.5"
+                                                            className="text-[9px] text-[color:var(--wf-text-dim)] hover:text-green-400 transition-colors px-0.5"
                                                             title="Mark as done"
                                                         >✓</button>
                                                     </div>
                                                 </div>
-                                                <div className="text-[9px] text-slate-500 mt-0.5 leading-snug">{act.desc}</div>
+                                                <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5 leading-snug">{act.desc}</div>
                                             </div>
                                         );
                                     })}
@@ -733,8 +733,8 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
 
                         {/* Active events */}
                         {data && currentEvents.length > 0 && !isWorldStateCategoryHidden("events") && (
-                            <div className="rounded-lg px-3 py-2 bg-slate-900/60">
-                                <div className="text-[10px] font-semibold text-slate-400 mb-1 uppercase tracking-wide">
+                            <div className="rounded-lg px-3 py-2 bg-[color:var(--wf-surface-2)]">
+                                <div className="text-[10px] font-semibold text-[color:var(--wf-text-muted)] mb-1 uppercase tracking-wide">
                                     Events ({currentEvents.length})
                                 </div>
                                 <div className="space-y-1">
@@ -744,36 +744,36 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
                                         const label = ev.description || ev.tooltip || "Active Event";
                                         if (done) {
                                             return (
-                                                <div key={ev.id} className="border-t border-slate-800/60 pt-1 first:border-0 first:pt-0 flex items-center gap-1.5">
+                                                <div key={ev.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0 flex items-center gap-1.5">
                                                     <span className="text-green-500 text-xs shrink-0">✓</span>
-                                                    <span className="text-[10px] text-slate-500 truncate flex-1 line-through">{label}</span>
+                                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] truncate flex-1 line-through">{label}</span>
                                                     {completionKey && <button
                                                         onClick={() => toggleEventInstanceDone(completionKey)}
-                                                        className="shrink-0 text-[9px] text-slate-700 hover:text-slate-400 transition-colors"
+                                                        className="shrink-0 text-[9px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-muted)] transition-colors"
                                                         title="Mark as not done"
                                                     >✕</button>}
                                                 </div>
                                             );
                                         }
                                         return (
-                                            <div key={ev.id} className="border-t border-slate-800/60 pt-1 first:border-0 first:pt-0">
+                                            <div key={ev.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0">
                                                 <div className="flex items-start justify-between gap-1">
-                                                    <span className="text-[11px] text-slate-300 leading-snug min-w-0">{label}</span>
+                                                    <span className="text-[11px] text-[color:var(--wf-text)] leading-snug min-w-0">{label}</span>
                                                     <div className="flex items-center gap-1 shrink-0">
                                                         {ev.expiry && (
-                                                            <span className="font-mono text-[10px] text-slate-500">
+                                                            <span className="font-mono text-[10px] text-[color:var(--wf-text-dim)]">
                                                                 {msToHms(new Date(ev.expiry).getTime() - now)}
                                                             </span>
                                                         )}
                                                         {completionKey && <button
                                                             onClick={() => toggleEventInstanceDone(completionKey)}
-                                                            className="text-[9px] text-slate-600 hover:text-green-400 transition-colors px-0.5"
+                                                            className="text-[9px] text-[color:var(--wf-text-dim)] hover:text-green-400 transition-colors px-0.5"
                                                             title="Mark as done"
                                                         >✓</button>}
                                                     </div>
                                                 </div>
                                                 {ev.tooltip && ev.description && ev.tooltip !== ev.description && (
-                                                    <div className="text-[9px] text-slate-500 mt-0.5 leading-snug">{ev.tooltip}</div>
+                                                    <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5 leading-snug">{ev.tooltip}</div>
                                                 )}
                                                 {ev.rewards && ev.rewards.length > 0 && (
                                                     <div className="text-[9px] text-amber-400/70 mt-0.5">{ev.rewards[0].asString}</div>
@@ -792,7 +792,7 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
 
                         {/* No alerts */}
                         {data && !hasAnything && (
-                            <div className="px-2 py-3 text-xs text-slate-500 text-center">No active alerts.</div>
+                            <div className="px-2 py-3 text-xs text-[color:var(--wf-text-dim)] text-center">No active alerts.</div>
                         )}
                     </div>
 
@@ -985,7 +985,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                             </svg>
                         </button>
                         <img src={`${import.meta.env.BASE_URL}favicon-rounded-512x512.png`} alt="Tenno Hub" className="h-6 w-6 shrink-0" />
-                        <span className="hidden sm:inline truncate text-sm font-semibold text-slate-100 tracking-wide">Tenno Hub</span>
+                        <span className="hidden sm:inline truncate text-sm font-semibold text-[color:var(--wf-text-strong)] tracking-wide">Tenno Hub</span>
                         <div className="hidden lg:block">
                             <PageJumpPalette activePage={activePage} onSelectPage={(route) => setActivePage(route.key)} />
                         </div>
@@ -1015,28 +1015,28 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                             aria-controls="profile-popover"
                             aria-label={`Open profile settings${displayName ? ` for ${displayName}` : ""}`}
                         >
-                            <PlatformIcon platform={platform} className="h-3.5 w-3.5 text-slate-400" />
+                            <PlatformIcon platform={platform} className="h-3.5 w-3.5 text-[color:var(--wf-text-muted)]" />
                             <span className="text-xs font-mono">
-                                MR <span className="text-slate-100 font-semibold">{masteryRank ?? "—"}</span>
+                                MR <span className="text-[color:var(--wf-text-strong)] font-semibold">{masteryRank ?? "—"}</span>
                             </span>
-                            <span className="hidden sm:inline text-slate-700">·</span>
+                            <span className="hidden sm:inline text-[color:var(--wf-text-dim)]">·</span>
                             <span className="hidden sm:inline text-xs font-mono">
                                 <span className="text-yellow-400">₢</span>{" "}
-                                <span className="text-slate-200">{Number(credits ?? 0).toLocaleString()}</span>
+                                <span className="text-[color:var(--wf-text)]">{Number(credits ?? 0).toLocaleString()}</span>
                             </span>
-                            <span className="hidden md:inline text-slate-700">·</span>
+                            <span className="hidden md:inline text-[color:var(--wf-text-dim)]">·</span>
                             <span className="hidden md:inline text-xs font-mono">
                                 <span className="text-cyan-400">◈</span>{" "}
-                                <span className="text-slate-200">{Number(platinum ?? 0).toLocaleString()}</span>
+                                <span className="text-[color:var(--wf-text)]">{Number(platinum ?? 0).toLocaleString()}</span>
                             </span>
                             {displayName && (
                                 <>
-                                    <span className="hidden lg:inline text-slate-700">·</span>
-                                    <span className="hidden xl:inline max-w-[140px] truncate text-xs text-slate-300">{displayName}</span>
+                                    <span className="hidden lg:inline text-[color:var(--wf-text-dim)]">·</span>
+                                    <span className="hidden xl:inline max-w-[140px] truncate text-xs text-[color:var(--wf-text)]">{displayName}</span>
                                 </>
                             )}
                             <svg
-                                className={["h-3.5 w-3.5 text-slate-500 transition-transform", open ? "rotate-180" : ""].join(" ")}
+                                className={["h-3.5 w-3.5 text-[color:var(--wf-text-dim)] transition-transform", open ? "rotate-180" : ""].join(" ")}
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
                             >
                                 <path d="M6 9l6 6 6-6" />

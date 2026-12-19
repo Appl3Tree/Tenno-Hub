@@ -43,19 +43,22 @@ export function AcquisitionSearchInput({
     const [suggestionsOpen, setSuggestionsOpen] = useState(false);
     const [caretPosition, setCaretPosition] = useState(value.length);
     const [highlightedIndex, setHighlightedIndex] = useState(0);
-    const [suggestionContext, setSuggestionContext] = useState<AcquisitionSuggestionContext>({ start: 0, end: 0, suggestions: [] });
+    const [loadedSuggestionContext, setLoadedSuggestionContext] = useState<AcquisitionSuggestionContext>({ start: 0, end: 0, suggestions: [] });
 
     useEffect(() => {
-        if (!focused || !suggestionsOpen) {
-            setSuggestionContext({ start: 0, end: 0, suggestions: [] });
-            return;
-        }
+        if (!focused || !suggestionsOpen) return;
 
         let cancelled = false;
         void import("../../domain/search/acquisitionSearch").then(({ getAcquisitionSearchSuggestions }) => {
-            if (!cancelled) setSuggestionContext(getAcquisitionSearchSuggestions(value, caretPosition));
+            if (!cancelled) {
+                setLoadedSuggestionContext(getAcquisitionSearchSuggestions(value, caretPosition));
+                setHighlightedIndex(0);
+            }
         }).catch(() => {
-            if (!cancelled) setSuggestionContext({ start: 0, end: 0, suggestions: [] });
+            if (!cancelled) {
+                setLoadedSuggestionContext({ start: 0, end: 0, suggestions: [] });
+                setHighlightedIndex(0);
+            }
         });
 
         return () => {
@@ -63,12 +66,11 @@ export function AcquisitionSearchInput({
         };
     }, [caretPosition, focused, suggestionsOpen, value]);
 
+    const suggestionContext: AcquisitionSuggestionContext = (!focused || !suggestionsOpen)
+        ? { start: 0, end: 0, suggestions: [] }
+        : loadedSuggestionContext;
     const suggestionsVisible = focused && suggestionsOpen && suggestionContext.suggestions.length > 0;
     const selectedSuggestion = suggestionContext.suggestions[highlightedIndex] ?? suggestionContext.suggestions[0] ?? null;
-
-    useEffect(() => {
-        setHighlightedIndex(0);
-    }, [suggestionContext.suggestions]);
 
     useEffect(() => {
         onSuggestionsVisibilityChange?.(suggestionsVisible);

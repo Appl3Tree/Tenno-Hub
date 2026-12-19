@@ -853,7 +853,7 @@ export function ExclusionList({ allMods, excluded, onToggle }: {
 
 export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, scoreUnavailableReason, targetHasOverguard, availableMods, currentSlots, currentRanks, currentPolarities, currentCfg,
     stanceMod, stanceRank, stancePol, exilusMod, exilusPol, arcane1, arcane1Rank, hasExilus,
-    targetFaction, conditionalState, targetProfileOverride, plannerConfig, onLoad }: {
+    targetFaction, conditionalState, targetProfileOverride, plannerConfig, onLoad, onCompareWithActive }: {
     weapon: WeaponEntry | null;
     selectedAttackIdx: number;
     scoreUnavailable: boolean;
@@ -871,6 +871,7 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
     targetProfileOverride?: TargetProfileOverride;
     plannerConfig: SavedBuildPlannerConfig;
     onLoad: (b: SavedBuild) => void;
+    onCompareWithActive?: (b: SavedBuild) => void;
 }) {
     const savedBuilds  = useTrackerStore(s => s.state.modBuilder?.savedBuilds ?? EMPTY_SAVED_BUILDS);
     const saveModBuild = useTrackerStore(s => s.saveModBuild);
@@ -1157,6 +1158,11 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                                         </div>
                                     </div>
                                     <div className="flex gap-1 shrink-0">
+                                        {onCompareWithActive && (
+                                            <button onClick={() => onCompareWithActive(b)} className="text-[10px] px-2 py-1 rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] transition-colors">
+                                                Compare vs Active
+                                            </button>
+                                        )}
                                         <button onClick={() => toggleCompare(b.id)}
                                             className={["text-[10px] px-2 py-1 rounded border transition-colors",
                                                 comparing.has(b.id) ? "border-blue-600 bg-blue-900/40 text-blue-300" : "border-slate-700 text-slate-400 hover:text-slate-200"].join(" ")}>

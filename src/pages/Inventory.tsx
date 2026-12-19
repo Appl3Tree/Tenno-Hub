@@ -284,6 +284,8 @@ export default function Inventory() {
   }, [visibleColumns]);
 
   useEffect(() => {
+    // Reset detail-local selection when the inspected item changes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelectedComponentKey(null);
   }, [selectedDetailId]);
 
@@ -830,6 +832,8 @@ export default function Inventory() {
 
   useEffect(() => {
     if (companionsTab !== "all" && !availableCompanionTabs.has(companionsTab)) {
+      // Keep a stale tab from surviving a category change.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompanionsTab("all");
     }
   }, [companionsTab, availableCompanionTabs]);
@@ -1140,6 +1144,8 @@ export default function Inventory() {
     finalFiltered.length > 0 && finalFiltered.every((row) => selectedRowIds.has(String(row.id)));
 
   useEffect(() => {
+    // Prune selected rows after the displayed inventory set changes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelectedRowIds((current) => {
       const next = new Set<string>();
       for (const id of current) {
@@ -1441,7 +1447,7 @@ export default function Inventory() {
                   </CollectionRefineGroup>
                 </div>
               ) : (
-                <div className="text-sm text-slate-400">Catalog review shaped by your sell rules.</div>
+                <div className="text-sm text-[color:var(--wf-text-muted)]">Catalog review shaped by your sell rules.</div>
               )}
               <CollectionRefineGroup label="Prime & vaulted">
                 <div className="flex flex-wrap gap-2">
@@ -1452,26 +1458,26 @@ export default function Inventory() {
               <div className="min-w-0 xl:col-span-2">
               <CollectionRefineGroup label="Column filters">
                 <div className="grid min-w-0 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-                  <label className="grid gap-1 text-xs text-slate-400">
+                  <label className="grid gap-1 text-xs text-[color:var(--wf-text-muted)]">
                     Type
-                    <select className="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-slate-200" value={tableTypeFilter} onChange={(event) => setTableTypeFilter(event.target.value)}>
+                    <select className="w-full min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-2 text-sm text-[color:var(--wf-text)]" value={tableTypeFilter} onChange={(event) => setTableTypeFilter(event.target.value)}>
                       <option value="all">All types</option>
                       {tableTypeOptions.map((type) => <option key={type} value={type}>{type}</option>)}
                     </select>
                   </label>
-                  <label className="grid gap-1 text-xs text-slate-400">
+                  <label className="grid gap-1 text-xs text-[color:var(--wf-text-muted)]">
                     Release
-                    <select className="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-slate-200" value={tableReleaseFilterMode} onChange={(event) => setTableReleaseFilterMode(event.target.value as ReleaseColumnFilterMode)}>
+                    <select className="w-full min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-2 text-sm text-[color:var(--wf-text)]" value={tableReleaseFilterMode} onChange={(event) => setTableReleaseFilterMode(event.target.value as ReleaseColumnFilterMode)}>
                       <option value="all">All release</option>
                       <option value="exists">Has date</option>
                       <option value="before">Before</option>
                       <option value="after">After</option>
                     </select>
-                    {(tableReleaseFilterMode === "before" || tableReleaseFilterMode === "after") && <input aria-label="Release date" className="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-slate-200" type="date" value={tableReleaseFilterValue} onChange={(event) => setTableReleaseFilterValue(event.target.value)} />}
+                    {(tableReleaseFilterMode === "before" || tableReleaseFilterMode === "after") && <input aria-label="Release date" className="w-full min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-2 text-sm text-[color:var(--wf-text)]" type="date" value={tableReleaseFilterValue} onChange={(event) => setTableReleaseFilterValue(event.target.value)} />}
                   </label>
-                  <label className="grid gap-1 text-xs text-slate-400">
+                  <label className="grid gap-1 text-xs text-[color:var(--wf-text-muted)]">
                     Access
-                    <select className="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-slate-200" value={tableAccessFilter} onChange={(event) => setTableAccessFilter(event.target.value as AccessFilter)}>
+                    <select className="w-full min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-2 text-sm text-[color:var(--wf-text)]" value={tableAccessFilter} onChange={(event) => setTableAccessFilter(event.target.value as AccessFilter)}>
                       <option value="all">All access</option>
                       <option value="available">Accessible</option>
                       <option value="partial">Partial</option>
@@ -1479,9 +1485,9 @@ export default function Inventory() {
                       <option value="unknown">Unverified</option>
                     </select>
                   </label>
-                  <label className="grid gap-1 text-xs text-slate-400">
+                  <label className="grid gap-1 text-xs text-[color:var(--wf-text-muted)]">
                     Mastery Rank
-                    <select className="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-slate-200" value={tableMrFilterMode} onChange={(event) => setTableMrFilterMode(event.target.value as MrColumnFilterMode)}>
+                    <select className="w-full min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-2 text-sm text-[color:var(--wf-text)]" value={tableMrFilterMode} onChange={(event) => setTableMrFilterMode(event.target.value as MrColumnFilterMode)}>
                       <option value="all">All MR</option>
                       <option value="exists">Has MR</option>
                       <option value="equals">Equals</option>
@@ -1489,15 +1495,15 @@ export default function Inventory() {
                       <option value="gte">At or above</option>
                     </select>
                     {tableMrFilterMode === "equals" || tableMrFilterMode === "lte" || tableMrFilterMode === "gte" ? (
-                      <select aria-label="Mastery Rank value" className="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-slate-200" value={tableMrFilterValue} onChange={(event) => setTableMrFilterValue(event.target.value)}>
+                      <select aria-label="Mastery Rank value" className="w-full min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-2 text-sm text-[color:var(--wf-text)]" value={tableMrFilterValue} onChange={(event) => setTableMrFilterValue(event.target.value)}>
                         <option value="">Any MR</option>
                         {tableMrOptions.map((mr) => <option key={mr} value={String(mr)}>MR {mr}</option>)}
                       </select>
                     ) : null}
                   </label>
-                  <label className="grid gap-1 text-xs text-slate-400">
+                  <label className="grid gap-1 text-xs text-[color:var(--wf-text-muted)]">
                     Mastery State
-                    <select className="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm text-slate-200" value={tableMasteredFilter} onChange={(event) => setTableMasteredFilter(event.target.value as MasteredColumnFilter)}>
+                    <select className="w-full min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-2 text-sm text-[color:var(--wf-text)]" value={tableMasteredFilter} onChange={(event) => setTableMasteredFilter(event.target.value as MasteredColumnFilter)}>
                       <option value="all">All states</option>
                       <option value="mastered">Mastered</option>
                       <option value="unmastered">Not mastered</option>
@@ -1546,7 +1552,7 @@ export default function Inventory() {
                   action={
                     Object.keys(weaponTypeFilters).length > 0 ? (
                       <button
-                        className="text-xs text-slate-300 underline hover:text-slate-100"
+                        className="text-xs text-[color:var(--wf-text)] underline hover:text-[color:var(--wf-text-strong)]"
                         onClick={() => setWeaponTypeFilters({})}
                       >
                         Clear type filters
@@ -1660,7 +1666,7 @@ export default function Inventory() {
               <div className="grid gap-6 xl:grid-cols-[18.5rem_minmax(0,1fr)] xl:gap-8">
                 <div className="space-y-5 xl:border-r xl:border-slate-800/60 xl:pr-8">
                   <div className="space-y-2">
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">View</div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">View</div>
                     <div className="space-y-2">
                       <SafeToSellModeButton
                         label="All Items"
@@ -1681,23 +1687,23 @@ export default function Inventory() {
                   </div>
 
                   <div className="border-t border-slate-800/60 pt-4">
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Catalog Scope</div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Catalog Scope</div>
                     <button
                       className={[
                         "mt-2 flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left transition-all duration-200",
                         safeToSellOwnedOnly
                           ? "border-cyan-700/60 bg-cyan-950/24 text-cyan-100 shadow-[0_0_0_1px_rgba(8,145,178,0.16)]"
-                          : "border-slate-800/80 bg-slate-950/18 text-slate-300 hover:border-slate-700 hover:bg-slate-900/55",
+                          : "border-slate-800/80 bg-slate-950/18 text-[color:var(--wf-text)] hover:border-slate-700 hover:bg-slate-900/55",
                       ].join(" ")}
                       onClick={() => setSafeToSellOwnedOnly((value) => !value)}
                     >
                       <span>
                         <span className="block text-sm font-semibold">{safeToSellOwnedOnly ? "Owned inventory only" : "Full catalog"}</span>
-                        <span className="mt-0.5 block text-[11px] text-slate-500">
+                        <span className="mt-0.5 block text-[11px] text-[color:var(--wf-text-dim)]">
                           {safeToSellOwnedOnly ? "Only rows you currently own" : "Show owned and unowned slots"}
                         </span>
                       </span>
-                      <span className={["text-[11px] font-medium uppercase tracking-[0.14em]", safeToSellOwnedOnly ? "text-cyan-200/80" : "text-slate-500"].join(" ")}>
+                      <span className={["text-[11px] font-medium uppercase tracking-[0.14em]", safeToSellOwnedOnly ? "text-cyan-200/80" : "text-[color:var(--wf-text-dim)]"].join(" ")}>
                         {safeToSellOwnedOnly ? "Owned" : "All"}
                       </span>
                     </button>
@@ -1707,7 +1713,7 @@ export default function Inventory() {
                 <div className="space-y-4 pt-0.5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Protected Sources</div>
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Protected Sources</div>
                       <div className="h-px w-10 bg-slate-800/70" />
                     </div>
                     <SafeToSellStatusPill tone="neutral">

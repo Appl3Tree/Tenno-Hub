@@ -1,52 +1,20 @@
 // src/domain/logic/masteryEngine.ts
 // 10.1-10.2 Mastery Rank Planner
 
+/** Maximum tracked MR rank (MR 30 plus five Legendary Ranks). */
+export const MAX_MR = 35;
+
 /**
  * Warframe Mastery Rank XP thresholds.
  * Each entry is the CUMULATIVE XP required to REACH that rank.
  * Source: Warframe wiki / in-game data.
  */
-export const MR_XP_THRESHOLDS: Record<number, number> = {
-    0: 0,
-    1: 7_500,
-    2: 15_000,
-    3: 22_500,
-    4: 30_000,
-    5: 40_000,
-    6: 55_000,
-    7: 70_000,
-    8: 90_000,
-    9: 110_000,
-    10: 130_000,
-    11: 155_000,
-    12: 185_000,
-    13: 215_000,
-    14: 245_000,
-    15: 275_000,
-    16: 305_000,
-    17: 340_000,
-    18: 380_000,
-    19: 420_000,
-    20: 460_000,
-    21: 500_000,
-    22: 550_000,
-    23: 600_000,
-    24: 650_000,
-    25: 700_000,
-    26: 760_000,
-    27: 830_000,
-    28: 910_000,
-    29: 1_000_000,
-    30: 1_100_000,
-    31: 1_210_000,
-    32: 1_330_000,
-    33: 1_460_000,
-    34: 1_600_000,
-    35: 1_750_000
-};
-
-/** Maximum tracked MR rank. */
-export const MAX_MR = 35;
+export const MR_XP_THRESHOLDS: Record<number, number> = Object.fromEntries(
+    Array.from({ length: MAX_MR + 1 }, (_, rank) => [
+        rank,
+        rank <= 30 ? 2_500 * rank * rank : 2_250_000 + (rank - 30) * 147_500,
+    ])
+);
 
 /**
  * Returns the cumulative XP threshold to reach the given MR.
@@ -54,28 +22,31 @@ export const MAX_MR = 35;
  */
 export function xpForRank(rank: number): number {
     const r = Math.max(0, Math.floor(rank));
-    if (r in MR_XP_THRESHOLDS) return MR_XP_THRESHOLDS[r];
-
-    // Extrapolate beyond MAX_MR: use last known increment
-    const lastKnown = MR_XP_THRESHOLDS[MAX_MR] ?? 1_750_000;
-    const secondLastKnown = MR_XP_THRESHOLDS[MAX_MR - 1] ?? 1_600_000;
-    const increment = lastKnown - secondLastKnown;
-    return lastKnown + (r - MAX_MR) * increment;
+    if (r <= 30) return 2_500 * r * r;
+    return 2_250_000 + (r - 30) * 147_500;
 }
 
 /** Mastery XP awarded when mastering each item category (approximate in-game values). */
 export const MASTERY_XP_BY_CATEGORY = {
     warframe: 6_000,
-    weapon: 3_000,
-    companion: 3_000,
+    companion: 6_000,
     archwing: 6_000,
-    necramech: 6_000,
-    vehicle: 3_000,
+    necramech: 8_000,
+    kdrive: 6_000,
+    vehicle: 6_000,
+    weapon: 3_000,
+    overleveledWeapon: 4_000,
     kitgun: 3_000,
     zaw: 3_000,
     amp: 3_000,
-    default: 3_000
+    default: 3_000,
 } as const;
+
+/** Display a normal Mastery Rank or Legendary Rank label. */
+export function formatMasteryRankLabel(rank: number): string {
+    const r = Math.max(0, Math.floor(Number.isFinite(rank) ? rank : 0));
+    return r <= 30 ? `MR ${r}` : `LR ${r - 30}`;
+}
 
 export type MasteryResult = {
     /** Total mastery XP earned (sum of xpByItem values). */
@@ -189,12 +160,16 @@ export function computeMasteryBacklog(args: {
         const category = getItemCategory(catalogId).toLowerCase();
         let xp: number = MASTERY_XP_BY_CATEGORY.default;
 
-        if (category.includes("warframe") || category.includes("archwing") || category.includes("necramech")) {
+        if (category.includes("necramech")) {
+            xp = MASTERY_XP_BY_CATEGORY.necramech;
+        } else if (category.includes("warframe")) {
             xp = MASTERY_XP_BY_CATEGORY.warframe;
-        } else if (category.includes("weapon") || category.includes("primary") || category.includes("secondary") || category.includes("melee")) {
-            xp = MASTERY_XP_BY_CATEGORY.weapon;
+        } else if (category.includes("archwing")) {
+            xp = MASTERY_XP_BY_CATEGORY.archwing;
         } else if (category.includes("companion") || category.includes("sentinel") || category.includes("kavat") || category.includes("kubrow")) {
             xp = MASTERY_XP_BY_CATEGORY.companion;
+        } else if (category.includes("weapon") || category.includes("primary") || category.includes("secondary") || category.includes("melee")) {
+            xp = MASTERY_XP_BY_CATEGORY.weapon;
         }
 
         result.push({ catalogId, name, estimatedXp: xp });
@@ -229,12 +204,16 @@ export function forecastMrFromGoals(args: {
         const category = getItemCategory(cid).toLowerCase();
         let xp: number = MASTERY_XP_BY_CATEGORY.default;
 
-        if (category.includes("warframe") || category.includes("archwing") || category.includes("necramech")) {
+        if (category.includes("necramech")) {
+            xp = MASTERY_XP_BY_CATEGORY.necramech;
+        } else if (category.includes("warframe")) {
             xp = MASTERY_XP_BY_CATEGORY.warframe;
-        } else if (category.includes("weapon") || category.includes("primary") || category.includes("secondary") || category.includes("melee")) {
-            xp = MASTERY_XP_BY_CATEGORY.weapon;
+        } else if (category.includes("archwing")) {
+            xp = MASTERY_XP_BY_CATEGORY.archwing;
         } else if (category.includes("companion") || category.includes("sentinel")) {
             xp = MASTERY_XP_BY_CATEGORY.companion;
+        } else if (category.includes("weapon") || category.includes("primary") || category.includes("secondary") || category.includes("melee")) {
+            xp = MASTERY_XP_BY_CATEGORY.weapon;
         }
 
         additionalXp += xp;

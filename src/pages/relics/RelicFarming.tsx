@@ -219,7 +219,7 @@ function rotationAllowed(rotation: string, limit: RotationLimit): boolean {
 // ---- Sub-components ----
 
 function TierLabel({ tier }: { tier: string }) {
-    const colorCls = TIER_COLOR[tier]?.split(" ")[0] ?? "text-slate-400";
+    const colorCls = TIER_COLOR[tier]?.split(" ")[0] ?? "text-[color:var(--wf-text-muted)]";
     return (
         <div className={`text-[10px] font-bold uppercase tracking-widest mb-1.5 ${colorCls}`}>
             {tier}
@@ -228,7 +228,7 @@ function TierLabel({ tier }: { tier: string }) {
 }
 
 function TierBadge({ tier }: { tier: string }) {
-    const cls = TIER_COLOR[tier] ?? "text-slate-400 border-slate-700 bg-slate-900";
+    const cls = TIER_COLOR[tier] ?? "text-[color:var(--wf-text-muted)] border-slate-700 bg-slate-900";
     return (
         <span className={`text-[9px] px-1.5 py-0.5 rounded border font-bold shrink-0 ${cls}`}>
             {tier.toUpperCase()}
@@ -239,7 +239,7 @@ function TierBadge({ tier }: { tier: string }) {
 function AvailBadge({ avail }: { avail: RelicAvailabilityStatus }) {
     if (avail === "retired") return <span className="text-[9px] text-red-400 font-semibold shrink-0">RETIRED</span>;
     if (avail === "baro") return <span className="text-[9px] text-amber-300 font-semibold shrink-0">BARO</span>;
-    if (avail === "unknown") return <span className="text-[9px] text-slate-400 shrink-0">UNKNOWN</span>;
+    if (avail === "unknown") return <span className="text-[9px] text-[color:var(--wf-text-muted)] shrink-0">UNKNOWN</span>;
     if (avail === "prime_resurgence") {
         return (
             <span className="text-[9px] px-1 py-0.5 rounded border border-violet-700/50 bg-violet-950/30 text-violet-300 font-semibold shrink-0">
@@ -277,14 +277,14 @@ function NodeCard({
                 ? "text-green-200 border-green-700/50 bg-green-950/30"
                 : totalChance >= 10
                     ? "text-blue-200 border-blue-700/50 bg-blue-950/30"
-                    : "text-slate-400 border-slate-700 bg-slate-900/50")
+                    : "text-[color:var(--wf-text-muted)] border-slate-700 bg-slate-900/50")
         : (primaryCount >= 4
             ? "text-amber-200 border-amber-600/50 bg-amber-950/40"
             : primaryCount === 3
                 ? "text-green-200 border-green-700/50 bg-green-950/30"
                 : primaryCount === 2
                     ? "text-blue-200 border-blue-700/50 bg-blue-950/30"
-                    : "text-slate-400 border-slate-700 bg-slate-900/50");
+                    : "text-[color:var(--wf-text-muted)] border-slate-700 bg-slate-900/50");
 
     const badgeLabel = mode === "coverage"
         ? `${uniqueRelicCount} unique`
@@ -296,19 +296,19 @@ function NodeCard({
         <div className="rounded-xl border border-slate-700 bg-slate-950/40 p-3">
             {/* Node header */}
             <div className="flex items-center gap-2 mb-2">
-                <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-100 flex-1 min-w-0">
-                    <span className="text-slate-400 text-xs shrink-0">{planet}</span>
-                    <span className="text-slate-600 shrink-0">›</span>
+                <div className="flex items-center gap-1.5 text-sm font-semibold text-[color:var(--wf-text-strong)] flex-1 min-w-0">
+                    <span className="text-[color:var(--wf-text-muted)] text-xs shrink-0">{planet}</span>
+                    <span className="text-[color:var(--wf-text-dim)] shrink-0">›</span>
                     <span className="truncate">{nodeName}</span>
                     {missionType && (
-                        <span className="text-[10px] font-normal text-slate-500 shrink-0">
+                        <span className="text-[10px] font-normal text-[color:var(--wf-text-dim)] shrink-0">
                             {missionType}
                         </span>
                     )}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                     {mode !== "total-chance" && (
-                        <span className="text-[11px] font-mono text-slate-400" title="Combined drop % across all rotations">
+                        <span className="text-[11px] font-mono text-[color:var(--wf-text-muted)]" title="Combined drop % across all rotations">
                             {totalChance.toFixed(1)}%
                         </span>
                     )}
@@ -328,7 +328,7 @@ function NodeCard({
                                 : undefined;
                             return (
                                 <div
-                                    className="text-[10px] uppercase tracking-wide text-slate-500 mb-0.5 w-fit"
+                                    className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-0.5 w-fit"
                                     title={tip}
                                     style={tip ? { cursor: "help", textDecorationLine: "underline", textDecorationStyle: "dotted" } : undefined}
                                 >
@@ -342,9 +342,9 @@ function NodeCard({
                                 return (
                                     <div key={relic.key} className="flex items-center gap-2 text-[11px]">
                                         <TierBadge tier={relic.tier} />
-                                        <RelicRewardName relic={relic} className={`${avail === "vaulted" ? "text-slate-500" : "text-slate-300"} cursor-help`} />
+                                        <RelicRewardName relic={relic} className={`${avail === "vaulted" ? "text-[color:var(--wf-text-dim)]" : "text-[color:var(--wf-text)]"} cursor-help`} />
                                         <AvailBadge avail={avail} />
-                                        <span className="ml-auto font-mono text-slate-500 shrink-0">{chance.toFixed(1)}%</span>
+                                        <span className="ml-auto font-mono text-[color:var(--wf-text-dim)] shrink-0">{chance.toFixed(1)}%</span>
                                     </div>
                                 );
                             })}
@@ -554,16 +554,16 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
             <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-3 space-y-3">
                 {/* Header */}
                 <div className="flex items-center justify-between gap-2">
-                    <div className="text-xs uppercase tracking-wide text-slate-400">
+                    <div className="text-xs uppercase tracking-wide text-[color:var(--wf-text-muted)]">
                         Select Relics
                         {selectedCount > 0 && (
-                            <span className="ml-1.5 text-slate-300 font-semibold">{selectedCount} selected</span>
+                            <span className="ml-1.5 text-[color:var(--wf-text)] font-semibold">{selectedCount} selected</span>
                         )}
                     </div>
                     {selectedCount > 0 && (
                         <button
                             onClick={() => setSelectedKeys(new Set())}
-                            className="text-[10px] text-slate-500 hover:text-slate-300 transition-colors"
+                            className="text-[10px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] transition-colors"
                         >
                             Clear all
                         </button>
@@ -576,7 +576,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search relic name or reward…"
-                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100 focus:outline-none focus:border-slate-500"
+                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] focus:outline-none focus:border-slate-500"
                 />
 
                 {/* Tier filter + vault toggle */}
@@ -589,7 +589,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                                 "rounded-full px-2.5 py-0.5 text-[11px] border transition-colors capitalize",
                                 tierFilter === t
                                     ? "bg-slate-100 text-slate-900 border-slate-100"
-                                    : "bg-slate-950/40 text-slate-300 border-slate-700 hover:bg-slate-900",
+                                    : "bg-slate-950/40 text-[color:var(--wf-text)] border-slate-700 hover:bg-slate-900",
                             ].join(" ")}
                         >
                             {t === "all" ? "All" : t.charAt(0).toUpperCase() + t.slice(1)}
@@ -601,7 +601,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                             "rounded-full px-2.5 py-0.5 text-[11px] border transition-colors ml-auto",
                             showVaulted
                                 ? "bg-red-950/40 text-red-300 border-red-700/50"
-                                : "bg-slate-950/40 text-slate-400 border-slate-700 hover:bg-slate-900",
+                                : "bg-slate-950/40 text-[color:var(--wf-text-muted)] border-slate-700 hover:bg-slate-900",
                         ].join(" ")}
                     >
                         {showVaulted ? "Hide vaulted" : "Show vaulted"}
@@ -631,8 +631,8 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                                                 className={[
                                                     "flex items-center gap-2 px-2 py-1 rounded-lg cursor-pointer transition-colors text-xs select-none",
                                                     checked
-                                                        ? "bg-slate-800/70 text-slate-100"
-                                                        : "hover:bg-slate-900/60 text-slate-400",
+                                                        ? "bg-slate-800/70 text-[color:var(--wf-text-strong)]"
+                                                        : "hover:bg-slate-900/60 text-[color:var(--wf-text-muted)]",
                                                     avail === "vaulted" ? "opacity-60" : "",
                                                 ].join(" ")}
                                             >
@@ -652,7 +652,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                         );
                     })}
                     {filteredRelics.length === 0 && (
-                        <div className="text-xs text-slate-500 text-center py-4">
+                        <div className="text-xs text-[color:var(--wf-text-dim)] text-center py-4">
                             No relics match the current filter.
                         </div>
                     )}
@@ -665,7 +665,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                     <section className="rounded-2xl border border-cyan-900/40 bg-cyan-950/10 p-3" aria-label="Current fissure missions">
                         <div className="mb-2 flex items-center justify-between gap-2">
                             <div className="text-[10px] uppercase tracking-wide text-cyan-300">Current missions for opening relics</div>
-                            <div className="text-[9px] text-slate-500">Shared World State</div>
+                            <div className="text-[9px] text-[color:var(--wf-text-dim)]">Shared World State</div>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-1.5">
                             {activeFissures.slice(0, 6).map((fissure) => {
@@ -673,10 +673,10 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                                 return (
                                     <div key={fissure.id} className="min-w-0 rounded-lg border border-cyan-900/30 bg-slate-950/20 px-2.5 py-2">
                                         <div className="flex items-center justify-between gap-2">
-                                            <span className="text-[10px] font-semibold text-slate-200">{fissure.tier}{fissure.isStorm ? " Storm" : ""}{fissure.isHard ? " · Steel Path" : ""}</span>
-                                            <span className="shrink-0 font-mono text-[9px] text-slate-500">{minutes}m</span>
+                                            <span className="text-[10px] font-semibold text-[color:var(--wf-text)]">{fissure.tier}{fissure.isStorm ? " Storm" : ""}{fissure.isHard ? " · Steel Path" : ""}</span>
+                                            <span className="shrink-0 font-mono text-[9px] text-[color:var(--wf-text-dim)]">{minutes}m</span>
                                         </div>
-                                        <div className="mt-0.5 truncate text-[10px] text-slate-400">{fissure.missionType} · {fissure.node}</div>
+                                        <div className="mt-0.5 truncate text-[10px] text-[color:var(--wf-text-muted)]">{fissure.missionType} · {fissure.node}</div>
                                     </div>
                                 );
                             })}
@@ -689,7 +689,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                     <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-3 space-y-3">
                         {/* Ranking mode */}
                         <div className="space-y-1.5">
-                            <div className="text-[10px] uppercase tracking-wide text-slate-500">Ranking mode</div>
+                            <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Ranking mode</div>
                             <div className="flex gap-2">
                                 {([
                                     { key: "max-drops"    as FarmingMode, label: "Max Drops",   desc: "Every relic × rotation is a separate drop" },
@@ -703,8 +703,8 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                                         className={[
                                             "flex-1 rounded-lg border px-3 py-2 text-xs text-left transition-colors",
                                             farmingMode === m.key
-                                                ? "border-slate-400 bg-slate-800 text-slate-100"
-                                                : "border-slate-700 bg-slate-900/50 text-slate-400 hover:bg-slate-900 hover:text-slate-300",
+                                                ? "border-slate-400 bg-slate-800 text-[color:var(--wf-text-strong)]"
+                                                : "border-slate-700 bg-slate-900/50 text-[color:var(--wf-text-muted)] hover:bg-slate-900 hover:text-[color:var(--wf-text)]",
                                         ].join(" ")}
                                     >
                                         <div className="font-semibold">{m.label}</div>
@@ -716,9 +716,9 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
 
                         {/* Rotation limit */}
                         <div className="space-y-1.5">
-                            <div className="text-[10px] uppercase tracking-wide text-slate-500">
+                            <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">
                                 Rotation limit
-                                <span className="ml-1.5 normal-case text-slate-600">— stop farming after reaching this rotation</span>
+                                <span className="ml-1.5 normal-case text-[color:var(--wf-text-dim)]">— stop farming after reaching this rotation</span>
                             </div>
                             <div className="flex gap-1.5 items-center">
                                 {([
@@ -732,15 +732,15 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                                         className={[
                                             "rounded-lg border px-3 py-1.5 text-xs transition-colors",
                                             rotationLimit === opt.key
-                                                ? "border-slate-400 bg-slate-800 text-slate-100 font-semibold"
-                                                : "border-slate-700 bg-slate-900/50 text-slate-400 hover:bg-slate-900 hover:text-slate-300",
+                                                ? "border-slate-400 bg-slate-800 text-[color:var(--wf-text-strong)] font-semibold"
+                                                : "border-slate-700 bg-slate-900/50 text-[color:var(--wf-text-muted)] hover:bg-slate-900 hover:text-[color:var(--wf-text)]",
                                         ].join(" ")}
                                     >
                                         {opt.label}
                                     </button>
                                 ))}
                                 {rotationLimit !== null && (
-                                    <span className="text-[10px] text-slate-600 ml-1">
+                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] ml-1">
                                         (click again to clear)
                                     </span>
                                 )}
@@ -751,11 +751,11 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                         {allMissionTypes.length > 1 && (
                             <div className="space-y-1.5">
                                 <div className="flex items-center gap-2">
-                                    <div className="text-[10px] uppercase tracking-wide text-slate-500">Mission type</div>
+                                    <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Mission type</div>
                                     {excludedMissionTypes.size > 0 && (
                                         <button
                                             onClick={() => setExcludedMissionTypes(new Set())}
-                                            className="text-[10px] text-slate-500 hover:text-slate-300 transition-colors"
+                                            className="text-[10px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] transition-colors"
                                         >
                                             Show all
                                         </button>
@@ -771,8 +771,8 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                                                 className={[
                                                     "rounded-full border px-2.5 py-0.5 text-[11px] transition-colors",
                                                     excluded
-                                                        ? "border-slate-800 bg-slate-900/30 text-slate-600 line-through"
-                                                        : "border-slate-600 bg-slate-800/60 text-slate-300 hover:border-slate-500",
+                                                        ? "border-slate-800 bg-slate-900/30 text-[color:var(--wf-text-dim)] line-through"
+                                                        : "border-slate-600 bg-slate-800/60 text-[color:var(--wf-text)] hover:border-slate-500",
                                                 ].join(" ")}
                                             >
                                                 {type}
@@ -787,23 +787,23 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
 
                 {selectedCount === 0 ? (
                     <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-8 text-center">
-                        <div className="text-slate-400 text-sm">Select relics on the left to find the best farming locations.</div>
-                        <div className="text-slate-600 text-xs mt-1">
+                        <div className="text-[color:var(--wf-text-muted)] text-sm">Select relics on the left to find the best farming locations.</div>
+                        <div className="text-[color:var(--wf-text-dim)] text-xs mt-1">
                             Choose a ranking mode to prioritise maximum drop chances or broadest relic coverage.
                         </div>
                     </div>
                 ) : sortedNodes.length === 0 ? (
                     <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-8 text-center">
-                        <div className="text-slate-400 text-sm">
+                        <div className="text-[color:var(--wf-text-muted)] text-sm">
                             No nodes match the current filters.
                         </div>
-                        <div className="text-slate-600 text-xs mt-1">
+                        <div className="text-[color:var(--wf-text-dim)] text-xs mt-1">
                             Try relaxing the rotation limit or re-enabling some mission types.
                         </div>
                     </div>
                 ) : (
                     <>
-                        <div className="text-xs text-slate-500">
+                        <div className="text-xs text-[color:var(--wf-text-dim)]">
                             {sortedNodes.length} node{sortedNodes.length === 1 ? "" : "s"} reward at least one of your {selectedCount} selected relic{selectedCount === 1 ? "" : "s"}.
                             {" "}{modeDescriptions[farmingMode]}
                             {vaultedSelectedCount > 0 && (

@@ -24,6 +24,7 @@ import {
   type GroupedSourceBadge,
   type GroupedSourceEntry,
 } from "../../components/sources/groupedSourceHelpers";
+import { canonicalizeVendorSourceId } from "../../domain/syndicates/vendorAcquisition";
 import { formatDropPercent, normalizeCacheKey } from "./inventoryHelpers";
 
 // ── Steel Path drop annotation ────────────────────────────────────────────────
@@ -410,7 +411,7 @@ export function buildInventorySourceEntries(args: {
   marketPlatinumPrice?: number | null;
 }): GroupedSourceEntry[] {
   const itemName = args.itemName ?? null;
-  const sourceIds = args.sourceIds ?? [];
+  const sourceIds = [...new Set((args.sourceIds ?? []).map(canonicalizeVendorSourceId))];
   const drops = args.drops ?? [];
   const worldState = args.worldState ?? null;
   const marketCreditsPrice = args.marketCreditsPrice ?? null;

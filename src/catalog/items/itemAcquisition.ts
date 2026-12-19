@@ -1,6 +1,8 @@
-import { getSyndicateAcquisitionRoutes } from "../../domain/syndicates/vendorAcquisition";
+import { exactOfferingIdentity } from "../../domain/syndicates/offeringIdentityCandidates";
+import { canonicalizeVendorSourceId, getSyndicateAcquisitionRoutes, type SyndicateAcquisitionRoute } from "../../domain/syndicates/vendorAcquisition";
 // ===== FILE: src/catalog/items/itemAcquisition.ts =====
 
+import { getCanonicalCatalogId } from "../../domain/catalog/catalogIdentity";
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
 import type { AcquisitionRoute, NormalizedAcquisitionRouteDataset } from "../../domain/items/normalizedFarmingData";
 import ROUTE_SOURCE_INDEX_JSON from "../../data/_generated/acquisition-route-sources.v2.auto.json";
@@ -27,8 +29,14 @@ function normalizeSources(rawSources: unknown): string[] {
 const ACQUISITION_BY_CATALOG_ID: Record<string, AcquisitionDef> = Object.create(null);
 const routeIndex = ROUTE_SOURCE_INDEX_JSON as { sourcePool: string[]; byCatalogId: Record<string, number[]>; canonicalByCatalogId?: Record<string, string> };
 for (const [id, indices] of Object.entries(routeIndex.byCatalogId)) {
-    const sources = normalizeSources(indices.map((index) => routeIndex.sourcePool[index]).filter(Boolean));
-    if (sources.length) ACQUISITION_BY_CATALOG_ID[id] = { sources, routes: [] };
+    const canonicalId = getCanonicalCatalogId(routeIndex.canonicalByCatalogId?.[id] ?? id);
+    const sources = normalizeSources(indices.map((index) => routeIndex.sourcePool[index]).filter(Boolean).map(canonicalizeVendorSourceId));
+    if (!sources.length) continue;
+    const existing = ACQUISITION_BY_CATALOG_ID[canonicalId];
+    ACQUISITION_BY_CATALOG_ID[canonicalId] = {
+        sources: normalizeSources([...(existing?.sources ?? []), ...sources]),
+        routes: existing?.routes ?? [],
+    };
 }
 
 async function fetchRouteJson(assetPath: string): Promise<unknown> {
@@ -105,15 +113,78 @@ async function loadAcquisitionBucket(bucket: number): Promise<Map<string, Acquis
     return pending;
 }
 
+function canonicalSourceId(sourceId: string): string {
+    return canonicalizeVendorSourceId(sourceId);
+}
+
+function normalizeAcquisitionRoute(route: AcquisitionRoute): AcquisitionRoute {
+    const sourceId = canonicalSourceId(route.sourceId);
+    return sourceId === route.sourceId ? route : { ...route, sourceId, context: { ...route.context, vendorId: route.context.vendorId ? canonicalSourceId(route.context.vendorId) : undefined } };
+}
+
+function vendorCurrencyId(route: SyndicateAcquisitionRoute): string {
+    return `currency:standing/${route.syndicateId.replace(/^syndicate_/, "").replaceAll("_", "-")}`;
+}
+
+function synthesizeVendorRoute(catalogId: string, route: SyndicateAcquisitionRoute): AcquisitionRoute {
+    const costs = route.costs.flatMap((cost) => {
+        if (cost.kind === "standing") return [{ currencyId: vendorCurrencyId(route), amount: cost.amount }];
+        if (cost.kind === "credits") return [{ currencyId: "currency:credits", amount: cost.amount }];
+        if (cost.kind === "item" || cost.kind === "currency") {
+            const amount = cost.kind === "item" ? cost.qty : cost.amount;
+            const currencyId = cost.name === "Nightwave Cred" ? "currency:nightwave-cred" : exactOfferingIdentity(cost.name) ?? null;
+            return [{ currencyId, amount }];
+        }
+        return [];
+    });
+    const costsDisposition = costs.length === route.costs.length && costs.every((cost) => cost.currencyId !== null)
+        ? "known"
+        : costs.length ? "partially-known" : "unknown";
+    return {
+        id: `route:syndicate/${route.syndicateId}/${route.vendorId}/${catalogId}`,
+        rewardItemId: catalogId as CatalogId,
+        rewardAlias: {
+            value: catalogId.split("/").pop() ?? catalogId,
+            scope: "exact-source",
+            sourceDataset: "syndicates/vendor-catalog",
+            rationale: "The catalog offering resolves to this exact catalog item.",
+            evidence: { source: "maintainer", dataset: "syndicates/vendor-catalog", recordPath: catalogId.slice(catalogId.indexOf(":") + 1), confidence: "verified" },
+        },
+        sourceId: canonicalSourceId(route.sourceId),
+        sourceKind: "vendor",
+        context: { vendorId: canonicalSourceId(route.sourceId), variant: route.vendorName },
+        quantityMin: 1,
+        quantityMax: 1,
+        chance: { kind: "known", value: 1, semantics: "guaranteed" },
+        inputDisposition: "none",
+        inputs: [],
+        costsDisposition,
+        costs,
+        prerequisitesDisposition: route.prerequisiteIds.length ? "known" : "none",
+        prerequisites: route.prerequisiteIds.map((id) => ({ kind: "other", id })),
+        availability: route.rotating ? "available" : "available",
+        evidence: [{ source: "maintainer", dataset: "syndicates/vendor-catalog", recordKey: route.vendorId, confidence: "verified" }],
+    };
+}
+
 export function getAcquisitionByCatalogId(catalogId: CatalogId): AcquisitionDef | null {
-    const existing = ACQUISITION_BY_CATALOG_ID[String(catalogId)];
-    const sources = normalizeSources([...(existing?.sources ?? []), ...getSyndicateAcquisitionRoutes(catalogId).map(route => route.sourceId)]);
+    const requested = String(catalogId);
+    const canonical = getCanonicalCatalogId(routeIndex.canonicalByCatalogId?.[requested] ?? requested);
+    const existing = ACQUISITION_BY_CATALOG_ID[canonical] ?? ACQUISITION_BY_CATALOG_ID[requested];
+    const sources = normalizeSources([...(existing?.sources ?? []).map(canonicalSourceId), ...getSyndicateAcquisitionRoutes(canonical).map(route => canonicalSourceId(route.sourceId))]);
     return sources.length ? { sources, routes: existing?.routes ?? [] } : null;
 }
 
 export async function getAcquisitionRoutesByCatalogId(catalogId: CatalogId): Promise<readonly AcquisitionRoute[]> {
-    if (!ACQUISITION_BY_CATALOG_ID[String(catalogId)]) return [];
-    const canonical = routeIndex.canonicalByCatalogId?.[String(catalogId)] ?? String(catalogId);
-    const routes = await loadAcquisitionBucket(acquisitionBucketForId(canonical));
-    return routes.get(canonical) ?? [];
+    const requested = String(catalogId);
+    const canonical = getCanonicalCatalogId(routeIndex.canonicalByCatalogId?.[requested] ?? requested);
+    const hasBucketRoutes = Boolean(ACQUISITION_BY_CATALOG_ID[canonical] || routeIndex.byCatalogId[requested]);
+    const bucketRoutes = hasBucketRoutes ? await loadAcquisitionBucket(acquisitionBucketForId(canonical)) : null;
+    const normalizedRoutes = (bucketRoutes?.get(canonical) ?? []).map(normalizeAcquisitionRoute);
+    const representedSources = new Set(normalizedRoutes.map((route) => canonicalSourceId(route.sourceId)));
+    const vendorRoutes = getSyndicateAcquisitionRoutes(canonical);
+    const synthesized = vendorRoutes
+        .filter((route) => !representedSources.has(canonicalSourceId(route.sourceId)))
+        .map((route) => synthesizeVendorRoute(canonical, route));
+    return [...normalizedRoutes, ...synthesized];
 }

@@ -35,7 +35,7 @@ describe("Wiki-derived quest coverage", () => {
             .replace(/&nbsp;/g, " ");
         const visibleText = toVisibleText(rendered);
         const questListHtml = rendered.match(/<ol class="list-none m-0 p-0">([\s\S]*?)<\/ol>/)?.[1] ?? "";
-        const renderedQuestNames = [...questListHtml.matchAll(/<span class="font-semibold text-slate-100 text-sm">([\s\S]*?)<\/span>/g)]
+        const renderedQuestNames = [...questListHtml.matchAll(/<span class="font-semibold text-\[color:var\(--wf-text-strong\)\] text-sm">([\s\S]*?)<\/span>/g)]
             .map((match) => toVisibleText(match[1]).trim());
         expect(renderedQuestNames).toEqual(WIKI_QUEST_INVENTORY.map((quest) => quest.canonicalName));
 

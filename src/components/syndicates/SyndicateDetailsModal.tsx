@@ -104,8 +104,8 @@ function PillButton(props: { active: boolean; label: string; onClick: () => void
             className={[
                 "rounded-full border px-3 py-1 text-xs font-semibold transition",
                 props.active
-                    ? "bg-slate-100 text-slate-900 border-slate-100"
-                    : "bg-slate-950/30 text-slate-200 border-slate-700 hover:bg-slate-900"
+                    ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
             ].join(" ")}
             onClick={props.onClick}
         >
@@ -116,23 +116,23 @@ function PillButton(props: { active: boolean; label: string; onClick: () => void
 
 function EmptyState(props: { title: string; body: string }) {
     return (
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-4">
-            <div className="text-sm font-semibold text-slate-100">{props.title}</div>
-            <div className="mt-1 text-xs text-slate-400">{props.body}</div>
+        <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4">
+            <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{props.title}</div>
+            <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{props.body}</div>
         </div>
     );
 }
 
 function inputClass(): string {
-    return "w-full rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/40";
+    return "w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-focus-ring)]";
 }
 
 function selectClass(): string {
-    return "w-full rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-500/40";
+    return "w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-focus-ring)]";
 }
 
 function smallLabelClass(): string {
-    return "text-[11px] text-slate-400";
+    return "text-[11px] text-[color:var(--wf-text-muted)]";
 }
 
 function RankUpTransitionsList(props: {
@@ -180,7 +180,7 @@ function RankUpTransitionsList(props: {
         <div className="flex flex-col gap-3">
             {completedRanks.length > 0 && (
                 <button
-                    className="self-start rounded-lg border border-slate-700 bg-slate-950/30 px-2.5 py-1 text-[11px] text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                    className="self-start rounded-lg border border-slate-700 bg-slate-950/30 px-2.5 py-1 text-[11px] text-[color:var(--wf-text-muted)] hover:bg-slate-900 hover:text-[color:var(--wf-text)]"
                     onClick={() => setShowCompleted((v) => !v)}
                 >
                     {showCompleted
@@ -189,7 +189,7 @@ function RankUpTransitionsList(props: {
                 </button>
             )}
             {visibleRanks.length === 0 && pendingRanks.length === 0 && (
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-4 text-sm text-slate-400">
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-4 text-sm text-[color:var(--wf-text-muted)]">
                     All rank-up transitions completed.
                 </div>
             )}
@@ -220,7 +220,7 @@ function RankUpTransitionsList(props: {
                         <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0">
                                 <div className="flex items-center gap-2">
-                                    <div className="text-sm font-semibold text-slate-100">
+                                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
                                         Rank {fromRank} → Rank {toRank}
                                     </div>
                                     {completed && (
@@ -230,15 +230,15 @@ function RankUpTransitionsList(props: {
                                     )}
                                 </div>
 
-                                <div className="mt-1 text-[11px] text-slate-400">
+                                <div className="mt-1 text-[11px] text-[color:var(--wf-text-muted)]">
                                     Checklist:{" "}
-                                    <span className="font-mono text-slate-200">{checkedN}</span>/
-                                    <span className="font-mono text-slate-200">{keys.length}</span>
+                                    <span className="font-mono text-[color:var(--wf-text)]">{checkedN}</span>/
+                                    <span className="font-mono text-[color:var(--wf-text)]">{keys.length}</span>
                                 </div>
                             </div>
 
                             <div className="shrink-0 text-right">
-                                <div className="text-[11px] text-slate-400">
+                                <div className="text-[11px] text-[color:var(--wf-text-muted)]">
                                     {hasAnyCost ? (
                                         <span>
                                             {countCostLineStanding(costs).toLocaleString()} Standing
@@ -251,14 +251,14 @@ function RankUpTransitionsList(props: {
                                 {keys.length ? (
                                     <div className="mt-2 flex items-center justify-end gap-2">
                                         <button
-                                            className="rounded-lg border border-slate-700 bg-slate-950/30 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-900"
+                                            className="rounded-lg border border-slate-700 bg-slate-950/30 px-2 py-1 text-[11px] text-[color:var(--wf-text)] hover:bg-slate-900"
                                             onClick={() => props.onSetChecklistMany(keys, true)}
                                             title="Mark all costs for this transition as owned"
                                         >
                                             Mark all
                                         </button>
                                         <button
-                                            className="rounded-lg border border-slate-700 bg-slate-950/30 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-900"
+                                            className="rounded-lg border border-slate-700 bg-slate-950/30 px-2 py-1 text-[11px] text-[color:var(--wf-text)] hover:bg-slate-900"
                                             onClick={() => props.onSetChecklistMany(keys, false)}
                                             title="Clear all checkmarks for this transition"
                                         >
@@ -276,7 +276,7 @@ function RankUpTransitionsList(props: {
                         ) : null}
 
                         <div className="mt-3">
-                            <div className="text-xs text-slate-400 mb-2">Rank Up Costs</div>
+                            <div className="text-xs text-[color:var(--wf-text-muted)] mb-2">Rank Up Costs</div>
 
                             {hasAnyCost ? (
                                 <div className="flex flex-col gap-2">
@@ -301,7 +301,7 @@ function RankUpTransitionsList(props: {
                                                                 "mt-0.5 h-5 w-5 rounded border flex items-center justify-center",
                                                                 checked
                                                                     ? "border-emerald-400/40 bg-emerald-400/15 text-emerald-200"
-                                                                    : "border-slate-600 bg-slate-950/30 text-slate-400"
+                                                                    : "border-slate-600 bg-slate-950/30 text-[color:var(--wf-text-muted)]"
                                                             ].join(" ")}
                                                             aria-label={checked ? "Owned" : "Unowned"}
                                                         >
@@ -374,7 +374,7 @@ function OfferingRow(props: {
                             "mt-0.5 h-5 w-5 rounded border transition flex items-center justify-center",
                             props.owned
                                 ? "border-emerald-400/40 bg-emerald-400/15 text-emerald-200"
-                                : "border-slate-700 bg-slate-950/30 text-slate-400 hover:bg-slate-900"
+                                : "border-slate-700 bg-slate-950/30 text-[color:var(--wf-text-muted)] hover:bg-slate-900"
                         ].join(" ")}
                         onClick={props.onToggleOwned}
                         title={props.onToggleOwned ? "Set manual ownership" : "Update this item in Inventory"}
@@ -395,10 +395,10 @@ function OfferingRow(props: {
 
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                            <div className="text-sm font-semibold text-slate-100 break-words">{o.name}</div>
+                            <div className="text-sm font-semibold text-[color:var(--wf-text-strong)] break-words">{o.name}</div>
 
                             {o.vendorId !== "main" ? (
-                                <span className="text-[11px] rounded-full border border-slate-700 bg-slate-950/30 px-2 py-0.5 text-slate-300">
+                                <span className="text-[11px] rounded-full border border-slate-700 bg-slate-950/30 px-2 py-0.5 text-[color:var(--wf-text)]">
                                     {o.vendorName}
                                 </span>
                             ) : null}
@@ -408,16 +408,16 @@ function OfferingRow(props: {
                                     Owned
                                 </span>
                             ) : null}
-                            {props.status === "unknown" && !props.wallet && <span className="text-xs text-slate-400">Unknown</span>}
-                            {props.quantity !== undefined && <span className="text-xs text-slate-400">{props.wallet ? "Credits balance" : "Quantity"} {props.quantity}</span>}
-                            {props.rankProgress && <span className="text-xs text-slate-400">
+                            {props.status === "unknown" && !props.wallet && <span className="text-xs text-[color:var(--wf-text-muted)]">Unknown</span>}
+                            {props.quantity !== undefined && <span className="text-xs text-[color:var(--wf-text-muted)]">{props.wallet ? "Credits balance" : "Quantity"} {props.quantity}</span>}
+                            {props.rankProgress && <span className="text-xs text-[color:var(--wf-text-muted)]">
                                 Rank {props.rankProgress.highestKnown ?? "unknown"} / {props.rankProgress.required} required
                             </span>}
-                            {props.manual && <span className="text-xs text-slate-400">Manual</span>}
-                            {props.previousAcquisition && <span className="text-xs text-slate-400">Previously marked acquired</span>}
+                            {props.manual && <span className="text-xs text-[color:var(--wf-text-muted)]">Manual</span>}
+                            {props.previousAcquisition && <span className="text-xs text-[color:var(--wf-text-muted)]">Previously marked acquired</span>}
 
                             {o.notes ? (
-                                <span className="text-[11px] rounded-full border border-slate-700 bg-slate-950/30 px-2 py-0.5 text-slate-300">
+                                <span className="text-[11px] rounded-full border border-slate-700 bg-slate-950/30 px-2 py-0.5 text-[color:var(--wf-text)]">
                                     {o.notes}
                                 </span>
                             ) : null}
@@ -435,15 +435,15 @@ function OfferingRow(props: {
                 </div>
 
                 <div className="shrink-0 text-right">
-                    <div className="text-xs text-slate-400">
-                        Rank <span className="font-mono text-slate-200">{props.rankGate.kind === "rank" ? props.rankGate.rank : props.rankGate.kind === "none" ? "none" : "unknown"}</span>
+                    <div className="text-xs text-[color:var(--wf-text-muted)]">
+                        Rank <span className="font-mono text-[color:var(--wf-text)]">{props.rankGate.kind === "rank" ? props.rankGate.rank : props.rankGate.kind === "none" ? "none" : "unknown"}</span>
                     </div>
-                    {o.vendorRankRequired !== undefined && <div className="text-xs text-slate-400">
+                    {o.vendorRankRequired !== undefined && <div className="text-xs text-[color:var(--wf-text-muted)]">
                         Vendor requires rank {o.vendorRankRequired}
                     </div>}
                     {standingCost > 0 ? (
-                        <div className="mt-1 text-xs text-slate-400">
-                            Standing <span className="font-mono text-slate-200">{standingCost.toLocaleString()}</span>
+                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                            Standing <span className="font-mono text-[color:var(--wf-text)]">{standingCost.toLocaleString()}</span>
                         </div>
                     ) : null}
                 </div>
@@ -462,18 +462,18 @@ function tipsBlock(entry: SyndicateVendorEntry | null) {
 
     return (
         <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-4">
-            <div className="text-sm font-semibold text-slate-100">Optimal Standing Gain</div>
-            <div className="mt-1 text-xs text-slate-400">
+            <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Optimal Standing Gain</div>
+            <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
                 Notes are rendered from your syndicate catalog (community/wiki-derived).
             </div>
 
             <div className="mt-3 flex flex-col gap-3">
                 {tips.map((t, idx) => (
                     <div key={`tip-${idx}`} className="rounded-xl border border-slate-800 bg-slate-950/20 p-3">
-                        <div className="text-xs font-semibold text-slate-200">{t.title}</div>
-                        <div className="mt-1 text-xs text-slate-400 whitespace-pre-wrap">{t.body}</div>
+                        <div className="text-xs font-semibold text-[color:var(--wf-text)]">{t.title}</div>
+                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)] whitespace-pre-wrap">{t.body}</div>
                         {Array.isArray(t.sources) && t.sources.length ? (
-                            <div className="mt-2 text-[11px] text-slate-500">
+                            <div className="mt-2 text-[11px] text-[color:var(--wf-text-dim)]">
                                 Sources: {t.sources.join(" | ")}
                             </div>
                         ) : null}
@@ -523,12 +523,18 @@ export default function SyndicateDetailsModal(props: {
     const [rankChecklist, setRankChecklist] = useState<ChecklistMap>({});
 
     useEffect(() => {
-        if (props.open) setTab(props.initialTab);
+        if (props.open) {
+            // Apply the requested tab when the modal context changes.
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setTab(props.initialTab);
+        }
     }, [props.open, props.initialTab]);
 
     // Reset controls when opening, applying any open-context props
     useEffect(() => {
         if (!props.open) return;
+        // Hydrate controls from the modal context.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setQuery(props.initialQuery ?? "");
         setMaxRank(props.initialMaxRank !== undefined ? props.initialMaxRank : null);
         setOwnedFilter(props.initialOwnedFilter ?? "all");
@@ -553,6 +559,8 @@ export default function SyndicateDetailsModal(props: {
     useEffect(() => {
         if (!props.open) return;
         if (!syndicateId) {
+            // No syndicate means no persisted checklist to display.
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setRankChecklist({});
             return;
         }
@@ -766,20 +774,20 @@ export default function SyndicateDetailsModal(props: {
 
             <div className="absolute inset-0 flex items-start justify-center p-4 sm:p-6">
                 <div
-                    className="w-full max-w-6xl rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl"
+                    className="w-full max-w-6xl rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-[var(--wf-shadow-overlay)]"
                     onMouseDown={(e) => e.stopPropagation()}
                 >
                     {/* Header */}
-                    <div className="flex items-start justify-between gap-3 p-4 border-b border-slate-800">
+                    <div className="flex items-start justify-between gap-3 p-4 border-b border-[color:var(--wf-border-subtle)]">
                         <div className="min-w-0">
-                            <div className="text-lg font-semibold text-slate-100 truncate">{props.title}</div>
-                            <div className="mt-1 text-xs text-slate-400">
+                            <div className="text-lg font-semibold text-[color:var(--wf-text-strong)] truncate">{props.title}</div>
+                            <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
                                 {entry ? "Ownership follows your inventory. Unmatched offerings can be tracked manually." : "No data available for this syndicate yet."}
                             </div>
                         </div>
 
                         <button
-                            className="rounded-lg border border-slate-700 bg-slate-950/30 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"
+                            className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                             onClick={() => props.onClose()}
                         >
                             Close
@@ -787,7 +795,7 @@ export default function SyndicateDetailsModal(props: {
                     </div>
 
                     {/* Tabs / toolbar */}
-                    <div className="p-4 border-b border-slate-800">
+                    <div className="p-4 border-b border-[color:var(--wf-border-subtle)]">
                         <div className="flex flex-wrap items-center gap-2">
                             <PillButton active={tab === "ranks"} label="Ranks" onClick={() => setTab("ranks")} />
                             <PillButton active={tab === "offerings"} label="Offerings" onClick={() => setTab("offerings")} />
@@ -900,8 +908,8 @@ export default function SyndicateDetailsModal(props: {
                                                     />
                                                 ) : entry.rankInfo ? (
                                                     <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-4">
-                                                        <div className="text-sm font-semibold text-slate-100">Ranks</div>
-                                                        <div className="mt-2 text-xs text-slate-400 whitespace-pre-wrap">{entry.rankInfo}</div>
+                                                        <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Ranks</div>
+                                                        <div className="mt-2 text-xs text-[color:var(--wf-text-muted)] whitespace-pre-wrap">{entry.rankInfo}</div>
                                                     </div>
                                                 ) : (
                                                     <EmptyState
@@ -917,7 +925,7 @@ export default function SyndicateDetailsModal(props: {
                                 ) : entry ? (
                                     offerings.length ? (
                                         <div className="rounded-2xl border border-slate-800 bg-slate-950/30 overflow-hidden">
-                                            <div className="grid grid-cols-[1fr_auto] gap-2 px-4 py-3 border-b border-slate-800 text-xs text-slate-400">
+                                            <div className="grid grid-cols-[1fr_auto] gap-2 px-4 py-3 border-b border-slate-800 text-xs text-[color:var(--wf-text-muted)]">
                                                 <div>Item</div>
                                                 <div className="text-right">Rank / Cost</div>
                                             </div>
@@ -955,38 +963,38 @@ export default function SyndicateDetailsModal(props: {
 
                         <div className="lg:col-span-4">
                             <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-4">
-                                <div className="text-sm font-semibold text-slate-100">Summary</div>
+                                <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Summary</div>
 
                                 {tab === "offerings" ? (
                                     <>
-                                        <div className="mt-2 text-xs text-slate-400">
-                                            Showing <span className="font-mono text-slate-200">{offerStats.shown.toLocaleString()}</span> of{" "}
-                                            <span className="font-mono text-slate-200">{offerStats.total.toLocaleString()}</span> offerings.
+                                        <div className="mt-2 text-xs text-[color:var(--wf-text-muted)]">
+                                            Showing <span className="font-mono text-[color:var(--wf-text)]">{offerStats.shown.toLocaleString()}</span> of{" "}
+                                            <span className="font-mono text-[color:var(--wf-text)]">{offerStats.total.toLocaleString()}</span> offerings.
                                             {offerStats.shown ? (
                                                 <>
                                                     {" "}
-                                                    (<span className="font-mono text-slate-200">{offerStats.unownedShown.toLocaleString()}</span> unowned,{" "}
-                                                    <span className="font-mono text-slate-200">{offerStats.ownedShown.toLocaleString()}</span> owned, {" "}
-                                                    <span className="font-mono text-slate-200">{offerStats.unknownShown.toLocaleString()}</span> unknown)
+                                                    (<span className="font-mono text-[color:var(--wf-text)]">{offerStats.unownedShown.toLocaleString()}</span> unowned,{" "}
+                                                    <span className="font-mono text-[color:var(--wf-text)]">{offerStats.ownedShown.toLocaleString()}</span> owned, {" "}
+                                                    <span className="font-mono text-[color:var(--wf-text)]">{offerStats.unknownShown.toLocaleString()}</span> unknown)
                                                 </>
                                             ) : null}
                                         </div>
 
                                         <div className="mt-4">
-                                            <div className="text-xs text-slate-400 mb-2">Total Cost (Filtered)</div>
+                                            <div className="text-xs text-[color:var(--wf-text-muted)] mb-2">Total Cost (Filtered)</div>
                                             {renderCostSummaryBlocks(offerSumFiltered)}
                                         </div>
 
                                         <div className="mt-4">
-                                            <div className="text-xs text-slate-400 mb-2">Total Cost (Filtered, Unowned Only)</div>
+                                            <div className="text-xs text-[color:var(--wf-text-muted)] mb-2">Total Cost (Filtered, Unowned Only)</div>
                                             {renderCostSummaryBlocks(offerSumUnowned)}
                                         </div>
 
                                         <div className="mt-4">
-                                            <div className="text-xs text-slate-400 mb-2">Actions</div>
+                                            <div className="text-xs text-[color:var(--wf-text-muted)] mb-2">Actions</div>
                                             <div className="flex flex-col gap-2">
                                                 <button
-                                                    className="rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2 text-xs text-slate-200 hover:bg-slate-900"
+                                                    className="rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-slate-900"
                                                     onClick={() => {
                                                         setOwnedFilter("unowned");
                                                         setSortKey("standingAsc");
@@ -997,7 +1005,7 @@ export default function SyndicateDetailsModal(props: {
                                                 </button>
 
                                                 <button
-                                                    className="rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2 text-xs text-slate-200 hover:bg-slate-900"
+                                                    className="rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-slate-900"
                                                     onClick={() => {
                                                         setQuery("");
                                                         setMaxRank(null);
@@ -1011,14 +1019,14 @@ export default function SyndicateDetailsModal(props: {
                                             </div>
                                         </div>
 
-                                        <div className="mt-4 text-[11px] text-slate-500">
+                                        <div className="mt-4 text-[11px] text-[color:var(--wf-text-dim)]">
                                             Matched offerings use inventory ownership. Unmatched offerings can be tracked manually.
                                         </div>
                                     </>
                                 ) : (
                                     <>
                                         <div className="mt-3">
-                                            <div className="text-xs text-slate-400 mb-2">
+                                            <div className="text-xs text-[color:var(--wf-text-muted)] mb-2">
                                                 {`Remaining Cost (Rank ${props.playerRank ?? 0} → Max)`}
                                             </div>
                                             {rankUpIsComplete ? (
@@ -1031,12 +1039,12 @@ export default function SyndicateDetailsModal(props: {
                                         </div>
 
                                         {!rankUpIsComplete && (
-                                            <div className="mt-3 text-[11px] text-slate-500">
+                                            <div className="mt-3 text-[11px] text-[color:var(--wf-text-dim)]">
                                                 Costs decrease as you check off items in the list.
                                             </div>
                                         )}
 
-                                        <div className="mt-3 text-[11px] text-slate-500">
+                                        <div className="mt-3 text-[11px] text-[color:var(--wf-text-dim)]">
                                             Checklist state is stored locally per syndicate.
                                         </div>
                                     </>

@@ -156,16 +156,7 @@ export default function StarChart() {
         return t ?? (tabsForPanel[0] ?? null);
     }, [selectedGroup, tabsForPanel, selectedTab]);
 
-    useEffect(() => {
-        if (!selectedGroupKey) return;
-
-        const allowed = new Set(tabsForPanel.map((t) => t.kind));
-        if (allowed.size === 0) return;
-
-        if (!allowed.has(selectedTab)) {
-            setSelectedTab(tabsForPanel[0]?.kind ?? DEFAULT_NODE_GROUP_TAB);
-        }
-    }, [selectedGroupKey, tabsForPanel, selectedTab]);
+    // activeTab above already falls back to tabsForPanel[0] when selectedTab is not present for the group.
 
     // Consume a pending deep-link node set by Requirements page.
     // Runs once groupedByPlanet is stable (after mount).
@@ -201,7 +192,10 @@ export default function StarChart() {
     }, [groupedByPlanet, planetsById, canViewDuviri, canViewTau]);
 
     useEffect(() => {
-        navigateToPendingNode();
+        const timer = window.setTimeout(() => {
+            navigateToPendingNode();
+        }, 0);
+        return () => window.clearTimeout(timer);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 

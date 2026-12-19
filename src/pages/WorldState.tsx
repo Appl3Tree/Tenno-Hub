@@ -4,7 +4,7 @@
 
 import { useMemo, useState } from "react";
 import { useTrackerStore } from "../store/store";
-import { WorkspaceAction, WorkspaceHero, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { WorkspaceAction, WorkspaceHero, WorkspacePillButton, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import {
     fetchWorldState,
     alertCompletionKey,
@@ -28,8 +28,16 @@ import {
 import { useWorldStateNow, useWorldStateSnapshot } from "../lib/useWorldStateData";
 import type { WorldStateCategoryKey } from "../domain/models/userState";
 import { useVisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySummary";
+import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
+import { buildLiveOpportunities, buildWorldStateOpportunityIndex, type WorldStateOpportunityIndex } from "../domain/logic/liveOpportunities";
 
 const EMPTY_COMPLETION_IDS: string[] = [];
+const EMPTY_BOOL_RECORD: Record<string, boolean> = {};
+const EMPTY_GOAL_LIST: never[] = [];
+
+function baroBadgeKey(itemName: string): string {
+    return itemName.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
 
 // ── Utilities ─────────────────────────────────────────────────────────────────
 
@@ -46,6 +54,18 @@ function msToHms(ms: number): string {
 
 function Countdown({ expiry, now, className }: { expiry: string; now: number; className?: string }) {
     return <span className={className}>{msToHms(new Date(expiry).getTime() - now)}</span>;
+}
+function OpportunityBadges({ badge }: { badge: WorldStateOpportunityIndex["byFissureId"][string] | undefined }) {
+    if (!badge) return null;
+    return (
+        <span className="inline-flex flex-wrap items-center gap-1">
+            {badge.labels.map((label) => (
+                <span key={label} className="rounded-full border border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] px-1.5 py-px text-[9px] font-semibold text-[color:var(--wf-accent-text)]">
+                    {label}
+                </span>
+            ))}
+        </span>
+    );
 }
 
 function WorldStateCompletionButton({ done, label, onToggle, compact = false }: {
@@ -66,8 +86,8 @@ function WorldStateCompletionButton({ done, label, onToggle, compact = false }: 
                 "shrink-0 rounded border transition-colors",
                 compact ? "px-1 py-0.5 text-[10px]" : "px-1.5 py-1 text-xs",
                 done
-                    ? "border-slate-800/60 text-slate-600 hover:border-slate-700 hover:text-slate-300"
-                    : "border-transparent text-slate-600 hover:border-emerald-800/50 hover:text-green-400",
+                    ? "border-[color:var(--wf-border-subtle)]/60 text-[color:var(--wf-text-disabled)] hover:border-slate-700 hover:text-[color:var(--wf-text)]"
+                    : "border-transparent text-[color:var(--wf-text-disabled)] hover:border-emerald-800/50 hover:text-green-400",
             ].join(" ")}
         >
             {done ? "✕" : "✓"}
@@ -93,9 +113,9 @@ function CompletedActivitySummary({
     return (
         <div className="rounded-xl border border-emerald-900/40 bg-emerald-950/10 px-3 py-2 flex items-center gap-2">
             <span className="text-green-500 text-sm shrink-0" aria-hidden="true">✓</span>
-            <span className="min-w-0 flex-1 truncate text-xs text-slate-500 line-through">{label}</span>
+            <span className="min-w-0 flex-1 truncate text-xs text-[color:var(--wf-text-dim)] line-through">{label}</span>
             {trailing && <div className="shrink-0 flex items-center gap-1.5">{trailing}</div>}
-            {expiry && <span className="shrink-0 text-[10px] text-slate-600">{expiryLabel && `${expiryLabel} `}<Countdown expiry={expiry} now={now} className="font-mono" /></span>}
+            {expiry && <span className="shrink-0 text-[10px] text-[color:var(--wf-text-disabled)]">{expiryLabel && `${expiryLabel} `}<Countdown expiry={expiry} now={now} className="font-mono" /></span>}
             <WorldStateCompletionButton done label={label} onToggle={onUndo} compact />
         </div>
     );
@@ -147,12 +167,12 @@ const CYCLE_VISUALS: Record<string, { label: string; color: string; dot: string 
     envy:    { label: "Envy",            color: "text-green-300",  dot: "bg-green-400" },
     fear:    { label: "Fear",            color: "text-violet-300", dot: "bg-violet-400" },
     joy:     { label: "Joy",             color: "text-yellow-300", dot: "bg-yellow-400" },
-    sorrow:  { label: "Sorrow",          color: "text-slate-300",  dot: "bg-slate-400" },
+    sorrow:  { label: "Sorrow",          color: "text-[color:var(--wf-text)]",  dot: "bg-slate-400" },
     envy2:   { label: "Envy",            color: "text-teal-300",   dot: "bg-teal-400" },
 };
 
 function getVisual(state: string) {
-    return CYCLE_VISUALS[state.toLowerCase()] ?? { label: state, color: "text-slate-300", dot: "bg-slate-400" };
+    return CYCLE_VISUALS[state.toLowerCase()] ?? { label: state, color: "text-[color:var(--wf-text)]", dot: "bg-slate-400" };
 }
 
 const FACTION_COLORS: Record<string, string> = {
@@ -167,7 +187,7 @@ const FACTION_COLORS: Record<string, string> = {
 
 const TIER_COLORS: Record<string, string> = {
     Lith:    "bg-amber-900/40 text-amber-300 border-amber-700/50",
-    Meso:    "bg-slate-700/40 text-slate-300 border-slate-600/50",
+    Meso:    "bg-slate-700/40 text-[color:var(--wf-text)] border-slate-600/50",
     Neo:     "bg-yellow-900/40 text-yellow-300 border-yellow-700/50",
     Axi:     "bg-violet-900/40 text-violet-300 border-violet-700/50",
     Requiem: "bg-red-900/40 text-red-300 border-red-700/50",
@@ -192,17 +212,17 @@ const TABS: { key: Tab; label: string }[] = [
 function CycleCard({ name, cycle, nextLabel, now }: { name: string; cycle: WsCycle; nextLabel: string; now: number }) {
     const vis = getVisual(cycle.state);
     return (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5 flex items-center justify-between gap-2">
+        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5 flex items-center justify-between gap-2">
             <div>
-                <div className="text-[11px] text-slate-500 mb-0.5">{name}</div>
+                <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">{name}</div>
                 <div className="flex items-center gap-1.5">
                     <span className={["w-2 h-2 rounded-full shrink-0", vis.dot].join(" ")} />
                     <span className={["text-sm font-semibold", vis.color].join(" ")}>{vis.label}</span>
                 </div>
             </div>
             <div className="text-right">
-                <div className="text-[10px] text-slate-500">{nextLabel} in</div>
-                <Countdown expiry={cycle.expiry} now={now} className="font-mono text-xs text-slate-300" />
+                <div className="text-[10px] text-[color:var(--wf-text-dim)]">{nextLabel} in</div>
+                <Countdown expiry={cycle.expiry} now={now} className="font-mono text-xs text-[color:var(--wf-text)]" />
             </div>
         </div>
     );
@@ -216,11 +236,11 @@ function DuviriCard({ cycle, now }: { cycle: DuviriCycle; now: number }) {
     const hardGroup   = cycle.choices.find((g) => g.category === "hard"   || g.categoryKey?.includes("HARD"));
 
     return (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/40">
+        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40">
             <div className="px-3 py-2.5">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                     <div>
-                        <div className="text-[11px] text-slate-500 mb-0.5">Duviri</div>
+                        <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Duviri</div>
                         <div className="flex items-center gap-1.5">
                             <span className={["w-2 h-2 rounded-full shrink-0", vis.dot].join(" ")} />
                             <span className={["text-sm font-semibold", vis.color].join(" ")}>{vis.label}</span>
@@ -228,8 +248,8 @@ function DuviriCard({ cycle, now }: { cycle: DuviriCycle; now: number }) {
                     </div>
                     <div className="flex items-center gap-2">
                         <div className="text-right">
-                            <div className="text-[10px] text-slate-500">next in</div>
-                            <Countdown expiry={cycle.expiry} now={now} className="font-mono text-xs text-slate-300" />
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">next in</div>
+                            <Countdown expiry={cycle.expiry} now={now} className="font-mono text-xs text-[color:var(--wf-text)]" />
                         </div>
                     </div>
                 </div>
@@ -248,10 +268,10 @@ function DuviriCard({ cycle, now }: { cycle: DuviriCycle; now: number }) {
             </div>
             {/* Expanded circuit panel */}
             {open && cycle.choices.length > 0 && (
-                <div className="border-t border-slate-800/60 px-3 py-2.5 space-y-2">
+                <div className="border-t border-[color:var(--wf-border-subtle)]/60 px-3 py-2.5 space-y-2">
                     {normalGroup && (
                         <div>
-                            <div className="text-[10px] text-slate-500 mb-1">Normal — Warframe picks</div>
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mb-1">Normal — Warframe picks</div>
                             <div className="flex flex-wrap gap-1">
                                 {normalGroup.choices.map((name, i) => (
                                     <span key={i} className="rounded-full border border-blue-700/50 bg-blue-950/30 px-2 py-px text-[10px] text-blue-300 font-medium">
@@ -283,15 +303,15 @@ function DuviriCard({ cycle, now }: { cycle: DuviriCycle; now: number }) {
 
 function SimarisCard({ target, isTargetActive }: { target: string; isTargetActive: boolean }) {
     return (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5">
-            <div className="text-[11px] text-slate-500 mb-0.5">Sanctuary Onslaught Target</div>
+        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
+            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Sanctuary Onslaught Target</div>
             <div className="flex items-center gap-1.5">
                 <span className={["w-2 h-2 rounded-full shrink-0", isTargetActive ? "bg-green-400" : "bg-slate-600"].join(" ")} />
-                <span className={["text-sm font-semibold", isTargetActive ? "text-green-300" : "text-slate-300"].join(" ")}>
+                <span className={["text-sm font-semibold", isTargetActive ? "text-green-300" : "text-[color:var(--wf-text)]"].join(" ")}>
                     {target || "Unknown"}
                 </span>
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">
+            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">
                 {isTargetActive ? "Currently active in mission" : "Scan in Sanctuary Onslaught"}
             </div>
         </div>
@@ -348,16 +368,16 @@ function CalEventCard({ ev }: { ev: CalendarEvent }) {
         );
     }
     return (
-        <div className="rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2.5">
+        <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/60 px-3 py-2.5">
             <div className="flex items-center gap-1.5 mb-1.5">
                 <div className={`w-2 h-2 rounded-full shrink-0 ${meta?.dot ?? "bg-slate-500"}`} />
-                <div className={`text-xs font-semibold ${meta?.textColor ?? "text-slate-400"}`}>{meta?.label ?? (ev.type || "Event")}</div>
+                <div className={`text-xs font-semibold ${meta?.textColor ?? "text-[color:var(--wf-text-muted)]"}`}>{meta?.label ?? (ev.type || "Event")}</div>
             </div>
-            {ev.title && <div className="text-sm text-slate-200 font-medium leading-snug">{ev.title}</div>}
-            {ev.description && <div className="text-xs text-slate-400 mt-1 leading-snug">{ev.description}</div>}
+            {ev.title && <div className="text-sm text-[color:var(--wf-text)] font-medium leading-snug">{ev.title}</div>}
+            {ev.description && <div className="text-xs text-[color:var(--wf-text-muted)] mt-1 leading-snug">{ev.description}</div>}
             {ev.reward && (
                 <div className="mt-2 flex items-center gap-1.5">
-                    <span className="text-[10px] text-slate-500">Reward:</span>
+                    <span className="text-[10px] text-[color:var(--wf-text-dim)]">Reward:</span>
                     <span className="text-[10px] text-amber-300 font-medium">{ev.reward}</span>
                 </div>
             )}
@@ -375,18 +395,18 @@ function CalendarModal({ calendar, onClose }: { calendar: Calendar; onClose: () 
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
             <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
             <div
-                className="relative z-10 rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+                className="relative z-10 rounded-2xl border border-slate-700 bg-[color:var(--wf-surface-input)] shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 sticky top-0 bg-slate-950 z-10">
+                <div className="flex items-center justify-between px-5 py-4 border-b border-[color:var(--wf-border-subtle)] sticky top-0 bg-[color:var(--wf-surface-input)] z-10">
                     <div>
-                        <div className="text-base font-semibold text-slate-100">1999 Calendar</div>
+                        <div className="text-base font-semibold text-[color:var(--wf-text-strong)]">1999 Calendar</div>
                         {calendar.season && (
-                            <div className="text-xs text-slate-500 mt-0.5">{calendar.season}</div>
+                            <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5">{calendar.season}</div>
                         )}
                     </div>
-                    <button onClick={onClose} className="text-slate-500 hover:text-slate-300 p-1 rounded-lg hover:bg-slate-800 transition-colors">
+                    <button onClick={onClose} className="text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] p-1 rounded-lg hover:bg-slate-800 transition-colors">
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
                             <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                         </svg>
@@ -394,7 +414,7 @@ function CalendarModal({ calendar, onClose }: { calendar: Calendar; onClose: () 
                 </div>
 
                 {/* Legend */}
-                <div className="flex items-center gap-5 px-5 py-2.5 border-b border-slate-800/50 bg-slate-950/80">
+                <div className="flex items-center gap-5 px-5 py-2.5 border-b border-[color:var(--wf-border-subtle)]/50 bg-[color:var(--wf-surface-input)]/80">
                     {Object.entries(CAL_META).filter(([key]) => key !== "Birthday").map(([key, meta]) => (
                         <div key={key} className="flex items-center gap-1.5">
                             <div className={`w-2 h-2 rounded-full ${meta.dot}`} />
@@ -405,7 +425,7 @@ function CalendarModal({ calendar, onClose }: { calendar: Calendar; onClose: () 
                         <span className="text-[11px] leading-none">🎂</span>
                         <span className="text-[11px] text-pink-300">Birthday</span>
                     </div>
-                    <span className="ml-auto text-[11px] text-slate-600">Click a day for details</span>
+                    <span className="ml-auto text-[11px] text-[color:var(--wf-text-disabled)]">Click a day for details</span>
                 </div>
 
                 {/* Content: month grids + side detail panel */}
@@ -413,15 +433,15 @@ function CalendarModal({ calendar, onClose }: { calendar: Calendar; onClose: () 
                     {/* Month grids — scrollable */}
                     <div className="flex-1 p-5 overflow-y-auto">
                         {calendar.days.length === 0 ? (
-                            <div className="text-xs text-slate-500 text-center py-8">No calendar data available.</div>
+                            <div className="text-xs text-[color:var(--wf-text-dim)] text-center py-8">No calendar data available.</div>
                         ) : (
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                                 {months.map((month) => (
                                     <div key={month.key}>
-                                        <div className="text-sm font-semibold text-slate-300 mb-3">{month.label}</div>
+                                        <div className="text-sm font-semibold text-[color:var(--wf-text)] mb-3">{month.label}</div>
                                         <div className="grid grid-cols-7 mb-1">
                                             {DOW_LABELS.map((l) => (
-                                                <div key={l} className="text-center text-[10px] text-slate-600 font-medium py-1">{l}</div>
+                                                <div key={l} className="text-center text-[10px] text-[color:var(--wf-text-disabled)] font-medium py-1">{l}</div>
                                             ))}
                                         </div>
                                         <div className="grid grid-cols-7 gap-0.5">
@@ -446,7 +466,7 @@ function CalendarModal({ calendar, onClose }: { calendar: Calendar; onClose: () 
                                                             isSelected ? "bg-slate-700 ring-1 ring-slate-500" : "",
                                                         ].join(" ")}
                                                     >
-                                                        <span className={`text-[11px] font-medium ${isToday ? "text-blue-300" : entry ? "text-slate-300" : "text-slate-700"}`}>
+                                                        <span className={`text-[11px] font-medium ${isToday ? "text-blue-300" : entry ? "text-[color:var(--wf-text)]" : "text-slate-700"}`}>
                                                             {dayNum}
                                                         </span>
                                                         {eventKeys.length > 0 && (
@@ -470,12 +490,12 @@ function CalendarModal({ calendar, onClose }: { calendar: Calendar; onClose: () 
 
                     {/* Day detail side panel */}
                     <div className={[
-                        "md:w-72 shrink-0 overflow-y-auto border-slate-800",
+                        "md:w-72 shrink-0 overflow-y-auto border-[color:var(--wf-border-subtle)]",
                         selectedEntry ? "block border-t md:border-t-0 md:border-l" : "hidden md:flex md:border-l",
                     ].join(" ")}>
                         {selectedEntry ? (
                             <div className="p-4">
-                                <div className="text-xs font-medium text-slate-400 mb-3">
+                                <div className="text-xs font-medium text-[color:var(--wf-text-muted)] mb-3">
                                     {selectedEntry.date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}
                                 </div>
                                 <div className="space-y-2">
@@ -485,7 +505,7 @@ function CalendarModal({ calendar, onClose }: { calendar: Calendar; onClose: () 
                                 </div>
                             </div>
                         ) : (
-                            <div className="flex-1 flex items-center justify-center text-xs text-slate-600 p-6 text-center">
+                            <div className="flex-1 flex items-center justify-center text-xs text-[color:var(--wf-text-disabled)] p-6 text-center">
                                 Click a day to see event details
                             </div>
                         )}
@@ -537,11 +557,11 @@ function OverviewTab({ data }: { data: WorldStateData }) {
             {/* Cycles grid */}
             <section>
                 <div className="flex items-center justify-between mb-2">
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Open World Cycles</div>
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider">Open World Cycles</div>
                     {data.calendar && (
                         <button
                             onClick={() => setCalendarOpen(true)}
-                            className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/40 px-2.5 py-1 text-[11px] text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-colors"
+                            className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-1 text-[11px] text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text)] transition-colors"
                             title="1999 Calendar"
                         >
                             <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -562,7 +582,7 @@ function OverviewTab({ data }: { data: WorldStateData }) {
 
             {/* Baro + Varzia + Steel Path row */}
             <section>
-                <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Traders & Rewards</div>
+                <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Traders & Rewards</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
 
                     {/* Baro Ki'Teer */}
@@ -571,18 +591,18 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                             "rounded-xl border px-3 py-2.5",
                             baroActive
                                 ? "border-amber-700/60 bg-amber-950/20"
-                                : "border-slate-800 bg-slate-900/40",
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40",
                         ].join(" ")}>
-                            <div className="text-[11px] text-slate-500 mb-0.5">Baro Ki'Teer</div>
-                            <div className={["text-sm font-semibold mb-1", baroActive ? "text-amber-300" : "text-slate-400"].join(" ")}>
+                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Baro Ki'Teer</div>
+                            <div className={["text-sm font-semibold mb-1", baroActive ? "text-amber-300" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
                                 {baroActive ? "● Here Now" : "○ Away"}
                             </div>
-                            <div className="text-[11px] text-slate-400">{data.voidTrader.location}</div>
-                            <div className="text-[10px] text-slate-500 mt-1">
+                            <div className="text-[11px] text-[color:var(--wf-text-muted)]">{data.voidTrader.location}</div>
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
                                 {baroActive
-                                    ? <>Leaves <Countdown expiry={data.voidTrader.expiry} now={now} className="font-mono text-slate-300" /></>
+                                    ? <>Leaves <Countdown expiry={data.voidTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
                                     : baroDue
-                                        ? <>Arrives <Countdown expiry={data.voidTrader.activation} now={now} className="font-mono text-slate-300" /></>
+                                        ? <>Arrives <Countdown expiry={data.voidTrader.activation} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
                                         : null
                                 }
                             </div>
@@ -594,9 +614,9 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                             {!baroActive && data.voidTrader.schedule.length > 0 && (
                                 <div className="mt-1.5 space-y-0.5">
                                     {data.voidTrader.schedule.slice(0, 3).map((s, i) => (
-                                        <div key={i} className="text-[10px] text-slate-500">
-                                            {s.item && <span className="text-slate-400 mr-1">{s.item}</span>}
-                                            <Countdown expiry={s.expiry} now={now} className="font-mono text-slate-500" />
+                                        <div key={i} className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                            {s.item && <span className="text-[color:var(--wf-text-muted)] mr-1">{s.item}</span>}
+                                            <Countdown expiry={s.expiry} now={now} className="font-mono text-[color:var(--wf-text-dim)]" />
                                         </div>
                                     ))}
                                 </div>
@@ -610,20 +630,20 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                             "rounded-xl border px-3 py-2.5",
                             varziaActive
                                 ? "border-violet-700/60 bg-violet-950/20"
-                                : "border-slate-800 bg-slate-900/40",
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40",
                         ].join(" ")}>
-                            <div className="text-[11px] text-slate-500 mb-0.5">Varzia (Primed Resurgence)</div>
-                            <div className={["text-sm font-semibold mb-1", varziaActive ? "text-violet-300" : "text-slate-400"].join(" ")}>
+                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Varzia (Primed Resurgence)</div>
+                            <div className={["text-sm font-semibold mb-1", varziaActive ? "text-violet-300" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
                                 {varziaActive ? "● Active" : "○ Inactive"}
                             </div>
                             {data.vaultTrader.location && (
-                                <div className="text-[11px] text-slate-400">{data.vaultTrader.location}</div>
+                                <div className="text-[11px] text-[color:var(--wf-text-muted)]">{data.vaultTrader.location}</div>
                             )}
-                            <div className="text-[10px] text-slate-500 mt-1">
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
                                 {varziaActive && data.vaultTrader.expiry
-                                    ? <>Ends <Countdown expiry={data.vaultTrader.expiry} now={now} className="font-mono text-slate-300" /></>
+                                    ? <>Ends <Countdown expiry={data.vaultTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
                                     : data.vaultTrader.activation && new Date(data.vaultTrader.activation).getTime() > now
-                                        ? <>Next <Countdown expiry={data.vaultTrader.activation} now={now} className="font-mono text-slate-300" /></>
+                                        ? <>Next <Countdown expiry={data.vaultTrader.activation} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
                                         : null
                                 }
                             </div>
@@ -632,17 +652,17 @@ function OverviewTab({ data }: { data: WorldStateData }) {
 
                     {/* Steel Path current reward */}
                     {data.steelPath?.currentReward && (!data.steelPath.expiry || isWorldStateEntryActive({ expiry: data.steelPath.expiry }, now)) && (
-                        <div className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5">
-                            <div className="text-[11px] text-slate-500 mb-0.5">Steel Path Honor</div>
-                            <div className="text-sm font-semibold text-slate-200 mb-0.5">
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
+                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Steel Path Honor</div>
+                            <div className="text-sm font-semibold text-[color:var(--wf-text)] mb-0.5">
                                 {data.steelPath.currentReward.name}
                             </div>
-                            <div className="text-[11px] text-slate-400">
+                            <div className="text-[11px] text-[color:var(--wf-text-muted)]">
                                 {data.steelPath.currentReward.cost} Steel Essence
                             </div>
                             {data.steelPath.expiry && (
-                                <div className="text-[10px] text-slate-500 mt-1">
-                                    Rotates <Countdown expiry={data.steelPath.expiry} now={now} className="font-mono text-slate-300" />
+                                <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
+                                    Rotates <Countdown expiry={data.steelPath.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
                                 </div>
                             )}
                         </div>
@@ -650,19 +670,19 @@ function OverviewTab({ data }: { data: WorldStateData }) {
 
                     {/* Darvo daily deal */}
                     {currentDeals.length > 0 && (
-                        <div className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5">
-                            <div className="text-[11px] text-slate-500 mb-0.5">Darvo Deal</div>
-                            <div className="text-sm font-semibold text-slate-200 mb-0.5 truncate">
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
+                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Darvo Deal</div>
+                            <div className="text-sm font-semibold text-[color:var(--wf-text)] mb-0.5 truncate">
                                 {currentDeals[0].item}
                             </div>
                             <div className="flex items-center gap-2 text-[11px]">
                                 <span className="text-green-400 font-semibold">{currentDeals[0].discount}% off</span>
-                                <span className="text-slate-500 line-through">{currentDeals[0].originalPrice.toLocaleString()}</span>
+                                <span className="text-[color:var(--wf-text-dim)] line-through">{currentDeals[0].originalPrice.toLocaleString()}</span>
                                 <span className="text-yellow-300">{currentDeals[0].salePrice.toLocaleString()} ◈</span>
                             </div>
-                            <div className="text-[10px] text-slate-500 mt-1">
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
                                 {currentDeals[0].sold}/{currentDeals[0].total} sold ·{" "}
-                                <Countdown expiry={currentDeals[0].expiry} now={now} className="font-mono text-slate-300" />
+                                <Countdown expiry={currentDeals[0].expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
                             </div>
                         </div>
                     )}
@@ -671,7 +691,7 @@ function OverviewTab({ data }: { data: WorldStateData }) {
 
             {/* Sortie + Archon + Construction */}
             <section>
-                <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Weekly & Daily</div>
+                <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Weekly & Daily</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
 
                     {data.sortie && isWorldStateEntryActive(data.sortie, now) && (
@@ -683,9 +703,9 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                                 now={now}
                                 onUndo={() => sortieKey && setWorldStateActivityInstanceDone(sortieKey, false)}
                             />
-                        ) : <div className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5">
+                        ) : <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
                             <div className="flex items-center justify-between gap-2 mb-0.5">
-                                <div className="text-[11px] text-slate-500">Daily Sortie</div>
+                                <div className="text-[11px] text-[color:var(--wf-text-dim)]">Daily Sortie</div>
                                 {sortieKey && <WorldStateCompletionButton
                                     done={false}
                                     label="Daily Sortie"
@@ -693,17 +713,17 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                                     compact
                                 />}
                             </div>
-                            <div className={["text-sm font-semibold", FACTION_COLORS[data.sortie.faction] ?? "text-slate-200"].join(" ")}>
+                            <div className={["text-sm font-semibold", FACTION_COLORS[data.sortie.faction] ?? "text-[color:var(--wf-text)]"].join(" ")}>
                                 {data.sortie.boss}
                             </div>
-                            <div className="text-[11px] text-slate-400 mt-0.5">{data.sortie.faction}</div>
+                            <div className="text-[11px] text-[color:var(--wf-text-muted)] mt-0.5">{data.sortie.faction}</div>
                             {data.sortie.rewardPool && (
                                 <span className="inline-block mt-1.5 rounded-full border border-amber-700/50 bg-amber-950/30 px-1.5 py-px text-[10px] text-amber-300">
                                     {data.sortie.rewardPool}
                                 </span>
                             )}
-                            <div className="text-[10px] text-slate-500 mt-1">
-                                Resets <Countdown expiry={data.sortie.expiry} now={now} className="font-mono text-slate-300" />
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
+                                Resets <Countdown expiry={data.sortie.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
                             </div>
                         </div>
                     )}
@@ -717,9 +737,9 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                                 now={now}
                                 onUndo={() => archonHuntKey && setWorldStateActivityInstanceDone(archonHuntKey, false)}
                             />
-                        ) : <div className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5">
+                        ) : <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
                             <div className="flex items-center justify-between gap-2 mb-0.5">
-                                <div className="text-[11px] text-slate-500">Weekly Archon Hunt</div>
+                                <div className="text-[11px] text-[color:var(--wf-text-dim)]">Weekly Archon Hunt</div>
                                 {archonHuntKey && <WorldStateCompletionButton
                                     done={false}
                                     label="Weekly Archon Hunt"
@@ -727,44 +747,44 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                                     compact
                                 />}
                             </div>
-                            <div className={["text-sm font-semibold", FACTION_COLORS[data.archonHunt.faction] ?? "text-slate-200"].join(" ")}>
+                            <div className={["text-sm font-semibold", FACTION_COLORS[data.archonHunt.faction] ?? "text-[color:var(--wf-text)]"].join(" ")}>
                                 {data.archonHunt.boss}
                             </div>
-                            <div className="text-[11px] text-slate-400 mt-0.5">{data.archonHunt.faction}</div>
-                            <div className="text-[10px] text-slate-500 mt-1">
-                                Resets <Countdown expiry={data.archonHunt.expiry} now={now} className="font-mono text-slate-300" />
+                            <div className="text-[11px] text-[color:var(--wf-text-muted)] mt-0.5">{data.archonHunt.faction}</div>
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
+                                Resets <Countdown expiry={data.archonHunt.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
                             </div>
                         </div>
                     )}
 
                     {data.nightwave && (
-                        <div className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5">
-                            <div className="text-[11px] text-slate-500 mb-0.5">Nightwave</div>
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
+                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Nightwave</div>
                             <div className="text-sm font-semibold text-blue-300">Season {data.nightwave.season}</div>
-                            <div className="text-[11px] text-slate-400 mt-0.5">
+                            <div className="text-[11px] text-[color:var(--wf-text-muted)] mt-0.5">
                                 {getCurrentNightwaveChallenges(data.nightwave, now).length} active acts
                             </div>
-                            <div className="text-[10px] text-slate-500 mt-1">
-                                Ends <Countdown expiry={data.nightwave.expiry} now={now} className="font-mono text-slate-300" />
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
+                                Ends <Countdown expiry={data.nightwave.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
                             </div>
                         </div>
                     )}
 
                     {cp && (
-                        <div className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5">
-                            <div className="text-[11px] text-slate-500 mb-1.5">Construction Progress</div>
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
+                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-1.5">Construction Progress</div>
                             <div className="space-y-1.5">
                                 {[
                                     { label: "Fomorian", value: cp.fomorianProgress, color: "bg-red-500/60",  text: "text-red-400"  },
                                     { label: "Razorback", value: cp.razorbackProgress, color: "bg-blue-500/60", text: "text-blue-400" },
                                     ...(parseFloat(cp.unknownProgress) > 0
-                                        ? [{ label: "Unknown", value: cp.unknownProgress, color: "bg-slate-500/60", text: "text-slate-400" }]
+                                        ? [{ label: "Unknown", value: cp.unknownProgress, color: "bg-slate-500/60", text: "text-[color:var(--wf-text-muted)]" }]
                                         : []),
                                 ].map(({ label, value, color, text }) => (
                                     <div key={label}>
                                         <div className="flex justify-between text-[11px] mb-0.5">
                                             <span className={text}>{label}</span>
-                                            <span className="text-slate-300 font-mono">{parseFloat(value).toFixed(1)}%</span>
+                                            <span className="text-[color:var(--wf-text)] font-mono">{parseFloat(value).toFixed(1)}%</span>
                                         </div>
                                         <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
                                             <div className={`h-full ${color} rounded-full`} style={{ width: `${Math.min(100, parseFloat(value))}%` }} />
@@ -780,14 +800,14 @@ function OverviewTab({ data }: { data: WorldStateData }) {
             {/* Active global boosters */}
             {currentGlobalUpgrades.length > 0 && (
                 <section>
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Active Boosters</div>
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Active Boosters</div>
                     <div className="flex flex-wrap gap-2">
                         {currentGlobalUpgrades.map((g, i) => (
                             <div key={i} className="rounded-xl border border-green-800/40 bg-green-950/20 px-3 py-2">
                                 <div className="text-xs font-semibold text-green-300">{g.desc || `${g.operationSymbol}${g.upgradeOperationValue} ${g.upgrade}`}</div>
                                 {g.expiry && (
-                                    <div className="text-[10px] text-slate-500 mt-0.5">
-                                        Ends <Countdown expiry={g.expiry} now={now} className="font-mono text-slate-400" />
+                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">
+                                        Ends <Countdown expiry={g.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
                                     </div>
                                 )}
                             </div>
@@ -799,21 +819,21 @@ function OverviewTab({ data }: { data: WorldStateData }) {
             {/* Sentient Outpost */}
             {data.sentientOutposts && isWorldStateEntryActive(data.sentientOutposts, now) && (
                 <section>
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Sentient Outpost</div>
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Sentient Outpost</div>
                     <div className="rounded-xl border border-rose-800/50 bg-rose-950/20 px-3 py-2.5 inline-flex flex-wrap items-center gap-3">
                         <span className="text-xs font-semibold text-rose-300">● Active</span>
                         {data.sentientOutposts.mission && (
                             <>
-                                <span className="text-[11px] text-slate-300">{data.sentientOutposts.mission.type}</span>
-                                <span className="text-[11px] text-slate-500">{data.sentientOutposts.mission.node}</span>
-                                <span className={["text-[11px] font-medium", FACTION_COLORS[data.sentientOutposts.mission.faction] ?? "text-slate-400"].join(" ")}>
+                                <span className="text-[11px] text-[color:var(--wf-text)]">{data.sentientOutposts.mission.type}</span>
+                                <span className="text-[11px] text-[color:var(--wf-text-dim)]">{data.sentientOutposts.mission.node}</span>
+                                <span className={["text-[11px] font-medium", FACTION_COLORS[data.sentientOutposts.mission.faction] ?? "text-[color:var(--wf-text-muted)]"].join(" ")}>
                                     {data.sentientOutposts.mission.faction}
                                 </span>
                             </>
                         )}
                         {data.sentientOutposts.expiry && (
-                            <span className="text-[10px] text-slate-500 ml-auto">
-                                Ends <Countdown expiry={data.sentientOutposts.expiry} now={now} className="font-mono text-slate-400" />
+                            <span className="text-[10px] text-[color:var(--wf-text-dim)] ml-auto">
+                                Ends <Countdown expiry={data.sentientOutposts.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
                             </span>
                         )}
                     </div>
@@ -823,16 +843,16 @@ function OverviewTab({ data }: { data: WorldStateData }) {
             {/* Current weekly and competitive rotations. */}
             {(descendia || initiative || faceoff || conclave.length > 0) && (
                 <section>
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Weekly and special rotations</div>
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Weekly and special rotations</div>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
                         {descendia && (
                             <div className="rounded-xl border border-cyan-900/40 bg-cyan-950/10 px-3 py-2.5">
                                 <div className="flex items-start justify-between gap-2">
                                     <div>
                                         <div className="text-xs font-semibold text-cyan-200">Descendia</div>
-                                        <div className="mt-0.5 text-[10px] text-slate-400">{descendiaChallenges.length} floor challenges · weekly rotation</div>
+                                        <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-muted)]">{descendiaChallenges.length} floor challenges · weekly rotation</div>
                                     </div>
-                                    {typeof descendia.expiry === "string" && <Countdown expiry={descendia.expiry} now={now} className="font-mono text-[10px] text-slate-400" />}
+                                    {typeof descendia.expiry === "string" && <Countdown expiry={descendia.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
                                 </div>
                                 <details className="mt-2">
                                     <summary className="cursor-pointer text-[10px] text-cyan-300/80">View floor challenges</summary>
@@ -841,9 +861,9 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                                             const auras = recordList(floor.auras).map((aura) => recordText(aura, "name")).filter(Boolean);
                                             const specs = recordList(floor.specs).map((spec) => recordText(spec, "name")).filter(Boolean);
                                             return (
-                                                <li key={`${String(floor.index ?? index)}:${String(floor.challengeKey ?? floor.challenge ?? index)}`} className="rounded-lg border border-cyan-900/30 bg-slate-950/20 px-2 py-1.5">
-                                                    <div className="text-[10px] font-medium text-slate-200">{String(floor.index ?? index + 1)}. {String(floor.challenge ?? "Challenge")}</div>
-                                                    {(auras.length > 0 || specs.length > 0) && <div className="mt-0.5 text-[9px] leading-snug text-slate-500">{[...auras, ...specs].slice(0, 3).join(" · ")}</div>}
+                                                <li key={`${String(floor.index ?? index)}:${String(floor.challengeKey ?? floor.challenge ?? index)}`} className="rounded-lg border border-cyan-900/30 bg-[color:var(--wf-surface-input)]/20 px-2 py-1.5">
+                                                    <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{String(floor.index ?? index + 1)}. {String(floor.challenge ?? "Challenge")}</div>
+                                                    {(auras.length > 0 || specs.length > 0) && <div className="mt-0.5 text-[9px] leading-snug text-[color:var(--wf-text-dim)]">{[...auras, ...specs].slice(0, 3).join(" · ")}</div>}
                                                 </li>
                                             );
                                         })}
@@ -857,15 +877,15 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                                 <div className="flex items-start justify-between gap-2">
                                     <div>
                                         <div className="text-xs font-semibold text-indigo-200">Clan Weekly Initiative</div>
-                                        <div className="mt-0.5 text-[10px] text-slate-400">Week {String(initiative.week ?? "")} · {String(initiative.bonusRegion ?? "Bonus region")}</div>
+                                        <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-muted)]">Week {String(initiative.week ?? "")} · {String(initiative.bonusRegion ?? "Bonus region")}</div>
                                     </div>
-                                    {typeof initiative.expiry === "string" && <Countdown expiry={initiative.expiry} now={now} className="font-mono text-[10px] text-slate-400" />}
+                                    {typeof initiative.expiry === "string" && <Countdown expiry={initiative.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
                                 </div>
                                 <ul className="mt-2 space-y-1">
                                     {initiativeRewards.map((reward, index) => (
                                         <li key={`${String(reward.PointThreshold ?? index)}:${String(reward.Reward ?? index)}`} className="flex items-center justify-between gap-2 text-[10px]">
-                                            <span className="text-slate-400">{Number(reward.PointThreshold || 0).toLocaleString()} clan points</span>
-                                            <span className="truncate text-right text-slate-200">{Number(reward.ItemCount || 1)}× {sourceDisplayName(String(reward.Reward ?? "Reward"))}</span>
+                                            <span className="text-[color:var(--wf-text-muted)]">{Number(reward.PointThreshold || 0).toLocaleString()} clan points</span>
+                                            <span className="truncate text-right text-[color:var(--wf-text)]">{Number(reward.ItemCount || 1)}× {sourceDisplayName(String(reward.Reward ?? "Reward"))}</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -876,19 +896,19 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                             <div className="rounded-xl border border-amber-900/40 bg-amber-950/10 px-3 py-2.5">
                                 <div className="text-xs font-semibold text-amber-200">Faceoff Bonus</div>
                                 {isWorldStateEntryActive(faceoff, now) && typeof faceoff.expiry === "string"
-                                    ? <div className="mt-1 text-[10px] text-slate-400">Active · ends in <Countdown expiry={faceoff.expiry} now={now} className="font-mono text-slate-300" /></div>
-                                    : typeof faceoff.next === "string" && <div className="mt-1 text-[10px] text-slate-400">Next bonus in <Countdown expiry={faceoff.next} now={now} className="font-mono text-slate-300" /></div>}
+                                    ? <div className="mt-1 text-[10px] text-[color:var(--wf-text-muted)]">Active · ends in <Countdown expiry={faceoff.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>
+                                    : typeof faceoff.next === "string" && <div className="mt-1 text-[10px] text-[color:var(--wf-text-muted)]">Next bonus in <Countdown expiry={faceoff.next} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>}
                             </div>
                         )}
 
                         {conclave.length > 0 && (
-                            <div className="rounded-xl border border-slate-800 bg-slate-900/30 px-3 py-2.5">
-                                <div className="text-xs font-semibold text-slate-200">Conclave Challenges <span className="font-normal text-slate-500">({conclave.length})</span></div>
+                            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 px-3 py-2.5">
+                                <div className="text-xs font-semibold text-[color:var(--wf-text)]">Conclave Challenges <span className="font-normal text-[color:var(--wf-text-dim)]">({conclave.length})</span></div>
                                 <ul className="mt-2 space-y-1.5">
                                     {conclave.slice(0, 4).map((challenge, index) => (
                                         <li key={String(challenge.id ?? index)}>
-                                            <div className="text-[10px] font-medium text-slate-300">{String(challenge.title ?? "Challenge")}{typeof challenge.amount === "number" ? ` · ${challenge.amount}` : ""}</div>
-                                            {typeof challenge.description === "string" && <div className="text-[9px] leading-snug text-slate-500">{challenge.description}</div>}
+                                            <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{String(challenge.title ?? "Challenge")}{typeof challenge.amount === "number" ? ` · ${challenge.amount}` : ""}</div>
+                                            {typeof challenge.description === "string" && <div className="text-[9px] leading-snug text-[color:var(--wf-text-dim)]">{challenge.description}</div>}
                                         </li>
                                     ))}
                                 </ul>
@@ -902,13 +922,13 @@ function OverviewTab({ data }: { data: WorldStateData }) {
             {data.kinepage && typeof data.kinepage.message === "string" && (
                 <section className="rounded-xl border border-violet-900/40 bg-violet-950/10 px-3 py-2.5">
                     <div className="text-[10px] font-semibold uppercase tracking-wider text-violet-300">Recent Kinepage announcement</div>
-                    <div className="mt-1 text-xs text-slate-200">{data.kinepage.message}</div>
-                    {typeof data.kinepage.timestamp === "string" && <div className="mt-1 text-[9px] text-slate-500">{new Date(data.kinepage.timestamp).toLocaleString()}</div>}
+                    <div className="mt-1 text-xs text-[color:var(--wf-text)]">{data.kinepage.message}</div>
+                    {typeof data.kinepage.timestamp === "string" && <div className="mt-1 text-[9px] text-[color:var(--wf-text-dim)]">{new Date(data.kinepage.timestamp).toLocaleString()}</div>}
                 </section>
             )}
             {data.news.length > 0 && (
                 <section>
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">News</div>
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">News</div>
                     <div className="space-y-1.5">
                         {data.news.slice(0, 5).map((n, i) => (
                             <a
@@ -916,7 +936,7 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                                 href={n.link || undefined}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2 hover:bg-slate-800/60 transition-colors group"
+                                className="flex items-center gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2 hover:bg-slate-800/60 transition-colors group"
                             >
                                 <div className="min-w-0 flex-1">
                                     <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
@@ -929,16 +949,16 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                                         {n.stream && (
                                             <span className="rounded border border-violet-700/50 bg-violet-950/30 px-1 py-px text-[9px] font-bold text-violet-300">STREAM</span>
                                         )}
-                                        <span className="text-xs text-slate-200 group-hover:text-slate-100 truncate">{n.message}</span>
+                                        <span className="text-xs text-[color:var(--wf-text)] group-hover:text-[color:var(--wf-text-strong)] truncate">{n.message}</span>
                                     </div>
                                     {n.date && (
-                                        <div className="text-[10px] text-slate-500">
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">
                                             {new Date(n.date).toLocaleDateString()}
                                         </div>
                                     )}
                                 </div>
                                 {n.link && (
-                                    <svg className="w-3 h-3 shrink-0 text-slate-600 group-hover:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <svg className="w-3 h-3 shrink-0 text-[color:var(--wf-text-disabled)] group-hover:text-[color:var(--wf-text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
                                     </svg>
                                 )}
@@ -953,7 +973,7 @@ function OverviewTab({ data }: { data: WorldStateData }) {
 
 // ── Fissures tab ──────────────────────────────────────────────────────────────
 
-function FissuresTab({ fissures }: { fissures: Fissure[] }) {
+function FissuresTab({ fissures, opportunityIndex, matchesOnly }: { fissures: Fissure[]; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
     const now = useWorldStateNow();
     const [tierFilter, setTierFilter] = useState<string>("All");
     const [showSteel,  setShowSteel]  = useState(false);
@@ -965,6 +985,7 @@ function FissuresTab({ fissures }: { fissures: Fissure[] }) {
     const shown = active
         .filter((f) => {
             if (tierFilter !== "All" && f.tier !== tierFilter) return false;
+            if (matchesOnly && !opportunityIndex.byFissureId[f.id]) return false;
             if (!showSteel && f.isHard) return false;
             if (!showStorm && f.isStorm) return false;
             return true;
@@ -984,8 +1005,8 @@ function FissuresTab({ fissures }: { fissures: Fissure[] }) {
                                 tierFilter === t
                                     ? "bg-slate-100 text-slate-900 border-slate-100"
                                     : t === "All"
-                                        ? "border-slate-700 text-slate-400 hover:bg-slate-800"
-                                        : `${TIER_COLORS[t] ?? "border-slate-700 text-slate-300"} bg-transparent hover:opacity-80`,
+                                        ? "border-slate-700 text-[color:var(--wf-text-muted)] hover:bg-slate-800"
+                                        : `${TIER_COLORS[t] ?? "border-slate-700 text-[color:var(--wf-text)]"} bg-transparent hover:opacity-80`,
                             ].join(" ")}
                         >
                             {t}
@@ -993,46 +1014,47 @@ function FissuresTab({ fissures }: { fissures: Fissure[] }) {
                     ))}
                 </div>
                 <div className="ml-auto flex items-center gap-3">
-                    <label className="flex items-center gap-1 cursor-pointer text-[11px] text-slate-400">
+                    <label className="flex items-center gap-1 cursor-pointer text-[11px] text-[color:var(--wf-text-muted)]">
                         <input type="checkbox" checked={showStorm} onChange={e => setShowStorm(e.target.checked)} className="rounded" />
                         Storm
                     </label>
-                    <label className="flex items-center gap-1 cursor-pointer text-[11px] text-slate-400">
+                    <label className="flex items-center gap-1 cursor-pointer text-[11px] text-[color:var(--wf-text-muted)]">
                         <input type="checkbox" checked={showSteel} onChange={e => setShowSteel(e.target.checked)} className="rounded" />
                         Steel Path
                     </label>
                 </div>
             </div>
 
-            <div className="text-[11px] text-slate-500 mb-2">{active.length} active fissures · showing {shown.length}</div>
+            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-2">{active.length} active fissures · showing {shown.length}</div>
 
             {shown.length === 0 ? (
-                <div className="text-xs text-slate-500 py-4 text-center">No fissures match the current filter.</div>
+                <div className="text-xs text-[color:var(--wf-text-dim)] py-4 text-center">No fissures match the current filter.</div>
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                     {shown.map((f) => {
                         const ageMs = f.activation ? now - new Date(f.activation).getTime() : 0;
                         const ageMins = ageMs > 0 ? Math.floor(ageMs / 60000) : null;
                         return (
-                            <div key={f.id} className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5 flex items-start gap-2.5">
-                                <span className={["shrink-0 mt-0.5 rounded-full border px-1.5 py-px text-[10px] font-bold uppercase tracking-wide", TIER_COLORS[f.tier] ?? "border-slate-700 text-slate-400"].join(" ")}>
+                            <div key={f.id} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5 flex items-start gap-2.5">
+                                <span className={["shrink-0 mt-0.5 rounded-full border px-1.5 py-px text-[10px] font-bold uppercase tracking-wide", TIER_COLORS[f.tier] ?? "border-slate-700 text-[color:var(--wf-text-muted)]"].join(" ")}>
                                     {f.tier}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <div className="flex flex-wrap items-center gap-1 text-xs text-slate-200 font-medium">
+                                    <div className="flex flex-wrap items-center gap-1 text-xs text-[color:var(--wf-text)] font-medium">
                                         {f.missionType}
+                                        <OpportunityBadges badge={opportunityIndex.byFissureId[f.id]} />
                                         {f.isStorm && <span className="text-[10px] text-cyan-400 font-semibold">STORM</span>}
                                         {f.isHard  && <span className="text-[10px] text-red-400 font-semibold">SP</span>}
                                     </div>
-                                    <div className="text-[10px] text-slate-500 mt-0.5 truncate">{f.node}</div>
-                                    <div className="text-[10px] text-slate-500">{f.enemy}</div>
+                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5 truncate">{f.node}</div>
+                                    <div className="text-[10px] text-[color:var(--wf-text-dim)]">{f.enemy}</div>
                                     {ageMins !== null && ageMins >= 0 && (
-                                        <div className="text-[10px] text-slate-600 mt-0.5">
+                                        <div className="text-[10px] text-[color:var(--wf-text-disabled)] mt-0.5">
                                             up {ageMins >= 60 ? `${Math.floor(ageMins / 60)}h ${ageMins % 60}m` : `${ageMins}m`}
                                         </div>
                                     )}
                                 </div>
-                                <Countdown expiry={f.expiry} now={now} className="shrink-0 font-mono text-[10px] text-slate-400 text-right" />
+                                <Countdown expiry={f.expiry} now={now} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)] text-right" />
                             </div>
                         );
                     })}
@@ -1058,12 +1080,12 @@ function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
     ];
 
     return (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/30 overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800/60 bg-slate-900/40">
-                <div className="text-xs font-semibold text-slate-200 uppercase tracking-wide">{title}</div>
+        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
+                <div className="text-xs font-semibold text-[color:var(--wf-text)] uppercase tracking-wide">{title}</div>
                 {arch.endDate && (
-                    <div className="text-[10px] text-slate-500">
-                        Ends <Countdown expiry={arch.endDate} now={now} className="font-mono text-slate-400" />
+                    <div className="text-[10px] text-[color:var(--wf-text-dim)]">
+                        Ends <Countdown expiry={arch.endDate} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
                     </div>
                 )}
             </div>
@@ -1072,11 +1094,11 @@ function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
                 {arch.variants.length > 0 && (
                     <div className="space-y-1.5">
                         {arch.variants.map((v, i) => (
-                            <div key={i} className="rounded-lg border border-slate-800 bg-slate-900/40 px-2.5 py-2">
+                            <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-2">
                                 <div className="flex items-center justify-between gap-2">
                                     <div>
-                                        <div className="text-xs font-medium text-slate-200">{v.type}</div>
-                                        <div className="text-[10px] text-slate-500">{v.node}</div>
+                                        <div className="text-xs font-medium text-[color:var(--wf-text)]">{v.type}</div>
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">{v.node}</div>
                                     </div>
                                     {v.modifier && (
                                         <span className="shrink-0 rounded-full border border-orange-700/50 bg-orange-950/20 px-1.5 py-px text-[10px] text-orange-300">
@@ -1085,7 +1107,7 @@ function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
                                     )}
                                 </div>
                                 {v.modifierDescription && (
-                                    <div className="mt-1.5 text-[10px] text-slate-400 border-t border-slate-800/60 pt-1.5 leading-relaxed">
+                                    <div className="mt-1.5 text-[10px] text-[color:var(--wf-text-muted)] border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5 leading-relaxed">
                                         {v.modifierDescription}
                                     </div>
                                 )}
@@ -1096,7 +1118,7 @@ function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
                 {/* Modifiers / Deviations / Risks */}
                 {allModifiers.length > 0 && (
                     <div>
-                        <div className="text-[10px] text-slate-500 mb-1.5">Active Modifiers</div>
+                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mb-1.5">Active Modifiers</div>
                         <div className="flex flex-wrap gap-1">
                             {allModifiers.map((m, i) => (
                                 <span
@@ -1142,12 +1164,12 @@ function MissionsTab({ data }: { data: WorldStateData }) {
                         onUndo={() => { if (sortieKey) setWorldStateActivityInstanceDone(sortieKey, false); }}
                     />
                 ) : (
-                <div className="rounded-xl border border-slate-800 bg-slate-900/30 overflow-hidden">
-                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800/60 bg-slate-900/40">
-                        <div className="text-xs font-semibold text-slate-200 uppercase tracking-wide">Daily Sortie</div>
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
+                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
+                        <div className="text-xs font-semibold text-[color:var(--wf-text)] uppercase tracking-wide">Daily Sortie</div>
                         <div className="flex items-center gap-2">
-                            <div className="text-[10px] text-slate-500">
-                                Resets <Countdown expiry={data.sortie.expiry} now={now} className="font-mono text-slate-400" />
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                Resets <Countdown expiry={data.sortie.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
                             </div>
                             {sortieKey && <WorldStateCompletionButton
                                 done={false}
@@ -1159,11 +1181,11 @@ function MissionsTab({ data }: { data: WorldStateData }) {
                     </div>
                     <div className="p-3">
                         <div className="flex flex-wrap items-center gap-1.5 text-xs mb-3">
-                            <span className={[FACTION_COLORS[data.sortie.faction] ?? "text-slate-300", "font-semibold"].join(" ")}>
+                            <span className={[FACTION_COLORS[data.sortie.faction] ?? "text-[color:var(--wf-text)]", "font-semibold"].join(" ")}>
                                 {data.sortie.faction}
                             </span>
-                            <span className="text-slate-600">·</span>
-                            <span className="text-slate-400">{data.sortie.boss}</span>
+                            <span className="text-[color:var(--wf-text-disabled)]">·</span>
+                            <span className="text-[color:var(--wf-text-muted)]">{data.sortie.boss}</span>
                             {data.sortie.rewardPool && (
                                 <span className="rounded-full border border-amber-700/50 bg-amber-950/30 px-1.5 py-px text-[10px] text-amber-300">
                                     {data.sortie.rewardPool}
@@ -1172,11 +1194,11 @@ function MissionsTab({ data }: { data: WorldStateData }) {
                         </div>
                         <div className="space-y-1.5">
                             {data.sortie.variants.map((v, i) => (
-                                <div key={i} className="rounded-lg border border-slate-800 bg-slate-900/40 px-2.5 py-2">
+                                <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-2">
                                     <div className="flex items-center justify-between gap-2">
                                         <div>
-                                            <div className="text-xs font-medium text-slate-200">{v.missionType}</div>
-                                            <div className="text-[10px] text-slate-500">{v.node}</div>
+                                            <div className="text-xs font-medium text-[color:var(--wf-text)]">{v.missionType}</div>
+                                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">{v.node}</div>
                                         </div>
                                         {v.modifier && (
                                             <span className="shrink-0 rounded-full border border-orange-700/50 bg-orange-950/20 px-1.5 py-px text-[10px] text-orange-300">
@@ -1185,7 +1207,7 @@ function MissionsTab({ data }: { data: WorldStateData }) {
                                         )}
                                     </div>
                                     {v.modifierDescription && (
-                                        <div className="mt-1.5 text-[10px] text-slate-400 border-t border-slate-800/60 pt-1.5 leading-relaxed">
+                                        <div className="mt-1.5 text-[10px] text-[color:var(--wf-text-muted)] border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5 leading-relaxed">
                                             {v.modifierDescription}
                                         </div>
                                     )}
@@ -1208,12 +1230,12 @@ function MissionsTab({ data }: { data: WorldStateData }) {
                         onUndo={() => { if (archonHuntKey) setWorldStateActivityInstanceDone(archonHuntKey, false); }}
                     />
                 ) : (
-                <div className="rounded-xl border border-slate-800 bg-slate-900/30 overflow-hidden">
-                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800/60 bg-slate-900/40">
-                        <div className="text-xs font-semibold text-slate-200 uppercase tracking-wide">Weekly Archon Hunt</div>
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
+                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
+                        <div className="text-xs font-semibold text-[color:var(--wf-text)] uppercase tracking-wide">Weekly Archon Hunt</div>
                         <div className="flex items-center gap-2">
-                            <div className="text-[10px] text-slate-500">
-                                Resets <Countdown expiry={data.archonHunt.expiry} now={now} className="font-mono text-slate-400" />
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                Resets <Countdown expiry={data.archonHunt.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
                             </div>
                             {archonHuntKey && <WorldStateCompletionButton
                                 done={false}
@@ -1225,21 +1247,21 @@ function MissionsTab({ data }: { data: WorldStateData }) {
                     </div>
                     <div className="p-3">
                         <div className="flex flex-wrap items-center gap-1.5 text-xs mb-3">
-                            <span className={[FACTION_COLORS[data.archonHunt.faction] ?? "text-slate-300", "font-semibold"].join(" ")}>
+                            <span className={[FACTION_COLORS[data.archonHunt.faction] ?? "text-[color:var(--wf-text)]", "font-semibold"].join(" ")}>
                                 {data.archonHunt.faction}
                             </span>
-                            <span className="text-slate-600">·</span>
-                            <span className="text-slate-400">{data.archonHunt.boss}</span>
+                            <span className="text-[color:var(--wf-text-disabled)]">·</span>
+                            <span className="text-[color:var(--wf-text-muted)]">{data.archonHunt.boss}</span>
                         </div>
                         <div className="space-y-1.5">
                             {data.archonHunt.missions.map((m, i) => (
-                                <div key={i} className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/40 px-2.5 py-2">
-                                    <span className="w-5 h-5 shrink-0 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400">
+                                <div key={i} className="flex items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-2">
+                                    <span className="w-5 h-5 shrink-0 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-[color:var(--wf-text-muted)]">
                                         {i + 1}
                                     </span>
                                     <div>
-                                        <div className="text-xs font-medium text-slate-200">{m.type}</div>
-                                        <div className="text-[10px] text-slate-500">{m.node}</div>
+                                        <div className="text-xs font-medium text-[color:var(--wf-text)]">{m.type}</div>
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">{m.node}</div>
                                     </div>
                                 </div>
                             ))}
@@ -1266,12 +1288,12 @@ function MissionsTab({ data }: { data: WorldStateData }) {
                         onUndo={() => { if (arbitrationKey) setWorldStateActivityInstanceDone(arbitrationKey, false); }}
                     />
                 ) : (
-                <div className="rounded-xl border border-slate-800 bg-slate-900/30 overflow-hidden">
-                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800/60 bg-slate-900/40">
-                        <div className="text-xs font-semibold text-slate-200 uppercase tracking-wide">Arbitration</div>
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
+                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
+                        <div className="text-xs font-semibold text-[color:var(--wf-text)] uppercase tracking-wide">Arbitration</div>
                         <div className="flex items-center gap-2">
-                            <div className="text-[10px] text-slate-500">
-                                Rotates <Countdown expiry={data.arbitration.expiry} now={now} className="font-mono text-slate-400" />
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                Rotates <Countdown expiry={data.arbitration.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
                             </div>
                             {arbitrationKey && <WorldStateCompletionButton
                                 done={false}
@@ -1283,9 +1305,9 @@ function MissionsTab({ data }: { data: WorldStateData }) {
                     </div>
                     <div className="p-3 flex items-center gap-3">
                         <div className="min-w-0">
-                            <div className="text-xs font-medium text-slate-200">{data.arbitration.type}</div>
-                            <div className="text-[10px] text-slate-500 mt-0.5">{data.arbitration.node}</div>
-                            <div className={["text-[10px] font-medium mt-0.5", FACTION_COLORS[data.arbitration.enemy] ?? "text-slate-400"].join(" ")}>
+                            <div className="text-xs font-medium text-[color:var(--wf-text)]">{data.arbitration.type}</div>
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{data.arbitration.node}</div>
+                            <div className={["text-[10px] font-medium mt-0.5", FACTION_COLORS[data.arbitration.enemy] ?? "text-[color:var(--wf-text-muted)]"].join(" ")}>
                                 {data.arbitration.enemy}
                             </div>
                         </div>
@@ -1299,9 +1321,9 @@ function MissionsTab({ data }: { data: WorldStateData }) {
 
             {/* Kuva Siphons & Floods */}
             {data.kuva.filter((mission) => isWorldStateEntryActive(mission, now)).length > 0 && (
-                <div className="rounded-xl border border-slate-800 bg-slate-900/30 overflow-hidden lg:col-span-2">
-                    <div className="px-4 py-2.5 border-b border-slate-800/60 bg-slate-900/40">
-                        <div className="text-xs font-semibold text-slate-200 uppercase tracking-wide">Live Kuva Missions</div>
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden lg:col-span-2">
+                    <div className="px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
+                        <div className="text-xs font-semibold text-[color:var(--wf-text)] uppercase tracking-wide">Live Kuva Missions</div>
                     </div>
                     <div className="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
                         {data.kuva.filter((mission) => isWorldStateEntryActive(mission, now)).map((k, i) => (
@@ -1309,19 +1331,19 @@ function MissionsTab({ data }: { data: WorldStateData }) {
                                 "rounded-lg border px-2.5 py-2",
                                 k.isFlood
                                     ? "border-violet-800/40 bg-violet-950/10"
-                                    : "border-slate-800 bg-slate-900/40",
+                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40",
                             ].join(" ")}>
                                 <div className="flex items-center justify-between gap-2">
                                     <div>
                                         <div className="flex items-center gap-1">
-                                            <span className={["text-xs font-medium", k.isFlood ? "text-violet-300" : "text-slate-200"].join(" ")}>
+                                            <span className={["text-xs font-medium", k.isFlood ? "text-violet-300" : "text-[color:var(--wf-text)]"].join(" ")}>
                                                 {k.isFlood ? "Kuva Flood" : "Kuva Siphon"}
                                             </span>
                                         </div>
-                                        <div className="text-[10px] text-slate-500 mt-0.5">{k.node}</div>
-                                        <div className="text-[10px] text-slate-400">{k.type}</div>
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{k.node}</div>
+                                        <div className="text-[10px] text-[color:var(--wf-text-muted)]">{k.type}</div>
                                     </div>
-                                    <Countdown expiry={k.expiry} now={now} className="shrink-0 font-mono text-[10px] text-slate-400 text-right" />
+                                    <Countdown expiry={k.expiry} now={now} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)] text-right" />
                                 </div>
                             </div>
                         ))}
@@ -1369,15 +1391,15 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
 
     return (
         <section>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/30 overflow-hidden">
-                <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800/60 bg-slate-900/40">
+            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
+                <div className="flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
                     <div>
-                        <div className="text-xs font-semibold text-slate-200 uppercase tracking-wide">
+                        <div className="text-xs font-semibold text-[color:var(--wf-text)] uppercase tracking-wide">
                             Nightwave — Season {nightwave.season}
-                            {nightwave.tag && <span className="normal-case font-normal text-slate-400 ml-1">· {nightwave.tag}</span>}
+                            {nightwave.tag && <span className="normal-case font-normal text-[color:var(--wf-text-muted)] ml-1">· {nightwave.tag}</span>}
                         </div>
                         {nightwave.phase > 0 && (
-                            <div className="text-[10px] text-slate-500 mt-0.5">Phase {nightwave.phase + 1}</div>
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">Phase {nightwave.phase + 1}</div>
                         )}
                     </div>
                     <div className="flex items-center gap-3">
@@ -1387,15 +1409,15 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                 "text-[10px] font-semibold uppercase tracking-wide px-2 py-1 rounded border transition-colors",
                                 showOptimizer
                                     ? "border-amber-700/60 bg-amber-950/30 text-amber-300 hover:bg-amber-950/50"
-                                    : "border-slate-700 bg-slate-800/60 text-slate-400 hover:text-slate-200 hover:border-slate-600",
+                                    : "border-slate-700 bg-slate-800/60 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-slate-600",
                             ].join(" ")}
                             title="Show acts sorted by reputation to maximise Nora's Creds"
                         >
                             {showOptimizer ? "All Acts" : "Optimize"}
                         </button>
                         <div className="text-right">
-                            <div className="text-[10px] text-slate-500">
-                                Ends <Countdown expiry={nightwave.expiry} now={now} className="font-mono text-slate-400" />
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                Ends <Countdown expiry={nightwave.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
                             </div>
                         </div>
                     </div>
@@ -1407,14 +1429,14 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                         <div>
                             {/* Summary row */}
                             <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px]">
-                                <span className="text-slate-500">{undoneByRep.length} acts remaining · {potentialRep.toLocaleString()} rep available</span>
+                                <span className="text-[color:var(--wf-text-dim)]">{undoneByRep.length} acts remaining · {potentialRep.toLocaleString()} rep available</span>
                                 <span className="font-semibold text-amber-300">
                                     ≈ {potentialPrestigeCreds} Nora's Creds (prestige rate)
                                 </span>
-                                <span className="text-slate-600 italic">(15 creds/rank for prestige ranks 31+ · ranks 1–30 vary by season)</span>
+                                <span className="text-[color:var(--wf-text-disabled)] italic">(15 creds/rank for prestige ranks 31+ · ranks 1–30 vary by season)</span>
                             </div>
                             {undoneByRep.length === 0 ? (
-                                <div className="text-xs text-slate-500 italic">All acts completed.</div>
+                                <div className="text-xs text-[color:var(--wf-text-dim)] italic">All acts completed.</div>
                             ) : (
                                 <div className="space-y-0">
                                     {(() => {
@@ -1441,23 +1463,23 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                             }
                                             rows.push(
                                                 <div key={act.id} className="flex items-center gap-2 rounded px-2 py-1.5 hover:bg-slate-800/40 transition-colors">
-                                                    <span className="text-[10px] font-mono text-slate-600 w-4 shrink-0">{idx + 1}.</span>
+                                                    <span className="text-[10px] font-mono text-[color:var(--wf-text-disabled)] w-4 shrink-0">{idx + 1}.</span>
                                                     <div className="flex-1 min-w-0">
                                                         <div className="flex flex-wrap items-center gap-1">
                                                             {act.isElite && <span className="rounded border border-amber-700/50 bg-amber-950/30 px-1 py-px text-[9px] font-bold text-amber-300">ELITE</span>}
                                                             {act.isDaily && !act.isPermanent && <span className="rounded border border-sky-700/50 bg-sky-950/30 px-1 py-px text-[9px] font-bold text-sky-300">DAILY</span>}
-                                                            {!act.isDaily && !act.isElite && !act.isPermanent && <span className="rounded border border-slate-700 bg-slate-800/60 px-1 py-px text-[9px] font-bold text-slate-400">WEEKLY</span>}
-                                                            <span className="text-xs font-medium text-slate-200">{act.title}</span>
+                                                            {!act.isDaily && !act.isElite && !act.isPermanent && <span className="rounded border border-slate-700 bg-slate-800/60 px-1 py-px text-[9px] font-bold text-[color:var(--wf-text-muted)]">WEEKLY</span>}
+                                                            <span className="text-xs font-medium text-[color:var(--wf-text)]">{act.title}</span>
                                                         </div>
-                                                        <div className="text-[10px] text-slate-500 truncate">{act.desc}</div>
+                                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] truncate">{act.desc}</div>
                                                     </div>
                                                     <div className="shrink-0 text-right flex flex-col items-end gap-0.5">
                                                         <span className="text-xs font-bold text-blue-300">{act.reputation.toLocaleString()}</span>
-                                                        <span className="text-[9px] text-slate-600 font-mono">{cumulative.toLocaleString()} total</span>
+                                                        <span className="text-[9px] text-[color:var(--wf-text-disabled)] font-mono">{cumulative.toLocaleString()} total</span>
                                                     </div>
                                                     <button
                                                         onClick={() => toggleNightwaveChallengeDone(act.id)}
-                                                        className="shrink-0 text-[9px] text-slate-600 hover:text-green-400 transition-colors px-0.5"
+                                                        className="shrink-0 text-[9px] text-[color:var(--wf-text-disabled)] hover:text-green-400 transition-colors px-0.5"
                                                         title="Mark as done"
                                                     >✓</button>
                                                 </div>
@@ -1471,11 +1493,11 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                     ) : (
                         /* ── Normal view ── */
                         <div>
-                            <div className="mb-2 flex items-center justify-between text-[10px] text-slate-500">
+                            <div className="mb-2 flex items-center justify-between text-[10px] text-[color:var(--wf-text-dim)]">
                                 <span>{doneCount}/{sorted.length} completed · {earnedRep.toLocaleString()}/{totalRep.toLocaleString()} rep earned</span>
                                 {doneCount > 0 && (
                                     <button
-                                        className="text-slate-600 hover:text-slate-400 transition-colors"
+                                        className="text-[color:var(--wf-text-disabled)] hover:text-[color:var(--wf-text-muted)] transition-colors"
                                         onClick={() => sorted.filter((a) => isNightwaveChallengeDone(a.id)).forEach((a) => toggleNightwaveChallengeDone(a.id))}
                                     >
                                         Clear all
@@ -1491,7 +1513,7 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                             ? <span className="rounded border border-teal-700/50 bg-teal-950/30 px-1 py-px text-[9px] font-bold text-teal-300">STANDING</span>
                                             : act.isDaily
                                                 ? <span className="rounded border border-sky-700/50 bg-sky-950/30 px-1 py-px text-[9px] font-bold text-sky-300">DAILY</span>
-                                                : <span className="rounded border border-slate-700 bg-slate-800/60 px-1 py-px text-[9px] font-bold text-slate-400">WEEKLY</span>;
+                                                : <span className="rounded border border-slate-700 bg-slate-800/60 px-1 py-px text-[9px] font-bold text-[color:var(--wf-text-muted)]">WEEKLY</span>;
                                     if (done) {
                                         return <CompletedActivitySummary
                                             key={act.id}
@@ -1499,12 +1521,12 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                             expiry={!act.isPermanent ? act.expiry : undefined}
                                             expiryLabel=""
                                             now={now}
-                                            trailing={<>{typeBadge}<span className="text-[10px] text-slate-600">{act.reputation.toLocaleString()} rep</span></>}
+                                            trailing={<>{typeBadge}<span className="text-[10px] text-[color:var(--wf-text-disabled)]">{act.reputation.toLocaleString()} rep</span></>}
                                             onUndo={() => toggleNightwaveChallengeDone(act.id)}
                                         />;
                                     }
                                     return (
-                                        <div key={act.id} className={["rounded-lg border px-2.5 py-2 transition-colors", done ? "border-emerald-900/40 bg-emerald-950/10 opacity-60" : "border-slate-800 bg-slate-900/40"].join(" ")}>
+                                        <div key={act.id} className={["rounded-lg border px-2.5 py-2 transition-colors", done ? "border-emerald-900/40 bg-emerald-950/10 opacity-60" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40"].join(" ")}>
                                             <div className="flex items-start justify-between gap-2">
                                                 <div className="min-w-0 flex items-start gap-1.5">
                                                     {done ? <span className="text-green-500 text-xs shrink-0 mt-0.5">✓</span> : null}
@@ -1513,12 +1535,12 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                                             {act.isElite && <span className="rounded border border-amber-700/50 bg-amber-950/30 px-1 py-px text-[9px] font-bold text-amber-300">ELITE</span>}
                                                             {act.isPermanent && <span className="rounded border border-teal-700/50 bg-teal-950/30 px-1 py-px text-[9px] font-bold text-teal-300">STANDING</span>}
                                                             {act.isDaily && !act.isPermanent && <span className="rounded border border-sky-700/50 bg-sky-950/30 px-1 py-px text-[9px] font-bold text-sky-300">DAILY</span>}
-                                                            {!act.isDaily && !act.isElite && !act.isPermanent && <span className="rounded border border-slate-700 bg-slate-800/60 px-1 py-px text-[9px] font-bold text-slate-400">WEEKLY</span>}
-                                                            <span className={["text-xs font-medium", done ? "line-through text-slate-500" : "text-slate-200"].join(" ")}>{act.title}</span>
+                                                            {!act.isDaily && !act.isElite && !act.isPermanent && <span className="rounded border border-slate-700 bg-slate-800/60 px-1 py-px text-[9px] font-bold text-[color:var(--wf-text-muted)]">WEEKLY</span>}
+                                                            <span className={["text-xs font-medium", done ? "line-through text-[color:var(--wf-text-dim)]" : "text-[color:var(--wf-text)]"].join(" ")}>{act.title}</span>
                                                         </div>
-                                                        <div className="text-[10px] text-slate-500">{act.desc}</div>
+                                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">{act.desc}</div>
                                                         {!act.isPermanent && act.expiry && (
-                                                            <div className="text-[10px] text-slate-600 mt-0.5">
+                                                            <div className="text-[10px] text-[color:var(--wf-text-disabled)] mt-0.5">
                                                                 <Countdown expiry={act.expiry} now={now} className="font-mono" />
                                                             </div>
                                                         )}
@@ -1526,10 +1548,10 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                                 </div>
                                                 <div className="shrink-0 text-right flex flex-col items-end gap-1">
                                                     <div className={["text-xs font-bold", done ? "text-emerald-600 line-through" : "text-blue-300"].join(" ")}>{act.reputation.toLocaleString()}</div>
-                                                    <div className="text-[9px] text-slate-500">rep</div>
+                                                    <div className="text-[9px] text-[color:var(--wf-text-dim)]">rep</div>
                                                     <button
                                                         onClick={() => toggleNightwaveChallengeDone(act.id)}
-                                                        className={["text-[9px] transition-colors px-0.5", done ? "text-slate-700 hover:text-slate-400" : "text-slate-600 hover:text-green-400"].join(" ")}
+                                                        className={["text-[9px] transition-colors px-0.5", done ? "text-slate-700 hover:text-[color:var(--wf-text-muted)]" : "text-[color:var(--wf-text-disabled)] hover:text-green-400"].join(" ")}
                                                         title={done ? "Mark as not done" : "Mark as done"}
                                                     >{done ? "✕" : "✓"}</button>
                                                 </div>
@@ -1548,13 +1570,13 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
 
 // ── Activities tab ────────────────────────────────────────────────────────────
 
-function ActivitiesTab({ data }: { data: WorldStateData }) {
+function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateData; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
     const now = useWorldStateNow();
     const activitySummary = useVisibleWorldActivitySummary(data, now);
-    const currentAlerts = activitySummary.alerts;
-    const currentEvents = activitySummary.events;
+    const currentAlerts = matchesOnly ? activitySummary.alerts.filter((alert) => opportunityIndex.byActivityId[alert.id]) : activitySummary.alerts;
+    const currentEvents = matchesOnly ? activitySummary.events.filter((event) => opportunityIndex.byActivityId[event.id]) : activitySummary.events;
     const currentNightwaveChallenges = activitySummary.nightwave;
-    const processedInvasions = activitySummary.invasions;
+    const processedInvasions = matchesOnly ? activitySummary.invasions.filter((invasion) => opportunityIndex.byInvasionId[invasion.id]) : activitySummary.invasions;
     const hasNightwave = currentNightwaveChallenges.length > 0;
     const hasEvents    = currentEvents.length > 0;
     const hasInvasions = processedInvasions.length > 0;
@@ -1575,7 +1597,7 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
 
             {currentAlerts.length > 0 && !hiddenWorldStateCategories.includes("alerts" as WorldStateCategoryKey) && (
                 <section>
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Alerts ({currentAlerts.length})</div>
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Alerts ({currentAlerts.length})</div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {currentAlerts.map((alert) => {
                             const completionKey = alertCompletionKey(alert);
@@ -1590,15 +1612,15 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                                     onUndo={() => { if (completionKey) setWorldStateActivityInstanceDone(completionKey, false); }}
                                 />;
                             }
-                            return <article key={alert.id} className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5">
+                            return <article key={alert.id} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
                                 <div className="flex items-start justify-between gap-2">
                                     <div className="min-w-0">
-                                        <div className="text-xs font-medium text-slate-200">{label}</div>
-                                        <div className="mt-0.5 text-[10px] text-slate-400">{alert.missionType}{alert.node ? ` · ${alert.node}` : ""}{alert.faction ? ` · ${alert.faction}` : ""}</div>
-                                        {alert.minEnemyLevel != null && <div className="text-[10px] text-slate-500">Enemy level {alert.minEnemyLevel}–{alert.maxEnemyLevel ?? alert.minEnemyLevel}</div>}
+                                        <div className="text-xs font-medium text-[color:var(--wf-text)]">{label}</div>
+                                        <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] text-[color:var(--wf-text-muted)]">{alert.missionType}{alert.node ? ` · ${alert.node}` : ""}{alert.faction ? ` · ${alert.faction}` : ""} <OpportunityBadges badge={opportunityIndex.byActivityId[alert.id]} /></div>
+                                        {alert.minEnemyLevel != null && <div className="text-[10px] text-[color:var(--wf-text-dim)]">Enemy level {alert.minEnemyLevel}–{alert.maxEnemyLevel ?? alert.minEnemyLevel}</div>}
                                     </div>
                                     <div className="flex items-center gap-1.5 shrink-0">
-                                        {alert.expiry && <Countdown expiry={alert.expiry} now={now} className="font-mono text-[10px] text-slate-400" />}
+                                        {alert.expiry && <Countdown expiry={alert.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
                                         {completionKey && <WorldStateCompletionButton
                                             done={false}
                                             label={label}
@@ -1627,7 +1649,7 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                 });
                 return (
                 <section>
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">
                         Active Events ({currentEvents.length})
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1649,16 +1671,17 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                                 />;
                             }
                             return (
-                                <div key={ev.id} className={["rounded-xl border px-3 py-2.5 transition-colors", done ? "border-emerald-900/40 bg-emerald-950/10 opacity-60" : "border-slate-800 bg-slate-900/40"].join(" ")}>
+                                <div key={ev.id} className={["rounded-xl border px-3 py-2.5 transition-colors", done ? "border-emerald-900/40 bg-emerald-950/10 opacity-60" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40"].join(" ")}>
                                     {/* Header: title + countdown + done toggle */}
                                     <div className="flex items-start justify-between gap-2 mb-1">
                                         <div className="flex items-start gap-1.5 min-w-0">
                                             {done && <span className="text-green-500 text-xs shrink-0 mt-0.5">✓</span>}
                                             <div className="min-w-0">
-                                                <div className={["text-xs font-medium leading-tight", done ? "line-through text-slate-500" : "text-slate-200"].join(" ")}>{title}</div>
+                                                <div className={["text-xs font-medium leading-tight", done ? "line-through text-[color:var(--wf-text-dim)]" : "text-[color:var(--wf-text)]"].join(" ")}>{title}</div>
                                                 {subtitle && (
-                                                    <div className="text-[10px] text-slate-500 mt-0.5">{subtitle}</div>
+                                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{subtitle}</div>
                                                 )}
+                                                <OpportunityBadges badge={opportunityIndex.byActivityId[ev.id]} />
                                                 {(ev.isPersonal || ev.isCommunity) && (
                                                     <div className="text-[9px] text-cyan-400/70 mt-0.5">
                                                         {ev.isPersonal && ev.isCommunity ? "Personal and community progress" : ev.isPersonal ? "Personal progress" : "Community progress"}
@@ -1668,11 +1691,11 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                                         </div>
                                         <div className="flex items-center gap-1.5 shrink-0">
                                             {ev.expiry && (
-                                                <Countdown expiry={ev.expiry} now={now} className="font-mono text-[10px] text-slate-400" />
+                                                <Countdown expiry={ev.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
                                             )}
                                             {completionKey && <button
                                                 onClick={() => toggleEventInstanceDone(completionKey)}
-                                                className={["text-[9px] transition-colors px-0.5", done ? "text-slate-700 hover:text-slate-400" : "text-slate-600 hover:text-green-400"].join(" ")}
+                                                className={["text-[9px] transition-colors px-0.5", done ? "text-slate-700 hover:text-[color:var(--wf-text-muted)]" : "text-[color:var(--wf-text-disabled)] hover:text-green-400"].join(" ")}
                                                 title={done ? "Remove personal completion" : "Mark personally completed"}
                                             >{done ? "✕" : "✓"}</button>}
                                         </div>
@@ -1680,8 +1703,8 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
 
                                     {/* Location */}
                                     {location && (
-                                        <div className="text-[10px] text-slate-500 mb-1">
-                                            {ev.affiliatedWith && <span className="text-slate-400">{ev.affiliatedWith} · </span>}
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mb-1">
+                                            {ev.affiliatedWith && <span className="text-[color:var(--wf-text-muted)]">{ev.affiliatedWith} · </span>}
                                             {location}
                                         </div>
                                     )}
@@ -1689,7 +1712,7 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                                     {/* Score progress bar (e.g. Thermia Fractures) */}
                                     {hasProgress && (
                                         <div className="mb-1.5">
-                                            <div className="flex justify-between text-[10px] text-slate-500 mb-0.5">
+                                            <div className="flex justify-between text-[10px] text-[color:var(--wf-text-dim)] mb-0.5">
                                                 <span>{ev.scoreLocTag || "Progress"}</span>
                                                 <span className="font-mono">{ev.currentScore!.toLocaleString()} / {ev.maximumScore!.toLocaleString()}</span>
                                             </div>
@@ -1702,7 +1725,7 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                                     {/* Health bar (e.g. Ghoul Purge) */}
                                     {!hasProgress && ev.health != null && (
                                         <div className="mb-1.5">
-                                            <div className="flex justify-between text-[10px] text-slate-500 mb-0.5">
+                                            <div className="flex justify-between text-[10px] text-[color:var(--wf-text-dim)] mb-0.5">
                                                 <span>Progress</span>
                                                 <span className="font-mono">{ev.health.toFixed(1)}%</span>
                                             </div>
@@ -1721,11 +1744,11 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
 
                                     {/* Interim milestone rewards */}
                                     {ev.interimSteps.length > 0 && (
-                                        <div className="mt-1.5 space-y-0.5 border-t border-slate-800/60 pt-1.5">
+                                        <div className="mt-1.5 space-y-0.5 border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5">
                                             {ev.interimSteps.map((step, i) => (
                                                 <div key={i} className="flex items-baseline gap-1.5 text-[10px]">
-                                                    <span className="shrink-0 font-mono text-slate-500">@{step.goal}</span>
-                                                    <span className="text-slate-400">{step.reward.asString}</span>
+                                                    <span className="shrink-0 font-mono text-[color:var(--wf-text-dim)]">@{step.goal}</span>
+                                                    <span className="text-[color:var(--wf-text-muted)]">{step.reward.asString}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -1749,7 +1772,7 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                 const doneCount = sorted.filter((inv) => isInvasionDone(inv.id)).length;
                 return (
                     <section>
-                        <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+                        <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">
                             Invasions ({sorted.length}
                             {doneCount > 0 && <span className="text-green-500/80"> · {doneCount} done</span>})
                         </div>
@@ -1764,10 +1787,10 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                                             <span className="text-green-500 text-sm shrink-0">✓</span>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-center gap-2 min-w-0">
-                                                    <span className="text-xs text-slate-500 truncate">{inv.displayLabel}</span>
-                                                    <span className="shrink-0 font-mono text-[10px] text-slate-600">{pct.toFixed(1)}%</span>
+                                                    <span className="text-xs text-[color:var(--wf-text-dim)] truncate">{inv.displayLabel}</span>
+                                                    <span className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-disabled)]">{pct.toFixed(1)}%</span>
                                                     {inv.requiredRuns > 0 && (
-                                                        <span className="shrink-0 font-mono text-[10px] text-slate-600">
+                                                        <span className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-disabled)]">
                                                             {runsCompleted.toLocaleString()}/{inv.requiredRuns.toLocaleString()}
                                                         </span>
                                                     )}
@@ -1781,7 +1804,7 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                                             </div>
                                             <button
                                                 onClick={() => toggleInvasionDone(inv.id)}
-                                                className="shrink-0 text-[10px] text-slate-600 hover:text-slate-400 transition-colors px-1"
+                                                className="shrink-0 text-[10px] text-[color:var(--wf-text-disabled)] hover:text-[color:var(--wf-text-muted)] transition-colors px-1"
                                                 title="Mark as not done"
                                             >
                                                 ✕
@@ -1790,19 +1813,19 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                                     );
                                 }
                                 return (
-                                    <div key={inv.id} className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2.5">
+                                    <div key={inv.id} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
                                         <div className="flex items-center justify-between gap-2 mb-1.5">
-                                            <div className="text-xs font-medium text-slate-200 min-w-0">{inv.displayLabel}</div>
+                                            <div className="text-xs font-medium text-[color:var(--wf-text)] min-w-0">{inv.displayLabel}</div>
                                             <div className="flex items-center gap-2 shrink-0">
-                                                <span className="font-mono text-[10px] text-slate-400">{pct.toFixed(1)}%</span>
+                                                <span className="font-mono text-[10px] text-[color:var(--wf-text-muted)]">{pct.toFixed(1)}%</span>
                                                 {inv.requiredRuns > 0 && (
-                                                    <span className="font-mono text-[10px] text-slate-500">
+                                                    <span className="font-mono text-[10px] text-[color:var(--wf-text-dim)]">
                                                         {runsCompleted.toLocaleString()}/{inv.requiredRuns.toLocaleString()}
                                                     </span>
                                                 )}
                                                 <button
                                                     onClick={() => toggleInvasionDone(inv.id)}
-                                                    className="text-[10px] text-slate-600 hover:text-green-400 transition-colors px-1 py-0.5 rounded border border-transparent hover:border-green-800/50"
+                                                    className="text-[10px] text-[color:var(--wf-text-disabled)] hover:text-green-400 transition-colors px-1 py-0.5 rounded border border-transparent hover:border-green-800/50"
                                                     title="Mark as done"
                                                 >
                                                     ✓
@@ -1816,20 +1839,21 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                                             />
                                         </div>
                                         {/* Attacker vs Defender with rewards */}
+                                        <div className="mb-1 flex justify-end"><OpportunityBadges badge={opportunityIndex.byInvasionId[inv.id]} /></div>
                                         <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-1 text-[10px]">
                                             <div>
-                                                <div className={["font-semibold flex items-center gap-1", FACTION_COLORS[inv.attackingFaction] ?? "text-slate-400"].join(" ")}>
+                                                <div className={["font-semibold flex items-center gap-1", FACTION_COLORS[inv.attackingFaction] ?? "text-[color:var(--wf-text-muted)]"].join(" ")}>
                                                     {inv.isAttackerWinning && <span title="Winning">▲</span>}
                                                     {inv.attackingFaction}
                                                 </div>
                                                 {inv.attackerReward?.asString
                                                     ? <div className="text-amber-300/80 mt-0.5 leading-tight">{inv.attackerReward.asString}</div>
-                                                    : inv.rewardTypes.length > 0 && <div className="text-slate-500 mt-0.5">{inv.rewardTypes.join(", ")}</div>
+                                                    : inv.rewardTypes.length > 0 && <div className="text-[color:var(--wf-text-dim)] mt-0.5">{inv.rewardTypes.join(", ")}</div>
                                                 }
                                             </div>
-                                            <div className="text-slate-600 pt-0.5 text-center">vs</div>
+                                            <div className="text-[color:var(--wf-text-disabled)] pt-0.5 text-center">vs</div>
                                             <div className="text-right">
-                                                <div className={["font-semibold flex items-center justify-end gap-1", FACTION_COLORS[inv.defendingFaction] ?? "text-slate-400"].join(" ")}>
+                                                <div className={["font-semibold flex items-center justify-end gap-1", FACTION_COLORS[inv.defendingFaction] ?? "text-[color:var(--wf-text-muted)]"].join(" ")}>
                                                     {inv.defendingFaction}
                                                     {!inv.isAttackerWinning && <span title="Winning">▲</span>}
                                                 </div>
@@ -1839,7 +1863,7 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                                             </div>
                                         </div>
                                         {inv.desc && (
-                                            <div className="text-[10px] text-slate-500 mt-1.5 border-t border-slate-800/60 pt-1">{inv.desc}</div>
+                                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1.5 border-t border-[color:var(--wf-border-subtle)]/60 pt-1">{inv.desc}</div>
                                         )}
                                     </div>
                                 );
@@ -1852,7 +1876,7 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
             {/* Acolytes */}
             {hasAcolytes && (
                 <section>
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">
                         Acolytes ({data.persistentEnemies.length})
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1861,26 +1885,26 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
                                 "rounded-xl border px-3 py-2.5",
                                 enemy.isDiscovered
                                     ? "border-rose-800/50 bg-rose-950/10"
-                                    : "border-slate-800 bg-slate-900/40",
+                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40",
                             ].join(" ")}>
                                 <div className="flex items-start justify-between gap-2">
                                     <div>
                                         <div className="flex items-center gap-1.5">
                                             <span className={["w-2 h-2 rounded-full shrink-0", enemy.isDiscovered ? "bg-rose-400" : "bg-slate-600"].join(" ")} />
-                                            <span className="text-xs font-semibold text-slate-200">{enemy.agentType}</span>
+                                            <span className="text-xs font-semibold text-[color:var(--wf-text)]">{enemy.agentType}</span>
                                         </div>
-                                        <div className="text-[10px] text-slate-500 mt-0.5">
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">
                                             {enemy.isDiscovered ? `Last seen: ${enemy.lastDiscoveredAt}` : "Not yet located"}
                                         </div>
                                         {enemy.region && (
-                                            <div className="text-[10px] text-slate-500">{enemy.region}</div>
+                                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">{enemy.region}</div>
                                         )}
                                     </div>
                                     <div className="text-right shrink-0">
                                         <div className="text-xs font-bold text-rose-300">{enemy.healthPercent.toFixed(1)}%</div>
-                                        <div className="text-[9px] text-slate-500">health</div>
+                                        <div className="text-[9px] text-[color:var(--wf-text-dim)]">health</div>
                                         {enemy.rank > 0 && (
-                                            <div className="text-[10px] text-slate-500 mt-0.5">Rank {enemy.rank}</div>
+                                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">Rank {enemy.rank}</div>
                                         )}
                                     </div>
                                 </div>
@@ -1899,7 +1923,7 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
             )}
 
             {!hasNightwave && !hasEvents && !hasInvasions && !hasAcolytes && (
-                <div className="py-8 text-center text-sm text-slate-500">No active events, invasions, or Nightwave acts.</div>
+                <div className="py-8 text-center text-sm text-[color:var(--wf-text-dim)]">No active events, invasions, or Nightwave acts.</div>
             )}
         </div>
     );
@@ -1907,7 +1931,7 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
 
 // ── Traders tab ───────────────────────────────────────────────────────────────
 
-function TradersTab({ data }: { data: WorldStateData }) {
+function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateData; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
     const now = useWorldStateNow();
     const [baroSearch, setBaroSearch] = useState("");
     const [varziaSearch, setVarziaSearch] = useState("");
@@ -1919,25 +1943,25 @@ function TradersTab({ data }: { data: WorldStateData }) {
         <div className="space-y-4">
             {/* Baro Ki'Teer */}
             <section>
-                <div className="rounded-xl border border-slate-800 bg-slate-900/30 overflow-hidden">
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
                     <div className={[
-                        "flex items-center justify-between px-4 py-2.5 border-b border-slate-800/60",
-                        baroActive ? "bg-amber-950/20" : "bg-slate-900/40",
+                        "flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60",
+                        baroActive ? "bg-amber-950/20" : "bg-[color:var(--wf-surface-soft)]/40",
                     ].join(" ")}>
                         <div>
-                            <div className={["text-xs font-semibold uppercase tracking-wide", baroActive ? "text-amber-300" : "text-slate-200"].join(" ")}>
+                            <div className={["text-xs font-semibold uppercase tracking-wide", baroActive ? "text-amber-300" : "text-[color:var(--wf-text)]"].join(" ")}>
                                 {baroActive ? "● Baro Ki'Teer — Here Now" : "Baro Ki'Teer"}
                             </div>
                             {data.voidTrader && (
-                                <div className="text-[10px] text-slate-500 mt-0.5">{data.voidTrader.location}</div>
+                                <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{data.voidTrader.location}</div>
                             )}
                         </div>
                         {data.voidTrader && (
-                            <div className="text-[10px] text-slate-500 text-right">
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)] text-right">
                                 {baroActive
-                                    ? <>Leaves <Countdown expiry={data.voidTrader.expiry} now={now} className="font-mono text-slate-400" /></>
+                                    ? <>Leaves <Countdown expiry={data.voidTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
                                     : new Date(data.voidTrader.activation).getTime() > now
-                                        ? <>Arrives <Countdown expiry={data.voidTrader.activation} now={now} className="font-mono text-slate-400" /></>
+                                        ? <>Arrives <Countdown expiry={data.voidTrader.activation} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
                                         : null
                                 }
                             </div>
@@ -1947,14 +1971,15 @@ function TradersTab({ data }: { data: WorldStateData }) {
                         {baroActive && data.voidTrader?.inventory.length ? (() => {
                             const allItems = data.voidTrader.inventory;
                             const q = baroSearch.trim().toLowerCase();
-                            const filtered = q ? allItems.filter((it) => it.item.toLowerCase().includes(q)) : allItems;
+                            const matchingItems = matchesOnly ? allItems.filter((item) => opportunityIndex.byBaroItem[baroBadgeKey(item.item)]) : allItems;
+                            const filtered = q ? matchingItems.filter((it) => it.item.toLowerCase().includes(q)) : matchingItems;
                             const freeItems    = allItems.filter((it) => it.ducats === 0).length;
                             const totalDucats  = allItems.reduce((s, it) => s + it.ducats, 0);
                             const totalCredits = allItems.reduce((s, it) => s + it.credits, 0);
                             return (
                                 <>
                                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                        <div className="text-[10px] text-slate-500 flex items-center gap-2">
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] flex items-center gap-2">
                                             <span>{allItems.length} items</span>
                                             {freeItems > 0 && (
                                                 <span className="rounded border border-green-600/60 bg-green-900/30 px-1.5 py-px text-[9px] font-bold text-green-300">
@@ -1962,21 +1987,21 @@ function TradersTab({ data }: { data: WorldStateData }) {
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="text-[10px] text-slate-500">
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">
                                             <span className="text-amber-400">{totalDucats.toLocaleString()} duc</span>
-                                            <span className="text-slate-600 mx-1">+</span>
+                                            <span className="text-[color:var(--wf-text-disabled)] mx-1">+</span>
                                             <span className="text-yellow-300">{totalCredits.toLocaleString()} cr</span>
-                                            <span className="text-slate-600 ml-1">total</span>
+                                            <span className="text-[color:var(--wf-text-disabled)] ml-1">total</span>
                                         </div>
                                     </div>
                                     <input
-                                        className="mb-2 w-full rounded-lg border border-slate-700 bg-slate-900/60 px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-700/60"
+                                        className="mb-2 w-full rounded-lg border border-slate-700 bg-[color:var(--wf-surface-soft)]/60 px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-amber-700/60"
                                         placeholder="Filter Baro's inventory…"
                                         value={baroSearch}
                                         onChange={(e) => setBaroSearch(e.target.value)}
                                     />
                                     {filtered.length === 0 ? (
-                                        <div className="text-xs text-slate-500 py-2">No items match "{baroSearch}".</div>
+                                        <div className="text-xs text-[color:var(--wf-text-dim)] py-2">No items match "{baroSearch}".</div>
                                     ) : (
                                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
                                             {filtered.map((item, i) => {
@@ -1988,11 +2013,14 @@ function TradersTab({ data }: { data: WorldStateData }) {
                                                             ? "border-green-700/50 bg-green-950/20"
                                                             : "border-amber-800/30 bg-amber-950/10",
                                                     ].join(" ")}>
-                                                        <div className={["text-xs truncate min-w-0", free ? "text-green-200 font-medium" : "text-slate-200"].join(" ")}>{item.item}</div>
+                                                        <div className="min-w-0 truncate">
+                                                            <div className={["text-xs truncate", free ? "text-green-200 font-medium" : "text-[color:var(--wf-text)]"].join(" ")}>{item.item}</div>
+                                                            <OpportunityBadges badge={opportunityIndex.byBaroItem[baroBadgeKey(item.item)]} />
+                                                        </div>
                                                         <div className="shrink-0 text-right text-[10px] whitespace-nowrap">
                                                             {free
                                                                 ? <span className="rounded border border-green-600/60 bg-green-900/40 px-1 py-px text-[9px] font-bold text-green-300 mr-1">FREE</span>
-                                                                : <><span className="text-amber-300">{item.ducats.toLocaleString()} duc</span><span className="text-slate-600 mx-0.5">+</span></>
+                                                                : <><span className="text-amber-300">{item.ducats.toLocaleString()} duc</span><span className="text-[color:var(--wf-text-disabled)] mx-0.5">+</span></>
                                                             }
                                                             <span className="text-yellow-200">{item.credits.toLocaleString()} cr</span>
                                                         </div>
@@ -2004,7 +2032,7 @@ function TradersTab({ data }: { data: WorldStateData }) {
                                 </>
                             );
                         })() : (
-                            <div className="text-xs text-slate-500 py-2 text-center">
+                            <div className="text-xs text-[color:var(--wf-text-dim)] py-2 text-center">
                                 {data.voidTrader ? "Baro is away — check back when he arrives." : "No Void Trader data."}
                             </div>
                         )}
@@ -2015,24 +2043,24 @@ function TradersTab({ data }: { data: WorldStateData }) {
             {/* Varzia (Primed Resurgence) */}
             {data.vaultTrader && (
                 <section>
-                    <div className="rounded-xl border border-slate-800 bg-slate-900/30 overflow-hidden">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
                         <div className={[
-                            "flex items-center justify-between px-4 py-2.5 border-b border-slate-800/60",
-                            varziaActive ? "bg-violet-950/20" : "bg-slate-900/40",
+                            "flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60",
+                            varziaActive ? "bg-violet-950/20" : "bg-[color:var(--wf-surface-soft)]/40",
                         ].join(" ")}>
                             <div>
-                                <div className={["text-xs font-semibold uppercase tracking-wide", varziaActive ? "text-violet-300" : "text-slate-200"].join(" ")}>
+                                <div className={["text-xs font-semibold uppercase tracking-wide", varziaActive ? "text-violet-300" : "text-[color:var(--wf-text)]"].join(" ")}>
                                     {varziaActive ? "● Varzia — Active" : "Varzia"} · Primed Resurgence
                                 </div>
                                 {data.vaultTrader.location && (
-                                    <div className="text-[10px] text-slate-500 mt-0.5">{data.vaultTrader.location}</div>
+                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{data.vaultTrader.location}</div>
                                 )}
                             </div>
-                            <div className="text-[10px] text-slate-500">
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">
                                 {varziaActive
-                                    ? <>Ends <Countdown expiry={data.vaultTrader.expiry} now={now} className="font-mono text-slate-400" /></>
+                                    ? <>Ends <Countdown expiry={data.vaultTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
                                     : data.vaultTrader.activation && new Date(data.vaultTrader.activation).getTime() > now
-                                        ? <>Returns <Countdown expiry={data.vaultTrader.activation} now={now} className="font-mono text-slate-400" /></>
+                                        ? <>Returns <Countdown expiry={data.vaultTrader.activation} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
                                         : null
                                 }
                             </div>
@@ -2049,7 +2077,7 @@ function TradersTab({ data }: { data: WorldStateData }) {
                                 return (
                                     <>
                                         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                            <div className="text-[10px] text-slate-500 flex items-center gap-2">
+                                            <div className="text-[10px] text-[color:var(--wf-text-dim)] flex items-center gap-2">
                                                 <span>{allItems.length} items</span>
                                                 {discountedItems > 0 && (
                                                     <span
@@ -2060,21 +2088,21 @@ function TradersTab({ data }: { data: WorldStateData }) {
                                                     </span>
                                                 )}
                                             </div>
-                                            <div className="text-[10px] text-slate-500">
+                                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">
                                                 {totalRegalAya > 0 && <span className="text-fuchsia-300">{totalRegalAya.toLocaleString()} Regal Aya</span>}
-                                                {totalRegalAya > 0 && totalAya > 0 && <span className="text-slate-600 mx-1">+</span>}
+                                                {totalRegalAya > 0 && totalAya > 0 && <span className="text-[color:var(--wf-text-disabled)] mx-1">+</span>}
                                                 {totalAya > 0 && <span className="text-amber-300">{totalAya.toLocaleString()} Aya</span>}
-                                                {(totalRegalAya > 0 || totalAya > 0) && <span className="text-slate-600 ml-1">total</span>}
+                                                {(totalRegalAya > 0 || totalAya > 0) && <span className="text-[color:var(--wf-text-disabled)] ml-1">total</span>}
                                             </div>
                                         </div>
                                         <input
-                                            className="mb-2 w-full rounded-lg border border-slate-700 bg-slate-900/60 px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-violet-700/60"
+                                            className="mb-2 w-full rounded-lg border border-slate-700 bg-[color:var(--wf-surface-soft)]/60 px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-violet-700/60"
                                             placeholder="Filter Varzia's inventory…"
                                             value={varziaSearch}
                                             onChange={(e) => setVarziaSearch(e.target.value)}
                                         />
                                         {filtered.length === 0 ? (
-                                            <div className="text-xs text-slate-500 py-2">No items match "{varziaSearch}".</div>
+                                            <div className="text-xs text-[color:var(--wf-text-dim)] py-2">No items match "{varziaSearch}".</div>
                                         ) : (
                                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
                                                 {filtered.map((item, i) => {
@@ -2089,12 +2117,12 @@ function TradersTab({ data }: { data: WorldStateData }) {
                                                                         : "border-violet-800/30 bg-violet-950/10",
                                                             ].join(" ")}
                                                         >
-                                                            <div className="text-xs truncate min-w-0 text-slate-200">{item.item}</div>
+                                                            <div className="text-xs truncate min-w-0 text-[color:var(--wf-text)]">{item.item}</div>
                                                             <div className="shrink-0 text-right text-[10px] whitespace-nowrap">
                                                                 {(item.ducats ?? 0) > 0 && (
                                                                     <>
                                                                         <span className="text-fuchsia-300">{item.ducats?.toLocaleString()} Regal Aya</span>
-                                                                        {(item.credits ?? 0) > 0 && <span className="text-slate-600 mx-0.5">+</span>}
+                                                                        {(item.credits ?? 0) > 0 && <span className="text-[color:var(--wf-text-disabled)] mx-0.5">+</span>}
                                                                     </>
                                                                 )}
                                                                 {(item.credits ?? 0) > 0 && <span className="text-amber-200">{item.credits?.toLocaleString()} Aya</span>}
@@ -2115,7 +2143,7 @@ function TradersTab({ data }: { data: WorldStateData }) {
                                     </>
                                 );
                             })() : (
-                                <div className="text-xs text-slate-500 py-2 text-center">
+                                <div className="text-xs text-[color:var(--wf-text-dim)] py-2 text-center">
                                     {varziaActive ? "No inventory available." : "Varzia is not currently active."}
                                 </div>
                             )}
@@ -2125,18 +2153,18 @@ function TradersTab({ data }: { data: WorldStateData }) {
             )}
 
             {!data.voidTrader && !data.vaultTrader && (
-                <div className="py-8 text-center text-sm text-slate-500">No trader data available.</div>
+                <div className="py-8 text-center text-sm text-[color:var(--wf-text-dim)]">No trader data available.</div>
             )}
 
             {currentFlashSales.length > 0 && (
                 <section>
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Current Store Offers ({currentFlashSales.length})</div>
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Current Store Offers ({currentFlashSales.length})</div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                         {currentFlashSales.slice(0, 6).map((sale, index) => (
-                            <div key={String(sale.id ?? index)} className="rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-2">
-                                <div className="text-xs font-medium text-slate-200">{String(sale.item ?? "Store offer")}</div>
-                                <div className="mt-1 text-[10px] text-slate-500">Limited availability · platform pricing may vary</div>
-                                {typeof sale.expiry === "string" && <div className="mt-1 text-[10px] text-slate-500">Ends in <Countdown expiry={sale.expiry} now={now} className="font-mono text-slate-400" /></div>}
+                            <div key={String(sale.id ?? index)} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2">
+                                <div className="text-xs font-medium text-[color:var(--wf-text)]">{String(sale.item ?? "Store offer")}</div>
+                                <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">Limited availability · platform pricing may vary</div>
+                                {typeof sale.expiry === "string" && <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">Ends in <Countdown expiry={sale.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></div>}
                             </div>
                         ))}
                     </div>
@@ -2153,6 +2181,22 @@ export default function WorldState() {
     const snapshot = useWorldStateSnapshot();
     const { data, fetchedAt, isLoading, isRefreshing, error } = snapshot;
     const [activeTab, setActiveTab] = useState<Tab>("overview");
+    const [matchesOnly, setMatchesOnly] = useState(false);
+    const completedPrereqs = useTrackerStore((state) => state.state.prereqs?.completed ?? EMPTY_BOOL_RECORD);
+    const starChartCompletedNodes = useTrackerStore((state) => state.state.missions?.nodeCompleted ?? EMPTY_BOOL_RECORD);
+    const goals = useTrackerStore((state) => state.state.goals ?? EMPTY_GOAL_LIST);
+    const inventory = useTrackerStore((state) => state.state.inventory);
+    const masteryRank = useTrackerStore((state) => state.state.player?.masteryRank ?? null);
+    const { spoilerProtection } = useFarmingPlannerPreferences();
+    const liveOpportunities = useMemo(() => buildLiveOpportunities({
+        snapshot, now, goals, inventory, completedPrereqs, starChartCompletedNodes,
+        spoilerProtectionEnabled: spoilerProtection, masteryRank,
+    }), [completedPrereqs, goals, inventory, masteryRank, now, snapshot, spoilerProtection, starChartCompletedNodes]);
+    const opportunityIndex = useMemo(() => buildWorldStateOpportunityIndex(liveOpportunities), [liveOpportunities]);
+    const matchCount = Object.keys(opportunityIndex.byFissureId).length
+        + Object.keys(opportunityIndex.byInvasionId).length
+        + Object.keys(opportunityIndex.byBaroItem).length
+        + Object.keys(opportunityIndex.byActivityId).length;
     const loadState = !data ? (isLoading ? "loading" : "error") : "ok";
     const refresh = () => { void fetchWorldState(true).catch(() => {}); };
 
@@ -2165,7 +2209,7 @@ export default function WorldState() {
             <WorkspaceHero
                 eyebrow="Command Workspace"
                 title="World State"
-                description="Live cycles, missions, fissures, and events from warframestat.us, organized so you can scan the state of the game before deciding what to do next."
+                description="Scan live cycles, missions, fissures, and events before choosing your next move."
                 actions={
                     <>
                         {fetchedAt && (
@@ -2218,7 +2262,7 @@ export default function WorldState() {
 
             {/* Loading (first load) */}
             {loadState === "loading" && !data && (
-                <div className="flex items-center justify-center gap-2 py-16 text-sm text-slate-500">
+                <div className="flex items-center justify-center gap-2 py-16 text-sm text-[color:var(--wf-text-dim)]">
                     <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 .49-4" />
                     </svg>
@@ -2250,41 +2294,49 @@ export default function WorldState() {
             {/* Content */}
             {data && (
                 <>
-                    {/* Tabs */}
-                    <WorkspaceSegmented>
-                        {TABS.map((tab) => (
-                            <WorkspaceSegmentedButton
-                                key={tab.key}
-                                onClick={() => setActiveTab(tab.key)}
-                                active={activeTab === tab.key}
-                            >
-                                {tab.label}
-                                {tab.key === "fissures" && (
-                                    <span className="ml-1.5 rounded-full bg-slate-700/60 px-1 text-[10px] text-slate-300">
-                                        {data.fissures.filter((f) => isWorldStateEntryActive(f, now) && !f.isHard).length}
-                                    </span>
-                                )}
-                                {tab.key === "activities" && activeActivities > 0 && (
-                                    <span className="ml-1.5 rounded-full bg-blue-900/60 px-1 text-[10px] text-blue-300">
-                                        {activeActivities}
-                                    </span>
-                                )}
-                                {tab.key === "traders" && data.voidTrader && isWorldStateEntryActive(data.voidTrader, now) && (
-                                    <span className="ml-1.5 rounded-full bg-amber-900/60 px-1 text-[10px] text-amber-300">
-                                        {data.voidTrader.inventory.length}
-                                    </span>
-                                )}
-                            </WorkspaceSegmentedButton>
-                        ))}
-                    </WorkspaceSegmented>
-
+                    {/* Tabs + personalized match toggle */}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <WorkspaceSegmented>
+                            {TABS.map((tab) => (
+                                <WorkspaceSegmentedButton
+                                    key={tab.key}
+                                    onClick={() => setActiveTab(tab.key)}
+                                    active={activeTab === tab.key}
+                                >
+                                    {tab.label}
+                                    {tab.key === "fissures" && (
+                                        <span className="ml-1.5 rounded-full bg-slate-700/60 px-1 text-[10px] text-[color:var(--wf-text)]">
+                                            {data.fissures.filter((f) => isWorldStateEntryActive(f, now) && !f.isHard).length}
+                                        </span>
+                                    )}
+                                    {tab.key === "activities" && activeActivities > 0 && (
+                                        <span className="ml-1.5 rounded-full bg-blue-900/60 px-1 text-[10px] text-blue-300">
+                                            {activeActivities}
+                                        </span>
+                                    )}
+                                    {tab.key === "traders" && data.voidTrader && isWorldStateEntryActive(data.voidTrader, now) && (
+                                        <span className="ml-1.5 rounded-full bg-amber-900/60 px-1 text-[10px] text-amber-300">
+                                            {data.voidTrader.inventory.length}
+                                        </span>
+                                    )}
+                                </WorkspaceSegmentedButton>
+                            ))}
+                        </WorkspaceSegmented>
+                        {matchCount > 0 && (
+                            <WorkspacePillButton
+                                label={`Matches my goals (${matchCount})`}
+                                active={matchesOnly}
+                                onClick={() => setMatchesOnly((value) => !value)}
+                            />
+                        )}
+                    </div>
                     {/* Tab content */}
                     <div>
                         {activeTab === "overview"    && <OverviewTab    data={data} />}
-                        {activeTab === "fissures"    && <FissuresTab    fissures={data.fissures} />}
+                        {activeTab === "fissures"    && <FissuresTab    fissures={data.fissures} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} />}
                         {activeTab === "missions"    && <MissionsTab    data={data} />}
-                        {activeTab === "activities"  && <ActivitiesTab  data={data} />}
-                        {activeTab === "traders"     && <TradersTab     data={data} />}
+                        {activeTab === "activities"  && <ActivitiesTab  data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} />}
+                        {activeTab === "traders"     && <TradersTab     data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} />}
                     </div>
                 </>
             )}

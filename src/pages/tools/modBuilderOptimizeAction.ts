@@ -126,6 +126,8 @@ export interface RunBuildOptimizationParams {
     setReasoning: (reasoning: BuildReasoning | null) => void;
     setReasoningContextAtOptimization: (key: string | null) => void;
     setReasoningMath: (math: BuildMathBreakdown | null) => void;
+    /** Captures the active configuration before optimizer state is applied. */
+    captureBeforeApply?: () => void;
 }
 
 export async function runBuildOptimization(params: RunBuildOptimizationParams): Promise<void> {
@@ -210,6 +212,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
         setReasoning,
         setReasoningContextAtOptimization,
         setReasoningMath,
+        captureBeforeApply,
     } = params;
 
     if (weapon.name === "Battacor" && weapon.attacks[selectedAttackIdx]?.name === "Secondary Fire") {
@@ -610,6 +613,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
             setOptimizerProgress(null);
             return;
         }
+        captureBeforeApply?.();
         optimizerApplyingRef.current = true;
         const { weaponForOpt, atk, appliedResult, appliedCatalyst, baseExtraCapacitySlots, valenceElement, incarnonSelectedOptionsByTier } = bestRun;
         if (baseExtraCapacitySlots?.[0]) {

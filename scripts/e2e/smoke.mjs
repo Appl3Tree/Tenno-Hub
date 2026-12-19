@@ -416,15 +416,20 @@ async function run() {
       await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
       await page.waitForSelector("main", { timeout: DEFAULT_TIMEOUT_MS });
       const dismissed = await dismissOnboardingModalIfPresent(page);
+      if (dismissed) {
+        throw new Error("Expected non-blocking inline onboarding, not legacy blocking Handbook modal");
+      }
       const metrics = await assertPageHealthy(page);
-      return { dismissedModal: dismissed, overflowX: metrics.overflowX };
+      const hash = await page.evaluate(() => window.location.hash);
+      return { dismissedModal: dismissed, hash, overflowX: metrics.overflowX };
     });
 
     const desktopRoutes = [
-      { mode: "Today", route: "Dashboard", heading: /Dashboard|Today/i },
-      { mode: "Today", route: "World State", heading: /World State/i },
-      { mode: "Progression", route: "Goals", heading: /Goals/i },
-      { mode: "Progression", route: "Syndicates", heading: /Syndicates/i },
+      { mode: "Today", route: "Dashboard", heading: /Dashboard|Today/i, expectedHash: "#/dashboard" },
+      { mode: "Today", route: "World State", heading: /World State/i, expectedHash: "#/world-state" },
+      { mode: "Progression", route: "Goals", heading: /Goals/i, expectedHash: "#/goals" },
+      { mode: "Progression", route: "Mastery", heading: /Mastery/i, expectedHash: "#/mastery" },
+      { mode: "Progression", route: "Syndicates", heading: /Syndicates/i, expectedHash: "#/syndicates" },
       { mode: "Progression", route: "Challenges", heading: /Challenges/i },
       { mode: "Inventory & Catalog", route: "Inventory", heading: /Inventory/i },
       { mode: "Inventory & Catalog", route: "Mods", heading: /Mods/i },
@@ -442,9 +447,40 @@ async function run() {
           const spoilerToggle = page.getByLabel(/Spoiler protection/i);
           await spoilerToggle.waitFor({ state: "visible", timeout: 5_000 });
         }
-        return { overflowX: metrics.overflowX, heading: metrics.headings[0] };
+        if (item.expectedHash) {
+          await page.waitForFunction(
+            (expected) => window.location.hash.startsWith(expected),
+            item.expectedHash,
+            { timeout: 5_000 },
+          );
+        }
+        const hash = await page.evaluate(() => window.location.hash);
+        return { overflowX: metrics.overflowX, heading: metrics.headings[0], hash };
       });
     }
+
+    // ── Native Hash Routing Back/Forward Check ──────────────────────────────
+    await recordCheck("routing.hash_back_and_forward", async () => {
+      await navigateDesktop(page, "Progression", "Goals");
+      await assertPageHealthy(page, /Goals/i);
+      await page.waitForFunction(() => window.location.hash === "#/goals", undefined, { timeout: 5_000 });
+
+      // Stay inside Progression mode so clicking Mastery creates a single direct history step
+      const sidebar = page.locator('aside[aria-label="Workspace controls"]');
+      await sidebar.locator("button:not([aria-pressed])").filter({ hasText: /^Mastery/ }).first().click();
+      await assertPageHealthy(page, /Mastery/i);
+      await page.waitForFunction(() => window.location.hash === "#/mastery", undefined, { timeout: 5_000 });
+
+      await page.goBack();
+      await page.waitForFunction(() => window.location.hash === "#/goals", undefined, { timeout: 5_000 });
+      await assertPageHealthy(page, /Goals/i);
+
+      await page.goForward();
+      await page.waitForFunction(() => window.location.hash === "#/mastery", undefined, { timeout: 5_000 });
+      await assertPageHealthy(page, /Mastery/i);
+
+      return { backHash: "#/goals", forwardHash: "#/mastery" };
+    });
 
     // ── Lazy Bundle Phase 3 Assertion (Inventory -> entity-details/v1) ──────
     await recordCheck("lazy_bundle.entity_details", async () => {
@@ -552,7 +588,54 @@ async function run() {
         { timeout: DEFAULT_TIMEOUT_MS },
       );
 
-      return { emptyBefore, emptyAfter, populatedSlots: emptyBefore - emptyAfter, sawCancel };
+      // Verify inline A/B Compare drawer opens cleanly after optimization
+      const compareBtn = page.getByRole("button", { name: /Compare (vs Previous Build|A\/B)/i }).first();
+      await compareBtn.waitFor({ state: "visible", timeout: 5_000 });
+      await compareBtn.click();
+      await page.waitForFunction(
+        () => /Build A|Compare/i.test(document.querySelector("main")?.innerText ?? "") && /Burst DPS/i.test(document.querySelector("main")?.innerText ?? ""),
+        undefined,
+        { timeout: 5_000 },
+      );
+
+      return { emptyBefore, emptyAfter, populatedSlots: emptyBefore - emptyAfter, sawCancel, compareOpened: true };
+    });
+
+    // ── Light Theme Semantic Token Check ────────────────────────────────────
+    await recordCheck("theme.light_mode_routes", async () => {
+      await navigateDesktop(page, "App & Data", "Settings");
+      await assertPageHealthy(page, /Settings/i);
+
+      const lightBtn = page.getByRole("button", { name: /^Light$/i }).first();
+      await lightBtn.waitFor({ state: "visible", timeout: 5_000 });
+      await lightBtn.click();
+
+      await page.waitForFunction(
+        () => document.documentElement.classList.contains("theme-light"),
+        undefined,
+        { timeout: 5_000 },
+      );
+
+      const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      if (lightBg === "rgb(5, 8, 13)") {
+        throw new Error(`Expected light body background in .theme-light, got ${lightBg}`);
+      }
+
+      await navigateDesktop(page, "Today", "Dashboard");
+      const dashMetrics = await assertPageHealthy(page, /Dashboard|Today/i);
+      await navigateDesktop(page, "Progression", "Mastery");
+      const masteryMetrics = await assertPageHealthy(page, /Mastery/i);
+      await navigateDesktop(page, "Inventory & Catalog", "Inventory");
+      const invMetrics = await assertPageHealthy(page, /Inventory/i);
+
+      return {
+        lightBg,
+        overflows: {
+          dashboard: dashMetrics.overflowX,
+          mastery: masteryMetrics.overflowX,
+          inventory: invMetrics.overflowX,
+        },
+      };
     });
 
     await desktopCtx.close();

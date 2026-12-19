@@ -307,7 +307,7 @@ function rarityRank(rarity: string | undefined) {
 function rarityColor(rarity: string | undefined) {
   switch (rarity) {
     case "COMMON":
-      return "text-slate-400";
+      return "text-[color:var(--wf-text-muted)]";
     case "UNCOMMON":
       return "text-amber-400";
     case "RARE":
@@ -315,7 +315,7 @@ function rarityColor(rarity: string | undefined) {
     case "LEGENDARY":
       return "text-cyan-300";
     default:
-      return "text-slate-400";
+      return "text-[color:var(--wf-text-muted)]";
   }
 }
 
@@ -392,7 +392,7 @@ function renderStatString(stat: string): React.ReactNode {
       nodes.push(
         <span
           key={index}
-          className="mx-0.5 inline-flex items-center rounded border border-slate-600/50 bg-slate-700/60 px-1 py-0 text-[10px] font-mono text-slate-400"
+          className="mx-0.5 inline-flex items-center rounded border border-slate-600/50 bg-slate-700/60 px-1 py-0 text-[10px] font-mono text-[color:var(--wf-text-muted)]"
           title="Exact value scales with Warframe stats and mods"
         >
           {label}
@@ -424,7 +424,7 @@ function WikiLink({ name }: { name: string }) {
       rel="noopener noreferrer"
       title={`${name} on Warframe Wiki`}
       onClick={(event) => event.stopPropagation()}
-      className="shrink-0 text-slate-600 transition-colors hover:text-slate-300"
+      className="shrink-0 text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text)]"
       aria-label={`${name} wiki`}
     >
       <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -454,7 +454,7 @@ function DropRow({ drop }: { drop: AllModDrop }) {
   const kind = classifyDrop(drop.location);
   const rarityClass =
     drop.rarity === "Common"
-      ? "text-slate-400"
+      ? "text-[color:var(--wf-text-muted)]"
       : drop.rarity === "Uncommon"
         ? "text-blue-300"
         : drop.rarity === "Rare"
@@ -480,16 +480,16 @@ function DropRow({ drop }: { drop: AllModDrop }) {
           href={wikiUrl(syndicateName)}
           target="_blank"
           rel="noopener noreferrer"
-          className="min-w-0 flex-1 truncate text-slate-300 transition-colors hover:text-indigo-300 hover:underline"
+          className="min-w-0 flex-1 truncate text-[color:var(--wf-text)] transition-colors hover:text-indigo-300 hover:underline"
         >
           {syndicateName}
         </a>
-        {rankLabel ? <span className="shrink-0 text-[11px] text-slate-500">{rankLabel}</span> : null}
+        {rankLabel ? <span className="shrink-0 text-[11px] text-[color:var(--wf-text-dim)]">{rankLabel}</span> : null}
         <a
           href={wikiUrl(syndicateName)}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 text-slate-600 transition-colors hover:text-slate-300"
+          className="shrink-0 text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text)]"
         >
           {wikiIcon}
         </a>
@@ -504,17 +504,17 @@ function DropRow({ drop }: { drop: AllModDrop }) {
           href={enemyWikiUrl(drop.location)}
           target="_blank"
           rel="noopener noreferrer"
-          className="min-w-0 flex-1 truncate text-slate-300 transition-colors hover:text-cyan-300 hover:underline"
+          className="min-w-0 flex-1 truncate text-[color:var(--wf-text)] transition-colors hover:text-cyan-300 hover:underline"
         >
           {drop.location}
         </a>
         <span className={["shrink-0 text-[11px] font-semibold", rarityClass].join(" ")}>{drop.rarity}</span>
-        <span className="shrink-0 font-mono text-[11px] text-slate-500">{formatDropPercent(drop.chance)}</span>
+        <span className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text-dim)]">{formatDropPercent(drop.chance)}</span>
         <a
           href={enemyWikiUrl(drop.location)}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 text-slate-600 transition-colors hover:text-slate-300"
+          className="shrink-0 text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text)]"
         >
           {wikiIcon}
         </a>
@@ -524,9 +524,9 @@ function DropRow({ drop }: { drop: AllModDrop }) {
 
   return (
     <div className="flex items-center gap-2 rounded border border-slate-800/50 bg-slate-900/50 px-2 py-1.5 text-xs">
-      <span className="min-w-0 flex-1 truncate text-slate-300">{drop.location}</span>
+      <span className="min-w-0 flex-1 truncate text-[color:var(--wf-text)]">{drop.location}</span>
       <span className={["shrink-0 text-[11px] font-semibold", rarityClass].join(" ")}>{drop.rarity}</span>
-      <span className="shrink-0 font-mono text-[11px] text-slate-500">{formatDropPercent(drop.chance)}</span>
+      <span className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text-dim)]">{formatDropPercent(drop.chance)}</span>
     </div>
   );
 }
@@ -534,13 +534,13 @@ function DropRow({ drop }: { drop: AllModDrop }) {
 function DropsSection({ drops, name }: { drops: AllModDrop[]; name: string }) {
   if (drops.length === 0) {
     return (
-      <div className="flex items-center gap-2 text-xs text-slate-500">
+      <div className="flex items-center gap-2 text-xs text-[color:var(--wf-text-dim)]">
         No drop data available.
         <a
           href={`${wikiUrl(name)}#Acquisition`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1 text-slate-600 transition-colors hover:text-slate-300"
+          className="flex items-center gap-1 text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text)]"
         >
           <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -562,8 +562,8 @@ function DropsSection({ drops, name }: { drops: AllModDrop[]; name: string }) {
 
   return (
     <div>
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-        Acquisition <span className="normal-case font-normal text-slate-600">({drops.length})</span>
+      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">
+        Acquisition <span className="normal-case font-normal text-[color:var(--wf-text-dim)]">({drops.length})</span>
       </div>
       <div className="max-h-64 space-y-0.5 overflow-y-auto pr-1">
         {sorted.map((drop, index) => (
@@ -636,8 +636,8 @@ function SubPill({ label, active, onClick }: { label: ReactNode; active: boolean
       className={[
         "whitespace-nowrap rounded-md border px-2.5 py-1 text-xs transition-colors",
         active
-          ? "border-slate-500 bg-slate-700 text-slate-100"
-          : "border-slate-700 bg-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-200",
+          ? "border-slate-500 bg-slate-700 text-[color:var(--wf-text-strong)]"
+          : "border-slate-700 bg-transparent text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text)]",
       ].join(" ")}
       onClick={onClick}
     >
@@ -663,7 +663,7 @@ function FilterTagPill({
           ? "border-slate-100 bg-slate-100 text-slate-900"
           : state === "exclude"
             ? "border-rose-800/70 bg-rose-950/30 text-rose-200"
-            : "border-slate-700 bg-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-200",
+            : "border-slate-700 bg-transparent text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text)]",
       ].join(" ")}
       onClick={onClick}
     >
@@ -807,7 +807,7 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
       <div className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl">
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-5 py-4">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <span className="text-base font-bold text-slate-100">{entry.name}</span>
+            <span className="text-base font-bold text-[color:var(--wf-text-strong)]">{entry.name}</span>
             <WikiLink name={entry.name} />
             <button
               className="rounded-lg border border-amber-700/50 bg-amber-950/20 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-950/35"
@@ -815,20 +815,20 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
             >
               Add Goal
             </button>
-            <span className="text-xs text-slate-400">Max Rank: {maxRank}</span>
+            <span className="text-xs text-[color:var(--wf-text-muted)]">Max Rank: {maxRank}</span>
             {rarityRaw ? (
               <span className={["rounded-full border px-2 py-0.5 text-xs font-semibold", rarityColor(rarity), rarityBg(rarity)].join(" ")}>
                 {rarityRaw.charAt(0).toUpperCase() + rarityRaw.slice(1).toLowerCase()}
               </span>
             ) : null}
             {allEntry?.type ? (
-              <span className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-400">
+              <span className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-[color:var(--wf-text-muted)]">
                 {allEntry.type}
               </span>
             ) : null}
           </div>
           <button
-            className="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800"
+            className="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-slate-800"
             onClick={onClose}
           >
             Close
@@ -838,15 +838,15 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
           <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
             <div className="mb-2 flex items-center justify-between gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">Collection</span>
-              <span className={["text-xs font-semibold", highestOwnedRank !== null || unknownRankCopies > 0 ? "text-emerald-400" : "text-slate-400"].join(" ")}>
+              <span className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">Collection</span>
+              <span className={["text-xs font-semibold", highestOwnedRank !== null || unknownRankCopies > 0 ? "text-emerald-400" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
                 {unknownRankCopies > 0
                   ? highestOwnedRank !== null ? `Known through R${highestOwnedRank}; ${unknownRankCopies} rank unknown` : `${unknownRankCopies} owned; rank unknown`
                   : highestOwnedRank !== null ? `Owned up to R${highestOwnedRank}` : "Not owned"}
               </span>
             </div>
             {exactOwnedCopies ? (
-              <p className="mb-2 text-xs text-slate-400" aria-label={"Owned arcane copies by rank: " + exactOwnedCopies}>
+              <p className="mb-2 text-xs text-[color:var(--wf-text-muted)]" aria-label={"Owned arcane copies by rank: " + exactOwnedCopies}>
                 Copies by rank: {exactOwnedCopies}
               </p>
             ) : null}
@@ -872,7 +872,7 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
                     loading="lazy"
                   />
                 ) : (
-                  <div className="flex min-h-[260px] items-center justify-center px-6 text-center text-sm text-slate-500">
+                  <div className="flex min-h-[260px] items-center justify-center px-6 text-center text-sm text-[color:var(--wf-text-dim)]">
                     No artwork available for this arcane.
                   </div>
                 )}
@@ -882,20 +882,20 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
             <div className="space-y-3">
               {effectRows.length > 0 ? (
                 <div>
-                  <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Effects per Rank</div>
+                  <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Effects per Rank</div>
                   {effectRows.map((row, index) => (
                     <div key={index} className="mb-2 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2">
-                      <div className="mb-1.5 text-xs font-medium text-slate-300">{row.label}</div>
+                      <div className="mb-1.5 text-xs font-medium text-[color:var(--wf-text)]">{row.label}</div>
                       <div className="flex flex-wrap gap-1.5">
                         {row.values.map((value, rank) => (
                           <div key={rank} className="text-center">
-                            <div className="mb-0.5 text-[9px] text-slate-600">R{rank}</div>
+                            <div className="mb-0.5 text-[9px] text-[color:var(--wf-text-dim)]">R{rank}</div>
                             <div
                               className={[
                                 "rounded border px-1.5 py-0.5 text-[11px] font-mono",
                                 rank === row.values.length - 1
                                   ? "border-cyan-800/60 bg-cyan-950/40 text-cyan-300"
-                                  : "border-slate-700 bg-slate-900 text-slate-300",
+                                  : "border-slate-700 bg-slate-900 text-[color:var(--wf-text)]",
                               ].join(" ")}
                             >
                               {value}
@@ -908,7 +908,7 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
                 </div>
               ) : levelStats.length > 0 ? (
                 <div>
-                  <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Effects per Rank</div>
+                  <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Effects per Rank</div>
                   <div className="space-y-1">
                     {levelStats.map((level, rank) => (
                       <div
@@ -918,8 +918,8 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
                           rank === levelStats.length - 1 ? "border border-cyan-800/40 bg-cyan-950/30" : "bg-slate-800/50",
                         ].join(" ")}
                       >
-                        <span className="w-5 shrink-0 font-mono text-slate-500">R{rank}</span>
-                        <span className="text-slate-200">
+                        <span className="w-5 shrink-0 font-mono text-[color:var(--wf-text-dim)]">R{rank}</span>
+                        <span className="text-[color:var(--wf-text)]">
                           {level.stats.map((stat, index) => (
                             <span key={index}>
                               {index > 0 ? "  ·  " : null}
@@ -932,7 +932,7 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
                   </div>
                 </div>
               ) : (
-                <div className="text-xs italic text-slate-500">No effect data available.</div>
+                <div className="text-xs italic text-[color:var(--wf-text-dim)]">No effect data available.</div>
               )}
             </div>
 
@@ -1138,7 +1138,7 @@ export default function ArcanesPage() {
           </CollectionFilterDisclosure>
 
             {filteredArcanes.length === 0 ? (
-              <div className="flex items-center justify-center border-t border-dashed border-slate-800 bg-slate-950/30 p-8 text-sm text-slate-400">
+              <div className="flex items-center justify-center border-t border-dashed border-slate-800 bg-slate-950/30 p-8 text-sm text-[color:var(--wf-text-muted)]">
                 No arcanes match the current filters.
               </div>
             ) : (
@@ -1202,8 +1202,8 @@ export default function ArcanesPage() {
                               className={[
                                 "flex min-w-0 items-center gap-3 rounded-lg border px-3 py-2.5 text-left text-sm transition-colors",
                                 isSelected
-                                  ? "border-slate-500 bg-slate-700 text-slate-100"
-                                  : "border-slate-800/50 bg-slate-900/40 text-slate-300 hover:border-slate-700 hover:bg-slate-800/60 hover:text-slate-100",
+                                  ? "border-slate-500 bg-slate-700 text-[color:var(--wf-text-strong)]"
+                                  : "border-slate-800/50 bg-slate-900/40 text-[color:var(--wf-text)] hover:border-slate-700 hover:bg-slate-800/60 hover:text-[color:var(--wf-text-strong)]",
                               ].join(" ")}
                               onClick={() => setSelectedArcane(isSelected ? null : entry)}
                             >
@@ -1217,18 +1217,18 @@ export default function ArcanesPage() {
                                 </span>
                               ) : null}
                               {exactOwnedCopies ? (
-                                <span className="max-w-[180px] truncate text-[10px] text-slate-400" title={exactOwnedCopies}>
+                                <span className="max-w-[180px] truncate text-[10px] text-[color:var(--wf-text-muted)]" title={exactOwnedCopies}>
                                   {exactOwnedCopies}
                                 </span>
                               ) : null}
                             </button>
                             </div>
-                            <div role="cell" className="px-2 text-sm text-slate-300">
+                            <div role="cell" className="px-2 text-sm text-[color:var(--wf-text)]">
                               {formatReleaseDate(ALL_ARCANES_BY_NAME[entry.name]?.releaseDate) ?? "—"}
                             </div>
                             <div role="cell" className="flex items-center gap-1.5 overflow-x-auto pr-1" onClick={(event) => event.stopPropagation()}>
                               <button
-                                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] font-semibold text-slate-300 hover:border-slate-500 hover:text-white"
+                                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] font-semibold text-[color:var(--wf-text)] hover:border-slate-500 hover:text-white"
                                 onClick={() => setSelectedArcane(entry)}
                               >
                                 Edit rank counts

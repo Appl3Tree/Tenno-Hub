@@ -1,3 +1,4 @@
+import { canonicalizeVendorSourceId } from "../../domain/syndicates/vendorAcquisition";
 export type SourceFamily =
     | "all" | "vendor" | "mission" | "cache" | "relic" | "enemy" | "activity" | "market" | "quest" | "crafting" | "other";
 export type SourceBadgeTone = "neutral" | "vendor" | "mission" | "cache" | "relic" | "warning" | "success";
@@ -44,12 +45,22 @@ export function classifySourceFamilyFromDropLocation(location: string): Exclude<
     if (!normalized.includes("/") && !normalized.includes(", ")) return "enemy";
     return "other";
 }
-function normalizeEntryToken(value: string | undefined): string { return String(value ?? "").toLowerCase().replace(/\s+/g, " ").replace(/[(),]/g, " ").trim(); }
+function normalizeEntryToken(value: string | undefined): string {
+    const normalized = String(value ?? "").toLowerCase().replace(/\s+/g, " ").replace(/[(),]/g, " ").trim();
+    const vendorMatch = normalized.match(/data:vendor\/[^|\s]+/);
+    return vendorMatch ? normalized.replace(vendorMatch[0], canonicalizeVendorSourceId(vendorMatch[0])) : normalized;
+}
 function familyPriority(family: Exclude<SourceFamily, "all">): number { return ({ vendor: 9, market: 8, mission: 7, cache: 6, relic: 5, enemy: 4, activity: 3, quest: 2, crafting: 1, other: 0 })[family] ?? 0; }
 export function dedupeGroupedSourceEntries(entries: GroupedSourceEntry[]): GroupedSourceEntry[] {
     const merged = new Map<string, GroupedSourceListEntry>();
     entries.forEach((entry, index) => {
-        const key = entry.dedupeKey ? `explicit|${normalizeEntryToken(entry.dedupeKey)}` : [normalizeEntryToken(entry.title), normalizeEntryToken(entry.subtitle), normalizeEntryToken(entry.meta)].join("|");
+        const sourceId = entry.id.startsWith("catalog:") ? entry.id.slice("catalog:".length) : "";
+        const canonicalSource = sourceId.startsWith("data:vendor/") ? canonicalizeVendorSourceId(sourceId) : "";
+        const key = entry.dedupeKey
+            ? `explicit|${normalizeEntryToken(entry.dedupeKey)}`
+            : canonicalSource
+                ? `source|${canonicalSource}`
+                : [normalizeEntryToken(entry.title), normalizeEntryToken(entry.subtitle), normalizeEntryToken(entry.meta)].join("|");
         const candidate = { ...entry, _sortIndex: index }; const existing = merged.get(key);
         if (!existing) { merged.set(key, candidate); return; }
         const preferred = familyPriority(candidate.family) > familyPriority(existing.family) || ((candidate.sortValue ?? Number.NEGATIVE_INFINITY) > (existing.sortValue ?? Number.NEGATIVE_INFINITY)) || (Boolean(candidate.meta) && !existing.meta) || (Boolean(candidate.href) && !existing.href) ? candidate : existing;

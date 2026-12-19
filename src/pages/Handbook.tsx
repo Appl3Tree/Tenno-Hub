@@ -164,14 +164,14 @@ function QuestEntry({ quest, index, completed }: { quest: Quest; index: number; 
     return (
         <li className="py-3 border-b border-slate-800/40 last:border-0">
             <div className="flex items-start gap-2">
-                <span className="text-slate-600 text-xs tabular-nums w-6 shrink-0 text-right mt-0.5">{index}.</span>
+                <span className="text-[color:var(--wf-text-dim)] text-xs tabular-nums w-6 shrink-0 text-right mt-0.5">{index}.</span>
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-semibold text-slate-100 text-sm">{quest.name}</span>
+                        <span className="font-semibold text-[color:var(--wf-text-strong)] text-sm">{quest.name}</span>
                         <QuestBadge type={quest.type} />
                         {completed && <span className="text-xs text-emerald-400">Completed</span>}
                     </div>
-                    <p className="mt-1 text-xs text-slate-400 leading-relaxed">{quest.note}</p>
+                    <p className="mt-1 text-xs text-[color:var(--wf-text-muted)] leading-relaxed">{quest.note}</p>
                     {quest.requirements.length > 0 && (
                         <p className="mt-1.5 text-xs text-sky-300/90">
                             <span className="font-semibold">Required to unlock: </span>
@@ -179,10 +179,10 @@ function QuestEntry({ quest, index, completed }: { quest: Quest; index: number; 
                         </p>
                     )}
                     {quest.requirements.length === 0 && (
-                        <p className="mt-1.5 text-xs text-slate-500">No tracked progression requirement.</p>
+                        <p className="mt-1.5 text-xs text-[color:var(--wf-text-dim)]">No tracked progression requirement.</p>
                     )}
                     {quest.partOf && (
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-[color:var(--wf-text-dim)]">
                             {quest.chapterIndex ? `Chapter ${quest.chapterIndex} of ${quest.partOf}.` : `Part of ${quest.partOf}.`}
                         </p>
                     )}
@@ -227,8 +227,8 @@ function QuestOrderSection() {
 
     const filterBtnCls = (f: "all" | QuestType) =>
         f === filter
-            ? "shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold border border-slate-500 bg-slate-700 text-slate-100 transition-colors"
-            : "shrink-0 rounded-md px-3 py-1.5 text-xs font-medium border border-slate-700/60 text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-colors";
+            ? "shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold border border-slate-500 bg-slate-700 text-[color:var(--wf-text-strong)] transition-colors"
+            : "shrink-0 rounded-md px-3 py-1.5 text-xs font-medium border border-slate-700/60 text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text)] transition-colors";
 
     return (
         <>
@@ -247,7 +247,7 @@ function QuestOrderSection() {
                 <button onClick={() => setFilter("warframe")} className={filterBtnCls("warframe")}>Warframe ({counts.warframe})</button>
             </div>
 
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[color:var(--wf-text-dim)]">
                 Requirements are the direct access gates recorded for each quest. The Prologue to Tau group lists its three permanent chapters: Lua, Vessel, and Eris Mortem.
 
             </p>
@@ -256,13 +256,13 @@ function QuestOrderSection() {
             <ol className="list-none m-0 p-0">
                 {visibleGroups.map((group) => (
                     <Fragment key={group.id}>
-                        <li role="presentation" className="pt-4 pb-1 text-sm font-semibold text-slate-300">
+                        <li role="presentation" className="pt-4 pb-1 text-sm font-semibold text-[color:var(--wf-text)]">
                             <h3>{group.title}</h3>
                         </li>
                         {group.quests.map((quest, index) => (
                             <Fragment key={quest.prereqId}>
                                 {quest.subgroup && quest.subgroup !== group.quests[index - 1]?.subgroup && (
-                                    <li role="presentation" className="pt-3 pb-1 text-xs font-semibold text-slate-500">
+                                    <li role="presentation" className="pt-3 pb-1 text-xs font-semibold text-[color:var(--wf-text-dim)]">
                                         <h4>{quest.subgroup}</h4>
                                     </li>
                                 )}
@@ -288,7 +288,7 @@ function SyndicateHandbookProgress() {
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {syndicates.map(s => <div key={s.id} className="rounded border border-slate-800 p-2">
                 <div>{getSyndicateDisplayName(s.id)} · Rank {s.rank}</div>
-                <div className="text-xs text-slate-400">{s.standingKnown !== false && s.standing !== undefined
+                <div className="text-xs text-[color:var(--wf-text-muted)]">{s.standingKnown !== false && s.standing !== undefined
                     ? `${s.standing.toLocaleString()} standing` : "Standing unknown"}</div>
             </div>)}
         </div>
@@ -366,9 +366,9 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[480px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Feature</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Kuva Lich / Sister</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Technocyte Coda</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Feature</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Kuva Lich / Sister</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Technocyte Coda</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -380,9 +380,9 @@ const SECTIONS: Section[] = [
                                 ["Weapon source", "Drops directly on Vanquish", "Resource from Vanquish → buy from Eleanor"],
                             ].map(([f, ks, tc]) => (
                                 <tr key={f} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-200">{f}</td>
-                                    <td className="px-3 py-2 text-slate-400">{ks}</td>
-                                    <td className="px-3 py-2 text-slate-300">{tc}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text)]">{f}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text-muted)]">{ks}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text)]">{tc}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -678,7 +678,7 @@ const SECTIONS: Section[] = [
                     <><B>Daily cap:</B> 250,000 Focus points, scaling up by 5,000 per Mastery Rank. Resets at 00:00 UTC.</>,
                     <>
                         <B>Eidolon Shards</B> can also be converted to Focus directly in the Focus Trees menu — these conversions are <B>not limited by the daily cap</B>:
-                        <span className="block mt-1.5 ml-3 space-y-0.5 text-slate-400">
+                        <span className="block mt-1.5 ml-3 space-y-0.5 text-[color:var(--wf-text-muted)]">
                             <span className="block">Eidolon Shard → 2,500 Focus</span>
                             <span className="block">Synthetic Eidolon Shard → 5,000 Focus</span>
                             <span className="block">Brilliant Eidolon Shard → 25,000 Focus</span>
@@ -693,9 +693,9 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[420px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">School</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Identity</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Key Passive</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">School</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Identity</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Key Passive</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -707,9 +707,9 @@ const SECTIONS: Section[] = [
                                 ["Madurai", "Amp damage / Eidolons", "Phoenix Talons — Amp damage bonus after exiting Void Mode"],
                             ].map(([school, identity, passive]) => (
                                 <tr key={school} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-100">{school}</td>
-                                    <td className="px-3 py-2 text-slate-400">{identity}</td>
-                                    <td className="px-3 py-2 text-slate-300">{passive}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text-strong)]">{school}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text-muted)]">{identity}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text)]">{passive}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -723,9 +723,9 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[500px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">School</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Way-Bound 1</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Way-Bound 2</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">School</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Way-Bound 1</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Way-Bound 2</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -737,9 +737,9 @@ const SECTIONS: Section[] = [
                                 ["Madurai", "Phoenix Penumbra — entering Void Mode briefly cloaks your Warframe", "Swift Specter — Specters summon faster and last longer"],
                             ].map(([school, wb1, wb2]) => (
                                 <tr key={school} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-100">{school}</td>
-                                    <td className="px-3 py-2 text-slate-300">{wb1}</td>
-                                    <td className="px-3 py-2 text-slate-300">{wb2}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text-strong)]">{school}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text)]">{wb1}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text)]">{wb2}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -861,28 +861,28 @@ const SECTIONS: Section[] = [
 
                 {/* AABC cycle visual reference */}
                 <div className="rounded-lg border border-slate-700/60 bg-slate-900/40 overflow-x-auto">
-                    <div className="px-3 pt-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">AABC Cycle — repeating pattern</div>
+                    <div className="px-3 pt-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">AABC Cycle — repeating pattern</div>
                     <table className="w-full text-xs min-w-[360px]">
                         <thead>
                             <tr className="border-t border-slate-800/60">
-                                <td className="px-3 py-1.5 text-slate-500 font-medium whitespace-nowrap">Interval</td>
+                                <td className="px-3 py-1.5 text-[color:var(--wf-text-dim)] font-medium whitespace-nowrap">Interval</td>
                                 {["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"].map((n) => (
-                                    <td key={n} className="px-2 py-1.5 text-center text-slate-400 font-mono">{n}</td>
+                                    <td key={n} className="px-2 py-1.5 text-center text-[color:var(--wf-text-muted)] font-mono">{n}</td>
                                 ))}
                             </tr>
                         </thead>
                         <tbody>
                             <tr className="border-t border-slate-800/60">
-                                <td className="px-3 py-1.5 text-slate-500 font-medium">Rotation</td>
+                                <td className="px-3 py-1.5 text-[color:var(--wf-text-dim)] font-medium">Rotation</td>
                                 {["A", "A", "B", "C", "A", "A", "B", "C"].map((r, i) => (
                                     <td key={i} className={`px-2 py-1.5 text-center font-bold font-mono ${
-                                        r === "C" ? "text-amber-400" : r === "B" ? "text-sky-400" : "text-slate-300"
+                                        r === "C" ? "text-amber-400" : r === "B" ? "text-sky-400" : "text-[color:var(--wf-text)]"
                                     }`}>{r}</td>
                                 ))}
                             </tr>
                         </tbody>
                     </table>
-                    <p className="px-3 pb-2.5 text-[11px] text-slate-500">Pattern repeats from the 5th interval onward.</p>
+                    <p className="px-3 pb-2.5 text-[11px] text-[color:var(--wf-text-dim)]">Pattern repeats from the 5th interval onward.</p>
                 </div>
 
                 <SectionHeading>Standard AABC missions — reward trigger per mission type</SectionHeading>
@@ -890,9 +890,9 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[480px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Mission type</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">One interval =</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">First C rotation at</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Mission type</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">One interval =</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">First C rotation at</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -917,8 +917,8 @@ const SECTIONS: Section[] = [
                                 ["Skirmish (Railjack)",  "Per mission run completed",              "Run 4 (4th interval across runs)"],
                             ].map(([type, trigger, firstC]) => (
                                 <tr key={type} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-100">{type}</td>
-                                    <td className="px-3 py-2 text-slate-400">{trigger}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text-strong)]">{type}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text-muted)]">{trigger}</td>
                                     <td className="px-3 py-2 text-amber-300/90 font-medium">{firstC}</td>
                                 </tr>
                             ))}
@@ -945,11 +945,11 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[420px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Round</th>
-                                <th className="text-center px-3 py-2.5 text-slate-300">1 conduit</th>
-                                <th className="text-center px-3 py-2.5 text-slate-300">2 conduits</th>
-                                <th className="text-center px-3 py-2.5 text-slate-300">3 conduits</th>
-                                <th className="text-center px-3 py-2.5 text-slate-300">4 conduits</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Round</th>
+                                <th className="text-center px-3 py-2.5 text-[color:var(--wf-text)]">1 conduit</th>
+                                <th className="text-center px-3 py-2.5 text-[color:var(--wf-text)]">2 conduits</th>
+                                <th className="text-center px-3 py-2.5 text-[color:var(--wf-text)]">3 conduits</th>
+                                <th className="text-center px-3 py-2.5 text-[color:var(--wf-text)]">4 conduits</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -960,10 +960,10 @@ const SECTIONS: Section[] = [
                                 ["Round 4+", "B", "B", "C", "C"],
                             ].map(([round, c1, c2, c3, c4]) => (
                                 <tr key={round} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-100">{round}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text-strong)]">{round}</td>
                                     {[c1, c2, c3, c4].map((rot, i) => (
                                         <td key={i} className={`px-3 py-2 text-center font-bold font-mono ${
-                                            rot === "C" ? "text-amber-400" : rot === "B" ? "text-sky-400" : "text-slate-400"
+                                            rot === "C" ? "text-amber-400" : rot === "B" ? "text-sky-400" : "text-[color:var(--wf-text-muted)]"
                                         }`}>{rot}</td>
                                     ))}
                                 </tr>
@@ -1033,9 +1033,9 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[360px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Mod</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Used In</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Effect (max rank)</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Mod</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Used In</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Effect (max rank)</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1052,9 +1052,9 @@ const SECTIONS: Section[] = [
                                 ["Stretch", "Warframe", "+45% ability range"],
                             ].map(([mod, type, effect]) => (
                                 <tr key={mod} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-100">{mod}</td>
-                                    <td className="px-3 py-2 text-slate-400">{type}</td>
-                                    <td className="px-3 py-2 text-slate-300">{effect}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text-strong)]">{mod}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text-muted)]">{type}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text)]">{effect}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -1153,10 +1153,10 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[520px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Name</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Alias / Handle</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Protoframe of</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Birthday</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Name</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Alias / Handle</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Protoframe of</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Birthday</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1169,9 +1169,9 @@ const SECTIONS: Section[] = [
                                 ["Quincy",  "Soldja1Shot1kil",  "Cyte-09",   "December 4"],
                             ].map(([name, alias, frame, bday]) => (
                                 <tr key={name} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-100">{name}</td>
-                                    <td className="px-3 py-2 text-slate-400 font-mono text-[10px]">{alias}</td>
-                                    <td className="px-3 py-2 text-slate-300">{frame}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text-strong)]">{name}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text-muted)] font-mono text-[10px]">{alias}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text)]">{frame}</td>
                                     <td className="px-3 py-2 text-pink-300">{bday}</td>
                                 </tr>
                             ))}
@@ -1186,9 +1186,9 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[420px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Name</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Protoframe of</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Birthday</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Name</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Protoframe of</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Birthday</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1199,8 +1199,8 @@ const SECTIONS: Section[] = [
                                 ["Velimir Volkov II", "Frost",  "December 21"],
                             ].map(([name, frame, bday]) => (
                                 <tr key={name} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-300">{name}</td>
-                                    <td className="px-3 py-2 text-slate-400">{frame}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text)]">{name}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text-muted)]">{frame}</td>
                                     <td className="px-3 py-2 text-pink-300/70">{bday}</td>
                                 </tr>
                             ))}
@@ -1213,7 +1213,7 @@ const SECTIONS: Section[] = [
                     Each Hex member has an individual relationship status that progresses independently of The Hex syndicate standing level. Check it by opening their <B>Profile</B> before chatting — the one-word status is the key indicator. Progression order:
                 </P>
                 <P>
-                    <span className="font-mono text-slate-400">Neutral → Friendly → Liked → Trusted → Close → Best Friends → Loved</span>
+                    <span className="font-mono text-[color:var(--wf-text-muted)]">Neutral → Friendly → Liked → Trusted → Close → Best Friends → Loved</span>
                 </P>
                 <Bullets items={[
                     <><B>Liked</B> by every member — required to unlock the Hex Finale quest.</>,
@@ -1229,9 +1229,9 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[480px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Name</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Buy these</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Notes</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Name</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Buy these</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Notes</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1244,9 +1244,9 @@ const SECTIONS: Section[] = [
                                 ["Aoi",     "Bicycle (80,000 Hollars)",                     "Instantly jumps her to Liked status"],
                             ].map(([name, buy, note]) => (
                                 <tr key={name} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-100">{name}</td>
-                                    <td className="px-3 py-2 text-slate-300">{buy}</td>
-                                    <td className="px-3 py-2 text-slate-500">{note}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text-strong)]">{name}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text)]">{buy}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text-dim)]">{note}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -1319,9 +1319,9 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[500px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Syndicate</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Opposes</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Notable Rewards</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Syndicate</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Opposes</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Notable Rewards</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1334,9 +1334,9 @@ const SECTIONS: Section[] = [
                                 ["Perrin Sequence", "Steel Meridian", "Seeker Volley, Covert Lethality augments. Weapons: Secura Penta"],
                             ].map(([s, o, r]) => (
                                 <tr key={s} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-100">{s}</td>
-                                    <td className="px-3 py-2 text-slate-400">{o}</td>
-                                    <td className="px-3 py-2 text-slate-300">{r}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text-strong)]">{s}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text-muted)]">{o}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text)]">{r}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -1432,8 +1432,8 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[440px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Variant</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Key Role</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Variant</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Key Role</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1445,8 +1445,8 @@ const SECTIONS: Section[] = [
                                 ["Sunika Kubrow",  "Combat — specialises in Mercy kills and attacking downed enemies"],
                             ].map(([v, r]) => (
                                 <tr key={v} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-100">{v}</td>
-                                    <td className="px-3 py-2 text-slate-300">{r}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text-strong)]">{v}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text)]">{r}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -1502,8 +1502,8 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[480px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Subspecies</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Signature Abilities</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Subspecies</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Signature Abilities</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1513,8 +1513,8 @@ const SECTIONS: Section[] = [
                                 ["Crescent Vulpaphyla","Crescent Charge — lifts enemies and throws them, dealing 20% of their max health + weapon damage in a 5 m radius with 5 Puncture stacks"],
                             ].map(([v, a]) => (
                                 <tr key={v} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-100">{v}</td>
-                                    <td className="px-3 py-2 text-slate-300">{a}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text-strong)]">{v}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text)]">{a}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -1549,8 +1549,8 @@ const SECTIONS: Section[] = [
                     <table className="w-full text-xs min-w-[480px]">
                         <thead className="bg-slate-900/60">
                             <tr>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Subspecies</th>
-                                <th className="text-left px-3 py-2.5 text-slate-300">Signature Abilities</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Subspecies</th>
+                                <th className="text-left px-3 py-2.5 text-[color:var(--wf-text)]">Signature Abilities</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1560,8 +1560,8 @@ const SECTIONS: Section[] = [
                                 ["Vizier Predasite",  "Acidic Spittle + Iatric Mycelium — acid attacks and healing spore trails for the player"],
                             ].map(([v, a]) => (
                                 <tr key={v} className="border-t border-slate-800/60">
-                                    <td className="px-3 py-2 font-semibold text-slate-100">{v}</td>
-                                    <td className="px-3 py-2 text-slate-300">{a}</td>
+                                    <td className="px-3 py-2 font-semibold text-[color:var(--wf-text-strong)]">{v}</td>
+                                    <td className="px-3 py-2 text-[color:var(--wf-text)]">{a}</td>
                                 </tr>
                             ))}
                         </tbody>

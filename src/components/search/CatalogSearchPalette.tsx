@@ -17,38 +17,39 @@ export default function CatalogSearchPalette() {
     const [query, setQuery] = useState("");
     const [open, setOpen] = useState(false);
     const [highlightedIndex, setHighlightedIndex] = useState(0);
-    const [results, setResults] = useState<SearchEntityResult[]>([]);
-    const [isSearching, setIsSearching] = useState(false);
+    const [searchResultState, setSearchResultState] = useState<{ query: string; results: SearchEntityResult[] }>({
+        query: "",
+        results: [],
+    });
     const containerRef = useRef<HTMLDivElement | null>(null);
     const inputRef = useRef<HTMLInputElement | null>(null);
     const searchClient = useRef<ReturnType<typeof createCatalogSearchClient> | null>(null);
 
+    const normalizedQuery = query.trim();
+    const results = normalizedQuery && searchResultState.query === normalizedQuery ? searchResultState.results : [];
+    const isSearching = Boolean(normalizedQuery) && searchResultState.query !== normalizedQuery;
     const selectedResult = results[highlightedIndex] ?? results[0] ?? null;
 
     useEffect(() => {
-        const normalizedQuery = query.trim();
-        if (!normalizedQuery) {
-            setResults([]);
-            setIsSearching(false);
-            return;
-        }
+        if (!normalizedQuery) return;
 
         let cancelled = false;
-        setResults([]);
-        setIsSearching(true);
         const timer = window.setTimeout(() => {
             const client = searchClient.current ??= createCatalogSearchClient();
             void client.search(normalizedQuery, 12)
-                .then(results => { if (!cancelled) setResults(results); })
-                .catch(() => { if (!cancelled) setResults([]); })
-                .finally(() => { if (!cancelled) setIsSearching(false); });
+                .then((nextResults) => {
+                    if (!cancelled) setSearchResultState({ query: normalizedQuery, results: nextResults });
+                })
+                .catch(() => {
+                    if (!cancelled) setSearchResultState({ query: normalizedQuery, results: [] });
+                });
         }, 20);
 
         return () => {
             cancelled = true;
             window.clearTimeout(timer);
         };
-    }, [query]);
+    }, [normalizedQuery]);
 
     useEffect(() => () => {
         searchClient.current?.dispose();

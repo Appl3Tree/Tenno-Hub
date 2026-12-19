@@ -25,6 +25,8 @@ import {
     supportsStanceLikeMods,
     usesMeleeDamageModel,
     type WeaponEntry,
+    getWeaponCatalog,
+    getWeaponDisplayName,
 } from "../../domain/catalog/weaponCatalog";
 import {
     getIncarnonRecordForWeapon,
@@ -55,11 +57,17 @@ import { OptimizerResultCache, OptimizerWorkerPool } from "../../workers/optimiz
 import {
     SLOT_COUNT,
     EMPTY_COUNTS, EMPTY_MOD_RANKS, EMPTY_MOD_RANK_COUNTS, EMPTY_MOD_UNKNOWN_RANK_COUNTS,
-    EMPTY_ARCANE_RANKS, EMPTY_CUSTOM_RIVENS,
+    EMPTY_ARCANE_RANKS, EMPTY_CUSTOM_RIVENS, EMPTY_SAVED_BUILDS,
     applyWeaponConfig, getSelectedIncarnonTierCount,
     getHighestSelectedIncarnonTier, maxOptimizerFormaForWeapon,
     type BuildCfg, type DragSlotKind, type DragSlotRef, type ValenceElement,
 } from "./modBuilderHelpers";
+import {
+    ModBuilderComparePanel,
+    savedBuildToCompareSnapshot,
+    type ModBuilderBuildSnapshot,
+    type ModBuilderCompareContext,
+} from "./modBuilderComparePanel";
 import { buildExportPayload } from "./modBuilderMath";
 import {
     GoalChip, WeaponSelector, ExclusionList,
@@ -77,6 +85,8 @@ import { ModBuilderConditionalPanel } from "./modBuilderConditionalPanel";
 import { ModBuilderWeaponConfigPanel } from "./modBuilderWeaponConfigPanel";
 import { ModBuilderTargetPanel } from "./modBuilderTargetPanel";
 import { ModBuilderSlotsSection } from "./modBuilderSlotsSection";
+import { buildRouteHash } from "../../app/routeHash";
+import { decodeSharedBuild, encodeSharedBuild, parseSharedBuildFromHash, type SharedBuildPayloadV1 } from "./modBuilderShare";
 export function ModBuilderController() {
     const masteryRank      = useTrackerStore(s => s.state.player.masteryRank) ?? 0;
     const inventoryArcaneRanks = useTrackerStore(s => s.state.inventory.arcaneRanks ?? EMPTY_ARCANE_RANKS);
@@ -85,6 +95,8 @@ export function ModBuilderController() {
     const inventoryModRankCounts = useTrackerStore(s => s.state.inventory.modRankCounts ?? EMPTY_MOD_RANK_COUNTS);
     const inventoryModUnknownRankCounts = useTrackerStore(s => s.state.inventory.modUnknownRankCounts ?? EMPTY_MOD_UNKNOWN_RANK_COUNTS);
     const inventoryCustomRivens = useTrackerStore(s => s.state.inventory.customRivens ?? EMPTY_CUSTOM_RIVENS);
+    const savedBuilds = useTrackerStore(s => s.state.modBuilder?.savedBuilds ?? EMPTY_SAVED_BUILDS);
+    const saveModBuild = useTrackerStore(s => s.saveModBuild);
 
     const [weapon, setWeapon]          = useState<WeaponEntry | null>(null);
     const [slots, setSlots]            = useState<(ModEntry | null)[]>(Array(SLOT_COUNT).fill(null));
@@ -135,7 +147,9 @@ export function ModBuilderController() {
         (!weapon.attacks.length || weapon.attacks[selectedAttackIdx]?.name.toLowerCase().includes("normal attack")),
     );
     useEffect(() => {
-        if (goal === "meleeDps" && weapon && !meleeDpsGoalAvailable) setGoal("burst");
+        if (goal === "meleeDps" && weapon && !meleeDpsGoalAvailable) {
+            queueMicrotask(() => setGoal("burst"));
+        }
     }, [goal, weapon, meleeDpsGoalAvailable]);
     const [conditionalMode, setConditionalMode] = useState<ConditionalState["mode"]>("realistic");
     const [externalConditionalStacks, setExternalConditionalStacks] = useState(1);
@@ -199,7 +213,9 @@ export function ModBuilderController() {
         : "";
     const maxMeleeComboMultiplier = weapon ? getMeleeComboRules(weapon).maxMultiplier : 12;
     useEffect(() => {
-        if (weapon) setMeleeComboMultiplier((current) => clampMeleeComboMultiplier(weapon, current));
+        if (weapon) {
+            queueMicrotask(() => setMeleeComboMultiplier((current) => clampMeleeComboMultiplier(weapon, current)));
+        }
     }, [weapon]);
     const conditionalState = useMemo<ConditionalState>(() => ({
         mode: conditionalMode,
@@ -464,7 +480,7 @@ export function ModBuilderController() {
     }), [goal, conditionalState, selectedAttackIdx, factionOn, faction, targetProfileOverride]);
     const displayedReasoning = reasoningContextAtOptimization === currentReasoningContextKey ? reasoning : null;
     useEffect(() => {
-        setReasoningMath(null);
+        queueMicrotask(() => setReasoningMath(null));
     }, [meleeDpsInputs]);
     const [showMathWindow, setShowMathWindow] = useState(false);
     const [tab, setTab]                = useState<"build"|"saves"|"owned"|"ownedArcanes"|"exclude">("build");
@@ -473,7 +489,6 @@ export function ModBuilderController() {
     const [optimizerNotice, setOptimizerNotice] = useState<string | null>(null);
     const optimizerPoolRef = useRef<OptimizerWorkerPool | null>(null);
     const optimizerResultCacheRef = useRef<OptimizerResultCache | null>(null);
-    if (!optimizerResultCacheRef.current) optimizerResultCacheRef.current = new OptimizerResultCache();
     const optimizerCancelledRef = useRef(false);
     const optimizerApplyingRef = useRef(false);
     const cancelOptimization = useCallback(() => {
@@ -487,6 +502,15 @@ export function ModBuilderController() {
     }, [optimizing]);
     const [copiedExport, setCopiedExport] = useState(false);
     const [sharingBuildImage, setSharingBuildImage] = useState(false);
+    const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+    const [showImportCode, setShowImportCode] = useState(false);
+    const [importCode, setImportCode] = useState("");
+    const [sharedBuild, setSharedBuild] = useState<SharedBuildPayloadV1 | null>(null);
+    const [pendingSharedBuild, setPendingSharedBuild] = useState<SharedBuildPayloadV1 | null>(null);
+    const [sharedBuildDismissed, setSharedBuildDismissed] = useState(false);
+    const [compareOpen, setCompareOpen] = useState(false);
+    const [selectedCompareBuildBId, setSelectedCompareBuildBId] = useState("");
+    const [previousOptimizationSnapshot, setPreviousOptimizationSnapshot] = useState<ModBuilderBuildSnapshot | null>(null);
     const [sharedBuildImage, setSharedBuildImage] = useState(false);
     const [draggedSlot, setDraggedSlot] = useState<DragSlotRef | null>(null);
     const [dragOverSlot, setDragOverSlot] = useState<DragSlotRef | null>(null);
@@ -672,15 +696,17 @@ export function ModBuilderController() {
     }, []);
 
     useEffect(() => {
-        setBuildCfg((prev) => {
-            if (prev.masteryRank === masteryRank) return prev;
-            return { ...prev, masteryRank };
+        queueMicrotask(() => {
+            setBuildCfg((prev) => {
+                if (prev.masteryRank === masteryRank) return prev;
+                return { ...prev, masteryRank };
+            });
         });
     }, [masteryRank]);
 
     useEffect(() => {
         const maxForWeapon = maxOptimizerFormaForWeapon(weapon);
-        setMaxFormaAllowed((prev) => Math.min(Math.max(1, prev), maxForWeapon));
+        queueMicrotask(() => setMaxFormaAllowed((prev) => Math.min(Math.max(1, prev), maxForWeapon)));
     }, [weapon]);
 
     function setIncarnonTierSelection(tier: IncarnonTier, optionId: string) {
@@ -751,6 +777,8 @@ export function ModBuilderController() {
         setReasoning(null);
         setReasoningMath(null);
         setShowMathWindow(false);
+        setPreviousOptimizationSnapshot(null);
+        setCompareOpen(false);
     }
 
     function handleSelectWeapon(w: WeaponEntry) {
@@ -893,7 +921,7 @@ export function ModBuilderController() {
     useEffect(() => {
         if (!incarnonPickerTier) return;
         if (!incarnonRecord?.tiers.some((tier) => tier.tier === incarnonPickerTier)) {
-            setIncarnonPickerTier(null);
+            queueMicrotask(() => setIncarnonPickerTier(null));
         }
     }, [incarnonPickerTier, incarnonRecord]);
     const trackableMods = useMemo(() => {
@@ -1142,6 +1170,163 @@ export function ModBuilderController() {
         setTimeout(() => setCopiedExport(false), 2000);
     }
 
+    function currentSharedPayload(): SharedBuildPayloadV1 | null {
+        if (!weapon) return null;
+        return {
+            v: 1, w: weapon.uniqueName, a: selectedAttackIdx, c: buildCfg.hasCatalyst, e: hasExilus,
+            ve: weapon.isProgenitorWeapon ? buildCfg.valenceElement : undefined,
+            vb: weapon.isProgenitorWeapon ? buildCfg.valenceBonusPct : undefined,
+            inc: Object.keys(buildCfg.incarnonSelectedOptionsByTier).length > 0
+                ? Object.fromEntries(Object.entries(buildCfg.incarnonSelectedOptionsByTier).map(([tier, option]) => [String(tier), option]))
+                : undefined,
+            sp: [...slotPols],
+            ms: slots.map((mod, index) => mod ? [mod.uniqueName, ranks[index] ?? mod.fusionLimit] : null),
+            ex: exilusMod ? [exilusMod.uniqueName, exilusRank] : null,
+            ar: arcane1 ? [arcane1.uniqueName, arcane1Rank] : null,
+            f: factionOn ? faction : undefined, el: enemyCurrentLevel, spMode: isSteelPath, obj: goal,
+        };
+    }
+
+    async function handleCopyShareLink() {
+        const payload = currentSharedPayload();
+        if (!payload) return;
+        try {
+            const code = await encodeSharedBuild(payload);
+            const href = `${window.location.origin}${window.location.pathname}${window.location.search}${buildRouteHash("build_planner", { b: code })}`;
+            await navigator.clipboard.writeText(href);
+            setShareFeedback("Link copied");
+        } catch {
+            setShareFeedback("Unable to copy link");
+        }
+        setTimeout(() => setShareFeedback(null), 2200);
+    }
+
+    async function handleImportCode() {
+        const raw = importCode.trim();
+        if (!raw) return;
+        const code = parseSharedBuildFromHash(raw.includes("#") ? raw.slice(raw.indexOf("#")) : raw) ?? raw;
+        const payload = await decodeSharedBuild(code);
+        if (!payload) { setShareFeedback("Invalid share code"); return; }
+        const nextWeapon = getWeaponCatalog().find((entry) => entry.uniqueName === payload.w);
+        if (!nextWeapon) { setShareFeedback("Shared weapon is unavailable"); return; }
+        setSharedBuild(payload); setSharedBuildDismissed(false); setPendingSharedBuild(payload);
+        setWeapon(nextWeapon); resetBuildForWeapon(nextWeapon, { resetConfig: true });
+        setShowImportCode(false); setImportCode("");
+    }
+
+    useEffect(() => {
+        const code = parseSharedBuildFromHash(window.location.hash);
+        if (!code) return;
+        void decodeSharedBuild(code).then((payload) => {
+            if (!payload) return;
+            const nextWeapon = getWeaponCatalog().find((entry) => entry.uniqueName === payload.w);
+            if (!nextWeapon) return;
+            queueMicrotask(() => {
+                setSharedBuild(payload); setPendingSharedBuild(payload);
+                setWeapon(nextWeapon); resetBuildForWeapon(nextWeapon, { resetConfig: true });
+            });
+        });
+    }, []);
+
+    useEffect(() => {
+        if (!pendingSharedBuild || !weapon || pendingSharedBuild.w !== weapon.uniqueName || compatMods.length === 0) return;
+        const payload = pendingSharedBuild;
+        queueMicrotask(() => {
+            setSlots(payload.ms.map((slot) => slot ? compatMods.find((mod) => mod.uniqueName === slot[0]) ?? null : null).concat(Array(SLOT_COUNT).fill(null)).slice(0, SLOT_COUNT));
+        setRanks(payload.ms.map((slot) => slot?.[1] ?? 0).concat(Array(SLOT_COUNT).fill(0)).slice(0, SLOT_COUNT));
+        setSlotPols((payload.sp ?? []).concat(Array(SLOT_COUNT).fill("")).slice(0, SLOT_COUNT));
+        setBuildCfg((current) => ({ ...current, hasCatalyst: payload.c, valenceElement: payload.ve as ValenceElement | undefined ?? current.valenceElement, valenceBonusPct: payload.vb ?? current.valenceBonusPct, incarnonSelectedOptionsByTier: Object.fromEntries(Object.entries(payload.inc ?? {}).map(([tier, option]) => [Number(tier), option])), incarnonUnlockedTier: Object.keys(payload.inc ?? {}).reduce((highest, tier) => Math.max(highest, Number(tier)), 0) }));
+        setHasExilus(payload.e);
+        const exilus = payload.ex ? compatMods.find((mod) => mod.uniqueName === payload.ex?.[0]) ?? null : null;
+        setExilusMod(exilus); setExilusRank(exilus ? payload.ex?.[1] ?? exilus.fusionLimit : 0);
+        const arcane = payload.ar ? weaponArcanes.find((entry) => entry.uniqueName === payload.ar?.[0]) ?? null : null;
+        setArcane1(arcane); setArcane1Rank(arcane ? payload.ar?.[1] ?? 0 : 0);
+        if (payload.f) { setFactionOn(true); setFaction(payload.f); }
+        if (Number.isInteger(payload.el)) setEnemyCurrentLevel(Math.max(1, Math.min(9999, payload.el ?? 30)));
+        setIsSteelPath(payload.spMode === true);
+        if (["burst", "scaling", "timeToKill", "windowDps", "meleeDps", "tennokaiDps", "vileDischargeDps"].includes(payload.obj ?? "")) setGoal(payload.obj as OptimizeGoal);
+            setPendingSharedBuild(null);
+        });
+    }, [pendingSharedBuild, weapon, compatMods, weaponArcanes]);
+
+    function clearSharedBuildQuery() {
+        window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${buildRouteHash("build_planner")}`);
+    }
+
+    function saveSharedBuildCopy() {
+        if (!weapon) return;
+        saveModBuild({
+            id: crypto.randomUUID(), name: `${getWeaponDisplayName(weapon)} Shared Copy`, weaponUniqueName: weapon.uniqueName, weaponName: getWeaponDisplayName(weapon),
+            slotModUniqueNames: slots.map((mod) => mod?.uniqueName ?? ""), slotRanks: [...ranks], slotPolarities: [...slotPols],
+            weaponRank: buildCfg.weaponRank, hasCatalyst: buildCfg.hasCatalyst,
+            valenceBonusPct: weapon.isProgenitorWeapon ? buildCfg.valenceBonusPct : undefined,
+            valenceElement: weapon.isProgenitorWeapon ? buildCfg.valenceElement : undefined,
+            incarnonUnlockedTier: getIncarnonRecordForWeapon(weapon) ? buildCfg.incarnonUnlockedTier : undefined,
+            incarnonSelectedOptionsByTier: getIncarnonRecordForWeapon(weapon) ? buildCfg.incarnonSelectedOptionsByTier : undefined,
+            hasExilus, exilusModUniqueName: exilusMod?.uniqueName, exilusRank, exilusPol,
+            arcane1UniqueName: arcane1?.uniqueName, arcane1Rank, plannerConfig: savedPlannerConfig, createdAt: new Date().toISOString(),
+        });
+    }
+
+    function captureActiveSnapshot(label = "Current Active Build", id = "active"): ModBuilderBuildSnapshot {
+        return {
+            id,
+            label,
+            slots: [...slots],
+            ranks: [...ranks],
+            slotPols: [...slotPols],
+            stanceMod,
+            stanceRank,
+            stancePol,
+            hasExilus,
+            exilusMod,
+            exilusRank,
+            exilusPol,
+            arcane1,
+            arcane1Rank,
+            buildCfg: {
+                ...buildCfg,
+                incarnonSelectedOptionsByTier: { ...buildCfg.incarnonSelectedOptionsByTier },
+            },
+        };
+    }
+
+    function applyBuildSnapshot(snapshot: ModBuilderBuildSnapshot) {
+        setSlots([...snapshot.slots]);
+        setRanks([...snapshot.ranks]);
+        setSlotPols([...snapshot.slotPols]);
+        setStanceMod(snapshot.stanceMod);
+        setStanceRank(snapshot.stanceRank);
+        setStancePol(snapshot.stancePol);
+        setHasExilus(snapshot.hasExilus);
+        setExilusMod(snapshot.exilusMod);
+        setExilusRank(snapshot.exilusRank);
+        setExilusPol(snapshot.exilusPol);
+        setArcane1(snapshot.arcane1);
+        setArcane1Rank(snapshot.arcane1Rank);
+        setBuildCfg({
+            ...snapshot.buildCfg,
+            incarnonSelectedOptionsByTier: { ...snapshot.buildCfg.incarnonSelectedOptionsByTier },
+        });
+        setReasoning(null);
+        setReasoningMath(null);
+        setShowMathWindow(false);
+    }
+
+    function swapCompareSnapshot(buildB: ModBuilderBuildSnapshot) {
+        const currentAsPrevious = captureActiveSnapshot("Swapped Active Build", "previous-optimization");
+        applyBuildSnapshot(buildB);
+        setPreviousOptimizationSnapshot(currentAsPrevious);
+        setSelectedCompareBuildBId(currentAsPrevious.id);
+    }
+
+    function handleUndoOptimization() {
+        if (!previousOptimizationSnapshot) return;
+        applyBuildSnapshot(previousOptimizationSnapshot);
+        setPreviousOptimizationSnapshot(null);
+        setOptimizerNotice("Reverted to previous build before optimization.");
+    }
+
     async function handleShareBuildImage() {
         if (!currentBuildExportWithScoreContext || sharingBuildImage) return;
         setSharingBuildImage(true);
@@ -1193,8 +1378,10 @@ export function ModBuilderController() {
     useEffect(() => {
         if (!weapon || !fixedStanceMod) return;
         if (stanceMod?.uniqueName === fixedStanceMod.uniqueName && stanceRank === fixedStanceMod.fusionLimit) return;
-        setStanceMod(fixedStanceMod);
-        setStanceRank(fixedStanceMod.fusionLimit);
+        queueMicrotask(() => {
+            setStanceMod(fixedStanceMod);
+            setStanceRank(fixedStanceMod.fusionLimit);
+        });
     }, [weapon, fixedStanceMod, stanceMod, stanceRank]);
     function handleRankChange(i: number, r: number) {
         setRanks(p => { const n = [...p]; n[i] = r; return n; });
@@ -1432,21 +1619,64 @@ export function ModBuilderController() {
 
     useEffect(() => {
         if (activeFluxOverdriveMaximumOscillatingStatusChancePercent <= 0) return;
-        setFluxOverdriveOscillatingStatusChancePercent((current) => normalizeFluxOverdriveOscillatingStatusChancePercent(
-            Math.min(current, activeFluxOverdriveMaximumOscillatingStatusChancePercent),
-        ));
+        queueMicrotask(() => {
+            setFluxOverdriveOscillatingStatusChancePercent((current) => normalizeFluxOverdriveOscillatingStatusChancePercent(
+                Math.min(current, activeFluxOverdriveMaximumOscillatingStatusChancePercent),
+            ));
+        });
     }, [activeFluxOverdriveMaximumOscillatingStatusChancePercent]);
 
     useEffect(() => {
-        if (goal === "tennokaiDps" && weapon && !tennokaiGoalAvailable) setGoal("burst");
+        if (goal === "tennokaiDps" && weapon && !tennokaiGoalAvailable) {
+            queueMicrotask(() => setGoal("burst"));
+        }
     }, [goal, weapon, tennokaiGoalAvailable]);
 
     useEffect(() => {
-        if (goal === "vileDischargeDps" && weapon && !vileDischargeGoalAvailable) setGoal("burst");
+        if (goal === "vileDischargeDps" && weapon && !vileDischargeGoalAvailable) {
+            queueMicrotask(() => setGoal("burst"));
+        }
     }, [goal, weapon, vileDischargeGoalAvailable]);
+
+    const compareContext = useMemo<ModBuilderCompareContext | null>(() => {
+        if (!weapon) return null;
+        return {
+            weapon,
+            selectedAttackIdx,
+            includeArcaneStats,
+            warframeArmor,
+            arcaneEnergyContext,
+            factionOn,
+            faction,
+            targetProfileOverride,
+            conditionalState,
+            targetStatusImmunities,
+            externalStatusTypeCount,
+            externalStatusTypes,
+            scoreUnavailable: activeAttackDpsUnavailable,
+            sustainedUnavailable: activeSustainedDpsUnavailable,
+            finiteUnavailable: Boolean(activeAttackDpsUnavailable || activeSustainedDpsUnavailable),
+        };
+    }, [
+        weapon, selectedAttackIdx, includeArcaneStats, warframeArmor, arcaneEnergyContext,
+        factionOn, faction, targetProfileOverride, conditionalState, targetStatusImmunities,
+        externalStatusTypeCount, externalStatusTypes, activeAttackDpsUnavailable, activeSustainedDpsUnavailable,
+    ]);
+
+    const compareCandidatesB = useMemo<ModBuilderBuildSnapshot[]>(() => {
+        if (!weapon) return [];
+        const list: ModBuilderBuildSnapshot[] = [];
+        if (previousOptimizationSnapshot) list.push(previousOptimizationSnapshot);
+        for (const build of savedBuilds) {
+            if (build.weaponUniqueName !== weapon.uniqueName) continue;
+            list.push(savedBuildToCompareSnapshot(build, weapon, compatMods, stanceMods, weaponArcanes, masteryRank, buildCfg));
+        }
+        return list;
+    }, [weapon, previousOptimizationSnapshot, savedBuilds, compatMods, stanceMods, weaponArcanes, masteryRank, buildCfg]);
 
     async function handleOptimize() {
         if (!weapon) return;
+        if (!optimizerResultCacheRef.current) optimizerResultCacheRef.current = new OptimizerResultCache();
         await runBuildOptimization({
             weapon,
             selectedAttackIdx,
@@ -1528,6 +1758,11 @@ export function ModBuilderController() {
             setReasoning,
             setReasoningContextAtOptimization,
             setReasoningMath,
+            captureBeforeApply: () => {
+                const snapshot = captureActiveSnapshot("Previous Build (Pre-Optimize)", "previous-optimization");
+                setPreviousOptimizationSnapshot(snapshot);
+                setSelectedCompareBuildBId(snapshot.id);
+            },
         });
     }
 
@@ -1803,6 +2038,15 @@ export function ModBuilderController() {
 
     return (
         <div className="space-y-4">
+            {sharedBuild && !sharedBuildDismissed && weapon && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm text-[color:var(--wf-text)]">
+                    <span>Viewing shared build ({getWeaponDisplayName(weapon)})</span>
+                    <span className="flex flex-wrap gap-2">
+                        <button type="button" onClick={() => { setSharedBuildDismissed(true); clearSharedBuildQuery(); }} className="rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-xs hover:bg-[color:var(--wf-hover)]">Dismiss</button>
+                        <button type="button" onClick={() => { saveSharedBuildCopy(); setSharedBuildDismissed(true); clearSharedBuildQuery(); }} className="rounded-lg border border-[color:var(--wf-accent-primary)] px-3 py-1.5 text-xs text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)]">Save Copy to My Builds</button>
+                    </span>
+                </div>
+            )}
             {/* Tabs */}
             <WorkspaceSegmented className="flex-wrap">
                 {(["build","saves","owned","ownedArcanes","exclude"] as const).map(t => (
@@ -1834,7 +2078,12 @@ export function ModBuilderController() {
                 arcane1={arcane1} arcane1Rank={arcane1Rank}
                 targetFaction={factionOn ? faction : ""} conditionalState={conditionalState} targetProfileOverride={targetProfileOverride}
                 plannerConfig={savedPlannerConfig}
-                hasExilus={hasExilus} onLoad={handleLoadBuild} />}
+                hasExilus={hasExilus} onLoad={handleLoadBuild}
+                onCompareWithActive={(build) => {
+                    setSelectedCompareBuildBId(`saved:${build.id}`);
+                    setCompareOpen(true);
+                    setTab("build");
+                }} />}
             {weapon && tab === "exclude" && <ExclusionList allMods={compatMods} excluded={excluded} onToggle={toggleExclude} />}
 
             {tab === "build" && (
@@ -1955,10 +2204,28 @@ export function ModBuilderController() {
                                             >
                                                 Options {showOptimizeOptions ? "▴" : "▾"}
                                             </button>
+                                            <div className="flex flex-wrap items-center gap-1 rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-0.5">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setOnlyOwned(true)}
+                                                    aria-pressed={onlyOwned}
+                                                    className={"rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors " + (onlyOwned ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]" : "text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]")}
+                                                >
+                                                    My Owned Mods &amp; Ranks
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setOnlyOwned(false)}
+                                                    aria-pressed={!onlyOwned}
+                                                    className={"rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors " + (!onlyOwned ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]" : "text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]")}
+                                                >
+                                                    Theorycraft Max
+                                                </button>
+                                            </div>
                                             <div className="flex items-stretch overflow-hidden rounded-xl border border-amber-600/60 bg-amber-950/30">
                                                 <button
                                                     onClick={optimizing ? cancelOptimization : handleOptimize}
-                                                disabled={!optimizing && (!weapon || !!weapon.attacks[selectedAttackIdx]?.modelLimitation || (weapon.attacks[selectedAttackIdx]?.burstOnlyModelLimitation && goal !== "burst") || selectedAttackOutOfRange || (weapon.name === "Battacor" && weapon.attacks[selectedAttackIdx]?.name === "Secondary Fire" && (goal !== "burst" || battacorAltFireChargeCount <= 0)))}
+                                                    disabled={!optimizing && (!weapon || !!weapon.attacks[selectedAttackIdx]?.modelLimitation || (weapon.attacks[selectedAttackIdx]?.burstOnlyModelLimitation && goal !== "burst") || selectedAttackOutOfRange || (weapon.name === "Battacor" && weapon.attacks[selectedAttackIdx]?.name === "Secondary Fire" && (goal !== "burst" || battacorAltFireChargeCount <= 0)))}
                                                     className={[
                                                         "px-4 py-2 text-sm transition-colors font-semibold disabled:opacity-50",
                                                         optimizing ? "text-rose-300 hover:bg-rose-950/50" : "text-amber-300 hover:bg-amber-900/40",
@@ -1983,6 +2250,74 @@ export function ModBuilderController() {
                                                         </svg>
                                                     </div>
                                                 </div>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={() => setCompareOpen((open) => !open)}
+                                                disabled={!weapon}
+                                                aria-pressed={compareOpen}
+                                                className={"rounded-full border px-3 py-1.5 text-[11px] transition-colors disabled:opacity-40 " + (compareOpen ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]")}
+                                            >
+                                                Compare A/B
+                                            </button>
+                                            {previousOptimizationSnapshot && weapon && (
+                                                <>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setSelectedCompareBuildBId(previousOptimizationSnapshot.id);
+                                                            setCompareOpen(true);
+                                                        }}
+                                                        className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-[11px] text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-hover)]"
+                                                    >
+                                                        Compare vs Previous Build
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={handleUndoOptimization}
+                                                        className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-[11px] text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)]"
+                                                    >
+                                                        Undo Optimization
+                                                    </button>
+                                                </>
+                                            )}
+                                            <button
+                                                type="button"
+                                                onClick={() => void handleCopyShareLink()}
+                                                disabled={!weapon}
+                                                className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-[11px] text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:opacity-40"
+                                            >
+                                                {shareFeedback === "Link copied" ? "Link copied" : "Copy Share Link"}
+                                            </button>
+                                            <div className="relative">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowImportCode((open) => !open)}
+                                                    className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-[11px] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                                                >
+                                                    Import Code
+                                                </button>
+                                                {showImportCode && (
+                                                    <div className="absolute right-0 top-full z-50 mt-2 w-72 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 shadow-[var(--wf-shadow-panel)]">
+                                                        <input
+                                                            value={importCode}
+                                                            onChange={(event) => setImportCode(event.target.value)}
+                                                            onKeyDown={(event) => { if (event.key === "Enter") void handleImportCode(); }}
+                                                            placeholder="Paste share link or code"
+                                                            className="w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-2 text-xs text-[color:var(--wf-text)]"
+                                                        />
+                                                        {shareFeedback && shareFeedback !== "Link copied" && (
+                                                            <div className="mt-1.5 text-[11px] text-rose-400">{shareFeedback}</div>
+                                                        )}
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => void handleImportCode()}
+                                                            className="mt-2 w-full rounded-lg border border-[color:var(--wf-accent-primary)] px-2.5 py-2 text-xs text-[color:var(--wf-accent-text)]"
+                                                        >
+                                                            Load Build
+                                                        </button>
+                                                    </div>
+                                                )}
                                             </div>
                                             <button
                                                 onClick={handleCopyBuildExport}
@@ -2224,6 +2559,24 @@ export function ModBuilderController() {
                                         </div>
                                     )}
                                 </div>
+
+                                {compareOpen && weapon && compareContext && (
+                                    <div className="border-b border-[color:var(--wf-border-subtle)] p-4">
+                                        <ModBuilderComparePanel
+                                            context={compareContext}
+                                            buildA={captureActiveSnapshot("Current Active Build", "active")}
+                                            candidatesB={compareCandidatesB}
+                                            selectedBuildBId={selectedCompareBuildBId}
+                                            onSelectBuildB={setSelectedCompareBuildBId}
+                                            onApplyBuildB={(snapshot) => {
+                                                applyBuildSnapshot(snapshot);
+                                                setCompareOpen(false);
+                                            }}
+                                            onSwapBuilds={swapCompareSnapshot}
+                                            onClose={() => setCompareOpen(false)}
+                                        />
+                                    </div>
+                                )}
 
                                 {weapon ? (
                                 <div className="grid xl:grid-cols-[280px_minmax(0,1fr)] gap-4 p-4">

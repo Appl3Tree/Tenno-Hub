@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
     xpForRank,
+    formatMasteryRankLabel,
     computeMasteryResult,
     computeMasteryBacklog,
     forecastMrFromGoals,
@@ -16,16 +17,27 @@ describe("xpForRank", () => {
         expect(xpForRank(0)).toBe(0);
     });
 
-    it("returns 7500 for rank 1", () => {
-        expect(xpForRank(1)).toBe(7_500);
+    it("returns 2500 for rank 1", () => {
+        expect(xpForRank(1)).toBe(2_500);
     });
 
     it("returns the table value for rank 10", () => {
         expect(xpForRank(10)).toBe(MR_XP_THRESHOLDS[10]);
     });
+    it("matches the official quadratic and Legendary Rank thresholds", () => {
+        expect(MR_XP_THRESHOLDS[1]).toBe(2_500);
+        expect(MR_XP_THRESHOLDS[2]).toBe(10_000);
+        expect(MR_XP_THRESHOLDS[10]).toBe(250_000);
+        expect(MR_XP_THRESHOLDS[28]).toBe(1_960_000);
+        expect(MR_XP_THRESHOLDS[29]).toBe(2_102_500);
+        expect(MR_XP_THRESHOLDS[30]).toBe(2_250_000);
+        expect(MR_XP_THRESHOLDS[31]).toBe(2_397_500);
+        expect(MR_XP_THRESHOLDS[35]).toBe(2_987_500);
+        expect(xpForRank(36)).toBe(3_135_000);
+    });
 
-    it("returns 1,750,000 for max rank (35)", () => {
-        expect(xpForRank(MAX_MR)).toBe(1_750_000);
+    it("returns 2,987,500 for max tracked rank (35)", () => {
+        expect(xpForRank(MAX_MR)).toBe(2_987_500);
     });
 
     it("clamps negative ranks to 0", () => {
@@ -33,10 +45,9 @@ describe("xpForRank", () => {
     });
 
     it("extrapolates linearly beyond max rank", () => {
-        // Last two known values: rank34=1,600,000, rank35=1,750,000 → increment=150,000
-        const increment = 1_750_000 - 1_600_000;
-        expect(xpForRank(36)).toBe(1_750_000 + increment);
-        expect(xpForRank(37)).toBe(1_750_000 + 2 * increment);
+        const increment = 147_500;
+        expect(xpForRank(36)).toBe(2_987_500 + increment);
+        expect(xpForRank(37)).toBe(2_987_500 + 2 * increment);
     });
 
     it("floors non-integer ranks", () => {
@@ -64,18 +75,18 @@ describe("computeMasteryResult", () => {
     });
 
     it("computes MR correctly from xpByItem", () => {
-        // Exactly at rank 10 threshold: 130,000 XP
-        const xpByItem = { "item:a": 130_000 };
+        // Exactly at rank 10 threshold: 250,000 XP
+        const xpByItem = { "item:a": 250_000 };
         const result = computeMasteryResult({ xpByItem, masteryRank: null });
-        expect(result.totalXp).toBe(130_000);
+        expect(result.totalXp).toBe(250_000);
         expect(result.computedMr).toBe(10);
         expect(result.effectiveMr).toBe(10);
     });
 
     it("sums xpByItem values correctly", () => {
-        const xpByItem = { "item:a": 70_000, "item:b": 60_000 };
+        const xpByItem = { "item:a": 125_000, "item:b": 125_000 };
         const result = computeMasteryResult({ xpByItem, masteryRank: null });
-        expect(result.totalXp).toBe(130_000);
+        expect(result.totalXp).toBe(250_000);
         expect(result.computedMr).toBe(10);
     });
 
@@ -87,9 +98,9 @@ describe("computeMasteryResult", () => {
     });
 
     it("computes correct progress fraction mid-rank", () => {
-        // Between rank 1 (7,500) and rank 2 (15,000): band = 7,500
-        // At 11,250 XP → exactly halfway into rank 1
-        const xpByItem = { "item:a": 11_250 };
+        // Between rank 1 (2,500) and rank 2 (10,000): band = 7,500
+        // At 6,250 XP → exactly halfway into rank 1
+        const xpByItem = { "item:a": 6_250 };
         const result = computeMasteryResult({ xpByItem, masteryRank: null });
         expect(result.effectiveMr).toBe(1);
         expect(result.progressFraction).toBeCloseTo(0.5);
@@ -98,11 +109,16 @@ describe("computeMasteryResult", () => {
     });
 
     it("reports isMaxRank when at max", () => {
-        const xpByItem = { "item:a": 1_750_000 };
+        const xpByItem = { "item:a": 2_987_500 };
         const result = computeMasteryResult({ xpByItem, masteryRank: null });
         expect(result.isMaxRank).toBe(true);
         expect(result.progressFraction).toBe(1);
         expect(result.xpRemainingToNextRank).toBe(0);
+    });
+
+    it("formats Mastery and Legendary rank labels", () => {
+        expect(formatMasteryRankLabel(14)).toBe("MR 14");
+        expect(formatMasteryRankLabel(31)).toBe("LR 1");
     });
 
     it("floors the masteryRank value", () => {
@@ -272,8 +288,8 @@ describe("forecastMrFromGoals", () => {
             getItemCategory,
         });
         expect(result.projectedXp).toBe(11_000);
-        expect(result.projectedMr).toBe(1);
-        expect(result.gainedMrLevels).toBe(1);
+        expect(result.projectedMr).toBe(2);
+        expect(result.gainedMrLevels).toBe(2);
     });
 
     it("accumulates XP from multiple goals", () => {

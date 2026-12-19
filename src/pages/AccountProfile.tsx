@@ -58,7 +58,7 @@ export default function AccountProfile() {
     [rows, query, sort, section]);
     return <div className="flex flex-col gap-4">
         <WorkspaceHero eyebrow="Progression" title="Account profile"
-            description="Review imported activity, progression records and reported daily allowances." />
+            description="Review imported activity, progression, and daily allowances." />
         {!snapshot ? <div className={panel}>Import a Warframe profile in Import / Export to see account data.</div> : <>
             <div className={panel}>
                 <div>Last imported {new Date(snapshot.importedAt).toLocaleString()} · {snapshot.source}</div>

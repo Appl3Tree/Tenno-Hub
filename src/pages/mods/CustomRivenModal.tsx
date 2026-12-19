@@ -296,20 +296,20 @@ function CustomRivenModalInner({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-5xl rounded-2xl border border-yellow-700/40 bg-slate-950 shadow-2xl shadow-black/60">
+      <div className="relative w-full max-w-5xl rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-[var(--wf-shadow-overlay)]">
         <div className="border-b border-yellow-800/30 bg-yellow-950/10 px-4 py-3">
           <div className="flex items-center justify-between gap-3">
             <div>
               <div className="text-[10px] uppercase tracking-[0.22em] text-yellow-400/70">Owned Riven</div>
-              <div className="mt-1 text-lg font-semibold text-slate-100">{initial ? "Edit Riven" : "Add Riven"}</div>
+              <div className="mt-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">{initial ? "Edit Riven" : "Add Riven"}</div>
             </div>
-            <button onClick={onClose} className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-400 hover:text-slate-200">Close</button>
+            <button onClick={onClose} className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-xs text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]">Close</button>
           </div>
         </div>
         <div className="space-y-4 px-4 py-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Weapon</label>
+              <label className="mb-1 block text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Weapon</label>
               <div ref={weaponPickerRef} className="relative">
                 <input
                   type="text"
@@ -320,7 +320,7 @@ function CustomRivenModalInner({
                   }}
                   onFocus={() => setWeaponPickerOpen(true)}
                   placeholder="Search weapon..."
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600"
+                  className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)]"
                 />
                 {weaponPickerOpen && (
                   <div className="wf-popover absolute z-10 mt-2 max-h-72 w-full overflow-y-auto rounded-xl border p-1">
@@ -334,45 +334,45 @@ function CustomRivenModalInner({
                             "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors",
                             weapon.uniqueName === weaponUniqueName
                               ? "bg-cyan-950/40 text-cyan-200"
-                              : "text-slate-200 hover:bg-slate-900",
+                              : "text-[color:var(--wf-text)] hover:bg-slate-900",
                           ].join(" ")}
                         >
                           <span className="truncate">{weapon.name}</span>
-                          <span className="shrink-0 text-[11px] text-slate-500">Riven</span>
+                          <span className="shrink-0 text-[11px] text-[color:var(--wf-text-dim)]">Riven</span>
                         </button>
                       ))
                     ) : (
-                      <div className="px-3 py-2 text-sm text-slate-500">No matching weapons.</div>
+                      <div className="px-3 py-2 text-sm text-[color:var(--wf-text-dim)]">No matching weapons.</div>
                     )}
                   </div>
                 )}
               </div>
               {selectedWeapon && (
-                <div className="mt-1 text-[11px] text-slate-500">
+                <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">
                   Applies to weapon variants in the {selectedWeapon.name} family. Current Riven stat rolls use the shared {CURRENT_RIVEN_STAT_MULTIPLIER.toFixed(2)}× factor; older saved Rivens are normalized from their recorded legacy factor.
                 </div>
               )}
             </div>
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Riven Name</label>
+              <label className="mb-1 block text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Riven Name</label>
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={effectiveName}
                   onChange={(e) => setCustomName(e.target.value)}
                   placeholder={selectedWeapon ? generatedName || `${selectedWeapon.name} Crita-Visiata` : "Weapon Prefix-CoreSuffix"}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600"
+                  className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)]"
                 />
                 <button
                   type="button"
                   onClick={() => setCustomName(null)}
                   disabled={!generatedName}
-                  className="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] text-slate-300 hover:text-slate-100 disabled:opacity-40"
+                  className="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)] disabled:opacity-40"
                 >
                   Generate
                 </button>
               </div>
-              <div className="mt-1 text-[11px] text-slate-500">
+              <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">
                 Generated from the entered riven stats using the weapon prefix/core/suffix naming pattern.
               </div>
             </div>
@@ -380,7 +380,7 @@ function CustomRivenModalInner({
 
           <div className="grid gap-5 md:grid-cols-[minmax(0,1.4fr)_260px_220px]">
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Stats</label>
+              <label className="mb-1 block text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Stats</label>
               <div className="space-y-2">
                 {stats.map((stat, index) => (
                   <div key={index} className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,190px)_40px] gap-3">
@@ -394,7 +394,7 @@ function CustomRivenModalInner({
                         }}
                         onFocus={() => setOpenStatPickerIndex(index)}
                         placeholder="Search stat..."
-                        className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 placeholder:text-slate-600"
+                        className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)]"
                       />
                       {openStatPickerIndex === index && (
                         <div className="wf-popover absolute z-10 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border p-1">
@@ -412,14 +412,14 @@ function CustomRivenModalInner({
                                 }}
                                 className={[
                                   "flex w-full items-center rounded-lg px-3 py-2 text-left text-xs transition-colors",
-                                  stat.stat === definition.key ? "bg-cyan-950/40 text-cyan-200" : "text-slate-200 hover:bg-slate-900",
+                                  stat.stat === definition.key ? "bg-cyan-950/40 text-cyan-200" : "text-[color:var(--wf-text)] hover:bg-slate-900",
                                 ].join(" ")}
                               >
                                 {definition.label}
                               </button>
                             ))}
                           {availableStats.filter((definition) => definition.label.toLowerCase().includes((statQueries[index] ?? "").trim().toLowerCase())).length === 0 && (
-                            <div className="px-3 py-2 text-xs text-slate-500">No matching stats.</div>
+                            <div className="px-3 py-2 text-xs text-[color:var(--wf-text-dim)]">No matching stats.</div>
                           )}
                         </div>
                       )}
@@ -438,7 +438,7 @@ function CustomRivenModalInner({
                                 onClick={() => updateStatSign(index, 1)}
                                 className={[
                                   "px-2 py-2 text-xs transition-colors",
-                                  !isNegative ? "bg-cyan-950/40 text-cyan-200" : "text-slate-400 hover:bg-slate-800 hover:text-slate-100",
+                                  !isNegative ? "bg-cyan-950/40 text-cyan-200" : "text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)]",
                                 ].join(" ")}
                                 aria-label="Positive stat"
                               >
@@ -449,7 +449,7 @@ function CustomRivenModalInner({
                                 onClick={() => updateStatSign(index, -1)}
                                 className={[
                                   "border-l border-slate-700 px-2 py-2 text-xs transition-colors",
-                                  isNegative ? "bg-cyan-950/40 text-cyan-200" : "text-slate-400 hover:bg-slate-800 hover:text-slate-100",
+                                  isNegative ? "bg-cyan-950/40 text-cyan-200" : "text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)]",
                                 ].join(" ")}
                                 aria-label="Negative stat"
                               >
@@ -467,7 +467,7 @@ function CustomRivenModalInner({
                                 value: showSignToggle ? numericValue * sign : numericValue,
                               });
                             }}
-                            className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-right text-slate-100"
+                            className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-right text-[color:var(--wf-text-strong)]"
                           />
                         </div>
                       );
@@ -475,15 +475,15 @@ function CustomRivenModalInner({
                     <button
                       onClick={() => removeStat(index)}
                       disabled={stats.length <= 1}
-                      className="rounded-lg border border-slate-700 bg-slate-900 text-slate-400 hover:text-red-300 disabled:opacity-30"
+                      className="rounded-lg border border-slate-700 bg-slate-900 text-[color:var(--wf-text-muted)] hover:text-red-300 disabled:opacity-30"
                     >
                       ✕
                     </button>
                   </div>
                 ))}
               </div>
-              <div className="mt-2 text-[11px] text-slate-500">
-                Enter faction stats as multipliers like <span className="font-mono text-slate-300">1.55</span> for <span className="font-mono text-slate-300">x1.55</span>. Other stats use their shown raw values like <span className="font-mono text-slate-300">120</span> for <span className="font-mono text-slate-300">+120%</span>.
+              <div className="mt-2 text-[11px] text-[color:var(--wf-text-dim)]">
+                Enter faction stats as multipliers like <span className="font-mono text-[color:var(--wf-text)]">1.55</span> for <span className="font-mono text-[color:var(--wf-text)]">x1.55</span>. Other stats use their shown raw values like <span className="font-mono text-[color:var(--wf-text)]">120</span> for <span className="font-mono text-[color:var(--wf-text)]">+120%</span>.
               </div>
               {stats.length < 4 && (
                 <button onClick={addStat} className="mt-2 text-[11px] text-blue-400 hover:text-blue-300">
@@ -492,32 +492,32 @@ function CustomRivenModalInner({
               )}
             </div>
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Capacity</label>
+              <label className="mb-1 block text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Capacity</label>
               <input
                 type="number"
                 min={0}
                 max={18}
                 value={drain}
                 onChange={(e) => setDrain(Number(e.target.value) || 0)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100"
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-[color:var(--wf-text-strong)]"
               />
               <div className="mt-3">
-                <label className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Polarity</label>
+                <label className="mb-1 block text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Polarity</label>
                 <div ref={polarityPickerRef} className="relative">
                   <button
                     type="button"
                     onClick={() => setPolarityPickerOpen((prev) => !prev)}
-                    className="flex w-full items-center justify-between rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100"
+                    className="flex w-full items-center justify-between rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-[color:var(--wf-text-strong)]"
                   >
                     <span className="flex items-center gap-2">
                       {selectedPolarityIcon ? (
                         <img src={selectedPolarityIcon} alt={selectedPolarity?.label ?? "Polarity"} className="h-4 w-4 object-contain pol-icon" />
                       ) : (
-                        <span className="text-slate-500">○</span>
+                        <span className="text-[color:var(--wf-text-dim)]">○</span>
                       )}
                       <span>{selectedPolarity?.label ?? "None"}</span>
                     </span>
-                    <span className="text-slate-400">{polarityPickerOpen ? "▴" : "▾"}</span>
+                    <span className="text-[color:var(--wf-text-muted)]">{polarityPickerOpen ? "▴" : "▾"}</span>
                   </button>
                   {polarityPickerOpen && (
                     <div className="wf-popover absolute z-10 mt-2 w-full rounded-xl border p-1">
@@ -529,10 +529,10 @@ function CustomRivenModalInner({
                         }}
                         className={[
                           "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                          polarity === "" ? "bg-cyan-950/40 text-cyan-200" : "text-slate-200 hover:bg-slate-900",
+                          polarity === "" ? "bg-cyan-950/40 text-cyan-200" : "text-[color:var(--wf-text)] hover:bg-slate-900",
                         ].join(" ")}
                       >
-                        <span className="text-slate-500">○</span>
+                        <span className="text-[color:var(--wf-text-dim)]">○</span>
                         <span>None</span>
                       </button>
                       {POLARITIES.map((entry) => {
@@ -547,13 +547,13 @@ function CustomRivenModalInner({
                             }}
                             className={[
                               "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                              polarity === entry.key ? "bg-cyan-950/40 text-cyan-200" : "text-slate-200 hover:bg-slate-900",
+                              polarity === entry.key ? "bg-cyan-950/40 text-cyan-200" : "text-[color:var(--wf-text)] hover:bg-slate-900",
                             ].join(" ")}
                           >
                             {icon ? (
                               <img src={icon} alt={entry.label} className="h-4 w-4 object-contain pol-icon" />
                             ) : (
-                              <span className="text-slate-500">○</span>
+                              <span className="text-[color:var(--wf-text-dim)]">○</span>
                             )}
                             <span>{entry.label}</span>
                           </button>
@@ -564,21 +564,21 @@ function CustomRivenModalInner({
                 </div>
               </div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-3">
-              <div className="text-[10px] uppercase tracking-wide text-slate-500">Preview</div>
-              <div className="mt-2 text-sm font-semibold text-slate-100">{effectiveName.trim() || "Unnamed Riven"}</div>
-              <div className="mt-1 text-[11px] text-slate-500">{selectedWeapon?.name ?? "Select a weapon"}</div>
+            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
+              <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Preview</div>
+              <div className="mt-2 text-sm font-semibold text-[color:var(--wf-text-strong)]">{effectiveName.trim() || "Unnamed Riven"}</div>
+              <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">{selectedWeapon?.name ?? "Select a weapon"}</div>
               {generatedName && generatedName !== effectiveName.trim() && (
-                <div className="mt-1 text-[11px] text-slate-500">Suggested: {generatedName}</div>
+                <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">Suggested: {generatedName}</div>
               )}
-              <div className="mt-2 text-[11px] leading-relaxed text-slate-300">
+              <div className="mt-2 text-[11px] leading-relaxed text-[color:var(--wf-text)]">
                 {stats.some((stat) => stat.value !== 0) ? formatCustomRivenStatsLabel(stats) : "No stats entered yet."}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-slate-800 pt-4">
-            <button onClick={onClose} className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-400 hover:text-slate-200">Cancel</button>
+          <div className="flex items-center justify-end gap-2 border-t border-[color:var(--wf-border-subtle)] pt-4">
+            <button onClick={onClose} className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]">Cancel</button>
             <button
               onClick={handleSave}
               disabled={saveDisabled}

@@ -61,10 +61,10 @@ function NetracellCounter({
                 {done && <CheckIcon />}
             </div>
             <div className="min-w-0 flex-1">
-                <div className={`text-sm font-medium leading-tight ${done ? "text-emerald-500" : "text-slate-200"}`}>
+                <div className={`text-sm font-medium leading-tight ${done ? "text-emerald-500" : "text-[color:var(--wf-text)]"}`}>
                     Netracells
                 </div>
-                <div className="text-xs text-slate-500 mt-0.5 leading-snug">{description}</div>
+                <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5 leading-snug">{description}</div>
                 <div className="flex items-center gap-1.5 mt-1.5">
                     {Array.from({ length: 5 }, (_, i) => {
                         const filled = i < runs;
@@ -80,14 +80,14 @@ function NetracellCounter({
                                     "w-5 h-5 rounded-full border text-[10px] font-semibold transition-all flex items-center justify-center",
                                     filled
                                         ? "border-emerald-700 bg-emerald-800 text-emerald-200 hover:bg-emerald-700"
-                                        : "border-slate-600 bg-slate-900 text-slate-600 hover:border-slate-400 hover:text-slate-400",
+                                        : "border-slate-600 bg-slate-900 text-[color:var(--wf-text-dim)] hover:border-slate-400 hover:text-[color:var(--wf-text-muted)]",
                                 ].join(" ")}
                             >
                                 {i + 1}
                             </button>
                         );
                     })}
-                    <span className={`ml-1 text-xs tabular-nums ${done ? "text-emerald-400" : "text-slate-500"}`}>
+                    <span className={`ml-1 text-xs tabular-nums ${done ? "text-emerald-400" : "text-[color:var(--wf-text-dim)]"}`}>
                         {runs}/5
                     </span>
                 </div>
@@ -138,7 +138,7 @@ export function TaskList({
 
     if (tasks.length === 0) {
         return (
-            <div className="px-3 py-4 text-sm text-slate-500 text-center">
+            <div className="px-3 py-4 text-sm text-[color:var(--wf-text-dim)] text-center">
                 No tasks unlocked for this window
             </div>
         );
@@ -168,8 +168,8 @@ export function TaskList({
                             {checkboxNode}
                             <div className="min-w-0 flex-1">
                                 <div className={`text-sm font-medium leading-tight ${labelClass}`}>{t.label}</div>
-                                <div className="text-xs text-slate-500 mt-0.5 leading-snug">{description}</div>
-                                {deadlineLine && <div className="text-[10px] text-slate-600 mt-1">{deadlineLine}</div>}
+                                <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5 leading-snug">{description}</div>
+                                {deadlineLine && <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">{deadlineLine}</div>}
                             </div>
                         </button>
                     ) : (
@@ -177,15 +177,15 @@ export function TaskList({
                             {checkboxNode}
                             <div className="min-w-0 flex-1">
                                 <div className={`text-sm font-medium leading-tight ${labelClass}`}>{t.label}</div>
-                                <div className="text-xs text-slate-500 mt-0.5 leading-snug">{description}</div>
-                                {deadlineLine && <div className="text-[10px] text-slate-600 mt-1">{deadlineLine}</div>}
+                                <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5 leading-snug">{description}</div>
+                                {deadlineLine && <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">{deadlineLine}</div>}
                             </div>
                         </div>
                     )}
                     {hasExpandable && (
                         <button
                             onClick={(e) => { e.stopPropagation(); toggleExpand(t.id); }}
-                            className="flex-shrink-0 px-2 py-3 text-slate-600 hover:text-slate-400 transition-colors self-start"
+                            className="flex-shrink-0 px-2 py-3 text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-muted)] transition-colors self-start"
                             title={isExpanded ? "Hide details" : "Show details"}
                         >
                             <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${isExpanded ? "rotate-180" : ""}`} />
@@ -212,13 +212,13 @@ export function TaskList({
                 <div className="flex justify-end gap-2 px-1">
                     <button
                         onClick={() => setExpandedIds(new Set(expandableTaskIds))}
-                        className="text-[10px] rounded-full border border-slate-700 px-2.5 py-1 text-slate-400 hover:border-slate-500 hover:text-slate-200 transition-colors"
+                        className="text-[10px] rounded-full border border-slate-700 px-2.5 py-1 text-[color:var(--wf-text-muted)] hover:border-slate-500 hover:text-[color:var(--wf-text)] transition-colors"
                     >
                         Expand All
                     </button>
                     <button
                         onClick={() => setExpandedIds(new Set())}
-                        className="text-[10px] rounded-full border border-slate-700 px-2.5 py-1 text-slate-400 hover:border-slate-500 hover:text-slate-200 transition-colors"
+                        className="text-[10px] rounded-full border border-slate-700 px-2.5 py-1 text-[color:var(--wf-text-muted)] hover:border-slate-500 hover:text-[color:var(--wf-text)] transition-colors"
                     >
                         Collapse All
                     </button>
@@ -243,7 +243,7 @@ export function TaskList({
                 return renderTaskBody(
                     t,
                     description,
-                    "text-slate-200",
+                    "text-[color:var(--wf-text)]",
                     <div className="flex-shrink-0 w-4 h-4 mt-0.5 rounded border border-slate-600 bg-slate-900" />,
                     "border-transparent hover:border-slate-700 hover:bg-slate-900/50",
                     deadlineLine,
@@ -254,7 +254,7 @@ export function TaskList({
             {completed.length > 0 && (
                 <div className="col-span-full flex items-center gap-3 py-1 px-1">
                     <div className="flex-1 h-px bg-slate-800" />
-                    <span className="text-[11px] text-slate-600">Completed · {completed.length}</span>
+                    <span className="text-[11px] text-[color:var(--wf-text-dim)]">Completed · {completed.length}</span>
                     <div className="flex-1 h-px bg-slate-800" />
                 </div>
             )}
@@ -349,14 +349,14 @@ export function TaskPanel({
                     <div className={`text-xs font-semibold uppercase tracking-wider ${URG_TITLE[tier]}`}>
                         {BUCKET_LABEL[bucket]}
                     </div>
-                    <div className="text-xs text-slate-500 mt-0.5">{getBucketSub(timeMode)[bucket]}</div>
+                    <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5">{getBucketSub(timeMode)[bucket]}</div>
                 </div>
                 <div className="flex items-center gap-2">
-                    <span className={`text-xs px-2 py-0.5 rounded-full border ${allDone ? "border-emerald-800 text-emerald-400" : "border-slate-700 text-slate-400"}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded-full border ${allDone ? "border-emerald-800 text-emerald-400" : "border-slate-700 text-[color:var(--wf-text-muted)]"}`}>
                         {done}/{tasks.length}
                     </span>
                     <button
-                        className="text-xs text-slate-500 hover:text-slate-300 border border-slate-700 hover:border-slate-600 rounded px-2 py-0.5 transition-colors"
+                        className="text-xs text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] border border-slate-700 hover:border-slate-600 rounded px-2 py-0.5 transition-colors"
                         onClick={onClear}
                     >
                         Clear
@@ -364,7 +364,7 @@ export function TaskPanel({
                 </div>
             </div>
             {tasks.length === 0 ? (
-                <div className="px-4 py-6 text-sm text-slate-500 text-center">No tasks unlocked for this reset window</div>
+                <div className="px-4 py-6 text-sm text-[color:var(--wf-text-dim)] text-center">No tasks unlocked for this reset window</div>
             ) : (
                 <div className="p-2">
                     <TaskList
@@ -430,9 +430,9 @@ export function ConclavePanel({
                     <div className={`text-xs font-semibold uppercase tracking-wider ${URG_TITLE[tier]}`}>
                         Conclave
                     </div>
-                    <div className="text-xs text-slate-500 mt-0.5">Daily 16:00 UTC · Weekly Fri 00:00 UTC</div>
+                    <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5">Daily 16:00 UTC · Weekly Fri 00:00 UTC</div>
                 </div>
-                <span className={`text-xs px-2 py-0.5 rounded-full border ${allDone ? "border-emerald-800 text-emerald-400" : "border-slate-700 text-slate-400"}`}>
+                <span className={`text-xs px-2 py-0.5 rounded-full border ${allDone ? "border-emerald-800 text-emerald-400" : "border-slate-700 text-[color:var(--wf-text-muted)]"}`}>
                     {totalDone}/{totalTasks}
                 </span>
             </div>
@@ -441,13 +441,13 @@ export function ConclavePanel({
                 <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
                         <div>
-                            <span className="text-xs font-semibold text-slate-300">Daily</span>
-                            <span className="ml-2 text-xs text-slate-500">resets {fmtAbs(nextDailyReset, timeMode)}</span>
+                            <span className="text-xs font-semibold text-[color:var(--wf-text)]">Daily</span>
+                            <span className="ml-2 text-xs text-[color:var(--wf-text-dim)]">resets {fmtAbs(nextDailyReset, timeMode)}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <span className="text-xs text-slate-500">{dailyDone}/{dailyTasks.length}</span>
+                            <span className="text-xs text-[color:var(--wf-text-dim)]">{dailyDone}/{dailyTasks.length}</span>
                             <button
-                                className="text-xs text-slate-500 hover:text-slate-300 border border-slate-700 hover:border-slate-600 rounded px-2 py-0.5 transition-colors"
+                                className="text-xs text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] border border-slate-700 hover:border-slate-600 rounded px-2 py-0.5 transition-colors"
                                 onClick={onClearDaily}
                             >
                                 Clear
@@ -462,13 +462,13 @@ export function ConclavePanel({
                 <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
                         <div>
-                            <span className="text-xs font-semibold text-slate-300">Weekly</span>
-                            <span className="ml-2 text-xs text-slate-500">resets {fmtAbs(nextWeeklyReset, timeMode)}</span>
+                            <span className="text-xs font-semibold text-[color:var(--wf-text)]">Weekly</span>
+                            <span className="ml-2 text-xs text-[color:var(--wf-text-dim)]">resets {fmtAbs(nextWeeklyReset, timeMode)}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <span className="text-xs text-slate-500">{weeklyDone}/{weeklyTasks.length}</span>
+                            <span className="text-xs text-[color:var(--wf-text-dim)]">{weeklyDone}/{weeklyTasks.length}</span>
                             <button
-                                className="text-xs text-slate-500 hover:text-slate-300 border border-slate-700 hover:border-slate-600 rounded px-2 py-0.5 transition-colors"
+                                className="text-xs text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] border border-slate-700 hover:border-slate-600 rounded px-2 py-0.5 transition-colors"
                                 onClick={onClearWeekly}
                             >
                                 Clear
@@ -517,13 +517,13 @@ export function CustomizePanel({
         <div className="rounded-2xl border border-slate-700 bg-slate-900/50 p-4 flex flex-col gap-4">
             <div className="flex items-start justify-between gap-3">
                 <div>
-                    <div className="text-sm font-semibold text-slate-100">Customize visible tasks</div>
-                    <div className="text-xs text-slate-400 mt-1">Uncheck tasks you never want to see. Changes are saved automatically.</div>
+                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Customize visible tasks</div>
+                    <div className="text-xs text-[color:var(--wf-text-muted)] mt-1">Uncheck tasks you never want to see. Changes are saved automatically.</div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                     {hiddenCount > 0 && (
                         <button
-                            className="text-xs border border-slate-600 text-slate-400 hover:text-slate-200 hover:border-slate-500 rounded px-2.5 py-1 transition-colors"
+                            className="text-xs border border-slate-600 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-slate-500 rounded px-2.5 py-1 transition-colors"
                             onClick={onShowAll}
                         >
                             Show all ({hiddenCount} hidden)
@@ -531,7 +531,7 @@ export function CustomizePanel({
                     )}
                     {visibleCount > 0 && (
                         <button
-                            className="text-xs border border-slate-600 text-slate-400 hover:text-slate-200 hover:border-slate-500 rounded px-2.5 py-1 transition-colors"
+                            className="text-xs border border-slate-600 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-slate-500 rounded px-2.5 py-1 transition-colors"
                             onClick={onHideAll}
                         >
                             Hide all
@@ -542,9 +542,9 @@ export function CustomizePanel({
 
             {groups.map(({ key, label, sub, tasks }) => (
                 <div key={key}>
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--wf-text-dim)] mb-2">
                         {label}
-                        {sub && <span className="ml-1.5 normal-case tracking-normal font-normal text-slate-600">{sub}</span>}
+                        {sub && <span className="ml-1.5 normal-case tracking-normal font-normal text-[color:var(--wf-text-dim)]">{sub}</span>}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1">
                         {tasks.map((t) => {
@@ -567,21 +567,21 @@ export function CustomizePanel({
                                         ].join(" ")}
                                     >
                                         {!hidden && (
-                                            <svg className="w-2.5 h-2.5 text-slate-100" viewBox="0 0 24 24" fill="none">
+                                            <svg className="w-2.5 h-2.5 text-[color:var(--wf-text-strong)]" viewBox="0 0 24 24" fill="none">
                                                 <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
                                         )}
                                     </div>
                                     <div className="min-w-0">
-                                        <div className={`text-sm font-medium leading-tight ${hidden ? "text-slate-500 line-through" : "text-slate-200"}`}>
+                                        <div className={`text-sm font-medium leading-tight ${hidden ? "text-[color:var(--wf-text-dim)] line-through" : "text-[color:var(--wf-text)]"}`}>
                                             {t.label}
                                             {t.conclaveSub && (
-                                                <span className="ml-1.5 text-[10px] font-normal text-slate-500">
+                                                <span className="ml-1.5 text-[10px] font-normal text-[color:var(--wf-text-dim)]">
                                                     {t.conclaveSub === "conclave_daily" ? "daily" : "weekly"}
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="text-xs text-slate-500 mt-0.5 leading-snug">{t.description}</div>
+                                        <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5 leading-snug">{t.description}</div>
                                     </div>
                                 </button>
                             );

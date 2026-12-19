@@ -96,7 +96,7 @@ export default function Challenges() {
                 eyebrow="Progression Workspace"
                 title="Challenges"
                 titleId="challenges-page-title"
-                description="Track account challenges as a long-tail progression layer. Search them quickly, see completion velocity, and surface what remains once a profile import is available."
+                description="Search account challenges, track completion, and find your next milestones."
                 actions={
                     <WorkspaceAction onClick={() => setActivePage("imports")}>
                         Open Import

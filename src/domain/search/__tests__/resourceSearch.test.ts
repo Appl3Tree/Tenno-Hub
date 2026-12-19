@@ -18,4 +18,17 @@ describe("resource catalog search", () => {
         expect(results[0]?.id).toBe("/Lotus/Types/Items/MiscItems/" + path);
         expect(results.filter(result => result.name === name)).toHaveLength(1);
     });
+
+    it("excludes internal StoreItems duplicates like Utilityunlocker and disambiguates Hound models", () => {
+        expect(searchCatalogEntities("Utilityunlocker", 10)).toEqual([]);
+
+        const houndResults = searchCatalogEntities("Hound", 12).filter(result => result.name === "Hound");
+        expect(houndResults).toHaveLength(3);
+        expect(new Set(houndResults.map(result => result.subtitle)).size).toBe(3);
+        expect(houndResults.map(result => result.subtitle)).toEqual(expect.arrayContaining([
+            expect.stringContaining("Dorma Model"),
+            expect.stringContaining("Bhaira Model"),
+            expect.stringContaining("Hec Model"),
+        ]));
+    });
 });

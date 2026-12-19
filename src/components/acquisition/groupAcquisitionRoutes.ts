@@ -1,10 +1,39 @@
+import { canonicalizeVendorSourceId } from "../../domain/syndicates/vendorAcquisition";
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
+
+function canonicalizeRoute(route: AcquisitionRoute): AcquisitionRoute {
+    const sourceId = canonicalizeVendorSourceId(route.sourceId);
+    const vendorId = route.context.vendorId ? canonicalizeVendorSourceId(route.context.vendorId) : undefined;
+    return sourceId === route.sourceId && vendorId === route.context.vendorId
+        ? route
+        : { ...route, sourceId, context: { ...route.context, ...(vendorId ? { vendorId } : {}) } };
+}
+
+function routeFactsKey(route: AcquisitionRoute): string {
+    return JSON.stringify([route.rewardItemId, route.sourceId, route.sourceKind, route.context, route.availability,
+        route.chance, route.quantityMin, route.quantityMax, route.rewardDurationSeconds, route.inputs, route.inputDisposition,
+        route.costs, route.costsDisposition, route.prerequisites, route.prerequisitesDisposition]);
+}
+
+/** Remove duplicate route rows after vendor source aliases are canonicalized. */
+export function dedupeAcquisitionRoutes(routes: readonly AcquisitionRoute[]): AcquisitionRoute[] {
+    const seen = new Set<string>();
+    const result: AcquisitionRoute[] = [];
+    for (const original of routes) {
+        const route = canonicalizeRoute(original);
+        const key = routeFactsKey(route);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        result.push(route);
+    }
+    return result;
+}
 
 /** Combine regional rows only when their displayed facts and access requirements agree. */
 export function groupAcquisitionRoutes(routes: readonly AcquisitionRoute[]): AcquisitionRoute[][] {
     const groups: AcquisitionRoute[][] = [];
     const regional = new Map<string, AcquisitionRoute[]>();
-    for (const route of routes) {
+    for (const route of dedupeAcquisitionRoutes(routes)) {
         if (route.sourceKind !== "mission" || !route.context.locationLabel
             || !route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Region Resource")) {
             groups.push([route]);

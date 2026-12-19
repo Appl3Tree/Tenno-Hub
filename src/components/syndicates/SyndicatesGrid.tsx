@@ -244,7 +244,7 @@ export default function SyndicatesGrid() {
                 </div>
 
                 <div className="mt-3 flex flex-col gap-3">
-                    <div className="text-xs text-slate-400">
+                    <div className="text-xs text-[color:var(--wf-text-muted)]">
                         {mrMissing ? (
                             <span>Daily Standing caps shown at minimum (MR 0). Add MR in the Profile panel to update caps.</span>
                         ) : (
@@ -256,14 +256,14 @@ export default function SyndicatesGrid() {
                         <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-3">
                             <div className="flex items-center justify-between gap-3">
                                 <div>
-                                    <div className="text-sm font-semibold text-slate-100">Primary Pledges</div>
-                                    <div className="text-xs text-slate-400 mt-0.5">Pledge to a syndicate to view the simulator. Toggle up to 3. ({pledgedCount}/3)</div>
+                                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Primary Pledges</div>
+                                    <div className="text-xs text-[color:var(--wf-text-muted)] mt-0.5">Pledge to a syndicate to view the simulator. Toggle up to 3. ({pledgedCount}/3)</div>
                                 </div>
 
                                 <div className="flex items-center gap-2">
                                     <div className="relative">
                                         <button
-                                            className="rounded-full border border-slate-700 bg-slate-950/30 px-3 py-1 text-xs text-slate-200 hover:bg-slate-900"
+                                            className="rounded-full border border-slate-700 bg-slate-950/30 px-3 py-1 text-xs text-[color:var(--wf-text)] hover:bg-slate-900"
                                             type="button"
                                             onClick={() => setSimOpen((v) => !v)}
                                             aria-expanded={simOpen}
@@ -275,9 +275,9 @@ export default function SyndicatesGrid() {
                                         {simOpen ? (
                                             <div className="wf-popover absolute right-0 z-30 mt-2 w-[440px] rounded-xl border p-3">
                                                 <div className="flex items-start justify-between gap-2">
-                                                    <div className="text-xs font-semibold text-slate-100">Pledge recommendations</div>
+                                                    <div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">Pledge recommendations</div>
                                                     <button
-                                                        className="shrink-0 rounded-lg border border-slate-700 bg-slate-950/30 px-2.5 py-1 text-[11px] text-slate-200 hover:bg-slate-900"
+                                                        className="shrink-0 rounded-lg border border-slate-700 bg-slate-950/30 px-2.5 py-1 text-[11px] text-[color:var(--wf-text)] hover:bg-slate-900"
                                                         type="button"
                                                         onClick={() => setSimOpen(false)}
                                                     >
@@ -287,8 +287,8 @@ export default function SyndicatesGrid() {
 
                                                 {/* Section 1: Triple allied chains */}
                                                 <div className="mt-3">
-                                                    <div className="text-[11px] font-semibold text-slate-300 mb-1">Triple-chain picks — max 3 syndicates, no swapping needed</div>
-                                                    <div className="mb-2 text-[11px] text-slate-400">
+                                                    <div className="text-[11px] font-semibold text-[color:var(--wf-text)] mb-1">Triple-chain picks — max 3 syndicates, no swapping needed</div>
+                                                    <div className="mb-2 text-[11px] text-[color:var(--wf-text-muted)]">
                                                         Earning standing in any one chain member never hurts the other two. Pledge all three and rank each up to max at your own pace — the only syndicates that go negative are those in the opposite chain, which you never need.
                                                     </div>
                                                     <div className="flex flex-col gap-2">
@@ -314,7 +314,7 @@ export default function SyndicatesGrid() {
                                                                         {chainIds.map((id) => (
                                                                             <span
                                                                                 key={id}
-                                                                                className="inline-flex items-center rounded-full border border-slate-700 bg-slate-950/30 px-2 py-0.5 text-[11px] text-slate-200"
+                                                                                className="inline-flex items-center rounded-full border border-slate-700 bg-slate-950/30 px-2 py-0.5 text-[11px] text-[color:var(--wf-text)]"
                                                                             >
                                                                                 {findCanonNameById(id)}
                                                                             </span>
@@ -326,7 +326,7 @@ export default function SyndicatesGrid() {
                                                                         </span>
                                                                     ) : (
                                                                         <button
-                                                                            className="shrink-0 rounded-lg border border-slate-700 bg-slate-950/30 px-2.5 py-1 text-[11px] text-slate-200 hover:bg-slate-900"
+                                                                            className="shrink-0 rounded-lg border border-slate-700 bg-slate-950/30 px-2.5 py-1 text-[11px] text-[color:var(--wf-text)] hover:bg-slate-900"
                                                                             type="button"
                                                                             onClick={() => { applyCombo(chainIds); setSimOpen(false); }}
                                                                         >
@@ -341,8 +341,8 @@ export default function SyndicatesGrid() {
 
                                                 {/* Section 2: Top cross-chain pairs */}
                                                 <div className="mt-3">
-                                                    <div className="text-[11px] font-semibold text-slate-300 mb-1">Cross-chain pairs — broader rewards, requires swapping</div>
-                                                    <div className="mb-2 text-[11px] text-slate-400">
+                                                    <div className="text-[11px] font-semibold text-[color:var(--wf-text)] mb-1">Cross-chain pairs — broader rewards, requires swapping</div>
+                                                    <div className="mb-2 text-[11px] text-[color:var(--wf-text-muted)]">
                                                         These pairs cover more unique offerings than a single chain, but the two syndicates belong to opposing networks and slightly drain each other's standing. Swap between them regularly — rank one up, then switch focus to the other before it falls below 0. Recovering from negative ranks costs rare resources.
                                                     </div>
                                                     <div className="flex flex-col gap-2">
@@ -365,12 +365,12 @@ export default function SyndicatesGrid() {
                                                                         {combo.ids.map((id) => (
                                                                             <span
                                                                                 key={id}
-                                                                                className="inline-flex items-center rounded-full border border-slate-700 bg-slate-950/30 px-2 py-0.5 text-[11px] text-slate-200"
+                                                                                className="inline-flex items-center rounded-full border border-slate-700 bg-slate-950/30 px-2 py-0.5 text-[11px] text-[color:var(--wf-text)]"
                                                                             >
                                                                                 {findCanonNameById(id)}
                                                                             </span>
                                                                         ))}
-                                                                        <span className="text-[10px] text-slate-500 self-center">
+                                                                        <span className="text-[10px] text-[color:var(--wf-text-dim)] self-center">
                                                                             {combo.posCount}✓{combo.negCount > 0 ? ` ${combo.negCount}✗` : ""}
                                                                         </span>
                                                                     </div>
@@ -380,7 +380,7 @@ export default function SyndicatesGrid() {
                                                                         </span>
                                                                     ) : (
                                                                         <button
-                                                                            className="shrink-0 rounded-lg border border-slate-700 bg-slate-950/30 px-2.5 py-1 text-[11px] text-slate-200 hover:bg-slate-900"
+                                                                            className="shrink-0 rounded-lg border border-slate-700 bg-slate-950/30 px-2.5 py-1 text-[11px] text-[color:var(--wf-text)] hover:bg-slate-900"
                                                                             type="button"
                                                                             onClick={() => { applyCombo(combo.ids); setSimOpen(false); }}
                                                                         >
@@ -397,7 +397,7 @@ export default function SyndicatesGrid() {
                                     </div>
 
                                     <button
-                                        className="rounded-full border border-slate-700 bg-slate-950/30 px-3 py-1 text-xs text-slate-200 hover:bg-slate-900"
+                                        className="rounded-full border border-slate-700 bg-slate-950/30 px-3 py-1 text-xs text-[color:var(--wf-text)] hover:bg-slate-900"
                                         onClick={() => {
                                             for (const c of primaryCanon) setPledged(c.id, false);
                                         }}
@@ -444,7 +444,7 @@ export default function SyndicatesGrid() {
                                                 </div>
                                                 <div className="min-w-0 text-left">
                                                     <div className="text-xs font-semibold leading-tight truncate">{c.name}</div>
-                                                    <div className="text-[11px] text-slate-400 leading-tight">
+                                                    <div className="text-[11px] text-[color:var(--wf-text-muted)] leading-tight">
                                                         {isOn ? "Pledged" : "Not pledged"}
                                                     </div>
                                                 </div>
@@ -474,7 +474,7 @@ export default function SyndicatesGrid() {
                                                     </span>
                                                 ))
                                             ) : (
-                                                <span className="text-[11px] text-slate-500">None</span>
+                                                <span className="text-[11px] text-[color:var(--wf-text-dim)]">None</span>
                                             )}
                                         </div>
                                     </div>
@@ -496,7 +496,7 @@ export default function SyndicatesGrid() {
                                                     </span>
                                                 ))
                                             ) : (
-                                                <span className="text-[11px] text-slate-500">None</span>
+                                                <span className="text-[11px] text-[color:var(--wf-text-dim)]">None</span>
                                             )}
                                         </div>
                                     </div>
@@ -518,7 +518,7 @@ export default function SyndicatesGrid() {
                                                     </span>
                                                 ))
                                             ) : (
-                                                <span className="text-[11px] text-slate-500">None</span>
+                                                <span className="text-[11px] text-[color:var(--wf-text-dim)]">None</span>
                                             )}
                                         </div>
                                     </div>
@@ -606,7 +606,7 @@ export default function SyndicatesGrid() {
                     return (
                         <div
                             key={canon.id}
-                            className="rounded-2xl border border-slate-800 overflow-hidden"
+                            className="wf-preserve-dark rounded-2xl border border-slate-800 overflow-hidden"
                             style={cardStyle}
                         >
                             <div className="p-4">

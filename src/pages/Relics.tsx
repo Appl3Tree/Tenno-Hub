@@ -387,7 +387,7 @@ export default function RelicPlanner() {
                         </div>
                         <h1 className="mt-1 text-2xl font-semibold text-[color:var(--wf-text-strong)]">Relic Planner</h1>
                         <p className="mt-1 max-w-3xl text-sm text-[color:var(--wf-text-muted)]">
-                            Rank relic opportunities against your active goals, keep vaulted noise under control, and plan trace spend before you crack.
+                            Find goal items, filter vaulted relics, and plan trace spend.
                         </p>
                     </div>
                     <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">

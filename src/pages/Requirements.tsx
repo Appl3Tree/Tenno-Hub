@@ -15,7 +15,7 @@ import {
 import type { CurrencyRequirementLine } from "../domain/logic/requirementEngine";
 import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
 import { useWorldStateData } from "../lib/useWorldStateData";
-import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePanel, WorkspacePillButton, WorkspaceSection, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
 import { getAcquisitionByCatalogId, getAcquisitionRoutesByCatalogId } from "../catalog/items/itemAcquisition";
 import { getGoalCatalogKind, getOwnedCountForGoal } from "../domain/goals/catalogGoals";
@@ -192,7 +192,7 @@ function formatRouteChance(chance: AcquisitionRoute["chance"]): string {
 function ExpectedRolls({ chance }: { chance: AcquisitionRoute["chance"] }) {
     const rolls = expectedEligibleRolls(chance);
     if (rolls === null || rolls <= 1) return null;
-    return <div className="mt-1 text-slate-400">
+    return <div className="mt-1 text-[color:var(--wf-text-muted)]">
         Expected {rolls.toLocaleString(undefined, { maximumFractionDigits: 2 })} eligible rolls for one success,
         assuming independent repeats of this reward table.
     </div>;
@@ -261,21 +261,21 @@ function OverlapRouteDetails(props: {
             </button>
             {expanded && (
                 <div className="mt-2 space-y-1.5">
-                    {loading && <div className="text-xs text-slate-400">Loading route evidence…</div>}
+                    {loading && <div className="text-xs text-[color:var(--wf-text-muted)]">Loading route evidence…</div>}
                     {error && <div className="text-xs text-rose-300">{error}</div>}
-                    {routes?.length === 0 && !loading && <div className="text-xs text-slate-400">No detailed route records are available for this source.</div>}
+                    {routes?.length === 0 && !loading && <div className="text-xs text-[color:var(--wf-text-muted)]">No detailed route records are available for this source.</div>}
                     {routes?.slice(0, 12).map(({ itemName, route }) => {
                         const context = formatRouteContext(route);
                         const evidence = route.evidence.slice(0, 3);
                         return (
-                            <div key={`${route.id}:${itemName}`} className="rounded-lg border border-slate-700/80 bg-slate-900/50 px-3 py-2 text-xs">
-                                <div className="font-medium text-slate-100">{itemName}</div>
-                                <div className="mt-1 text-slate-300">{formatRouteChance(route.chance)}</div>
+                            <div key={`${route.id}:${itemName}`} className="rounded-lg border border-[color:var(--wf-border-strong)]/80 bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs">
+                                <div className="font-medium text-[color:var(--wf-text-strong)]">{itemName}</div>
+                                <div className="mt-1 text-[color:var(--wf-text)]">{formatRouteChance(route.chance)}</div>
                                 <ExpectedRolls chance={route.chance} />
-                                {context.length > 0 && <div className="mt-1 text-slate-400">{context.join(" · ")}</div>}
-                                <div className="mt-1 text-slate-500">Availability: {route.availability.replaceAll("-", " ")}</div>
+                                {context.length > 0 && <div className="mt-1 text-[color:var(--wf-text-muted)]">{context.join(" · ")}</div>}
+                                <div className="mt-1 text-[color:var(--wf-text-dim)]">Availability: {route.availability.replaceAll("-", " ")}</div>
                                 {evidence.length > 0 && (
-                                    <div className="mt-1 text-[10px] text-slate-500">
+                                    <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">
                                         {evidence.map((entry, index) => (
                                             <span key={`${entry.source}:${entry.dataset}:${index}`} className="mr-2 inline-block">
                                                 {entry.source} · {entry.dataset} · {entry.confidence}
@@ -287,7 +287,7 @@ function OverlapRouteDetails(props: {
                             </div>
                         );
                     })}
-                    {routes && routes.length > 12 && <div className="text-[10px] text-slate-500">Showing 12 of {routes.length} route records.</div>}
+                    {routes && routes.length > 12 && <div className="text-[10px] text-[color:var(--wf-text-dim)]">Showing 12 of {routes.length} route records.</div>}
                 </div>
             )}
         </div>
@@ -319,7 +319,7 @@ function InlineCountEditor(props: {
                     autoFocus
                     type="number"
                     min={0}
-                    className="w-20 rounded border border-slate-600 bg-slate-900 px-2 py-0.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-slate-400"
+                    className="w-20 rounded border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-xs font-mono text-[color:var(--wf-text-strong)] focus:outline-none focus:border-[color:var(--wf-border-strong)]"
                     value={draft}
                     onChange={e => setDraft(e.target.value)}
                     onKeyDown={e => {
@@ -328,7 +328,7 @@ function InlineCountEditor(props: {
                     }}
                     onBlur={commit}
                 />
-                <span className="text-[11px] text-slate-500">/ {props.totalNeed.toLocaleString()}</span>
+                <span className="text-[11px] text-[color:var(--wf-text-dim)]">/ {props.totalNeed.toLocaleString()}</span>
             </div>
         );
     }
@@ -339,10 +339,10 @@ function InlineCountEditor(props: {
             onClick={() => { setDraft(String(props.have)); setEditing(true); }}
             title="Click to update your count"
         >
-            <span className="text-[11px] text-slate-400 font-mono group-hover:text-slate-200 transition-colors">
+            <span className="text-[11px] text-[color:var(--wf-text-muted)] font-mono group-hover:text-[color:var(--wf-text)] transition-colors">
                 {props.have.toLocaleString()} / {props.totalNeed.toLocaleString()}
             </span>
-            <svg className="w-3 h-3 text-slate-600 group-hover:text-slate-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="w-3 h-3 text-[color:var(--wf-text-dim)] group-hover:text-[color:var(--wf-text-muted)] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                 <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
             </svg>
@@ -367,14 +367,14 @@ function CurrencyCostChip(props: { line: CurrencyRequirementLine }) {
         ].join(" ")}>
             <div className="text-2xl">{isPlatinum ? "◈" : "🪙"}</div>
             <div>
-                <div className="text-sm font-semibold text-slate-100">{cl.name}</div>
-                <div className={["text-xs font-mono", isMet ? "text-green-400" : "text-slate-300"].join(" ")}>
+                <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{cl.name}</div>
+                <div className={["text-xs font-mono", isMet ? "text-green-400" : "text-[color:var(--wf-text)]"].join(" ")}>
                     {isMet
                         ? `✓ ${cl.totalNeed.toLocaleString()} (covered)`
                         : `Need ${cl.totalNeed.toLocaleString()}${cl.have > 0 ? ` · Have ${cl.have.toLocaleString()} · Still need ${remaining.toLocaleString()}` : ""}`}
                 </div>
                 {cl.sources.length > 0 && (
-                    <div className="text-[10px] text-slate-500 mt-0.5">
+                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">
                         {cl.sources.slice(0, 3).map(s => s.name).join(", ")}
                         {cl.sources.length > 3 && ` +${cl.sources.length - 3} more`}
                     </div>
@@ -658,7 +658,7 @@ export default function Requirements() {
     const platinumLine = requirements.currencyLines.find((cl) => cl.key === "platinum");
 
     return (
-        <div className="space-y-6">
+        <div className="min-w-0 max-w-full space-y-6">
             <WorkspaceHero
                 eyebrow="Planning Workspace"
                 title="Farming Planner"
@@ -686,6 +686,20 @@ export default function Requirements() {
                 }
             />
 
+            {activeGoals === 0 ? (
+                <WorkspacePanel className="border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] px-4 py-4 sm:px-5" aria-labelledby="requirements-empty-title">
+                    <div className="min-w-0">
+                        <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Start with a target</div>
+                        <h2 id="requirements-empty-title" className="mt-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">No active goals yet</h2>
+                        <p className="mt-1 max-w-2xl text-sm leading-6 text-[color:var(--wf-text-muted)]">Add an item, mod, or arcane in Goals to build a farming plan, or use Mastery to find your next unlock.</p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                            <WorkspaceAction onClick={() => setActivePage("goals")}>Open Goals</WorkspaceAction>
+                            <WorkspaceAction onClick={() => setActivePage("mastery")}>Open Mastery Planner</WorkspaceAction>
+                        </div>
+                    </div>
+                </WorkspacePanel>
+            ) : null}
+
             <Section
                 title="Farming"
                 subtitle="Overlap is the default: sources rank by accessible item needs, active goals served, distinct items, then remaining quantity. Targeted separates mission, relic, and vendor or quest routes."
@@ -708,20 +722,20 @@ export default function Requirements() {
 
                     <WorkspaceFilterGroup>
                         <WorkspaceAction
-                            className="rounded-lg border-slate-700 bg-slate-950/20 text-slate-100 hover:bg-slate-900/40"
+                            className="rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]"
                             onClick={() => setActivePage("goals")}
                         >
                             Open Goals
                         </WorkspaceAction>
                         <WorkspaceAction
-                            className="rounded-lg border-slate-700 bg-slate-950/20 text-slate-100 hover:bg-slate-900/40"
+                            className="rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]"
                             onClick={() => setActivePage("inventory")}
                         >
                             Open Inventory
                         </WorkspaceAction>
                         <div className="relative">
                             <WorkspaceAction
-                                className="rounded-lg border-slate-700 bg-slate-950/20 text-slate-100 hover:bg-slate-900/40"
+                                className="rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]"
                                 onClick={() => setSourceMenuOpen((open) => !open)}
                             >
                                 {hiddenSourceFilters.size > 0
@@ -731,24 +745,24 @@ export default function Requirements() {
                             {sourceMenuOpen && (
                                 <div className="wf-popover absolute right-0 top-[calc(100%+0.5rem)] z-20 w-72 rounded-2xl border p-3 backdrop-blur">
                                     <div className="flex items-center justify-between gap-3">
-                                        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                                        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">
                                             Source Filters
                                         </div>
                                         <button
-                                            className="text-xs text-slate-300 underline hover:text-slate-100 disabled:no-underline disabled:opacity-40"
+                                            className="text-xs text-[color:var(--wf-text)] underline hover:text-[color:var(--wf-text-strong)] disabled:no-underline disabled:opacity-40"
                                             disabled={hiddenSourceFilters.size === 0}
                                             onClick={() => setHiddenSourceFilters(new Set())}
                                         >
                                             Show all
                                         </button>
                                     </div>
-                                    <div className="mt-3 flex gap-1 rounded-xl border border-slate-800 bg-slate-900/70 p-1">
+                                    <div className="mt-3 flex gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-1">
                                         <button
                                             className={[
                                                 "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
                                                 sourceFilterGranularity === "category"
-                                                    ? "bg-slate-100 text-slate-900"
-                                                    : "text-slate-300 hover:text-slate-100",
+                                                    ? "bg-[color:var(--wf-text-strong)] text-[color:var(--wf-text-strong)]"
+                                                    : "text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)]",
                                             ].join(" ")}
                                             onClick={() => setSourceFilterGranularity("category")}
                                         >
@@ -758,8 +772,8 @@ export default function Requirements() {
                                             className={[
                                                 "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
                                                 sourceFilterGranularity === "source"
-                                                    ? "bg-slate-100 text-slate-900"
-                                                    : "text-slate-300 hover:text-slate-100",
+                                                    ? "bg-[color:var(--wf-text-strong)] text-[color:var(--wf-text-strong)]"
+                                                    : "text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)]",
                                             ].join(" ")}
                                             onClick={() => setSourceFilterGranularity("source")}
                                         >
@@ -768,12 +782,12 @@ export default function Requirements() {
                                     </div>
                                     <div className="mt-3 max-h-80 space-y-2 overflow-auto pr-1">
                                         {sourceOptions.length === 0 ? (
-                                            <div className="text-sm text-slate-400">No actionable farming sources yet.</div>
+                                            <div className="text-sm text-[color:var(--wf-text-muted)]">No actionable farming sources yet.</div>
                                         ) : (
                                             sourceOptions.map((option) => {
                                                 const visible = !hiddenSourceFilters.has(option.key);
                                                 return (
-                                                    <label key={option.key} className="flex items-start gap-2 text-sm text-slate-300">
+                                                    <label key={option.key} className="flex items-start gap-2 text-sm text-[color:var(--wf-text)]">
                                                         <input
                                                             type="checkbox"
                                                             checked={visible}
@@ -788,7 +802,7 @@ export default function Requirements() {
                                                         />
                                                         <span className="flex-1">
                                                             {option.label}
-                                                            <span className="ml-2 text-xs text-slate-500">{option.count}</span>
+                                                            <span className="ml-2 text-xs text-[color:var(--wf-text-dim)]">{option.count}</span>
                                                         </span>
                                                     </label>
                                                 );
@@ -811,7 +825,7 @@ export default function Requirements() {
                 {/* Credit costs — always shown when non-zero (not platinum) */}
                 {requirements.currencyLines.some(cl => cl.key === "credits" && cl.totalNeed > 0) && (
                     <div className="mt-4 space-y-2">
-                        <div className="text-xs uppercase tracking-wide text-slate-500 font-semibold">Credit costs (rank-ups)</div>
+                        <div className="text-xs uppercase tracking-wide text-[color:var(--wf-text-dim)] font-semibold">Credit costs (rank-ups)</div>
                         <div className="flex flex-wrap gap-3">
                             {requirements.currencyLines
                                 .filter(cl => cl.key === "credits")
@@ -824,7 +838,7 @@ export default function Requirements() {
                 <div className="mt-4">
                     <input
                         aria-label="Search items or farming sources"
-                        className="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-slate-100 text-sm placeholder:text-slate-500 focus:outline-none focus:border-slate-500"
+                        className="w-full rounded-lg bg-[color:var(--wf-surface-1)] border border-[color:var(--wf-border-strong)] px-3 py-2 text-[color:var(--wf-text-strong)] text-sm placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-[color:var(--wf-border-strong)]"
                         value={query}
                         onChange={e => setQuery(e.target.value)}
                         placeholder="Search items or sources…"
@@ -857,7 +871,7 @@ export default function Requirements() {
                     subtitle="Platinum purchase price for each goal item (from the in-game Market), plus any syndicate rank-up platinum costs."
                 >
                     {requirements.currencyLines.filter(cl => cl.key === "platinum" && cl.totalNeed > 0).length === 0 ? (
-                        <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-slate-400">
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                             No platinum costs found. Add warframes, weapons, or other purchasable items as goals to see their market prices here.
                         </div>
                     ) : (
@@ -875,14 +889,14 @@ export default function Requirements() {
                                             ].join(" ")}>
                                                 <div className="text-3xl">◈</div>
                                                 <div className="flex-1">
-                                                    <div className="text-sm font-semibold text-slate-100">Total Platinum</div>
+                                                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Total Platinum</div>
                                                     <div className={["text-sm font-mono font-semibold", isMet ? "text-green-400" : "text-indigo-300"].join(" ")}>
                                                         {isMet
                                                             ? `✓ Covered (have ${cl.have.toLocaleString()} ◈)`
                                                             : `${remaining.toLocaleString()} ◈ still needed`}
                                                     </div>
                                                     {!isMet && cl.have > 0 && (
-                                                        <div className="text-xs text-slate-400 mt-0.5">
+                                                        <div className="text-xs text-[color:var(--wf-text-muted)] mt-0.5">
                                                             Have {cl.have.toLocaleString()} ◈ · Total required {cl.totalNeed.toLocaleString()} ◈
                                                         </div>
                                                     )}
@@ -892,12 +906,12 @@ export default function Requirements() {
                                             {/* Per-source breakdown */}
                                             {cl.sources.length > 0 && (
                                                 <div className="space-y-1.5">
-                                                    <div className="text-xs uppercase tracking-wide text-slate-500 font-semibold px-1">Breakdown by item / rank-up</div>
+                                                    <div className="text-xs uppercase tracking-wide text-[color:var(--wf-text-dim)] font-semibold px-1">Breakdown by item / rank-up</div>
                                                     {cl.sources.map((s, i) => (
-                                                        <div key={i} className="rounded-lg border border-slate-800 bg-slate-950/30 px-3 py-2 flex items-center justify-between gap-2">
-                                                            <div className="text-xs text-slate-300 min-w-0">
+                                                        <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 flex items-center justify-between gap-2">
+                                                            <div className="text-xs text-[color:var(--wf-text)] min-w-0">
                                                                 <span className="font-semibold">{s.name}</span>
-                                                                {s.label && <span className="text-slate-500"> · {s.label}</span>}
+                                                                {s.label && <span className="text-[color:var(--wf-text-dim)]"> · {s.label}</span>}
                                                             </div>
                                                             <div className="text-xs font-mono text-indigo-300 shrink-0">{s.need.toLocaleString()} ◈</div>
                                                         </div>
@@ -916,7 +930,7 @@ export default function Requirements() {
             {showHidden && (
                 <Section title="Locked, unavailable & unknown" subtitle="These needs have no currently selected route or the source data is incomplete; they are not mission recommendations.">
                     {filteredHidden.length === 0 ? (
-                        <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-slate-400">
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                             No hidden items match the search.
                         </div>
                     ) : (
@@ -924,16 +938,16 @@ export default function Requirements() {
                             {filteredHidden.map((h) => {
                                 const sourceDetails = getVisibleHiddenSourceDetails(h.blockedBySources?.map(String), completedPrereqs, spoilerProtection);
                                 return (
-                                    <div key={String(h.key)} className="rounded-xl border border-slate-800 bg-slate-950/30 px-3 py-2 flex flex-wrap items-start justify-between gap-2">
+                                    <div key={String(h.key)} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 flex flex-wrap items-start justify-between gap-2">
                                         <div className="min-w-0">
                                             <div className="text-sm font-semibold break-words">{h.name}</div>
                                             {!spoilerProtection && (h.blockedByRecipeComponents?.length ?? 0) > 0 && (
-                                                <div className="text-[11px] text-slate-500 mt-0.5 break-words">
+                                                <div className="text-[11px] text-[color:var(--wf-text-dim)] mt-0.5 break-words">
                                                     Blocked components: {h.blockedByRecipeComponents?.map((component) => component.name).join(", ")}
                                                 </div>
                                             )}
                                             {sourceDetails.labels.length > 0 && (
-                                                <div className="mt-1 text-[11px] text-slate-500">Possible routes: {sourceDetails.labels.join(", ")}</div>
+                                                <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">Possible routes: {sourceDetails.labels.join(", ")}</div>
                                             )}
                                             {sourceDetails.canShowPrerequisites && (h.missingPrereqs?.length ?? 0) > 0 && (
                                                 <div className="mt-1 text-[11px] text-amber-200/80">
@@ -942,8 +956,8 @@ export default function Requirements() {
                                             )}
                                         </div>
                                         <div className="flex items-center gap-2 shrink-0">
-                                            <span className="text-xs text-slate-400">Need {h.remaining.toLocaleString()}</span>
-                                            <span className="text-[10px] rounded-full border border-slate-700 bg-slate-900 px-2 py-0.5 text-slate-400 font-mono">
+                                            <span className="text-xs text-[color:var(--wf-text-muted)]">Need {h.remaining.toLocaleString()}</span>
+                                            <span className="text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-[color:var(--wf-text-muted)] font-mono">
                                                 {HIDDEN_REASON_LABEL[h.reason] ?? h.reason}
                                             </span>
                                         </div>
@@ -1003,7 +1017,7 @@ export default function Requirements() {
                         ))}
                     </WorkspaceFilterGroup>
                     {visibleTargeted.length === 0 ? (
-                        <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-slate-400">
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                             {query ? "No items match the search." : targetFamily !== "all" ? "No items have sources in this group." : "No actionable items. Add goals or syndicate rank-ups to get started."}
                         </div>
                     ) : (
@@ -1020,7 +1034,7 @@ export default function Requirements() {
                                     .filter((name): name is string => Boolean(name));
 
                                 return (
-                                    <div key={String(l.key)} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                                    <div key={String(l.key)} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                         <div className="flex flex-wrap items-start justify-between gap-2">
                                             <div className="min-w-0 flex-1">
                                                 <div className="flex flex-wrap items-center gap-1.5">
@@ -1045,7 +1059,7 @@ export default function Requirements() {
 
                                                 {/* Progress bar */}
                                                 <div className="mt-1.5 flex items-center gap-2">
-                                                    <div className="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                                    <div className="flex-1 h-1.5 rounded-full bg-[color:var(--wf-surface-strong)] overflow-hidden">
                                                         <div
                                                             className="h-full rounded-full bg-sky-500 transition-all"
                                                             style={{ width: `${pct}%` }}
@@ -1075,7 +1089,7 @@ export default function Requirements() {
                                                             return (
                                                                 <button
                                                                     key={String(s.sourceId)}
-                                                                    className="text-[10px] rounded-full border border-slate-700 bg-slate-900/60 px-2 py-0.5 text-slate-300 hover:border-cyan-700 hover:text-cyan-300 hover:bg-cyan-950/30 transition-colors cursor-pointer"
+                                                                    className="text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)] hover:border-cyan-700 hover:text-cyan-300 hover:bg-cyan-950/30 transition-colors cursor-pointer"
                                                                     title={sourceTitle}
                                                                     onClick={() => {
                                                                         setPendingStarChartNodeId(nodeId);
@@ -1091,7 +1105,7 @@ export default function Requirements() {
                                                                 <button
                                                                     key={String(s.sourceId)}
                                                                     type="button"
-                                                                    className="text-[10px] rounded-full border border-slate-700 bg-slate-900/60 px-2 py-0.5 text-slate-300 hover:border-cyan-700 hover:text-cyan-300 hover:bg-cyan-950/30 transition-colors"
+                                                                    className="text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)] hover:border-cyan-700 hover:text-cyan-300 hover:bg-cyan-950/30 transition-colors"
                                                                     title={lockSummary || `Open ${navigationTarget === "relic_planner" ? "Relic Planner" : navigationTarget === "prereqs" ? "Prerequisites" : "Syndicates"}`}
                                                                     onClick={() => setActivePage(navigationTarget)}
                                                                 >
@@ -1102,7 +1116,7 @@ export default function Requirements() {
                                                         return (
                                                             <span
                                                                 key={String(s.sourceId)}
-                                                                className="text-[10px] rounded-full border border-slate-700 bg-slate-900/60 px-2 py-0.5 text-slate-300"
+                                                                className="text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]"
                                                                 title={lockSummary || undefined}
                                                             >
                                                                 {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{availabilityLabel}{s.progressionLocked ? " · Locked" : ""}
@@ -1137,7 +1151,7 @@ export default function Requirements() {
                                                     if (matches.length === 0) return null;
                                                     return (
                                                         <div className="mt-2">
-                                                            <div className="text-[10px] uppercase tracking-wide text-slate-500">Also wanted here</div>
+                                                            <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Also wanted here</div>
                                                             <div className="mt-1 flex flex-wrap gap-1">
                                                                 {matches.slice(0, 6).map((match) => (
                                                                     <span
@@ -1153,7 +1167,7 @@ export default function Requirements() {
                                                                     </span>
                                                                 ))}
                                                                 {matches.length > 6 && (
-                                                                    <span className="text-[10px] rounded-full border border-slate-700 bg-slate-900/60 px-2 py-0.5 text-slate-400">
+                                                                    <span className="text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">
                                                                         +{matches.length - 6} more
                                                                     </span>
                                                                 )}
@@ -1164,7 +1178,7 @@ export default function Requirements() {
                                             </div>
 
                                             <div className="shrink-0 text-right">
-                                                <div className="text-xs font-mono text-slate-100 font-semibold">
+                                                <div className="text-xs font-mono text-[color:var(--wf-text-strong)] font-semibold">
                                                     {l.remaining.toLocaleString()} remaining
                                                 </div>
                                             </div>
@@ -1183,11 +1197,11 @@ export default function Requirements() {
                     title="Overlap & Top Routes"
                     subtitle={`${filteredOverlap.length.toLocaleString()} source groups · ${filteredOverlap.filter((group) => group.itemCount >= 2).length.toLocaleString()} cover 2+ needed items; single-item fallback routes follow them`}
                 >
-                    <div className="mb-3 rounded-lg border border-slate-700/70 bg-slate-900/35 px-3 py-2 text-xs text-slate-400">
+                    <div className="mb-3 rounded-lg border border-[color:var(--wf-border-strong)]/70 bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">
                         Rank reason: accessible item needs, active goals served, distinct items, then total quantity. Mission times are not estimated; each reward’s chance and roll semantics stay attached to its source evidence.
                     </div>
                     {filteredOverlap.length === 0 ? (
-                        <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-slate-400">
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                             {query ? "No sources match the search." : "No known direct farming routes yet. Try Targeted Farming to review relic, vendor, and quest routes, or inspect the unknown and locked requirements."}
                         </div>
                     ) : (
@@ -1196,7 +1210,7 @@ export default function Requirements() {
                                 const visibleGoalCount = new Set((g.items ?? []).flatMap((item) => item.goalIds ?? [])
                                     .filter((goalId) => visibleGoalLabelsById.has(goalId))).size;
                                 return (
-                                <div key={g.sourceId} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                                <div key={g.sourceId} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                     <div className="flex items-start justify-between gap-3">
                                         <div>
                                             {sourceIdToStarChartNodeId(String(g.sourceId)) ? (
@@ -1222,17 +1236,17 @@ export default function Requirements() {
                                                     modCount > 0 ? `${modCount} wanted mod${modCount === 1 ? "" : "s"}` : "",
                                                     arcaneCount > 0 ? `${arcaneCount} wanted arcane${arcaneCount === 1 ? "" : "s"}` : "",
                                                 ].filter(Boolean);
-                                                return <div className="mt-1 text-[11px] text-slate-500">Also rewards {parts.join(" and ")}</div>;
+                                                return <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">Also rewards {parts.join(" and ")}</div>;
                                             })()}
                                         </div>
                                         <div className="shrink-0 text-right">
-                                            <div className="text-xs font-mono text-slate-400">
+                                            <div className="text-xs font-mono text-[color:var(--wf-text-muted)]">
                                                 {g.itemCount} item{g.itemCount !== 1 ? "s" : ""}
                                             </div>
-                                            <div className="text-xs font-mono text-slate-300 font-semibold">
+                                            <div className="text-xs font-mono text-[color:var(--wf-text)] font-semibold">
                                                 {g.totalRemaining.toLocaleString()} total remaining
                                             </div>
-                                            <div className="text-[10px] text-slate-500">
+                                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">
                                                 {g.accessibleItemCount} accessible now
                                                 {g.lockedItemCount > 0 ? ` · ${g.lockedItemCount} locked` : ""}
                                                 {visibleGoalCount > 0 ? ` · ${visibleGoalCount} active goal${visibleGoalCount === 1 ? "" : "s"}` : ""}
@@ -1251,10 +1265,10 @@ export default function Requirements() {
                                             return (
                                                 <div
                                                     key={String(it.key)}
-                                                    className="rounded-lg border border-slate-800 bg-slate-950/40 px-2.5 py-1.5 flex items-center justify-between gap-2"
+                                                    className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5 flex items-center justify-between gap-2"
                                                 >
                                                     <div className="min-w-0 flex-1">
-                                                        <div className="truncate text-xs text-slate-200">
+                                                        <div className="truncate text-xs text-[color:var(--wf-text)]">
                                                             {it.name}
                                                             {it.progressionLocked && <span className="ml-1 text-[10px] text-amber-300">· locked</span>}
                                                         </div>
@@ -1286,7 +1300,7 @@ export default function Requirements() {
             )}
             {platView === "farming" && mode === "overlap" && accessibilityMode !== "accessible-only" && unverifiedGroups.length > 0 && (
                 <Section title="Sources to verify" subtitle="These ranked alternatives may help with your goals. Check access and availability before farming.">
-                    <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                    <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-[color:var(--wf-text-muted)]">
                         <span>Record your progress to check access:</span>
                         <WorkspaceAction onClick={() => setActivePage("prereqs")}>Prerequisites</WorkspaceAction>
                         <WorkspaceAction onClick={() => setActivePage("starchart")}>Star Chart</WorkspaceAction>
@@ -1294,11 +1308,11 @@ export default function Requirements() {
                     </div>
                     <div className="grid gap-2 sm:grid-cols-2">
                         {unverifiedGroups.slice(0, showHidden ? undefined : 8).map(([sourceId, group]) => (
-                            <div key={sourceId} className="rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2">
+                            <div key={sourceId} className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
                                 <div className="text-sm font-semibold">{formatSourceDisplayLabel(group.label)}</div>
                                 <div className="mt-1 text-xs text-amber-200/80">{sourceId.startsWith("data:relic/") ? "Check relic ownership and availability" : "Access unverified"} · {group.goalIds.size} goal{group.goalIds.size === 1 ? "" : "s"}</div>
                                 {[...group.items].map(([id, item]) => (
-                                    <div key={id} className="mt-1 text-xs text-slate-300">
+                                    <div key={id} className="mt-1 text-xs text-[color:var(--wf-text)]">
                                         {item.name} · need {item.remaining.toLocaleString()}
                                         <SourceRouteDetails catalogId={id} sourceIds={[sourceId]} />
                                     </div>
@@ -1306,7 +1320,7 @@ export default function Requirements() {
                             </div>
                         ))}
                     </div>
-                    {!showHidden && unverifiedGroups.length > 8 && <div className="mt-2 text-xs text-slate-400">Showing 8 of {unverifiedGroups.length} sources. Show hidden items to see all.</div>}
+                    {!showHidden && unverifiedGroups.length > 8 && <div className="mt-2 text-xs text-[color:var(--wf-text-muted)]">Showing 8 of {unverifiedGroups.length} sources. Show hidden items to see all.</div>}
                 </Section>
             )}
 

@@ -63,7 +63,16 @@ const legacyVendorSources: Record<string, string> = {
     "data:vendor/syndicate/the-holdfasts": "data:vendor/zariman/holdfasts",
     "data:vendor/syndicate/cephalon-simaris": "data:vendor/simaris",
     "data:vendor/syndicate/kahls-garrison": "data:vendor/kahl-garrison/chipper",
+    "data:vendor/sanctum/cavia": "data:vendor/syndicate/cavia",
+    "data:vendor/hollvania/the-hex": "data:vendor/syndicate/the-hex",
+    "data:vendor/1999/the-hex": "data:vendor/syndicate/the-hex",
 };
+
+/** Return the stable source-registry ID for a vendor, including legacy aliases. */
+export function canonicalizeVendorSourceId(sourceId: string): string {
+    const normalized = String(sourceId ?? "").trim();
+    return legacyVendorSources[normalized] ?? normalized;
+}
 
 export type SyndicateAcquisitionRoute = {
     sourceId: string;
@@ -108,8 +117,8 @@ export function getSyndicateAcquisitionRoutes(catalogId: string): readonly Syndi
 
 /** Check item-specific restrictions for a shared vendor source. Other routes remain independent. */
 export function getSyndicateSourcePrerequisites(catalogId: string, sourceId: string, completed: Record<string, boolean>) {
-    const canonicalSource = legacyVendorSources[sourceId] ?? sourceId;
-    const routes = getSyndicateAcquisitionRoutes(catalogId).filter(route => route.sourceId === canonicalSource);
+    const canonicalSource = canonicalizeVendorSourceId(sourceId);
+    const routes = getSyndicateAcquisitionRoutes(catalogId).filter(route => canonicalizeVendorSourceId(route.sourceId) === canonicalSource);
     if (!routes.length) return { accessible: true, missing: [] as PrereqId[], unknown: false };
     const missing = (route: SyndicateAcquisitionRoute) => route.prerequisiteIds.filter(id => completed[id] !== true);
     if (routes.some(route => !route.unknownPrerequisite && missing(route).length === 0)) {

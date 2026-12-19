@@ -8,7 +8,7 @@ export default function BuildPlanner() {
             <WorkspaceHero
                 eyebrow="Planning Workspace"
                 title="Build Planner"
-                description="Configure weapon slots, compare assumptions, and inspect the damage model without leaving the planning workspace."
+                description="Build loadouts, compare assumptions, and inspect damage outcomes."
                 stats={
                     <>
                         <WorkspaceStat label="Focus" value="Loadouts" hint="Work on build structure and slot choices in one place." />

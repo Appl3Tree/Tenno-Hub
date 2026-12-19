@@ -17,7 +17,7 @@ export default function Syndicates() {
             <WorkspaceHero
                 eyebrow="Progression Workspace"
                 title="Syndicates"
-                description="Track standings, negative relay relationships, and offering access. Manual edits are supported, and profile import can hydrate most current values."
+                description="Track standings, pledges, and offering access across every syndicate."
                 stats={
                     <>
                         <WorkspaceStat
