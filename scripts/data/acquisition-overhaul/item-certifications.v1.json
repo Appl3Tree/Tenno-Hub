@@ -7574,6 +7574,66 @@
         }
       ],
       "fingerprint": "61dc5afa6c2d3c750c5ae3d7eb72ac77ccd48c76b2b2b3900d79bc7341080732"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxBlueprint|data:vendor/kahl-garrison/chipper"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-0-3",
+          "scope": "Styanax blueprint rank unlocks and weekly Garrison progression",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "fc22673856804342d3057139ba15f4777b1a7aef4f8d7af937d68b8aa093ede3"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint|data:vendor/kahl-garrison/chipper"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-0-3",
+          "scope": "Styanax blueprint rank unlocks and weekly Garrison progression",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "5e80a65eedfdb626ba011fa5b7583d5a5bbc35557697ea7e552efb8a54b66e47"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint|data:vendor/kahl-garrison/chipper"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-0-3",
+          "scope": "Styanax blueprint rank unlocks and weekly Garrison progression",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "d245448467913d64d0c3197953e47ceaba19079e866e6ce0ffdb6bb5e57a1d90"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint|data:vendor/kahl-garrison/chipper"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-0-3",
+          "scope": "Styanax blueprint rank unlocks and weekly Garrison progression",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "08ccd26bdc5164df63e122842388105037bc8aaed39047e6dfa10081ddc6f515"
     }
   ]
 }

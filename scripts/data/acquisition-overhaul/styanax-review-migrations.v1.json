@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:e79e25a65aca6346233b6dc3",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxBlueprint",
+          "rewardAlias": {
+            "value": "Styanax Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/kahls-garrison",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Kahl's Garrison/Kahl's Garrison (Chipper), Home",
+            "vendorId": "data:vendor/syndicate/kahls-garrison"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/kahls-garrison",
+              "amount": 90
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "47f528daffca517a2e2e320ef96b637e",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "47f528daffca517a2e2e320ef96b637e",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "50586e459057b6cd2db4cda18cf23c915ed2a5978be025e613388091c0021848",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxBlueprint|data:vendor/kahl-garrison/chipper",
+          "fingerprint": "58aff9228d3fc978ce45ebff6625957ec55c308a8ab63f754a84bf604e28222d"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:c85fd1b46b5509cc236fdfb4",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+          "rewardAlias": {
+            "value": "Styanax Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/kahls-garrison",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Kahl's Garrison/Kahl's Garrison (Chipper), Settlement",
+            "vendorId": "data:vendor/syndicate/kahls-garrison"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/kahls-garrison",
+              "amount": 60
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "748e94f9e72ea6a6b70b97f69aa30de3",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "748e94f9e72ea6a6b70b97f69aa30de3",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "7c9a488e420347e914915623647e6e856db942c468211af22e9dcd2c6c6ede86",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint|data:vendor/kahl-garrison/chipper",
+          "fingerprint": "7598b5272cdd100873bc542eb13fa90385d53b8a3d09a27adbb04be2c48513a8"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:9daf55f183f3871cef96914b",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Styanax Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/kahls-garrison",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Kahl's Garrison/Kahl's Garrison (Chipper), Fort",
+            "vendorId": "data:vendor/syndicate/kahls-garrison"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/kahls-garrison",
+              "amount": 60
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "4e788dcabddf9a790fa6e590a3b9a0a5",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "4e788dcabddf9a790fa6e590a3b9a0a5",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "bf16756ffaccb154dee60439716cb20d6fae615a78c703a16a69ccdae9fb2fab",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint|data:vendor/kahl-garrison/chipper",
+          "fingerprint": "ed0ac8cbb8277ca117b34350c51290cf7e33d31639270ee11cf37b233c973efc"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:c11e7e4f8d1ad6b87efe0981",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Styanax Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/kahls-garrison",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Kahl's Garrison/Kahl's Garrison (Chipper), Encampment",
+            "vendorId": "data:vendor/syndicate/kahls-garrison"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/kahls-garrison",
+              "amount": 60
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "5cfc3a71f1bfc544984190e4bc5ce281",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "5cfc3a71f1bfc544984190e4bc5ce281",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "a32459eb00fdbd8c5382e43aad105084b85178eee054d0b95a44e681acc13560",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint|data:vendor/kahl-garrison/chipper",
+          "fingerprint": "25456ff86fdc0e93b3c9da3c1a54216d8ac8486f0e651ab8c9e0f44f31f2b9c3"
+        }
+      ]
+    }
+  ]
+}

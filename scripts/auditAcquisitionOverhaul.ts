@@ -1,3 +1,4 @@
+import { auditStyanaxBlueprints } from "./lib/styanaxBlueprints";
 import { auditCitrineBlueprints } from "./lib/citrineBlueprints";
 import { auditDagathBlueprints } from "./lib/dagathBlueprints";
 import { auditVoxWarframeBlueprints } from "./lib/voxWarframeBlueprints";
@@ -758,6 +759,7 @@ if (candidate) {
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
+    auditStyanaxBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditCitrineBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditDagathBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
@@ -1834,6 +1836,14 @@ if (candidate) {
         if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
             researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
             throw new Error("Stale Dagath migration: " + migration.itemId);
+    }
+    const styanax = JSON.parse(await readFile("scripts/data/acquisition-overhaul/styanax-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
+    if (styanax.schemaVersion !== 1 || styanax.migrations.length !== 4) throw new Error("Invalid Styanax migrations.");
+    for (const migration of styanax.migrations) {
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
+            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+            throw new Error("Stale Styanax migration: " + migration.itemId);
     }
     const citrine = JSON.parse(await readFile("scripts/data/acquisition-overhaul/citrine-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };

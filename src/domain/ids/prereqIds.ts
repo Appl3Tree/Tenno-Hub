@@ -104,6 +104,11 @@ export const PR = {
     VOX_SOLARIS:            "quest_vox_solaris",            // Unlocks Vox Solaris syndicate; auto-starts on first Fortuna visit
     HEART_OF_DEIMOS:        "quest_heart_of_deimos",        // Unlocks Necralisk / Cambion Drift / Entrati; req. Earth->Mars Junction
     RISING_TIDE:            "quest_rising_tide",            // Unlocks Railjack construction; current gate is War Within (Update 39)
+    SYNDICATE_KAHL_RANK1: "syndicate_kahls_garrison_rank1",
+    SYNDICATE_KAHL_RANK2: "syndicate_kahls_garrison_rank2",
+    SYNDICATE_KAHL_RANK3: "syndicate_kahls_garrison_rank3",
+    SYNDICATE_KAHL_RANK4: "syndicate_kahls_garrison_rank4",
+    SYNDICATE_KAHL_RANK5: "syndicate_kahls_garrison_rank5",
     VEILBREAKER:            "quest_veilbreaker",            // Unlocks Kahl's Garrison + Archon Hunts; req. New War
     CALL_TEMPESTARII:       "quest_call_of_the_tempestarii",// Unlocks Sisters of Parvos + Railjack Corpus nodes; req. Railjack + Deadlock Protocol + MR4
     DEADLOCK_PROTOCOL:      "quest_the_deadlock_protocol",  // Protea BP; Sisters of Parvos eligibility; req. Saturn Junction + MR4

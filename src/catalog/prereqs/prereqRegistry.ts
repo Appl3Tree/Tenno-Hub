@@ -1550,6 +1550,51 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/The_Holdfasts", verifiedOn: "2026-11-14", classification: "required", note: "The current Holdfast rank table identifies Angel as Rank 5, following Seraph at Rank 4." }]
     },
     {
+        id: PR.SYNDICATE_KAHL_RANK1,
+        validatedBySyndicate: { syndicateId: SY.KAHLS_GARRISON, rank: 1 },
+        label: "Kahl's Garrison: Rank 1 (Shelter)",
+        category: "Syndicates",
+        description: "Kahl's Garrison rank advances through weekly Break Narmer mission progress.",
+        prerequisites: [PR.VEILBREAKER],
+        evidence: [{ kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/32-0-3", verifiedOn: "2026-12-18", classification: "required", note: "The Veilbreaker hotfix lists the Garrison ranks and their unlocks." }]
+    },
+    {
+        id: PR.SYNDICATE_KAHL_RANK2,
+        validatedBySyndicate: { syndicateId: SY.KAHLS_GARRISON, rank: 2 },
+        label: "Kahl's Garrison: Rank 2 (Encampment)",
+        category: "Syndicates",
+        description: "Kahl's Garrison rank advances through weekly Break Narmer mission progress.",
+        prerequisites: [PR.SYNDICATE_KAHL_RANK1],
+        evidence: [{ kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/32-0-3", verifiedOn: "2026-12-18", classification: "required", note: "The Veilbreaker hotfix lists the Garrison ranks and their unlocks." }]
+    },
+    {
+        id: PR.SYNDICATE_KAHL_RANK3,
+        validatedBySyndicate: { syndicateId: SY.KAHLS_GARRISON, rank: 3 },
+        label: "Kahl's Garrison: Rank 3 (Fort)",
+        category: "Syndicates",
+        description: "Kahl's Garrison rank advances through weekly Break Narmer mission progress.",
+        prerequisites: [PR.SYNDICATE_KAHL_RANK2],
+        evidence: [{ kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/32-0-3", verifiedOn: "2026-12-18", classification: "required", note: "The Veilbreaker hotfix lists the Garrison ranks and their unlocks." }]
+    },
+    {
+        id: PR.SYNDICATE_KAHL_RANK4,
+        validatedBySyndicate: { syndicateId: SY.KAHLS_GARRISON, rank: 4 },
+        label: "Kahl's Garrison: Rank 4 (Settlement)",
+        category: "Syndicates",
+        description: "Kahl's Garrison rank advances through weekly Break Narmer mission progress.",
+        prerequisites: [PR.SYNDICATE_KAHL_RANK3],
+        evidence: [{ kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/32-0-3", verifiedOn: "2026-12-18", classification: "required", note: "The Veilbreaker hotfix lists the Garrison ranks and their unlocks." }]
+    },
+    {
+        id: PR.SYNDICATE_KAHL_RANK5,
+        validatedBySyndicate: { syndicateId: SY.KAHLS_GARRISON, rank: 5 },
+        label: "Kahl's Garrison: Rank 5 (Home)",
+        category: "Syndicates",
+        description: "Kahl's Garrison rank advances through weekly Break Narmer mission progress.",
+        prerequisites: [PR.SYNDICATE_KAHL_RANK4],
+        evidence: [{ kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/32-0-3", verifiedOn: "2026-12-18", classification: "required", note: "The Veilbreaker hotfix lists the Garrison ranks and their unlocks." }]
+    },
+    {
         id: PR.SYNDICATE_VOX_SOLARIS_RANK1,
         validatedBySyndicate: { syndicateId: SY.VOX_SOLARIS, rank: 1 },
         label: "Vox Solaris: Rank 1 (Operative)",

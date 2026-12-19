@@ -75,6 +75,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         if (route.context.difficulty === "Steel Path") return "rotational";
         if (route.context.difficulty === "Normal") return "permanent";
     }
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/kahl-garrison/chipper"
+        && route.availability === "available" && route.prerequisites.some(p => p.kind === "syndicate-rank")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Veilbreaker Garrison offerings" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Styanax acquisition" && e.confidence === "verified"))
+        return "permanent";
     if (route.availability === "available"
         && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/Geode(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
         && route.prerequisites.some(p => p.id === "quest_heart_of_deimos")

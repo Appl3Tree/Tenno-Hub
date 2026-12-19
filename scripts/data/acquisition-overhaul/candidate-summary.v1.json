@@ -26,7 +26,7 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "217019fb48a5087ec34d6ebf220070840f493a62a4bba5df55e87e262e7d8b4d",
+  "routeSnapshotSha256": "59bfac99c3eff976c6c3d11cea3c9e39e7cdd5ab28d01b602b1953ec071c2e34",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
@@ -53,13 +53,13 @@
       "crafting": 5010
     },
     "chance": {
-      "known": 39933,
-      "unknown": 3512,
+      "known": 39937,
+      "unknown": 3508,
       "conditional": 9464
     },
     "availability": {
-      "available": 30589,
-      "unknown": 22173,
+      "available": 30593,
+      "unknown": 22169,
       "retired": 80,
       "temporarily-unavailable": 67
     },
@@ -70,14 +70,14 @@
       "partially-known": 177
     },
     "prerequisites": {
-      "partially-known": 24163,
-      "unknown": 21635,
-      "known": 7051,
+      "partially-known": 24178,
+      "unknown": 21616,
+      "known": 7055,
       "none": 60
     },
     "quantity": {
-      "unrecorded": 12754,
-      "recorded": 40155
+      "unrecorded": 12750,
+      "recorded": 40159
     },
     "categories": {
       "Skins": 6879,
@@ -1036,8 +1036,8 @@
       "verified": 14
     },
     "verifiedNonItemEntities": 921,
-    "verifiedAcquisitionItems": 278,
-    "fieldReviews": 12691,
+    "verifiedAcquisitionItems": 282,
+    "fieldReviews": 12695,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,11 +1053,11 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4093,
-    "reviewedRoutes": 15463,
+    "reviewedRoutes": 15467,
     "itemStatuses": {
-      "pending": 18746,
+      "pending": 18742,
       "in progress": 4607,
-      "verified": 1199,
+      "verified": 1203,
       "blocked": 3
     },
     "queuedItems": 24555,
