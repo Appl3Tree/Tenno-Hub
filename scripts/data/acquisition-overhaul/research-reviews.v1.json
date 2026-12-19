@@ -134571,6 +134571,299 @@
       "nextAction": "Recheck room cost and any new alerts on source refresh.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "ec4865fd12a2a8f4e716aedf3fab8802f4d0d92d77cd528e77d35f3f20c5dd47"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint|data:node/mars/tyana-pass",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+      "sourceId": "data:node/mars/tyana-pass",
+      "scope": "citrine-blueprint",
+      "status": "verified",
+      "disposition": "Tyana Pass Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:97aeca5e65703ff5e81b6493\"]",
+        "quantity": "1",
+        "chance": "8.62%",
+        "cost": "None",
+        "prerequisites": "Heart of Deimos",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "One item per named published blueprint or component slot",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Citrine Blueprint, Tyana Pass Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck official drop tables and Otak costs when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d42ae3d76b8bd8d62d6b8876562bcf548c199371bb6d040a4bdcba524051831b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint|data:vendor/deimos/otak",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+      "sourceId": "data:vendor/deimos/otak",
+      "scope": "citrine-blueprint",
+      "status": "verified",
+      "disposition": "Otak exchange for both Crystal Fragments",
+      "fields": {
+        "routeIds": "[\"route:otak-citrine-blueprint/fbd89bd845491001e4c73cb3\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after payment",
+        "cost": "500 Belric and 500 Rania Crystal Fragments",
+        "prerequisites": "Heart of Deimos",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Citrine",
+          "scope": "Otak exchange costs in Belric and Rania Crystal Fragments",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/citrine",
+          "scope": "Independent crosscheck of both fragment costs",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck official drop tables and Otak costs when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "93e7de174a91a1549025245dc42dab67bc04eb9e17fb62daed7a1641e6520026"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint|data:node/mars/tyana-pass",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+      "sourceId": "data:node/mars/tyana-pass",
+      "scope": "citrine-blueprint",
+      "status": "verified",
+      "disposition": "Tyana Pass Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:cd1823f26b0ff08d1d758eed\"]",
+        "quantity": "1",
+        "chance": "5.65%",
+        "cost": "None",
+        "prerequisites": "Heart of Deimos",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Citrine Chassis Blueprint, Tyana Pass Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck official drop tables and Otak costs when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5bc9b3649186d07ca2d615e746422754eb8d33aba59d778fbc495a79181d5b9a"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint|data:vendor/deimos/otak",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+      "sourceId": "data:vendor/deimos/otak",
+      "scope": "citrine-blueprint",
+      "status": "verified",
+      "disposition": "Otak exchange for both Crystal Fragments",
+      "fields": {
+        "routeIds": "[\"route:otak-citrine-blueprint/e83297bab176fa67c75f6d1b\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after payment",
+        "cost": "350 Belric and 350 Rania Crystal Fragments",
+        "prerequisites": "Heart of Deimos",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Citrine",
+          "scope": "Otak exchange costs in Belric and Rania Crystal Fragments",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/citrine",
+          "scope": "Independent crosscheck of both fragment costs",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck official drop tables and Otak costs when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "edf2ba8ccf8dc42bf494ace8c1f3ae5834a13da97dde0160b71aefc285cc2fdd"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint|data:node/mars/tyana-pass",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+      "sourceId": "data:node/mars/tyana-pass",
+      "scope": "citrine-blueprint",
+      "status": "verified",
+      "disposition": "Tyana Pass Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:97af5c4cbce636e5d9b944cf\"]",
+        "quantity": "1",
+        "chance": "5.65%",
+        "cost": "None",
+        "prerequisites": "Heart of Deimos",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Citrine Neuroptics Blueprint, Tyana Pass Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck official drop tables and Otak costs when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "160708ecf8e8f4600bbc4008591ef78cba318fa3ca2849a19498e6732215baed"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint|data:vendor/deimos/otak",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+      "sourceId": "data:vendor/deimos/otak",
+      "scope": "citrine-blueprint",
+      "status": "verified",
+      "disposition": "Otak exchange for both Crystal Fragments",
+      "fields": {
+        "routeIds": "[\"route:otak-citrine-blueprint/2191404e45fa080ffedd0556\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after payment",
+        "cost": "350 Belric and 350 Rania Crystal Fragments",
+        "prerequisites": "Heart of Deimos",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Citrine",
+          "scope": "Otak exchange costs in Belric and Rania Crystal Fragments",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/citrine",
+          "scope": "Independent crosscheck of both fragment costs",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck official drop tables and Otak costs when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "899d515a6c4c0671882438d69fb2acd209ea7eeccc26ccc11bfd7079d8b588d6"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint|data:node/mars/tyana-pass",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+      "sourceId": "data:node/mars/tyana-pass",
+      "scope": "citrine-blueprint",
+      "status": "verified",
+      "disposition": "Tyana Pass Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:0f8f27c2a4ef7cc520893d1b\"]",
+        "quantity": "1",
+        "chance": "5.65%",
+        "cost": "None",
+        "prerequisites": "Heart of Deimos",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Citrine Systems Blueprint, Tyana Pass Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck official drop tables and Otak costs when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "85add89434944dee102e536aecda12d77f1c4ee2c781719e1838b0ff0883fae8"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint|data:vendor/deimos/otak",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+      "sourceId": "data:vendor/deimos/otak",
+      "scope": "citrine-blueprint",
+      "status": "verified",
+      "disposition": "Otak exchange for both Crystal Fragments",
+      "fields": {
+        "routeIds": "[\"route:otak-citrine-blueprint/d4b0b3456e0aec5b0a751539\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after payment",
+        "cost": "300 Belric and 350 Rania Crystal Fragments",
+        "prerequisites": "Heart of Deimos",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Citrine",
+          "scope": "Otak exchange costs in Belric and Rania Crystal Fragments",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/citrine",
+          "scope": "Independent crosscheck of both fragment costs",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck official drop tables and Otak costs when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "bb5360e9cb8ce807382125e43e02ed5428e5162185c468c1d38f98e0659b0a2b"
     }
   ]
 }

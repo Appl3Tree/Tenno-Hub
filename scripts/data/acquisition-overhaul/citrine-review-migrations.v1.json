@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:97aeca5e65703ff5e81b6493",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+          "rewardAlias": {
+            "value": "Citrine Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/mars/tyana-pass",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/mars/tyana-pass",
+            "rotation": "C",
+            "gameMode": "Defense",
+            "isEvent": false,
+            "locationLabel": "Mars/Tyana Pass (Defense), Rotation C"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0862,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "dc97fd01da7e868faebccae5f16359fb",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "dc97fd01da7e868faebccae5f16359fb",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "One item per named published blueprint or component slot",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "08352e6a7c134cc32e0d6bea2e01ec34cd8f056cce4a6382b31c3ba49d54cc3e",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint|data:node/mars/tyana-pass",
+          "fingerprint": "d42ae3d76b8bd8d62d6b8876562bcf548c199371bb6d040a4bdcba524051831b"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint|data:vendor/deimos/otak",
+          "fingerprint": "93e7de174a91a1549025245dc42dab67bc04eb9e17fb62daed7a1641e6520026"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:cd1823f26b0ff08d1d758eed",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+          "rewardAlias": {
+            "value": "Citrine Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/mars/tyana-pass",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/mars/tyana-pass",
+            "rotation": "C",
+            "gameMode": "Defense",
+            "isEvent": false,
+            "locationLabel": "Mars/Tyana Pass (Defense), Rotation C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0565,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "2e178d9ba6337f4c5b42fd3199680267",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "2e178d9ba6337f4c5b42fd3199680267",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "a15328209df702bb1b76d2d18335bbe67d069dc4f22277656312f5f3769fef73",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint|data:node/mars/tyana-pass",
+          "fingerprint": "5bc9b3649186d07ca2d615e746422754eb8d33aba59d778fbc495a79181d5b9a"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint|data:vendor/deimos/otak",
+          "fingerprint": "edf2ba8ccf8dc42bf494ace8c1f3ae5834a13da97dde0160b71aefc285cc2fdd"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:97af5c4cbce636e5d9b944cf",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Citrine Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/mars/tyana-pass",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/mars/tyana-pass",
+            "rotation": "C",
+            "gameMode": "Defense",
+            "isEvent": false,
+            "locationLabel": "Mars/Tyana Pass (Defense), Rotation C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0565,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "5748abc32de521674ad94d22e3621083",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "5748abc32de521674ad94d22e3621083",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "c35e08e466fa3ccea1db7c403fcbe44c7264f2cf482fa73f2f6f3353082378f6",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint|data:node/mars/tyana-pass",
+          "fingerprint": "160708ecf8e8f4600bbc4008591ef78cba318fa3ca2849a19498e6732215baed"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint|data:vendor/deimos/otak",
+          "fingerprint": "899d515a6c4c0671882438d69fb2acd209ea7eeccc26ccc11bfd7079d8b588d6"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:0f8f27c2a4ef7cc520893d1b",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Citrine Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/mars/tyana-pass",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/mars/tyana-pass",
+            "rotation": "C",
+            "gameMode": "Defense",
+            "isEvent": false,
+            "locationLabel": "Mars/Tyana Pass (Defense), Rotation C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0565,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "fa5eadb4815d12757e72b83d11854d57",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "fa5eadb4815d12757e72b83d11854d57",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "3e60c2a2aeae125d2e2e878e6ba9e1d7605d18010843365469fa4015d38e960c",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint|data:node/mars/tyana-pass",
+          "fingerprint": "85add89434944dee102e536aecda12d77f1c4ee2c781719e1838b0ff0883fae8"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint|data:vendor/deimos/otak",
+          "fingerprint": "bb5360e9cb8ce807382125e43e02ed5428e5162185c468c1d38f98e0659b0a2b"
+        }
+      ]
+    }
+  ]
+}

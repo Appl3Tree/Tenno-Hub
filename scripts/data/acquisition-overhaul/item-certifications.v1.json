@@ -7445,6 +7445,135 @@
         }
       ],
       "fingerprint": "470e761ada29ed6547ce19d9e1639aed31aa3aea42345e92d82e5a066b1f81a7"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint|data:node/mars/tyana-pass",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint|data:vendor/deimos/otak"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "One item per named published blueprint or component slot",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Citrine Blueprint, Tyana Pass Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "13297f9a76a0354f84594708efd41a403eb315718efdc533fdaed85fd8c3d9e2"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint|data:node/mars/tyana-pass",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint|data:vendor/deimos/otak"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Citrine Chassis Blueprint, Tyana Pass Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "aba14463396d504a92e59c9c7a1e75071b45b73f96d8ce8d844015c7a85f636d"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint|data:node/mars/tyana-pass",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint|data:vendor/deimos/otak"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Citrine Neuroptics Blueprint, Tyana Pass Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "b35783ebe18c11e5ec3f1cbb227b9692a12b942122ce9d3eecbc824261523b52"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint|data:node/mars/tyana-pass",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint|data:vendor/deimos/otak"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Citrine Systems Blueprint, Tyana Pass Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+          "scope": "Tyana Pass unlock and Otak exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "61dc5afa6c2d3c750c5ae3d7eb72ac77ccd48c76b2b2b3900d79bc7341080732"
     }
   ]
 }

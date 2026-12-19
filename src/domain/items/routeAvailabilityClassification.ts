@@ -75,6 +75,14 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         if (route.context.difficulty === "Steel Path") return "rotational";
         if (route.context.difficulty === "Normal") return "permanent";
     }
+    if (route.availability === "available"
+        && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/Geode(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
+        && route.prerequisites.some(p => p.id === "quest_heart_of_deimos")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 32.3: Citrine's Last Wish" && e.confidence === "verified")
+        && ((route.sourceKind === "mission" && route.sourceId === "data:node/mars/tyana-pass" && route.context.rotation === "C")
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/deimos/otak"
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Citrine acquisition" && e.confidence === "verified"))))
+        return "permanent";
     if (route.sourceKind === "mission" && route.sourceId === "data:node/mars/tyana-pass" && route.availability === "available"
         && route.id.startsWith("route:tyana-fragment/") && route.evidence.some(e => e.source === "official"
             && e.dataset === "Warframe Update 32.3: Tyana Pass" && e.field === "Guaranteed rotation and Citrine Remnant fragment rewards"

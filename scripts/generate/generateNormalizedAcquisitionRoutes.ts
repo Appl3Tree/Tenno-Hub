@@ -1,3 +1,4 @@
+import { reconcileCitrineBlueprints } from "../lib/citrineBlueprints";
 import { reconcileDagathBlueprints } from "../lib/dagathBlueprints";
 import { reconcileVoxWarframeBlueprints } from "../lib/voxWarframeBlueprints";
 import { reconcileQuestWarframeBlueprints } from "../lib/questWarframeBlueprints";
@@ -1118,6 +1119,8 @@ async function main(): Promise<void> {
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileMarketWarframeBlueprints(publishableRoutes,
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")),
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportWarframes.json"))));
+    publishableRoutes.splice(0, publishableRoutes.length, ...reconcileCitrineBlueprints(publishableRoutes,
+        await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")), officialSnapshot.rows, officialSnapshot.sha256));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileDagathBlueprints(publishableRoutes,
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")),
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportWarframes.json"))));
