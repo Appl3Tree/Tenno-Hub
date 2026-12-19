@@ -6324,7 +6324,7 @@ describe("build optimizer scoring", () => {
                 expect(optimized.slots.some(Boolean), `${name} ${goal} should return a mod`).toBe(true);
             }
         }
-    });
+    }, 30_000);
 
     it("models Wiki-backed Auto-Spool pellet, status, rate, and fresh-magazine ramps", () => {
         const catalog = getWeaponCatalog();

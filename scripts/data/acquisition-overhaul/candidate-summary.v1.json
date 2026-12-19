@@ -9,19 +9,19 @@
   "plannerObtainability": {
     "total": 6866,
     "candidateDenominator": 6083,
-    "supported": 3971,
+    "supported": 3979,
     "byStatus": {
-      "alternative": 2097,
-      "craftable": 654,
+      "alternative": 2098,
+      "craftable": 657,
       "currently-inaccessible": 1,
-      "direct": 915,
+      "direct": 919,
       "event-or-rotation": 305,
       "inherent": 37,
       "internal": 723,
-      "missing-blueprint": 92,
-      "missing-ingredient": 19,
+      "missing-blueprint": 89,
+      "missing-ingredient": 15,
       "unavailable": 23,
-      "unknown": 1396,
+      "unknown": 1395,
       "unresolved-recipe": 29,
       "vaulted-relic-required": 575
     }
