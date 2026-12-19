@@ -1,4 +1,5 @@
 import { auditSimarisVendorAliases, readSimarisVendorAliasCrosswalk } from "./lib/reconcileSimarisVendorAliases";
+import { auditFollieBlueprints } from "./lib/follieBlueprints";
 import { auditCyteBlueprints } from "./lib/cyteBlueprints";
 import { auditDanteBlueprints } from "./lib/danteBlueprints";
 import { auditWispBlueprints } from "./lib/wispBlueprints";
@@ -766,6 +767,8 @@ if (candidate) {
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
     auditSimarisVendorAliases(routes, readSimarisVendorAliasCrosswalk());
+    auditFollieBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
+        await readFile("external/warframe-drop-data/raw/missionRewards.json"), official.rows, official.sha256);
     auditCyteBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditDanteBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditWispBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
@@ -1849,6 +1852,14 @@ if (candidate) {
         if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
             researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
             throw new Error("Stale Dagath migration: " + migration.itemId);
+    }
+    const follie = JSON.parse(await readFile("scripts/data/acquisition-overhaul/follie-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
+    if (follie.schemaVersion !== 1 || follie.migrations.length !== 4) throw new Error("Invalid Follie migrations.");
+    for (const migration of follie.migrations) {
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
+            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+            throw new Error("Stale Follie migration: " + migration.itemId);
     }
     const cyte = JSON.parse(await readFile("scripts/data/acquisition-overhaul/cyte-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };

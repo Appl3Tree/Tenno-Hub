@@ -98,6 +98,8 @@ function proximaCacheLocation(context: AcquisitionRoute["context"]) {
 
 /** Remove cache bookkeeping suffixes from player-facing mission labels. */
 export function describeAcquisitionRouteTitle(route: Pick<AcquisitionRoute, "sourceId" | "context">): string {
+    if (route.sourceId === "data:node/venus/vesper-relay-extra" && route.context.nodeId === "data:node/venus/vesper-relay"
+        && route.context.difficulty === "Steel Path") return "Vesper Relay, Venus (Follie's Hunt)";
     const proxima = proximaCacheLocation(route.context);
     if (proxima) return proxima.region + " / " + proxima.node;
     const label = describeAcquisitionSource(route.sourceId);

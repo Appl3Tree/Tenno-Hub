@@ -8224,6 +8224,134 @@
         }
       ],
       "fingerprint": "070aec0d218fc56b18850af348b41d6f237180f1994fbd072faca6f4532ba56e"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint|data:node/venus/vesper-relay",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint|data:node/venus/vesper-relay-extra",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint|data:vendor/relay/aspirant-zorba"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Follie Follie's Hunt Rotation A",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "c80389c9689d67fe028d2076709c29d524ee4cc236057de9b15ae819ff517101"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint|data:node/venus/vesper-relay",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint|data:node/venus/vesper-relay-extra",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint|data:vendor/relay/aspirant-zorba"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Follie Chassis Follie's Hunt Rotation A",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "cbf3a21210b053fc009e3c350a5d357fe9171408adaad05af7b5e53a2eb59229"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint|data:node/venus/vesper-relay",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint|data:node/venus/vesper-relay-extra",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint|data:vendor/relay/aspirant-zorba"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Follie Neuroptics Follie's Hunt Rotation A",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "08cc57cabe78794adef6f7ef2d62e411bb91a93f51fe5ddc74e0fba5515474cf"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint|data:node/venus/vesper-relay",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint|data:node/venus/vesper-relay-extra",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint|data:vendor/relay/aspirant-zorba"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Follie Systems Follie's Hunt Rotation A",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "c8281acffc8df7d19783da2ba97d51be2fb80937d4812a4fd60012f9713a0c0e"
     }
   ]
 }

@@ -1,0 +1,934 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:0468c2efbf321c2f4d69a81e",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+          "rewardAlias": {
+            "value": "Follie Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/venus/vesper-relay",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/venus/vesper-relay",
+            "rotation": "A",
+            "gameMode": "Follie's Hunt",
+            "isEvent": false,
+            "locationLabel": "Venus/Vesper Relay (Follie's Hunt), Rotation A"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.05,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "drops[1].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "drops[1].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "drops[1].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "drops[1].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "7204372e3f31587407a4d738f4380657",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "7204372e3f31587407a4d738f4380657",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "One item per named published blueprint or component slot",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:23c68c5e0eb08752fa3f2a69",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+          "rewardAlias": {
+            "value": "Follie Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/missionRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/venus/vesper-relay-extra",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "missionRewards/Venus/Vesper Relay (Extra)/A",
+            "nodeId": "data:node/venus/vesper-relay-extra",
+            "rotation": "A",
+            "gameMode": "Follie's Hunt",
+            "isEvent": false
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.06,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "7204372e3f31587407a4d738f4380657",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "7204372e3f31587407a4d738f4380657",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "3c05698416aa6c48bc6a0522a162b4bb8cbfc717496a3cb2409dc346b8822a09",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint|data:node/venus/vesper-relay",
+          "fingerprint": "400aadf7672196e35495060db7da6943ce10a1d01f3029095d5c2f9c00dad3f0"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint|data:node/venus/vesper-relay-extra",
+          "fingerprint": "8ea415ab1504f0cefaf7fe708bfb67ffed478bf9de7484e1d331dc0f3c62f492"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint|data:vendor/relay/aspirant-zorba",
+          "fingerprint": "4aae4826943da19e1f55734c784efce7f39bed99eb04b862beb4ff97896d3709"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:09433121e407bac0a07671c7",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+          "rewardAlias": {
+            "value": "Follie Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/venus/vesper-relay",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/venus/vesper-relay",
+            "rotation": "A",
+            "gameMode": "Follie's Hunt",
+            "isEvent": false,
+            "locationLabel": "Venus/Vesper Relay (Follie's Hunt), Rotation A"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.05,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent",
+              "field": "drops[1].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent",
+              "field": "drops[1].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent",
+              "field": "drops[1].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent",
+              "field": "drops[1].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "7886caaa9f3f81f25241ed64cd39f490",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "7886caaa9f3f81f25241ed64cd39f490",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:97620a1010dc8320da083f7e",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+          "rewardAlias": {
+            "value": "Follie Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/missionRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/venus/vesper-relay-extra",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "missionRewards/Venus/Vesper Relay (Extra)/A",
+            "nodeId": "data:node/venus/vesper-relay-extra",
+            "rotation": "A",
+            "gameMode": "Follie's Hunt",
+            "isEvent": false
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.06,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "7886caaa9f3f81f25241ed64cd39f490",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "7886caaa9f3f81f25241ed64cd39f490",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "9462c410aaa1a369bac7eafd5df1e6a92ac844d0f45254aa102ddf1d6eb06438",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint|data:node/venus/vesper-relay",
+          "fingerprint": "29527e5d8145d089ae6bdfba51c884c31f503ea7029105fa8d61ca7a5007dec4"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint|data:node/venus/vesper-relay-extra",
+          "fingerprint": "2b969073578d56b3531bc91edbc901ca8bb31e686b7b7ff5b2a4be4d39ee8e96"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint|data:vendor/relay/aspirant-zorba",
+          "fingerprint": "f38dc1931744f2852c805a121a73f767f720222a06b3351a8eab31f5ed7513e3"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:8909df5232e2bd2ed1bc3e06",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Follie Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/venus/vesper-relay",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/venus/vesper-relay",
+            "rotation": "A",
+            "gameMode": "Follie's Hunt",
+            "isEvent": false,
+            "locationLabel": "Venus/Vesper Relay (Follie's Hunt), Rotation A"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.05,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent",
+              "field": "drops[1].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent",
+              "field": "drops[1].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent",
+              "field": "drops[1].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent",
+              "field": "drops[1].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "cda6a4b2657b8e3f2db8da659cec6267",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "cda6a4b2657b8e3f2db8da659cec6267",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:5b44160a563c4f2cc8ea39ac",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Follie Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/missionRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/venus/vesper-relay-extra",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "missionRewards/Venus/Vesper Relay (Extra)/A",
+            "nodeId": "data:node/venus/vesper-relay-extra",
+            "rotation": "A",
+            "gameMode": "Follie's Hunt",
+            "isEvent": false
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.06,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "cda6a4b2657b8e3f2db8da659cec6267",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "cda6a4b2657b8e3f2db8da659cec6267",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "59c9d9aab5523b8f3465a636a73bf3745c614286f9395bfb2fdad40307f7eb6e",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint|data:node/venus/vesper-relay",
+          "fingerprint": "f4aa96860af19c983f7e967f14bf394f60cfa1fc023224777b6726532b2755d1"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint|data:node/venus/vesper-relay-extra",
+          "fingerprint": "f1c6473969a2007bdfdd519f2108c647e3622369f533298e8e4921046728a0be"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint|data:vendor/relay/aspirant-zorba",
+          "fingerprint": "6b4c7bbf39c264299e8769b063376a90e61e3f945f5df0576baaecd8df8b68a2"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:7a621ab383aea145975b3419",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Follie Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/venus/vesper-relay",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/venus/vesper-relay",
+            "rotation": "A",
+            "gameMode": "Follie's Hunt",
+            "isEvent": false,
+            "locationLabel": "Venus/Vesper Relay (Follie's Hunt), Rotation A"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.05,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent",
+              "field": "drops[1].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent",
+              "field": "drops[1].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent",
+              "field": "drops[1].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent",
+              "field": "drops[1].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "4c382fb147f75c9053803be9d349a87a",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "4c382fb147f75c9053803be9d349a87a",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:0b82194324333353ba49bba2",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Follie Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/missionRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/venus/vesper-relay-extra",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "missionRewards/Venus/Vesper Relay (Extra)/A",
+            "nodeId": "data:node/venus/vesper-relay-extra",
+            "rotation": "A",
+            "gameMode": "Follie's Hunt",
+            "isEvent": false
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.06,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "4c382fb147f75c9053803be9d349a87a",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "4c382fb147f75c9053803be9d349a87a",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "8cac0e586376c7a53d80472c7cf8045e353bb52b34808ecfd3f87ce93bedb07e",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint|data:node/venus/vesper-relay",
+          "fingerprint": "ccf3e9702c64c17ac15c556782ae919743d42b1c38b5fea835a7fb1d2f283d8d"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint|data:node/venus/vesper-relay-extra",
+          "fingerprint": "a40fbb3024bc91b698489030ecf91d2d49a7d399ac16cb5f61e0e7a29091572b"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint|data:vendor/relay/aspirant-zorba",
+          "fingerprint": "3d699895c6413427c4bbda8ca62e1c006b727324561025392a4f785f50d291d5"
+        }
+      ]
+    }
+  ]
+}

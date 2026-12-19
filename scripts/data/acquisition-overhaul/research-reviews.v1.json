@@ -136108,6 +136108,358 @@
       "nextAction": "Recheck Hex bounty tables and Amir offerings when sources change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "48679186a8eec75d97be1270348e5d4d85ce160f790eb4fb7e1027a5aeec76a1"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint|data:node/venus/vesper-relay",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+      "sourceId": "data:node/venus/vesper-relay",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Follie's Hunt Rotation A, Normal",
+      "fields": {
+        "routeIds": "[\"route:follie-hunt/normal/5d1d91fa2b70e6fd910e0213\"]",
+        "quantity": "1",
+        "chance": "5%",
+        "cost": "None",
+        "prerequisites": "Chains of Harrow",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Follie Follie's Hunt Rotation A",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "400aadf7672196e35495060db7da6943ce10a1d01f3029095d5c2f9c00dad3f0"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint|data:node/venus/vesper-relay-extra",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+      "sourceId": "data:node/venus/vesper-relay-extra",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Follie's Hunt Rotation A, Steel Path",
+      "fields": {
+        "routeIds": "[\"route:follie-hunt/steel-path/5d1d91fa2b70e6fd910e0213\"]",
+        "quantity": "1",
+        "chance": "6%",
+        "cost": "None",
+        "prerequisites": "Chains of Harrow and Steel Path",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8ea415ab1504f0cefaf7fe708bfb67ffed478bf9de7484e1d331dc0f3c62f492"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint|data:vendor/relay/aspirant-zorba",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+      "sourceId": "data:vendor/relay/aspirant-zorba",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Aspirant Zorba Atramentum exchange",
+      "fields": {
+        "routeIds": "[\"route:zorba-follie/5d1d91fa2b70e6fd910e0213\"]",
+        "quantity": "1",
+        "chance": "100%",
+        "cost": "1200 Atramentum",
+        "prerequisites": "Chains of Harrow",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Follie",
+          "scope": "Zorba's Atramentum prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "4aae4826943da19e1f55734c784efce7f39bed99eb04b862beb4ff97896d3709"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint|data:node/venus/vesper-relay",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+      "sourceId": "data:node/venus/vesper-relay",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Follie's Hunt Rotation A, Normal",
+      "fields": {
+        "routeIds": "[\"route:follie-hunt/normal/4ef44a54fba3a4870a336788\"]",
+        "quantity": "1",
+        "chance": "5%",
+        "cost": "None",
+        "prerequisites": "Chains of Harrow",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Follie Chassis Follie's Hunt Rotation A",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "29527e5d8145d089ae6bdfba51c884c31f503ea7029105fa8d61ca7a5007dec4"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint|data:node/venus/vesper-relay-extra",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+      "sourceId": "data:node/venus/vesper-relay-extra",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Follie's Hunt Rotation A, Steel Path",
+      "fields": {
+        "routeIds": "[\"route:follie-hunt/steel-path/4ef44a54fba3a4870a336788\"]",
+        "quantity": "1",
+        "chance": "6%",
+        "cost": "None",
+        "prerequisites": "Chains of Harrow and Steel Path",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2b969073578d56b3531bc91edbc901ca8bb31e686b7b7ff5b2a4be4d39ee8e96"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint|data:vendor/relay/aspirant-zorba",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+      "sourceId": "data:vendor/relay/aspirant-zorba",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Aspirant Zorba Atramentum exchange",
+      "fields": {
+        "routeIds": "[\"route:zorba-follie/4ef44a54fba3a4870a336788\"]",
+        "quantity": "1",
+        "chance": "100%",
+        "cost": "400 Atramentum",
+        "prerequisites": "Chains of Harrow",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Follie",
+          "scope": "Zorba's Atramentum prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f38dc1931744f2852c805a121a73f767f720222a06b3351a8eab31f5ed7513e3"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint|data:node/venus/vesper-relay",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+      "sourceId": "data:node/venus/vesper-relay",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Follie's Hunt Rotation A, Normal",
+      "fields": {
+        "routeIds": "[\"route:follie-hunt/normal/57fe50ec2462abd0db86ca9f\"]",
+        "quantity": "1",
+        "chance": "5%",
+        "cost": "None",
+        "prerequisites": "Chains of Harrow",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Follie Neuroptics Follie's Hunt Rotation A",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f4aa96860af19c983f7e967f14bf394f60cfa1fc023224777b6726532b2755d1"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint|data:node/venus/vesper-relay-extra",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+      "sourceId": "data:node/venus/vesper-relay-extra",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Follie's Hunt Rotation A, Steel Path",
+      "fields": {
+        "routeIds": "[\"route:follie-hunt/steel-path/57fe50ec2462abd0db86ca9f\"]",
+        "quantity": "1",
+        "chance": "6%",
+        "cost": "None",
+        "prerequisites": "Chains of Harrow and Steel Path",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f1c6473969a2007bdfdd519f2108c647e3622369f533298e8e4921046728a0be"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint|data:vendor/relay/aspirant-zorba",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+      "sourceId": "data:vendor/relay/aspirant-zorba",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Aspirant Zorba Atramentum exchange",
+      "fields": {
+        "routeIds": "[\"route:zorba-follie/57fe50ec2462abd0db86ca9f\"]",
+        "quantity": "1",
+        "chance": "100%",
+        "cost": "400 Atramentum",
+        "prerequisites": "Chains of Harrow",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Follie",
+          "scope": "Zorba's Atramentum prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6b4c7bbf39c264299e8769b063376a90e61e3f945f5df0576baaecd8df8b68a2"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint|data:node/venus/vesper-relay",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+      "sourceId": "data:node/venus/vesper-relay",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Follie's Hunt Rotation A, Normal",
+      "fields": {
+        "routeIds": "[\"route:follie-hunt/normal/52390338cd5a2597d9080029\"]",
+        "quantity": "1",
+        "chance": "5%",
+        "cost": "None",
+        "prerequisites": "Chains of Harrow",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Follie Systems Follie's Hunt Rotation A",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ccf3e9702c64c17ac15c556782ae919743d42b1c38b5fea835a7fb1d2f283d8d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint|data:node/venus/vesper-relay-extra",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+      "sourceId": "data:node/venus/vesper-relay-extra",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Follie's Hunt Rotation A, Steel Path",
+      "fields": {
+        "routeIds": "[\"route:follie-hunt/steel-path/52390338cd5a2597d9080029\"]",
+        "quantity": "1",
+        "chance": "6%",
+        "cost": "None",
+        "prerequisites": "Chains of Harrow and Steel Path",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a40fbb3024bc91b698489030ecf91d2d49a7d399ac16cb5f61e0e7a29091572b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint|data:vendor/relay/aspirant-zorba",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+      "sourceId": "data:vendor/relay/aspirant-zorba",
+      "scope": "follie-blueprint",
+      "status": "verified",
+      "disposition": "Aspirant Zorba Atramentum exchange",
+      "fields": {
+        "routeIds": "[\"route:zorba-follie/52390338cd5a2597d9080029\"]",
+        "quantity": "1",
+        "chance": "100%",
+        "cost": "400 Atramentum",
+        "prerequisites": "Chains of Harrow",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+          "scope": "Follie's Hunt and Aspirant Zorba access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Follie",
+          "scope": "Zorba's Atramentum prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3d699895c6413427c4bbda8ca62e1c006b727324561025392a4f785f50d291d5"
     }
   ]
 }

@@ -488,6 +488,13 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: PvP and Duelling")
             ? "permanent" : "unknown";
     }
+    if (route.availability === "available" && route.prerequisites.some(p => p.id === "quest_chains_of_harrow")
+        && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Follie(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 42: The Shadowgrapher" && e.confidence === "verified")
+        && ((route.sourceKind === "mission" && route.context.nodeId === "data:node/venus/vesper-relay" && route.context.rotation === "A")
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/relay/aspirant-zorba"
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Follie acquisition" && e.confidence === "verified"))))
+        return "permanent";
     if (route.availability === "available"
         && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 38: Warframe: 1999" && e.confidence === "verified")
