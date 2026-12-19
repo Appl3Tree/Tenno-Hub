@@ -793,6 +793,305 @@
         "data:node/duviri/endless-tier-6",
         "data:quest/vors-prize"
       ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint",
+      "name": "Akbronco Blueprint",
+      "page": "Akbronco",
+      "revision": 2789993,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Akimbo/AkimboShotGun",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint",
+      "name": "Ankyros Blueprint",
+      "page": "Ankyros",
+      "revision": 2796787,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Gauntlet/Gauntlet",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint",
+      "name": "Ballistica Blueprint",
+      "page": "Ballistica",
+      "revision": 2817259,
+      "price": 40000,
+      "result": "/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint",
+      "name": "Boltor Blueprint",
+      "page": "Boltor",
+      "revision": 2816869,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Rifle/BoltoRifle",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint",
+      "name": "Bronco Blueprint",
+      "page": "Bronco",
+      "revision": 2817267,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Pistol/HandShotGun",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint",
+      "name": "Dual Skana Blueprint",
+      "page": "Dual_Skana",
+      "revision": 2721148,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualShortSword",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint",
+      "name": "Dual Zoren Blueprint",
+      "page": "Dual_Zoren",
+      "revision": 2825398,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Axe/DualAxeWeapon",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint",
+      "name": "Fragor Blueprint",
+      "page": "Fragor",
+      "revision": 2761795,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint",
+      "name": "Furis Blueprint",
+      "page": "Furis",
+      "revision": 2817271,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Pistol/AutoPistol",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint",
+      "name": "Gram Blueprint",
+      "page": "Gram",
+      "revision": 2644247,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/GreatSword/GreatSword",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint",
+      "name": "Hikou Blueprint",
+      "page": "Hikou",
+      "revision": 2785078,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/ThrowingWeapons/TennoStars",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint",
+      "name": "Hind Blueprint",
+      "page": "Hind",
+      "revision": 2791912,
+      "price": 40000,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/BurstRifle/GrnBurstRifle",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint",
+      "name": "Karak Blueprint",
+      "page": "Karak",
+      "revision": 2777055,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrineerM16Homage/GrineerM16Rifle",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint",
+      "name": "Kestrel Blueprint",
+      "page": "Kestrel",
+      "revision": 2786836,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint",
+      "name": "Kogake Blueprint",
+      "page": "Kogake",
+      "revision": 2785126,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/BrassKnuckles/BrassKnuckles",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint",
+      "name": "Kunai Blueprint",
+      "page": "Kunai",
+      "revision": 2817275,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint",
+      "name": "Latron Blueprint",
+      "page": "Latron",
+      "revision": 2816884,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint",
+      "name": "Magistar Blueprint",
+      "page": "Magistar",
+      "revision": 2817301,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Maces/PaladinMace/PaladinMaceWeapon",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint",
+      "name": "Orthos Blueprint",
+      "page": "Orthos",
+      "revision": 2693272,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Polearms/PolearmWeapon",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint",
+      "name": "Scindo Blueprint",
+      "page": "Scindo",
+      "revision": 2693270,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Axe/AxeWeapon",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint",
+      "name": "Sonicor Blueprint",
+      "page": "Sonicor",
+      "revision": 2818041,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Corpus/Pistols/CrpAirPistol/CrpAirPistolArray",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint",
+      "name": "Stug Blueprint",
+      "page": "Stug",
+      "revision": 2817283,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint",
+      "name": "Vectis Blueprint",
+      "page": "Vectis",
+      "revision": 2827263,
+      "price": 40000,
+      "result": "/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
     }
   ]
 }

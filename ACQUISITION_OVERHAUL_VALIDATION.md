@@ -675,3 +675,7 @@ Thirteen Junction rewards and the Burston quest inbox are now recorded with exac
 ## Multi-method weapon blueprint checkpoint
 
 Eleven exact blueprints now have complete scoped reviews for their distinct Market, Circuit and Junction or quest opportunities. Candidate audit, six focused tests, scoped ESLint, TypeScript and progress checks pass. One-time rewards remain excluded from repeatable farming recommendations.
+
+## Market/Circuit blueprint pair checkpoint
+
+Twenty-three additional pairs have complete scoped reviews. Candidate audit, progress check, seven focused tests and scoped lint pass.

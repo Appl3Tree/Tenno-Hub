@@ -12,7 +12,7 @@ const items = new Map(gunzipSync(readFileSync(dir + "candidate-items.v1.jsonl.gz
 const ledger = JSON.parse(readFileSync(dir + "research-reviews.v1.json", "utf8"));
 const certificates = JSON.parse(readFileSync(dir + "item-certifications.v1.json", "utf8"));
 for (const entry of snapshot.entries) {
-    if (!("multiSources" in entry)) continue;
+    if (!("multiSources" in entry) || certificates.items.some((c: { itemId: string }) => c.itemId === entry.itemId)) continue;
     const selected = routes.filter(r => r.rewardItemId === entry.itemId).sort((a,b) => a.id.localeCompare(b.id));
     const market = selected.find(r => r.sourceId === "data:market/credits");
     const item = items.get(entry.itemId);
@@ -31,6 +31,10 @@ for (const entry of snapshot.entries) {
                 : "https://www.warframe.com/droptables",
             scope: "Distinct documented reward opportunity: " + r.sourceId, version: "Pinned source snapshot" })),
     ];
+    if (["Furis Blueprint", "Boltor Blueprint", "Fragor Blueprint"].includes(entry.name)) {
+        evidence.push({ url: "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+            scope: "Junction grants the built weapon, not its blueprint", version: "Update 39" });
+    }
     const keys: string[] = [];
     for (const source of new Set(selected.map(r => r.sourceId))) {
         const key = entry.itemId + "|" + source;
@@ -47,6 +51,8 @@ for (const entry of snapshot.entries) {
         review.fingerprint = researchFingerprint(group);
         review.disposition = "Distinct documented blueprint acquisition";
         review.fields.scope = "Exact reward identity, quantity, access, availability and alternatives reviewed.";
+        if (["Furis Blueprint", "Boltor Blueprint", "Fragor Blueprint"].includes(entry.name))
+            review.fields.scope = "The Junction grants the built weapon. The official Update 39 notes resolve the older blueprint wording.";
         review.evidence = [...review.evidence, ...evidence];
         review.nextAction = "Recheck pinned evidence when the source changes.";
         keys.push(key);

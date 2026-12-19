@@ -189,7 +189,9 @@ const report = {
         creditWeaponBlueprintInventory: (() => {
             const inventory = JSON.parse(readFileSync(dir + "credit-weapon-blueprint-review-queue.v1.json", "utf8")) as { entries: { itemId: string }[] };
             const pinned = JSON.parse(readFileSync(dir + "credit-blueprint-certifications.v1.json", "utf8")) as { entries: { itemId: string; consumed?: boolean }[] };
-            const done = new Set(pinned.entries.filter(e => e.consumed).map(e => e.itemId));
+            const certificates = JSON.parse(readFileSync(dir + "item-certifications.v1.json", "utf8")) as { items: { itemId: string }[] };
+            const verified = new Set(certificates.items.map(e => e.itemId));
+            const done = new Set(pinned.entries.filter(e => e.consumed && verified.has(e.itemId)).map(e => e.itemId));
             return { total: inventory.entries.length, certified: inventory.entries.filter(e => done.has(e.itemId)).length,
                 remaining: inventory.entries.filter(e => !done.has(e.itemId)).length };
         })(),

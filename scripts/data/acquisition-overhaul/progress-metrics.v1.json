@@ -5,19 +5,19 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 168,
+    "certifiedAcquisition": 191,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 1089,
-    "remainingUnverified": 23466,
+    "fullyVerifiedIncludingNonItems": 1112,
+    "remainingUnverified": 23443,
     "statuses": {
       "pending": 18777,
-      "in progress": 4686,
-      "verified": 1089,
+      "in progress": 4663,
+      "verified": 1112,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13886,
     "unprovenStructuralPath": 21740,
-    "unknownAcquisitionDisposition": 23466,
+    "unknownAcquisitionDisposition": 23443,
     "noRecordedMethodExcludingNonItems": 12965,
     "blockedAcquisition": 3
   },
@@ -40,7 +40,7 @@
     "burstonQuestRewardAdded": 1,
     "junctionWeaponRewardsAdded": 13,
     "circuitBlueprintSlotsCorrected": 29,
-    "creditBlueprintsCertified": 83,
+    "creditBlueprintsCertified": 106,
     "radiantProfitTakerSlotsReviewed": 8,
     "radiantVoidStormRewardsCorrected": 45,
     "radiantMissionIdentityCorrections": 29,
@@ -112,19 +112,19 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4686,
-      "verified": 1089,
+      "in progress": 4663,
+      "verified": 1112,
       "blocked": 3,
       "pending": 18777
     },
     "creditWeaponBlueprintInventory": {
       "total": 136,
-      "certified": 80,
-      "remaining": 56
+      "certified": 103,
+      "remaining": 33
     },
-    "itemCompletionPercent": 4.435,
-    "scopedFieldReviews": 12424,
-    "reviewedRoutes": 15196,
+    "itemCompletionPercent": 4.529,
+    "scopedFieldReviews": 12447,
+    "reviewedRoutes": 15219,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -137,8 +137,8 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 1089,
-      "unverified": 23466,
+      "verified": 1112,
+      "unverified": 23443,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
@@ -162,8 +162,8 @@
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 12424,
-      "reviewedRoutes": 15196,
+      "scopedFieldReviews": 12447,
+      "reviewedRoutes": 15219,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
@@ -404,8 +404,8 @@
     },
     "Components": {
       "identities": 2258,
-      "verified": 93,
-      "unverified": 2165,
+      "verified": 116,
+      "unverified": 2142,
       "noRecordedMethod": 353
     },
     "Resources": {

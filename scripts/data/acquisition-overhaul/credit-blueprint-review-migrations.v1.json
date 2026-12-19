@@ -416,6 +416,121 @@
       "key": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:market/credits",
       "from": "67c4eb0d056a4c25f25a1f02b14704795c56fcbdeaa026a2ad1089399d0e06da",
       "to": "82a3bccbd4ab61e88fee8fe0ecf25d83769c3965bcded567e3682a4f99652a08"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint|data:market/credits",
+      "from": "c29b84e8a9e1d42608e1b22b510be05a6b234aba347cf548546e700da6f19934",
+      "to": "85f82a7116d839695d7014009ea4c5eebd7faa3835ce4748c1831a2fdb4a4dda"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint|data:market/credits",
+      "from": "7958672a7b533631d8ac67d857f181d64705b325467e323c8f17d9b7c9999f82",
+      "to": "0d10355edfbf6fb26a6b65b4055541b521adb6e2643b5c351e76c7cc30961f72"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint|data:market/credits",
+      "from": "c53f8c86485db2ca12b930dbc5d1323c43cc2a23ba0cb586306be73baf8a98ee",
+      "to": "c7952db8b203e424b3c183b0fc2e0c4429a84d6dc6579df4a059dbf6904ce981"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint|data:market/credits",
+      "from": "660f89c92e4695a2372a16a4e0109033eab01d8a90a27e8afea38e235c52a27e",
+      "to": "e2db05a9bfea2268fcae8523da4467613be70c389a9eb27a8c84b15d56aae254"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint|data:market/credits",
+      "from": "5543633b935063ca8f5e2083f6093470ba749ba86a9f37a9a2a98bfd8b40b2b4",
+      "to": "683e6756a94eee14c8cab99f3b594063897677861e065d49a4ecc592ce4110f4"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint|data:market/credits",
+      "from": "d49f49fc6893286feba5afe385983ca2eb17483b15cb6802c2fa735d237058ff",
+      "to": "6a386424215ac5c5d8a1e9fce998a72e53e4cb519ba9b0bf3dd51f05ed07c878"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint|data:market/credits",
+      "from": "ce095073f68b52ad2a18617b748b158dcc0f9ce45e20097d9c254ca7cab221b5",
+      "to": "fe819ba5cc7fa450cf8159654ecdf883379c95665157fe903aaf6a707e1f2459"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint|data:market/credits",
+      "from": "ba7a4f566db9a2bff82708c56e42dd631c90321ed53cd0fa5272b48cfcc5588b",
+      "to": "166b99fd42af05e1937e453ac9ae4d7e4bb5640a43045a4f776b98ef0572a52d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint|data:market/credits",
+      "from": "3d16c663e980ff1fac77cc3083781fc7b86e40e498b8d6d99b9574eb77eee728",
+      "to": "255eeb36a5b3fc03486c49159a8495171faff85698cc145f76dcbecf0a4e2e29"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint|data:market/credits",
+      "from": "42b456d9dac055aa3562aa16244e4bbeb9e3fbc1aec8b448355a1c5cfd86bfc3",
+      "to": "a16be517782f04936a18f7ce99aa181079e79e4f258ffeebd694869f6ee21d92"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint|data:market/credits",
+      "from": "6f705daad99415ada691a0681258d59ff97fd735f9f35c095e4f77fbbe4a0e40",
+      "to": "e7c75ced58f55b97041b343d1fc7cd8a84217332578eaab113b37bc9f9564434"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint|data:market/credits",
+      "from": "afb99eb4a090a9ffee3a22050ba5e3ae29d48627c7958c0e461235e57b64bb12",
+      "to": "919b33771ab02a3a1d2ce6daa3b3900c7638f0dfe3e5db8964b49d890e9467bd"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint|data:market/credits",
+      "from": "28a3fee18400c9329d930ad84598b4912bd28002a5e96b71159394d36098fc55",
+      "to": "2ccb6d958097f32bc302c14bdf9fac3d20aad5290b2c7bd735749e656d4ea79d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint|data:market/credits",
+      "from": "ad999ea7a6c4a8bd45164bac52e09d9e8bc28be326e8bc15fcba6aed9de494b1",
+      "to": "634d33474b999d72013272757fad6e1ef0d84297e376e15b5677a8d5610a0e6b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint|data:market/credits",
+      "from": "3d21b777e328577d295ba7f0ec1b5359073020815c6fd730c93b1ddd1ba4a755",
+      "to": "74f496e7169fbec0cb724707f46ee63baaca75bf94e54e4ca1edda894eacabba"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint|data:market/credits",
+      "from": "91dc6e21f9ecf7cec5a148fffa46bbc0c32f5c14a0cab67bffdccac1b604cc8f",
+      "to": "b145c1e5c0a6a359bee1d55acf8a39292e5a268cf800f330a25b5e34e8e5e9d1"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint|data:market/credits",
+      "from": "e0829c041d3a28464263dcc1e0e825a6d1645eb2aa3b9007e138da2cf5e734f4",
+      "to": "bfb40a2002ebb892dfd5ef0b8d8ac5636d31e90a45c1777e7fcbd059a5c4fae2"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint|data:market/credits",
+      "from": "6ed1c7ee960a26e3c6b27ee9872133c1b45ce053cb78ec719706d72e39a945cb",
+      "to": "53bea3b9cdcbf32608ff831efa7968bd076f2da4a192fe9b1cbf556d3b8870cf"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint|data:market/credits",
+      "from": "2515e4dd1d59563b67d72957d7883633b2f397203da90ca35e6a82f21f07f9ca",
+      "to": "a7b8d3b5a14c113b3633963dcd62e45e3525b45cea23c47225a13e7a3d605a92"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint|data:market/credits",
+      "from": "cd8bef72c7ea2b95c47632435ea2e66c49b3da8d1e7a2a9fbb37c7d1e9205e95",
+      "to": "f2ed20b26e8bd2662dd4240b20a31c35379bf5bb18ed689bd76b82e8dda074f0"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint|data:market/credits",
+      "from": "751bd99b6aaf34fe681a9e6fa0f42dccbbba59c7dfaecca4c8d4a7b250398861",
+      "to": "04b182c4c6094d491d880fcab4afa0a4eb8a32a279728c82f75642346b52ec4c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint|data:market/credits",
+      "from": "29ef7ae525c70d24a70c50275f648ae5c1f53d452068e52ffa7ecb60db27e989",
+      "to": "0ec9699f397c7c0fa7237386b4c3b1bbe3ecca9fd06b5384a9897fb288e7fee5"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:market/credits",
+      "from": "2b12632ae4a6eaa22506798774a8b6d55cb75297aba8eb4b75ebb4180c86cd4a",
+      "to": "dec382edd8861b1c8d416502880bc2ea34e8ef8a8e8d1f77c38e209769f2eb69"
     }
   ]
 }

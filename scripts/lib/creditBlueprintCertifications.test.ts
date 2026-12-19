@@ -18,6 +18,11 @@ describe("credit blueprint acquisitions", () => {
             if ("multiSources" in entry) expect(routes.filter(r => r.rewardItemId === entry.itemId).map(r => r.sourceId).sort()).toEqual(entry.multiSources);
         }
     });
+    it("rejects missing alternative methods for a certified blueprint", () => {
+        const entry = snapshot.entries.find(e => "multiSources" in e)!;
+        expect(() => reconcileCreditBlueprintCertifications(routes.filter(r => !(r.rewardItemId === entry.itemId
+            && r.sourceId !== "data:market/credits")), bytes)).toThrow();
+    });
     it("rejects duplicate or altered purchases", () => {
         const route = routes.find(r => r.rewardItemId === snapshot.entries[0]!.itemId)!;
         expect(() => reconcileCreditBlueprintCertifications([...routes, route], bytes)).toThrow();

@@ -1776,7 +1776,7 @@ for (const recipe of Object.values(auditRecipes).flat()) {
 }
 if (candidate) {
     if (creditBlueprintMigrations?.schemaVersion !== 1 || !creditBlueprintMigrations.reason
-        || creditBlueprintByKey.size !== 83) throw new Error("Invalid credit blueprint review migrations.");
+        || creditBlueprintByKey.size !== 106) throw new Error("Invalid credit blueprint review migrations.");
     for (const m of creditBlueprintMigrations.migrations) {
         const group = routeFacts.get(m.key) as AcquisitionRoute[] | undefined;
         const previous = group?.map(r => ({ ...r, prerequisitesDisposition: "unknown",

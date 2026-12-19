@@ -3671,6 +3671,619 @@
         }
       ],
       "fingerprint": "6ee848b52009aac6080ad065fdbf7c0ad40207915b3eb1d8104c42b11d1cc514"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Akbronco?oldid=2789993",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2789993"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "6a90a05468dc0f3339d995316a7a7977a682c071ad2fbf1972ff68f172745f2a"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ankyros?oldid=2796787",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2796787"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "9e998aedba56857cc5de9537bda3f47f1e0b505ed5deb0d55ce26eee3613056d"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ballistica?oldid=2817259",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817259"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "50c6971ecf37f25d4ab48f2f612c46140ce531441bf3a0a286a7afaad921c00d"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Boltor?oldid=2816869",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2816869"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Junction grants the built weapon, not its blueprint",
+          "version": "Update 39"
+        }
+      ],
+      "fingerprint": "cf2a6f70f688ab4b487b08843dcc34106e7cffed220e48c7282bf9cb52637298"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Bronco?oldid=2817267",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817267"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "221eb0543713144145379a26ab4e051973958012a8beb1d03bc25de6f4ffb7ec"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Skana?oldid=2721148",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2721148"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "3636564b087da4abec61a0213902438dd05056462f0a80ac29127fe8edaef7c0"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Zoren?oldid=2825398",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2825398"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "c289832ff7f35abf2d188621472d708638e09ce0edd092d9b4b88463a9fce46b"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fragor?oldid=2761795",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2761795"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Junction grants the built weapon, not its blueprint",
+          "version": "Update 39"
+        }
+      ],
+      "fingerprint": "7a6e9b601d57ef8f34324b84ce8ea66fdb0fcf31fffc10e661961ae07962af69"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Furis?oldid=2817271",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817271"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Junction grants the built weapon, not its blueprint",
+          "version": "Update 39"
+        }
+      ],
+      "fingerprint": "bb3e24a68c7d887f27f860243a1939df647e801b44d5f0d153022df8c727f921"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Gram?oldid=2644247",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2644247"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "53a303a47166a6469b3769e35c4304b136a8c0ef22f9ce9fc40328a716d2c160"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Hikou?oldid=2785078",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785078"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "1dd9b21ccbc84854011b9c3900326438b55e6c7d645367be2066747251099961"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Hind?oldid=2791912",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2791912"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "9c49b78645ad06851692bed0105e328885ac4893d170cf986675924e4aacfafc"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Karak?oldid=2777055",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2777055"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "1e169d04bd3e5b38ec6aec3d3292fe4c8654a302373a98d5afecdd55b0da82a8"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Kestrel?oldid=2786836",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2786836"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "a972e96276199ca05d26a3e9a69ab8f032ddce69befcf81eb884d08d90767555"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Kogake?oldid=2785126",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785126"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "f3e109b042e21039a25ae2b58cf646003e30e90872803bef670b467e3d55ad8c"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Kunai?oldid=2817275",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817275"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "e34d3f7e7af04cbbaba1f62734e4777a689ccb79b8db8038f76e5d482662e1f6"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Latron?oldid=2816884",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2816884"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "4c443bb1fe3782b5540747446b2a4058f636bd9decc77c8b70cadb5d7909998e"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Magistar?oldid=2817301",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817301"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "6104b990a5ba0ea28d6d1f21fac5d6587fdb0ac25c5eb29e10f1e5dedce9e4ed"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Orthos?oldid=2693272",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2693272"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "a7aafc0b2fdb65ca3aeb01b6b4dc8eef6950d2cc53a4aca6bca861e8628ec43c"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Scindo?oldid=2693270",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2693270"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "5889d9c9b8aad6af1f71b9a8207f2ba30f83c594a7dcf6f2ecab39fe6bebeaf5"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Sonicor?oldid=2818041",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2818041"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "93b6f1b7330145daa14f0a419aa25de99b2f2c8a55ff3f03618eaa0484fe0c55"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Stug?oldid=2817283",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817283"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "3cb08411e6bdfa577a4b0cf664d196f4e3e88ecb09a7cd81d6952725a813d35a"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:market/credits"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Vectis?oldid=2827263",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2827263"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "4311b1707aed3f8ff6e6ef3d29cd8aa73bd18777fa17c2381441d4b645077efc"
     }
   ]
 }

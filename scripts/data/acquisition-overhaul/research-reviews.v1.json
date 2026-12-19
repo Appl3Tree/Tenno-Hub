@@ -37044,14 +37044,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -37073,11 +37074,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Kestrel Blueprint at items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kestrel?oldid=2786836",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2786836"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "ad999ea7a6c4a8bd45164bac52e09d9e8bc28be326e8bc15fcba6aed9de494b1"
+      "fingerprint": "634d33474b999d72013272757fad6e1ef0d84297e376e15b5677a8d5610a0e6b"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint|data:market/credits",
@@ -37256,14 +37272,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -37285,11 +37302,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Hikou Blueprint at items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hikou?oldid=2785078",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785078"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "6f705daad99415ada691a0681258d59ff97fd735f9f35c095e4f77fbbe4a0e40"
+      "fingerprint": "e7c75ced58f55b97041b343d1fc7cd8a84217332578eaab113b37bc9f9564434"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint|data:market/credits",
@@ -37400,14 +37432,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":40000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -37429,11 +37462,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Ballistica Blueprint at items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ballistica?oldid=2817259",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817259"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "c53f8c86485db2ca12b930dbc5d1323c43cc2a23ba0cb586306be73baf8a98ee"
+      "fingerprint": "c7952db8b203e424b3c183b0fc2e0c4429a84d6dc6579df4a059dbf6904ce981"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint|data:market/credits",
@@ -37884,14 +37932,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -37913,11 +37962,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Ankyros Blueprint at items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Ankyros?oldid=2796787",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2796787"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "7958672a7b533631d8ac67d857f181d64705b325467e323c8f17d9b7c9999f82"
+      "fingerprint": "0d10355edfbf6fb26a6b65b4055541b521adb6e2643b5c351e76c7cc30961f72"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:market/credits",
@@ -38509,14 +38573,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -38538,11 +38603,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Gram Blueprint at items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Gram?oldid=2644247",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2644247"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "42b456d9dac055aa3562aa16244e4bbeb9e3fbc1aec8b448355a1c5cfd86bfc3"
+      "fingerprint": "a16be517782f04936a18f7ce99aa181079e79e4f258ffeebd694869f6ee21d92"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint|data:market/credits",
@@ -38662,14 +38742,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -38691,11 +38772,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Kunai Blueprint at items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kunai?oldid=2817275",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817275"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "91dc6e21f9ecf7cec5a148fffa46bbc0c32f5c14a0cab67bffdccac1b604cc8f"
+      "fingerprint": "b145c1e5c0a6a359bee1d55acf8a39292e5a268cf800f330a25b5e34e8e5e9d1"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint|data:market/credits",
@@ -40250,14 +40346,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "The Junction grants the built weapon. The official Update 39 notes resolve the older blueprint wording."
       },
       "evidence": [
         {
@@ -40279,11 +40376,31 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Furis Blueprint at items:/Lotus/Types/Recipes/Weapons/FurisBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Furis?oldid=2817271",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817271"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Junction grants the built weapon, not its blueprint",
+          "version": "Update 39"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "3d16c663e980ff1fac77cc3083781fc7b86e40e498b8d6d99b9574eb77eee728"
+      "fingerprint": "255eeb36a5b3fc03486c49159a8495171faff85698cc145f76dcbecf0a4e2e29"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint|data:market/credits",
@@ -40330,14 +40447,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -40359,11 +40477,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Karak Blueprint at items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Karak?oldid=2777055",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2777055"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "28a3fee18400c9329d930ad84598b4912bd28002a5e96b71159394d36098fc55"
+      "fingerprint": "2ccb6d958097f32bc302c14bdf9fac3d20aad5290b2c7bd735749e656d4ea79d"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint|data:market/credits",
@@ -40747,14 +40880,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -40776,11 +40910,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Kogake Blueprint at items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kogake?oldid=2785126",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785126"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "3d21b777e328577d295ba7f0ec1b5359073020815c6fd730c93b1ddd1ba4a755"
+      "fingerprint": "74f496e7169fbec0cb724707f46ee63baaca75bf94e54e4ca1edda894eacabba"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:market/credits",
@@ -41112,14 +41261,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -41141,11 +41291,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Bronco Blueprint at items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Bronco?oldid=2817267",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817267"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "5543633b935063ca8f5e2083f6093470ba749ba86a9f37a9a2a98bfd8b40b2b4"
+      "fingerprint": "683e6756a94eee14c8cab99f3b594063897677861e065d49a4ecc592ce4110f4"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint|data:market/credits",
@@ -41204,14 +41369,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -41233,11 +41399,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Latron Blueprint at items:/Lotus/Types/Recipes/Weapons/LatronBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Latron?oldid=2816884",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2816884"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "e0829c041d3a28464263dcc1e0e825a6d1645eb2aa3b9007e138da2cf5e734f4"
+      "fingerprint": "bfb40a2002ebb892dfd5ef0b8d8ac5636d31e90a45c1777e7fcbd059a5c4fae2"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint|data:market/credits",
@@ -41336,14 +41517,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -41365,11 +41547,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Akbronco Blueprint at items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Akbronco?oldid=2789993",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2789993"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "c29b84e8a9e1d42608e1b22b510be05a6b234aba347cf548546e700da6f19934"
+      "fingerprint": "85f82a7116d839695d7014009ea4c5eebd7faa3835ce4748c1831a2fdb4a4dda"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint|data:market/credits",
@@ -42313,14 +42510,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -42342,25 +42540,41 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Stug Blueprint at items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Stug?oldid=2817283",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817283"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "29ef7ae525c70d24a70c50275f648ae5c1f53d452068e52ffa7ecb60db27e989"
+      "fingerprint": "0ec9699f397c7c0fa7237386b4c3b1bbe3ecca9fd06b5384a9897fb288e7fee5"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":40000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -42382,11 +42596,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Hind Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Hind?oldid=2791912",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2791912"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "afb99eb4a090a9ffee3a22050ba5e3ae29d48627c7958c0e461235e57b64bb12"
+      "fingerprint": "919b33771ab02a3a1d2ce6daa3b3900c7638f0dfe3e5db8964b49d890e9467bd"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint|data:market/credits",
@@ -42557,14 +42786,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -42586,25 +42816,41 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Orthos Blueprint at items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Orthos?oldid=2693272",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2693272"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "2515e4dd1d59563b67d72957d7883633b2f397203da90ca35e6a82f21f07f9ca"
+      "fingerprint": "a7b8d3b5a14c113b3633963dcd62e45e3525b45cea23c47225a13e7a3d605a92"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -42626,11 +42872,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Dual Skana Blueprint at items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Skana?oldid=2721148",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2721148"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "d49f49fc6893286feba5afe385983ca2eb17483b15cb6802c2fa735d237058ff"
+      "fingerprint": "6a386424215ac5c5d8a1e9fce998a72e53e4cb519ba9b0bf3dd51f05ed07c878"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint|data:market/credits",
@@ -42689,14 +42950,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":40000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -42718,11 +42980,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Vectis Blueprint at items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vectis?oldid=2827263",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2827263"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "2b12632ae4a6eaa22506798774a8b6d55cb75297aba8eb4b75ebb4180c86cd4a"
+      "fingerprint": "dec382edd8861b1c8d416502880bc2ea34e8ef8a8e8d1f77c38e209769f2eb69"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint|data:market/credits",
@@ -42769,14 +43046,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "The Junction grants the built weapon. The official Update 39 notes resolve the older blueprint wording."
       },
       "evidence": [
         {
@@ -42798,11 +43076,31 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Boltor Blueprint at items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Boltor?oldid=2816869",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2816869"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Junction grants the built weapon, not its blueprint",
+          "version": "Update 39"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "660f89c92e4695a2372a16a4e0109033eab01d8a90a27e8afea38e235c52a27e"
+      "fingerprint": "e2db05a9bfea2268fcae8523da4467613be70c389a9eb27a8c84b15d56aae254"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint|data:market/credits",
@@ -42861,14 +43159,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -42890,11 +43189,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Dual Zoren Blueprint at items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Zoren?oldid=2825398",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2825398"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "ce095073f68b52ad2a18617b748b158dcc0f9ce45e20097d9c254ca7cab221b5"
+      "fingerprint": "fe819ba5cc7fa450cf8159654ecdf883379c95665157fe903aaf6a707e1f2459"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint|data:market/credits",
@@ -43205,14 +43519,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -43234,25 +43549,41 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Magistar Blueprint at items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Magistar?oldid=2817301",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817301"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "6ed1c7ee960a26e3c6b27ee9872133c1b45ce053cb78ec719706d72e39a945cb"
+      "fingerprint": "53bea3b9cdcbf32608ff831efa7968bd076f2da4a192fe9b1cbf556d3b8870cf"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "The Junction grants the built weapon. The official Update 39 notes resolve the older blueprint wording."
       },
       "evidence": [
         {
@@ -43274,11 +43605,31 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Fragor Blueprint at items:/Lotus/Types/Recipes/Weapons/HammerBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fragor?oldid=2761795",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2761795"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Junction grants the built weapon, not its blueprint",
+          "version": "Update 39"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "ba7a4f566db9a2bff82708c56e42dd631c90321ed53cd0fa5272b48cfcc5588b"
+      "fingerprint": "166b99fd42af05e1937e453ac9ae4d7e4bb5640a43045a4f776b98ef0572a52d"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint|data:market/credits",
@@ -43337,14 +43688,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -43366,11 +43718,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Scindo Blueprint at items:/Lotus/Types/Recipes/Weapons/AxeBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Scindo?oldid=2693270",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2693270"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "cd8bef72c7ea2b95c47632435ea2e66c49b3da8d1e7a2a9fbb37c7d1e9205e95"
+      "fingerprint": "f2ed20b26e8bd2662dd4240b20a31c35379bf5bb18ed689bd76b82e8dda074f0"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint|data:market/credits",
@@ -44033,14 +44400,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -44062,11 +44430,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Sonicor Blueprint at items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Sonicor?oldid=2818041",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2818041"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "751bd99b6aaf34fe681a9e6fa0f42dccbbba59c7dfaecca4c8d4a7b250398861"
+      "fingerprint": "04b182c4c6094d491d880fcab4afa0a4eb8a32a279728c82f75642346b52ec4c"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint|data:market/credits",
@@ -125398,6 +125781,826 @@
       ],
       "reviewedAt": "2026-12-18",
       "fingerprint": "d88819b59abe9fa97788c6861e66cec3cf2984e5235cd01fe2b30e1eb1f57342",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:a4190a9ef6c26cffc2cc30ce\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Akbronco?oldid=2789993",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2789993"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "074c7e9154051164e5ce6fb878448cd234ec3c0777975103f2f11ac83da241f1",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:41030d5dc6ba8b944d354b13\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ankyros?oldid=2796787",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2796787"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "82878f2a286d08d22d6c085c720ceb9b409a5565d4b32d6b43eccc7e46db1032",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:9cf916cca91d2b56ebb43e7f\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Ballistica?oldid=2817259",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817259"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "47e0bd696356947a601d1c2dc738a05a2c7a8497a00d46379b450fe733359994",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:0863261b43f4f7cb8adffa64\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "The Junction grants the built weapon. The official Update 39 notes resolve the older blueprint wording."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Boltor?oldid=2816869",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2816869"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Junction grants the built weapon, not its blueprint",
+          "version": "Update 39"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5518cd7fcd076f99d23ae76136719833e1aa8e70dd32f7018d1a094ed634c035",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:e4d99c551f9581081c20fd0c\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Bronco?oldid=2817267",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817267"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "049877c5d3e3c2128669f03288f8dfe716d64ae87677b89bf14403a401916898",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:4fa9b2c96d4f09e6bf5cfc15\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Skana?oldid=2721148",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2721148"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "796a51095ae5cc2cfdb7674f07083a39543a5eb765bb3a9ff240f13ca06c8a53",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:947be6f61e233b8a2d0f7805\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Zoren?oldid=2825398",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2825398"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "735514bdded3e03fe7a9fec7d82c8e3fad364aa8f5f4ea5709317af15016822b",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:ff1d6cf7dbae6b2efa567a43\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "The Junction grants the built weapon. The official Update 39 notes resolve the older blueprint wording."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fragor?oldid=2761795",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2761795"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Junction grants the built weapon, not its blueprint",
+          "version": "Update 39"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cde677f6d0b0b88a4f13a11aaf4554dfb786b9abfd5d866c8b9a274813981fe5",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:1b981e5928c87254fe1f81dc\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "The Junction grants the built weapon. The official Update 39 notes resolve the older blueprint wording."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Furis?oldid=2817271",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817271"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Junction grants the built weapon, not its blueprint",
+          "version": "Update 39"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "843bb867fd3170560ed9bf1f2ccee955ae9dad9611c2bbc1c88a3d1c5cfc8314",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:53265c4411d53df53efaaad4\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Gram?oldid=2644247",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2644247"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "99dab0d815b2c00219c82f9c79792de88eccf44a8d8c1e02daf8f927995df737",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:a071a786ecaedf0e9be83f91\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Hikou?oldid=2785078",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785078"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6de6a8bb505d7bc09d0eda4fc005a0c9f83395cccb8474c34e10e1626b72ec72",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:c2d6ee85d067a31624e981f7\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Hind?oldid=2791912",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2791912"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "687887844f015521e09dc4d8ebcfb925cf0425e6e6fc500a9adeeac49646ca3b",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:8824ca5887d0375f9326a23d\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Karak?oldid=2777055",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2777055"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6a865eb3a7fc1c9c11ad75e97cb977d3e4ae0507b14c8ceb5648677a367ebe66",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:fba285e97f6ab9e4b17b2bc3\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Kestrel?oldid=2786836",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2786836"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e4509c537cefcf82729506944aa8cf2c258e5e6a740e250adbf418155b6326a9",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:7926b97ba66ff5c24b4f7776\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Kogake?oldid=2785126",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785126"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8da90a4ee6183ef998717e5521c85adcba4e3e97c9ca56bd77af850cc51dcc1c",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:751b382ccea498366494856c\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Kunai?oldid=2817275",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817275"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "97af790a60a3360763635853758f458fa787e61ad8f0970cdaebabda77eb512e",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:d43a2c5061220d9cafe762be\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Latron?oldid=2816884",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2816884"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "948fdd00183b6636b7823ab046a22a063ac6ed2d5335519d4441da11d392c09a",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:25d189e26b7075e5d0e8e5d0\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Magistar?oldid=2817301",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817301"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e9488ceef97c8911cc097c8bd5e2414bc13ad99187909ffacbc69fe762429d08",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:9d85f78d6990142ecd5f7462\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Orthos?oldid=2693272",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2693272"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9173fe0a85174d41d26e2f2efc5b5852a825c3b830dc8654dbe34a54d29e1c8e",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:16afbd92931b322da5c1a4e3\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Scindo?oldid=2693270",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2693270"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a819ae6e60e25a9ed0b8bf2336d2e45f82396540a6685b8bb145626931da2165",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:1627ba2d3f938a012d896bfd\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Sonicor?oldid=2818041",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2818041"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "99bd88b2c0a08602c5a251f78a57c11b027e4d7a13bde4d43c751edb4c5ea36f",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:5c7ec603cd058bde220efb88\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Stug?oldid=2817283",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817283"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5b806768b26ba66003266cc5d8134b163590fc9467f0f1ae3cac4cf1c43b879b",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:1d076dbdbf8a13010da09a2b\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Vectis?oldid=2827263",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2827263"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e871b9ffe2d925b4c2fb4ed6cb4c5c2c4c66b6f1d3c510bdc19d335c10590af3",
       "disposition": "Distinct documented blueprint acquisition",
       "nextAction": "Recheck pinned evidence when the source changes."
     }
