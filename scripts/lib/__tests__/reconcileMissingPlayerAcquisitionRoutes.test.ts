@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { FULL_CATALOG } from "../../../src/domain/catalog/loadFullCatalog";
+import { ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS, isAdversaryBlueprintWrapperId } from "../../../src/domain/catalog/adversaryBlueprintWrappers";
+import { FULL_CATALOG, type CatalogId } from "../../../src/domain/catalog/loadFullCatalog";
 import { reconcileMissingPlayerAcquisitionRoutes } from "../reconcileMissingPlayerAcquisitionRoutes";
 
 describe("reconcileMissingPlayerAcquisitionRoutes", () => {
@@ -7,7 +8,7 @@ describe("reconcileMissingPlayerAcquisitionRoutes", () => {
     const byName = (name: string) => routes.filter((route) => route.rewardAlias.value === name);
 
     it("never cites a bare Wiki homepage URL on any route or alias evidence", () => {
-        expect(routes.length).toBeGreaterThan(70);
+        expect(routes.length).toBeGreaterThan(35);
         for (const route of routes) {
             expect(route.evidence.length).toBeGreaterThan(0);
             expect(route.rewardAlias.evidence.sourceUrl).toMatch(/^https:\/\/wiki\.warframe\.com\/w\/.+/);
@@ -74,5 +75,19 @@ describe("reconcileMissingPlayerAcquisitionRoutes", () => {
         expect(byName("Vinquibus (Melee)")[0]?.chance.kind).toBe("unknown");
         expect(byName("Laika").some((route) => route.sourceId === "data:companions/precept-tau-pet")).toBe(true);
         expect(byName("Marks Of Valiance")[0]?.availability).toBe("retired");
+    });
+
+    it("never emits literal Blueprint reward routes for internal Kuva/Tenet Foundry delivery wrappers", () => {
+        const adversaryBlueprintRoutes = routes.filter(
+            (route) =>
+                isAdversaryBlueprintWrapperId(route.rewardItemId)
+                || /^(?:Kuva|Tenet) .+ Blueprint$/i.test(route.rewardAlias.value),
+        );
+        expect(adversaryBlueprintRoutes).toEqual([]);
+        expect(ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS.size).toBe(37);
+        for (const info of ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS.values()) {
+            expect(FULL_CATALOG.recordsById[info.parentWeaponId as CatalogId]?.displayName).toBe(info.weaponName);
+            expect(info.wikiUrl).toMatch(/^https:\/\/wiki\.warframe\.com\/w\/.+/);
+        }
     });
 });

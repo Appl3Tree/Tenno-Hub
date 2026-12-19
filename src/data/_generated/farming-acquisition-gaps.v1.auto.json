@@ -4,9 +4,9 @@
   "totals": {
     "displayable": 6866,
     "legacyItemsWithHints": 4992,
-    "direct": 4011,
+    "direct": 3974,
     "craftableOnly": 955,
-    "internal": 723,
+    "internal": 760,
     "inherent": 37,
     "explicitlyUnavailable": 23,
     "unresolved": 1117
@@ -59,10 +59,10 @@
     },
     "blueprint": {
       "total": 749,
-      "direct": 519,
+      "direct": 482,
       "craftableOnly": 0,
       "unresolved": 146,
-      "internal": 81,
+      "internal": 118,
       "inherent": 0,
       "unavailable": 3
     },
@@ -77,10 +77,10 @@
     },
     "Components": {
       "total": 2120,
-      "direct": 1605,
+      "direct": 1568,
       "craftableOnly": 410,
       "unresolved": 101,
-      "internal": 1,
+      "internal": 38,
       "inherent": 0,
       "unavailable": 3
     },
@@ -752,10 +752,10 @@
     "market": 604,
     "mission": 662,
     "nightwave": 144,
-    "other": 499,
+    "other": 467,
     "quest": 90,
     "relic": 607,
-    "vendor": 1436
+    "vendor": 1431
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
@@ -30860,6 +30860,51 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Recipes/Weapons/CrpBigSlashBlueprint",
+      "name": "Tenet Exec Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/CrpBriefcase2HKatanaBlueprint",
+      "name": "Tenet Livia Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/CrpHammerShieldBlueprint",
+      "name": "Tenet Agendus Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Recipes/Weapons/EventSnipetronBlueprint",
       "name": "Snipetron Blueprint",
       "categories": [
@@ -30915,6 +30960,321 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:market/credits"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnHeavyGrenadeLauncherBlueprint",
+      "name": "Kuva Ayanga Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnKuvaLichRifleWeaponBlueprint",
+      "name": "Kuva Chakkhurr Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnKuvaLichScytheBlueprint",
+      "name": "Kuva Shildeg Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaBrakkBlueprint",
+      "name": "Kuva Brakk Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaDrakgoonBlueprint",
+      "name": "Kuva Drakgoon Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGhoulSawBlueprint",
+      "name": "Kuva Ghoulsaw Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGrattlerBlueprint",
+      "name": "Kuva Grattler Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGrnBowBlueprint",
+      "name": "Kuva Bramma Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaHekBlueprint",
+      "name": "Kuva Hek Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaHindBlueprint",
+      "name": "Kuva Hind Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKarakBlueprint",
+      "name": "Kuva Karak Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKohmBlueprint",
+      "name": "Kuva Kohm Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKrakenBlueprint",
+      "name": "Kuva Kraken Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaNukorBlueprint",
+      "name": "Kuva Nukor Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaOgrisBlueprint",
+      "name": "Kuva Ogris Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaQuartakkBlueprint",
+      "name": "Kuva Quartakk Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaSeerBlueprint",
+      "name": "Kuva Seer Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaSobekBlueprint",
+      "name": "Kuva Sobek Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaStubbaBlueprint",
+      "name": "Kuva Twin Stubbas Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaTonkorBlueprint",
+      "name": "Kuva Tonkor Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaZarrBlueprint",
+      "name": "Kuva Zarr Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/kuva"
       ]
     },
     {
@@ -30985,6 +31345,201 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:market/credits"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEArcaPlasmorBlueprint",
+      "name": "Tenet Arca Plasmor Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBECycronBlueprint",
+      "name": "Tenet Cycron Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEDetronBlueprint",
+      "name": "Tenet Detron Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEFerroxBlueprint",
+      "name": "Tenet Ferrox Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEFluxRifleBlueprint",
+      "name": "Tenet Flux Rifle Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEGlaxionBlueprint",
+      "name": "Tenet Glaxion Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEPlinxBlueprint",
+      "name": "Tenet Plinx Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEQuantaBlueprint",
+      "name": "Tenet Quanta Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBETetraBlueprint",
+      "name": "Tenet Tetra Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseAkimboPistolBlueprint",
+      "name": "Tenet Diplos Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseLauncherBlueprint",
+      "name": "Tenet Envoy Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseScytheBlueprint",
+      "name": "Tenet Grigori Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpIgniterPistolBlueprint",
+      "name": "Tenet Spirex Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "internal",
+      "rootCause": "internal",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:lich/tenet"
       ]
     },
     {

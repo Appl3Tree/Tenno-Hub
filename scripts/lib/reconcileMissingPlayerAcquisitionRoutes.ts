@@ -428,55 +428,9 @@ export function reconcileMissingPlayerAcquisitionRoutes(
         prerequisites: [{ kind: "quest", id: "quest_tau" }],
     });
 
-    // 16. Kuva & Tenet weapon blueprint records (mirroring parent adversary / Ergo Glast sources with honest unknown probability)
-    const ergoMeleeBps = new Set([
-        "Tenet Agendus Blueprint",
-        "Tenet Exec Blueprint",
-        "Tenet Ferrox Blueprint",
-        "Tenet Grigori Blueprint",
-        "Tenet Livia Blueprint",
-    ]);
-    for (const [id, record] of Object.entries(catalog)) {
-        if (!record || typeof record !== "object" || Array.isArray(record) || !("displayName" in record)) continue;
-        const name = record.displayName;
-        if (typeof name !== "string" || !/^(?:Kuva|Tenet) .+ Blueprint$/.test(name)) continue;
-        if (name.startsWith("Kuva ")) {
-            add(id, "data:lich/kuva", name, "other", [
-                wikiPage("Kuva_Lich/Rewards", "Kuva weapon granted on vanquishing a Kuva Lich"),
-            ], {
-                context: { locationLabel: "Kuva Lich", stageLabel: "Vanquish a Kuva Lich carrying this weapon" },
-                quantityMin: 1,
-                quantityMax: 1,
-                chance: unknownChance("Weapon offered by a Kuva Larvling is drawn from the active Kuva Lich weapon pool; exact per-run probability depends on player progenitor rejections."),
-                prerequisitesDisposition: "known",
-                prerequisites: [{ kind: "other", id: "activity_kuva_lich" }],
-            });
-        } else if (ergoMeleeBps.has(name)) {
-            add(id, "data:vendor/relay/ergo-glast", name, "vendor", [
-                wikiPage("Ergo_Glast", "Rotating Tenet weapon offering for Corrupted Holokeys"),
-            ], {
-                context: { vendorId: "data:vendor/relay/ergo-glast", availabilityWindow: "Rotating 4-day Ergo Glast stock" },
-                quantityMin: 1,
-                quantityMax: 1,
-                chance: unknownChance("Ergo Glast rotates weapon elemental bonuses every 4 days; direct blueprint purchase cost/probability is not separately published."),
-                costsDisposition: "unknown",
-                costs: [],
-                prerequisitesDisposition: "partially-known",
-                prerequisites: [{ kind: "other", id: "hub_relay" }],
-            });
-        } else {
-            add(id, "data:lich/tenet", name, "other", [
-                wikiPage("Sisters_of_Parvos/Rewards", "Tenet weapon granted on vanquishing a Sister of Parvos"),
-            ], {
-                context: { locationLabel: "Sisters of Parvos", stageLabel: "Vanquish a Sister of Parvos carrying this weapon" },
-                quantityMin: 1,
-                quantityMax: 1,
-                chance: unknownChance("Weapon offered by a Candidate is drawn from the active Sister of Parvos weapon pool; exact per-run probability depends on player rejections."),
-                prerequisitesDisposition: "known",
-                prerequisites: [{ kind: "other", id: "activity_sister_of_parvos" }],
-            });
-        }
-    }
-
+    // Kuva & Tenet internal ExportRecipes "*Blueprint" wrappers are deliberately
+    // NOT emitted as literal blueprint reward routes: vanquishing a Kuva Lich or
+    // Sister of Parvos delivers the built weapon to the Foundry, and Ergo Glast
+    // sells the built weapon directly (see src/domain/catalog/adversaryBlueprintWrappers.ts).
     return [...routes, ...additions].sort((a, b) => a.id.localeCompare(b.id));
 }

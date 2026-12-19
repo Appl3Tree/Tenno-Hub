@@ -15,6 +15,7 @@ import {
     type GroupedSourceEntry,
 } from "../components/sources/groupedSourceHelpers";
 import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
+import { getAdversaryBlueprintWrapperInfo } from "../domain/catalog/adversaryBlueprintWrappers";
 import { getItemRequirements } from "../catalog/items/itemRequirements";
 import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import { getSyndicateVendorPrice, parseSyndicateVendorLabel } from "../catalog/sources/syndicateVendorPricing";
@@ -813,6 +814,7 @@ export default function SearchDetail(props: {
     }, [detailRef]);
     const catalogId = useMemo(() => (detailRef ? getCatalogIdForPath(detailRef.id) : null), [detailRef]);
     const isAppliedEffect = isTimedBoosterEffectId(catalogId);
+    const adversaryWrapper = useMemo(() => (catalogId ? getAdversaryBlueprintWrapperInfo(catalogId) : null), [catalogId]);
     const acquisition = useMemo(() => (catalogId ? getAcquisitionByCatalogId(catalogId) : null), [catalogId]);
     const drops = useMemo(() => asDrops(entry?.drops), [entry]);
     const sourceEntries = useMemo<GroupedSourceEntry[]>(() => {
@@ -1355,7 +1357,21 @@ export default function SearchDetail(props: {
             {catalogId ? (
                 <WorkspaceSection title="Acquisition" subtitle={isAppliedEffect
                     ? "Inspect the sources and durations of this booster effect."
-                    : "Inspect methods, requirements, and source evidence for this exact item."}>
+                    : adversaryWrapper
+                        ? `Internal Foundry wrapper for built weapon ${adversaryWrapper.weaponName}.`
+                        : "Inspect methods, requirements, and source evidence for this exact item."}>
+                    {adversaryWrapper ? (
+                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-xs text-[color:var(--wf-text-muted)]">
+                            <span>{adversaryWrapper.rationale}</span>
+                            <button
+                                type="button"
+                                onClick={() => openCatalogDetail(adversaryWrapper.parentWeaponId)}
+                                className="shrink-0 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface)] px-3 py-1.5 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                            >
+                                View {adversaryWrapper.weaponName} →
+                            </button>
+                        </div>
+                    ) : null}
                     <ItemAcquisitionMethods key={catalogId} catalogId={catalogId} />
                 </WorkspaceSection>
             ) : sourceEntries.length > 0 ? (

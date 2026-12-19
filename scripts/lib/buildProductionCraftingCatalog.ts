@@ -1,6 +1,7 @@
 import { buildRestorativeBatchRecipes } from "./restorativeBatchRecipes";
 import { buildLandingCraftRecipes } from "./landingCraftRewardIndex";
 import { buildExportedFoundryRecipes } from "./exportedFoundryRecipes";
+import { isAdversaryBlueprintWrapperId } from "../../src/domain/catalog/adversaryBlueprintWrappers";
 import { FULL_CATALOG } from "../../src/domain/catalog/loadFullCatalog";
 import craftingProductsJson from "../../src/data/_generated/wfcd-crafting-products.v1.auto.json";
 import approvedRecipes from "../../src/data/_generated/farming-recipes.v1.auto.json";
@@ -189,6 +190,18 @@ export function buildProductionCraftingCatalog(): CatalogRecipeIndex {
         if (recipesByOutput[recipe.outputItemId]?.length) throw new Error("Duplicate landing craft recipe: " + recipe.outputItemId);
         recipesByOutput[recipe.outputItemId] = [recipe];
         for (const blueprint of recipe.blueprints) blueprintIds.add(blueprint.itemId);
+    }
+    // Remove internal Kuva/Tenet Foundry-delivery wrapper recipes: adversary
+    // vanquishes and Ergo Glast deliver the built weapon directly, not a craftable blueprint.
+    for (const [outputId, recipes] of Object.entries(recipesByOutput)) {
+        const filtered = recipes.filter(
+            (recipe) => !recipe.blueprints.some((bp) => isAdversaryBlueprintWrapperId(bp.itemId)),
+        );
+        if (filtered.length === 0) delete recipesByOutput[outputId];
+        else recipesByOutput[outputId] = filtered;
+    }
+    for (const id of [...blueprintIds]) {
+        if (isAdversaryBlueprintWrapperId(id)) blueprintIds.delete(id);
     }
     for (const recipes of Object.values(recipesByOutput)) recipes.sort((a, b) => a.id.localeCompare(b.id));
     return { recipesByOutput, blueprintIds, itemIds, revision: 0 };

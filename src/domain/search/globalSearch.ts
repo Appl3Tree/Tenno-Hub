@@ -1,4 +1,5 @@
 import { prepareCatalogSearchIndex, searchPreparedCatalogIndex } from "./catalogSearchIndex";
+import { isAdversaryBlueprintWrapperId } from "../catalog/adversaryBlueprintWrappers";
 import { getResourceRewardInventoryId } from "../catalog/resourceRewardRecords";
 import { TIMED_BOOSTER_EFFECT_IDS } from "../items/timedBoosterEffects";
 import { getInventoryMetaGeneration, getLoadedInventoryMeta, loadInventoryMeta } from "../catalog/inventoryMetaLoader";
@@ -133,6 +134,7 @@ function ensureHydratedMeta(): void {
         if (!id || !name || isNonPlayerInternalPath(id)) continue;
 
         if (!entityDataById.has(id)) entityDataById.set(id, raw);
+        if (isAdversaryBlueprintWrapperId(id)) continue;
 
         const kind = getEntityKind(raw);
         const dedupeKey = `${kind}:${id}`;
@@ -155,7 +157,7 @@ function ensureHydratedMeta(): void {
                 if (!comp || typeof comp !== "object" || Array.isArray(comp)) continue;
                 const compRaw = comp as Record<string, unknown>;
                 const compId = typeof compRaw.uniqueName === "string" ? compRaw.uniqueName.trim() : "";
-                if (!compId) continue;
+                if (!compId || isAdversaryBlueprintWrapperId(compId)) continue;
 
                 let compName = typeof compRaw.name === "string" ? compRaw.name.trim() : "";
                 for (const source of CATALOG_SOURCES) {
@@ -204,7 +206,7 @@ function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<strin
     for (const catalogId of [...FULL_CATALOG.displayableInventoryItemIds, ...TIMED_BOOSTER_EFFECT_IDS]) {
         const record = FULL_CATALOG.recordsById[catalogId];
         if (!record) continue;
-        if (getResourceRewardInventoryId(catalogId)) continue;
+        if (getResourceRewardInventoryId(catalogId) || isAdversaryBlueprintWrapperId(catalogId)) continue;
         const path = record.path;
         if (isNonPlayerInternalPath(path)) continue;
         if (!record.categories.includes("resource") && (["item", "mod", "arcane"] as const).some(kind => byKey.has(`${kind}:${path}`))) continue;
@@ -215,6 +217,7 @@ function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<strin
     for (const item of approvedItems) {
         const record = FULL_CATALOG.recordsById[item.catalogId as CatalogId];
         if (!record?.isDisplayable || !item.displayName) continue;
+        if (isAdversaryBlueprintWrapperId(item.catalogId)) continue;
         const path = item.lotusPath;
         if (isNonPlayerInternalPath(path)) continue;
         const existing = (["item", "mod", "arcane"] as const)
@@ -228,7 +231,7 @@ function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<strin
             keywords: [...new Set([...(existing?.keywords ?? []), ...record.categories, ...item.aliases])],
         });
     }
-    const entities = [...byKey.values()].filter(entity => !getResourceRewardInventoryId(entity.id));
+    const entities = [...byKey.values()].filter(entity => !getResourceRewardInventoryId(entity.id) && !isAdversaryBlueprintWrapperId(entity.id));
     const duplicateSubtitles = new Map<string, number>();
     for (const entity of entities) {
         const key = `${entity.kind}:${entity.name.normalize("NFKD").toLowerCase()}|${entity.subtitle}`;

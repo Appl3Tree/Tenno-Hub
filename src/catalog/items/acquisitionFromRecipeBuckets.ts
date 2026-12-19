@@ -1,6 +1,7 @@
 // ===== FILE: src/catalog/items/acquisitionFromRecipeBuckets.ts =====
 // src/catalog/items/acquisitionFromRecipeBuckets.ts
 
+import { isAdversaryBlueprintWrapperId } from "../../domain/catalog/adversaryBlueprintWrappers";
 import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
 import { readField } from "./catalogRecordUtils";
 
@@ -10,7 +11,6 @@ export type AcquisitionDef = {
 
 const BLUEPRINT_UNCLASSIFIED = "data:blueprint/unclassified";
 const MARKET_CREDITS = "data:market/credits";
-const TENET_WEAPONS = "data:lich/tenet";
 
 function safeString(v: unknown): string {
     return typeof v === "string" ? v : "";
@@ -66,14 +66,11 @@ export function deriveRecipeBucketAcquisitionByCatalogId(): Record<string, Acqui
         if (!isRecipeCatalogId(catalogId)) continue;
         if (!rec) continue;
 
-        // Only bucket true blueprint-like entries.
+        // Only bucket true blueprint-like entries; skip internal Kuva/Tenet Foundry delivery wrappers.
         if (!isBlueprintCatalogIdOrName(catalogId, rec)) continue;
+        if (isAdversaryBlueprintWrapperId(catalogId)) continue;
 
         const displayName = safeString(rec.displayName) || safeString(readField(rec, "name"));
-        if (/^Tenet .* Blueprint$/i.test(displayName)) {
-            out[catalogId] = { sources: [TENET_WEAPONS] };
-            continue;
-        }
 
         if (displayName === "Cipher Blueprint") {
             out[catalogId] = { sources: [MARKET_CREDITS] };

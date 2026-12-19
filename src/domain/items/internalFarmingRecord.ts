@@ -1,4 +1,6 @@
-/** Mission keys and Nightwave challenge definitions are internal game records. */
+import { isAdversaryBlueprintWrapperId } from "../catalog/adversaryBlueprintWrappers";
+
+/** Mission keys, Nightwave challenge definitions, and adversary Foundry delivery wrappers are internal game records. */
 export function isInternalFarmingRecord(id: string, displayName?: string | null, sources: readonly string[] = []): boolean {
     return id === "items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain"
         || id === "items:/Lotus/Types/Keys/FairyQuestKeyBlueprint"
@@ -6,6 +8,7 @@ export function isInternalFarmingRecord(id: string, displayName?: string | null,
         || id === "items:/Lotus/Powersuits/PowersuitAbilities/Helminth"
         || id === "items:/Lotus/Types/Keys/1999Quest/1999QuestBaseKey"
         || /^items:\/Lotus\/Types\/Challenges\/Seasons\//.test(id)
+        || isAdversaryBlueprintWrapperId(id)
         || sources.some((source) => source === "data:system/set-bonus-record" || source === "data:unobtainable/dev-only");
 }
 

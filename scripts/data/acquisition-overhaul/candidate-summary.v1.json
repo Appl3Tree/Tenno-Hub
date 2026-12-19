@@ -8,29 +8,29 @@
   },
   "plannerObtainability": {
     "total": 6866,
-    "candidateDenominator": 6083,
-    "supported": 4400,
+    "candidateDenominator": 6046,
+    "supported": 4363,
     "byStatus": {
-      "alternative": 1715,
+      "alternative": 1707,
       "craftable": 705,
       "currently-inaccessible": 3,
-      "direct": 1640,
+      "direct": 1611,
       "event-or-rotation": 340,
       "inherent": 37,
-      "internal": 723,
+      "internal": 760,
       "missing-blueprint": 3,
       "unavailable": 23,
       "unknown": 1102,
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "fd54dad873f0207af11bb592523952fe0a66659eccd96bda1524368aef203180",
+  "routeSnapshotSha256": "ebe6c33c5edd347a6d7c8e351a43ed9a75765177d7275c11e6c39189e2ab1c72",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 6866,
   "missingCatalogReferences": [],
-  "totalRoutes": 52769,
-  "recipeCount": 1889,
+  "totalRoutes": 52732,
+  "recipeCount": 1881,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
@@ -38,8 +38,8 @@
       "mission": 13128,
       "enemy": 9124,
       "relic": 20144,
-      "vendor": 2650,
-      "other": 897,
+      "vendor": 2645,
+      "other": 865,
       "circuit": 125,
       "market": 1001,
       "event": 185,
@@ -52,30 +52,30 @@
     },
     "chance": {
       "known": 41559,
-      "unknown": 1746,
+      "unknown": 1709,
       "conditional": 9464
     },
     "availability": {
-      "available": 32410,
+      "available": 32373,
       "unknown": 20203,
       "retired": 100,
       "temporarily-unavailable": 56
     },
     "cost": {
-      "none": 40840,
-      "unknown": 3506,
+      "none": 40808,
+      "unknown": 3501,
       "known": 8246,
       "partially-known": 177
     },
     "prerequisites": {
-      "partially-known": 23822,
+      "partially-known": 23817,
       "unknown": 20167,
-      "known": 8720,
+      "known": 8688,
       "none": 60
     },
     "quantity": {
       "unrecorded": 10818,
-      "recorded": 41951
+      "recorded": 41914
     },
     "categories": {
       "Skins": 6879,
@@ -170,8 +170,8 @@
       "arcane": 140
     },
     "itemRoutePresence": {
-      "neither": 13526,
-      "direct": 9754,
+      "neither": 13563,
+      "direct": 9717,
       "recipe-only": 1275
     }
   },
