@@ -1,6 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { execFileSync } from "node:child_process";
+import { buildAcquisitionSemanticReview } from "./lib/acquisitionSemanticReview";
+import { readSimarisVendorAliasCrosswalk } from "./lib/reconcileSimarisVendorAliases";
 import { routeSemanticMatchKey } from "./lib/normalizedAcquisitionRoutes";
 import type { OfficialRow } from "./lib/officialDropTables";
 import type { AcquisitionRoute } from "../src/domain/items/normalizedFarmingData";
@@ -48,6 +50,8 @@ const missingChanceLeads = routes.filter(r => r.chance.kind === "unknown" && r.c
 const nonItems = items.filter(x => x.disposition === "verified non-item entity").length;
 const certified = items.filter(x => x.disposition === "verified current in-game acquisition").length;
 if (new Set(queue.map(x => x.id)).size !== items.length || queue.length !== items.length) throw new Error("Item queue does not reconcile");
+const semanticContext = buildAcquisitionSemanticReview(routes);
+const simarisAliasesRemoved = readSimarisVendorAliasCrosswalk().entries.filter(e => !routes.some(r => r.id === e.removed.id)).length;
 const groups = [...semantic.values()].filter(ids => ids.length > 1);
 // Categories overlap. Each identity is counted once per category and once in the global census.
 const categoryProgress: Record<string, { identities: number; verified: number; unverified: number; noRecordedMethod: number }> = {};
@@ -93,6 +97,7 @@ const report = {
         explicitlyUnpublishedChanceRoutes: routes.filter(r => r.chance.kind === "unknown" && r.chance.reasonCode === "not-published").length,
         missingDocumentedProbabilityLeads: missingChanceLeads.length,
         conflictingProbabilityLeads: missingChanceLeads.filter(x => x.publishedRolls.length > 1).length,
+        semanticContextReview: semanticContext.counts, simarisVendorAliasesRemoved: simarisAliasesRemoved,
         semanticDuplicateGroups: groups.length, excessSemanticRoutes: groups.reduce((n, x) => n + x.length - 1, 0),
         unknownAvailabilityRoutes: routes.filter(r => r.availability === "unknown").length,
         unrecordedQuantityRoutes: routes.filter(r => r.quantityMin === null || r.quantityMax === null).length },

@@ -1,3 +1,4 @@
+import { readSimarisVendorAliasCrosswalk, reconcileSimarisVendorAliases } from "../lib/reconcileSimarisVendorAliases";
 import { reconcileVorunaBlueprints } from "../lib/vorunaBlueprints";
 import { reconcileQorvexBlueprints } from "../lib/qorvexBlueprints";
 import { reconcileStyanaxBlueprints } from "../lib/styanaxBlueprints";
@@ -1147,6 +1148,7 @@ async function main(): Promise<void> {
     const conclave = reconcileConclaveTempest(publishableRoutes);
     publishableRoutes.splice(0, publishableRoutes.length, ...conclave.routes);
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileSalvageExtractors(publishableRoutes));
+    publishableRoutes.splice(0, publishableRoutes.length, ...reconcileSimarisVendorAliases(publishableRoutes, readSimarisVendorAliasCrosswalk()));
     const syandanaResearch = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/syandana-market-wiki-research.v1.json"), "utf8")) as SyandanaMarketResearch;
     const cosmeticExports = JSON.parse(await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportCustoms.json"), "utf8"));
     publishableRoutes.push(...buildSyandanaMarketRoutes(publishableRoutes, effectiveCatalog.recordsById, cosmeticExports, syandanaResearch));

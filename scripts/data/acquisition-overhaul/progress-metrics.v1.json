@@ -22,22 +22,29 @@
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52915,
+    "routes": 52887,
     "recipes": 1889,
-    "unknownChanceRoutes": 3508,
+    "unknownChanceRoutes": 3480,
     "explicitlyUnpublishedChanceRoutes": 185,
     "missingDocumentedProbabilityLeads": 1,
     "conflictingProbabilityLeads": 1,
+    "semanticContextReview": {
+      "contextGroups": 39,
+      "differentQuantityGroups": 39,
+      "unresolvedContextGroups": 0,
+      "vendorAliasGroups": 0
+    },
+    "simarisVendorAliasesRemoved": 28,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22155,
-    "unrecordedQuantityRoutes": 12738
+    "unknownAvailabilityRoutes": 22127,
+    "unrecordedQuantityRoutes": 12710
   },
   "correctionsAgainstBaseline": {
     "addedRouteIds": 14458,
-    "removedRouteIds": 8131,
+    "removedRouteIds": 8159,
     "changedExistingRouteIds": 30578,
-    "implementedRouteChangesIncludingMigrations": 53167,
+    "implementedRouteChangesIncludingMigrations": 53195,
     "dailyTributeWarframeBlueprintsAdded": 25,
     "normalCircuitWarframeBlueprintsAdded": 33,
     "vorunaBlueprintsReviewed": 4,
@@ -173,14 +180,14 @@
       "verifiedSourceReviews": 14
     },
     "fields": {
-      "unknownChanceRoutes": 3508,
+      "unknownChanceRoutes": 3480,
       "unpublishedChanceRoutes": 185,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12738
+      "unrecordedQuantityRoutes": 12710
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22155,
+      "unknownAvailabilityRoutes": 22127,
       "fullConsumerReview": "open"
     },
     "durability": {

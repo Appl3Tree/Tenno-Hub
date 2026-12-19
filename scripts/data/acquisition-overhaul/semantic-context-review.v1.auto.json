@@ -1,0 +1,2623 @@
+{
+  "schemaVersion": 1,
+  "scope": "Same-source context collisions and documented vendor aliases; other equivalences remain open.",
+  "counts": {
+    "contextGroups": 39,
+    "differentQuantityGroups": 39,
+    "unresolvedContextGroups": 0,
+    "vendorAliasGroups": 0
+  },
+  "collisions": [
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriKullervoDropItem",
+      "sourceId": "data:key/kullervos-hold",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:0f7ff72ab50b372fea0414b5",
+          "sourceId": "data:key/kullervos-hold",
+          "quantity": [
+            4,
+            4
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.3,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "kullervo-hold/normal",
+            "locationLabel": "Kullervo's Hold, Duviri",
+            "variant": "Defeat Kullervo and the Orowyrm in The Duviri Experience or The Lone Story. If the Orowyrm was defeated first, the reward is granted after Kullervo.",
+            "difficulty": "Normal",
+            "availabilityWindow": "Anger, Fear and Sorrow Spirals"
+          }
+        },
+        {
+          "id": "route:kullervo-bane/65f7e84b7b4214b22c41e5bd",
+          "sourceId": "data:key/kullervos-hold",
+          "quantity": [
+            5,
+            5
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.4,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "kullervo-hold/normal",
+            "locationLabel": "Kullervo's Hold, Duviri",
+            "variant": "Defeat Kullervo and the Orowyrm in The Duviri Experience or The Lone Story. If the Orowyrm was defeated first, the reward is granted after Kullervo.",
+            "difficulty": "Normal",
+            "availabilityWindow": "Anger, Fear and Sorrow Spirals"
+          }
+        },
+        {
+          "id": "route:kullervo-bane/badd840d1ebb5f500d8ee1ac",
+          "sourceId": "data:key/kullervos-hold",
+          "quantity": [
+            6,
+            6
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.3,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "kullervo-hold/normal",
+            "locationLabel": "Kullervo's Hold, Duviri",
+            "variant": "Defeat Kullervo and the Orowyrm in The Duviri Experience or The Lone Story. If the Orowyrm was defeated first, the reward is granted after Kullervo.",
+            "difficulty": "Normal",
+            "availabilityWindow": "Anger, Fear and Sorrow Spirals"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriKullervoDropItem",
+      "sourceId": "data:key/kullervos-hold",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:kullervo-bane/03b765ceff9e4e7277701bd8",
+          "sourceId": "data:key/kullervos-hold",
+          "quantity": [
+            7,
+            7
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.4,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "kullervo-hold/steel-path",
+            "locationLabel": "Kullervo's Hold, Duviri",
+            "variant": "Defeat Kullervo and the Orowyrm in The Duviri Experience or The Lone Story. If the Orowyrm was defeated first, the reward is granted after Kullervo.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Anger, Fear and Sorrow Spirals"
+          }
+        },
+        {
+          "id": "route:kullervo-bane/741ada6acaa718ecaa95ca39",
+          "sourceId": "data:key/kullervos-hold",
+          "quantity": [
+            6,
+            6
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.3,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "kullervo-hold/steel-path",
+            "locationLabel": "Kullervo's Hold, Duviri",
+            "variant": "Defeat Kullervo and the Orowyrm in The Duviri Experience or The Lone Story. If the Orowyrm was defeated first, the reward is granted after Kullervo.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Anger, Fear and Sorrow Spirals"
+          }
+        },
+        {
+          "id": "route:kullervo-bane/e2afb6947f54b6657df94b68",
+          "sourceId": "data:key/kullervos-hold",
+          "quantity": [
+            8,
+            8
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.3,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "kullervo-hold/steel-path",
+            "locationLabel": "Kullervo's Hold, Duviri",
+            "variant": "Defeat Kullervo and the Orowyrm in The Duviri Experience or The Lone Story. If the Orowyrm was defeated first, the reward is granted after Kullervo.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Anger, Fear and Sorrow Spirals"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemB",
+      "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:3001e532d7c3cff86ed36989",
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "quantity": [
+            21,
+            21
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.195,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards (Steel Path)/B",
+            "stageLabel": "Defeat The Fragmented",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Complete the Isleweaver spiral and defeat The Fragmented to receive Scuttler Husks.",
+            "difficulty": "Steel Path"
+          }
+        },
+        {
+          "id": "route:scuttler-husk/12fb558e71ac56f2dca3c9ab",
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "quantity": [
+            24,
+            24
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.195,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards (Steel Path)/B",
+            "stageLabel": "Defeat The Fragmented",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Complete the Isleweaver spiral and defeat The Fragmented to receive Scuttler Husks.",
+            "difficulty": "Steel Path"
+          }
+        },
+        {
+          "id": "route:scuttler-husk/80dc147c40e1de24a5b95c21",
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "quantity": [
+            23,
+            23
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.195,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards (Steel Path)/B",
+            "stageLabel": "Defeat The Fragmented",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Complete the Isleweaver spiral and defeat The Fragmented to receive Scuttler Husks.",
+            "difficulty": "Steel Path"
+          }
+        },
+        {
+          "id": "route:scuttler-husk/bfd8acb9155cc13e70da7660",
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "quantity": [
+            22,
+            22
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.22,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards (Steel Path)/B",
+            "stageLabel": "Defeat The Fragmented",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Complete the Isleweaver spiral and defeat The Fragmented to receive Scuttler Husks.",
+            "difficulty": "Steel Path"
+          }
+        },
+        {
+          "id": "route:scuttler-husk/ea27ac7fa31e55b2faa13bfc",
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "quantity": [
+            20,
+            20
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.195,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards (Steel Path)/B",
+            "stageLabel": "Defeat The Fragmented",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Complete the Isleweaver spiral and defeat The Fragmented to receive Scuttler Husks.",
+            "difficulty": "Steel Path"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemB",
+      "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:0fd73b4756a0ca40e9d8dc7c",
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+          "quantity": [
+            19,
+            19
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.195,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards/B",
+            "stageLabel": "Defeat The Fragmented",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Complete the Isleweaver spiral and defeat The Fragmented to receive Scuttler Husks.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:scuttler-husk/038a6a8e96becd9cd2eed110",
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+          "quantity": [
+            20,
+            20
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.195,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards/B",
+            "stageLabel": "Defeat The Fragmented",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Complete the Isleweaver spiral and defeat The Fragmented to receive Scuttler Husks.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:scuttler-husk/119763cb0428af4af5e044ab",
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+          "quantity": [
+            17,
+            17
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.195,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards/B",
+            "stageLabel": "Defeat The Fragmented",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Complete the Isleweaver spiral and defeat The Fragmented to receive Scuttler Husks.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:scuttler-husk/1bf079ea5fb461eff20d6565",
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+          "quantity": [
+            18,
+            18
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.22,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards/B",
+            "stageLabel": "Defeat The Fragmented",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Complete the Isleweaver spiral and defeat The Fragmented to receive Scuttler Husks.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:scuttler-husk/87a53fb781302729dcde5d2e",
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+          "quantity": [
+            16,
+            16
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.195,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards/B",
+            "stageLabel": "Defeat The Fragmented",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Complete the Isleweaver spiral and defeat The Fragmented to receive Scuttler Husks.",
+            "difficulty": "Normal"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/DagathAbyssItem",
+      "sourceId": "data:key/abyssal-beacon",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:0fcae80499976e21a1bac1e8",
+          "sourceId": "data:key/abyssal-beacon",
+          "quantity": [
+            6,
+            6
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.333,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "abyssal-zone/normal",
+            "locationLabel": "Abyssal Zone, Ceres",
+            "variant": "Exterminate and deliver a Defixio to extraction. A Rank 2 pledged Syndicate sells a Beacon for 5,000 Standing. One Beacon is consumed from the mission host on completion; extra Defixios do not increase the reward.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:abyssal-vainthorn/18b4b6ae39806e590cdcd4e5",
+          "sourceId": "data:key/abyssal-beacon",
+          "quantity": [
+            8,
+            8
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.333,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "abyssal-zone/normal",
+            "locationLabel": "Abyssal Zone, Ceres",
+            "variant": "Exterminate and deliver a Defixio to extraction. A Rank 2 pledged Syndicate sells a Beacon for 5,000 Standing. One Beacon is consumed from the mission host on completion; extra Defixios do not increase the reward.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:abyssal-vainthorn/c8ba98b9c7bd8ec2d4d0fcc1",
+          "sourceId": "data:key/abyssal-beacon",
+          "quantity": [
+            7,
+            7
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.334,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "abyssal-zone/normal",
+            "locationLabel": "Abyssal Zone, Ceres",
+            "variant": "Exterminate and deliver a Defixio to extraction. A Rank 2 pledged Syndicate sells a Beacon for 5,000 Standing. One Beacon is consumed from the mission host on completion; extra Defixios do not increase the reward.",
+            "difficulty": "Normal"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/DagathAbyssItem",
+      "sourceId": "data:key/abyssal-beacon",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:abyssal-vainthorn/bf5a668183df0682b252893e",
+          "sourceId": "data:key/abyssal-beacon",
+          "quantity": [
+            11,
+            11
+          ],
+          "chance": {
+            "kind": "unknown",
+            "reason": "Steel Path quantities are published, but their relative probabilities are not.",
+            "reasonCode": "not-published"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "abyssal-zone/steel-path",
+            "locationLabel": "Abyssal Zone, Ceres",
+            "variant": "Exterminate and deliver a Defixio to extraction. A Rank 2 pledged Syndicate sells a Beacon for 5,000 Standing. One Beacon is consumed from the mission host on completion; extra Defixios do not increase the reward.",
+            "difficulty": "Steel Path"
+          }
+        },
+        {
+          "id": "route:abyssal-vainthorn/e2afb6947f54b6657df94b68",
+          "sourceId": "data:key/abyssal-beacon",
+          "quantity": [
+            8,
+            8
+          ],
+          "chance": {
+            "kind": "unknown",
+            "reason": "Steel Path quantities are published, but their relative probabilities are not.",
+            "reasonCode": "not-published"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "abyssal-zone/steel-path",
+            "locationLabel": "Abyssal Zone, Ceres",
+            "variant": "Exterminate and deliver a Defixio to extraction. A Rank 2 pledged Syndicate sells a Beacon for 5,000 Standing. One Beacon is consumed from the mission host on completion; extra Defixios do not increase the reward.",
+            "difficulty": "Steel Path"
+          }
+        },
+        {
+          "id": "route:abyssal-vainthorn/fd51d0ad1299544edc308fb3",
+          "sourceId": "data:key/abyssal-beacon",
+          "quantity": [
+            12,
+            12
+          ],
+          "chance": {
+            "kind": "unknown",
+            "reason": "Steel Path quantities are published, but their relative probabilities are not.",
+            "reasonCode": "not-published"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "abyssal-zone/steel-path",
+            "locationLabel": "Abyssal Zone, Ceres",
+            "variant": "Exterminate and deliver a Defixio to extraction. A Rank 2 pledged Syndicate sells a Beacon for 5,000 Standing. One Beacon is consumed from the mission host on completion; extra Defixios do not increase the reward.",
+            "difficulty": "Steel Path"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Gallium",
+      "sourceId": "data:node/uranus/desdemona-caches",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "official-route:0c26d1c81d142ad311b7eebd",
+          "sourceId": "data:node/uranus/desdemona-caches",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1549,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "nodeId": "node:mr/uranus/desdemona-(caches)",
+            "rotation": "C",
+            "stageLabel": "Open 3 Resource Cache(s)",
+            "gameMode": "Caches",
+            "isEvent": false,
+            "locationLabel": "Uranus - Desdemona (Caches) (Caches)"
+          }
+        },
+        {
+          "id": "official-route:a9cd10aa8fe4d3d294f33df8",
+          "sourceId": "data:node/uranus/desdemona-caches",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1549,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "nodeId": "node:mr/uranus/desdemona-(caches)",
+            "rotation": "C",
+            "stageLabel": "Open 3 Resource Cache(s)",
+            "gameMode": "Caches",
+            "isEvent": false,
+            "locationLabel": "Uranus - Desdemona (Caches) (Caches)"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Gallium",
+      "sourceId": "data:node/uranus/prospero-caches",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "official-route:f72335e9ded1405b7ceb332e",
+          "sourceId": "data:node/uranus/prospero-caches",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1549,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "stageLabel": "Published cache reward; current node access unconfirmed.",
+            "gameMode": "Caches",
+            "isEvent": true,
+            "locationLabel": "Uranus - Prospero (Caches) (Caches)"
+          }
+        },
+        {
+          "id": "official-route:fd0f0688d704c820149a47a3",
+          "sourceId": "data:node/uranus/prospero-caches",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1549,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "stageLabel": "Published cache reward; current node access unconfirmed.",
+            "gameMode": "Caches",
+            "isEvent": true,
+            "locationLabel": "Uranus - Prospero (Caches) (Caches)"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Gallium",
+      "sourceId": "data:node/uranus/setebos-caches",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "official-route:187d5e9aa38c6314c2cbd776",
+          "sourceId": "data:node/uranus/setebos-caches",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1549,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "stageLabel": "Published cache reward; current node access unconfirmed.",
+            "gameMode": "Caches",
+            "isEvent": true,
+            "locationLabel": "Uranus - Setebos (Caches) (Caches)"
+          }
+        },
+        {
+          "id": "official-route:ac7eb8eb2e3ac2cd3f780188",
+          "sourceId": "data:node/uranus/setebos-caches",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1549,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "stageLabel": "Published cache reward; current node access unconfirmed.",
+            "gameMode": "Caches",
+            "isEvent": true,
+            "locationLabel": "Uranus - Setebos (Caches) (Caches)"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Kuva",
+      "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:icebind/7a0c63bc05922ad465b0427f",
+          "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+          "quantity": [
+            100000,
+            100000
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.01,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "icebind/crested-frozen-chest/kuva",
+            "locationLabel": "Yuvan Peak, Earth",
+            "variant": "Crested Frozen Chest. Guaranteed Kuva roll. Earn a Crested Key by completing the mission. Requires Elite Deep or Temporal Archimedea access.",
+            "availabilityWindow": "3 Cryobells weekly, up to 6 stored; spent on successful extraction"
+          }
+        },
+        {
+          "id": "route:icebind/bbf92f2c0b532a9287b7e576",
+          "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+          "quantity": [
+            17500,
+            17500
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.3,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "icebind/crested-frozen-chest/kuva",
+            "locationLabel": "Yuvan Peak, Earth",
+            "variant": "Crested Frozen Chest. Guaranteed Kuva roll. Earn a Crested Key by completing the mission. Requires Elite Deep or Temporal Archimedea access.",
+            "availabilityWindow": "3 Cryobells weekly, up to 6 stored; spent on successful extraction"
+          }
+        },
+        {
+          "id": "route:icebind/ffd26badd8a427422329aa8c",
+          "sourceId": "data:transient/the-icebind-crested-frozen-chests",
+          "quantity": [
+            7500,
+            7500
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.69,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "icebind/crested-frozen-chest/kuva",
+            "locationLabel": "Yuvan Peak, Earth",
+            "variant": "Crested Frozen Chest. Guaranteed Kuva roll. Earn a Crested Key by completing the mission. Requires Elite Deep or Temporal Archimedea access.",
+            "availabilityWindow": "3 Cryobells weekly, up to 6 stored; spent on successful extraction"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Kuva",
+      "sourceId": "data:transient/the-icebind-frozen-chests",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:icebind/083e291d716c4d76b7e5cd75",
+          "sourceId": "data:transient/the-icebind-frozen-chests",
+          "quantity": [
+            7500,
+            7500
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.05,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "icebind/frozen-chest/kuva",
+            "locationLabel": "Yuvan Peak, Earth",
+            "variant": "Frozen Chest. Guaranteed Kuva roll. Earn a Frozen Key from a squad side objective. Requires Elite Deep or Temporal Archimedea access.",
+            "availabilityWindow": "3 Cryobells weekly, up to 6 stored; spent on successful extraction"
+          }
+        },
+        {
+          "id": "route:icebind/d7bd9cfe10c9682cdde26c94",
+          "sourceId": "data:transient/the-icebind-frozen-chests",
+          "quantity": [
+            3500,
+            3500
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.3,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "icebind/frozen-chest/kuva",
+            "locationLabel": "Yuvan Peak, Earth",
+            "variant": "Frozen Chest. Guaranteed Kuva roll. Earn a Frozen Key from a squad side objective. Requires Elite Deep or Temporal Archimedea access.",
+            "availabilityWindow": "3 Cryobells weekly, up to 6 stored; spent on successful extraction"
+          }
+        },
+        {
+          "id": "route:icebind/e92c230ff85bfae7f1c6d7cb",
+          "sourceId": "data:transient/the-icebind-frozen-chests",
+          "quantity": [
+            1750,
+            1750
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.65,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "icebind/frozen-chest/kuva",
+            "locationLabel": "Yuvan Peak, Earth",
+            "variant": "Frozen Chest. Guaranteed Kuva roll. Earn a Frozen Key from a squad side objective. Requires Elite Deep or Temporal Archimedea access.",
+            "availabilityWindow": "3 Cryobells weekly, up to 6 stored; spent on successful extraction"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/MushroomFood",
+      "sourceId": "data:transient/nokko-corporate-restructuring-rewards",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:1356ad741e89d14eb43a17e4",
+          "sourceId": "data:transient/nokko-corporate-restructuring-rewards",
+          "quantity": [
+            13,
+            13
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.22,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Corporate Restructuring. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/21e3bcf70e6bc2ec1c84f4e7",
+          "sourceId": "data:transient/nokko-corporate-restructuring-rewards",
+          "quantity": [
+            12,
+            12
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Corporate Restructuring. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/8cdb3711d6a57aa03541a1e3",
+          "sourceId": "data:transient/nokko-corporate-restructuring-rewards",
+          "quantity": [
+            14,
+            14
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Corporate Restructuring. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/ae0b53ab856c16f64278281f",
+          "sourceId": "data:transient/nokko-corporate-restructuring-rewards",
+          "quantity": [
+            11,
+            11
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Corporate Restructuring. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/c943ffb612c69cd422eae214",
+          "sourceId": "data:transient/nokko-corporate-restructuring-rewards",
+          "quantity": [
+            15,
+            15
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Corporate Restructuring. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/MushroomFood",
+      "sourceId": "data:transient/nokko-corporate-restructuring-steel-path",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:6e5f271677f0783bd926f7d0",
+          "sourceId": "data:transient/nokko-corporate-restructuring-steel-path",
+          "quantity": [
+            15,
+            15
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Corporate Restructuring. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/224fa87a2f92f40407eaf676",
+          "sourceId": "data:transient/nokko-corporate-restructuring-steel-path",
+          "quantity": [
+            16,
+            16
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Corporate Restructuring. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/d41c8486b51e344df9e5e461",
+          "sourceId": "data:transient/nokko-corporate-restructuring-steel-path",
+          "quantity": [
+            18,
+            18
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Corporate Restructuring. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/d68027a884d6b2bd55b3cbc2",
+          "sourceId": "data:transient/nokko-corporate-restructuring-steel-path",
+          "quantity": [
+            17,
+            17
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.22,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Corporate Restructuring. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/eefc4035de570854ea173050",
+          "sourceId": "data:transient/nokko-corporate-restructuring-steel-path",
+          "quantity": [
+            19,
+            19
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Corporate Restructuring. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/MushroomFood",
+      "sourceId": "data:transient/nokko-critter-liberation-rewards-steel-path",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:07283a714f238d5c7f8d0546",
+          "sourceId": "data:transient/nokko-critter-liberation-rewards-steel-path",
+          "quantity": [
+            19,
+            19
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Critter Liberation. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/1775d0aaf6d2c220b3f8644a",
+          "sourceId": "data:transient/nokko-critter-liberation-rewards-steel-path",
+          "quantity": [
+            18,
+            18
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Critter Liberation. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/46ffcc19341f53610839d2d6",
+          "sourceId": "data:transient/nokko-critter-liberation-rewards-steel-path",
+          "quantity": [
+            16,
+            16
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Critter Liberation. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/66a6251389c416e94ead75a1",
+          "sourceId": "data:transient/nokko-critter-liberation-rewards-steel-path",
+          "quantity": [
+            15,
+            15
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Critter Liberation. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/bbfa2d59608cdd79da16151f",
+          "sourceId": "data:transient/nokko-critter-liberation-rewards-steel-path",
+          "quantity": [
+            17,
+            17
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.22,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Critter Liberation. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/MushroomFood",
+      "sourceId": "data:transient/nokko-critter-liberation-rewards",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:000d99a7251e71144f407fbd",
+          "sourceId": "data:transient/nokko-critter-liberation-rewards",
+          "quantity": [
+            12,
+            12
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Critter Liberation. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/63e5024836b18bd4b5c5dfc5",
+          "sourceId": "data:transient/nokko-critter-liberation-rewards",
+          "quantity": [
+            15,
+            15
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Critter Liberation. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/6fa304c1cfa2e95714a79b69",
+          "sourceId": "data:transient/nokko-critter-liberation-rewards",
+          "quantity": [
+            13,
+            13
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.22,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Critter Liberation. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/7851d42bd61af926a92f38f3",
+          "sourceId": "data:transient/nokko-critter-liberation-rewards",
+          "quantity": [
+            14,
+            14
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Critter Liberation. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/b416b1a0ba245518cfc8f69d",
+          "sourceId": "data:transient/nokko-critter-liberation-rewards",
+          "quantity": [
+            11,
+            11
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Critter Liberation. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/MushroomFood",
+      "sourceId": "data:transient/nokko-weed-the-gardens-rewards-steel-path",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:8bdd2e66bb3adbe874711ca1",
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards-steel-path",
+          "quantity": [
+            17,
+            17
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.22,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Weed the Gardens. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/0af46355ae380e97257b592f",
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards-steel-path",
+          "quantity": [
+            18,
+            18
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Weed the Gardens. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/8fefd0dd453bf2ac87c2d67e",
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards-steel-path",
+          "quantity": [
+            15,
+            15
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Weed the Gardens. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/96b1d0293ecd7e29c7ead9f2",
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards-steel-path",
+          "quantity": [
+            16,
+            16
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Weed the Gardens. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        },
+        {
+          "id": "route:fergolyte/eb43836c5b2a412edc48fe2f",
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards-steel-path",
+          "quantity": [
+            19,
+            19
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards (Steel Path)/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Weed the Gardens. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Steel Path",
+            "availabilityWindow": "Steel Path bounty types rotate every 2.5 hours."
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/MushroomFood",
+      "sourceId": "data:transient/nokko-weed-the-gardens-rewards",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:11a5334f5aa2454f68b3b3d6",
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards",
+          "quantity": [
+            12,
+            12
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Weed the Gardens. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/04b1ccf3416a8201f6bf782b",
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards",
+          "quantity": [
+            13,
+            13
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.22,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Weed the Gardens. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/2a04fc8b9490e341b33dbe1d",
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards",
+          "quantity": [
+            11,
+            11
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Weed the Gardens. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/337ce41ab2b1c4e153bfef07",
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards",
+          "quantity": [
+            14,
+            14
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Weed the Gardens. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        },
+        {
+          "id": "route:fergolyte/e24bc55aff33d5454ce13efe",
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards",
+          "quantity": [
+            15,
+            15
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.19,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards/A",
+            "stageLabel": "Common reward",
+            "locationLabel": "Deepmines, Fortuna",
+            "variant": "Weed the Gardens. Bounty completion also grants an uncommon and a rare reward. Complete The New War. Unlock the three bounties in order: Critter Liberation, Corporate Restructuring, Weed the Gardens.",
+            "difficulty": "Normal"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/059f71ab3686ab8481c701f2",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.125,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Final Stage"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/d80059b792f989bdb7cba6bb",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.175,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Final Stage"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/17642b95794e9093914a40af",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1892,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/1eafd8264c62f95b5de4d16e",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1351,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/1acdeeda690f1435e6ba4be2",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1273,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/3530b7a9033196e79484edcf",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/deb7486ae3cf7ad851906072",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/1fc24c06661549ddd676a310",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/3cc07b2fa0f6d3c05c5274e5",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1273,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/bcaa230d8903d3dbed00622c",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/2b30db4cc7fe5e301078463d",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1892,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/fc7494953a1c006815656286",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1351,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/4138de57278d4369f25d81cd",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/6d605e9326944f9339a72e36",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/b5fae6ae4c9784a5259854f0",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1273,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/45418ff8a080efdc1a9d0ef5",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.125,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Final Stage"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/514d046737602848b458ac8b",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.175,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Final Stage"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/50c79c7ec9143a25573e391b",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1892,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/6b10710a9768086473e48a28",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1351,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/dcd48e1f7bbae7d9fea5d07f",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.175,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Final Stage"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/f192f357646ed90d216f3ab0",
+          "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.125,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyTier": "Level 50 - 70 Cetus Bounty",
+            "stageLabel": "Final Stage"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/07d34fbc70cb81c65886fef6",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.175,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Final Stage"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/585fc1898e67654c35082407",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.125,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Final Stage"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/0ab76a1be20af9d54bdc6545",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/d44ed68bfd8371a5822b96cb",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/e2ed1988d35b9d8848cec94d",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1273,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/10fdc74e39bfa37501b6b308",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1351,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/e51294685f4dd9258ebf672f",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1892,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/1c84a19b45e2305101c8214f",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/60034d23d7f946eecf6ad5c6",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/dc7b512dbeaaa9b6f78e5220",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1273,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/2454893e97b987ec021c6de7",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.175,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Final Stage"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/4c80390f860d6886dd16f7ba",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.125,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Final Stage"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/28ebeda2e19622026aaa4648",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1351,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/4c4c4a04db757366b66cb22f",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1892,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/364541bedda39001bfcb7eb5",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1892,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/d0bed2d6a6c3cdce1be987c8",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1351,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "A",
+            "bountyStage": 2,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 2, Stage 3 of 4, and Stage 3 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/3fd73caa59f6d7e63aebea2b",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/56c8f32a67be2f94870591c8",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.0909,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/f57786420260ae9c04d86703",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1273,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "C",
+            "bountyStage": 4,
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Stage 4 of 5"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NarmerBountyResource",
+      "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "route:narmer-bounty/4a77d381b363810b9677e05f",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            3,
+            3
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.125,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Final Stage"
+          }
+        },
+        {
+          "id": "route:narmer-bounty/83589684e80a4a6f7c53c285",
+          "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.175,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "rotation": "B",
+            "bountyTier": "Level 50 - 70 Orb Vallis Bounty",
+            "stageLabel": "Final Stage"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Components/FormaBlueprint",
+      "sourceId": "data:relic/meso/d1",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "local-route:383399fa9e916aad218e77b8",
+          "sourceId": "data:relic/meso/d1",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.13,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "relic-opening//Lotus/Types/Game/Projections/T2VoidProjectionASilver",
+            "baseRelicId": "items:/Lotus/Types/Game/Projections/T2VoidProjectionABronze",
+            "refinement": "exceptional",
+            "variant": "Meso D1 Exceptional"
+          }
+        },
+        {
+          "id": "route:meso-d1-forma/exceptional/one",
+          "sourceId": "data:relic/meso/d1",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2333,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "relic-opening//Lotus/Types/Game/Projections/T2VoidProjectionASilver",
+            "baseRelicId": "items:/Lotus/Types/Game/Projections/T2VoidProjectionABronze",
+            "refinement": "exceptional",
+            "variant": "Meso D1 Exceptional"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Components/FormaBlueprint",
+      "sourceId": "data:relic/meso/d1",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "local-route:564053d7156ba4321265bde6",
+          "sourceId": "data:relic/meso/d1",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.11,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "relic-opening//Lotus/Types/Game/Projections/T2VoidProjectionABronze",
+            "baseRelicId": "items:/Lotus/Types/Game/Projections/T2VoidProjectionABronze",
+            "refinement": "intact",
+            "variant": "Meso D1 Intact"
+          }
+        },
+        {
+          "id": "route:meso-d1-forma/intact/one",
+          "sourceId": "data:relic/meso/d1",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2533,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "relic-opening//Lotus/Types/Game/Projections/T2VoidProjectionABronze",
+            "baseRelicId": "items:/Lotus/Types/Game/Projections/T2VoidProjectionABronze",
+            "refinement": "intact",
+            "variant": "Meso D1 Intact"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Components/FormaBlueprint",
+      "sourceId": "data:relic/meso/d1",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "local-route:b45740e1ec795ff0f413100a",
+          "sourceId": "data:relic/meso/d1",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "relic-opening//Lotus/Types/Game/Projections/T2VoidProjectionAPlatinum",
+            "baseRelicId": "items:/Lotus/Types/Game/Projections/T2VoidProjectionABronze",
+            "refinement": "radiant",
+            "variant": "Meso D1 Radiant"
+          }
+        },
+        {
+          "id": "route:meso-d1-forma/radiant/one",
+          "sourceId": "data:relic/meso/d1",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.1667,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "relic-opening//Lotus/Types/Game/Projections/T2VoidProjectionAPlatinum",
+            "baseRelicId": "items:/Lotus/Types/Game/Projections/T2VoidProjectionABronze",
+            "refinement": "radiant",
+            "variant": "Meso D1 Radiant"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Components/FormaBlueprint",
+      "sourceId": "data:relic/meso/d1",
+      "disposition": "different-quantities",
+      "routes": [
+        {
+          "id": "local-route:cb74d1af7b0906ddada6d878",
+          "sourceId": "data:relic/meso/d1",
+          "quantity": [
+            2,
+            2
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.17,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "relic-opening//Lotus/Types/Game/Projections/T2VoidProjectionAGold",
+            "baseRelicId": "items:/Lotus/Types/Game/Projections/T2VoidProjectionABronze",
+            "refinement": "flawless",
+            "variant": "Meso D1 Flawless"
+          }
+        },
+        {
+          "id": "route:meso-d1-forma/flawless/one",
+          "sourceId": "data:relic/meso/d1",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 0.2,
+            "semantics": "table-slot"
+          },
+          "costs": [],
+          "context": {
+            "tableId": "relic-opening//Lotus/Types/Game/Projections/T2VoidProjectionAGold",
+            "baseRelicId": "items:/Lotus/Types/Game/Projections/T2VoidProjectionABronze",
+            "refinement": "flawless",
+            "variant": "Meso D1 Flawless"
+          }
+        }
+      ]
+    }
+  ],
+  "aliasGroups": []
+}

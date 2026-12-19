@@ -1,3 +1,4 @@
+import { auditSimarisVendorAliases, readSimarisVendorAliasCrosswalk } from "./lib/reconcileSimarisVendorAliases";
 import { auditVorunaBlueprints } from "./lib/vorunaBlueprints";
 import { auditQorvexBlueprints } from "./lib/qorvexBlueprints";
 import { auditStyanaxBlueprints } from "./lib/styanaxBlueprints";
@@ -761,6 +762,7 @@ if (candidate) {
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
+    auditSimarisVendorAliases(routes, readSimarisVendorAliasCrosswalk());
     auditVorunaBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditQorvexBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditStyanaxBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
