@@ -488,6 +488,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: PvP and Duelling")
             ? "permanent" : "unknown";
     }
+    if (route.sourceKind === "mission" && route.availability === "available" && route.context.stageLabel === "Final stage"
+        && route.sourceId.startsWith("data:bounty/zariman/") && route.prerequisites.some(p => p.id === "quest_angels_of_the_zariman")
+        && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Gyre(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 31.5: Angels of the Zariman" && e.confidence === "verified"))
+        return "permanent";
     if (route.availability === "available" && route.prerequisites.some(p => p.id === "quest_chains_of_harrow")
         && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Follie(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 42: The Shadowgrapher" && e.confidence === "verified")

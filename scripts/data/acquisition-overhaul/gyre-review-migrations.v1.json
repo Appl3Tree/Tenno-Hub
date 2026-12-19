@@ -1,0 +1,663 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+      "previousRoutes": [
+        {
+          "id": "official-route:8c748597aca22e21242d5498",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+          "rewardAlias": {
+            "value": "Gyre Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+              "field": "displayName",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:bounty/zariman/level-90-95-zariman-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "bountyTier": "Level  90 - 95 Zariman Bounty",
+            "stageLabel": "Final stage",
+            "locationLabel": "Zariman Bounty: Level  90 - 95 Zariman Bounty"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.12990000000000002,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Zariman Bounty Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+              "field": "displayName",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "official-route:d9a92dc0c2ffd7d4a20d5ecc",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+          "rewardAlias": {
+            "value": "Gyre Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "wfcd",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+              "field": "displayName",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:bounty/zariman/level-110-115-zariman-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "bountyTier": "Level  110 - 115 Zariman Bounty",
+            "stageLabel": "Final stage",
+            "locationLabel": "Zariman Bounty: Level  110 - 115 Zariman Bounty"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.12990000000000002,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Zariman Bounty Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+              "field": "displayName",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:411b9287cc4aad6eace24d06",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+          "rewardAlias": {
+            "value": "Gyre Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/zariman/level-110-115-zariman-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "zarimanRewards/Level 110 - 115 Zariman Bounty/d0be9830c4be2504c3fc3d9d7a537ad5/C",
+            "rotation": "C",
+            "bountyTier": "Level 110 - 115 Zariman Bounty",
+            "stageLabel": "Final stage"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.12990000000000002,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+              "recordKey": "463c911dbc63a91e0493dc79f8b41fde",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+              "recordKey": "463c911dbc63a91e0493dc79f8b41fde",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:991ddd98e9775e24a40d238e",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+          "rewardAlias": {
+            "value": "Gyre Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/zariman/level-90-95-zariman-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "zarimanRewards/Level 90 - 95 Zariman Bounty/8d2a1d916b1893b6f120d48034c4eb65/C",
+            "rotation": "C",
+            "bountyTier": "Level 90 - 95 Zariman Bounty",
+            "stageLabel": "Final stage"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.12990000000000002,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+              "recordKey": "463c911dbc63a91e0493dc79f8b41fde",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+              "recordKey": "463c911dbc63a91e0493dc79f8b41fde",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "44649d96ded60564aabeccc138d9bd2b85a8cb2df66652b0fd5877477f666230",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint|data:bounty/zariman/level-110-115-zariman-bounty",
+          "fingerprint": "d0ee2b31b9340fe3693b238b3e1e0ade1257f8db73af32dd0aea10263bfc82b6"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint|data:bounty/zariman/level-90-95-zariman-bounty",
+          "fingerprint": "0e9e09bc3d07242a5e11ad808bef769289c615f9f70d22efe7cc80d76a74dcd0"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "official-route:52c9068046fa019a7e689d8b",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+          "rewardAlias": {
+            "value": "Gyre Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/zariman/level-60-65-zariman-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "bountyTier": "Level  60 - 65 Zariman Bounty",
+            "stageLabel": "Final stage",
+            "locationLabel": "Zariman Bounty: Level  60 - 65 Zariman Bounty"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1356,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Zariman Bounty Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:5606f3eab50ea07fecd37a4b",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+          "rewardAlias": {
+            "value": "Gyre Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/zariman/level-60-65-zariman-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "zarimanRewards/Level 60 - 65 Zariman Bounty/e8ed42b2f118cb00a41595e37e417c7c/C",
+            "rotation": "C",
+            "bountyTier": "Level 60 - 65 Zariman Bounty",
+            "stageLabel": "Final stage"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1356,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+              "recordKey": "831c0a310fe34f7b82a757a6c8875dae",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+              "recordKey": "831c0a310fe34f7b82a757a6c8875dae",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "296faef012fb53d401929624f3c5cf53a93356b23ba99b3088072aa97adaca87",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint|data:bounty/zariman/level-60-65-zariman-bounty",
+          "fingerprint": "5efb8fbfd269af272e995fb4fd9e18fd3dfc6fbfd899a69f20ac61c6accc7bf7"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "official-route:20ce74cae96045671e3ed760",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Gyre Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/zariman/level-50-55-zariman-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "bountyTier": "Level  50 - 55 Zariman Bounty",
+            "stageLabel": "Final stage",
+            "locationLabel": "Zariman Bounty: Level  50 - 55 Zariman Bounty"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1304,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Zariman Bounty Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:8cda37cdd8f4a780323f0844",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Gyre Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/zariman/level-50-55-zariman-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "zarimanRewards/Level 50 - 55 Zariman Bounty/e3c6cc44595aea5bf0d0920873aca237/C",
+            "rotation": "C",
+            "bountyTier": "Level 50 - 55 Zariman Bounty",
+            "stageLabel": "Final stage"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1304,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+              "recordKey": "69619d1c384fb31fb65fe318d5aca207",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+              "recordKey": "69619d1c384fb31fb65fe318d5aca207",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "2f3ca0d37821de6d858e3fa3f3f5027752f97b3f489dbc9d20cef1093c8d8cd3",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint|data:bounty/zariman/level-50-55-zariman-bounty",
+          "fingerprint": "b306a515eb649329d7b973cc6b98238742188316e400981d5601ddaab9a594f5"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "official-route:375fa245750d4c5e9a13dbf7",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Gyre Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/zariman/level-70-75-zariman-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "bountyTier": "Level  70 - 75 Zariman Bounty",
+            "stageLabel": "Final stage",
+            "locationLabel": "Zariman Bounty: Level  70 - 75 Zariman Bounty"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.11900000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Zariman Bounty Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:d93f9f965f65f7f007b4d7e6",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Gyre Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/zariman/level-70-75-zariman-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "zarimanRewards/Level 70 - 75 Zariman Bounty/67bfd042312e3859f83eabb5b5bf3040/C",
+            "rotation": "C",
+            "bountyTier": "Level 70 - 75 Zariman Bounty",
+            "stageLabel": "Final stage"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.11900000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+              "recordKey": "73e6455bdf158950d3f19c7fb077b140",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+              "recordKey": "73e6455bdf158950d3f19c7fb077b140",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "dfa0c6bf7390008b3ddbf7c9ee96c621539171415f5ad2051e782f013db32fde",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint|data:bounty/zariman/level-70-75-zariman-bounty",
+          "fingerprint": "72d7f85c958cb407b5d2afff25b15e9de1a1d50394dd3b9824e3b3b2fe205807"
+        }
+      ]
+    }
+  ]
+}

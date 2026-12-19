@@ -8352,6 +8352,122 @@
         }
       ],
       "fingerprint": "c8281acffc8df7d19783da2ba97d51be2fb80937d4812a4fd60012f9713a0c0e"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint|data:bounty/zariman/level-110-115-zariman-bounty",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint|data:bounty/zariman/level-90-95-zariman-bounty"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+          "scope": "Zariman bounty access and Gyre rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-3",
+          "scope": "Corrected Zariman bounty reward rarity pools",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Gyre final Zariman bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+          "scope": "Zariman bounty access and Gyre rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-3",
+          "scope": "Corrected Zariman bounty reward rarity pools",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Gyre final Zariman bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "fingerprint": "ea9f769bfdf3ab0edb7fb31d7f2911aebd6e80689e33880da27796b07838ca95"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint|data:bounty/zariman/level-60-65-zariman-bounty"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+          "scope": "Zariman bounty access and Gyre rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-3",
+          "scope": "Corrected Zariman bounty reward rarity pools",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Gyre Chassis final Zariman bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "fingerprint": "2172889d04eb5fe90938188d07addeed3c2924a3c2902fa17fef5e126ed5e224"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint|data:bounty/zariman/level-50-55-zariman-bounty"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+          "scope": "Zariman bounty access and Gyre rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-3",
+          "scope": "Corrected Zariman bounty reward rarity pools",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Gyre Neuroptics final Zariman bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "fingerprint": "f2b6c99b5fae5a7854962410318953804aa9384702943a605117af55839340f5"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint|data:bounty/zariman/level-70-75-zariman-bounty"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+          "scope": "Zariman bounty access and Gyre rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-3",
+          "scope": "Corrected Zariman bounty reward rarity pools",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Gyre Systems final Zariman bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "fingerprint": "1f5568315a7d7baa3d96a1e16946d779194e8efab02d5ee542e679fa2e419de7"
     }
   ]
 }

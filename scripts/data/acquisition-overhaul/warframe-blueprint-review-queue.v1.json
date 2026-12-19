@@ -3,7 +3,7 @@
   "recipeSha256": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
   "warframeSha256": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224",
   "total": 66,
-  "certified": 56,
+  "certified": 57,
   "entries": [
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
@@ -246,12 +246,12 @@
       "name": "Gyre Blueprint",
       "result": "/Lotus/Powersuits/Gyre/Gyre",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
         "data:bounty/zariman/level-110-115-zariman-bounty",
         "data:bounty/zariman/level-90-95-zariman-bounty"
       ],
-      "routeCount": 4
+      "routeCount": 2
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",

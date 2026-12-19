@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,227 are fully verified, including 306 acquisition dispositions and 921 non-item dispositions. 23,328 remain unverified. 12,963 lack a recorded direct method or recipe. Ledger completion is 4.997%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,231 are fully verified, including 310 acquisition dispositions and 921 non-item dispositions. 23,324 remain unverified. 12,963 lack a recorded direct method or recipe. Ledger completion is 5.013%. The source queue is 14 of 840 verified.
 
 The exact-key detector reports 0 groups. The Simaris reconciliation removed 28 generic projections with priced counterparts. The contextual audit finds 39 quantity-distinct collisions and 0 unresolved same-context groups. Broader cross-source semantic clearance remains open. There are 3,476 unknown-chance routes, including 185 explicitly unpublished chances. 1 documented probability lead remains, with conflicting evidence for the Deimos Juggernaut.
 
-Follie's four blueprints now distinguish Normal and Steel Path Vesper Relay rewards and Zorba's Atramentum exchanges. Cyte-09's Hex quest, bounty and Amir exchanges and Dante's Armatus and Loid methods are verified. The Warframe blueprint queue is 56 of 66 verified.
+Gyre's five distinct Zariman bounty tiers are verified, with duplicate projections consolidated. Follie's Normal and Steel Path rewards and Zorba exchanges are verified. The Warframe blueprint queue is 57 of 66 verified.
 
-The programmatic baseline comparison records 14,482 added, 8,181 removed and 30,577 changed route IDs, totaling 53,240 changes including migrations. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+The programmatic baseline comparison records 14,487 added, 8,191 removed and 30,577 changed route IDs, totaling 53,255 changes including migrations. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Current batch and next task: investigate Gyre's two Zariman bounty tiers and component rewards, including any distinct alternatives. Continue the remaining Warframe, catalog and source queues. The optimizer queue remains unchanged.
+Current batch and next task: investigate Kullervo's Kullervo's Hold and Acrithis exchanges, including the Kullervo's Bane costs and availability. Continue the remaining Warframe, catalog and source queues. The optimizer queue remains unchanged.
 
 Reproduce with npx tsx scripts/buildAcquisitionSemanticReview.ts --check and npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

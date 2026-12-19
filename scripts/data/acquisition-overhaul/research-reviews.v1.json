@@ -136460,6 +136460,186 @@
       "nextAction": "Recheck Follie's Hunt tables and Zorba prices when sources change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "3d699895c6413427c4bbda8ca62e1c006b727324561025392a4f785f50d291d5"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint|data:bounty/zariman/level-110-115-zariman-bounty",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+      "sourceId": "data:bounty/zariman/level-110-115-zariman-bounty",
+      "scope": "gyre-blueprint",
+      "status": "verified",
+      "disposition": "Zariman bounty final stage",
+      "fields": {
+        "routeIds": "[\"route:gyre-zariman/3ffaa2e47e2bd75387771bff\"]",
+        "quantity": "1",
+        "chance": "12.99%",
+        "cost": "None",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+          "scope": "Zariman bounty access and Gyre rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-3",
+          "scope": "Corrected Zariman bounty reward rarity pools",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Gyre final Zariman bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Zariman bounty tables when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d0ee2b31b9340fe3693b238b3e1e0ade1257f8db73af32dd0aea10263bfc82b6"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint|data:bounty/zariman/level-90-95-zariman-bounty",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+      "sourceId": "data:bounty/zariman/level-90-95-zariman-bounty",
+      "scope": "gyre-blueprint",
+      "status": "verified",
+      "disposition": "Zariman bounty final stage",
+      "fields": {
+        "routeIds": "[\"route:gyre-zariman/6066458b8d4a2b855ee7b010\"]",
+        "quantity": "1",
+        "chance": "12.99%",
+        "cost": "None",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+          "scope": "Zariman bounty access and Gyre rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-3",
+          "scope": "Corrected Zariman bounty reward rarity pools",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Gyre final Zariman bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Zariman bounty tables when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0e9e09bc3d07242a5e11ad808bef769289c615f9f70d22efe7cc80d76a74dcd0"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint|data:bounty/zariman/level-60-65-zariman-bounty",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+      "sourceId": "data:bounty/zariman/level-60-65-zariman-bounty",
+      "scope": "gyre-blueprint",
+      "status": "verified",
+      "disposition": "Zariman bounty final stage",
+      "fields": {
+        "routeIds": "[\"route:gyre-zariman/23c3f213d3391f6f497a23e0\"]",
+        "quantity": "1",
+        "chance": "13.56%",
+        "cost": "None",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+          "scope": "Zariman bounty access and Gyre rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-3",
+          "scope": "Corrected Zariman bounty reward rarity pools",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Gyre Chassis final Zariman bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Zariman bounty tables when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5efb8fbfd269af272e995fb4fd9e18fd3dfc6fbfd899a69f20ac61c6accc7bf7"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint|data:bounty/zariman/level-50-55-zariman-bounty",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+      "sourceId": "data:bounty/zariman/level-50-55-zariman-bounty",
+      "scope": "gyre-blueprint",
+      "status": "verified",
+      "disposition": "Zariman bounty final stage",
+      "fields": {
+        "routeIds": "[\"route:gyre-zariman/41a07688c8c8254ff48e71b1\"]",
+        "quantity": "1",
+        "chance": "13.04%",
+        "cost": "None",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+          "scope": "Zariman bounty access and Gyre rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-3",
+          "scope": "Corrected Zariman bounty reward rarity pools",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Gyre Neuroptics final Zariman bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Zariman bounty tables when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b306a515eb649329d7b973cc6b98238742188316e400981d5601ddaab9a594f5"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint|data:bounty/zariman/level-70-75-zariman-bounty",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+      "sourceId": "data:bounty/zariman/level-70-75-zariman-bounty",
+      "scope": "gyre-blueprint",
+      "status": "verified",
+      "disposition": "Zariman bounty final stage",
+      "fields": {
+        "routeIds": "[\"route:gyre-zariman/ad53d3d2362c60bc06b1cbde\"]",
+        "quantity": "1",
+        "chance": "11.9%",
+        "cost": "None",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+          "scope": "Zariman bounty access and Gyre rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/31-5-3",
+          "scope": "Corrected Zariman bounty reward rarity pools",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Gyre Systems final Zariman bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Zariman bounty tables when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "72d7f85c958cb407b5d2afff25b15e9de1a1d50394dd3b9824e3b3b2fe205807"
     }
   ]
 }
