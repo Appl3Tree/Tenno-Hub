@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { cloudSync } from "./cloudSync";
 
 function useCloudView() {
@@ -27,31 +27,57 @@ function errorText(error: unknown) {
 export function CloudBoundary({ children }: { children: ReactNode }) {
     const view = useCloudView();
     const [actionError, setActionError] = useState("");
+    const choiceDialog = useRef<HTMLDialogElement>(null);
     useEffect(() => cloudSync.start(), []);
-    if (view.phase !== "loading" && view.phase !== "choose" && view.phase !== "error") return <Fragment key={view.user?.uid ?? "guest"}>{children}</Fragment>;
+    useEffect(() => {
+        const dialog = choiceDialog.current;
+        if (!dialog) return;
+        if (view.phase === "choose" && !dialog.open) dialog.showModal();
+        else if (view.phase !== "choose" && dialog.open) dialog.close();
+    }, [view.phase]);
+
     return (
-        <div className="wf-app-root flex min-h-dvh items-center justify-center bg-[color:var(--wf-bg-app)] p-4 text-[color:var(--wf-text)]">
-            <section className="w-full max-w-lg space-y-4 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-6" aria-live="polite">
-                <h1 className="text-lg font-semibold">Cloud progress</h1>
-                <p className="text-sm">{view.message}</p>
+        <>
+            <Fragment key={view.user?.uid ?? "guest"}>{children}</Fragment>
+            {(view.phase === "loading" || view.phase === "error") && (
+                <aside className="wf-popover fixed bottom-4 right-4 z-[80] flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-xl border px-4 py-3 text-sm" role="status" aria-live="polite">
+                    {view.phase === "loading" ? <>
+                        <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-[color:var(--wf-border-strong)] border-t-[color:var(--wf-accent-primary)] motion-reduce:animate-none" aria-hidden="true" />
+                        <span>Checking cloud progress…</span>
+                    </> : <>
+                        <div className="min-w-0">
+                            <div className="font-medium text-[color:var(--wf-text-strong)]">Cloud sync unavailable</div>
+                            <div className="mt-0.5 max-w-xs break-words text-xs text-[color:var(--wf-text-muted)]">{view.message}</div>
+                        </div>
+                        <button type="button" className={button} onClick={cloudSync.retry}>Retry</button>
+                    </>}
+                </aside>
+            )}
+            <dialog
+                ref={choiceDialog}
+                aria-labelledby="cloud-choice-title"
+                onCancel={event => event.preventDefault()}
+                className="wf-dialog fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-lg space-y-4 rounded-xl border p-6 text-[color:var(--wf-text)] backdrop:bg-black/60"
+            >
                 {view.phase === "choose" && <>
+                    <h2 id="cloud-choice-title" className="text-lg font-semibold">Choose cloud progress</h2>
+                    <p className="text-sm">{view.message}</p>
                     <p className="text-sm text-[color:var(--wf-text-muted)]">
                         {view.recovery ? "Replacing cloud progress will overwrite this account’s current profile. The guest copy will remain on this device." : view.conflict ? "Choose a version to keep. The other version will be replaced in this account." : "Copy this device’s local progress to your account, or begin with a new profile. Your guest data stays on this device."}
                     </p>
                     {view.recovery && <p className="text-sm">Guest profile {view.recovery.displayName || "Unnamed"} · MR {view.recovery.masteryRank ?? "—"} · {view.recovery.inventoryEntries} inventory entries</p>}
                     <div className="flex flex-wrap gap-2">
-                        {view.hasCloud && <button className={button} onClick={() => cloudSync.choose("cloud")}>{view.recovery ? "Keep current cloud progress" : "Use cloud progress"}</button>}
-                        <button className={button} onClick={() => cloudSync.choose("local")}>{view.recovery ? "Replace cloud with guest profile" : view.conflict ? "Keep pending local changes" : "Copy local progress"}</button>
-                        {!view.hasCloud && <button className={button} onClick={() => cloudSync.choose("new")}>Start fresh</button>}
+                        {view.hasCloud && <button type="button" className={button} onClick={() => cloudSync.choose("cloud")}>{view.recovery ? "Keep current cloud progress" : "Use cloud progress"}</button>}
+                        <button type="button" className={button} onClick={() => cloudSync.choose("local")}>{view.recovery ? "Replace cloud with guest profile" : view.conflict ? "Keep pending local changes" : "Copy local progress"}</button>
+                        {!view.hasCloud && <button type="button" className={button} onClick={() => cloudSync.choose("new")}>Start fresh</button>}
+                        {view.user && <button type="button" className={button} onClick={() => {
+                            void cloudSync.signOut().catch(error => setActionError(errorText(error)));
+                        }}>Sign out</button>}
                     </div>
+                    {actionError && <p role="alert">{actionError}</p>}
                 </>}
-                {view.phase === "error" && <button className={button} onClick={cloudSync.retry}>Retry</button>}
-                {view.user && view.phase !== "loading" && <button className={button} onClick={() => {
-                    void cloudSync.signOut().catch(error => setActionError(errorText(error)));
-                }}>Sign out</button>}
-                {actionError && <p role="alert">{actionError}</p>}
-            </section>
-        </div>
+            </dialog>
+        </>
     );
 }
 
