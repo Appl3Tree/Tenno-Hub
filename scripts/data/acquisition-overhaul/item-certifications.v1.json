@@ -7634,6 +7634,105 @@
         }
       ],
       "fingerprint": "08ccd26bdc5164df63e122842388105037bc8aaed39047e6dfa10081ddc6f515"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameBlueprint|data:vendor/sanctum/cavia",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameBlueprint|data:quest/whispers-in-the-walls"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Quest reward, Cavia access and Wares & Shiny Treasures offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Quest reward, Cavia access and Wares & Shiny Treasures offerings",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "f3dbadda0ed415969b004cc126f76ae8f50958de04b78a029777f2e13c9d2a18"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint|data:bounty/entratilab/level-55-60-entrati-lab-bounty",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint|data:vendor/sanctum/cavia"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Quest reward, Cavia access and Wares & Shiny Treasures offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Qorvex Neuroptics final bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Quest reward, Cavia access and Wares & Shiny Treasures offerings",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "d2f4547f708e7df533dc8f0e5445260dfb0703979207c3c1253dbefc56a97289"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint|data:bounty/entratilab/level-65-70-entrati-lab-bounty",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint|data:vendor/sanctum/cavia"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Quest reward, Cavia access and Wares & Shiny Treasures offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Qorvex Chassis final bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Quest reward, Cavia access and Wares & Shiny Treasures offerings",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "86f8877434353a4d89ecb970fbeac37fb4f9986314ae75902f9df564109be36f"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint|data:bounty/entratilab/level-75-80-entrati-lab-bounty",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint|data:vendor/sanctum/cavia"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Quest reward, Cavia access and Wares & Shiny Treasures offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Qorvex Systems final bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+          "scope": "Quest reward, Cavia access and Wares & Shiny Treasures offerings",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "2626914d083d7d637f11fb836175d4515cab6e67bfc6cf19498365637369b904"
     }
   ]
 }

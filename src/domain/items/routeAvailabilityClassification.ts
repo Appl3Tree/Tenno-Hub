@@ -75,6 +75,16 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         if (route.context.difficulty === "Steel Path") return "rotational";
         if (route.context.difficulty === "Normal") return "permanent";
     }
+    if (route.availability === "available"
+        && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/ConcreteFrame(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 35: Whispers in the Walls" && e.confidence === "verified")
+        && ((route.sourceKind === "quest" && route.sourceId === "data:quest/whispers-in-the-walls")
+            || (route.sourceKind === "mission" && /^data:bounty\/entratilab\/level-(55-60|65-70|75-80)-entrati-lab-bounty$/.test(route.sourceId)
+                && route.context.stageLabel === "Final stage" && route.prerequisites.some(p => p.id === "quest_whispers_in_the_walls"))
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/sanctum/cavia"
+                && route.prerequisites.some(p => p.kind === "syndicate-rank")
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Qorvex acquisition" && e.confidence === "verified"))))
+        return "permanent";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/kahl-garrison/chipper"
         && route.availability === "available" && route.prerequisites.some(p => p.kind === "syndicate-rank")
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Veilbreaker Garrison offerings" && e.confidence === "verified")

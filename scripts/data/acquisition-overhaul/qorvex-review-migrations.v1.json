@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameBlueprint",
+      "previousRoutes": [],
+      "from": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameBlueprint|data:vendor/sanctum/cavia",
+          "fingerprint": "44f42c187745ccf72ab06f3b17328c857cf0ea11f1dd9a2d5f8c439f55f15ff8"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameBlueprint|data:quest/whispers-in-the-walls",
+          "fingerprint": "d2b7ef76e5bd4ac5698b0cfc27b47c8541ef425d7f000422ba08048c83070558"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "official-route:f44003ccf4e4299486ab16c7",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Qorvex Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/entratilab/level-55-60-entrati-lab-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "bountyTier": "Level  55 - 60 Entrati Lab Bounty",
+            "stageLabel": "Final stage",
+            "locationLabel": "Entrati Lab Reward: Level  55 - 60 Entrati Lab Bounty"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1304,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Albrecht's Laboratories Bounty Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:cc09889da90c8140f22324b5",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Qorvex Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/entratiLabRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/entratilab/level-55-60-entrati-lab-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "entratiLabRewards/Level 55 - 60 Entrati Lab Bounty/bbc86e34da4e04e6e4c57ab17cf57048/C",
+            "rotation": "C",
+            "bountyTier": "Level 55 - 60 Entrati Lab Bounty",
+            "stageLabel": "Final stage"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1304,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/entratiLabRewards.json",
+              "recordKey": "327528fd2e5321f6e1ac8d88ed82369a",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/entratiLabRewards.json",
+              "recordKey": "327528fd2e5321f6e1ac8d88ed82369a",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "5ebede6000d915cab26693956d67a3867cb5eb33a8ea09873f5aa7881bb8e85a",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint|data:bounty/entratilab/level-55-60-entrati-lab-bounty",
+          "fingerprint": "349125082b7a36e3d9327e7a481a5bca3f4faf9695ea65fab0426cf2846e0729"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint|data:vendor/sanctum/cavia",
+          "fingerprint": "4dd092aa2aa24a4664a7c9be72e554cc6c1bcdec1b932ee9adba03cc854caf1f"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "official-route:bc9e367799b539c83341cc38",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+          "rewardAlias": {
+            "value": "Qorvex Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/entratilab/level-65-70-entrati-lab-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "bountyTier": "Level  65 - 70 Entrati Lab Bounty",
+            "stageLabel": "Final stage",
+            "locationLabel": "Entrati Lab Reward: Level  65 - 70 Entrati Lab Bounty"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1356,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Albrecht's Laboratories Bounty Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:cfc833dd2df309a2758853c4",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+          "rewardAlias": {
+            "value": "Qorvex Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/entratiLabRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/entratilab/level-65-70-entrati-lab-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "entratiLabRewards/Level 65 - 70 Entrati Lab Bounty/5ca28605378ca585d2319e9315e639fe/C",
+            "rotation": "C",
+            "bountyTier": "Level 65 - 70 Entrati Lab Bounty",
+            "stageLabel": "Final stage"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1356,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/entratiLabRewards.json",
+              "recordKey": "331e4a7bf14d46d068d865cf531df093",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/entratiLabRewards.json",
+              "recordKey": "331e4a7bf14d46d068d865cf531df093",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "0a38546d25fef5d6d89a3c281f9a779b2ed0a18619b2850428234aa26d5e4838",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint|data:bounty/entratilab/level-65-70-entrati-lab-bounty",
+          "fingerprint": "17be6315332b8ad069d581c73a0d92df6476e198a168559d06d2e0e51a1e15e8"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint|data:vendor/sanctum/cavia",
+          "fingerprint": "f60b2d691cd9daea5a6cda799609fd1d37e3591f56a5b969f16d64c6e7506101"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "official-route:01ab129c3ec1a9400a60fa6d",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Qorvex Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/entratilab/level-75-80-entrati-lab-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "bountyTier": "Level  75 - 80 Entrati Lab Bounty",
+            "stageLabel": "Final stage",
+            "locationLabel": "Entrati Lab Reward: Level  75 - 80 Entrati Lab Bounty"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.124,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Albrecht's Laboratories Bounty Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:bb3cca22401da5f00821afb8",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Qorvex Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/entratiLabRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/entratilab/level-75-80-entrati-lab-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "entratiLabRewards/Level 75 - 80 Entrati Lab Bounty/876c50ddf91c7d87b1332ef71b9bbbed/C",
+            "rotation": "C",
+            "bountyTier": "Level 75 - 80 Entrati Lab Bounty",
+            "stageLabel": "Final stage"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.124,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/entratiLabRewards.json",
+              "recordKey": "c64713440ab35b73b8e9e2785cf4a895",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/entratiLabRewards.json",
+              "recordKey": "c64713440ab35b73b8e9e2785cf4a895",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "0ef60aafa6e24e1b38f7b9fa62901a79fc8d29532fc60bc458b185ff825fee34",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint|data:bounty/entratilab/level-75-80-entrati-lab-bounty",
+          "fingerprint": "618bed506bcef7d2d736920141d7888e13d24bb1b14b5a65569fa7e8728531fe"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint|data:vendor/sanctum/cavia",
+          "fingerprint": "c33cc78a36d87b82a35426951b436dcde0ec7a61ca0d863a02c58f3b08a436ca"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { auditQorvexBlueprints } from "./lib/qorvexBlueprints";
 import { auditStyanaxBlueprints } from "./lib/styanaxBlueprints";
 import { auditCitrineBlueprints } from "./lib/citrineBlueprints";
 import { auditDagathBlueprints } from "./lib/dagathBlueprints";
@@ -759,6 +760,7 @@ if (candidate) {
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
+    auditQorvexBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditStyanaxBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditCitrineBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditDagathBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
@@ -1836,6 +1838,14 @@ if (candidate) {
         if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
             researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
             throw new Error("Stale Dagath migration: " + migration.itemId);
+    }
+    const qorvex = JSON.parse(await readFile("scripts/data/acquisition-overhaul/qorvex-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
+    if (qorvex.schemaVersion !== 1 || qorvex.migrations.length !== 4) throw new Error("Invalid Qorvex migrations.");
+    for (const migration of qorvex.migrations) {
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
+            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+            throw new Error("Stale Qorvex migration: " + migration.itemId);
     }
     const styanax = JSON.parse(await readFile("scripts/data/acquisition-overhaul/styanax-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };

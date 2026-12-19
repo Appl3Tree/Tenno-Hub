@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5996,
     "legacyItemsWithHints": 4455,
-    "direct": 3101,
+    "direct": 3102,
     "craftableOnly": 989,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1123
+    "unresolved": 1122
   },
   "byCategory": {
     "Arch-Gun": {
@@ -77,9 +77,9 @@
     },
     "Components": {
       "total": 1936,
-      "direct": 1352,
+      "direct": 1353,
       "craftableOnly": 407,
-      "unresolved": 173,
+      "unresolved": 172,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -708,13 +708,13 @@
     "mission": 617,
     "nightwave": 62,
     "other": 384,
-    "quest": 77,
+    "quest": 78,
     "relic": 607,
-    "vendor": 734
+    "vendor": 738
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 526,
+    "legacy-source-without-exact-route": 525,
     "no-source-evidence": 553,
     "unclassified-blueprint": 43
   },
@@ -25795,20 +25795,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:relic/lith/s19"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameBlueprint",
-      "name": "Qorvex Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
       ]
     },
     {

@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2074,
   "structuralPaths": {
-    "permanent": 2263,
+    "permanent": 2267,
     "conditional": 582,
-    "unproven": 21710
+    "unproven": 21706
   },
   "plannerObtainability": {
     "total": 5996,
@@ -26,58 +26,58 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "59bfac99c3eff976c6c3d11cea3c9e39e7cdd5ab28d01b602b1953ec071c2e34",
+  "routeSnapshotSha256": "58b47ed3e334d0a8c5bf2833f0ef54fc2010d1e716ef05638085a22621ca8cb5",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 52909,
+  "totalRoutes": 52911,
   "recipeCount": 1889,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
-      "mission": 13117,
+      "mission": 13114,
       "enemy": 9121,
       "relic": 20144,
-      "vendor": 2952,
+      "vendor": 2956,
       "other": 784,
       "circuit": 125,
       "market": 1001,
       "event": 176,
       "clan": 210,
-      "quest": 77,
+      "quest": 78,
       "nightwave": 143,
       "invasion": 47,
       "alert": 2,
       "crafting": 5010
     },
     "chance": {
-      "known": 39937,
+      "known": 39939,
       "unknown": 3508,
       "conditional": 9464
     },
     "availability": {
-      "available": 30593,
-      "unknown": 22169,
+      "available": 30601,
+      "unknown": 22163,
       "retired": 80,
       "temporarily-unavailable": 67
     },
     "cost": {
-      "none": 40645,
-      "unknown": 4283,
-      "known": 7804,
+      "none": 40646,
+      "unknown": 4280,
+      "known": 7808,
       "partially-known": 177
     },
     "prerequisites": {
       "partially-known": 24178,
-      "unknown": 21616,
-      "known": 7055,
+      "unknown": 21610,
+      "known": 7063,
       "none": 60
     },
     "quantity": {
-      "unrecorded": 12750,
-      "recorded": 40159
+      "unrecorded": 12744,
+      "recorded": 40167
     },
     "categories": {
       "Skins": 6879,
@@ -172,8 +172,8 @@
       "arcane": 140
     },
     "itemRoutePresence": {
-      "neither": 13886,
-      "direct": 9359,
+      "neither": 13885,
+      "direct": 9360,
       "recipe-only": 1310
     }
   },
@@ -1036,8 +1036,8 @@
       "verified": 14
     },
     "verifiedNonItemEntities": 921,
-    "verifiedAcquisitionItems": 282,
-    "fieldReviews": 12695,
+    "verifiedAcquisitionItems": 286,
+    "fieldReviews": 12703,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,11 +1053,11 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4093,
-    "reviewedRoutes": 15467,
+    "reviewedRoutes": 15475,
     "itemStatuses": {
-      "pending": 18742,
+      "pending": 18738,
       "in progress": 4607,
-      "verified": 1203,
+      "verified": 1207,
       "blocked": 3
     },
     "queuedItems": 24555,
