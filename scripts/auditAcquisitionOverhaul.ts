@@ -1,4 +1,5 @@
 import { auditSimarisVendorAliases, readSimarisVendorAliasCrosswalk } from "./lib/reconcileSimarisVendorAliases";
+import { auditCyteBlueprints } from "./lib/cyteBlueprints";
 import { auditDanteBlueprints } from "./lib/danteBlueprints";
 import { auditWispBlueprints } from "./lib/wispBlueprints";
 import { auditVorunaBlueprints } from "./lib/vorunaBlueprints";
@@ -765,6 +766,7 @@ if (candidate) {
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
     auditSimarisVendorAliases(routes, readSimarisVendorAliasCrosswalk());
+    auditCyteBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditDanteBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditWispBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-drop-data/raw/missionRewards.json"));
@@ -1847,6 +1849,14 @@ if (candidate) {
         if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
             researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
             throw new Error("Stale Dagath migration: " + migration.itemId);
+    }
+    const cyte = JSON.parse(await readFile("scripts/data/acquisition-overhaul/cyte-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
+    if (cyte.schemaVersion !== 1 || cyte.migrations.length !== 4) throw new Error("Invalid Cyte-09 migrations.");
+    for (const migration of cyte.migrations) {
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
+            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+            throw new Error("Stale Cyte-09 migration: " + migration.itemId);
     }
     const dante = JSON.parse(await readFile("scripts/data/acquisition-overhaul/dante-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{key: string; priorReview: {fingerprint: string}; priorRoutes: typeof routes; currentFingerprint: string}> };

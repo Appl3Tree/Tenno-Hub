@@ -323,6 +323,7 @@ export const PR = {
     SYNDICATE_SOLARIS_RANK4:        "syndicate_solaris_united_rank4",   // Cove
 
     // The Hex (Höllvania / 1999) — gates Temporal Archimedea:
+    SYNDICATE_HEX_RANK2:            "syndicate_hex_rank2",              // Fresh Slice; unlocks Cyte-09 components
     SYNDICATE_HEX_RANK4:            "syndicate_hex_rank4",              // Hot & Fresh; requires The Hex Finale
     SYNDICATE_HEX_RANK5:            "syndicate_hex_rank5",              // Pizza Party (rank 5) — Temporal Archimedea access
 

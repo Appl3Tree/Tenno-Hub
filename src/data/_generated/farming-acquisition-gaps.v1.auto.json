@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5996,
     "legacyItemsWithHints": 4455,
-    "direct": 3102,
+    "direct": 3103,
     "craftableOnly": 989,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1122
+    "unresolved": 1121
   },
   "byCategory": {
     "Arch-Gun": {
@@ -77,9 +77,9 @@
     },
     "Components": {
       "total": 1936,
-      "direct": 1353,
+      "direct": 1354,
       "craftableOnly": 407,
-      "unresolved": 172,
+      "unresolved": 171,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -708,13 +708,13 @@
     "mission": 617,
     "nightwave": 62,
     "other": 384,
-    "quest": 78,
+    "quest": 79,
     "relic": 607,
-    "vendor": 742
+    "vendor": 746
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 525,
+    "legacy-source-without-exact-route": 524,
     "no-source-evidence": 553,
     "unclassified-blueprint": 43
   },
@@ -25840,20 +25840,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:bounty/entratilab/level-75-80-entrati-lab-bounty"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09Blueprint",
-      "name": "Cyte-09 Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
       ]
     },
     {

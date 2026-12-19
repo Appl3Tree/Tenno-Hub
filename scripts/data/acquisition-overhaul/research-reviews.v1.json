@@ -135860,6 +135860,254 @@
       "nextAction": "Recheck Ropalolyst rewards and access when sources change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "b588eabed802b72732f0aaba11249a2dbd39bfd62d20402afa30fffae6abe8f7"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09Blueprint|data:vendor/hollvania/the-hex",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09Blueprint",
+      "sourceId": "data:vendor/hollvania/the-hex",
+      "scope": "cyte-blueprint",
+      "status": "verified",
+      "disposition": "Amir Hex Standing exchange",
+      "fields": {
+        "routeIds": "[\"route:cyte-amir/530288620dd2ed9b9a36a839\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "50000 Hex Standing",
+        "prerequisites": "Hex rank 4 Hot & Fresh",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+          "scope": "The Hex quest, Höllvania bounties and Amir offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cyte-09",
+          "scope": "Amir prices and Hex rank requirements",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Hex bounty tables and Amir offerings when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2a6a1225e3a4422c2512937f83bd7b18a211cd5205c35bafe6d4ba08376e15a9"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09Blueprint|data:quest/the-hex",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09Blueprint",
+      "sourceId": "data:quest/the-hex",
+      "scope": "cyte-blueprint",
+      "status": "verified",
+      "disposition": "First completion of The Hex",
+      "fields": {
+        "routeIds": "[\"route:cyte-hex-quest/530288620dd2ed9b9a36a839\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "None",
+        "prerequisites": "The Hex",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+          "scope": "The Hex quest, Höllvania bounties and Amir offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cyte-09",
+          "scope": "Amir prices and Hex rank requirements",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Hex bounty tables and Amir offerings when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "eae167c1f48eb83270bb18557d8099634a5adb7d1b2caf9bdb9bee7c68a4e3d7"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint|data:vendor/hollvania/the-hex",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+      "sourceId": "data:vendor/hollvania/the-hex",
+      "scope": "cyte-blueprint",
+      "status": "verified",
+      "disposition": "Amir Hex Standing exchange",
+      "fields": {
+        "routeIds": "[\"route:cyte-amir/c65bd88434665f545f1d109e\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "20000 Hex Standing",
+        "prerequisites": "Hex rank 2 Fresh Slice",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+          "scope": "The Hex quest, Höllvania bounties and Amir offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cyte-09",
+          "scope": "Amir prices and Hex rank requirements",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Hex bounty tables and Amir offerings when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f7decdb00ff0f34edf9c1bcbea2e3db754a81eda8c6dd881d3695d77d760138f"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint|data:bounty/hex/level-55-60-wf1999-bounty",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+      "sourceId": "data:bounty/hex/level-55-60-wf1999-bounty",
+      "scope": "cyte-blueprint",
+      "status": "verified",
+      "disposition": "Hex bounty final stage",
+      "fields": {
+        "routeIds": "[\"route:cyte-hex-bounty/c65bd88434665f545f1d109e\"]",
+        "quantity": "1",
+        "chance": "12.2%",
+        "cost": "None",
+        "prerequisites": "The Hex",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+          "scope": "The Hex quest, Höllvania bounties and Amir offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Cyte-09 Chassis final bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Hex bounty tables and Amir offerings when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "4c37c75309688f96413bf45adb1182a3c768da60679c53fd489911fed919ab58"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint|data:vendor/hollvania/the-hex",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+      "sourceId": "data:vendor/hollvania/the-hex",
+      "scope": "cyte-blueprint",
+      "status": "verified",
+      "disposition": "Amir Hex Standing exchange",
+      "fields": {
+        "routeIds": "[\"route:cyte-amir/76fb86badc6f16aeed6a4b68\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "20000 Hex Standing",
+        "prerequisites": "Hex rank 2 Fresh Slice",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+          "scope": "The Hex quest, Höllvania bounties and Amir offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cyte-09",
+          "scope": "Amir prices and Hex rank requirements",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Hex bounty tables and Amir offerings when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e90d7b4fcec5b15a7944cd2a0a13b1cbe89a0d68fe196e492dc4c125580c24fe"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint|data:bounty/hex/level-65-70-wf1999-bounty",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+      "sourceId": "data:bounty/hex/level-65-70-wf1999-bounty",
+      "scope": "cyte-blueprint",
+      "status": "verified",
+      "disposition": "Hex bounty final stage",
+      "fields": {
+        "routeIds": "[\"route:cyte-hex-bounty/76fb86badc6f16aeed6a4b68\"]",
+        "quantity": "1",
+        "chance": "11.63%",
+        "cost": "None",
+        "prerequisites": "The Hex",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+          "scope": "The Hex quest, Höllvania bounties and Amir offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Cyte-09 Neuroptics final bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Hex bounty tables and Amir offerings when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c594fe57f6f718a199f99f978898f78456a4adc326b109b0b8fef462bcea9fa4"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint|data:vendor/hollvania/the-hex",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+      "sourceId": "data:vendor/hollvania/the-hex",
+      "scope": "cyte-blueprint",
+      "status": "verified",
+      "disposition": "Amir Hex Standing exchange",
+      "fields": {
+        "routeIds": "[\"route:cyte-amir/8414c2b8e75f5d49df77e7d5\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "20000 Hex Standing",
+        "prerequisites": "Hex rank 2 Fresh Slice",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+          "scope": "The Hex quest, Höllvania bounties and Amir offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cyte-09",
+          "scope": "Amir prices and Hex rank requirements",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Hex bounty tables and Amir offerings when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "1f8f4474d49d2a32e56effddf671778ddfe4a638de49c5c2b3a3af2557acf2ca"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint|data:bounty/hex/level-75-80-wf1999-bounty",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+      "sourceId": "data:bounty/hex/level-75-80-wf1999-bounty",
+      "scope": "cyte-blueprint",
+      "status": "verified",
+      "disposition": "Hex bounty final stage",
+      "fields": {
+        "routeIds": "[\"route:cyte-hex-bounty/8414c2b8e75f5d49df77e7d5\"]",
+        "quantity": "1",
+        "chance": "13.33%",
+        "cost": "None",
+        "prerequisites": "The Hex",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+          "scope": "The Hex quest, Höllvania bounties and Amir offerings",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Cyte-09 Systems final bounty stage",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Hex bounty tables and Amir offerings when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "48679186a8eec75d97be1270348e5d4d85ce160f790eb4fb7e1027a5aeec76a1"
     }
   ]
 }

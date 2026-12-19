@@ -488,6 +488,16 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: PvP and Duelling")
             ? "permanent" : "unknown";
     }
+    if (route.availability === "available"
+        && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 38: Warframe: 1999" && e.confidence === "verified")
+        && ((route.sourceKind === "quest" && route.sourceId === "data:quest/the-hex" && route.context.availabilityWindow === "First quest completion")
+            || (route.sourceKind === "mission" && route.sourceId.startsWith("data:bounty/hex/") && route.context.stageLabel === "Final stage"
+                && route.prerequisites.some(p => p.id === "quest_the_hex"))
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/hollvania/the-hex"
+                && route.prerequisites.some(p => p.kind === "syndicate-rank")
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Cyte-09 acquisition" && e.confidence === "verified"))))
+        return "permanent";
     if (route.availability === "available" && route.prerequisites.some(p => p.id === "quest_the_deadlock_protocol")
         && route.prerequisites.some(p => p.id === "quest_whispers_in_the_walls")
         && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Pagemaster(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)

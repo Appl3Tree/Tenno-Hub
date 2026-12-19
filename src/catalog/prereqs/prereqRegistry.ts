@@ -1785,6 +1785,16 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Cavia", verifiedOn: "2026-11-14", classification: "required", note: "Illuminate is Cavia Rank 5 and follows Rank 4; it is the required standing rank for Deep Archimedea." }]
     },
     {
+        id: PR.SYNDICATE_HEX_RANK2,
+        validatedBySyndicate: { syndicateId: SY.THE_HEX, rank: 2 },
+        label: "The Hex: Rank 2 (Fresh Slice)",
+        category: "Syndicates",
+        description: "Unlocks Rank 2 Hex offerings, including Cyte-09 component blueprints.",
+        prerequisites: [PR.THE_HEX],
+        evidence: [{ kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/38-0-0", verifiedOn: "2026-12-18", classification: "required", note: "Fresh Slice is Hex Rank 2." },
+            { kind: "wiki", url: "https://wiki.warframe.com/w/Cyte-09", verifiedOn: "2026-12-18", classification: "required", note: "Amir offers component blueprints at Rank 2." }]
+    },
+    {
         id: PR.SYNDICATE_HEX_RANK4,
         validatedBySyndicate: { syndicateId: SY.THE_HEX, rank: 4 },
         label: "The Hex: Rank 4 (Hot & Fresh)",

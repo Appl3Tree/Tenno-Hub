@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09Blueprint",
+      "previousRoutes": [],
+      "from": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09Blueprint|data:vendor/hollvania/the-hex",
+          "fingerprint": "2a6a1225e3a4422c2512937f83bd7b18a211cd5205c35bafe6d4ba08376e15a9"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09Blueprint|data:quest/the-hex",
+          "fingerprint": "eae167c1f48eb83270bb18557d8099634a5adb7d1b2caf9bdb9bee7c68a4e3d7"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "official-route:30052d170a0b39f6e6361689",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+          "rewardAlias": {
+            "value": "Cyte-09 Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/hex/level-55-60-wf1999-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "bountyTier": "Level  55 - 60 WF1999 Bounty",
+            "stageLabel": "Final stage",
+            "locationLabel": "Hex Reward: Level  55 - 60 WF1999 Bounty"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.122,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Hex Bounty Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:b89ffb8143d99097057be4e1",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+          "rewardAlias": {
+            "value": "Cyte-09 Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/hexRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/hex/level-55-60-wf1999-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "hexRewards/Level 55 - 60 WF1999 Bounty/39cafa9f967cc7398b938655af6bd6cf/C",
+            "rotation": "C",
+            "bountyTier": "Level 55 - 60 WF1999 Bounty",
+            "stageLabel": "Final stage"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.122,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/hexRewards.json",
+              "recordKey": "bb87345ebce0e89abe71933a2d26e043",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/hexRewards.json",
+              "recordKey": "bb87345ebce0e89abe71933a2d26e043",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "4fad3c01a0fbaa7675d188d3e23a89039b4e90529fa4168b286d6136ddea3754",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint|data:vendor/hollvania/the-hex",
+          "fingerprint": "f7decdb00ff0f34edf9c1bcbea2e3db754a81eda8c6dd881d3695d77d760138f"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint|data:bounty/hex/level-55-60-wf1999-bounty",
+          "fingerprint": "4c37c75309688f96413bf45adb1182a3c768da60679c53fd489911fed919ab58"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "official-route:3b8dabfe9497c0257d2543cc",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+          "rewardAlias": {
+            "value": "Cyte-09 Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/hex/level-65-70-wf1999-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "bountyTier": "Level  65 - 70 WF1999 Bounty",
+            "stageLabel": "Final stage",
+            "locationLabel": "Hex Reward: Level  65 - 70 WF1999 Bounty"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.11630000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Hex Bounty Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:0dbbec46c4f2de55fa93e98c",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+          "rewardAlias": {
+            "value": "Cyte-09 Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/hexRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/hex/level-65-70-wf1999-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "hexRewards/Level 65 - 70 WF1999 Bounty/cc0189feb747c6138dbae45a26a4b0dd/C",
+            "rotation": "C",
+            "bountyTier": "Level 65 - 70 WF1999 Bounty",
+            "stageLabel": "Final stage"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.11630000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/hexRewards.json",
+              "recordKey": "2eff26d7b2a4491db42cb1d01085f8b0",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/hexRewards.json",
+              "recordKey": "2eff26d7b2a4491db42cb1d01085f8b0",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "090bffcb3b7275e148d5f0cfc4aae1504dcd2355576cd236d99a0e57999c5e28",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint|data:vendor/hollvania/the-hex",
+          "fingerprint": "e90d7b4fcec5b15a7944cd2a0a13b1cbe89a0d68fe196e492dc4c125580c24fe"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint|data:bounty/hex/level-65-70-wf1999-bounty",
+          "fingerprint": "c594fe57f6f718a199f99f978898f78456a4adc326b109b0b8fef462bcea9fa4"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "official-route:061858acb56e5cfedfb0cd13",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+          "rewardAlias": {
+            "value": "Cyte-09 Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Digital Extremes published drop tables",
+            "rationale": "Official reward label or exact source alias resolves to one canonical item identity.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/hex/level-75-80-wf1999-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "bountyTier": "Level  75 - 80 WF1999 Bounty",
+            "stageLabel": "Final stage",
+            "locationLabel": "Hex Reward: Level  75 - 80 WF1999 Bounty"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1333,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Hex Bounty Rewards",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:94cceceb2a066d8b06f65266",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+          "rewardAlias": {
+            "value": "Cyte-09 Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/hexRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:bounty/hex/level-75-80-wf1999-bounty",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "hexRewards/Level 75 - 80 WF1999 Bounty/79bc289265930bcae0741dc368347792/C",
+            "rotation": "C",
+            "bountyTier": "Level 75 - 80 WF1999 Bounty",
+            "stageLabel": "Final stage"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1333,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/hexRewards.json",
+              "recordKey": "50ae5a16df163f65a041eeac806c9eee",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/hexRewards.json",
+              "recordKey": "50ae5a16df163f65a041eeac806c9eee",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "8c23ea126244d822f37f18c96f6ba08425d60eef8acb36d184351a2d239e9613",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint|data:vendor/hollvania/the-hex",
+          "fingerprint": "1f8f4474d49d2a32e56effddf671778ddfe4a638de49c5c2b3a3af2557acf2ca"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint|data:bounty/hex/level-75-80-wf1999-bounty",
+          "fingerprint": "48679186a8eec75d97be1270348e5d4d85ce160f790eb4fb7e1027a5aeec76a1"
+        }
+      ]
+    }
+  ]
+}
