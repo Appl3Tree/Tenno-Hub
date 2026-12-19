@@ -380,3 +380,7 @@ Five source rows remain in progress. Three previously reviewed item fingerprints
 ## Current ledger metrics
 
 The generated progress report in `scripts/data/acquisition-overhaul/progress-metrics.v1.json` provides current counts and definitions. Run `npx tsx scripts/reportAcquisitionProgress.ts --check` to verify it. The original exact-key detector does not establish cross-source semantic completeness. The Perita crosswalk records 40 removed projections with their published target slots.
+
+## Continuation census
+
+At the Oraxia checkpoint the generated progress metrics report 24,555 identities, 1,251 verified dispositions and 23,304 unverified dispositions. Of the verified identities, 330 are acquisition certifications and 921 are non-item dispositions. There are 12,959 identities without a recorded method after excluding verified non-items. The 0 exact-key duplicate groups and 0 unresolved same-context groups do not establish cross-source semantic clearance. There are 3,471 unknown-chance routes, 185 explicitly unpublished chances and one conflicting documented probability lead. Consult progress-metrics.v1.json for the current generated census and acceptance measurements.

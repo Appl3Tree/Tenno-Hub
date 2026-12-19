@@ -237,3 +237,7 @@ Category-file names are provenance and do not identify separate bounty rolls. `r
 ## Quest boss regional routes
 
 Dedicated builders validate the official outer roll, exact regional pool and encounter access. The audit rechecks every generated route. Coverage migrations preserve the prior item fingerprints and identify the exact additions.
+
+## Continuation blueprint families
+
+Lavos preserves retired Orphix reward distributions and uses Father's ranked Standing exchanges for active blueprints. Narin separates mission completion and rotation slots from Melica's Entropic Kuva offers. Nokko uses independent completion rarity pools, with Normal and Steel Path access and Nightcap's Fergolyte inputs. Oraxia preserves separate difficulty-specific final chests and a shared Scuttler Husk exchange accessible through Acrithis or Dominus Thrax. Versioned reconciliation modules validate the pinned recipes and official reward rows. Item certifications and route migrations retain evidence and fingerprints.

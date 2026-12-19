@@ -138192,6 +138192,438 @@
       "nextAction": "Recheck Deepmines reward pools and Nightcap prices when sources change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "7deff124e47a3d6bb18097fb68b7eece679de4c04af8c84c13edf3e67818cc45"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint|data:transient/duviri-murmur-invasion-rewards",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+      "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Isleweaver final chest",
+      "fields": {
+        "routeIds": "[\"route:671c1b7061f273214bb9d237\"]",
+        "quantity": "1",
+        "chance": "7.69%",
+        "cost": "None",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9ef4614bb94bf73de8b6f3ad81d831849ffa228f5c57587f0f02381ed7e73be0"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+      "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Isleweaver final chest",
+      "fields": {
+        "routeIds": "[\"route:ca500a0862ff09edaf510cec\"]",
+        "quantity": "1",
+        "chance": "7.69%",
+        "cost": "None",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "35c48854bae0b05c12e2f4e9f78ced2982d638c3ab9ff563ab517711281f7db7"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint|data:vendor/duviri/acrithis",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+      "sourceId": "data:vendor/duviri/acrithis",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Scuttler Husk exchange",
+      "fields": {
+        "routeIds": "[\"route:oraxia-husk-exchange/c73d9dfe78547c37f99e1bdc\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "60 Scuttler Husks",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Oraxia",
+          "scope": "Oraxia blueprint prices and Isleweaver chest rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.shacknews.com/article/144868/how-to-get-oraxia-warframe",
+          "scope": "60 Scuttler Husks for the main blueprint, 20 per component blueprint",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c8a69b1a5068131bc6bfad4af09da85b8ffa0061fe83d13d31cc00caf9d66168"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+      "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Isleweaver final chest",
+      "fields": {
+        "routeIds": "[\"route:41bbf5719eca8172a4f63dd9\"]",
+        "quantity": "1",
+        "chance": "7.69%",
+        "cost": "None",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Chassis Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e64ad23bbd855e2008d3675084ec52a6f3d44d52e849e3e83a8c9a7ccf4645b5"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint|data:transient/duviri-murmur-invasion-rewards",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+      "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Isleweaver final chest",
+      "fields": {
+        "routeIds": "[\"route:c523e25948e3b717d8d18ea8\"]",
+        "quantity": "1",
+        "chance": "7.69%",
+        "cost": "None",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Chassis Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "13d746f31df7eee725176c0db9c43687fc7e56fb206a91a9c50b8d5a3a7c2535"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint|data:vendor/duviri/acrithis",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+      "sourceId": "data:vendor/duviri/acrithis",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Scuttler Husk exchange",
+      "fields": {
+        "routeIds": "[\"route:oraxia-husk-exchange/e211482d5aff45cfb994ce44\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "20 Scuttler Husks",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Oraxia",
+          "scope": "Oraxia blueprint prices and Isleweaver chest rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.shacknews.com/article/144868/how-to-get-oraxia-warframe",
+          "scope": "60 Scuttler Husks for the main blueprint, 20 per component blueprint",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "09d6a6df6b5ce1dacbdf3a55b99cef69b56f92ce75edd54833652ee70cbc1320"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+      "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Isleweaver final chest",
+      "fields": {
+        "routeIds": "[\"route:40b37efc8dfeec2d9e6f1d4c\"]",
+        "quantity": "1",
+        "chance": "7.69%",
+        "cost": "None",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Neuroptics Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "bb2e4fd0b2ab5263d3244e4644688c466d7403574158af37ee71c0e4594060ca"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint|data:transient/duviri-murmur-invasion-rewards",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+      "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Isleweaver final chest",
+      "fields": {
+        "routeIds": "[\"route:e7cb739b3444cf28439d3577\"]",
+        "quantity": "1",
+        "chance": "7.69%",
+        "cost": "None",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Neuroptics Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d9c9059f2a04caae7ea041ee3d2ac02a345364654bb42fa8b65dc64e5cace0ce"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint|data:vendor/duviri/acrithis",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+      "sourceId": "data:vendor/duviri/acrithis",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Scuttler Husk exchange",
+      "fields": {
+        "routeIds": "[\"route:oraxia-husk-exchange/bd09c062b92f4900f183b902\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "20 Scuttler Husks",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Oraxia",
+          "scope": "Oraxia blueprint prices and Isleweaver chest rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.shacknews.com/article/144868/how-to-get-oraxia-warframe",
+          "scope": "60 Scuttler Husks for the main blueprint, 20 per component blueprint",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f48cc75b10f8a64078411b0a2ec1bf1002589feec37a9aa645b1e5bd657a28c0"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint|data:transient/duviri-murmur-invasion-rewards",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+      "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Isleweaver final chest",
+      "fields": {
+        "routeIds": "[\"route:6ffd0a2b971bb211e2edce2f\"]",
+        "quantity": "1",
+        "chance": "7.69%",
+        "cost": "None",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Systems Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "12d3d93b2dc5ebc2b9d9f71b755cfaae0cf72187bca5f5c3aada8634eb72a28f"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+      "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Isleweaver final chest",
+      "fields": {
+        "routeIds": "[\"route:802d82af71ad9df54cf0020f\"]",
+        "quantity": "1",
+        "chance": "7.69%",
+        "cost": "None",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Systems Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5cb703bd22ccbe8951ccbd863b51fc601982da5b59c3eecbca0e54d44e7dadc6"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint|data:vendor/duviri/acrithis",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+      "sourceId": "data:vendor/duviri/acrithis",
+      "scope": "oraxia-blueprint",
+      "status": "verified",
+      "disposition": "Scuttler Husk exchange",
+      "fields": {
+        "routeIds": "[\"route:oraxia-husk-exchange/cedf5eff2d3e0e4dc0eae4f6\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "20 Scuttler Husks",
+        "prerequisites": "The Hex; Steel Path for Steel Path chest",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Oraxia",
+          "scope": "Oraxia blueprint prices and Isleweaver chest rewards",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.shacknews.com/article/144868/how-to-get-oraxia-warframe",
+          "scope": "60 Scuttler Husks for the main blueprint, 20 per component blueprint",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Isleweaver chest rewards and Scuttler Husk prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3bc1f2732d971e8e93fbaac0b442071f945ae7eee27cdba2c52b6f2e0783ac83"
     }
   ]
 }

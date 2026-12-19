@@ -488,6 +488,14 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: PvP and Duelling")
             ? "permanent" : "unknown";
     }
+    if (route.availability === "available" && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Oraxia(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
+        && route.prerequisites.some(p => p.id === "quest_the_hex")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 39: Isleweaver" && e.confidence === "verified")
+        && ((route.sourceKind === "mission" && route.sourceId.startsWith("data:transient/duviri-murmur-invasion-rewards")
+                && route.context.stageLabel === "Open the final chest")
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/duviri/acrithis" && route.context.variant === "Exchange Scuttler Husks"
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Oraxia acquisition" && e.confidence === "verified"))))
+        return "permanent";
     if (route.availability === "available" && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Nokko(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
         && route.prerequisites.some(p => p.id === "quest_the_new_war")
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 40: The Vallis Undermind" && e.confidence === "verified")

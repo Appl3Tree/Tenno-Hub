@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:671c1b7061f273214bb9d237",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+          "rewardAlias": {
+            "value": "Oraxia Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards/A",
+            "stageLabel": "Open the final chest",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Open the chest after defeating The Fragmented. This reward is separate from the guaranteed Scuttler Husks.",
+            "difficulty": "Normal"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.07690000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_hex"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "4170dc593a5b4bb65aca6635dc5eb97e",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "4170dc593a5b4bb65aca6635dc5eb97e",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 39: Isleweaver",
+              "field": "The Fragmented awards 16–20 Scuttler Husks on Normal and 20–24 on Steel Path; The Hex unlocks Isleweaver.",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:ca500a0862ff09edaf510cec",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+          "rewardAlias": {
+            "value": "Oraxia Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards (Steel Path)/A",
+            "stageLabel": "Open the final chest",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Open the chest after defeating The Fragmented. This reward is separate from the guaranteed Scuttler Husks.",
+            "difficulty": "Steel Path"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.07690000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_hex"
+            },
+            {
+              "kind": "steel-path",
+              "id": "activity_steel_path"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "4170dc593a5b4bb65aca6635dc5eb97e",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "4170dc593a5b4bb65aca6635dc5eb97e",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 39: Isleweaver",
+              "field": "The Fragmented awards 16–20 Scuttler Husks on Normal and 20–24 on Steel Path; The Hex unlocks Isleweaver.",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "d8d48a453dcc604fdef04b5192387c68ffbb0fafe9e4442db2054476c5a48c78",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint|data:transient/duviri-murmur-invasion-rewards",
+          "fingerprint": "9ef4614bb94bf73de8b6f3ad81d831849ffa228f5c57587f0f02381ed7e73be0"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "fingerprint": "35c48854bae0b05c12e2f4e9f78ced2982d638c3ab9ff563ab517711281f7db7"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint|data:vendor/duviri/acrithis",
+          "fingerprint": "c8a69b1a5068131bc6bfad4af09da85b8ffa0061fe83d13d31cc00caf9d66168"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:41bbf5719eca8172a4f63dd9",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+          "rewardAlias": {
+            "value": "Oraxia Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards (Steel Path)/A",
+            "stageLabel": "Open the final chest",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Open the chest after defeating The Fragmented. This reward is separate from the guaranteed Scuttler Husks.",
+            "difficulty": "Steel Path"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.07690000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_hex"
+            },
+            {
+              "kind": "steel-path",
+              "id": "activity_steel_path"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "f6c74d55691eec1bcbe2228d56ba2ac8",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "f6c74d55691eec1bcbe2228d56ba2ac8",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 39: Isleweaver",
+              "field": "The Fragmented awards 16–20 Scuttler Husks on Normal and 20–24 on Steel Path; The Hex unlocks Isleweaver.",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:c523e25948e3b717d8d18ea8",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+          "rewardAlias": {
+            "value": "Oraxia Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards/A",
+            "stageLabel": "Open the final chest",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Open the chest after defeating The Fragmented. This reward is separate from the guaranteed Scuttler Husks.",
+            "difficulty": "Normal"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.07690000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_hex"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "f6c74d55691eec1bcbe2228d56ba2ac8",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "f6c74d55691eec1bcbe2228d56ba2ac8",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 39: Isleweaver",
+              "field": "The Fragmented awards 16–20 Scuttler Husks on Normal and 20–24 on Steel Path; The Hex unlocks Isleweaver.",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "9c918a5b282b678a81000b203ebeb9b39e775968aa53b3430825b67c1a6b61f1",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "fingerprint": "e64ad23bbd855e2008d3675084ec52a6f3d44d52e849e3e83a8c9a7ccf4645b5"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint|data:transient/duviri-murmur-invasion-rewards",
+          "fingerprint": "13d746f31df7eee725176c0db9c43687fc7e56fb206a91a9c50b8d5a3a7c2535"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint|data:vendor/duviri/acrithis",
+          "fingerprint": "09d6a6df6b5ce1dacbdf3a55b99cef69b56f92ce75edd54833652ee70cbc1320"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:40b37efc8dfeec2d9e6f1d4c",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Oraxia Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards (Steel Path)/A",
+            "stageLabel": "Open the final chest",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Open the chest after defeating The Fragmented. This reward is separate from the guaranteed Scuttler Husks.",
+            "difficulty": "Steel Path"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.07690000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_hex"
+            },
+            {
+              "kind": "steel-path",
+              "id": "activity_steel_path"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "9e70628172e1bae1362c89307d87eac0",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "9e70628172e1bae1362c89307d87eac0",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 39: Isleweaver",
+              "field": "The Fragmented awards 16–20 Scuttler Husks on Normal and 20–24 on Steel Path; The Hex unlocks Isleweaver.",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:e7cb739b3444cf28439d3577",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Oraxia Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards/A",
+            "stageLabel": "Open the final chest",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Open the chest after defeating The Fragmented. This reward is separate from the guaranteed Scuttler Husks.",
+            "difficulty": "Normal"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.07690000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_hex"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "9e70628172e1bae1362c89307d87eac0",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "9e70628172e1bae1362c89307d87eac0",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 39: Isleweaver",
+              "field": "The Fragmented awards 16–20 Scuttler Husks on Normal and 20–24 on Steel Path; The Hex unlocks Isleweaver.",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "e80717867fbb12c9028bd985d59e1e28a65eda37e1f5bfa69f1ad13493279abd",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "fingerprint": "bb2e4fd0b2ab5263d3244e4644688c466d7403574158af37ee71c0e4594060ca"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint|data:transient/duviri-murmur-invasion-rewards",
+          "fingerprint": "d9c9059f2a04caae7ea041ee3d2ac02a345364654bb42fa8b65dc64e5cace0ce"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint|data:vendor/duviri/acrithis",
+          "fingerprint": "f48cc75b10f8a64078411b0a2ec1bf1002589feec37a9aa645b1e5bd657a28c0"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:6ffd0a2b971bb211e2edce2f",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Oraxia Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards/A",
+            "stageLabel": "Open the final chest",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Open the chest after defeating The Fragmented. This reward is separate from the guaranteed Scuttler Husks.",
+            "difficulty": "Normal"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.07690000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_hex"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "a1a58ffe493b00c17124914274407c0e",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "a1a58ffe493b00c17124914274407c0e",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 39: Isleweaver",
+              "field": "The Fragmented awards 16–20 Scuttler Husks on Normal and 20–24 on Steel Path; The Hex unlocks Isleweaver.",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:802d82af71ad9df54cf0020f",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Oraxia Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Duviri Murmur Invasion Rewards (Steel Path)/A",
+            "stageLabel": "Open the final chest",
+            "locationLabel": "Isleweaver, Duviri",
+            "variant": "Open the chest after defeating The Fragmented. This reward is separate from the guaranteed Scuttler Husks.",
+            "difficulty": "Steel Path"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.07690000000000001,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_hex"
+            },
+            {
+              "kind": "steel-path",
+              "id": "activity_steel_path"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "a1a58ffe493b00c17124914274407c0e",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "a1a58ffe493b00c17124914274407c0e",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Warframe Update 39: Isleweaver",
+              "field": "The Fragmented awards 16–20 Scuttler Husks on Normal and 20–24 on Steel Path; The Hex unlocks Isleweaver.",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "0df1a2027b73a2d4fd7da48311f86a4b3374c9cfd98bada8ebe54b17d6f6184f",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint|data:transient/duviri-murmur-invasion-rewards",
+          "fingerprint": "12d3d93b2dc5ebc2b9d9f71b755cfaae0cf72187bca5f5c3aada8634eb72a28f"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+          "fingerprint": "5cb703bd22ccbe8951ccbd863b51fc601982da5b59c3eecbca0e54d44e7dadc6"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint|data:vendor/duviri/acrithis",
+          "fingerprint": "3bc1f2732d971e8e93fbaac0b442071f945ae7eee27cdba2c52b6f2e0783ac83"
+        }
+      ]
+    }
+  ]
+}

@@ -683,3 +683,7 @@ Twenty-three additional pairs have complete scoped reviews. Candidate audit, pro
 ## Daily Tribute blueprint eligibility checkpoint
 
 Added 126 standard Market weapon blueprint alternatives using the pinned Daily Tribute eligibility rules and official recipe and weapon exports. Individual selection probabilities are explicitly unpublished. Existing certificates include the new routes. Candidate audit, nine focused tests, scoped lint, TypeScript and progress checks pass. Archwing eligibility remains under review.
+
+## Lavos, Narin, Nokko and Oraxia continuation
+
+Lavos's Father exchanges and retired Orphix Venom distributions were checked, including the misplaced component projections. Narin's Zariman nodes and Melica offers, Nokko's Deepmines rarity pools and Nightcap offers, and Oraxia's Isleweaver chests and Scuttler Husk exchanges were reconciled. Each batch passed the candidate audit, TypeScript, focused tests, scoped lint, prerequisite audit, semantic review and progress checks. Narin's pre-existing validateSources.ts no-explicit-any errors were checked against the unchanged baseline and its scoped lint was run with that rule disabled. No new full regression or browser acceptance run was performed. The optimizer queue remains open and unchanged.

@@ -9284,6 +9284,194 @@
         }
       ],
       "fingerprint": "9fc3eda1fb316b768c83e16af1819ec7487f8bccd5c2cb242188554909bd9669"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint|data:transient/duviri-murmur-invasion-rewards",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint|data:vendor/duviri/acrithis"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "0fb37267822eec6fce693a18327ccdfa34d0049c1aab6e0a309074739f60caf6"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint|data:transient/duviri-murmur-invasion-rewards",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint|data:vendor/duviri/acrithis"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Chassis Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Chassis Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "9186154d316b0ab6f85c6caaaee5cf8a7950582f33e33cb5d16fb01bca522a4d"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint|data:transient/duviri-murmur-invasion-rewards",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint|data:vendor/duviri/acrithis"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Neuroptics Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Neuroptics Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "37ba06f761a98f46e03f9f3e673e91a46d849ce5e23f5b65432b6c18b95bd09a"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint|data:transient/duviri-murmur-invasion-rewards",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint|data:transient/duviri-murmur-invasion-rewards-steel-path",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint|data:vendor/duviri/acrithis"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Systems Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Oraxia Systems Isleweaver chest",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "0bb75ecd8411cf411633f8b7775b7d9f56eeec4b5ecb580aa79bff1cd4c8be2d"
     }
   ]
 }

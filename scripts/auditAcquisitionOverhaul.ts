@@ -1,4 +1,5 @@
 import { auditSimarisVendorAliases, readSimarisVendorAliasCrosswalk } from "./lib/reconcileSimarisVendorAliases";
+import { auditOraxiaBlueprints } from "./lib/oraxiaBlueprints";
 import { auditNokkoBlueprints } from "./lib/nokkoBlueprints";
 import { auditNarinBlueprints } from "./lib/narinBlueprints";
 import { auditLavosBlueprints } from "./lib/lavosBlueprints";
@@ -772,6 +773,7 @@ if (candidate) {
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
     auditSimarisVendorAliases(routes, readSimarisVendorAliasCrosswalk());
+    auditOraxiaBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditNokkoBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditNarinBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditLavosBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
@@ -1383,7 +1385,7 @@ for (const review of reviews.reviews) {
     }
     if (!review.fingerprint) continue;
     const facts = review.scope === "recipe" ? recipesById.get(review.sourceId)
-        : ["nokko-blueprint", "narin-blueprint", "lavos-blueprint", "railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana", "expanded-syandana-market", "prime-syandana", "seasonal-vendor-cosmetic", "solstice-reward"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
+        : ["oraxia-blueprint", "nokko-blueprint", "narin-blueprint", "lavos-blueprint", "railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana", "expanded-syandana-market", "prime-syandana", "seasonal-vendor-cosmetic", "solstice-reward"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
             .sort((a,b) => (a as { id: string }).id.localeCompare((b as { id: string }).id)) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);
@@ -1862,6 +1864,14 @@ if (candidate) {
         if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
             researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
             throw new Error("Stale Dagath migration: " + migration.itemId);
+    }
+    const oraxia = JSON.parse(await readFile("scripts/data/acquisition-overhaul/oraxia-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
+    if (oraxia.schemaVersion !== 1 || oraxia.migrations.length !== 4) throw new Error("Invalid Oraxia migrations.");
+    for (const migration of oraxia.migrations) {
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
+            researchFingerprint([...(routeFacts.get(c.key) ?? [])].sort((a,b) => (a as {id: string}).id.localeCompare((b as {id: string}).id))) !== c.fingerprint
+            || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint)) throw new Error("Stale Oraxia migration: " + migration.itemId);
     }
     const nokko = JSON.parse(await readFile("scripts/data/acquisition-overhaul/nokko-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };

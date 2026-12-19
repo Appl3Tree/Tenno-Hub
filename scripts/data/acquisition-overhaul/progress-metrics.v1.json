@@ -5,24 +5,24 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 326,
+    "certifiedAcquisition": 330,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 1247,
-    "remainingUnverified": 23308,
+    "fullyVerifiedIncludingNonItems": 1251,
+    "remainingUnverified": 23304,
     "statuses": {
       "pending": 18709,
-      "in progress": 4596,
-      "verified": 1247,
+      "in progress": 4592,
+      "verified": 1251,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13880,
     "unprovenStructuralPath": 21664,
-    "unknownAcquisitionDisposition": 23308,
+    "unknownAcquisitionDisposition": 23304,
     "noRecordedMethodExcludingNonItems": 12959,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52891,
+    "routes": 52895,
     "recipes": 1889,
     "unknownChanceRoutes": 3471,
     "explicitlyUnpublishedChanceRoutes": 185,
@@ -41,12 +41,13 @@
     "unrecordedQuantityRoutes": 12643
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 14499,
+    "addedRouteIds": 14503,
     "removedRouteIds": 8196,
     "changedExistingRouteIds": 30608,
-    "implementedRouteChangesIncludingMigrations": 53303,
+    "implementedRouteChangesIncludingMigrations": 53307,
     "dailyTributeWarframeBlueprintsAdded": 25,
     "normalCircuitWarframeBlueprintsAdded": 33,
+    "oraxiaBlueprintsReviewed": 4,
     "nokkoBlueprintsReviewed": 4,
     "narinBlueprintsReviewed": 4,
     "lavosBlueprintsReviewed": 4,
@@ -145,8 +146,8 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4596,
-      "verified": 1247,
+      "in progress": 4592,
+      "verified": 1251,
       "blocked": 3,
       "pending": 18709
     },
@@ -157,12 +158,12 @@
     },
     "warframeBlueprintInventory": {
       "total": 66,
-      "certified": 61,
-      "remaining": 5
+      "certified": 62,
+      "remaining": 4
     },
-    "itemCompletionPercent": 5.078,
-    "scopedFieldReviews": 12776,
-    "reviewedRoutes": 15556,
+    "itemCompletionPercent": 5.095,
+    "scopedFieldReviews": 12788,
+    "reviewedRoutes": 15560,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -175,8 +176,8 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 1247,
-      "unverified": 23308,
+      "verified": 1251,
+      "unverified": 23304,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
@@ -200,8 +201,8 @@
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 12776,
-      "reviewedRoutes": 15556,
+      "scopedFieldReviews": 12788,
+      "reviewedRoutes": 15560,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
@@ -238,8 +239,8 @@
     },
     "Uncategorized": {
       "identities": 817,
-      "verified": 42,
-      "unverified": 775,
+      "verified": 45,
+      "unverified": 772,
       "noRecordedMethod": 389
     },
     "Mods": {
@@ -442,8 +443,8 @@
     },
     "Components": {
       "identities": 2258,
-      "verified": 209,
-      "unverified": 2049,
+      "verified": 210,
+      "unverified": 2048,
       "noRecordedMethod": 350
     },
     "Resources": {

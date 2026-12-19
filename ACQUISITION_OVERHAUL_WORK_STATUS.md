@@ -4,17 +4,17 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,247 are fully verified, including 326 acquisition dispositions and 921 non-item dispositions. 23,308 remain unverified. 12,959 lack a recorded direct method or recipe. Ledger completion is 5.078%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,251 are fully verified, including 330 acquisition dispositions and 921 non-item dispositions. 23,304 remain unverified. 12,959 lack a recorded direct method or recipe. Ledger completion is 5.095%. The source queue is 14 of 840 verified.
 
 The exact-key detector reports 0 groups. The contextual audit finds 39 quantity-distinct collisions and 0 unresolved same-context groups. Broader cross-source semantic clearance remains open. There are 3,471 unknown-chance routes, including 185 explicitly unpublished chances. 1 documented probability lead remains, with conflicting evidence for the Deimos Juggernaut.
 
-Nokko's four blueprints now have 22 verified routes covering Normal and Steel Path completion rarity pools and Nightcap's Gardener exchanges. The official patch confirms one common, uncommon and rare reward per completion. The Warframe blueprint queue is 61 of 66 verified.
+Oraxia's four blueprints now have eight Normal and Steel Path chest opportunities and four shared Scuttler Husk exchanges. The official update distinguishes the chest from guaranteed completion resources. The Warframe blueprint queue is 62 of 66 verified.
 
-The programmatic baseline comparison records 14,499 added, 8,196 removed and 30,608 changed route IDs, totaling 53,303 changes including migrations. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+The programmatic baseline comparison records 14,503 added, 8,196 removed and 30,608 changed route IDs, totaling 53,307 changes including migrations. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Current batch and next task: investigate Oraxia's Normal and Steel Path Duviri Murmur Invasion rewards, chest opportunities and access conditions. Continue the remaining Warframe, catalog and source queues. The optimizer queue remains unchanged.
+Current batch and next task: investigate Koumei's Saya's Visions rewards, access and alternatives. Remaining Warframe blueprint names are Koumei, Sirius & Orion, Temple and Uriel. Continue the full item and source queues afterward. The optimizer queue remains unchanged.
 
-Reproduce with npx tsx scripts/buildAcquisitionSemanticReview.ts --check and npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
+The Oraxia candidate audit, focused tests (2/2), TypeScript, scoped ESLint, prerequisite audit, semantic and progress checks passed. The full regression and final acceptance remain open. See ACQUISITION_OVERHAUL_HANDOFF.md for the continuation prompt and goal.
 
 ## Earlier checkpoint
 
