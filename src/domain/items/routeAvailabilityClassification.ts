@@ -13,6 +13,9 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified")) {
         if (route.sourceKind === "quest" && route.sourceId.startsWith("data:quest/")
             && route.evidence.some(e => e.dataset === "Warframe Wiki: Warframe quest blueprint")) return "permanent";
+        if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/syndicate/vox-solaris"
+            && route.evidence.some(e => e.dataset === "Warframe Wiki: Vox Solaris Warframe blueprints")
+            && route.prerequisites.some(p => p.kind === "syndicate-rank")) return "permanent";
         if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/syndicate/cephalon-simaris"
             && route.evidence.some(e => e.dataset === "Warframe Wiki: Simaris Warframe blueprint")
             && route.prerequisites.some(p => p.kind === "quest")) return "permanent";

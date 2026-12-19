@@ -146,7 +146,7 @@ function sourceOptionsForCatalogId(
                 state = segment === false ? "progression-locked" : segment === true ? "available" : "unknown";
                 if (segment === false) missingPrereqs.push(PR.JUNCTION_EARTH_MARS);
             }
-            if (isClaimedOneTimeQuestReward(sourceId, completedPrereqs)) state = "unavailable";
+            if (isClaimedOneTimeQuestReward(sourceId, completedPrereqs, catalogId)) state = "unavailable";
             else if ((availability === "retired" && !(relic && ownedRelic)) || availability === "currently-inaccessible") state = "unavailable";
             else if (availability === "vaulted") {
                 if (ownedRelic === false) state = "unavailable";

@@ -1244,6 +1244,16 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Necramech", verifiedOn: "2026-11-14", classification: "conditional", note: "Pre-built Necramechs are sold from the Market; this bypasses the Heart of Deimos/Necraloid crafting routes but not The War Within deployment gate." }]
     },
     {
+        id: PR.SYSTEM_RAILJACK_OWNED,
+        showInPlanner: false,
+        label: "Railjack: Owned",
+        category: "Railjack",
+        description: "A constructed or purchased Railjack satisfies owned-Railjack quest requirements.",
+        prerequisites: [],
+        anyPrerequisites: [PR.RAILJACK_CONSTRUCTED, PR.RAILJACK_MARKET_ACQUIRED],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Call_of_the_Tempestarii", verifiedOn: "2026-12-18", classification: "required", note: "An owned Railjack satisfies the quest gate." }]
+    },
+    {
         id: PR.RAILJACK_CONSTRUCTED,
         label: "Railjack: Ship Constructed",
         category: "Railjack",
@@ -1531,6 +1541,24 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/The_Holdfasts", verifiedOn: "2026-11-14", classification: "required", note: "The current Holdfast rank table identifies Angel as Rank 5, following Seraph at Rank 4." }]
     },
     {
+        id: PR.SYNDICATE_VOX_SOLARIS_RANK1,
+        validatedBySyndicate: { syndicateId: SY.VOX_SOLARIS, rank: 1 },
+        label: "Vox Solaris: Rank 1 (Operative)",
+        category: "Syndicates",
+        description: "Access Vox Solaris after The War Within and speaking to Onkko.",
+        prerequisites: [PR.WAR_WITHIN, PR.SYSTEM_ONKKO_VISITED],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Vox_Solaris_(Syndicate)?oldid=2805196", verifiedOn: "2026-12-18", classification: "required", note: "Vox Solaris access requires Vox Solaris, The War Within and visiting Onkko." }]
+    },
+    {
+        id: PR.SYNDICATE_VOX_SOLARIS_RANK2,
+        validatedBySyndicate: { syndicateId: SY.VOX_SOLARIS, rank: 2 },
+        label: "Vox Solaris: Rank 2 (Agent)",
+        category: "Syndicates",
+        description: "Agent rank unlocks the Baruuk and Hildryn main blueprints from Little Duck.",
+        prerequisites: [PR.SYNDICATE_VOX_SOLARIS_RANK1],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Vox_Solaris_(Syndicate)?oldid=2805196", verifiedOn: "2026-12-18", classification: "required", note: "Both main blueprints cost 5,000 Standing at Agent rank." }]
+    },
+    {
         id: PR.SYNDICATE_SOLARIS_RANK1,
         validatedBySyndicate: { syndicateId: SY.SOLARIS_UNITED, rank: 1 },
         label: "Solaris United: Rank 1 (Outworlder)",
@@ -1719,6 +1747,33 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         description: "Maximum Hex rank. Required to access Temporal Archimedea.",
         prerequisites: [PR.SYNDICATE_HEX_RANK4],
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/The_Hex_(Syndicate)", verifiedOn: "2026-11-14", classification: "required", note: "Pizza Party is The Hex Rank 5 and follows Rank 4 Hot & Fresh." }]
+    },
+    {
+        id: PR.MR_3,
+        showInPlanner: false,
+        label: "Mastery Rank 3",
+        category: "Systems",
+        description: "Reach Mastery Rank 3 for documented quest access.",
+        prerequisites: [],
+        validatedByMasteryRank: 3
+    },
+    {
+        id: PR.MR_4,
+        showInPlanner: false,
+        label: "Mastery Rank 4",
+        category: "Systems",
+        description: "Reach Mastery Rank 4 for documented quest access.",
+        prerequisites: [],
+        validatedByMasteryRank: 4
+    },
+    {
+        id: PR.MR_7,
+        showInPlanner: false,
+        label: "Mastery Rank 7",
+        category: "Systems",
+        description: "Reach Mastery Rank 7 for documented quest access.",
+        prerequisites: [],
+        validatedByMasteryRank: 7
     },
     {
         id: PR.MR_5,

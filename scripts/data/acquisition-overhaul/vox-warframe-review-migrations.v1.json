@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:b0ebd99cfe80d75a7c6128bb",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint",
+          "rewardAlias": {
+            "value": "Baruuk Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/vox-solaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Vox Solaris/Vox Solaris, Agent",
+            "vendorId": "data:vendor/syndicate/vox-solaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/vox-solaris",
+              "amount": 5000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "00abe08220b722949c6a2463eb915320",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "00abe08220b722949c6a2463eb915320",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "01c4be8cabb510483db9bc554043ad02dc82ad8eed1733cc6554b1637524a196",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint|data:vendor/syndicate/vox-solaris",
+          "fingerprint": "932b4732fadb5b7233de7c002a3fd3380d0d58883ae8fe9a758d07cf202065f3"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "cb9cd5537d0f1547268972e19862e96c2f60b9f27884577b07bb8629c04e4d71"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:ea1e0e9f1783e13db663e0a1",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint",
+          "rewardAlias": {
+            "value": "Hildryn Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/vox-solaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Vox Solaris/Vox Solaris, Agent",
+            "vendorId": "data:vendor/syndicate/vox-solaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/vox-solaris",
+              "amount": 5000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "3a6901235ffdd293c958b3d7d11c7fc0",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "3a6901235ffdd293c958b3d7d11c7fc0",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "31c2b9ac47e73876e9c9f4418b7319b73b48cf71cf5da510bb0312e9bfdfa922",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint|data:vendor/syndicate/vox-solaris",
+          "fingerprint": "cb3cd1e78b7dab154cfbfe949766aa6c4d36016f120e31d0e8471d5769eff1f8"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "ddcc19af02618026fef32ffe4c5b2ab36c6a668f40cafba7f614b6ee39f93ce1"
+        }
+      ]
+    }
+  ]
+}

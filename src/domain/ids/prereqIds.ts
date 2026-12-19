@@ -210,6 +210,7 @@ export const PR = {
     NECRAMECH_MARKET:       "system_necramech_market_acquired",         // Pre-built Necramech purchased from the Market
 
     // =========================================================================
+    SYSTEM_RAILJACK_OWNED: "system_railjack_owned",
     // RAILJACK SYSTEM
     // =========================================================================
 
@@ -307,6 +308,8 @@ export const PR = {
     SYNDICATE_NECRALOID_RANK1:      "syndicate_necraloid_rank1",        // Clearance: Agnesis
     SYNDICATE_NECRALOID_RANK2:      "syndicate_necraloid_rank2",        // Clearance: Modus
     SYNDICATE_NECRALOID_RANK3:      "syndicate_necraloid_rank3",        // Clearance: Odima — Bonewidow blueprint
+    SYNDICATE_VOX_SOLARIS_RANK1:    "syndicate_vox_solaris_rank1",
+    SYNDICATE_VOX_SOLARIS_RANK2:    "syndicate_vox_solaris_rank2",
     SYNDICATE_SOLARIS_RANK5:        "syndicate_solaris_united_rank5",   // Old Mate — required for Orb Vallis heists
     SYNDICATE_SOLARIS_RANK1:        "syndicate_solaris_united_rank1",   // Outworlder
     SYNDICATE_SOLARIS_RANK2:        "syndicate_solaris_united_rank2",   // Rapscallion
@@ -321,6 +324,9 @@ export const PR = {
     // MASTERY RANK THRESHOLDS
     // =========================================================================
 
+    MR_3: "mastery_rank_3",
+    MR_4: "mastery_rank_4",
+    MR_7: "mastery_rank_7",
     MR_5:                           "mastery_rank_5",                   // Gates: Sorties, Vay Hek node on Oro (Earth)
     MR_8:                           "mastery_rank_8",                   // Gates: Helminth Segment + Invigoration Segment purchase
 

@@ -1,3 +1,6 @@
+import { deriveCompletedMap } from "../../src/domain/logic/syndicatePrereqs";
+import { isClaimedOneTimeQuestReward } from "../../src/domain/logic/sourcePrerequisiteAccess";
+import { PR } from "../../src/domain/ids/prereqIds";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
@@ -20,7 +23,8 @@ describe("quest Warframe blueprints", () => {
             const replacement = methods.find(r => r.sourceKind === "vendor")!;
             expect(quest.costs).toEqual([]);
             expect(replacement.costs).toEqual([{ currencyId: "currency:standing/cephalon-simaris", amount: 50000 }]);
-            expect(replacement.prerequisites).toEqual(quest.prerequisites);
+            expect(replacement.prerequisites[0]?.kind).toBe("quest");
+            expect(quest.prerequisites.some(p => p.id === replacement.prerequisites[0]?.id)).toBe(false);
             expect(classifyRouteAvailability(quest)).toBe("permanent");
             expect(classifyRouteAvailability(replacement)).toBe("permanent");
             if (entry.circuitWeek !== null) {
@@ -29,6 +33,19 @@ describe("quest Warframe blueprints", () => {
                 expect(classifyRouteAvailability(circuit)).toBe("rotational");
             }
         }
+    });
+    it("excludes claimed quest blueprints while retaining replacement purchases", () => {
+        const atlas = snapshot.entries.find(e => e.name === "Atlas")!;
+        const completed = { [PR.JORDAS_PRECEPT]: true };
+        expect(isClaimedOneTimeQuestReward("data:quest/the-jordas-precept", completed, atlas.itemId)).toBe(true);
+        expect(isClaimedOneTimeQuestReward("data:vendor/syndicate/cephalon-simaris", completed, atlas.itemId)).toBe(false);
+        expect(isClaimedOneTimeQuestReward("data:quest/the-jordas-precept", completed, "items:other")).toBe(false);
+    });
+    it("derives Railjack ownership from either acquisition path", () => {
+        for (const path of [PR.RAILJACK_CONSTRUCTED, PR.RAILJACK_MARKET_ACQUIRED]) {
+            expect(deriveCompletedMap({ [path]: true }, [])[PR.SYSTEM_RAILJACK_OWNED]).toBe(true);
+        }
+        expect(deriveCompletedMap({}, [])[PR.SYSTEM_RAILJACK_OWNED]).toBeUndefined();
     });
     it("requires an existing source for each researched identity", () => {
         const id = snapshot.entries[0]!.itemId;

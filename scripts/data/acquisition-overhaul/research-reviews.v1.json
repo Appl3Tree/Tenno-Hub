@@ -133084,7 +133084,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "The Jordas Precept",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -133096,7 +133096,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "2c055135c91f50e3b1486dce0b7a33fad57008dbef264ec1d4b1bb3943858a45"
+      "fingerprint": "e82e07658c369de4e80c13e15d2d06e90b7f5829a796fc945a66124e32a57688"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -133172,7 +133172,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "The New Strange",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -133184,7 +133184,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "68610df3567769fd43e3a3278d87f17e9382808a184708a16dbd19f2ab99737b"
+      "fingerprint": "8143f12681a2ac223d7e7a45a09106c30bf63167ec61ea114418b4b41f2b2bbf"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -133260,7 +133260,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "Saya's Vigil",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -133272,7 +133272,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "85940ab05723d2361da38de1611c5b3ecf9fb6d42d9c0d256499f1c8d128a013"
+      "fingerprint": "4f2a4db2e35fe5cd5a06664c81625d0f6fcce778fd7b2b5f01928e0f59e93c37"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -133348,7 +133348,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "Vox Solaris (Quest)",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -133360,7 +133360,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "70a8b0bd63c5bb836f8c7acc443aa0c370719b88594d5228ad716cf3eb85c4f4"
+      "fingerprint": "424e3d174cc2d079947386907b2f4f2f3e8d26b38a315b41eddfd7330e58f450"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -133436,7 +133436,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "Chains of Harrow",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -133448,7 +133448,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "8c438be7882d675082bbc5198d3c8eb8073d23b2b1390d338d404a43c42de56c"
+      "fingerprint": "3951ab4395a7b7c5b9548f91643ee2eab1229e47713a18361dc746441c157462"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -133524,7 +133524,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "Sands of Inaros",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -133536,7 +133536,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "5612fde6ea32befed3c6c9d7f8153250f0f7ea3d66af6f1ac28c10b208e07630"
+      "fingerprint": "4d420366a9c7b7ee9d592d235679767f67f09f92c1fdc36db5efd1b0beaa4fdc"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -133612,7 +133612,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "The Glast Gambit",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -133624,7 +133624,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "0e8e93db1d77b01d976f1bbb76d8b1220623f297d89efc533fc447d8bc5f0adb"
+      "fingerprint": "34273e734b3c447c7efb3902f3f9f8185524004f653add1efb98e60b6aa9f720"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -133700,7 +133700,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "Octavia's Anthem",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -133712,7 +133712,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "37e491e571165b71c65b8c0dee4b25b166265016c1deadd817a346f8417dc3a8"
+      "fingerprint": "0b5f30d900fc8f2448c60e8b647a9fb2d1ee1b6b3b0c1767c99b6cf8af111f7f"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -133757,7 +133757,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "The Deadlock Protocol",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -133769,7 +133769,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "5a556f9fc656df1326599039b25e2fae71c2ded3fd78a9c8f18e328850141c93"
+      "fingerprint": "fb6406294541620b7885855aead14a7e4a30c5d6dd9b3102682e0a81d62d5128"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -133845,7 +133845,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "Mask of the Revenant",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -133857,7 +133857,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "e799c39cb383afd5eb42071583f63eac88843bc42affae2876b10fcd0ec224b5"
+      "fingerprint": "b41914a1bbb3cb9b882dfc0f49a8657fc5a8a56049d4469b166e218f5f088dab"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -133902,7 +133902,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "Call of the Tempestarii",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -133914,7 +133914,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "a35644d8b7c57123ab08f10afc870b466c1fea32deccc45a666c0258b590594c"
+      "fingerprint": "5b8444ac82fb93899be71b023ad00e509241738991314aceeda744f83928b660"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -133990,7 +133990,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "The Silver Grove",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -134002,7 +134002,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "df5f9bd42193dafeddd7268ed3ece5f478c2fc911ff3eb5a7e3d701974f911a8"
+      "fingerprint": "1872546908a15db0d652cd2427dc3c402007f4efe655dee3577a382d23065140"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -134047,7 +134047,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "Heart of Deimos",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -134059,7 +134059,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "8e456311c6f57b644916222b3ecfd21d663360316b2fd16dec5628808a0a5b13"
+      "fingerprint": "0974b10fc7b611692511d458eeb201a5e4431649926cac59b97bb58b968f8bd6"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -134104,7 +134104,7 @@
         "quantity": "1",
         "chance": "Guaranteed after satisfying conditions",
         "cost": "No purchase cost",
-        "prerequisites": "The Waverider",
+        "prerequisites": "Quest unlock requirements; first completion grants the blueprint",
         "availability": "Permanent access after quest"
       },
       "evidence": [
@@ -134116,7 +134116,7 @@
       ],
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "50519899657854fce4ee5e6be29b108334e7f4de8d20e79daa5136cd117b9acc"
+      "fingerprint": "9377c638ea46f6c8c4dbdcb7e5aee8ddf79470e49aeefde1278d6703cddbf4b3"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -134148,6 +134148,150 @@
       "nextAction": "Recheck quest, Simaris and Circuit changes on source refresh.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "dcadc4c3ce4a768191decc2188393299d8c10c34fc5371b9a6eed44f2c3c3192"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint|data:vendor/syndicate/vox-solaris",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint",
+      "sourceId": "data:vendor/syndicate/vox-solaris",
+      "scope": "vox-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Agent rank, 5,000 Vox Solaris Standing",
+      "fields": {
+        "routeIds": "[\"route:b0ebd99cfe80d75a7c6128bb\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after satisfying conditions",
+        "cost": "5,000 Vox Solaris Standing",
+        "prerequisites": "Vox Solaris Rank 2: Agent",
+        "availability": "Permanent after rank unlock"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "item",
+          "version": "00abe08220b722949c6a2463eb915320"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "prerequisite rank (place)",
+          "version": "00abe08220b722949c6a2463eb915320"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "standing",
+          "version": "00abe08220b722949c6a2463eb915320"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vox_Solaris_(Syndicate)?oldid=2805196",
+          "scope": "Agent rank, 5,000 Standing and Vox Solaris access",
+          "version": "revision:2805196"
+        }
+      ],
+      "nextAction": "Recheck rank, cost and Circuit rotation when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "932b4732fadb5b7233de7c002a3fd3380d0d58883ae8fe9a758d07cf202065f3"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "vox-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Week 11 Normal Circuit Tier 10",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/f2108ef5a3b37ae453d46b05\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after satisfying conditions",
+        "cost": "No purchase cost",
+        "prerequisites": "The Duviri Paradox",
+        "availability": "Weekly choice"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Week 11 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vox_Solaris_(Syndicate)?oldid=2805196",
+          "scope": "Agent rank, 5,000 Standing and Vox Solaris access",
+          "version": "revision:2805196"
+        }
+      ],
+      "nextAction": "Recheck rank, cost and Circuit rotation when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cb9cd5537d0f1547268972e19862e96c2f60b9f27884577b07bb8629c04e4d71"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint|data:vendor/syndicate/vox-solaris",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint",
+      "sourceId": "data:vendor/syndicate/vox-solaris",
+      "scope": "vox-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Agent rank, 5,000 Vox Solaris Standing",
+      "fields": {
+        "routeIds": "[\"route:ea1e0e9f1783e13db663e0a1\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after satisfying conditions",
+        "cost": "5,000 Vox Solaris Standing",
+        "prerequisites": "Vox Solaris Rank 2: Agent",
+        "availability": "Permanent after rank unlock"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "item",
+          "version": "3a6901235ffdd293c958b3d7d11c7fc0"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "prerequisite rank (place)",
+          "version": "3a6901235ffdd293c958b3d7d11c7fc0"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate",
+          "scope": "standing",
+          "version": "3a6901235ffdd293c958b3d7d11c7fc0"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vox_Solaris_(Syndicate)?oldid=2805196",
+          "scope": "Agent rank, 5,000 Standing and Vox Solaris access",
+          "version": "revision:2805196"
+        }
+      ],
+      "nextAction": "Recheck rank, cost and Circuit rotation when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cb3cd1e78b7dab154cfbfe949766aa6c4d36016f120e31d0e8471d5769eff1f8"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint|data:node/duviri/the-circuit",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint",
+      "sourceId": "data:node/duviri/the-circuit",
+      "scope": "vox-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Week 11 Normal Circuit Tier 10",
+      "fields": {
+        "routeIds": "[\"route:normal-circuit-warframe-blueprint/5ac915865f7e73d1c3c3c106\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after satisfying conditions",
+        "cost": "No purchase cost",
+        "prerequisites": "The Duviri Paradox",
+        "availability": "Weekly choice"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Week 11 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vox_Solaris_(Syndicate)?oldid=2805196",
+          "scope": "Agent rank, 5,000 Standing and Vox Solaris access",
+          "version": "revision:2805196"
+        }
+      ],
+      "nextAction": "Recheck rank, cost and Circuit rotation when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ddcc19af02618026fef32ffe4c5b2ab36c6a668f40cafba7f614b6ee39f93ce1"
     }
   ]
 }

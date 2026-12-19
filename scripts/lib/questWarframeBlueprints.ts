@@ -1,3 +1,4 @@
+import { PREREQ_REGISTRY } from "../../src/catalog/prereqs/prereqRegistry";
 import { createHash } from "node:crypto";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
@@ -26,6 +27,20 @@ export function reconcileQuestWarframeBlueprints(routes: readonly AcquisitionRou
         const quest = wiki("Warframe Wiki: Warframe quest blueprint", entry.questPage, entry.questRevision, "First quest completion grants the main blueprint");
         const simaris = wiki("Warframe Wiki: Simaris Warframe blueprint", "Cephalon_Simaris", snapshot.simarisRevision,
             entry.name + " Blueprint costs 50,000 Standing after " + entry.questPage.replaceAll("_", " "));
+        const definition = PREREQ_REGISTRY.find(d => d.id === questId);
+        if (!definition) throw new Error("Missing quest unlock definition: " + questId);
+        const gates: AcquisitionRoute["prerequisites"] = definition.prerequisites.map(id => ({
+            kind: id.startsWith("quest_") ? "quest" : id.startsWith("syndicate_") ? "syndicate-rank" : "other", id
+        }));
+        for (const condition of definition.conditions ?? []) {
+            if (condition.type !== "mastery_rank") throw new Error("Review quest condition: " + questId);
+            gates.push({ kind: "mastery", id: "mastery_rank_" + condition.value, minimum: condition.value });
+        }
+        if (definition.anyPrerequisites?.length) {
+            if (questId !== PR.CALL_TEMPESTARII) throw new Error("Review alternative quest gates: " + questId);
+            gates.push({ kind: "other", id: PR.SYSTEM_RAILJACK_OWNED });
+        }
+        if (questId === PR.JORDAS_PRECEPT) gates.push({ kind: "other", id: PR.SYSTEM_ARCHWING_OWNED });
         const common = { rewardItemId: entry.itemId, quantityMin: 1, quantityMax: 1,
             chance: { kind: "known" as const, value: 1, semantics: "guaranteed" as const },
             inputDisposition: "none" as const, inputs: [], prerequisitesDisposition: "known" as const, availability: "available" as const };
@@ -35,7 +50,7 @@ export function reconcileQuestWarframeBlueprints(routes: readonly AcquisitionRou
             id: "route:quest-warframe-blueprint/" + suffix(entry.itemId), sourceId: "data:quest/" + entry.questSlug,
             sourceKind: "quest", context: { locationLabel: entry.questPage.replaceAll("_", " "), isEvent: false,
                 availabilityWindow: "First quest completion" }, costsDisposition: "none", costs: [],
-            prerequisites: [{ kind: "quest", id: questId }], evidence: [quest] }));
+            prerequisites: gates, evidence: [quest] }));
         replacements.push(AcquisitionRouteSchema.parse({ ...common, rewardAlias: alias,
             id: "route:simaris-warframe-blueprint/" + suffix(entry.itemId), sourceId: "data:vendor/syndicate/cephalon-simaris",
             sourceKind: "vendor", context: { vendorId: "data:vendor/syndicate/cephalon-simaris",

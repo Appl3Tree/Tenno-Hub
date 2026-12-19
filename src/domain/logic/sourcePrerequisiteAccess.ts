@@ -1,3 +1,4 @@
+import { QUEST_BLUEPRINT_REWARDS } from "../items/questWarframeBlueprintRewards";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import type { SourceId } from "../ids/sourceIds";
 import type { FarmingRouteAccess } from "../items/routeAvailabilityClassification";
@@ -101,6 +102,8 @@ export function evaluateFarmingRouteAccess(
 }
 
 /** First-completion rewards cannot be earned again by replaying the quest. */
-export function isClaimedOneTimeQuestReward(sourceId: string, completed: Record<string, boolean>): boolean {
-    return sourceId === "data:quest/jade-shadows" && completed.quest_jade_shadows === true;
+export function isClaimedOneTimeQuestReward(sourceId: string, completed: Record<string, boolean>, catalogId?: string): boolean {
+    const blueprint = catalogId ? QUEST_BLUEPRINT_REWARDS.get(catalogId) : undefined;
+    return (sourceId === "data:quest/jade-shadows" && completed.quest_jade_shadows === true)
+        || (!!blueprint && blueprint.sourceId === sourceId && completed[blueprint.questId] === true);
 }

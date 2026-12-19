@@ -67,6 +67,10 @@ export function deriveCompletedMap(
         ? Math.max(0, Math.floor(masteryRank))
         : -1;
 
+    if (merged[PR.RAILJACK_CONSTRUCTED] === true || merged[PR.RAILJACK_MARKET_ACQUIRED] === true) {
+        merged[PR.SYSTEM_RAILJACK_OWNED] = true;
+    }
+
     // Helminth segments can be bought from Son or as a built segment in the
     // Market bundle. Model Son's rank + mastery purchase eligibility as an
     // auto-derived alternative; it is not a separate user-completed milestone.

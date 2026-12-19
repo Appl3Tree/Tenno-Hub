@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 1,
+  "corrections": [
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint|data:quest/the-jordas-precept",
+      "from": "2c055135c91f50e3b1486dce0b7a33fad57008dbef264ec1d4b1bb3943858a45",
+      "to": "e82e07658c369de4e80c13e15d2d06e90b7f5829a796fc945a66124e32a57688",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/448a572775d10c79c605c659",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+          "rewardAlias": {
+            "value": "Atlas Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2823599",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Jordas_Precept?oldid=2823599",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/the-jordas-precept",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "The Jordas Precept",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_jordas_precept"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2823599",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Jordas_Precept?oldid=2823599",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint|data:quest/the-new-strange",
+      "from": "68610df3567769fd43e3a3278d87f17e9382808a184708a16dbd19f2ab99737b",
+      "to": "8143f12681a2ac223d7e7a45a09106c30bf63167ec61ea114418b4b41f2b2bbf",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/2d81cad7b74eab881b7a6889",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+          "rewardAlias": {
+            "value": "Chroma Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2834353",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_New_Strange?oldid=2834353",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/the-new-strange",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "The New Strange",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_new_strange"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2834353",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_New_Strange?oldid=2834353",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint|data:quest/sayas-vigil",
+      "from": "85940ab05723d2361da38de1611c5b3ecf9fb6d42d9c0d256499f1c8d128a013",
+      "to": "4f2a4db2e35fe5cd5a06664c81625d0f6fcce778fd7b2b5f01928e0f59e93c37",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/97d9ee591d48e2db6bdb6367",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+          "rewardAlias": {
+            "value": "Gara Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2792512",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Saya's_Vigil?oldid=2792512",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/sayas-vigil",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "Saya's Vigil",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_sayas_vigil"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2792512",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Saya's_Vigil?oldid=2792512",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint|data:quest/vox-solaris",
+      "from": "70a8b0bd63c5bb836f8c7acc443aa0c370719b88594d5228ad716cf3eb85c4f4",
+      "to": "424e3d174cc2d079947386907b2f4f2f3e8d26b38a315b41eddfd7330e58f450",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/7ee540e348dbee4e779f5f99",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+          "rewardAlias": {
+            "value": "Garuda Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2775212",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Vox_Solaris_(Quest)?oldid=2775212",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/vox-solaris",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "Vox Solaris (Quest)",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_vox_solaris"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2775212",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Vox_Solaris_(Quest)?oldid=2775212",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint|data:quest/chains-of-harrow",
+      "from": "8c438be7882d675082bbc5198d3c8eb8073d23b2b1390d338d404a43c42de56c",
+      "to": "3951ab4395a7b7c5b9548f91643ee2eab1229e47713a18361dc746441c157462",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/aa7994af469adf9bb5f79e8d",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+          "rewardAlias": {
+            "value": "Harrow Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2833531",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Chains_of_Harrow?oldid=2833531",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/chains-of-harrow",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "Chains of Harrow",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_chains_of_harrow"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2833531",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Chains_of_Harrow?oldid=2833531",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint|data:quest/sands-of-inaros",
+      "from": "5612fde6ea32befed3c6c9d7f8153250f0f7ea3d66af6f1ac28c10b208e07630",
+      "to": "4d420366a9c7b7ee9d592d235679767f67f09f92c1fdc36db5efd1b0beaa4fdc",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/4538bd0abf10d78d5953beed",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+          "rewardAlias": {
+            "value": "Inaros Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2822768",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Sands_of_Inaros?oldid=2822768",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/sands-of-inaros",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "Sands of Inaros",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_sands_of_inaros"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2822768",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Sands_of_Inaros?oldid=2822768",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint|data:quest/the-glast-gambit",
+      "from": "0e8e93db1d77b01d976f1bbb76d8b1220623f297d89efc533fc447d8bc5f0adb",
+      "to": "34273e734b3c447c7efb3902f3f9f8185524004f653add1efb98e60b6aa9f720",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/7929463b0d6d8958c7145000",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+          "rewardAlias": {
+            "value": "Nidus Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2792810",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Glast_Gambit?oldid=2792810",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/the-glast-gambit",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "The Glast Gambit",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_glast_gambit"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2792810",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Glast_Gambit?oldid=2792810",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint|data:quest/octavias-anthem",
+      "from": "37e491e571165b71c65b8c0dee4b25b166265016c1deadd817a346f8417dc3a8",
+      "to": "0b5f30d900fc8f2448c60e8b647a9fb2d1ee1b6b3b0c1767c99b6cf8af111f7f",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/ca69da5baf705a05ff19ee4e",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+          "rewardAlias": {
+            "value": "Octavia Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2738630",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Octavia's_Anthem?oldid=2738630",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/octavias-anthem",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "Octavia's Anthem",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_octavias_anthem"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2738630",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Octavia's_Anthem?oldid=2738630",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint|data:quest/the-deadlock-protocol",
+      "from": "5a556f9fc656df1326599039b25e2fae71c2ded3fd78a9c8f18e328850141c93",
+      "to": "fb6406294541620b7885855aead14a7e4a30c5d6dd9b3102682e0a81d62d5128",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/22fc3a231c38a292bcc20108",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+          "rewardAlias": {
+            "value": "Protea Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2795851",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Deadlock_Protocol?oldid=2795851",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/the-deadlock-protocol",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "The Deadlock Protocol",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_deadlock_protocol"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2795851",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Deadlock_Protocol?oldid=2795851",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint|data:quest/mask-of-the-revenant",
+      "from": "e799c39cb383afd5eb42071583f63eac88843bc42affae2876b10fcd0ec224b5",
+      "to": "b41914a1bbb3cb9b882dfc0f49a8657fc5a8a56049d4469b166e218f5f088dab",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/6820eba431472afbd2ad2568",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+          "rewardAlias": {
+            "value": "Revenant Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2825441",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Mask_of_the_Revenant?oldid=2825441",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/mask-of-the-revenant",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "Mask of the Revenant",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_mask_of_the_revenant"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2825441",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Mask_of_the_Revenant?oldid=2825441",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint|data:quest/call-of-the-tempestarii",
+      "from": "a35644d8b7c57123ab08f10afc870b466c1fea32deccc45a666c0258b590594c",
+      "to": "5b8444ac82fb93899be71b023ad00e509241738991314aceeda744f83928b660",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/76d1eed3ee7a320ead4cb81a",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+          "rewardAlias": {
+            "value": "Sevagoth Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2833532",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Call_of_the_Tempestarii?oldid=2833532",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/call-of-the-tempestarii",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "Call of the Tempestarii",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_call_of_the_tempestarii"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2833532",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Call_of_the_Tempestarii?oldid=2833532",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint|data:quest/the-silver-grove",
+      "from": "df5f9bd42193dafeddd7268ed3ece5f478c2fc911ff3eb5a7e3d701974f911a8",
+      "to": "1872546908a15db0d652cd2427dc3c402007f4efe655dee3577a382d23065140",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/68e427e6ce8cc71f7afd8828",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+          "rewardAlias": {
+            "value": "Titania Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2827553",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Silver_Grove?oldid=2827553",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/the-silver-grove",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "The Silver Grove",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_silver_grove"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2827553",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Silver_Grove?oldid=2827553",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint|data:quest/heart-of-deimos",
+      "from": "8e456311c6f57b644916222b3ecfd21d663360316b2fd16dec5628808a0a5b13",
+      "to": "0974b10fc7b611692511d458eeb201a5e4431649926cac59b97bb58b968f8bd6",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/076eb186962b9ca9fe170bf7",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+          "rewardAlias": {
+            "value": "Xaku Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2820824",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Heart_of_Deimos?oldid=2820824",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/heart-of-deimos",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "Heart of Deimos",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2820824",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/Heart_of_Deimos?oldid=2820824",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint|data:quest/the-waverider",
+      "from": "50519899657854fce4ee5e6be29b108334e7f4de8d20e79daa5136cd117b9acc",
+      "to": "9377c638ea46f6c8c4dbdcb7e5aee8ddf79470e49aeefde1278d6703cddbf4b3",
+      "previousRoutes": [
+        {
+          "id": "route:quest-warframe-blueprint/63d21b57bfe16bac1ab268fd",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+          "rewardAlias": {
+            "value": "Yareli Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Warframe quest blueprint",
+            "rationale": "The quest and Simaris listings identify this main blueprint.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2825525",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Waverider?oldid=2825525",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:quest/the-waverider",
+          "sourceKind": "quest",
+          "context": {
+            "isEvent": false,
+            "locationLabel": "The Waverider",
+            "availabilityWindow": "First quest completion"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_waverider"
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Warframe quest blueprint",
+              "recordKey": "revision:2825525",
+              "field": "First quest completion grants the main blueprint",
+              "sourceUrl": "https://wiki.warframe.com/w/The_Waverider?oldid=2825525",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

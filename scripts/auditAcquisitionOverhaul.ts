@@ -1,3 +1,4 @@
+import { auditVoxWarframeBlueprints } from "./lib/voxWarframeBlueprints";
 import { auditQuestWarframeBlueprints } from "./lib/questWarframeBlueprints";
 import { auditTennoLabWarframeBlueprints } from "./lib/tennoLabWarframeBlueprints";
 import { auditMarketWarframeBlueprints } from "./lib/marketWarframeBlueprints";
@@ -755,6 +756,7 @@ if (candidate) {
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
+    auditVoxWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditQuestWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditTennoLabWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditMacheteBlueprint(routes);
@@ -1810,6 +1812,20 @@ if (candidate) {
     }
 }
 if (candidate) {
+    const voxFrames = JSON.parse(await readFile("scripts/data/acquisition-overhaul/vox-warframe-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
+    if (voxFrames.schemaVersion !== 1 || voxFrames.migrations.length !== 2) throw new Error("Invalid Vox Warframe migrations.");
+    for (const migration of voxFrames.migrations) {
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
+            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+            throw new Error("Stale Vox Warframe migration: " + migration.itemId);
+    }
+    const unlocks = JSON.parse(await readFile("scripts/data/acquisition-overhaul/quest-warframe-unlock-corrections.v1.json", "utf8")) as {
+        schemaVersion: number; corrections: Array<{key: string; from: string; to: string; previousRoutes: typeof routes}> };
+    if (unlocks.schemaVersion !== 1 || unlocks.corrections.length !== 14) throw new Error("Invalid quest unlock corrections.");
+    for (const c of unlocks.corrections) if (researchFingerprint(c.previousRoutes) !== c.from
+        || researchFingerprint(routeFacts.get(c.key)) !== c.to || reviewsByKey.get(c.key)?.fingerprint !== c.to)
+        throw new Error("Stale quest unlock correction: " + c.key);
     const questFrames = JSON.parse(await readFile("scripts/data/acquisition-overhaul/quest-warframe-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (questFrames.schemaVersion !== 1 || questFrames.migrations.length !== 14) throw new Error("Invalid quest Warframe migrations.");

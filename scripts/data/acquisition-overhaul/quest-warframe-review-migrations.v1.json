@@ -156,7 +156,7 @@
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint|data:quest/the-jordas-precept",
-          "fingerprint": "2c055135c91f50e3b1486dce0b7a33fad57008dbef264ec1d4b1bb3943858a45"
+          "fingerprint": "e82e07658c369de4e80c13e15d2d06e90b7f5829a796fc945a66124e32a57688"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -417,7 +417,7 @@
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint|data:quest/the-new-strange",
-          "fingerprint": "68610df3567769fd43e3a3278d87f17e9382808a184708a16dbd19f2ab99737b"
+          "fingerprint": "8143f12681a2ac223d7e7a45a09106c30bf63167ec61ea114418b4b41f2b2bbf"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -580,7 +580,7 @@
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint|data:quest/sayas-vigil",
-          "fingerprint": "85940ab05723d2361da38de1611c5b3ecf9fb6d42d9c0d256499f1c8d128a013"
+          "fingerprint": "4f2a4db2e35fe5cd5a06664c81625d0f6fcce778fd7b2b5f01928e0f59e93c37"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -743,7 +743,7 @@
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint|data:quest/vox-solaris",
-          "fingerprint": "70a8b0bd63c5bb836f8c7acc443aa0c370719b88594d5228ad716cf3eb85c4f4"
+          "fingerprint": "424e3d174cc2d079947386907b2f4f2f3e8d26b38a315b41eddfd7330e58f450"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -906,7 +906,7 @@
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint|data:quest/chains-of-harrow",
-          "fingerprint": "8c438be7882d675082bbc5198d3c8eb8073d23b2b1390d338d404a43c42de56c"
+          "fingerprint": "3951ab4395a7b7c5b9548f91643ee2eab1229e47713a18361dc746441c157462"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -1069,7 +1069,7 @@
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint|data:quest/sands-of-inaros",
-          "fingerprint": "5612fde6ea32befed3c6c9d7f8153250f0f7ea3d66af6f1ac28c10b208e07630"
+          "fingerprint": "4d420366a9c7b7ee9d592d235679767f67f09f92c1fdc36db5efd1b0beaa4fdc"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -1232,7 +1232,7 @@
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint|data:quest/the-glast-gambit",
-          "fingerprint": "0e8e93db1d77b01d976f1bbb76d8b1220623f297d89efc533fc447d8bc5f0adb"
+          "fingerprint": "34273e734b3c447c7efb3902f3f9f8185524004f653add1efb98e60b6aa9f720"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -1395,7 +1395,7 @@
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint|data:quest/octavias-anthem",
-          "fingerprint": "37e491e571165b71c65b8c0dee4b25b166265016c1deadd817a346f8417dc3a8"
+          "fingerprint": "0b5f30d900fc8f2448c60e8b647a9fb2d1ee1b6b3b0c1767c99b6cf8af111f7f"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -1554,7 +1554,7 @@
       "current": [
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint|data:quest/the-deadlock-protocol",
-          "fingerprint": "5a556f9fc656df1326599039b25e2fae71c2ded3fd78a9c8f18e328850141c93"
+          "fingerprint": "fb6406294541620b7885855aead14a7e4a30c5d6dd9b3102682e0a81d62d5128"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -1717,7 +1717,7 @@
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint|data:quest/mask-of-the-revenant",
-          "fingerprint": "e799c39cb383afd5eb42071583f63eac88843bc42affae2876b10fcd0ec224b5"
+          "fingerprint": "b41914a1bbb3cb9b882dfc0f49a8657fc5a8a56049d4469b166e218f5f088dab"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -1876,7 +1876,7 @@
       "current": [
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint|data:quest/call-of-the-tempestarii",
-          "fingerprint": "a35644d8b7c57123ab08f10afc870b466c1fea32deccc45a666c0258b590594c"
+          "fingerprint": "5b8444ac82fb93899be71b023ad00e509241738991314aceeda744f83928b660"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -2039,7 +2039,7 @@
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint|data:quest/the-silver-grove",
-          "fingerprint": "df5f9bd42193dafeddd7268ed3ece5f478c2fc911ff3eb5a7e3d701974f911a8"
+          "fingerprint": "1872546908a15db0d652cd2427dc3c402007f4efe655dee3577a382d23065140"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -2198,7 +2198,7 @@
       "current": [
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint|data:quest/heart-of-deimos",
-          "fingerprint": "8e456311c6f57b644916222b3ecfd21d663360316b2fd16dec5628808a0a5b13"
+          "fingerprint": "0974b10fc7b611692511d458eeb201a5e4431649926cac59b97bb58b968f8bd6"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint|data:vendor/syndicate/cephalon-simaris",
@@ -2357,7 +2357,7 @@
       "current": [
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint|data:quest/the-waverider",
-          "fingerprint": "50519899657854fce4ee5e6be29b108334e7f4de8d20e79daa5136cd117b9acc"
+          "fingerprint": "9377c638ea46f6c8c4dbdcb7e5aee8ddf79470e49aeefde1278d6703cddbf4b3"
         },
         {
           "key": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint|data:vendor/syndicate/cephalon-simaris",
