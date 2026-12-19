@@ -15,6 +15,7 @@ export type CloudView = {
     saving: boolean;
     hasCloud?: boolean;
     conflict?: boolean;
+    recovery?: { displayName: string; masteryRank: number | null; inventoryEntries: number } | null;
 };
 
 function metaKey(uid: string) { return `${storageKey(uid)}_sync`; }
@@ -72,7 +73,7 @@ class CloudSync {
         setStorageScope(uid);
         useTrackerStore.setState({ state });
         writeMeta(uid, { revision, dirty });
-        this.update({ phase: "ready", saving: false, message: dirty ? "Waiting to sync" : "Synced", conflict: false });
+        this.update({ phase: "ready", saving: false, message: dirty ? "Waiting to sync" : "Synced", conflict: false, recovery: null });
         if (dirty) this.schedule();
     }
     private async open(user: User | null, pending?: { state: UserStateV2; revision: number }) {
@@ -82,6 +83,7 @@ class CloudSync {
         this.restoreGuest();
         this.remote = null;
         this.candidate = null;
+        this.update({ recovery: null });
         if (!user) {
             this.update({ phase: "guest", user: null, message: "Stored on this device", saving: false, conflict: false });
             return;
@@ -174,6 +176,24 @@ class CloudSync {
         await this.runtime.logOut();
     };
     retry = () => { void this.open(this.view.user); };
+    reviewGuest = (): boolean => {
+        if (this.view.phase !== "ready" || this.dirty || this.saving) return false;
+        const guest = readScopedState(null);
+        if (!guest) return false;
+        this.remote = { revision: this.revision, state: useTrackerStore.getState().state };
+        this.candidate = { ...guest, progressExtras: collectLegacyProgressExtras(guest.progressExtras) };
+        this.candidateRevision = this.revision;
+        this.update({
+            phase: "choose", hasCloud: true, conflict: false,
+            message: "Review this device’s guest profile before replacing cloud progress.",
+            recovery: {
+                displayName: guest.player.displayName,
+                masteryRank: guest.player.masteryRank,
+                inventoryEntries: Object.keys(guest.inventory.counts).length,
+            },
+        });
+        return true;
+    };
     choose = (choice: "local" | "cloud" | "new") => {
         if (this.view.phase !== "choose") return;
         if (choice === "cloud" && this.remote) this.activate(this.remote.state, this.remote.revision, false);

@@ -31,5 +31,6 @@ describe("cloud progress serialization", () => {
         expect(() => encodeCloudState(state)).toThrow("6 MiB");
         expect(() => decodeCloudState([])).toThrow();
         expect(() => decodeCloudState(["{}"])).toThrow();
+        expect(() => decodeCloudState([JSON.stringify({ meta: { schemaVersion: 2 } })])).toThrow("could not be read");
     });
 });

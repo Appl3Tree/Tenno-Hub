@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { makeDefaultState } from "../progressPack";
 import { PERSIST_KEY, PERSIST_VERSION } from "../persistence";
-import { getStorageScope, readScopedState, scopedStorage, setStorageScope, storageKey } from "../scopedStorage";
+import { getStorageScope, readScopedState, scopedStorage, setStorageScope, storageKey, writeScopedState } from "../scopedStorage";
 
 function installStorage() {
     const values = new Map<string, string>();
@@ -19,6 +19,33 @@ afterEach(() => {
 });
 
 describe("account storage scopes", () => {
+    it("reads the actual Zustand envelope without replacing guest or pending account progress", () => {
+        const values = installStorage();
+        const profile = makeDefaultState();
+        profile.player.accountId = "synthetic-warframe-id";
+        profile.player.displayName = "Tenno";
+        profile.player.masteryRank = 25;
+        profile.inventory.credits = 12345;
+        profile.inventory.counts["items:/Lotus/Test"] = 7;
+        for (const uid of [null, "account-a"]) {
+            values.set(storageKey(uid), JSON.stringify({ state: { state: profile }, version: PERSIST_VERSION }));
+            const restored = readScopedState(uid);
+            expect(restored?.player).toMatchObject({ accountId: "synthetic-warframe-id", displayName: "Tenno", masteryRank: 25 });
+            expect(restored?.inventory.credits).toBe(12345);
+            expect(restored?.inventory.counts["items:/Lotus/Test"]).toBe(7);
+        }
+        writeScopedState("account-b", profile);
+        expect(JSON.parse(values.get(storageKey("account-b"))!).state.state.player.accountId).toBe("synthetic-warframe-id");
+        expect(readScopedState("account-b")?.player.masteryRank).toBe(25);
+    });
+
+    it("rejects malformed profiles instead of migrating them into a blank profile", () => {
+        const values = installStorage();
+        values.set(storageKey(null), JSON.stringify({ state: { state: { meta: { schemaVersion: 2 } } }, version: PERSIST_VERSION }));
+        expect(readScopedState(null)).toBeNull();
+    });
+
+
     it("rejects an inventory from another account when only observation identity is present", async () => {
         installStorage();
         const { useTrackerStore } = await import("../store");
