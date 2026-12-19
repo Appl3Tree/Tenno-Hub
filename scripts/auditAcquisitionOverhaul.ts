@@ -1,3 +1,4 @@
+import { auditTennoLabWarframeBlueprints } from "./lib/tennoLabWarframeBlueprints";
 import { auditMarketWarframeBlueprints } from "./lib/marketWarframeBlueprints";
 import { auditMacheteBlueprint, macheteBlueprintId } from "./lib/macheteBlueprint";
 import { auditDailyTributeWeaponBlueprints } from "./lib/dailyTributeWeaponBlueprints";
@@ -753,6 +754,7 @@ if (candidate) {
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
+    auditTennoLabWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditMacheteBlueprint(routes);
     auditDailyTributeWeaponBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWeapons.json"));
@@ -1806,6 +1808,14 @@ if (candidate) {
     }
 }
 if (candidate) {
+    const tennoLabMigration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/tenno-lab-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{ oldKey: string; key: string; from: string; to: string; previousRoutes: typeof routes }> };
+    if (tennoLabMigration.schemaVersion !== 1 || tennoLabMigration.migrations.length !== 5) throw new Error("Invalid Tenno Lab review migration.");
+    for (const m of tennoLabMigration.migrations) {
+        if (researchFingerprint(m.previousRoutes) !== m.from || researchFingerprint(routeFacts.get(m.key)) !== m.to
+            || reviewsByKey.get(m.key)?.fingerprint !== m.to || reviewsByKey.has(m.oldKey))
+            throw new Error("Stale Tenno Lab review migration: " + m.key);
+    }
     if (frameBlueprintMigrations?.schemaVersion !== 1 || frameBlueprintMigrations.migrations.length !== 25)
         throw new Error("Invalid Warframe blueprint review migration.");
     for (const m of frameBlueprintMigrations.migrations) {
@@ -1830,6 +1840,8 @@ for (const certificate of certifications.items) {
             || (route.id.startsWith("route:daily-tribute-warframe-blueprint/") && route.sourceId === "data:system/daily-tribute"
                 && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
                 && route.evidence.some(e => e.dataset === "Warframe Wiki: Daily Tribute Warframe blueprints"))
+            || (route.id === "route:nezha-legacy-market-blueprint" && route.availability === "retired"
+                && route.evidence.some(e => e.dataset === "Warframe Wiki: Nezha historical Market"))
             || (route.rewardItemId === macheteBlueprintId && route.availability === "retired" && route.sourceId === "data:market/credits"
                 && route.evidence.some(e => e.dataset === "Warframe Wiki: Machete blueprint acquisition"))
             || (route.id.startsWith("route:normal-circuit-augment/") && classifyRouteAvailability(route) === "rotational")

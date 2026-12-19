@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "oldKey": "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint|data:dojo/research",
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint|data:clan/tenno-lab",
+      "from": "8138c2888298b60ed52ec821bdb2e774450391552a676b1bfa99d4c8b7376774",
+      "to": "9170f831ab32e8e83dbbdedebd1ead6e1375b9c64f567d8273f14d45c4ee7a0a",
+      "previousRoutes": [
+        {
+          "id": "route:5dc0fe6725f9abae1086d15b",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint",
+          "rewardAlias": {
+            "value": "/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/overframe-gg/items.json",
+            "rationale": "The exact catalog path has explicit Clan research ingredients.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:dojo/research",
+          "sourceKind": "clan",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Clan research does not specify a reward probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "oldKey": "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint|data:dojo/research",
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint|data:clan/tenno-lab",
+      "from": "9fb0f5d06da3393f73d7979edeed6a54e6fe7bab668f468362bd6d3020d99c00",
+      "to": "c304508743fe1799dab6fa9ff41e6b854600644379937e7b91b6124f2054bce3",
+      "previousRoutes": [
+        {
+          "id": "route:8fd9d24ff4a02c94ad2b1585",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint",
+          "rewardAlias": {
+            "value": "/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/overframe-gg/items.json",
+            "rationale": "The exact catalog path has explicit Clan research ingredients.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:dojo/research",
+          "sourceKind": "clan",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Clan research does not specify a reward probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "oldKey": "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint|data:dojo/research",
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint|data:clan/tenno-lab",
+      "from": "05f3c10c5afff2847751aca5a420bc3f8456b62e9f01f951c968925b76c04be0",
+      "to": "be86b3db78942914290899c517dd166f000ba3161d5363c27efb6e60921a20dc",
+      "previousRoutes": [
+        {
+          "id": "route:6ec73a40a9535525cb25be4c",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint",
+          "rewardAlias": {
+            "value": "/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/overframe-gg/items.json",
+            "rationale": "The exact catalog path has explicit Clan research ingredients.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:dojo/research",
+          "sourceKind": "clan",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Clan research does not specify a reward probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "oldKey": "items:/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint|data:dojo/research",
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint|data:clan/tenno-lab",
+      "from": "363c73df332f0adac14246f6e4f932ab633e78f194980eb2e2f566ecf830530f",
+      "to": "91c6a3ae7f5ae2b55390a02838c71b5cb3ea8705a057eb597c08f6181657c7fb",
+      "previousRoutes": [
+        {
+          "id": "route:9418e2ed1185c41d8f81a3e3",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint",
+          "rewardAlias": {
+            "value": "/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/overframe-gg/items.json",
+            "rationale": "The exact catalog path has explicit Clan research ingredients.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:dojo/research",
+          "sourceKind": "clan",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Clan research does not specify a reward probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "oldKey": "items:/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint|data:dojo/research",
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint|data:clan/tenno-lab",
+      "from": "5bb0a5d9146941371603e460f69231aa9f95f5cc581a31fbab1c38d478231efa",
+      "to": "58125ecd9cfe65e0466a2e9d01ae72ce9b297171c6f4421097d301c300bced9c",
+      "previousRoutes": [
+        {
+          "id": "route:f2cbedc33e2bb8ac17f93588",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint",
+          "rewardAlias": {
+            "value": "/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/overframe-gg/items.json",
+            "rationale": "The exact catalog path has explicit Clan research ingredients.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:dojo/research",
+          "sourceKind": "clan",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Clan research does not specify a reward probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

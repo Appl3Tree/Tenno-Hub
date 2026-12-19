@@ -3,7 +3,7 @@
   "recipeSha256": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
   "warframeSha256": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224",
   "total": 66,
-  "certified": 26,
+  "certified": 31,
   "entries": [
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
@@ -34,9 +34,9 @@
       "name": "Banshee Blueprint",
       "result": "/Lotus/Powersuits/Banshee/Banshee",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
-        "data:dojo/research"
+        "data:clan/tenno-lab"
       ],
       "routeCount": 1
     },
@@ -452,11 +452,12 @@
       "name": "Nezha Blueprint",
       "result": "/Lotus/Powersuits/Nezha/Nezha",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
-        "data:dojo/research"
+        "data:clan/tenno-lab",
+        "data:market/credits"
       ],
-      "routeCount": 1
+      "routeCount": 2
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
@@ -716,9 +717,9 @@
       "name": "Volt Blueprint",
       "result": "/Lotus/Powersuits/Volt/Volt",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
-        "data:dojo/research"
+        "data:clan/tenno-lab"
       ],
       "routeCount": 1
     },
@@ -751,9 +752,9 @@
       "name": "Wukong Blueprint",
       "result": "/Lotus/Powersuits/MonkeyKing/MonkeyKing",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
-        "data:dojo/research"
+        "data:clan/tenno-lab"
       ],
       "routeCount": 1
     },
@@ -784,9 +785,9 @@
       "name": "Zephyr Blueprint",
       "result": "/Lotus/Powersuits/Tengu/Tengu",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
-        "data:dojo/research"
+        "data:clan/tenno-lab"
       ],
       "routeCount": 1
     }

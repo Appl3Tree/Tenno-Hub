@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "researchRevision": 2724826,
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint",
+      "name": "Banshee Blueprint",
+      "page": "Banshee",
+      "revision": 2760499,
+      "result": "/Lotus/Powersuits/Banshee/Banshee",
+      "replicationCredits": 35000,
+      "priceEvidence": "https://warplantool.com/warframes/banshee-blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint",
+      "name": "Nezha Blueprint",
+      "page": "Nezha",
+      "revision": 2795762,
+      "result": "/Lotus/Powersuits/Nezha/Nezha",
+      "replicationCredits": 35000,
+      "priceEvidence": "https://warplantool.com/warframes/nezha-blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint",
+      "name": "Volt Blueprint",
+      "page": "Volt",
+      "revision": 2760659,
+      "result": "/Lotus/Powersuits/Volt/Volt",
+      "replicationCredits": 35000,
+      "priceEvidence": "https://warplantool.com/warframes/volt-blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint",
+      "name": "Wukong Blueprint",
+      "page": "Wukong",
+      "revision": 2795779,
+      "result": "/Lotus/Powersuits/MonkeyKing/MonkeyKing",
+      "replicationCredits": 35000,
+      "priceEvidence": "https://warplantool.com/warframes/wukong-blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint",
+      "name": "Zephyr Blueprint",
+      "page": "Zephyr",
+      "revision": 2760681,
+      "result": "/Lotus/Powersuits/Tengu/Tengu",
+      "replicationCredits": 35000,
+      "priceEvidence": "https://warplantool.com/warframes/zephyr-blueprint"
+    }
+  ]
+}

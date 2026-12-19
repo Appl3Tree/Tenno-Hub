@@ -132815,6 +132815,231 @@
       "nextAction": "Recheck eligibility when the source rules change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "701d2c5b06aae6af70f2d0b513bf74ea2af7ca633a355422e47ad3667b216f02"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint|data:clan/tenno-lab",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint",
+      "sourceId": "data:clan/tenno-lab",
+      "scope": "tenno-lab-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Tenno Lab replication for 35,000 Credits after clan research",
+      "fields": {
+        "routeIds": "[\"route:5dc0fe6725f9abae1086d15b\"]",
+        "quantity": "1",
+        "scope": "Exact blueprint, Tenno Lab research and individual replication price checked.",
+        "chance": "Guaranteed purchase after research",
+        "cost": "35,000 Credits per blueprint",
+        "prerequisites": "Clan Dojo access and completed research for this blueprint",
+        "availability": "Permanent after clan research"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research?oldid=2724826",
+          "scope": "Tenno Lab Warframe research and replication",
+          "version": "revision:2724826"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Banshee?oldid=2760499",
+          "scope": "Exact main blueprint researched in the Tenno Lab",
+          "version": "revision:2760499"
+        },
+        {
+          "url": "https://warplantool.com/warframes/banshee-blueprint",
+          "scope": "Main blueprint replication price of 35000 Credits",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck research and replication prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9170f831ab32e8e83dbbdedebd1ead6e1375b9c64f567d8273f14d45c4ee7a0a"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint|data:clan/tenno-lab",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint",
+      "sourceId": "data:clan/tenno-lab",
+      "scope": "tenno-lab-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Tenno Lab replication for 35,000 Credits after clan research",
+      "fields": {
+        "routeIds": "[\"route:8fd9d24ff4a02c94ad2b1585\"]",
+        "quantity": "1",
+        "scope": "Exact blueprint, Tenno Lab research and individual replication price checked.",
+        "chance": "Guaranteed purchase after research",
+        "cost": "35,000 Credits per blueprint",
+        "prerequisites": "Clan Dojo access and completed research for this blueprint",
+        "availability": "Permanent after clan research"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research?oldid=2724826",
+          "scope": "Tenno Lab Warframe research and replication",
+          "version": "revision:2724826"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nezha?oldid=2795762",
+          "scope": "Exact main blueprint researched in the Tenno Lab",
+          "version": "revision:2795762"
+        },
+        {
+          "url": "https://warplantool.com/warframes/nezha-blueprint",
+          "scope": "Main blueprint replication price of 35000 Credits",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck research and replication prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c304508743fe1799dab6fa9ff41e6b854600644379937e7b91b6124f2054bce3"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint|data:market/credits",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint",
+      "sourceId": "data:market/credits",
+      "scope": "historical-market-blueprint",
+      "status": "verified",
+      "disposition": "Retired Market sale before Update 19",
+      "fields": {
+        "routeIds": "[\"route:nezha-legacy-market-blueprint\"]",
+        "quantity": "1",
+        "chance": "Guaranteed purchase",
+        "cost": "100,000 Credits",
+        "availability": "Retired before Update 19.0"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research?oldid=2724826",
+          "scope": "Tenno Lab Warframe research and replication",
+          "version": "revision:2724826"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nezha?oldid=2795762",
+          "scope": "Exact main blueprint researched in the Tenno Lab",
+          "version": "revision:2795762"
+        },
+        {
+          "url": "https://warplantool.com/warframes/nezha-blueprint",
+          "scope": "Main blueprint replication price of 35000 Credits",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Retain historical evidence and exclude this sale from recommendations.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "4a3f8cd4f8070a95581d8d64e5dda44c8f9ce8d2167d89e9779df90d559ac633"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint|data:clan/tenno-lab",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint",
+      "sourceId": "data:clan/tenno-lab",
+      "scope": "tenno-lab-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Tenno Lab replication for 35,000 Credits after clan research",
+      "fields": {
+        "routeIds": "[\"route:6ec73a40a9535525cb25be4c\"]",
+        "quantity": "1",
+        "scope": "Exact blueprint, Tenno Lab research and individual replication price checked.",
+        "chance": "Guaranteed purchase after research",
+        "cost": "35,000 Credits per blueprint",
+        "prerequisites": "Clan Dojo access and completed research for this blueprint",
+        "availability": "Permanent after clan research"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research?oldid=2724826",
+          "scope": "Tenno Lab Warframe research and replication",
+          "version": "revision:2724826"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Volt?oldid=2760659",
+          "scope": "Exact main blueprint researched in the Tenno Lab",
+          "version": "revision:2760659"
+        },
+        {
+          "url": "https://warplantool.com/warframes/volt-blueprint",
+          "scope": "Main blueprint replication price of 35000 Credits",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/como-obtener-a-volt-en-warframe",
+          "scope": "Volt blueprints are replicated in the Tenno Lab",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck research and replication prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "be86b3db78942914290899c517dd166f000ba3161d5363c27efb6e60921a20dc"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint|data:clan/tenno-lab",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint",
+      "sourceId": "data:clan/tenno-lab",
+      "scope": "tenno-lab-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Tenno Lab replication for 35,000 Credits after clan research",
+      "fields": {
+        "routeIds": "[\"route:9418e2ed1185c41d8f81a3e3\"]",
+        "quantity": "1",
+        "scope": "Exact blueprint, Tenno Lab research and individual replication price checked.",
+        "chance": "Guaranteed purchase after research",
+        "cost": "35,000 Credits per blueprint",
+        "prerequisites": "Clan Dojo access and completed research for this blueprint",
+        "availability": "Permanent after clan research"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research?oldid=2724826",
+          "scope": "Tenno Lab Warframe research and replication",
+          "version": "revision:2724826"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Wukong?oldid=2795779",
+          "scope": "Exact main blueprint researched in the Tenno Lab",
+          "version": "revision:2795779"
+        },
+        {
+          "url": "https://warplantool.com/warframes/wukong-blueprint",
+          "scope": "Main blueprint replication price of 35000 Credits",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck research and replication prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "91c6a3ae7f5ae2b55390a02838c71b5cb3ea8705a057eb597c08f6181657c7fb"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint|data:clan/tenno-lab",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint",
+      "sourceId": "data:clan/tenno-lab",
+      "scope": "tenno-lab-warframe-blueprint",
+      "status": "verified",
+      "disposition": "Tenno Lab replication for 35,000 Credits after clan research",
+      "fields": {
+        "routeIds": "[\"route:f2cbedc33e2bb8ac17f93588\"]",
+        "quantity": "1",
+        "scope": "Exact blueprint, Tenno Lab research and individual replication price checked.",
+        "chance": "Guaranteed purchase after research",
+        "cost": "35,000 Credits per blueprint",
+        "prerequisites": "Clan Dojo access and completed research for this blueprint",
+        "availability": "Permanent after clan research"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research?oldid=2724826",
+          "scope": "Tenno Lab Warframe research and replication",
+          "version": "revision:2724826"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Zephyr?oldid=2760681",
+          "scope": "Exact main blueprint researched in the Tenno Lab",
+          "version": "revision:2760681"
+        },
+        {
+          "url": "https://warplantool.com/warframes/zephyr-blueprint",
+          "scope": "Main blueprint replication price of 35000 Credits",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck research and replication prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "58125ecd9cfe65e0466a2e9d01ae72ce9b297171c6f4421097d301c300bced9c"
     }
   ]
 }

@@ -5,41 +5,43 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 249,
+    "certifiedAcquisition": 254,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 1170,
-    "remainingUnverified": 23385,
+    "fullyVerifiedIncludingNonItems": 1175,
+    "remainingUnverified": 23380,
     "statuses": {
-      "pending": 18777,
+      "pending": 18772,
       "in progress": 4605,
-      "verified": 1170,
+      "verified": 1175,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13886,
-    "unprovenStructuralPath": 21740,
-    "unknownAcquisitionDisposition": 23385,
+    "unprovenStructuralPath": 21735,
+    "unknownAcquisitionDisposition": 23380,
     "noRecordedMethodExcludingNonItems": 12965,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52895,
+    "routes": 52896,
     "recipes": 1889,
-    "unknownChanceRoutes": 3558,
+    "unknownChanceRoutes": 3553,
     "explicitlyUnpublishedChanceRoutes": 185,
     "missingDocumentedProbabilityLeads": 1,
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22223,
-    "unrecordedQuantityRoutes": 12803
+    "unknownAvailabilityRoutes": 22218,
+    "unrecordedQuantityRoutes": 12798
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 14397,
+    "addedRouteIds": 14398,
     "removedRouteIds": 8090,
-    "changedExistingRouteIds": 30518,
-    "implementedRouteChangesIncludingMigrations": 53005,
+    "changedExistingRouteIds": 30523,
+    "implementedRouteChangesIncludingMigrations": 53011,
     "dailyTributeWarframeBlueprintsAdded": 25,
     "normalCircuitWarframeBlueprintsAdded": 21,
+    "tennoLabWarframeBlueprintsReviewed": 5,
+    "nezhaHistoricalMarketSalesRetired": 1,
     "marketWarframeBlueprintsReviewed": 25,
     "dailyTributeWeaponBlueprintsAdded": 135,
     "burstonQuestRewardAdded": 1,
@@ -118,9 +120,9 @@
     "itemQueue": 24555,
     "itemStatuses": {
       "in progress": 4605,
-      "verified": 1170,
+      "verified": 1175,
       "blocked": 3,
-      "pending": 18777
+      "pending": 18772
     },
     "creditWeaponBlueprintInventory": {
       "total": 136,
@@ -129,12 +131,12 @@
     },
     "warframeBlueprintInventory": {
       "total": 66,
-      "certified": 26,
-      "remaining": 40
+      "certified": 31,
+      "remaining": 35
     },
-    "itemCompletionPercent": 4.765,
-    "scopedFieldReviews": 12628,
-    "reviewedRoutes": 15400,
+    "itemCompletionPercent": 4.785,
+    "scopedFieldReviews": 12634,
+    "reviewedRoutes": 15406,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -147,8 +149,8 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 1170,
-      "unverified": 23385,
+      "verified": 1175,
+      "unverified": 23380,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
@@ -161,19 +163,19 @@
       "verifiedSourceReviews": 14
     },
     "fields": {
-      "unknownChanceRoutes": 3558,
+      "unknownChanceRoutes": 3553,
       "unpublishedChanceRoutes": 185,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12803
+      "unrecordedQuantityRoutes": 12798
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22223,
+      "unknownAvailabilityRoutes": 22218,
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 12628,
-      "reviewedRoutes": 15400,
+      "scopedFieldReviews": 12634,
+      "reviewedRoutes": 15406,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
@@ -414,8 +416,8 @@
     },
     "Components": {
       "identities": 2258,
-      "verified": 174,
-      "unverified": 2084,
+      "verified": 179,
+      "unverified": 2079,
       "noRecordedMethod": 353
     },
     "Resources": {

@@ -140,6 +140,7 @@ const prerequisiteLabels = new Map(PREREQ_REGISTRY.map(definition => [definition
 
 /** Resolve tracked requirements to the same labels used by the progression UI. */
 export function describeAcquisitionPrerequisite(id: string): string {
+    if (id.startsWith("clan_research_")) return id.slice("clan_research_".length).replace(/^./, c => c.toUpperCase()) + " blueprint researched in the Tenno Lab";
     if (id === "platform/pc") return "PC";
     if (id === "account/steam-linked") return "Steam-linked Warframe account";
     if (id === "platform/licensed-non-pc") return "A licensed non-PC platform";

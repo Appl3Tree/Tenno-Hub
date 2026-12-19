@@ -10,6 +10,9 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.sourceKind === "clan" && route.sourceId === "data:clan/tenno-lab" && route.availability === "available"
+        && route.evidence.some(e => e.dataset === "Warframe Wiki: Tenno Lab Warframe blueprint" && e.confidence === "verified")
+        && route.prerequisites.some(p => p.kind === "clan-research")) return "permanent";
     if (route.id.startsWith("route:prime-syandana/") && route.sourceId === "data:vendor/relay/varzia"
         && route.availability === "available" && route.evidence.some(e => e.dataset === "Warframe Wiki: Prime Syandana acquisition" && e.confidence === "verified")) {
         return route.context.availabilityWindow ? "rotational" : "permanent";

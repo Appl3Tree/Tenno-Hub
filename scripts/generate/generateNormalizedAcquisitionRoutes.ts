@@ -1,3 +1,4 @@
+import { reconcileTennoLabWarframeBlueprints } from "../lib/tennoLabWarframeBlueprints";
 import { reconcileMarketWarframeBlueprints } from "../lib/marketWarframeBlueprints";
 import { reconcileMacheteBlueprint } from "../lib/macheteBlueprint";
 import { buildDailyTributeWeaponBlueprints } from "../lib/dailyTributeWeaponBlueprints";
@@ -1114,6 +1115,8 @@ async function main(): Promise<void> {
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileMarketWarframeBlueprints(publishableRoutes,
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")),
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportWarframes.json"))));
+    publishableRoutes.splice(0, publishableRoutes.length, ...reconcileTennoLabWarframeBlueprints(publishableRoutes,
+        await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json"))));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileMacheteBlueprint(publishableRoutes));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileProfitTakerRadiantRewards(publishableRoutes, officialSnapshot.rows,
         JSON.parse(relicBytes.toString("utf8")), JSON.parse(await readFile(path.join(ROOT, "external/warframe-drop-data/raw/solarisBountyRewards.json"), "utf8"))));

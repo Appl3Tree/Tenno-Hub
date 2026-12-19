@@ -6632,6 +6632,137 @@
         }
       ],
       "fingerprint": "459469a042c3c453fbeb575795e9e3623811d4a57b1ef37c3ba0ff30e2fca362"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint|data:clan/tenno-lab"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research?oldid=2724826",
+          "scope": "Tenno Lab Warframe research and replication",
+          "version": "revision:2724826"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Banshee?oldid=2760499",
+          "scope": "Exact main blueprint researched in the Tenno Lab",
+          "version": "revision:2760499"
+        },
+        {
+          "url": "https://warplantool.com/warframes/banshee-blueprint",
+          "scope": "Main blueprint replication price of 35000 Credits",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "a36415fc5b9e8d3ffc800fe4d11111fc8085a3e4325afb8ac8869acdd88de218"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint|data:clan/tenno-lab",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint|data:market/credits"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research?oldid=2724826",
+          "scope": "Tenno Lab Warframe research and replication",
+          "version": "revision:2724826"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Nezha?oldid=2795762",
+          "scope": "Exact main blueprint researched in the Tenno Lab",
+          "version": "revision:2795762"
+        },
+        {
+          "url": "https://warplantool.com/warframes/nezha-blueprint",
+          "scope": "Main blueprint replication price of 35000 Credits",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "701cbd61843ca1f7ecdd3dc85ca832ce44e3f2c7cea1662f1b7c00505cae06ca"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint|data:clan/tenno-lab"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research?oldid=2724826",
+          "scope": "Tenno Lab Warframe research and replication",
+          "version": "revision:2724826"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Volt?oldid=2760659",
+          "scope": "Exact main blueprint researched in the Tenno Lab",
+          "version": "revision:2760659"
+        },
+        {
+          "url": "https://warplantool.com/warframes/volt-blueprint",
+          "scope": "Main blueprint replication price of 35000 Credits",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/como-obtener-a-volt-en-warframe",
+          "scope": "Volt blueprints are replicated in the Tenno Lab",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "8c49b3add6b16cf9f0fd78bc97af691e5623cad1b4c3df348ac07477e377b8c2"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint|data:clan/tenno-lab"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research?oldid=2724826",
+          "scope": "Tenno Lab Warframe research and replication",
+          "version": "revision:2724826"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Wukong?oldid=2795779",
+          "scope": "Exact main blueprint researched in the Tenno Lab",
+          "version": "revision:2795779"
+        },
+        {
+          "url": "https://warplantool.com/warframes/wukong-blueprint",
+          "scope": "Main blueprint replication price of 35000 Credits",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "0a710c8b41f7410b01ab3321a8b93690880262db013e532876d22c67aba935a9"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint|data:clan/tenno-lab"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research?oldid=2724826",
+          "scope": "Tenno Lab Warframe research and replication",
+          "version": "revision:2724826"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Zephyr?oldid=2760681",
+          "scope": "Exact main blueprint researched in the Tenno Lab",
+          "version": "revision:2760681"
+        },
+        {
+          "url": "https://warplantool.com/warframes/zephyr-blueprint",
+          "scope": "Main blueprint replication price of 35000 Credits",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "5b15e9a6da6cbd17d5eb0ceeafc378e19bcf482548d6ffa91e6d90371a14d24d"
     }
   ]
 }
