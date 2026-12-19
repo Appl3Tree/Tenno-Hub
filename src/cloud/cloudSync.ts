@@ -28,6 +28,14 @@ function readMeta(uid: string): Meta | null {
 function writeMeta(uid: string, meta: Meta) {
     localStorage.setItem(metaKey(uid), JSON.stringify(meta));
 }
+function clearAccountStorage(uid: string) {
+    try {
+        localStorage.removeItem?.(storageKey(uid));
+        localStorage.removeItem?.(metaKey(uid));
+    } catch {
+        // Ignore storage cleanup errors in restricted environments.
+    }
+}
 function message(error: unknown) { return error instanceof Error ? error.message : String(error); }
 function equalExcept(a: object, b: object, excluded: string[]) {
     const left = a as Record<string, unknown>;
@@ -253,6 +261,79 @@ export class CloudSync {
     signOut = async () => {
         if (!this.runtime) return;
         await this.runtime.logOut();
+    };
+    deleteCloudProgress = async (): Promise<boolean> => {
+        const uid = this.view.user?.uid;
+        if (!uid || !this.runtime) throw new Error("Sign in first.");
+        this.cancelTimer();
+        if (this.saving) await this.saving.catch(() => false);
+        const epoch = ++this.epoch;
+        this.update({ saving: true, message: "Deleting cloud progress" });
+        try {
+            const deleted = await this.runtime.deleteCloudProgress(uid);
+            if (epoch !== this.epoch) return false;
+            clearAccountStorage(uid);
+            this.remote = null;
+            this.candidate = null;
+            this.candidateRevision = 0;
+            this.guestEditedDuringLoad = false;
+            this.guestDuringLoad = null;
+            this.pageDuringLoad = null;
+            this.restoreGuest();
+            await this.runtime.logOut();
+            if (epoch === this.epoch) {
+                this.update({
+                    phase: "guest",
+                    user: null,
+                    saving: false,
+                    hasCloud: false,
+                    conflict: false,
+                    recovery: null,
+                    message: deleted ? "Cloud progress deleted." : "Stored on this device",
+                });
+            }
+            return deleted;
+        } catch (error) {
+            if (epoch === this.epoch) {
+                this.update({ saving: false, message: `Cloud delete failed: ${message(error)}` });
+            }
+            throw error;
+        }
+    };
+    deleteAccount = async (options?: { password?: string }): Promise<boolean> => {
+        const uid = this.view.user?.uid;
+        if (!uid || !this.runtime) throw new Error("Sign in first.");
+        this.cancelTimer();
+        if (this.saving) await this.saving.catch(() => false);
+        const epoch = ++this.epoch;
+        this.update({ saving: true, message: "Deleting account" });
+        try {
+            const deletedCloud = await this.runtime.deleteAccount(options);
+            // deleteUser triggers onAuthStateChanged(null), which increments this.epoch.
+            clearAccountStorage(uid);
+            this.remote = null;
+            this.candidate = null;
+            this.candidateRevision = 0;
+            this.guestEditedDuringLoad = false;
+            this.guestDuringLoad = null;
+            this.pageDuringLoad = null;
+            if (this.activeUid === uid) this.restoreGuest();
+            this.update({
+                phase: "guest",
+                user: null,
+                saving: false,
+                hasCloud: false,
+                conflict: false,
+                recovery: null,
+                message: "Account deleted.",
+            });
+            return deletedCloud;
+        } catch (error) {
+            if (epoch === this.epoch) {
+                this.update({ saving: false, message: `Account delete failed: ${message(error)}` });
+            }
+            throw error;
+        }
     };
     retry = () => { void this.open(this.view.user); };
     reviewGuest = (): boolean => {

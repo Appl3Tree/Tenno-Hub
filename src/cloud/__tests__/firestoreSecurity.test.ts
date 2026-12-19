@@ -234,7 +234,7 @@ vi.mock("firebase/firestore", () => ({
         mocks.firestore.runTransaction(fn) as Promise<T>,
 }));
 
-import { CloudConflictError, loadCloud, saveCloud } from "../firebaseRuntime";
+import { CloudConflictError, deleteCloudProgress, loadCloud, saveCloud } from "../firebaseRuntime";
 import { CloudSync } from "../cloudSync";
 import { useTrackerStore } from "../../store/store";
 import { getStorageScope, setStorageScope, storageKey, writeScopedState } from "../../store/scopedStorage";
@@ -605,5 +605,45 @@ describe("CloudSync edge cases and cleanup behavior", () => {
         const afterSignOut = await loadCloud("alice");
         expect(afterSignOut?.revision).toBe(1);
         expect(afterSignOut?.state.inventory.credits).toBe(500);
+    });
+
+    it("deletes root and all chunks via deleteCloudProgress while blocking cross-user deletion", async () => {
+        mocks.firestore.setAuth("alice");
+        await saveCloud("alice", makeMultiChunkState(CHUNK_CHARACTERS * 2 + 100, 321), 0);
+        expect(mocks.firestore.listPaths("tennoProgress/alice/chunks/")).toHaveLength(3);
+
+        mocks.firestore.setAuth("bob");
+        await expect(deleteCloudProgress("alice")).rejects.toThrow(RulesDeniedError);
+        expect(mocks.firestore.readRaw("tennoProgress/alice")).toBeDefined();
+
+        mocks.firestore.setAuth("alice");
+        expect(await deleteCloudProgress("alice")).toBe(true);
+        expect(mocks.firestore.readRaw("tennoProgress/alice")).toBeUndefined();
+        expect(mocks.firestore.listPaths("tennoProgress/alice/")).toEqual([]);
+        expect(await deleteCloudProgress("alice")).toBe(false);
+    });
+});
+
+describe("firestore emulator runner readiness", () => {
+    it("configures firebase.json and emulator REST rules E2E test script", () => {
+        const firebaseJson = JSON.parse(readFileSync(resolve(process.cwd(), "firebase.json"), "utf8")) as {
+            firestore?: { rules?: string; indexes?: string };
+        };
+        expect(firebaseJson.firestore?.rules).toBe("firestore.rules");
+        expect(firebaseJson.firestore?.indexes).toBe("firestore.indexes.json");
+
+        const rules = readFileSync(resolve(process.cwd(), "firestore.rules"), "utf8");
+        expect(rules).toContain("allow delete: if owns(uid);");
+        expect(rules).toContain("allow get, delete: if owns(uid) && chunk.matches");
+
+        const emulatorScript = readFileSync(resolve(process.cwd(), "scripts/testFirestoreRulesEmulator.mjs"), "utf8");
+        expect(emulatorScript).toContain("FIRESTORE_EMULATOR_HOST");
+        expect(emulatorScript).toContain("tennoProgress/");
+        expect(emulatorScript).toContain("/chunks/");
+        expect(emulatorScript).toContain(":commit");
+        expect(emulatorScript).toContain("unauthenticated");
+        expect(emulatorScript).toContain("cross-user");
+        expect(emulatorScript).toContain("chunkCount");
+        expect(emulatorScript).toContain("non-string chunk payload");
     });
 });

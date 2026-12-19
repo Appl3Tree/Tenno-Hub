@@ -1,8 +1,10 @@
-import { initializeApp, getApps, getApp } from "firebase/app";
+import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
+import { initializeAppCheck, ReCaptchaV3Provider, type AppCheck } from "firebase/app-check";
 import {
     getAuth, GoogleAuthProvider, EmailAuthProvider, onAuthStateChanged, signInWithPopup, signOut,
     createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail,
-    linkWithPopup, linkWithCredential, type User
+    linkWithPopup, linkWithCredential, reauthenticateWithPopup, reauthenticateWithCredential,
+    deleteUser, type User
 } from "firebase/auth";
 import { getFirestore, doc, runTransaction } from "firebase/firestore";
 import { firebaseConfig } from "./cloudConfig";
@@ -12,6 +14,38 @@ import type { UserStateV2 } from "../domain/models/userState";
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+function readAppCheckSiteKey(): string {
+    const raw = import.meta.env.VITE_FIREBASE_APP_CHECK_SITE_KEY;
+    return typeof raw === "string" ? raw.trim() : "";
+}
+
+let appCheckInstance: AppCheck | null = null;
+
+export function initializeOptionalAppCheck(
+    targetApp: FirebaseApp = app,
+    siteKey: string = readAppCheckSiteKey(),
+): boolean {
+    const trimmed = siteKey.trim();
+    if (!trimmed || typeof window === "undefined") return false;
+    if (appCheckInstance) return true;
+    try {
+        appCheckInstance = initializeAppCheck(targetApp, {
+            provider: new ReCaptchaV3Provider(trimmed),
+            isTokenAutoRefreshEnabled: true,
+        });
+        return true;
+    } catch {
+        appCheckInstance = null;
+        return false;
+    }
+}
+
+initializeOptionalAppCheck();
+
+export function isFirebaseAppCheckEnabled(): boolean {
+    return appCheckInstance !== null;
+}
 
 export { type User };
 export const subscribeAuth = (next: (user: User | null) => void, error: (error: Error) => void) =>
@@ -62,4 +96,36 @@ export async function saveCloud(uid: string, state: UserStateV2, expectedRevisio
         tx.set(ref, { format: 1, revision: revision + 1, chunkCount: chunks.length });
         return revision + 1;
     });
+}
+
+export async function deleteCloudProgress(uid: string): Promise<boolean> {
+    if (!uid) throw new Error("Missing user ID.");
+    return runTransaction(db, async tx => {
+        const ref = manifestRef(uid);
+        const manifest = await tx.get(ref);
+        // Rules intentionally allow owner deletes without a manifest lookup. Delete
+        // every valid chunk index so stale tails and orphaned chunks are removed too.
+        for (let i = 0; i < MAX_CHUNKS; i++) tx.delete(chunkRef(uid, i));
+        if (manifest.exists()) tx.delete(ref);
+        return manifest.exists();
+    });
+}
+
+export async function deleteAccount(options?: { password?: string }): Promise<boolean> {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Sign in first.");
+    const providers = new Set((user.providerData ?? []).map(p => p.providerId));
+    if (options?.password) {
+        if (!user.email) throw new Error("Account email is required to reauthenticate with a password.");
+        await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, options.password));
+    } else if (providers.has("google.com")) {
+        await reauthenticateWithPopup(user, new GoogleAuthProvider());
+    } else if (providers.has("password")) {
+        const error = new Error("Enter your current password to verify before deleting your account.") as Error & { code: string };
+        error.code = "auth/requires-recent-login";
+        throw error;
+    }
+    const deletedCloud = await deleteCloudProgress(user.uid);
+    await deleteUser(user);
+    return deletedCloud;
 }
