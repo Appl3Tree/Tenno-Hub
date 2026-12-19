@@ -9,6 +9,7 @@ import wfItemsNamesJson from "../../../data/_generated/wfitems-names.auto.json";
 import inventoryMetaJson from "../../../data/_generated/inventory-item-meta.auto.json";
 import fullCatalogWfcdJson from "../../../data/_generated/full-catalog-wfcd-lean.auto.json";
 import { clearEntityDetailCache, getEntityDetail, loadEntityDetail } from "../entityDetailsLoader";
+import { clearInventoryMetaCache, getLoadedInventoryMeta, loadInventoryMeta } from "../inventoryMetaLoader";
 
 const ROOT = path.resolve(__dirname, "../../../..");
 const DETAILS_DIR = path.join(ROOT, "public/data/entity-details/v1");
@@ -24,6 +25,7 @@ function detailBucketForId(id: string): number {
 describe("runtime catalog projections", () => {
     afterEach(() => {
         clearEntityDetailCache();
+        clearInventoryMetaCache();
         vi.unstubAllGlobals();
     });
 
@@ -87,5 +89,26 @@ describe("runtime catalog projections", () => {
         const loaded = await loadEntityDetail(serrationId);
         expect(loaded?.description).toBe("Test damage mod");
         expect(getEntityDetail(serrationId)?.description).toBe("Test damage mod");
+    });
+
+    it("emits public/data/inventory-item-meta.v1.auto.json.gz matching inventory-item-meta.auto.json and loads lazily", async () => {
+        const gzPath = path.join(ROOT, "public/data/inventory-item-meta.v1.auto.json.gz");
+        expect(existsSync(gzPath)).toBe(true);
+        const parsed = JSON.parse(gunzipSync(readFileSync(gzPath)).toString("utf8")) as Array<Record<string, unknown>>;
+        expect(parsed).toEqual(inventoryMetaJson);
+
+        expect(getLoadedInventoryMeta()).toBeNull();
+        const compressed = gzipSync(JSON.stringify([{ uniqueName: "/Lotus/TestItem", name: "Test Item" }]));
+        const mockStream = new ReadableStream<Uint8Array>({
+            start(controller) {
+                controller.enqueue(new Uint8Array(compressed));
+                controller.close();
+            },
+        });
+        vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(mockStream, { status: 200 })));
+
+        const loaded = await loadInventoryMeta();
+        expect(loaded).toEqual([{ uniqueName: "/Lotus/TestItem", name: "Test Item" }]);
+        expect(getLoadedInventoryMeta()).toEqual([{ uniqueName: "/Lotus/TestItem", name: "Test Item" }]);
     });
 });

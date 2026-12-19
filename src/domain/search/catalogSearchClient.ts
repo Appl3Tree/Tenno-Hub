@@ -12,7 +12,12 @@ function createWorker(): SearchWorker {
 /** Keep the catalog index and scoring off the UI thread when workers are available. */
 export function createCatalogSearchClient(
     makeWorker: () => SearchWorker = createWorker,
-    loadFallback: () => Promise<{ searchCatalogEntities: SearchFunction }> = () => import("./globalSearch"),
+    loadFallback: () => Promise<{ searchCatalogEntities: SearchFunction }> = async () => {
+        // Keep the synchronous search fallback off the main entry bundle until a worker fails.
+        const mod = await import("./globalSearch");
+        await mod.ensureGlobalSearchMeta();
+        return mod;
+    },
 ) {
     let worker: SearchWorker | null = null;
     let workerFailed = false;

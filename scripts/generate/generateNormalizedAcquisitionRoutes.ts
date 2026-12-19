@@ -193,6 +193,7 @@ import { buildSpecialWarframeRoutes } from "../lib/specialWarframeRoutes";
 import { buildHighImpactResourceRoutes } from "../lib/highImpactResourceRoutes";
 import { buildMilestone4AcquisitionRoutes, buildMilestone4IngredientRoutes } from "../lib/milestone4AcquisitionRoutes";
 import { reconcileMilestone4B } from "../lib/reconcileMilestone4B";
+import { MILESTONE5_CERT_SCOPE, MILESTONE5_REVIEW_SCOPES, reconcileMilestone5Routes } from "../lib/milestone5AcquisitionRoutes";
 import { sha256SourceText } from "../lib/sourceTextHash";
 import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
 import { buildAdversaryWeaponRoutes } from "../lib/adversaryWeaponRoutes";
@@ -594,9 +595,9 @@ async function main(): Promise<void> {
         .map((route) => `${route.rewardItemId}\u0000${route.sourceId}`));
     const uniqueCuratedVendorRoutes = curatedVendorResult.routes.filter((route) =>
         !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`)
-        // The Cavalero listing supplies rank and cost details absent from the
-        // generic vendor rows. Reconcile those scoped records as well.
-        || route.evidence.some((e) => e.dataset === "Warframe Wiki: Cavalero"));
+        // The Cavalero and Nightcap listings supply rank and cost details absent from
+        // generic or manual vendor rows. Reconcile those scoped records as well.
+        || route.evidence.some((e) => e.dataset === "Warframe Wiki: Cavalero" || e.dataset === "Warframe Wiki: Nightcap"));
     const uniqueMarketBlueprintRoutes = buildCuratedMarketBlueprintRoutes(effectiveCatalog.recordsById)
         .filter((route) => !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
     const resourceRows: unknown = JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Resources.json"), "utf8"));
@@ -1026,11 +1027,17 @@ async function main(): Promise<void> {
     const enemyQuantities = fillOfficialEnemyModQuantities(raptorRoutes, officialSnapshot.rows,
         effectiveCatalog.recordsById, officialSnapshot.sha256);
     const reviewedItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/research-reviews.v1.json"), "utf8")) as { reviews: Array<{ itemId: string; routeIds?: string[]; scope?: string }> };
+    const existingCertifications = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-certifications.v1.json"), "utf8")) as { items: Array<{ itemId: string; scope?: string }> };
     const coveredItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-source-coverage.v1.json"), "utf8")) as { items: Array<{ itemId: string }> };
     const milestone4BScopes = new Set(["syndicate-vendor-offering", "clan-lab-research"]);
     const protectedItems = protectedQuantityItems(
-        reviewedItems.reviews.filter(r => !milestone4BScopes.has(r.scope ?? "")),
+        reviewedItems.reviews.filter(r => !milestone4BScopes.has(r.scope ?? "") && !MILESTONE5_REVIEW_SCOPES[r.scope ?? ""]),
         coveredItems.items,
+    );
+    const preMilestone5CertifiedItems = new Set(
+        existingCertifications.items
+            .filter(item => item.scope !== MILESTONE5_CERT_SCOPE)
+            .map(item => item.itemId),
     );
     const itemQuantities = fillOfficialItemQuantities(
         fillOfficialMissionModQuantities(enemyQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256),
@@ -1149,8 +1156,16 @@ async function main(): Promise<void> {
         allItemsBytes: await readFile(path.join(ROOT, "external/warframe-items/raw/All.json")),
         blueprintsDbText: await readFile(path.join(ROOT, "external/wiki/blueprintsDatabase.txt"), "utf8"),
         protectedItems,
+        certifiedItems: preMilestone5CertifiedItems,
+        catalogItems: new Set(Object.keys(effectiveCatalog.recordsById)),
+        sentinelBytes: await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportSentinels.json")),
     });
-    const publishableRoutes = [...annotateConflictingTables(reconcileDistinctEnemyModTables(milestone4BFinal.routes, officialRows), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
+    const milestone5Routes = reconcileMilestone5Routes(milestone4BFinal.routes, {
+        officialRows,
+        protectedItems,
+        certifiedItems: preMilestone5CertifiedItems,
+    });
+    const publishableRoutes = [...annotateConflictingTables(reconcileDistinctEnemyModTables(milestone5Routes, officialRows), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
         ...buildWeeklyTrackBoosters(officialRows, effectiveCatalog.recordsById)];
     publishableRoutes.push(...buildJunctionWeaponRewards(effectiveCatalog.recordsById), buildBurstonQuestReward(effectiveCatalog.recordsById));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileCircuitBlueprints(publishableRoutes, officialSnapshot.rows, officialSnapshot.sha256));

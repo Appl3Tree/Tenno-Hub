@@ -266,6 +266,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/zariman/yonta", label: "Buy from Archimedean Yonta (Zariman)", type: "vendor", prereqIds: ["hub_zariman"] },
 
     { id: "data:vendor/sanctum/cavia", label: "Buy from Cavia (Sanctum Anatomica)", type: "vendor", prereqIds: ["hub_sanctum_anatomica"] },
+    { id: "data:vendor/syndicate/cavia", label: "Buy from Cavia (ExportSyndicates)", type: "vendor", prereqIds: ["hub_sanctum_anatomica"] },
     { id: "data:activity/armatus/demolisher-bonewidow", label: "Demolisher Bonewidow (Armatus)", type: "drop", prereqIds: [PR.DEADLOCK_PROTOCOL, PR.WHISPERS_WALL] },
     { id: "data:activity/armatus/demolisher-voidrig", label: "Demolisher Voidrig (Armatus)", type: "drop", prereqIds: [PR.DEADLOCK_PROTOCOL, PR.WHISPERS_WALL] },
     { id: "data:vendor/sanctum/loid", label: "Buy from Loid (Sanctum Anatomica)", type: "vendor", prereqIds: ["hub_sanctum_anatomica"] },
@@ -282,6 +283,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/relay/varzia", label: "Buy from Varzia (Prime Resurgence)", type: "vendor", prereqIds: ["hub_relay"] },
     { id: "data:vendor/relay/legs", label: "Buy from Legs (Fortuna)", type: "vendor", prereqIds: ["hub_fortuna"] },
     { id: "data:vendor/fortuna/nightcap", label: "Buy from Nightcap (Fortuna Airlock)", type: "vendor", prereqIds: ["hub_fortuna", "quest_the_new_war"] },
+    { id: "data:vendor/syndicate/the-hex", label: "Buy from The Hex (ExportSyndicates)", type: "vendor", prereqIds: ["hub_hollvania"] },
+    { id: "data:sentinel/inherent", label: "Included with parent Sentinel", type: "other" },
 
     // Update 45: Tau resources documented by Digital Extremes.
     { id: "data:activity/tau/fornax-resources", label: "Farm resources in Fornax missions and bounties", type: "drop", prereqIds: ["quest_tau"] },

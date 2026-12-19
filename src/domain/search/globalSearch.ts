@@ -1,7 +1,7 @@
 import { prepareCatalogSearchIndex, searchPreparedCatalogIndex } from "./catalogSearchIndex";
 import { getResourceRewardInventoryId } from "../catalog/resourceRewardRecords";
 import { TIMED_BOOSTER_EFFECT_IDS } from "../items/timedBoosterEffects";
-import ALL_RAW from "../../data/_generated/inventory-item-meta.auto.json";
+import { getInventoryMetaGeneration, getLoadedInventoryMeta, loadInventoryMeta } from "../catalog/inventoryMetaLoader";
 import { FULL_CATALOG, type CatalogId, type CatalogSource } from "../catalog/loadFullCatalog";
 import { getManualReleaseDateFallback, withManualReleaseDateFallback } from "../../catalog/items/manualReleaseDates";
 import type { SearchDetailRef } from "./searchDetailHash";
@@ -94,15 +94,32 @@ function buildKeywords(entry: SearchEntityRecord): string[] {
     );
 }
 
-const ALL_ENTITIES: SearchEntityResult[] = (() => {
+let hydratedGeneration = -1;
+let entityByKey = new Map<string, SearchEntityResult>();
+let entityDataById = new Map<string, SearchEntityRecord>();
+let searchOverlay: { revision: number; entities: SearchEntityResult[]; byKey: Map<string, SearchEntityResult> } | null = null;
+let preparedSearch: ReturnType<typeof prepareCatalogSearchIndex> | undefined;
+
+function ensureHydratedMeta(): void {
+    const generation = getInventoryMetaGeneration();
+    if (hydratedGeneration === generation) return;
+    hydratedGeneration = generation;
+    searchOverlay = null;
+    preparedSearch = undefined;
+    entityByKey = new Map<string, SearchEntityResult>();
+    entityDataById = new Map<string, SearchEntityRecord>();
+
+    const entries = getLoadedInventoryMeta() ?? [];
+
     const out: SearchEntityResult[] = [];
     const seen = new Set<string>();
-
-    for (const rawEntry of ALL_RAW as SearchEntityRecord[]) {
+    for (const rawEntry of entries as SearchEntityRecord[]) {
         const raw = withManualReleaseDateFallback(rawEntry);
         const id = typeof raw.uniqueName === "string" ? raw.uniqueName.trim() : "";
         const name = typeof raw.name === "string" ? raw.name.trim() : "";
         if (!id || !name) continue;
+
+        if (!entityDataById.has(id)) entityDataById.set(id, raw);
 
         const kind = getEntityKind(raw);
         const dedupeKey = `${kind}:${id}`;
@@ -127,7 +144,6 @@ const ALL_ENTITIES: SearchEntityResult[] = (() => {
                 const compId = typeof compRaw.uniqueName === "string" ? compRaw.uniqueName.trim() : "";
                 if (!compId) continue;
 
-                // Prefer the catalog display name (same source crafting tree uses) over the short WFCD component name
                 let compName = typeof compRaw.name === "string" ? compRaw.name.trim() : "";
                 for (const source of CATALOG_SOURCES) {
                     const catalogId = `${source}:${compId}`;
@@ -157,22 +173,19 @@ const ALL_ENTITIES: SearchEntityResult[] = (() => {
     }
 
     out.sort((a, b) => a.name.localeCompare(b.name));
-    return out;
-})();
+    for (const entity of out) entityByKey.set(`${entity.kind}:${entity.id}`, entity);
+}
 
-const ENTITY_BY_KEY = new Map<string, SearchEntityResult>(ALL_ENTITIES.map((entity) => [`${entity.kind}:${entity.id}`, entity]));
-const ENTITY_DATA_BY_ID = new Map<string, SearchEntityRecord>(
-    (ALL_RAW as SearchEntityRecord[])
-        .map((entry) => withManualReleaseDateFallback(entry))
-        .filter((entry) => typeof entry.uniqueName === "string" && entry.uniqueName.trim().length > 0)
-        .map((entry) => [String(entry.uniqueName), entry]),
-);
-
-let searchOverlay: { revision: number; entities: SearchEntityResult[]; byKey: Map<string, SearchEntityResult> } | null = null;
+export async function ensureGlobalSearchMeta(): Promise<boolean> {
+    const loaded = await loadInventoryMeta();
+    ensureHydratedMeta();
+    return Boolean(loaded);
+}
 
 function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<string, SearchEntityResult> } {
+    ensureHydratedMeta();
     if (searchOverlay) return searchOverlay;
-    const byKey = new Map(ENTITY_BY_KEY);
+    const byKey = new Map(entityByKey);
     // The upstream search feed omits some player inventory resources. Include
     // displayable catalog items so exact resource searches can reach their methods.
     for (const catalogId of [...FULL_CATALOG.displayableInventoryItemIds, ...TIMED_BOOSTER_EFFECT_IDS]) {
@@ -282,7 +295,8 @@ function getFallbackSearchEntityData(ref: SearchDetailRef): SearchEntityRecord |
     const texture = typeof lotus.texture === "string" ? lotus.texture : undefined;
     const textureNew = typeof lotus.texture_new === "string" ? lotus.texture_new : undefined;
     const resultItemPath = getResultItemPathFromRaw(raw);
-    const resultItemData = resultItemPath ? ENTITY_DATA_BY_ID.get(resultItemPath) ?? null : null;
+    ensureHydratedMeta();
+    const resultItemData = resultItemPath ? entityDataById.get(resultItemPath) ?? null : null;
     const releaseDate =
         typeof wfcd.releaseDate === "string"
             ? wfcd.releaseDate
@@ -335,19 +349,22 @@ export function getCatalogSearchEntries(): SearchEntityResult[] {
     return getSearchEntities().entities;
 }
 
-let preparedSearch: ReturnType<typeof prepareCatalogSearchIndex> | undefined;
 export function searchCatalogEntities(query: string, limit = 10): SearchEntityResult[] {
     if (!query.trim()) return [];
+    ensureHydratedMeta();
     preparedSearch ??= prepareCatalogSearchIndex(getCatalogSearchEntries());
     return searchPreparedCatalogIndex(preparedSearch, query, limit);
 }
 
-export function getSearchEntity(ref: SearchDetailRef): SearchEntityResult | null {
+export function getSearchEntity(ref: SearchDetailRef, _loadedMeta?: readonly SearchEntityRecord[] | null): SearchEntityResult | null {
+    void _loadedMeta;
     return getSearchEntities().byKey.get(`${ref.kind}:${ref.id}`) ?? getFallbackSearchEntity(ref);
 }
 
-export function getSearchEntityData(ref: SearchDetailRef): SearchEntityRecord | null {
-    const entry = ENTITY_DATA_BY_ID.get(ref.id) ?? null;
+export function getSearchEntityData(ref: SearchDetailRef, _loadedMeta?: readonly SearchEntityRecord[] | null): SearchEntityRecord | null {
+    void _loadedMeta;
+    ensureHydratedMeta();
+    const entry = entityDataById.get(ref.id) ?? null;
     if (!entry) return getFallbackSearchEntityData(ref);
     return getEntityKind(entry) === ref.kind ? entry : getFallbackSearchEntityData(ref);
 }
@@ -384,7 +401,8 @@ export function getSearchDetailRefForCatalogId(catalogId: CatalogId): SearchDeta
     if (colonIndex < 0) return null;
 
     const path = rawId.slice(colonIndex + 1);
-    const entry = ENTITY_DATA_BY_ID.get(path);
+    ensureHydratedMeta();
+    const entry = entityDataById.get(path);
     if (!entry) {
         return {
             kind: inferKindFromCatalogRecord(path),

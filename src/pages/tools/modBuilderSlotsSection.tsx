@@ -1,0 +1,353 @@
+import type { ArcaneEntry } from "../../domain/catalog/arcaneCatalog";
+import type { ModEntry } from "../../domain/catalog/modCatalog";
+import { supportsStanceLikeMods, type WeaponEntry } from "../../domain/catalog/weaponCatalog";
+import { getArcaneEffectAtRank } from "../../domain/logic/arcaneEffects";
+import type { OptimizeGoal, TargetProfileOverride } from "../../domain/logic/buildOptimizer";
+import { effectiveDrain } from "../../domain/logic/capacityCalc";
+import type { TargetProfileAssumptions } from "../../domain/logic/buildOptimizer";
+import { SLOT_COUNT, type DragSlotRef } from "./modBuilderHelpers";
+import { ArcaneSlot, ModSlot, PolarityPicker } from "./modBuilderPanels";
+
+export interface ModBuilderSlotsSectionProps {
+    weapon: WeaponEntry;
+    activeCalcWeapon: WeaponEntry | null;
+    targetHeadIsWeakPoint: boolean;
+    factionOn: boolean;
+    faction: string;
+    activeTargetAssumptions: TargetProfileAssumptions;
+    targetProfileOverride: TargetProfileOverride | undefined;
+    deadlyManeuversShotsRemaining: number;
+    criticalPrecisionHeadshotProjectiles: number;
+    unseenDreadInvisibilityActive: boolean;
+    criticalMutationPriorKills: number;
+    necrophagicVigorHealthDrained: number;
+    battacorAltFireChargeCount: number;
+    sentientBarrageNextDischargeReady: boolean;
+    strainInfectionCystsAtImpact: number;
+    tennokaiBlockedHitsBetweenHeavy: number;
+    goal: OptimizeGoal;
+    slots: (ModEntry | null)[];
+    ranks: number[];
+    slotPols: string[];
+    compatMods: ModEntry[];
+    usedGroups: Set<string>;
+    ownedSet: Set<string>;
+    excluded: Set<string>;
+    handleSlotChange: (i: number, mod: ModEntry | null) => void;
+    handleRankChange: (i: number, r: number) => void;
+    handlePolChange: (i: number, p: string) => void;
+    stanceMod: ModEntry | null;
+    stanceRank: number;
+    stancePol: string;
+    stanceMods: ModEntry[];
+    fixedStanceMod: ModEntry | null;
+    setStanceMod: (mod: ModEntry | null) => void;
+    setStanceRank: (rank: number) => void;
+    setStancePol: (pol: string) => void;
+    hasExilus: boolean;
+    setHasExilus: (updater: (v: boolean) => boolean) => void;
+    exilusMod: ModEntry | null;
+    exilusRank: number;
+    exilusPol: string;
+    setExilusMod: (mod: ModEntry | null) => void;
+    setExilusRank: (rank: number) => void;
+    setExilusPol: (pol: string) => void;
+    handleExilusChange: (_: number, mod: ModEntry | null) => void;
+    toggleExclude: (uniqueName: string) => void;
+    draggedSlot: DragSlotRef | null;
+    dragOverSlot: DragSlotRef | null;
+    setDraggedSlot: (ref: DragSlotRef | null) => void;
+    setDragOverSlot: (ref: DragSlotRef | null) => void;
+    canSwapSlots: (source: DragSlotRef | null, target: DragSlotRef | null) => boolean;
+    handleDropSwap: (target: DragSlotRef) => void;
+    arcane1: ArcaneEntry | null;
+    arcane1Rank: number;
+    setArcane1: (arcane: ArcaneEntry | null) => void;
+    setArcane1Rank: (rank: number) => void;
+    includeArcaneStats: boolean;
+    setIncludeArcaneStats: (updater: (v: boolean) => boolean) => void;
+    weaponArcanes: ArcaneEntry[];
+    optArcane: boolean;
+    warframeArmorInput: string;
+    setWarframeArmorInput: (value: string) => void;
+    warframeArmor: number | undefined;
+    warframeEnergyArcanePanel: React.ReactNode;
+}
+
+export function ModBuilderSlotsSection({
+    weapon,
+    activeCalcWeapon,
+    targetHeadIsWeakPoint,
+    factionOn,
+    faction,
+    activeTargetAssumptions,
+    targetProfileOverride,
+    deadlyManeuversShotsRemaining,
+    criticalPrecisionHeadshotProjectiles,
+    unseenDreadInvisibilityActive,
+    criticalMutationPriorKills,
+    necrophagicVigorHealthDrained,
+    battacorAltFireChargeCount,
+    sentientBarrageNextDischargeReady,
+    strainInfectionCystsAtImpact,
+    tennokaiBlockedHitsBetweenHeavy,
+    goal,
+    slots,
+    ranks,
+    slotPols,
+    compatMods,
+    usedGroups,
+    ownedSet,
+    excluded,
+    handleSlotChange,
+    handleRankChange,
+    handlePolChange,
+    stanceMod,
+    stanceRank,
+    stancePol,
+    stanceMods,
+    fixedStanceMod,
+    setStanceMod,
+    setStanceRank,
+    setStancePol,
+    hasExilus,
+    setHasExilus,
+    exilusMod,
+    exilusRank,
+    exilusPol,
+    setExilusMod,
+    setExilusRank,
+    setExilusPol,
+    handleExilusChange,
+    toggleExclude,
+    draggedSlot,
+    dragOverSlot,
+    setDraggedSlot,
+    setDragOverSlot,
+    canSwapSlots,
+    handleDropSwap,
+    arcane1,
+    arcane1Rank,
+    setArcane1,
+    setArcane1Rank,
+    includeArcaneStats,
+    setIncludeArcaneStats,
+    weaponArcanes,
+    optArcane,
+    warframeArmorInput,
+    setWarframeArmorInput,
+    warframeArmor,
+    warframeEnergyArcanePanel,
+}: ModBuilderSlotsSectionProps) {
+    const sharedSlotProps = {
+        headIsWeakPoint: targetHeadIsWeakPoint,
+        selectedAttackName: activeCalcWeapon?.selectedAttackName,
+        selectedAttackTrigger: activeCalcWeapon?.trigger,
+        selectedAttackIsAreaDamage: activeCalcWeapon?.selectedAttackIsAreaDamage,
+        targetFaction: factionOn ? faction : "",
+        targetHasOverguard: activeTargetAssumptions.overguard > 0,
+        targetHasShields: activeTargetAssumptions.shields > 0,
+        selectedAttackUsesSlamDamageBonus: activeCalcWeapon?.selectedAttackUsesSlamDamageBonus === true,
+        selectedWeaponName: activeCalcWeapon?.name,
+        selectedAttackHeadshotRate: activeTargetAssumptions.headshotHitRate,
+        deadlyManeuversShotsRemaining,
+        criticalPrecisionHeadshotProjectiles,
+        unseenDreadInvisibilityActive,
+        criticalMutationPriorKills,
+        necrophagicVigorHealthDrained,
+        battacorAltFireChargeCount,
+        sentientBarrageNextDischargeReady,
+        strainInfectionCystsAtImpact,
+        selectedSwipeTargetCount: targetProfileOverride?.nearbySwipeTargetCount ?? 0,
+        selectedVulcanBlitzEnemyCount: targetProfileOverride?.nearbyVulcanBlitzEnemyCount ?? 0,
+        selectedVulcanBlitzAverageDistanceMeters: targetProfileOverride?.nearbyVulcanBlitzAverageDistanceMeters ?? 0,
+        selectedAcidShellsEnemyCount: targetProfileOverride?.nearbyAcidShellsEnemyCount ?? 0,
+        selectedAcidShellsAverageDistanceMeters: targetProfileOverride?.nearbyAcidShellsAverageDistanceMeters ?? 0,
+        selectedThermomagneticShellsEnemyCount: targetProfileOverride?.nearbyThermomagneticShellsEnemyCount ?? 0,
+        selectedThermomagneticShellsAverageDistanceMeters: targetProfileOverride?.nearbyThermomagneticShellsAverageDistanceMeters ?? 0,
+        selectedCombustionBeamEnemyCount: targetProfileOverride?.nearbyCombustionBeamEnemyCount ?? 0,
+        selectedCombustionBeamAverageDistanceMeters: targetProfileOverride?.nearbyCombustionBeamAverageDistanceMeters ?? 0,
+        selectedTargetIsSteelPath: targetProfileOverride?.isSteelPathTarget === true,
+        selectedTennokaiBlockedHitsBetweenHeavy: tennokaiBlockedHitsBetweenHeavy,
+        selectedGoal: goal,
+    };
+
+    const arcaneBlock = (
+        <div className="rounded-xl border border-slate-800/80 bg-slate-950/40 p-3 self-start">
+            <div className="mb-2 flex items-center justify-between">
+                <div className="text-[10px] uppercase tracking-wide text-slate-500">Arcane</div>
+                {arcane1 && (
+                    <button
+                        onClick={() => setIncludeArcaneStats(v => !v)}
+                        className={[
+                            "rounded-full border px-2 py-0.5 text-[9px] transition-colors",
+                            includeArcaneStats
+                                ? "border-violet-700/60 bg-violet-950/30 text-violet-300"
+                                : "border-slate-700 text-slate-500",
+                        ].join(" ")}
+                    >
+                        {includeArcaneStats ? "Stats On" : "Stats Off"}
+                    </button>
+                )}
+            </div>
+            <ArcaneSlot headIsWeakPoint={targetHeadIsWeakPoint} label="Arcane Enhancement" arcane={arcane1} rank={arcane1Rank}
+                onChange={setArcane1} onRankChange={setArcane1Rank}
+                availableArcanes={weaponArcanes} />
+            {weaponArcanes.some((arcane) => !!arcane.armorScaledWeaponDamage) && (
+                <div className="mt-2 space-y-1.5 rounded-lg border border-violet-900/50 bg-violet-950/15 p-2">
+                    <label htmlFor="warframe-armor-input" className="block text-[10px] font-semibold text-slate-300">Warframe Armor · Primary Bulwark</label>
+                    <input
+                        id="warframe-armor-input"
+                        aria-label="Warframe Armor for Primary Bulwark"
+                        type="number"
+                        min={0}
+                        max={10000}
+                        step={1}
+                        value={warframeArmorInput}
+                        onChange={(event) => setWarframeArmorInput(event.target.value)}
+                        placeholder="Enter armor to model Bulwark"
+                        className="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs text-slate-100 placeholder:text-slate-600"
+                    />
+                    <p className="text-[9px] leading-relaxed text-slate-500">Damage scales from armor above 1,000 and caps at 1,500. The value is saved with this planner build.</p>
+                    {(arcane1?.armorScaledWeaponDamage || optArcane) && warframeArmor === undefined && (
+                        <p role="status" className="text-[9px] leading-relaxed text-amber-300">Primary Bulwark is not calculated or considered by Auto Optimize until Warframe Armor is entered.</p>
+                    )}
+                    {arcane1?.armorScaledWeaponDamage && warframeArmor !== undefined && (
+                        <p className="text-[9px] text-violet-300">Selected rank bonus: +{(((getArcaneEffectAtRank(arcane1, arcane1Rank, warframeArmor)?.damageBonus ?? 0) * 100).toFixed(1))}% base weapon damage.</p>
+                    )}
+                </div>
+            )}
+            {warframeEnergyArcanePanel}
+        </div>
+    );
+
+    const exilusBlock = (
+        <div className="rounded-xl border border-slate-800/80 bg-slate-950/40 p-2 2xl:col-start-3">
+            <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wide text-slate-500">
+                <span>Exilus</span>
+                <button onClick={() => { setHasExilus(v => !v); if (hasExilus) { setExilusMod(null); setExilusRank(0); } }}
+                    className="rounded-full border border-slate-700 px-2 py-0.5 text-[9px] text-slate-300">
+                    {hasExilus ? "Installed" : "Unlock"}
+                </button>
+            </div>
+            {hasExilus ? (
+                <ModSlot {...sharedSlotProps} key={`${weapon.uniqueName}:exilus`} index={0} label="Exilus" mod={exilusMod} rank={exilusRank}
+                    slotPolarity={exilusPol} compatMods={compatMods}
+                    usedGroups={usedGroups} ownedUniqueNames={ownedSet} onlyOwned={false}
+                    isExilusSlot={true}
+                    excluded={excluded}
+                    onChange={handleExilusChange}
+                    onRankChange={(_, r) => setExilusRank(r)}
+                    onPolarityChange={(_, p) => setExilusPol(p)}
+                    onToggleExclude={toggleExclude}
+                    effDrain={exilusMod ? effectiveDrain(exilusMod, exilusPol, exilusRank) : 0}
+                    compactEmpty={true}
+                    draggable={!!exilusMod}
+                    isDragOver={dragOverSlot?.kind === "exilus"}
+                    onDragStartSlot={() => setDraggedSlot({ kind: "exilus", index: 0 })}
+                    onDragEndSlot={() => { setDraggedSlot(null); setDragOverSlot(null); }}
+                    onDragOverSlot={() => setDragOverSlot(canSwapSlots(draggedSlot, { kind: "exilus", index: 0 }) ? { kind: "exilus", index: 0 } : null)}
+                    onDropSlot={() => handleDropSwap({ kind: "exilus", index: 0 })} />
+            ) : (
+                <div className="rounded-lg border border-dashed border-slate-700 px-3 py-6 text-center text-[11px] text-slate-600">
+                    Requires an Exilus Adapter.
+                </div>
+            )}
+        </div>
+    );
+
+    const mainSlotsGrid = (
+        <div className="grid auto-rows-[minmax(216px,auto)] grid-cols-2 2xl:grid-cols-4 gap-3">
+            {slots.map((mod, i) => (
+                <ModSlot {...sharedSlotProps} key={`${weapon.uniqueName}:main:${i}`} index={i} mod={mod} rank={ranks[i] ?? 0}
+                    slotPolarity={slotPols[i] ?? ""} compatMods={compatMods}
+                    usedGroups={usedGroups} ownedUniqueNames={ownedSet} onlyOwned={false}
+                    excluded={excluded}
+                    onChange={handleSlotChange} onRankChange={handleRankChange}
+                    onPolarityChange={handlePolChange}
+                    onToggleExclude={toggleExclude}
+                    effDrain={mod ? effectiveDrain(mod, slotPols[i] ?? "", ranks[i]) : 0}
+                    draggable={!!mod}
+                    isDragOver={dragOverSlot?.kind === "main" && dragOverSlot.index === i}
+                    onDragStartSlot={() => setDraggedSlot({ kind: "main", index: i })}
+                    onDragEndSlot={() => { setDraggedSlot(null); setDragOverSlot(null); }}
+                    onDragOverSlot={() => setDragOverSlot(canSwapSlots(draggedSlot, { kind: "main", index: i }) ? { kind: "main", index: i } : null)}
+                    onDropSlot={() => handleDropSwap({ kind: "main", index: i })} />
+            ))}
+        </div>
+    );
+
+    return (
+        <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-4">
+            <div className="flex items-center justify-between mb-3">
+                <div>
+                    <div className="text-[11px] uppercase tracking-[0.22em] text-slate-500">Mod Configuration</div>
+                    <div className="text-sm text-slate-300">
+                        {supportsStanceLikeMods(weapon)
+                            ? "8 standard slots, plus stance/exilus/arcane support."
+                            : "8 standard slots, plus exilus/arcane support where the weapon type allows it."}
+                    </div>
+                </div>
+                <div className="text-[10px] text-slate-500">{slots.filter(Boolean).length}/{SLOT_COUNT} slots filled</div>
+            </div>
+
+            <div className="space-y-3">
+                {supportsStanceLikeMods(weapon) ? (
+                    <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_280px]">
+                        <div className="space-y-3">
+                            <div className="grid grid-cols-2 2xl:grid-cols-4 gap-3">
+                                <div className="hidden 2xl:block" />
+                                <div className="rounded-xl border border-slate-800/80 bg-slate-950/40 p-2 2xl:col-start-2">
+                                    <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wide text-slate-500">
+                                        <span>Stance</span>
+                                        <PolarityPicker value={stancePol} onChange={setStancePol} />
+                                    </div>
+                                    {stanceMods.length > 0 ? (
+                                        <ModSlot {...sharedSlotProps} key={`${weapon.uniqueName}:stance`} index={0} label="Stance" mod={stanceMod} rank={stanceRank}
+                                            slotPolarity={stancePol} compatMods={stanceMods}
+                                            usedGroups={usedGroups} ownedUniqueNames={ownedSet} onlyOwned={false}
+                                            excluded={excluded}
+                                            locked={!!fixedStanceMod}
+                                            onChange={(_, m) => { setStanceMod(m); setStanceRank(m ? m.fusionLimit : 0); }}
+                                            onRankChange={(_, r) => setStanceRank(r)}
+                                            onPolarityChange={(_, p) => setStancePol(p)}
+                                            onToggleExclude={toggleExclude}
+                                            effDrain={stanceMod ? effectiveDrain(stanceMod, stancePol, stanceRank) : 0}
+                                            compactEmpty={true} />
+                                    ) : (
+                                        <div className="rounded-lg border border-dashed border-slate-700 px-3 py-6 text-center text-[11px] text-slate-600">
+                                            No stance slot available.
+                                        </div>
+                                    )}
+                                    {fixedStanceMod && (
+                                        <div className="mt-2 text-[10px] text-slate-500">
+                                            This exalted weapon uses a permanent built-in stance.
+                                        </div>
+                                    )}
+                                </div>
+                                {exilusBlock}
+                                <div className="hidden 2xl:block" />
+                            </div>
+                            {mainSlotsGrid}
+                        </div>
+                        {arcaneBlock}
+                    </div>
+                ) : (
+                    <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_280px]">
+                        <div className="space-y-3">
+                            {mainSlotsGrid}
+                        </div>
+                        <div className="flex min-h-[435px] flex-col justify-center gap-3">
+                            {arcaneBlock}
+                            {exilusBlock}
+                        </div>
+                    </div>
+                )}
+
+                <div className="text-[10px] text-slate-500">
+                    Rivens are configured by selecting a Riven from any standard mod slot.
+                </div>
+            </div>
+        </div>
+    );
+}

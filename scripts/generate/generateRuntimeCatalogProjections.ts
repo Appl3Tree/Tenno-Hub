@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const INPUT = path.join(ROOT, "src/data/_generated/warframe-items-all-lean.auto.json");
 const GENERATED = path.join(ROOT, "src/data/_generated");
+const PUBLIC_META = path.join(ROOT, "public/data/inventory-item-meta.v1.auto.json.gz");
 const DETAILS = path.join(ROOT, "public/data/entity-details/v1");
 const BUCKETS = 128;
 
@@ -22,10 +23,12 @@ const MOD_FIELDS = [
     "description", "modSet", "modSetValues", "polarity", "wikiaThumbnail", "wikiaUrl", "masteryReq", "levelStats",
     "data", "catalogId", "tags", "ducats", "marketCost",
 ] as const;
+// Fields consumed synchronously by global search and inventory source/detail helpers.
+// Heavy combat/build fields are retained in the lazy entity-detail shards below.
 const META_FIELDS = [
-    "uniqueName", "name", "category", "type", "compatName", "rarity", "fusionLimit", "polarity", "modSet", "tags",
+    "uniqueName", "name", "category", "type", "compatName", "rarity", "modSet", "tags",
     "description", "imageName", "wikiaThumbnail", "wikiaUrl", "masteryReq", "releaseDate", "tradable", "isPrime",
-    "omegaAttenuation", "marketCost", "productCategory", "ducats", "required", "standing", "components",
+    "marketCost", "required", "components",
 ] as const;
 const DETAIL_EXTRA_FIELDS = [
     "passiveDescription", "buildPrice", "buildQuantity", "buildTime", "bpCost", "consumeOnBuild", "introduced",
@@ -109,8 +112,8 @@ async function main(): Promise<void> {
                 return Object.fromEntries(["uniqueName", "name", "itemCount", "count"].filter((key) => key in c).map((key) => [key, c[key]]));
             });
         }
-        // Component drops are consumed synchronously by inventory source tests and
-        // recipe detail cards; all other heavy drops remain lazy detail data.
+        // Direct drops are consumed synchronously by inventory source helpers; retain them
+        // in the external snapshot while combat/build fields remain in lazy detail shards.
         if (["Components", "Resources", "Misc"].includes(category) && Array.isArray(item.drops)) metadata.drops = item.drops;
         meta.push(metadata);
         details[fnvBucket(uniqueName)][uniqueName] = pick(item, detailFields);
@@ -122,7 +125,9 @@ async function main(): Promise<void> {
     await writeFile(path.join(GENERATED, "wfcd-mods-catalog.auto.json"), json(mods));
     await writeFile(path.join(GENERATED, "item-components-lean.auto.json"), json(components));
     await writeFile(path.join(GENERATED, "wfitems-names.auto.json"), json(sortedObject(names)));
-    await writeFile(path.join(GENERATED, "inventory-item-meta.auto.json"), json(meta));
+    const metaJson = json(meta);
+    await writeFile(path.join(GENERATED, "inventory-item-meta.auto.json"), metaJson);
+    await writeFile(PUBLIC_META, gzipSync(metaJson, { level: 9, mtime: 0 }));
     // Keep only the 15 WFCD categories actually read by loadFullCatalog.ts; Skins/Relics/Components/Glyphs/etc.
     // are never accessed via WFCD_BY_CATEGORY and come from wfcd-items.byCatalogId / items-lean.
     const foundryCategories = new Set([

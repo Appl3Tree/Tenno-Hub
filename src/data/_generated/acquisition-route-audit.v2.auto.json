@@ -219,7 +219,7 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "8cd98e398816c0dad4c605cfe97d7e908001f0c9c4d172f59b02a8020e283234",
+      "sha256": "bf106732a5e4c3c66eca63ad8e957c5e9991ca63ad60a0100fe6279e97dbdc25",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13605,
     "unmatchedLabels": -7945,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 17264,
-    "allRouteCount": 18269,
-    "routeRewardCatalogIds": 6920,
+    "rawDropRouteCount": 17301,
+    "allRouteCount": 18306,
+    "routeRewardCatalogIds": 7084,
     "displayableCoverage": null
   },
   "current": {
@@ -418,19 +418,19 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52653,
-    "routeRewardCatalogIds": 9512,
-    "routeRewardCatalogIdsOutsideDisplayable": 5694,
+    "routeCount": 52690,
+    "routeRewardCatalogIds": 9676,
+    "routeRewardCatalogIdsOutsideDisplayable": 5711,
     "displayableCatalogItems": 6866,
-    "catalogItemsWithRoutes": 3818,
-    "catalogItemsWithoutRoutes": 3048,
+    "catalogItemsWithRoutes": 3965,
+    "catalogItemsWithoutRoutes": 2901,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 84,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 3041
+      "unclassifiedGap": 2894
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -460,18 +460,18 @@
       },
       "blueprint": {
         "total": 749,
-        "withRoutes": 447,
-        "withoutRoutes": 302
+        "withRoutes": 489,
+        "withoutRoutes": 260
       },
       "component": {
         "total": 1376,
-        "withRoutes": 832,
-        "withoutRoutes": 544
+        "withRoutes": 833,
+        "withoutRoutes": 543
       },
       "Components": {
         "total": 2120,
-        "withRoutes": 1539,
-        "withoutRoutes": 581
+        "withRoutes": 1581,
+        "withoutRoutes": 539
       },
       "CrewShipWeapons": {
         "total": 12,
@@ -490,13 +490,13 @@
       },
       "Gear": {
         "total": 184,
-        "withRoutes": 106,
-        "withoutRoutes": 78
+        "withRoutes": 108,
+        "withoutRoutes": 76
       },
       "Glyphs": {
         "total": 36,
-        "withRoutes": 17,
-        "withoutRoutes": 19
+        "withRoutes": 31,
+        "withoutRoutes": 5
       },
       "Honoria": {
         "total": 4,
@@ -520,8 +520,8 @@
       },
       "melee": {
         "total": 268,
-        "withRoutes": 150,
-        "withoutRoutes": 118
+        "withRoutes": 152,
+        "withoutRoutes": 116
       },
       "Melee": {
         "total": 274,
@@ -650,8 +650,8 @@
       },
       "Misc": {
         "total": 1318,
-        "withRoutes": 421,
-        "withoutRoutes": 897
+        "withRoutes": 465,
+        "withoutRoutes": 853
       },
       "MiscItems": {
         "total": 2,
@@ -710,8 +710,8 @@
       },
       "Primary": {
         "total": 223,
-        "withRoutes": 131,
-        "withoutRoutes": 92
+        "withRoutes": 146,
+        "withoutRoutes": 77
       },
       "primary-bow": {
         "total": 24,
@@ -740,8 +740,8 @@
       },
       "Recipes": {
         "total": 213,
-        "withRoutes": 49,
-        "withoutRoutes": 164
+        "withRoutes": 50,
+        "withoutRoutes": 163
       },
       "Relics": {
         "total": 22,
@@ -760,8 +760,8 @@
       },
       "secondary": {
         "total": 163,
-        "withRoutes": 101,
-        "withoutRoutes": 62
+        "withRoutes": 103,
+        "withoutRoutes": 60
       },
       "Secondary": {
         "total": 149,
@@ -770,8 +770,8 @@
       },
       "sentinel-weapon": {
         "total": 16,
-        "withRoutes": 1,
-        "withoutRoutes": 15
+        "withRoutes": 12,
+        "withoutRoutes": 4
       },
       "Sentinels": {
         "total": 17,
@@ -780,13 +780,13 @@
       },
       "Sigils": {
         "total": 141,
-        "withRoutes": 120,
-        "withoutRoutes": 21
+        "withRoutes": 130,
+        "withoutRoutes": 11
       },
       "Skins": {
         "total": 483,
-        "withRoutes": 286,
-        "withoutRoutes": 197
+        "withRoutes": 305,
+        "withoutRoutes": 178
       },
       "speargun": {
         "total": 6,
@@ -825,8 +825,8 @@
       },
       "weapon": {
         "total": 662,
-        "withRoutes": 394,
-        "withoutRoutes": 268
+        "withRoutes": 409,
+        "withoutRoutes": 253
       },
       "WeaponSkins": {
         "total": 20,
@@ -850,33 +850,33 @@
       "market": 1001,
       "mission": 13120,
       "nightwave": 151,
-      "other": 841,
+      "other": 856,
       "quest": 90,
       "relic": 20144,
-      "vendor": 2608
+      "vendor": 2630
     },
     "byChanceKnowledge": {
       "conditional": 9464,
-      "known": 41062,
-      "unknown": 2127
+      "known": 41547,
+      "unknown": 1679
     },
     "byCostKnowledge": {
-      "known": 8040,
-      "none": 40757,
+      "known": 8241,
+      "none": 40781,
       "partially-known": 177,
-      "unknown": 3679
+      "unknown": 3491
     },
     "byPrerequisiteKnowledge": {
-      "known": 8153,
+      "known": 8681,
       "none": 60,
-      "partially-known": 23832,
-      "unknown": 20608
+      "partially-known": 23782,
+      "unknown": 20167
     },
     "byAvailability": {
-      "available": 31833,
+      "available": 32336,
       "retired": 95,
       "temporarily-unavailable": 56,
-      "unknown": 20669
+      "unknown": 20203
     },
     "maintainerOverrides": {
       "schemaVersion": 1,

@@ -21,8 +21,14 @@ const STABLE_EXPORT_SYNDICATE_SOURCES = new Set([
     "data:vendor/syndicate/vox-solaris",
     "data:vendor/syndicate/conclave",
     "data:vendor/syndicate/solaris-united",
-    "data:vendor/syndicate/entrati",
-    "data:vendor/syndicate/cephalon-simaris",
+     "data:vendor/syndicate/entrati",
+     "data:vendor/syndicate/cephalon-simaris",
+    "data:vendor/syndicate/ostron",
+    "data:vendor/syndicate/ventkids",
+    "data:vendor/syndicate/cavia",
+    "data:vendor/syndicate/the-hex",
+    "data:vendor/syndicate/kahls-garrison",
+    "data:vendor/syndicate/nightcap",
 ]);
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
@@ -301,9 +307,34 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "official" && e.field === "Netracell coffer guaranteed Lanthorn"
             && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/fortuna/nightcap"
-        && route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki"
+        && route.availability === "available"
+        && ((route.evidence.some(e => e.source === "warframe-wiki"
             && e.dataset === "Warframe Wiki: Vendor identity crosswalk" && e.field === "Vendor reward identity and offer"
-            && e.confidence === "verified")) return "permanent";
+            && e.confidence === "verified"))
+            || (route.prerequisites.some(p => p.id === "quest_the_new_war")
+                && route.evidence.some(e => e.source === "warframe-wiki"
+                    && e.dataset === "Warframe Wiki: Nightcap" && e.confidence === "verified")))) return "permanent";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/syndicate/kahls-garrison"
+        && route.availability === "available"
+        && route.prerequisites.some(p => p.id === "quest_veilbreaker")
+        && route.prerequisites.some(p => p.kind === "syndicate-rank")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Veilbreaker Garrison offerings" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Chipper" && e.confidence === "verified"))
+        return "permanent";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/hollvania/the-hex"
+        && route.rewardItemId === "items:/Lotus/Types/Recipes/Weapons/TC2024AK47Blueprint"
+        && route.availability === "available"
+        && route.prerequisites.some(p => p.id === "quest_the_hex")
+        && route.prerequisites.some(p => p.id === "syndicate_hex_rank4")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: AX-52" && e.confidence === "verified"))
+        return "permanent";
+    if (route.sourceKind === "enemy" && route.availability === "available"
+        && ["data:enemymod/scathing-whisper", "data:enemymod/mocking-whisper", "data:additionalitembyavatar/the-fragmented-suzerain"].includes(route.sourceId)
+        && /^mods:\/Lotus\/Upgrades\/CosmeticEnhancers\/Offensive\/(?:MeleeDamageForActiveShields|ArmorOnMeleeKill|CorrosiveMeleePerAbilityCast|MeleeProcsSpread|HeavyCritOnRegularMelee|PullEnemiesOnMeleeKill)$/.test(route.rewardItemId)
+        && route.prerequisites.some(p => p.id === "quest_whispers_in_the_walls")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Digital Extremes published drop tables" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 35: Whispers in the Walls" && e.confidence === "verified"))
+        return "permanent";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/deimos/grandmother"
         && route.availability === "available" && route.evidence.some(e => e.dataset === "Warplan: Grandmother fixed offers"
             && ["Token ornament exchange and cost", "Fixed scene exchange and cost", "Seriglass shard exchange and cost"].includes(e.field ?? ""))) return "permanent";
@@ -639,5 +670,9 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.prerequisites.some((p) => p.id === "system_clan_dojo_access")
         && route.evidence.some((e) => e.source === "public-export"
             && e.dataset === "Warframe Public Export: ExportRecipes.json" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "other" && route.sourceId === "data:sentinel/inherent"
+        && route.availability === "available" && route.inputDisposition === "known" && route.inputs.length === 1
+        && route.evidence.some((e) => e.source === "public-export"
+            && e.dataset === "Warframe Public Export: ExportSentinels.json" && e.confidence === "verified")) return "permanent";
     return "unknown";
 }

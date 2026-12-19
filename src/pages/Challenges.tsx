@@ -1,7 +1,6 @@
 // src/pages/Challenges.tsx
 import { useMemo, useState } from "react";
-import CHALLENGES_RAW from "../../external/browse-wf/challenges.json";
-import DICT_RAW from "../../external/overframe-gg/dict.json";
+import CHALLENGES_RAW from "../data/_generated/challenges-lean.auto.json";
 import { useTrackerStore } from "../store/store";
 import { isChallengeProgressComplete as isChallengeComplete } from "../domain/account/challengeIdentity";
 import {
@@ -25,14 +24,9 @@ interface ChallengeEntry {
     hidden?: boolean;
 }
 
-const DICT: Record<string, string> = DICT_RAW as Record<string, string>;
-
-function loc(path: string | undefined): string {
-    if (!path) return "";
-    if (!path.startsWith("/")) return path;
-    const raw = DICT[path] ?? "";
-    if (!raw) return "";
-    return raw
+function loc(value: string | undefined): string {
+    if (!value) return "";
+    return value
         .replace(/\|OPEN_COLOR\|.*?\|CLOSE_COLOR\|/g, "")
         .replace(/\|COUNT\|/g, "#")
         .replace(/\r?\n/g, " ")

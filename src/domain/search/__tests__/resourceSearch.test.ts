@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
+import inventoryMetaJson from "../../../data/_generated/inventory-item-meta.auto.json";
+import { seedInventoryMeta, type InventoryMetaRecord } from "../../catalog/inventoryMetaLoader";
 import { searchCatalogEntities } from "../globalSearch";
 import { TIMED_BOOSTER_EFFECTS } from "../../items/timedBoosterEffects";
+
+seedInventoryMeta(inventoryMetaJson as InventoryMetaRecord[]);
 
 describe("resource catalog search", () => {
     it.each(TIMED_BOOSTER_EFFECTS)("finds the applied $label effect", ({ label, path }) => {

@@ -1,4 +1,4 @@
-import challenges from "../../../external/browse-wf/challenges.json";
+import challenges from "../../data/_generated/challenges-lean.auto.json";
 
 const byName = new Map<string, Set<string>>();
 for (const [key, entry] of Object.entries(challenges)) {

@@ -1,6 +1,6 @@
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { formatSourceDisplayLabel } from "../../utils/sourceLabels";
-import ALL_RAW from "../../data/_generated/inventory-item-meta.auto.json";
+import { getInventoryMetaGeneration, getLoadedInventoryMeta, loadInventoryMeta } from "../../domain/catalog/inventoryMetaLoader";
 import ITEM_DROPS_DERIVED from "../../data/_generated/item-drops-derived.byUniqueName.auto.json";
 import missionRewardsJson from "../../../external/warframe-drop-data/raw/missionRewards.json";
 import resourceByAvatarJson from "../../../external/warframe-drop-data/raw/resourceByAvatar.json";
@@ -789,9 +789,9 @@ function normalizeDropEvidenceName(value: string): string {
     .trim();
 }
 
-function buildUniqueNamesByNormalizedNameIndex(): Map<string, Set<string>> {
+function buildUniqueNamesByNormalizedNameIndex(entries: readonly AllItemEntry[]): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
-  for (const raw of ALL_RAW as AllItemEntry[]) {
+  for (const raw of entries) {
     if (!raw?.uniqueName || !raw?.name) continue;
     const key = normalizeDropEvidenceName(raw.name);
     if (!key) continue;
@@ -857,9 +857,9 @@ function collectRewardEntries(node: unknown): Array<{ itemName: string; rarity: 
   return out;
 }
 
-function buildFallbackDropsByUniqueIndex(): DerivedDropIndex {
+function buildFallbackDropsByUniqueIndex(entries: readonly AllItemEntry[]): DerivedDropIndex {
   const out = new Map<string, InventorySourceDrop[]>();
-  const uniqueNameIndex = buildUniqueNamesByNormalizedNameIndex();
+  const uniqueNameIndex = buildUniqueNamesByNormalizedNameIndex(entries);
 
   const resourceRoot = resourceByAvatarJson as Record<string, unknown>;
   const resourceRows = resourceRoot.resourceByAvatar ?? resourceByAvatarJson;
@@ -989,20 +989,36 @@ function buildFallbackDropsByUniqueIndex(): DerivedDropIndex {
   return finalized;
 }
 
-const FALLBACK_DROPS_BY_UNIQUE = buildFallbackDropsByUniqueIndex();
+let hydratedMetaGeneration = -1;
+let fallbackDropsByUnique: DerivedDropIndex | null = null;
 
-for (const raw of ALL_RAW as AllItemEntry[]) {
-  const entry = withManualReleaseDateFallback(raw);
-  if (entry.uniqueName) {
-    if (!ALL_BY_UNIQUE[entry.uniqueName]) ALL_BY_UNIQUE[entry.uniqueName] = entry;
+function ensureSourceHelpersHydrated(): void {
+  const generation = getInventoryMetaGeneration();
+  if (hydratedMetaGeneration === generation) return;
+  hydratedMetaGeneration = generation;
+  fallbackDropsByUnique = null;
+  for (const key of Object.keys(ALL_BY_UNIQUE)) delete ALL_BY_UNIQUE[key];
+  for (const key of Object.keys(ALL_BY_NAME)) delete ALL_BY_NAME[key];
+
+  const entries = (getLoadedInventoryMeta() ?? []) as AllItemEntry[];
+  for (const raw of entries) {
+    const entry = withManualReleaseDateFallback(raw);
+    if (entry.uniqueName && !ALL_BY_UNIQUE[entry.uniqueName]) ALL_BY_UNIQUE[entry.uniqueName] = entry;
+    if (entry.name && !ALL_BY_NAME[entry.name]) ALL_BY_NAME[entry.name] = entry;
   }
-  if (entry.name && !ALL_BY_NAME[entry.name]) ALL_BY_NAME[entry.name] = entry;
+}
+
+export async function ensureInventorySourceMeta(): Promise<boolean> {
+  const loaded = await loadInventoryMeta();
+  ensureSourceHelpersHydrated();
+  return Boolean(loaded);
 }
 
 export function getAllEntry(
   uniqueName?: string,
   displayName?: string,
 ): AllItemEntry | null {
+  ensureSourceHelpersHydrated();
   if (uniqueName) {
     const e = ALL_BY_UNIQUE[uniqueName];
     if (e) return e;
@@ -1015,12 +1031,16 @@ export function getAllEntry(
 }
 
 export function resolveDropsForUniqueName(uniqueName?: string): InventorySourceDrop[] {
+  ensureSourceHelpersHydrated();
   if (!uniqueName) return [];
   const directDrops = getAllEntry(uniqueName)?.drops ?? [];
   if (directDrops.length > 0) return directDrops;
   const derivedDrops = DERIVED_DROPS_BY_UNIQUE[uniqueName] ?? [];
   if (derivedDrops.length > 0) return derivedDrops;
-  return FALLBACK_DROPS_BY_UNIQUE[uniqueName] ?? [];
+  if (!fallbackDropsByUnique) {
+    fallbackDropsByUnique = buildFallbackDropsByUniqueIndex((getLoadedInventoryMeta() ?? []) as AllItemEntry[]);
+  }
+  return fallbackDropsByUnique[uniqueName] ?? [];
 }
 
 export function resolveComponentDrops(component: {

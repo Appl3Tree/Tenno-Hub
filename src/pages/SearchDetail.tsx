@@ -36,6 +36,7 @@ import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { CURRENT_RIVEN_STAT_MULTIPLIER } from "../domain/rivens";
 import {
     buildSearchDetailHash,
+    ensureGlobalSearchMeta,
     getCatalogIdForPath,
     getSearchDetailRefForCatalogId,
     getSearchEntity,
@@ -45,6 +46,7 @@ import {
     type SearchDetailRef,
     type SearchEntityRecord,
 } from "../domain/search/globalSearch";
+import { getLoadedInventoryMeta } from "../domain/catalog/inventoryMetaLoader";
 import { loadEntityDetail, type EntityDetail } from "../domain/catalog/entityDetailsLoader";
 
 type DropEntry = {
@@ -770,8 +772,19 @@ export default function SearchDetail(props: {
     const detailRef = props.detailRef;
     const mode = props.mode ?? "page";
 
-    const entity = useMemo(() => (detailRef ? getSearchEntity(detailRef) : null), [detailRef]);
-    const baseEntry = useMemo(() => (detailRef ? getSearchEntityData(detailRef) : null), [detailRef]);
+    const [inventoryMeta, setInventoryMeta] = useState(() => getLoadedInventoryMeta());
+    useEffect(() => {
+        if (inventoryMeta) return;
+        let cancelled = false;
+        void ensureGlobalSearchMeta().then((loaded) => {
+            if (!cancelled && loaded) setInventoryMeta(getLoadedInventoryMeta());
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [inventoryMeta]);
+    const entity = useMemo(() => (detailRef ? getSearchEntity(detailRef, inventoryMeta) : null), [detailRef, inventoryMeta]);
+    const baseEntry = useMemo(() => (detailRef ? getSearchEntityData(detailRef, inventoryMeta) : null), [detailRef, inventoryMeta]);
     const [lazyDetail, setLazyDetail] = useState<EntityDetail | null>(null);
     useEffect(() => {
         if (!detailRef?.id) return;

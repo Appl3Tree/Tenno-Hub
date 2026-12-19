@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 13924,
-  "routeCount": 52653,
+  "routesWithInheritedGates": 13637,
+  "routeCount": 52690,
   "byAvailability": {
     "currently-inaccessible": 56,
     "event-limited": 1616,
-    "permanent": 37646,
+    "permanent": 38180,
     "retired": 95,
     "rotational": 618,
-    "unknown": 12622
+    "unknown": 12125
   },
   "byPrerequisites": {
-    "known": 7836,
-    "partially-known": 15576,
-    "unknown": 29241
+    "known": 8116,
+    "partially-known": 15345,
+    "unknown": 29229
   },
   "bySourceKind": {
     "alert": {
@@ -33,10 +33,10 @@
       "permanent": 5010
     },
     "enemy": {
-      "permanent": 1157,
+      "permanent": 1175,
       "retired": 1,
       "rotational": 57,
-      "unknown": 7906
+      "unknown": 7888
     },
     "event": {
       "currently-inaccessible": 55,
@@ -67,7 +67,7 @@
     },
     "other": {
       "event-limited": 10,
-      "permanent": 355,
+      "permanent": 370,
       "retired": 22,
       "rotational": 89,
       "unknown": 365
@@ -81,16 +81,12 @@
     },
     "vendor": {
       "event-limited": 42,
-      "permanent": 1594,
+      "permanent": 2095,
       "rotational": 124,
-      "unknown": 848
+      "unknown": 369
     }
   },
   "unknownSources": [
-    {
-      "sourceId": "data:vendor/syndicate/ostron",
-      "routes": 188
-    },
     {
       "sourceId": "data:system/daily-tribute",
       "routes": 164
@@ -122,10 +118,6 @@
     {
       "sourceId": "data:bounty/deimos/level-15-25-cambion-drift-bounty",
       "routes": 78
-    },
-    {
-      "sourceId": "data:vendor/cetus/hok",
-      "routes": 76
     },
     {
       "sourceId": "data:market/tennogen-steam",
@@ -192,10 +184,6 @@
       "routes": 60
     },
     {
-      "sourceId": "data:vendor/syndicate/ventkids",
-      "routes": 57
-    },
-    {
       "sourceId": "data:bounty/deimos/level-30-40-cambion-drift-bounty",
       "routes": 52
     },
@@ -256,19 +244,7 @@
       "routes": 39
     },
     {
-      "sourceId": "data:vendor/fortuna/nightcap",
-      "routes": 39
-    },
-    {
-      "sourceId": "data:vendor/cetus/suumbaat",
-      "routes": 38
-    },
-    {
       "sourceId": "data:baro/void-trader",
-      "routes": 29
-    },
-    {
-      "sourceId": "data:vendor/fortuna/rude-zuud",
       "routes": 29
     },
     {
@@ -280,12 +256,36 @@
       "routes": 26
     },
     {
-      "sourceId": "data:vendor/fortuna/business",
-      "routes": 26
-    },
-    {
       "sourceId": "data:conclave/whirlwind",
       "routes": 25
+    },
+    {
+      "sourceId": "data:bounty/deimos/level-5-15-cambion-drift-bounty",
+      "routes": 24
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-shield-osprey",
+      "routes": 24
+    },
+    {
+      "sourceId": "data:enemymod/terra-attack-drone",
+      "routes": 24
+    },
+    {
+      "sourceId": "data:enemymod/terra-oxium-osprey",
+      "routes": 24
+    },
+    {
+      "sourceId": "data:enemymod/terra-shield-osprey",
+      "routes": 24
+    },
+    {
+      "sourceId": "data:transient/derelict-vault",
+      "routes": 24
+    },
+    {
+      "sourceId": "data:transient/faceoff-single-squad",
+      "routes": 23
     }
   ]
 }

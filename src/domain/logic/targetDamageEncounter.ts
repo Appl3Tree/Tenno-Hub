@@ -7,9 +7,7 @@ import {
     countStatusDamageTicks,
     ENEMY_SHIELD_GATE_BODY_DAMAGE_MULTIPLIER,
     ENEMY_SHIELD_GATE_DURATION_SECONDS,
-    enemyArmorDamageMultiplier,
     STANDARD_ENEMY_ARMOR_CAP,
-    factionDamageTypeModifier,
     gasCloudOuterAnnulusCoverage,
     gasCloudRadiusFromStacks,
     normalizeElectricGasNeighborCounts,
@@ -77,7 +75,6 @@ import {
     armorFromRemainingBase,
     calculateStatusTickToTargetPools,
     clampProbability,
-    countActiveExpiries,
     countAfterExpiries,
     createAttackEventTimeResolver,
     finiteNonNegative,
@@ -131,6 +128,20 @@ import {
     weightedStatusTypePresenceDistributionPerProjectile,
     weightedTauSequencedProjectileStatusDistribution,
 } from "./targetDamageStatusDist";
+import {
+    MAX_ENCOUNTER_CACHE_ENTRIES,
+    cloneEncounterResult,
+    serializeEncounterCacheValue,
+} from "./targetDamageEncounterCache";
+import {
+    scheduleAttachedAttackDamageTicks,
+    scheduleNightwatchNapalmTicks,
+} from "./targetDamageEncounterScheduling";
+import {
+    applyEncounterStatusTick as applyEncounterStatusTickModule,
+    type HeatDotTickHistory,
+    type MagneticBreakTickEvent,
+} from "./targetDamageEncounterStatusTick";
 
 export interface ExpectedWeaponEncounterInput extends DirectTargetDamageInput {
     /** Experimental benchmark only: apply the active direct-per-status multiplier to status ticks. */
@@ -322,63 +333,7 @@ export interface ExpectedWeaponEncounterResult {
  * Enemy Shield Gates reduce direct
  * Health damage for a short window; scheduled status ticks remain ungated.
  */
-const MAX_ENCOUNTER_CACHE_ENTRIES = 2048;
-
 const expectedEncounterCache = new Map<string, ExpectedWeaponEncounterResult>();
-
-function serializeEncounterCacheValue(value: unknown): string {
-    if (value === null) return "null";
-    const t = typeof value;
-    if (t === "undefined") return "undef";
-    if (t === "boolean") return value ? "true" : "false";
-    if (t === "number") {
-        const n = value as number;
-        if (Number.isNaN(n)) return "NaN";
-        if (n === Infinity) return "Inf";
-        if (n === -Infinity) return "-Inf";
-        return n === 0 ? "0" : String(n);
-    }
-    if (t === "string") return JSON.stringify(value);
-    if (value instanceof Set) {
-        const items = [...value].map(serializeEncounterCacheValue).sort();
-        return `Set[${items.join(",")}]`;
-    }
-    if (Array.isArray(value)) {
-        const parts: string[] = new Array(value.length);
-        for (let i = 0; i < value.length; i++) parts[i] = serializeEncounterCacheValue(value[i]);
-        return `[${parts.join(",")}]`;
-    }
-    if (t === "object") {
-        const rec = value as Record<string, unknown>;
-        const keys = Object.keys(rec).sort();
-        const parts: string[] = [];
-        for (let i = 0; i < keys.length; i++) {
-            const k = keys[i]!;
-            const v = rec[k];
-            if (v === undefined) continue;
-            if (k === "statusImmuneTypes" && v !== null && typeof v === "object" && Symbol.iterator in (v as object)) {
-                const sorted = [...(v as Iterable<unknown>)].map(serializeEncounterCacheValue).sort();
-                parts.push(`${JSON.stringify(k)}:Iter[${sorted.join(",")}]`);
-            } else {
-                parts.push(`${JSON.stringify(k)}:${serializeEncounterCacheValue(v)}`);
-            }
-        }
-        return `{${parts.join(",")}}`;
-    }
-    return "";
-}
-
-function cloneEncounterResult(r: ExpectedWeaponEncounterResult): ExpectedWeaponEncounterResult {
-    return {
-        ...r,
-        directDamageByPool: { ...r.directDamageByPool },
-        statusDamageByPool: { ...r.statusDamageByPool },
-        statusApplicationsByType: { ...r.statusApplicationsByType },
-        blastCollateralDamageByPool: { ...r.blastCollateralDamageByPool },
-        electricGasCollateralDamageByPool: { ...r.electricGasCollateralDamageByPool },
-        remainingPools: { ...r.remainingPools },
-    };
-}
 
 export function simulateExpectedWeaponEncounter(
     input: ExpectedWeaponEncounterInput,
@@ -3658,293 +3613,49 @@ function simulateExpectedWeaponEncounterUncached(
             totalDamage,
         };
     };
+    const statusTickEncounterPoolStates = { value: encounterPoolStates };
+    const statusTickExpectedKillTime = { value: expectedKillTimeWeightedSum };
+    const statusTickActiveDotSlotsVersion = { value: activeDotStatusSlotsVersion };
     const applyEncounterStatusTick = (
         statusType: StatusDamageType,
         damage: number,
         statusModifiers: Partial<DirectTargetDamageInput>,
         forcedTargetPool: TargetDamagePool | undefined,
         eventTime: number,
-        magneticBreakEvent?: {
-            sourcePool: MagneticBreakSourcePool;
-            eventId: number;
-            sourceTime: number;
-            lastTickTime: number;
-            damagePerStackPerTick?: number;
-        },
-        magneticBreakProcActive = false,
-        magneticBreakEventId = nextMagneticBreakEventId++,
+        magneticBreakEvent: MagneticBreakTickEvent | undefined,
+        magneticBreakProcActive: boolean,
+        magneticBreakEventId: number,
         statusDamageContributions?: readonly ScheduledStatusDamageContribution[],
-        heatDotTickHistory?: {
-            damagePerProc: number;
-            accumulatorDamage: number;
-            exactBranchDamage: boolean;
-        },
+        heatDotTickHistory?: HeatDotTickHistory,
     ) => {
-        const dealt = zeroPools();
-        const poolBreakProbability = zeroPools();
-        const tickDamage = finiteNonNegative(damage);
-        const isSlashBleed = statusType === "slash";
-        const defaultFaction = statusModifiers.faction ?? input.faction;
-        const defaultTypeMultiplier = isSlashBleed
-            ? 1
-            : Math.max(0, 1 + factionDamageTypeModifier(defaultFaction, statusType));
-        const defaultArmor = statusModifiers.armor ?? input.armor;
-        const defaultArmorMultiplier = isSlashBleed ? 1 : enemyArmorDamageMultiplier(defaultArmor);
-        const defaultHasArmor = Number.isFinite(defaultArmor) && defaultArmor > 0 && !isSlashBleed;
-        const defaultViralBonus = statusModifiers.viralHealthDamageBonus ?? input.viralHealthDamageBonus ?? 0;
-        const defaultMagneticBonus = statusModifiers.magneticDefenseDamageBonus ?? input.magneticDefenseDamageBonus ?? 0;
-        const defaultToxinBypassesShields = (statusModifiers.toxinBypassesShields ?? input.toxinBypassesShields) !== false;
-        const nextStates: EncounterPoolState[] = [];
-        for (const state of encounterPoolStates) {
-            if (magneticBreakEvent) {
-                if (state.magneticBreakProcEventIds[magneticBreakEvent.sourcePool] !== magneticBreakEvent.eventId) {
-                    nextStates.push({
-                        ...state,
-                        pools: { ...state.pools },
-                    });
-                    continue;
-                }
-            }
-            const resolvedForcedTargetPool = magneticBreakEvent?.sourcePool === "shields"
-                ? "health"
-                : magneticBreakEvent?.sourcePool === "overguard"
-                    ? state.pools.shields > 0 ? "shields" : "health"
-                    : forcedTargetPool;
-            const targetPools = resolvedForcedTargetPool
-                ? {
-                    overguard: resolvedForcedTargetPool === "overguard" ? state.pools.overguard : 0,
-                    shields: resolvedForcedTargetPool === "shields" ? state.pools.shields : 0,
-                    health: resolvedForcedTargetPool === "health" ? state.pools.health : 0,
-                }
-                : state.pools;
-            let stateStatusModifiers = statusModifiers;
-            let clonedStatusModifiers = false;
-            if (exactViralStackHistoryEnabled && state.viralStackExpiries !== undefined) {
-                // The event loop expires queues after the final scheduled event
-                // at a timestamp, so a tick at the exact expiry still gets the
-                // stack's damage bonus.
-                const activeViralStacks = countActiveExpiries(state.viralStackExpiries, eventTime);
-                const configuredViralBonus = finiteNonNegative(statusModifiers.viralHealthDamageBonus ?? 0);
-                const baseViralBonus = Math.max(
-                    0,
-                    configuredViralBonus - expectedLinearStackBonus("viral", 1, 0.25),
-                );
-                const exactViralBonus = activeViralStacks > 0
-                    ? 1 + 0.25 * (activeViralStacks - 1)
-                    : 0;
-                if (!clonedStatusModifiers) {
-                    stateStatusModifiers = { ...stateStatusModifiers };
-                    clonedStatusModifiers = true;
-                }
-                stateStatusModifiers.viralHealthDamageBonus = baseViralBonus + exactViralBonus;
-            }
-            if (exactMagneticBreakStackHistoryEnabled && state.statusCountStackExpiriesByType !== undefined) {
-                const expectedQueueMagneticBonus = expectedLinearStackBonus("magnetic", 1, 0.25);
-                const activeMagneticStacks = countActiveExpiries(state.statusCountStackExpiriesByType.magnetic, eventTime);
-                const exactMagneticBonus = activeMagneticStacks > 0
-                    ? 1 + 0.25 * (activeMagneticStacks - 1)
-                    : 0;
-                if (!clonedStatusModifiers) {
-                    stateStatusModifiers = { ...stateStatusModifiers };
-                    clonedStatusModifiers = true;
-                }
-                stateStatusModifiers.magneticDefenseDamageBonus =
-                    finiteSigned(stateStatusModifiers.magneticDefenseDamageBonus ?? 0) -
-                    expectedQueueMagneticBonus + exactMagneticBonus;
-            }
-            if (
-                exactJointStatusHistoryEnabled &&
-                state.armorStatusHistory !== undefined &&
-                (
-                    heatDotTickHistory !== undefined ||
-                    (
-                        statusDamageContributions !== undefined &&
-                        statusDamageContributions.length > 0 &&
-                        statusDamageContributions.every((contribution) => contribution.branchTracked)
-                    )
-                )
-            ) {
-                // Bounded DoT proc histories already share these exact Heat /
-                // Corrosive states. Apply their armor strip on each same history
-                // before the Health cap instead of reusing the marginal mean
-                // armor value from currentStatusModifiers(). A tick at an exact
-                // stack-expiry timestamp still uses the status snapshot retained
-                // by the event loop until that scheduled tick finishes.
-                const activeCorrosiveStacks = countActiveExpiries(state.armorStatusHistory.corrosiveStackExpiries, eventTime);
-                const corrosiveStrip = scaleStatusStacks(activeCorrosiveStacks, 0.26, 0.06, 0.8);
-                const heatArmorStrip = getHeatArmorStripAtTime(
-                    eventTime,
-                    state.armorStatusHistory.heatArmorStripState,
-                    durationMultiplier,
-                );
-                if (!clonedStatusModifiers) {
-                    stateStatusModifiers = { ...stateStatusModifiers };
-                    clonedStatusModifiers = true;
-                }
-                stateStatusModifiers.armor = armorAfterBaseStrip * (1 - corrosiveStrip) * (1 - heatArmorStrip);
-            }
-            const heatState = state.armorStatusHistory?.heatArmorStripState;
-            const activeHeatProcStacks = heatState !== null && heatState !== undefined &&
-                eventTime <= heatState.lastAppliedAt + heatState.durationSeconds + 1e-9
-                ? Math.max(0, Math.floor(heatState.activeProcStacks ?? 0))
-                : 0;
-            const exactHeatTickDamage = heatDotTickHistory !== undefined
-                ? heatDotTickHistory.exactBranchDamage
-                    ? (activeHeatProcStacks > 0 ? heatState?.activeProcTickDamage ?? 0 : 0) +
-                        (activeHeatProcStacks > 0 ? heatState?.activeAccumulatorDamage ?? 0 : 0)
-                    : activeHeatProcStacks * heatDotTickHistory.damagePerProc +
-                        (activeHeatProcStacks > 0 ? heatDotTickHistory.accumulatorDamage : 0)
-                : tickDamage;
-            let resolvedTickDamage: number;
-            if (statusDamageContributions !== undefined) {
-                resolvedTickDamage = 0;
-                for (let i = 0; i < statusDamageContributions.length; i++) {
-                    const contribution = statusDamageContributions[i]!;
-                    if (!contribution.branchTracked) {
-                        resolvedTickDamage += contribution.expectedDamage;
-                        continue;
-                    }
-                    const statusCount = Number(
-                        (state.activeDotStatusMask & contribution.statusCountMask) >>
-                            BigInt(contribution.statusCountShift),
-                    );
-                    if (statusCount <= 0) continue;
-                    const statusCountSlotIndex = contribution.statusCountShift / DOT_STATUS_COUNT_BITS;
-                    const dotDamageMultiplier = finiteNonNegative(
-                        state.activeDotStatusDamageMultipliers[statusCountSlotIndex] ?? 1,
-                    );
-                    resolvedTickDamage += contribution.damagePerStatusProc !== undefined
-                        ? statusCount * contribution.damagePerStatusProc * dotDamageMultiplier
-                        : contribution.damageWhenPresent;
-                }
-            } else if (heatDotTickHistory !== undefined) {
-                resolvedTickDamage = exactHeatTickDamage;
-            } else if (magneticBreakEvent?.damagePerStackPerTick !== undefined) {
-                resolvedTickDamage = (state.magneticBreakProcStackCounts[magneticBreakEvent.sourcePool] ?? 0) *
-                    magneticBreakEvent.damagePerStackPerTick;
-            } else {
-                resolvedTickDamage = tickDamage;
-            }
-            let dealtOverguard = 0;
-            let dealtShields = 0;
-            let dealtHealth = 0;
-            const finiteTick = finiteNonNegative(resolvedTickDamage);
-            if (finiteTick > 0) {
-                const stateMagneticBonus = clonedStatusModifiers
-                    ? (stateStatusModifiers.magneticDefenseDamageBonus ?? input.magneticDefenseDamageBonus ?? 0)
-                    : defaultMagneticBonus;
-                const magneticMultiplier = Math.max(0, 1 + finiteSigned(stateMagneticBonus));
-                if (targetPools.overguard > 0) {
-                    dealtOverguard = Math.min(targetPools.overguard, finiteTick * defaultTypeMultiplier * magneticMultiplier);
-                } else if (targetPools.shields > 0 && !(statusType === "toxin" && defaultToxinBypassesShields)) {
-                    dealtShields = Math.min(targetPools.shields, finiteTick * defaultTypeMultiplier * magneticMultiplier);
-                } else {
-                    const stateViralBonus = clonedStatusModifiers
-                        ? (stateStatusModifiers.viralHealthDamageBonus ?? input.viralHealthDamageBonus ?? 0)
-                        : defaultViralBonus;
-                    const viralMultiplier = Math.max(0, 1 + finiteSigned(stateViralBonus));
-                    const stateArmor = clonedStatusModifiers ? (stateStatusModifiers.armor ?? input.armor) : defaultArmor;
-                    const hasArmor = clonedStatusModifiers
-                        ? (Number.isFinite(stateArmor) && stateArmor > 0 && !isSlashBleed)
-                        : defaultHasArmor;
-                    const armorMultiplier = clonedStatusModifiers
-                        ? (isSlashBleed ? 1 : enemyArmorDamageMultiplier(stateArmor))
-                        : defaultArmorMultiplier;
-                    const healthDamage = finiteTick * defaultTypeMultiplier * viralMultiplier;
-                    const mitigatedHealthDamage = hasArmor
-                        ? Math.max(1, healthDamage * armorMultiplier)
-                        : healthDamage;
-                    dealtHealth = Math.min(targetPools.health, mitigatedHealthDamage);
-                }
-            }
-            const nextPools = {
-                overguard: Math.max(0, state.pools.overguard - dealtOverguard),
-                shields: Math.max(0, state.pools.shields - dealtShields),
-                health: Math.max(0, state.pools.health - dealtHealth),
-            };
-            const prob = state.probability;
-            dealt.overguard += dealtOverguard * prob;
-            dealt.shields += dealtShields * prob;
-            dealt.health += dealtHealth * prob;
-            if (state.pools.overguard > 0 && nextPools.overguard <= Number.EPSILON) poolBreakProbability.overguard += prob;
-            if (state.pools.shields > 0 && nextPools.shields <= Number.EPSILON) poolBreakProbability.shields += prob;
-            if (state.pools.health > 0 && nextPools.health <= Number.EPSILON) poolBreakProbability.health += prob;
-            const nextShieldGateUntil = state.pools.shields > 0 && nextPools.shields <= Number.EPSILON
-                ? eventTime + ENEMY_SHIELD_GATE_DURATION_SECONDS
-                : state.enemyShieldGateUntil;
-            let magneticBreakProcState = magneticBreakProcTimesAfterPoolTransition(
-                state,
-                nextPools,
-                eventTime,
-                magneticBreakProcActive,
-                magneticBreakEventId,
-            );
-            if (
-                magneticBreakEvent &&
-                eventTime >= magneticBreakEvent.lastTickTime - 1e-9 &&
-                magneticBreakProcState.magneticBreakProcEventIds[magneticBreakEvent.sourcePool] === magneticBreakEvent.eventId
-            ) {
-                const clearedEventIds = { ...magneticBreakProcState.magneticBreakProcEventIds };
-                const clearedTimes = { ...magneticBreakProcState.magneticBreakProcTimes };
-                const clearedCounts = { ...magneticBreakProcState.magneticBreakProcStackCounts };
-                clearedEventIds[magneticBreakEvent.sourcePool] = null;
-                clearedTimes[magneticBreakEvent.sourcePool] = null;
-                clearedCounts[magneticBreakEvent.sourcePool] = null;
-                magneticBreakProcState = {
-                    magneticBreakProcTimes: clearedTimes,
-                    magneticBreakProcEventIds: clearedEventIds,
-                    magneticBreakProcStackCounts: clearedCounts,
-                };
-            }
-            if (isEncounterTargetDefeated(initialHealth, nextPools)) {
-                expectedKillTimeWeightedSum += state.probability * eventTime;
-            } else {
-                let activeDotStatusMask = state.activeDotStatusMask;
-                let activeDotStatusDamageMultipliers = state.activeDotStatusDamageMultipliers;
-                if (statusDamageContributions !== undefined) {
-                    for (let i = 0; i < statusDamageContributions.length; i++) {
-                        const contribution = statusDamageContributions[i]!;
-                        if (!contribution.branchTracked || !contribution.expiresAfterTick) continue;
-                        activeDotStatusMask &= ~contribution.statusCountMask;
-                        const slotIndex = contribution.statusCountShift / DOT_STATUS_COUNT_BITS;
-                        if (slotIndex < activeDotStatusDamageMultipliers.length) {
-                            if (activeDotStatusDamageMultipliers === state.activeDotStatusDamageMultipliers) {
-                                activeDotStatusDamageMultipliers = [...activeDotStatusDamageMultipliers];
-                            }
-                            activeDotStatusDamageMultipliers[slotIndex] = 1;
-                        }
-                    }
-                }
-                nextStates.push({
-                    pools: nextPools,
-                    probability: state.probability,
-                    enemyShieldGateUntil: nextShieldGateUntil,
-                    magneticBreakProcTimes: magneticBreakProcState.magneticBreakProcTimes,
-                    magneticBreakProcEventIds: magneticBreakProcState.magneticBreakProcEventIds,
-                    magneticBreakProcStackCounts: magneticBreakProcState.magneticBreakProcStackCounts,
-                    activeDotStatusMask,
-                    activeDotStatusDamageMultipliers,
-                    pendingDotDamageMultipliersByType: state.pendingDotDamageMultipliersByType,
-                    pendingDotDamageMultipliersByProjectileByType: state.pendingDotDamageMultipliersByProjectileByType,
-                    fractionalProjectilePresence: state.fractionalProjectilePresence,
-                    viralStackExpiries: state.viralStackExpiries,
-                    tauStackExpiries: state.tauStackExpiries,
-                    armorStatusHistory: state.armorStatusHistory,
-                    criticalStatusHistory: state.criticalStatusHistory,
-                    statusCountStackExpiriesByType: state.statusCountStackExpiriesByType,
-                });
-            }
-        }
-        for (const contribution of statusDamageContributions ?? []) {
-            if (contribution.branchTracked && contribution.expiresAfterTick) {
-                if (activeDotStatusSlots.delete(contribution.statusCountShift / DOT_STATUS_COUNT_BITS)) {
-                    activeDotStatusSlotsVersion++;
-                }
-            }
-        }
-        encounterPoolStates = nextStates;
-        finishEncounterPoolTransition([], true);
-        return { dealt, poolBreakProbability };
+        statusTickEncounterPoolStates.value = encounterPoolStates;
+        statusTickExpectedKillTime.value = expectedKillTimeWeightedSum;
+        statusTickActiveDotSlotsVersion.value = activeDotStatusSlotsVersion;
+        const result = applyEncounterStatusTickModule({
+            input,
+            encounterPoolStates: statusTickEncounterPoolStates,
+            setEncounterPoolStates: (states) => { encounterPoolStates = states; },
+            initialHealth,
+            armorAfterBaseStrip,
+            durationMultiplier: Math.max(0, finiteNonNegative(input.statusDurationMultiplier ?? 1)),
+            exactViralStackHistoryEnabled,
+            exactMagneticBreakStackHistoryEnabled,
+            exactJointStatusHistoryEnabled,
+            activeDotStatusSlots,
+            activeDotStatusSlotsVersion: statusTickActiveDotSlotsVersion,
+            expectedKillTimeWeightedSum: statusTickExpectedKillTime,
+            magneticBreakTimesAfterPoolTransition: (state, pools, time, active, eventId) =>
+                magneticBreakProcTimesAfterPoolTransition(state, pools, time, active, eventId),
+            finishEncounterPoolTransition: (slots, reuseStates) => {
+                expectedKillTimeWeightedSum = statusTickExpectedKillTime.value;
+                finishEncounterPoolTransition(slots, reuseStates);
+            },
+            expectedLinearStackBonus: (type, first, additional) => expectedLinearStackBonus(type, first, additional),
+        }, statusType, damage, statusModifiers, forcedTargetPool, eventTime, magneticBreakEvent,
+            magneticBreakProcActive, magneticBreakEventId, statusDamageContributions, heatDotTickHistory);
+        expectedKillTimeWeightedSum = statusTickExpectedKillTime.value;
+        activeDotStatusSlotsVersion = statusTickActiveDotSlotsVersion.value;
+        return result;
     };
     const durationMultiplier = Math.max(0, finiteNonNegative(input.statusDurationMultiplier ?? 1));
     const targetStatusDamageVulnerabilityBonus = finiteNonNegative(input.targetStatusDamageVulnerabilityBonus ?? 0);
@@ -6208,45 +5919,18 @@ function simulateExpectedWeaponEncounterUncached(
         return gasCloudGroup;
     };
 
-    const scheduleNightwatchNapalmTicks = (attackTime: number, expectedProjectiles: number) => {
-        const napalm = input.nightwatchNapalm;
-        const projectiles = finiteNonNegative(expectedProjectiles);
-        if (!napalm || projectiles <= 0) return;
-        // The Wiki says every rocket creates one overlapping blaze per damage
-        // instance, with six one-second ticks and the first tick immediately.
-        for (let tickIndex = 0; tickIndex < 6; tickIndex++) {
-            const time = attackTime + tickIndex;
-            if (isAfterEncounterTime(time, maxDurationSeconds)) break;
-            heapPush(ticks, {
-                time,
-                sequence: nextTickSequence++,
-                type: "nightwatchNapalm",
-                damage: finiteNonNegative(napalm.directDamagePerProjectilePerTick),
-                napalmProjectiles: projectiles,
-            });
-        }
+    const tickScheduleContext = {
+        maxDurationSeconds,
+        ticks,
+        get nextTickSequence() { return nextTickSequence; },
+        set nextTickSequence(value: number) { nextTickSequence = value; },
+        pushTick: heapPush,
     };
-
-    const scheduleAttachedAttackDamageTicks = (attackTime: number) => {
-        const sequence = input.attachedAttackDamageSequence;
-        if (!sequence || !sequence.rule.stacks || !sequence.rule.attachedToDirectTarget) return;
-        const { firstTickDelaySeconds, tickIntervalSeconds, tickCount } = sequence.rule;
-        if (
-            !Number.isFinite(firstTickDelaySeconds) || firstTickDelaySeconds < 0 ||
-            !Number.isFinite(tickIntervalSeconds) || tickIntervalSeconds <= 0 ||
-            !Number.isFinite(tickCount) || tickCount <= 0
-        ) return;
-        for (let tickIndex = 0; tickIndex < tickCount; tickIndex++) {
-            const time = attackTime + firstTickDelaySeconds + tickIndex * tickIntervalSeconds;
-            if (isAfterEncounterTime(time, maxDurationSeconds)) break;
-            heapPush(ticks, {
-                time,
-                sequence: nextTickSequence++,
-                type: "attachedAttackDamage",
-                damage: 0,
-                attachedAttackDamageProfile: sequence.profile,
-            });
-        }
+    const scheduleNightwatchNapalm = (attackTime: number, expectedProjectiles: number) => {
+        scheduleNightwatchNapalmTicks(tickScheduleContext, attackTime, expectedProjectiles, input.nightwatchNapalm);
+    };
+    const scheduleAttachedAttack = (attackTime: number) => {
+        scheduleAttachedAttackDamageTicks(tickScheduleContext, attackTime, input.attachedAttackDamageSequence);
     };
 
     const expireStatusStacksAfterScheduledEvent = (eventTime: number) => {
@@ -6595,7 +6279,7 @@ function simulateExpectedWeaponEncounterUncached(
             if (sumPools(appliedDirectDamage) > 0) activateTargetStatusDamageVulnerability();
             attacks++;
             attackIndex++;
-            scheduleAttachedAttackDamageTicks(attackTime);
+            scheduleAttachedAttack(attackTime);
             const attackStatusState = expectedStatusApplicationsForCurrentPools(
                 attackExpectedProjectiles,
                 input,
@@ -6684,7 +6368,7 @@ function simulateExpectedWeaponEncounterUncached(
             }
             if (clearedFractionalPresence) encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates);
             updateConditionalRemainingPools();
-            scheduleNightwatchNapalmTicks(attackTime, attackExpectedProjectiles);
+            scheduleNightwatchNapalm(attackTime, attackExpectedProjectiles);
             for (const runtime of timedDamageStacks) {
                 recordTimedDamageStackTrigger(runtime, attackTime);
             }

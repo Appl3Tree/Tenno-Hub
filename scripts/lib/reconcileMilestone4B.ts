@@ -14,8 +14,11 @@ export type Milestone4BInputs = {
     recipeBytes: Buffer;
     syndicateBytes: Buffer;
     allItemsBytes: Buffer;
-    blueprintsDbText: string;
-    protectedItems: ReadonlySet<string>;
+     blueprintsDbText: string;
+     protectedItems: ReadonlySet<string>;
+     certifiedItems?: ReadonlySet<string>;
+     catalogItems?: ReadonlySet<string>;
+     sentinelBytes?: Buffer;
 };
 
 const clanSource = /^data:(?:dojo|clan)\//;
@@ -67,12 +70,36 @@ const SYNDICATE_SPECS: ReadonlyArray<{
     { exportKey: "EntratiSyndicate", sourceId: "data:vendor/syndicate/entrati", standingSlug: "entrati",
         basePrereqs: [{ kind: "quest", id: PR.HEART_OF_DEIMOS }, { kind: "other", id: PR.HUB_NECRALISK }],
         ranks: { 1: PR.SYNDICATE_ENTRATI_RANK1, 2: PR.SYNDICATE_ENTRATI_RANK2, 3: PR.SYNDICATE_ENTRATI_RANK3, 4: PR.SYNDICATE_ENTRATI_RANK4, 5: PR.SYNDICATE_ENTRATI_RANK5 } },
-    { exportKey: "LibrarySyndicate", sourceId: "data:vendor/syndicate/cephalon-simaris", standingSlug: "cephalon-simaris",
-        basePrereqs: [{ kind: "other", id: PR.HUB_RELAY }],
-        ranks: {} },
+     { exportKey: "LibrarySyndicate", sourceId: "data:vendor/syndicate/cephalon-simaris", standingSlug: "cephalon-simaris",
+         basePrereqs: [{ kind: "other", id: PR.HUB_RELAY }],
+         ranks: {} },
+    { exportKey: "CetusSyndicate", sourceId: "data:vendor/syndicate/ostron", standingSlug: "ostron",
+        basePrereqs: [{ kind: "other", id: PR.HUB_CETUS }],
+        ranks: { 1: "syndicate_ostron_rank1", 2: "syndicate_ostron_rank2", 3: "syndicate_ostron_rank3", 4: "syndicate_ostron_rank4", 5: "syndicate_ostron_rank5" } },
+    { exportKey: "VentKidsSyndicate", sourceId: "data:vendor/syndicate/ventkids", standingSlug: "ventkids",
+        basePrereqs: [{ kind: "other", id: PR.HUB_FORTUNA }],
+        ranks: { 1: "syndicate_ventkids_rank1", 2: "syndicate_ventkids_rank2", 3: "syndicate_ventkids_rank3", 4: "syndicate_ventkids_rank4", 5: "syndicate_ventkids_rank5" } },
+    { exportKey: "EntratiLabSyndicate", sourceId: "data:vendor/syndicate/cavia", standingSlug: "cavia",
+        basePrereqs: [{ kind: "other", id: PR.HUB_SANCTUM }],
+        ranks: { 1: PR.SYNDICATE_CAVIA_RANK1, 2: PR.SYNDICATE_CAVIA_RANK2, 3: PR.SYNDICATE_CAVIA_RANK3, 4: PR.SYNDICATE_CAVIA_RANK4, 5: PR.SYNDICATE_CAVIA_RANK5 } },
+    { exportKey: "HexSyndicate", sourceId: "data:vendor/syndicate/the-hex", standingSlug: "the-hex",
+        basePrereqs: [{ kind: "quest", id: PR.THE_HEX }],
+        ranks: { 1: "syndicate_hex_rank1", 2: PR.SYNDICATE_HEX_RANK2, 3: "syndicate_hex_rank3", 4: PR.SYNDICATE_HEX_RANK4, 5: PR.SYNDICATE_HEX_RANK5 } },
+    { exportKey: "KahlSyndicate", sourceId: "data:vendor/syndicate/kahls-garrison", standingSlug: "kahls-garrison",
+        basePrereqs: [{ kind: "quest", id: PR.VEILBREAKER }],
+        ranks: { 1: PR.SYNDICATE_KAHL_RANK1, 2: PR.SYNDICATE_KAHL_RANK2, 3: PR.SYNDICATE_KAHL_RANK3, 4: PR.SYNDICATE_KAHL_RANK4, 5: PR.SYNDICATE_KAHL_RANK5 } },
+    { exportKey: "NightcapJournalSyndicate", sourceId: "data:vendor/syndicate/nightcap", standingSlug: "nightcap",
+        basePrereqs: [{ kind: "other", id: PR.HUB_FORTUNA }, { kind: "quest", id: PR.NEW_WAR }],
+        ranks: { 1: "syndicate_nightcap_rank1", 2: "syndicate_nightcap_rank2", 3: "syndicate_nightcap_rank3", 4: "syndicate_nightcap_rank4", 5: "syndicate_nightcap_rank5" } },
 ];
 
-const TRACKED_RANK_IDS = new Set<string>([...Object.values(PR), ...FACTION_OFFER_RANK_IDS]);
+const EXPORT_SYNDICATE_RANK_IDS = [
+    "syndicate_ostron_rank1", "syndicate_ostron_rank2", "syndicate_ostron_rank3", "syndicate_ostron_rank4", "syndicate_ostron_rank5",
+    "syndicate_ventkids_rank1", "syndicate_ventkids_rank2", "syndicate_ventkids_rank3", "syndicate_ventkids_rank4", "syndicate_ventkids_rank5",
+    "syndicate_hex_rank1", "syndicate_hex_rank3",
+    "syndicate_nightcap_rank1", "syndicate_nightcap_rank2", "syndicate_nightcap_rank3", "syndicate_nightcap_rank4", "syndicate_nightcap_rank5",
+] as const;
+const TRACKED_RANK_IDS = new Set<string>([...Object.values(PR), ...FACTION_OFFER_RANK_IDS, ...EXPORT_SYNDICATE_RANK_IDS]);
 
 function parseWikiBpCosts(bpDbText: string): Map<string, number> {
     const costs = new Map<string, number>();
@@ -159,6 +186,110 @@ export function reconcileMilestone4B(routes: readonly AcquisitionRoute[], inputs
     const reconciledVendorPairs = new Set<string>();
     let duplicatesMerged = 0;
 
+    const equivalentVendorSource = (sourceId: string): string =>
+        sourceId.startsWith("data:syndicate/holdfasts/") ? "data:vendor/syndicate/the-holdfasts"
+        : sourceId === "data:vendor/sanctum/loid" ? "data:vendor/syndicate/necraloid"
+        : sourceId === "data:vendor/fortuna/smokefinger" ? "data:vendor/syndicate/solaris-united"
+        : ["data:vendor/cetus/hok", "data:vendor/cetus/suumbaat", "data:vendor/cetus/teasonai", "data:vendor/cetus/hai-luk"].includes(sourceId)
+            ? "data:vendor/syndicate/ostron"
+        : ["data:vendor/fortuna/business", "data:vendor/fortuna/rude-zuud"].includes(sourceId)
+            ? "data:vendor/syndicate/solaris-united"
+        : sourceId === "data:vendor/deimos/otak" ? "data:vendor/syndicate/entrati"
+        : sourceId === "data:vendor/sanctum/cavia" ? "data:vendor/syndicate/cavia"
+        : sourceId === "data:vendor/hollvania/the-hex" ? "data:vendor/syndicate/the-hex"
+        : sourceId === "data:vendor/kahl-garrison/chipper" ? "data:vendor/syndicate/kahls-garrison"
+        : sourceId === "data:vendor/fortuna/nightcap" ? "data:vendor/syndicate/nightcap"
+        : sourceId;
+
+    const catalogItemIds = inputs.catalogItems ?? new Set<string>();
+    const isProtectedItem = (itemId: string): boolean =>
+        inputs.protectedItems.has(itemId) || inputs.certifiedItems?.has(itemId) === true;
+    const catalogIdForPath = (storeItem: string): string | undefined => {
+        const path = storeItem.replace(/^\/Lotus\/StoreItems\//, "/Lotus/");
+        for (const namespace of ["mods", "items"] as const) {
+            const id = `${namespace}:${path}`;
+            if (catalogItemIds.has(id)) return id;
+        }
+        return undefined;
+    };
+    const missingExportVendorRoutes: AcquisitionRoute[] = [];
+    if (catalogItemIds.size > 0) {
+        for (const spec of SYNDICATE_SPECS) {
+            for (const favour of exportSyndicates[spec.exportKey]?.favours ?? []) {
+                const rewardItemId = catalogIdForPath(favour.storeItem);
+                if (!rewardItemId || isProtectedItem(rewardItemId)
+                    || routes.some(route => route.rewardItemId === rewardItemId
+                        && equivalentVendorSource(route.sourceId) === spec.sourceId)) continue;
+                const path = rewardItemId.slice(rewardItemId.indexOf(":") + 1);
+                const level = favour.requiredLevel ?? 0;
+                const rankGate = level > 0 ? spec.ranks[level] : undefined;
+                const rankComplete = level === 0 || (rankGate !== undefined && TRACKED_RANK_IDS.has(rankGate));
+                const costs: AcquisitionRoute["costs"] = [];
+                if (typeof favour.standingCost === "number" && favour.standingCost > 0)
+                    costs.push({ currencyId: `currency:standing/${spec.standingSlug}`, amount: favour.standingCost });
+                if (typeof favour.creditsCost === "number" && favour.creditsCost > 0)
+                    costs.push({ currencyId: "currency:credits", amount: favour.creditsCost });
+                const exportEvidence: SourceEvidence = {
+                    source: "public-export", dataset: "Warframe Public Export: ExportSyndicates.json",
+                    recordPath: favour.storeItem, recordKey: syndicateSha,
+                    field: "favours standingCost, creditsCost and requiredLevel", sourceUrl: EXPORT_URL, confidence: "verified",
+                };
+                const identityEvidence: SourceEvidence = {
+                    source: "wfcd", dataset: "external/warframe-items/raw/All.json",
+                    recordPath: path, field: "name", sourceUrl: "https://github.com/WFCD/warframe-items", confidence: "verified",
+                };
+                missingExportVendorRoutes.push({
+                    id: `route:milestone5/export-syndicate/${createHash("sha256").update(`${spec.sourceId}|${favour.storeItem}`).digest("hex").slice(0, 24)}`,
+                    rewardItemId, sourceId: spec.sourceId, sourceKind: "vendor",
+                    rewardAlias: { value: nameByPath.get(path) ?? path, scope: "exact-source",
+                        sourceDataset: exportEvidence.dataset, rationale: "Exact catalog path and stable vendor offer from checked-in primary exports.", evidence: identityEvidence },
+                    context: { tableId: `syndicates/${spec.exportKey}/${favour.storeItem}`, vendorId: spec.sourceId,
+                        ...(level > 0 ? { variant: `Syndicate rank ${level}` } : {}) },
+                    quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
+                    inputDisposition: "none", inputs: [], costsDisposition: costs.length ? "known" : "none", costs,
+                    prerequisitesDisposition: rankComplete ? "known" : "partially-known",
+                    prerequisites: [...spec.basePrereqs, ...(rankGate ? [{ kind: "syndicate-rank" as const, id: rankGate }] : [])],
+                    availability: "available", evidence: [identityEvidence, exportEvidence],
+                });
+            }
+        }
+    }
+
+    if (inputs.sentinelBytes && catalogItemIds.size > 0) {
+        const sentinels = JSON.parse(inputs.sentinelBytes.toString("utf8")) as Record<string, { name?: string; defaultWeapon?: string }>;
+        const sentinelSha = createHash("sha256").update(inputs.sentinelBytes).digest("hex");
+        for (const [sentinelPath, sentinel] of Object.entries(sentinels)) {
+            if (!sentinel.defaultWeapon) continue;
+            const sentinelId = `items:${sentinelPath}`;
+            const rewardItemId = `items:${sentinel.defaultWeapon}`;
+            if (!catalogItemIds.has(sentinelId) || !catalogItemIds.has(rewardItemId)
+                || isProtectedItem(rewardItemId)
+                || routes.some(route => route.rewardItemId === rewardItemId)
+                || missingExportVendorRoutes.some(route => route.rewardItemId === rewardItemId)) continue;
+            const sentinelName = nameByPath.get(sentinelPath) ?? sentinelPath;
+            const exportEvidence: SourceEvidence = {
+                source: "public-export", dataset: "Warframe Public Export: ExportSentinels.json",
+                recordPath: sentinelPath, recordKey: sentinelSha, field: "defaultWeapon inherent Sentinel weapon",
+                sourceUrl: EXPORT_URL, confidence: "verified",
+            };
+            const identityEvidence: SourceEvidence = {
+                source: "wfcd", dataset: "external/warframe-items/raw/All.json",
+                recordPath: sentinel.defaultWeapon, field: "name", sourceUrl: "https://github.com/WFCD/warframe-items", confidence: "verified",
+            };
+            missingExportVendorRoutes.push({
+                id: `route:milestone5/sentinel-default/${createHash("sha256").update(sentinelPath).digest("hex").slice(0, 24)}`,
+                rewardItemId, sourceId: "data:sentinel/inherent", sourceKind: "other",
+                rewardAlias: { value: nameByPath.get(sentinel.defaultWeapon) ?? sentinel.defaultWeapon, scope: "exact-source",
+                    sourceDataset: identityEvidence.dataset, rationale: "ExportSentinels links this exact weapon as the Sentinel's inherent default weapon.", evidence: identityEvidence },
+                context: { locationLabel: `Inherent with ${sentinelName}`, variant: "Sentinel default weapon" },
+                quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
+                inputDisposition: "known", inputs: [{ itemId: sentinelId, count: 1 }],
+                costsDisposition: "none", costs: [], prerequisitesDisposition: "known", prerequisites: [],
+                availability: "available", evidence: [identityEvidence, exportEvidence],
+            });
+        }
+    }
+
     // First pass: identify exact ExportSyndicates matches on canonical syndicate routes
     for (const route of routes) {
         if (isProtected(route) || route.sourceKind !== "vendor") continue;
@@ -185,12 +316,8 @@ export function reconcileMilestone4B(routes: readonly AcquisitionRoute[], inputs
             }
             // Merge duplicate AlecaFrame json/* projections when the canonical ExportSyndicates listing exists
             if (route.sourceKind === "vendor" && route.context.tableId?.startsWith("json/")) {
-                const equivalentSource =
-                    route.sourceId.startsWith("data:syndicate/holdfasts/") ? "data:vendor/syndicate/the-holdfasts"
-                    : route.sourceId === "data:vendor/sanctum/loid" ? "data:vendor/syndicate/necraloid"
-                    : route.sourceId === "data:vendor/fortuna/smokefinger" ? "data:vendor/syndicate/solaris-united"
-                    : route.sourceId;
-                if (reconciledVendorPairs.has(`${route.rewardItemId}|${equivalentSource}`)) {
+                 const equivalentSource = equivalentVendorSource(route.sourceId);
+                 if (reconciledVendorPairs.has(`${route.rewardItemId}|${equivalentSource}`)) {
                     duplicatesMerged++;
                     continue;
                 }
@@ -295,5 +422,5 @@ export function reconcileMilestone4B(routes: readonly AcquisitionRoute[], inputs
         result.push(route);
     }
 
-    return { routes: result, clanReconciled, vendorReconciled, duplicatesMerged };
+    return { routes: [...result, ...missingExportVendorRoutes], clanReconciled, vendorReconciled: vendorReconciled + missingExportVendorRoutes.length, duplicatesMerged };
 }

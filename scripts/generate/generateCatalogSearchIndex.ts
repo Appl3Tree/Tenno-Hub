@@ -1,7 +1,11 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { gzipSync, gunzipSync } from "node:zlib";
+import inventoryMetaJson from "../../src/data/_generated/inventory-item-meta.auto.json";
+import { seedInventoryMeta, type InventoryMetaRecord } from "../../src/domain/catalog/inventoryMetaLoader";
 import { getCatalogSearchEntries } from "../../src/domain/search/globalSearch";
+
+seedInventoryMeta(inventoryMetaJson as InventoryMetaRecord[]);
 
 const output = "src/data/_generated/catalog-search-index.v1.auto.json.gz";
 const metadata = "src/data/_generated/catalog-search-index.v1.meta.json";

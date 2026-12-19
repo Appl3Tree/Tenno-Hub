@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import { classifySourceFamilyFromCatalog, dedupeGroupedSourceEntries } from "../groupedSourceHelpers";
 import { getSyndicateVendorOffer, getSyndicateVendorPrice, parseSyndicateVendorLabel } from "../../../catalog/sources/syndicateVendorPricing";
 import { normalizeCacheKey } from "../../../pages/inventory/inventoryHelpers";
+import inventoryMetaJson from "../../../data/_generated/inventory-item-meta.auto.json";
+import { seedInventoryMeta, type InventoryMetaRecord } from "../../../domain/catalog/inventoryMetaLoader";
 import { buildInventorySourceEntries, resolveComponentDrops } from "../../../pages/inventory/inventorySourceHelpers";
+
+seedInventoryMeta(inventoryMetaJson as InventoryMetaRecord[]);
 
 describe("grouped source dedupe", () => {
     it("classifies explicit Conclave catalog sources as activity instead of enemy", () => {

@@ -1,0 +1,650 @@
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import net from "node:net";
+import os from "node:os";
+import path from "node:path";
+import process from "node:process";
+import { chromium } from "playwright";
+
+const ROOT_DIR = process.cwd();
+const DIST_INDEX = path.join(ROOT_DIR, "dist", "index.html");
+const DEFAULT_TIMEOUT_MS = 20_000;
+
+function nowMs() {
+  return performance.now();
+}
+
+function roundMs(ms) {
+  return Math.round(ms);
+}
+
+async function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const server = net.createServer();
+    server.unref();
+    server.on("error", reject);
+    server.listen(0, "127.0.0.1", () => {
+      const addr = server.address();
+      if (!addr || typeof addr === "string") {
+        server.close(() => reject(new Error("Failed to allocate a free TCP port")));
+        return;
+      }
+      const { port } = addr;
+      server.close((err) => {
+        if (err) reject(err);
+        else resolve(port);
+      });
+    });
+  });
+}
+
+async function waitForHttp200(url, timeoutMs = 20_000) {
+  const deadline = Date.now() + timeoutMs;
+  let lastError = null;
+  while (Date.now() < deadline) {
+    try {
+      const res = await fetch(url, { redirect: "follow" });
+      if (res.status === 200) return;
+      lastError = new Error(`HTTP ${res.status} from ${url}`);
+    } catch (err) {
+      lastError = err;
+    }
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  throw new Error(`Timed out waiting for ${url}: ${lastError instanceof Error ? lastError.message : String(lastError)}`);
+}
+
+function startPreviewServer(port) {
+  const npxCmd = process.platform === "win32" ? "npx.cmd" : "npx";
+  const child = spawn(
+    npxCmd,
+    ["vite", "preview", "--host", "127.0.0.1", "--port", String(port), "--strictPort"],
+    {
+      cwd: ROOT_DIR,
+      stdio: ["ignore", "pipe", "pipe"],
+      detached: process.platform !== "win32",
+    },
+  );
+
+  let logs = "";
+  const appendLog = (chunk) => {
+    logs = (logs + chunk.toString()).slice(-8000);
+  };
+  child.stdout?.on("data", appendLog);
+  child.stderr?.on("data", appendLog);
+
+  return {
+    child,
+    getLogs: () => logs,
+  };
+}
+
+async function stopPreviewServer(child) {
+  if (!child || child.exitCode !== null || child.signalCode !== null) return;
+  const pid = child.pid;
+  if (!pid) return;
+
+  const sendSignal = (sig) => {
+    try {
+      if (process.platform !== "win32") {
+        process.kill(-pid, sig);
+      } else {
+        child.kill(sig);
+      }
+    } catch {
+      try {
+        child.kill(sig);
+      } catch {
+        // Process already exited
+      }
+    }
+  };
+
+  sendSignal("SIGTERM");
+  await new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      sendSignal("SIGKILL");
+      resolve();
+    }, 2000);
+    child.once("exit", () => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
+}
+
+function findCachedChromiumExecutables() {
+  const roots = [
+    process.env.PLAYWRIGHT_BROWSERS_PATH,
+    path.join(os.homedir(), ".cache", "ms-playwright"),
+  ].filter(Boolean);
+
+  const candidates = [];
+  for (const root of roots) {
+    if (!fs.existsSync(root)) continue;
+    let entries = [];
+    try {
+      entries = fs.readdirSync(root, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+
+    const browserDirs = entries
+      .filter((e) => e.isDirectory() && (e.name.startsWith("chromium-") || e.name.startsWith("chromium_headless_shell-")))
+      .map((e) => {
+        const match = e.name.match(/-(\d+)$/);
+        return {
+          name: e.name,
+          version: match ? Number(match[1]) : 0,
+          isFull: e.name.startsWith("chromium-"),
+          dir: path.join(root, e.name),
+        };
+      })
+      .sort((a, b) => {
+        if (b.version !== a.version) return b.version - a.version;
+        return Number(b.isFull) - Number(a.isFull);
+      });
+
+    for (const entry of browserDirs) {
+      const subpaths = [
+        path.join(entry.dir, "chrome-linux64", "chrome"),
+        path.join(entry.dir, "chrome-linux", "chrome"),
+        path.join(entry.dir, "chrome-linux64", "chrome-headless-shell"),
+        path.join(entry.dir, "chrome-linux", "chrome-headless-shell"),
+      ];
+      for (const candidate of subpaths) {
+        if (fs.existsSync(candidate)) {
+          candidates.push(candidate);
+        }
+      }
+    }
+  }
+  return candidates;
+}
+
+async function launchChromium() {
+  const explicitPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+  if (explicitPath) {
+    return chromium.launch({ headless: true, executablePath: explicitPath });
+  }
+
+  try {
+    return await chromium.launch({ headless: true });
+  } catch (primaryErr) {
+    const fallbacks = findCachedChromiumExecutables();
+    for (const executablePath of fallbacks) {
+      try {
+        return await chromium.launch({ headless: true, executablePath });
+      } catch {
+        // Try next cached executable
+      }
+    }
+    throw primaryErr;
+  }
+}
+
+function isLocalUrl(urlString, localOrigin) {
+  try {
+    const parsed = new URL(urlString);
+    if (parsed.origin === localOrigin) return true;
+    return parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost";
+  } catch {
+    return false;
+  }
+}
+
+async function dismissOnboardingModalIfPresent(page) {
+  const modal = page.locator('[role="dialog"][aria-labelledby="new-player-title"]');
+  const visible = await modal.isVisible().catch(() => false);
+  if (!visible) return false;
+  const dontShow = modal.getByRole("button", { name: "Don't show again" });
+  if (await dontShow.isVisible().catch(() => false)) {
+    await dontShow.click();
+  } else {
+    await modal.getByRole("button", { name: "Not now" }).click();
+  }
+  await modal.waitFor({ state: "detached", timeout: 5_000 });
+  return true;
+}
+
+async function assertPageHealthy(page, expectedHeadingRegex) {
+  await page.waitForFunction(
+    () => {
+      const main = document.querySelector("main");
+      if (!main) return false;
+      const heading = main.querySelector("h1, h2");
+      const hasHeading = Boolean(heading && heading.textContent && heading.textContent.trim().length > 0);
+      const textLen = main.innerText ? main.innerText.trim().length : 0;
+      return hasHeading && textLen > 40;
+    },
+    undefined,
+    { timeout: DEFAULT_TIMEOUT_MS },
+  );
+
+  const metrics = await page.evaluate(() => {
+    const main = document.querySelector("main");
+    const headings = Array.from(main ? main.querySelectorAll("h1, h2") : [])
+      .map((el) => el.textContent?.trim() ?? "")
+      .filter(Boolean);
+    const bodyTextLen = main?.innerText?.trim().length ?? 0;
+    const overflowX = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    return { headings, bodyTextLen, overflowX };
+  });
+
+  if (metrics.headings.length === 0) {
+    throw new Error("Expected at least one non-empty heading in <main>");
+  }
+  if (expectedHeadingRegex && !metrics.headings.some((h) => expectedHeadingRegex.test(h))) {
+    throw new Error(`Expected heading matching ${expectedHeadingRegex}, got [${metrics.headings.join(", ")}]`);
+  }
+  if (metrics.bodyTextLen <= 40) {
+    throw new Error(`Expected non-trivial body text (>40 chars), got ${metrics.bodyTextLen}`);
+  }
+  if (metrics.overflowX > 1) {
+    throw new Error(`Horizontal overflow detected: overflowX=${metrics.overflowX}px`);
+  }
+  return metrics;
+}
+
+async function navigateDesktop(page, modeLabel, routeLabel) {
+  const sidebar = page.locator('aside[aria-label="Workspace controls"]');
+  const modeButton = sidebar.locator("button[aria-pressed]").filter({ hasText: new RegExp(`^${escapeRegExp(modeLabel)}`) }).first();
+  await modeButton.click();
+  if (routeLabel) {
+    const routeButton = sidebar.locator("button:not([aria-pressed])").filter({ hasText: new RegExp(`^${escapeRegExp(routeLabel)}`) }).first();
+    await routeButton.waitFor({ state: "visible", timeout: 5_000 });
+    await routeButton.click();
+  }
+}
+
+async function navigateMobile(page, modeLabel, routeLabel) {
+  const openBtn = page.getByRole("button", { name: "Open navigation" });
+  await openBtn.click();
+  const drawer = page.locator("#mobile-workspace-navigation");
+  await drawer.waitFor({ state: "visible", timeout: 5_000 });
+  await page.waitForFunction(
+    () => document.querySelector("#mobile-workspace-navigation")?.getAttribute("aria-hidden") === "false",
+    undefined,
+    { timeout: 5_000 },
+  );
+
+  const modeButton = drawer.locator("button[aria-pressed]").filter({ hasText: new RegExp(`^${escapeRegExp(modeLabel)}`) }).first();
+  await modeButton.click();
+  await page.waitForFunction(
+    () => document.querySelector("#mobile-workspace-navigation")?.getAttribute("aria-hidden") === "true",
+    undefined,
+    { timeout: 5_000 },
+  ).catch(() => {});
+
+  if (routeLabel) {
+    await openBtn.click();
+    await page.waitForFunction(
+      () => document.querySelector("#mobile-workspace-navigation")?.getAttribute("aria-hidden") === "false",
+      undefined,
+      { timeout: 5_000 },
+    );
+    const routeButton = drawer.locator("button:not([aria-pressed])").filter({ hasText: new RegExp(`^${escapeRegExp(routeLabel)}`) }).first();
+    await routeButton.waitFor({ state: "visible", timeout: 5_000 });
+    await routeButton.click();
+    await page.waitForFunction(
+      () => document.querySelector("#mobile-workspace-navigation")?.getAttribute("aria-hidden") === "true",
+      undefined,
+      { timeout: 5_000 },
+    );
+  }
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+async function run() {
+  const suiteStart = nowMs();
+  const checks = [];
+  const consoleErrors = [];
+  const pageErrors = [];
+  const localHttpErrors = [];
+  const forbiddenLeanRequests = [];
+
+  const envBaseUrl = process.env.SMOKE_BASE_URL?.trim();
+  let previewHandle = null;
+  let browser = null;
+  let baseUrl = envBaseUrl || "";
+
+  const recordCheck = async (name, fn) => {
+    const t0 = nowMs();
+    try {
+      const detail = await fn();
+      checks.push({ name, status: "pass", ms: roundMs(nowMs() - t0), detail: detail ?? undefined });
+    } catch (err) {
+      checks.push({
+        name,
+        status: "fail",
+        ms: roundMs(nowMs() - t0),
+        error: err instanceof Error ? err.message : String(err),
+      });
+      throw err;
+    }
+  };
+
+  const attachNetworkAndErrorListeners = (page, localOrigin) => {
+    page.on("console", (msg) => {
+      if (msg.type() === "error") {
+        const text = msg.text();
+        const locUrl = msg.location()?.url ?? "";
+        if (text.startsWith("Failed to load resource:") && locUrl && !isLocalUrl(locUrl, localOrigin)) {
+          return;
+        }
+        consoleErrors.push(locUrl ? `${text} (${locUrl})` : text);
+      }
+    });
+    page.on("pageerror", (err) => {
+      pageErrors.push(err instanceof Error ? err.message : String(err));
+    });
+    page.on("request", (req) => {
+      const url = req.url();
+      if (url.includes("warframe-items-all-lean") || /inventory-item-meta\.auto.*\.js/.test(url)) {
+        forbiddenLeanRequests.push(url);
+      }
+    });
+    page.on("response", (res) => {
+      const url = res.url();
+      if (url.includes("warframe-items-all-lean") || /inventory-item-meta\.auto.*\.js/.test(url)) {
+        forbiddenLeanRequests.push(url);
+      }
+      if (res.status() >= 400 && isLocalUrl(url, localOrigin)) {
+        localHttpErrors.push(`${res.status()} ${url}`);
+      }
+    });
+    page.on("requestfailed", (req) => {
+      const url = req.url();
+      const reason = req.failure()?.errorText ?? "unknown";
+      if (reason === "net::ERR_ABORTED") return;
+      if (isLocalUrl(url, localOrigin)) {
+        localHttpErrors.push(`FAILED ${url}: ${reason}`);
+      }
+    });
+  };
+
+  const cleanup = async () => {
+    if (browser) {
+      await browser.close().catch(() => {});
+      browser = null;
+    }
+    if (previewHandle) {
+      await stopPreviewServer(previewHandle.child);
+      previewHandle = null;
+    }
+  };
+
+  const onSignal = async (signal) => {
+    await cleanup();
+    process.stderr.write(`\nAborted by ${signal}\n`);
+    process.exit(1);
+  };
+  process.once("SIGINT", onSignal);
+  process.once("SIGTERM", onSignal);
+
+  try {
+    if (!baseUrl) {
+      if (!fs.existsSync(DIST_INDEX)) {
+        throw new Error(`Missing ${DIST_INDEX}. Run "npm run build" or set SMOKE_BASE_URL.`);
+      }
+      await recordCheck("server.start", async () => {
+        const port = await getFreePort();
+        baseUrl = `http://127.0.0.1:${port}/`;
+        previewHandle = startPreviewServer(port);
+        await waitForHttp200(baseUrl, 20_000);
+        return { baseUrl };
+      });
+    }
+
+    const localOrigin = new URL(baseUrl).origin;
+
+    await recordCheck("browser.launch", async () => {
+      browser = await launchChromium();
+      return { connected: browser.isConnected() };
+    });
+
+    // ── Desktop 1440x900 Walk ───────────────────────────────────────────────
+    const desktopCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await desktopCtx.newPage();
+    page.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
+    attachNetworkAndErrorListeners(page, localOrigin);
+
+    await recordCheck("desktop.load_and_onboarding", async () => {
+      await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+      await page.waitForSelector("main", { timeout: DEFAULT_TIMEOUT_MS });
+      const dismissed = await dismissOnboardingModalIfPresent(page);
+      const metrics = await assertPageHealthy(page);
+      return { dismissedModal: dismissed, overflowX: metrics.overflowX };
+    });
+
+    const desktopRoutes = [
+      { mode: "Today", route: "Dashboard", heading: /Dashboard|Today/i },
+      { mode: "Today", route: "World State", heading: /World State/i },
+      { mode: "Progression", route: "Goals", heading: /Goals/i },
+      { mode: "Progression", route: "Syndicates", heading: /Syndicates/i },
+      { mode: "Progression", route: "Challenges", heading: /Challenges/i },
+      { mode: "Inventory & Catalog", route: "Inventory", heading: /Inventory/i },
+      { mode: "Inventory & Catalog", route: "Mods", heading: /Mods/i },
+      { mode: "Inventory & Catalog", route: "Arcanes", heading: /Arcanes/i },
+      { mode: "Farm & Plan", route: "Farming", heading: /Farming/i },
+      { mode: "Farm & Plan", route: "Build Planner", heading: /Build Planner|Mod Builder/i },
+      { mode: "App & Data", route: "Settings", heading: /Settings/i },
+    ];
+
+    for (const item of desktopRoutes) {
+      await recordCheck(`desktop.route.${item.route.toLowerCase().replace(/\s+/g, "_")}`, async () => {
+        await navigateDesktop(page, item.mode, item.route);
+        const metrics = await assertPageHealthy(page, item.heading);
+        if (item.route === "Settings") {
+          const spoilerToggle = page.getByLabel(/Spoiler protection/i);
+          await spoilerToggle.waitFor({ state: "visible", timeout: 5_000 });
+        }
+        return { overflowX: metrics.overflowX, heading: metrics.headings[0] };
+      });
+    }
+
+    // ── Lazy Bundle Phase 3 Assertion (Inventory -> entity-details/v1) ──────
+    await recordCheck("lazy_bundle.entity_details", async () => {
+      await navigateDesktop(page, "Inventory & Catalog", "Inventory");
+      await assertPageHealthy(page, /Inventory/i);
+
+      const firstItemBtn = page.locator('button[title="Click for details"]').first();
+      await firstItemBtn.waitFor({ state: "visible", timeout: DEFAULT_TIMEOUT_MS });
+
+      const detailResponsePromise = page.waitForResponse(
+        (res) => /\/data\/entity-details\/v1\/.*\.json\.gz$/.test(res.url()) && res.status() === 200,
+        { timeout: DEFAULT_TIMEOUT_MS },
+      );
+
+      await firstItemBtn.click();
+      const detailRes = await detailResponsePromise;
+
+      const dialog = page.locator('[role="dialog"][aria-labelledby="inventory-detail-title"]');
+      await dialog.waitFor({ state: "visible", timeout: 5_000 });
+      await page.waitForFunction(
+        () => {
+          const el = document.querySelector('[role="dialog"][aria-labelledby="inventory-detail-title"]');
+          if (!el) return false;
+          const title = el.querySelector("#inventory-detail-title")?.textContent?.trim() ?? "";
+          const textLen = el.textContent?.trim().length ?? 0;
+          return title.length > 0 && textLen > 80;
+        },
+        undefined,
+        { timeout: 10_000 },
+      );
+
+      await dialog.getByRole("button", { name: "Close" }).click();
+      await dialog.waitFor({ state: "detached", timeout: 5_000 });
+
+      return { detailUrl: new URL(detailRes.url()).pathname, status: detailRes.status() };
+    });
+
+    // ── Build Planner Web Worker Optimize + Cancel E2E ──────────────────────
+    await recordCheck("build_planner.worker_optimize_and_cancel", async () => {
+      await navigateDesktop(page, "Farm & Plan", "Build Planner");
+      await assertPageHealthy(page, /Build Planner|Mod Builder/i);
+
+      const selectorTrigger = page.locator('button[aria-haspopup="dialog"][aria-controls="wf-weapon-selector-panel"]');
+      await selectorTrigger.waitFor({ state: "visible", timeout: DEFAULT_TIMEOUT_MS });
+      await selectorTrigger.click();
+
+      const searchInput = page.locator('input[aria-label="Search weapons"]');
+      await searchInput.waitFor({ state: "visible", timeout: 5_000 });
+      await searchInput.fill("Braton");
+
+      const bratonBtn = page.locator("#wf-weapon-selector-panel button").filter({ hasText: /^Braton\b/ }).first();
+      await bratonBtn.waitFor({ state: "visible", timeout: 5_000 });
+      await bratonBtn.click();
+
+      const optimizeBtn = page.getByRole("button", { name: /^Optimize Build$/ });
+      await optimizeBtn.waitFor({ state: "visible", timeout: 5_000 });
+      await page.waitForFunction(
+        () => {
+          const btn = Array.from(document.querySelectorAll("button")).find((b) => b.textContent?.trim() === "Optimize Build");
+          return Boolean(btn && !btn.disabled);
+        },
+        undefined,
+        { timeout: 10_000 },
+      );
+
+      const emptyBefore = await page.locator("main").getByText(/Add Mod|Add Exilus/i).count();
+
+      await optimizeBtn.click();
+      // Wait for optimization to finish (button returns to enabled "Optimize Build")
+      await page.waitForFunction(
+        () => {
+          const cancelBtn = Array.from(document.querySelectorAll("button")).find((b) => b.textContent?.trim() === "Cancel Optimization");
+          if (cancelBtn) return false;
+          const optBtn = Array.from(document.querySelectorAll("button")).find((b) => b.textContent?.trim() === "Optimize Build");
+          return Boolean(optBtn && !optBtn.disabled);
+        },
+        undefined,
+        { timeout: DEFAULT_TIMEOUT_MS },
+      );
+
+      const emptyAfter = await page.locator("main").getByText(/Add Mod|Add Exilus/i).count();
+      if (emptyAfter >= emptyBefore) {
+        throw new Error(`Expected mod slots to be populated after Optimize Build (emptyBefore=${emptyBefore}, emptyAfter=${emptyAfter})`);
+      }
+
+      // Change objective to Expected TTK, click Optimize Build, and cancel if still running
+      const ttkBtn = page.getByRole("button", { name: "Expected TTK" });
+      await ttkBtn.waitFor({ state: "visible", timeout: 5_000 });
+      await ttkBtn.click();
+
+      await optimizeBtn.click();
+      const cancelBtn = page.getByRole("button", { name: "Cancel Optimization" });
+      const sawCancel = await cancelBtn.isVisible().catch(() => false);
+      if (sawCancel) {
+        await cancelBtn.click().catch(() => {});
+      }
+
+      // Verify clean idle state with Optimize Build re-enabled
+      await page.waitForFunction(
+        () => {
+          const optBtn = Array.from(document.querySelectorAll("button")).find((b) => b.textContent?.trim() === "Optimize Build");
+          return Boolean(optBtn && !optBtn.disabled);
+        },
+        undefined,
+        { timeout: DEFAULT_TIMEOUT_MS },
+      );
+
+      return { emptyBefore, emptyAfter, populatedSlots: emptyBefore - emptyAfter, sawCancel };
+    });
+
+    await desktopCtx.close();
+
+    // ── Mobile 390x844 Check ────────────────────────────────────────────────
+    const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const mobilePage = await mobileCtx.newPage();
+    mobilePage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
+    attachNetworkAndErrorListeners(mobilePage, localOrigin);
+
+    await recordCheck("mobile.load_and_topbar", async () => {
+      await mobilePage.goto(baseUrl, { waitUntil: "domcontentloaded" });
+      await mobilePage.waitForSelector(".wf-topbar", { timeout: DEFAULT_TIMEOUT_MS });
+      await dismissOnboardingModalIfPresent(mobilePage);
+      const openNavBtn = mobilePage.getByRole("button", { name: "Open navigation" });
+      await openNavBtn.waitFor({ state: "visible", timeout: 5_000 });
+      const topbarRect = await mobilePage.locator(".wf-topbar").boundingBox();
+      if (!topbarRect || topbarRect.height < 32 || topbarRect.width > 391) {
+        throw new Error(`Unexpected mobile Topbar dimensions: ${JSON.stringify(topbarRect)}`);
+      }
+      const metrics = await assertPageHealthy(mobilePage, /Dashboard|Today/i);
+      return { topbarHeight: roundMs(topbarRect.height), overflowX: metrics.overflowX };
+    });
+
+    const mobileChecks = [
+      { mode: "Inventory & Catalog", route: "Inventory", heading: /Inventory/i },
+      { mode: "Progression", route: "Syndicates", heading: /Syndicates/i },
+      { mode: "Progression", route: "Challenges", heading: /Challenges/i },
+    ];
+
+    for (const item of mobileChecks) {
+      await recordCheck(`mobile.nav.${item.route.toLowerCase()}`, async () => {
+        await navigateMobile(mobilePage, item.mode, item.route);
+        const metrics = await assertPageHealthy(mobilePage, item.heading);
+        return { overflowX: metrics.overflowX, heading: metrics.headings[0] };
+      });
+    }
+
+    await mobileCtx.close();
+
+    // ── Runtime Hygiene Assertions ──────────────────────────────────────────
+    await recordCheck("hygiene.no_lean_bundle_and_no_errors", async () => {
+      if (forbiddenLeanRequests.length > 0) {
+        throw new Error(`Forbidden warframe-items-all-lean request(s): ${forbiddenLeanRequests.join(", ")}`);
+      }
+      if (consoleErrors.length > 0) {
+        throw new Error(`Console error(s): ${consoleErrors.join(" | ")}`);
+      }
+      if (pageErrors.length > 0) {
+        throw new Error(`Page error(s): ${pageErrors.join(" | ")}`);
+      }
+      if (localHttpErrors.length > 0) {
+        throw new Error(`Local HTTP error(s): ${localHttpErrors.join(" | ")}`);
+      }
+      return {
+        consoleErrors: consoleErrors.length,
+        pageErrors: pageErrors.length,
+        localHttpErrors: localHttpErrors.length,
+        leanRequests: forbiddenLeanRequests.length,
+      };
+    });
+
+    const summary = {
+      ok: true,
+      totalMs: roundMs(nowMs() - suiteStart),
+      baseUrl,
+      consoleErrors: consoleErrors.length,
+      pageErrors: pageErrors.length,
+      localHttpErrors: localHttpErrors.length,
+      checks,
+    };
+    process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
+  } catch (err) {
+    const summary = {
+      ok: false,
+      totalMs: roundMs(nowMs() - suiteStart),
+      baseUrl,
+      consoleErrors,
+      pageErrors,
+      localHttpErrors,
+      forbiddenLeanRequests,
+      error: err instanceof Error ? err.message : String(err),
+      serverLogs: previewHandle ? previewHandle.getLogs() : undefined,
+      checks,
+    };
+    process.stderr.write(`${JSON.stringify(summary, null, 2)}\n`);
+    process.exitCode = 1;
+  } finally {
+    process.off("SIGINT", onSignal);
+    process.off("SIGTERM", onSignal);
+    await cleanup();
+  }
+}
+
+await run();

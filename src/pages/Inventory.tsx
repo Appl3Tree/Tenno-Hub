@@ -49,10 +49,12 @@ import { normalize } from "./inventory/inventoryHelpers";
 import {
   ALL_BY_UNIQUE,
   buildInventorySourceEntries,
+  ensureInventorySourceMeta,
   getAllEntry,
   isStarChartCollectionSource,
   resolveComponentDrops,
 } from "./inventory/inventorySourceHelpers";
+import { getLoadedInventoryMeta } from "../domain/catalog/inventoryMetaLoader";
 import {
   DEFAULT_INVENTORY_COLUMNS,
   EXCLUDED_INVENTORY_PATHS,
@@ -111,6 +113,17 @@ void resolveComponentDrops;
 
 export default function Inventory() {
   const worldState = useWorldStateData();
+  const [inventoryMeta, setInventoryMeta] = useState(() => getLoadedInventoryMeta());
+  useEffect(() => {
+    if (inventoryMeta) return;
+    let cancelled = false;
+    void ensureInventorySourceMeta().then((loaded) => {
+      if (!cancelled && loaded) setInventoryMeta(getLoadedInventoryMeta());
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [inventoryMeta]);
   const counts = useTrackerStore(
     (s) => s.state.inventory.counts ?? EMPTY_NUM_RECORD,
   );
@@ -423,7 +436,7 @@ export default function Inventory() {
         const rec = FULL_CATALOG.recordsById[id];
         if (!rec?.displayName) return null;
         const rawPath = resolveRecordPath(rec);
-        const allEntry = getAllEntry(rawPath, rec.displayName);
+        const allEntry = inventoryMeta ? getAllEntry(rawPath, rec.displayName) : null;
         const isPrime =
           allEntry?.isPrime === true ||
           /\bprime\b/i.test(rec.displayName ?? "") ||
@@ -650,7 +663,7 @@ export default function Inventory() {
     }
 
     return Array.from(dedupedByLabel.values());
-  }, [counts, inventoryCatalogIds, mastered, overLevelMastered, query, sortKey, worldState]);
+  }, [counts, inventoryCatalogIds, inventoryMeta, mastered, overLevelMastered, query, sortKey, worldState]);
 
   const weaponIngredientIndex = useMemo(() => {
     const recipesByOutput = getWfcdRequirementRecipes();
