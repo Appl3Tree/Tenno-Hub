@@ -1,8 +1,8 @@
 {
   "dataset": "warframe-items",
-  "syncedAt": "2026-12-18T15:04:04.472Z",
-  "sourceCommitSha": "c63742151da89562ce025d922721b5dfdd2ddad0",
-  "sourceTreeUrl": "https://api.github.com/repos/WFCD/warframe-items/git/trees/c63742151da89562ce025d922721b5dfdd2ddad0?recursive=1",
+  "syncedAt": "2026-12-19T17:15:31.851Z",
+  "sourceCommitSha": "73812213ba27f35ce03d948a6bceb42a1933f54c",
+  "sourceTreeUrl": "https://api.github.com/repos/WFCD/warframe-items/git/trees/73812213ba27f35ce03d948a6bceb42a1933f54c?recursive=1",
   "sourceBaseUrl": "https://raw.githubusercontent.com/WFCD/warframe-items/<commit-sha>/data/json",
   "upstreamFiles": [
     "Arcanes.json",
@@ -34,12 +34,10 @@
   ],
   "changedFiles": [
     "All.json",
-    "Arcanes.json",
+    "Components.json",
     "Melee.json",
     "Misc.json",
-    "Mods.json",
     "Pets.json",
-    "Resources.json",
-    "Skins.json"
+    "Resources.json"
   ]
 }

@@ -39652,6 +39652,10 @@
       }
     ]
   },
+  "items:/Lotus/Upgrades/Skins/Sigils/OstronCommunitySigil": {
+    "displayName": "Ostron Community Sigil",
+    "edges": []
+  },
   "items:/Lotus/Types/Items/Deimos/EntratiFragmentCommonA": {
     "displayName": "Otak Token",
     "edges": []
@@ -44951,6 +44955,10 @@
   },
   "items:/Lotus/Types/Challenges/Seasons/Weekly/SeasonWeeklyRifleOffense": {
     "displayName": "Rifle Offense",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Sigils/EnergySigilA": {
+    "displayName": "Rift Sigil",
     "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/WeaponParts/FuraxWraithRightGauntlet": {
@@ -53628,6 +53636,10 @@
     "displayName": "Tepa Nodule",
     "edges": []
   },
+  "items:/Lotus/Upgrades/Skins/Sigils/DawnsEarlyLightSigil": {
+    "displayName": "Teralyst Prominence Sigil",
+    "edges": []
+  },
   "items:/Lotus/Types/Challenges/Seasons/WeeklyHard/SeasonWeeklyHardTerminated": {
     "displayName": "Terminated",
     "edges": []
@@ -56089,6 +56101,10 @@
   },
   "items:/Lotus/Types/Keys/1999Quest/1999QuestStage4Key": {
     "displayName": "Two of Swords",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Nightwave/InfTwoHandedKatanaSkin": {
+    "displayName": "Two-Handed Nikana Maligna Skin",
     "edges": []
   },
   "items:/Lotus/Types/Items/ShipDecos/Hollvania/LASxCouchMedA": {
@@ -59616,6 +59632,10 @@
   },
   "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeHandle": {
     "displayName": "Vitrica Prime Handle",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/ShipDecos/Props/LisetPropOrbStone": {
+    "displayName": "Vitrific Outcrop Decoration",
     "edges": []
   },
   "items:/Lotus/Types/Items/MiscItems/Elitium": {

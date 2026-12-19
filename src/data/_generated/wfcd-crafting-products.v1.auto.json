@@ -3,7 +3,7 @@
   "source": "wfcd",
   "dataset": "external/warframe-items/raw/All.json",
   "observedDate": "2026-12-13",
-  "sha256": "96a79882916b4862d1adf15e1a40c55e6cd68d6edbede807c8cbd342c566e4e1",
+  "sha256": "6d30ad02d8a548613b4043df627ab622296b77511efb4391b543f345083b990c",
   "sourceUrl": "https://github.com/WFCD/warframe-items",
   "maintainerOverrideRevision": "2026-12-18",
   "appliedOverrideCount": 1,
