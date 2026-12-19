@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:65aae430c7616d45ef37ed54",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+          "rewardAlias": {
+            "value": "Wisp Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/jupiter/the-ropalolyst",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/jupiter/the-ropalolyst",
+            "gameMode": "Assassination",
+            "isEvent": false,
+            "locationLabel": "Jupiter/The Ropalolyst (Assassination)"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:3cfb1f2e94756ecdeb2222fc",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+          "rewardAlias": {
+            "value": "Wisp Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/missionRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/jupiter/the-ropalolyst-extra",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "missionRewards/Jupiter/The Ropalolyst (Extra)/flat",
+            "nodeId": "data:node/jupiter/the-ropalolyst-extra",
+            "gameMode": "Assassination",
+            "isEvent": false
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.2256,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "1ca5fea7de7e9978f7d650f65b08fa06",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "1ca5fea7de7e9978f7d650f65b08fa06",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "f233b9b9fb01a7372b47ffcfcf2f58c61d8fd9a921b231c2641b52fa048d477e",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint|data:node/jupiter/the-ropalolyst",
+          "fingerprint": "9377f879d03d3430ca3050bd7313cb76bd5c764772c7c16088b07b70be13d775"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:b56d7d425556a8ff23b334fb",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+          "rewardAlias": {
+            "value": "Wisp Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/jupiter/the-ropalolyst",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/jupiter/the-ropalolyst",
+            "gameMode": "Assassination",
+            "isEvent": false,
+            "locationLabel": "Jupiter/The Ropalolyst (Assassination)"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispChassisComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispChassisComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispChassisComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispChassisComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispChassisComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:4c7db3df315d2987e6a8e165",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+          "rewardAlias": {
+            "value": "Wisp Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/missionRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/jupiter/the-ropalolyst-extra",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "missionRewards/Jupiter/The Ropalolyst (Extra)/flat",
+            "nodeId": "data:node/jupiter/the-ropalolyst-extra",
+            "gameMode": "Assassination",
+            "isEvent": false
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.2581,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "decb1097ef552fb4d83b7d9b2517fdf1",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "decb1097ef552fb4d83b7d9b2517fdf1",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "bd4e07b264b89a444f4d184babe308cb018a8504b7d182bd0dda01b2a6e2bc46",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint|data:node/jupiter/the-ropalolyst",
+          "fingerprint": "f8e9ce98560f3255157b5300e5183f5190236b787b56e760659a7c400a3cdc7a"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:d2ba390bfc674c01a4bac99e",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Wisp Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/jupiter/the-ropalolyst",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/jupiter/the-ropalolyst",
+            "gameMode": "Assassination",
+            "isEvent": false,
+            "locationLabel": "Jupiter/The Ropalolyst (Assassination)"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispHelmetComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispHelmetComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispHelmetComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispHelmetComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispHelmetComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:c0911abdf6459098081ec0c4",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Wisp Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/missionRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/jupiter/the-ropalolyst-extra",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "missionRewards/Jupiter/The Ropalolyst (Extra)/flat",
+            "nodeId": "data:node/jupiter/the-ropalolyst-extra",
+            "gameMode": "Assassination",
+            "isEvent": false
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.2581,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "d8a81d7b898700dd016aacf06592e3ea",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "d8a81d7b898700dd016aacf06592e3ea",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "837e6e67f92bb478a534c2a49c3c7243758cb4ec4c064f32d7695d9a5001bfa4",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint|data:node/jupiter/the-ropalolyst",
+          "fingerprint": "76e6046f27ba3e0ca8df32a34fb0684e9cdd4b5d53d48ff3340ec4e15ab1294e"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:3c0e4a46c743809f5eceae26",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Wisp Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/jupiter/the-ropalolyst",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/jupiter/the-ropalolyst",
+            "gameMode": "Assassination",
+            "isEvent": false,
+            "locationLabel": "Jupiter/The Ropalolyst (Assassination)"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispSystemsComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispSystemsComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispSystemsComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispSystemsComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispSystemsComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:783f29bece861b47c5e37311",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Wisp Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/missionRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:node/jupiter/the-ropalolyst-extra",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "missionRewards/Jupiter/The Ropalolyst (Extra)/flat",
+            "nodeId": "data:node/jupiter/the-ropalolyst-extra",
+            "gameMode": "Assassination",
+            "isEvent": false
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.2581,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "83a5a01a7644cb410b4dc8ceb919797f",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "83a5a01a7644cb410b4dc8ceb919797f",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "e3d6ffe23f84854e91b0d4f7a6205e1862416dcfba65d02b23c9d0393c2677a6",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint|data:node/jupiter/the-ropalolyst",
+          "fingerprint": "b588eabed802b72732f0aaba11249a2dbd39bfd62d20402afa30fffae6abe8f7"
+        }
+      ]
+    }
+  ]
+}

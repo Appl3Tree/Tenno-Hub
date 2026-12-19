@@ -1,4 +1,5 @@
 import { auditSimarisVendorAliases, readSimarisVendorAliasCrosswalk } from "./lib/reconcileSimarisVendorAliases";
+import { auditWispBlueprints } from "./lib/wispBlueprints";
 import { auditVorunaBlueprints } from "./lib/vorunaBlueprints";
 import { auditQorvexBlueprints } from "./lib/qorvexBlueprints";
 import { auditStyanaxBlueprints } from "./lib/styanaxBlueprints";
@@ -763,6 +764,8 @@ if (candidate) {
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
     auditSimarisVendorAliases(routes, readSimarisVendorAliasCrosswalk());
+    auditWispBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
+        await readFile("external/warframe-drop-data/raw/missionRewards.json"));
     auditVorunaBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditQorvexBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditStyanaxBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
@@ -1842,6 +1845,14 @@ if (candidate) {
         if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
             researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
             throw new Error("Stale Dagath migration: " + migration.itemId);
+    }
+    const wisp = JSON.parse(await readFile("scripts/data/acquisition-overhaul/wisp-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
+    if (wisp.schemaVersion !== 1 || wisp.migrations.length !== 4) throw new Error("Invalid Wisp migrations.");
+    for (const migration of wisp.migrations) {
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
+            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+            throw new Error("Stale Wisp migration: " + migration.itemId);
     }
     const voruna = JSON.parse(await readFile("scripts/data/acquisition-overhaul/voruna-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };

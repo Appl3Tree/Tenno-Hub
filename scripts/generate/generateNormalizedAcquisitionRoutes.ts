@@ -1,4 +1,5 @@
 import { readSimarisVendorAliasCrosswalk, reconcileSimarisVendorAliases } from "../lib/reconcileSimarisVendorAliases";
+import { reconcileWispBlueprints } from "../lib/wispBlueprints";
 import { reconcileVorunaBlueprints } from "../lib/vorunaBlueprints";
 import { reconcileQorvexBlueprints } from "../lib/qorvexBlueprints";
 import { reconcileStyanaxBlueprints } from "../lib/styanaxBlueprints";
@@ -1123,6 +1124,9 @@ async function main(): Promise<void> {
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileMarketWarframeBlueprints(publishableRoutes,
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")),
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportWarframes.json"))));
+    publishableRoutes.splice(0, publishableRoutes.length, ...reconcileWispBlueprints(publishableRoutes,
+        await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")),
+        await readFile(path.join(ROOT, "external/warframe-drop-data/raw/missionRewards.json"))));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileVorunaBlueprints(publishableRoutes,
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")), officialSnapshot.rows, officialSnapshot.sha256));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileQorvexBlueprints(publishableRoutes,

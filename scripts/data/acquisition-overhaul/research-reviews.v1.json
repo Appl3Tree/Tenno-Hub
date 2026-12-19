@@ -135768,6 +135768,170 @@
       "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "3a4cab0f5d2fda1f0707f7774ca05868a3ffa976cfd3f156ee1fe085a29f8e0e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint|data:node/jupiter/the-ropalolyst",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+      "sourceId": "data:node/jupiter/the-ropalolyst",
+      "scope": "wisp-blueprint",
+      "status": "verified",
+      "disposition": "Ropalolyst assassination reward",
+      "fields": {
+        "routeIds": "[\"route:wisp-ropalolyst/b6c778d83691b709fab384f1\"]",
+        "quantity": "1",
+        "chance": "22.56%",
+        "cost": "None",
+        "prerequisites": "Chimera Prologue; Ganymede, Jupiter",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/25-0-1",
+          "scope": "Wisp main blueprint removed from Market in favor of Ropalolyst",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://forums.warframe.com/topic/1094942-the-jovian-concord-update-25",
+          "scope": "Ropalolyst access after Chimera Prologue and Ganymede",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Wisp",
+          "scope": "Wisp blueprints from Ropalolyst",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "Wisp Blueprint reward chance",
+          "version": "1ca5fea7de7e9978f7d650f65b08fa06"
+        }
+      ],
+      "nextAction": "Recheck Ropalolyst rewards and access when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9377f879d03d3430ca3050bd7313cb76bd5c764772c7c16088b07b70be13d775"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint|data:node/jupiter/the-ropalolyst",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+      "sourceId": "data:node/jupiter/the-ropalolyst",
+      "scope": "wisp-blueprint",
+      "status": "verified",
+      "disposition": "Ropalolyst assassination reward",
+      "fields": {
+        "routeIds": "[\"route:wisp-ropalolyst/a939a1a11dbd30981c1a2afd\"]",
+        "quantity": "1",
+        "chance": "25.81%",
+        "cost": "None",
+        "prerequisites": "Chimera Prologue; Ganymede, Jupiter",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/25-0-1",
+          "scope": "Wisp main blueprint removed from Market in favor of Ropalolyst",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://forums.warframe.com/topic/1094942-the-jovian-concord-update-25",
+          "scope": "Ropalolyst access after Chimera Prologue and Ganymede",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Wisp",
+          "scope": "Wisp blueprints from Ropalolyst",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "Wisp Chassis Blueprint reward chance",
+          "version": "decb1097ef552fb4d83b7d9b2517fdf1"
+        }
+      ],
+      "nextAction": "Recheck Ropalolyst rewards and access when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f8e9ce98560f3255157b5300e5183f5190236b787b56e760659a7c400a3cdc7a"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint|data:node/jupiter/the-ropalolyst",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+      "sourceId": "data:node/jupiter/the-ropalolyst",
+      "scope": "wisp-blueprint",
+      "status": "verified",
+      "disposition": "Ropalolyst assassination reward",
+      "fields": {
+        "routeIds": "[\"route:wisp-ropalolyst/c05fa61b4a57d89fcc8cb11e\"]",
+        "quantity": "1",
+        "chance": "25.81%",
+        "cost": "None",
+        "prerequisites": "Chimera Prologue; Ganymede, Jupiter",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/25-0-1",
+          "scope": "Wisp main blueprint removed from Market in favor of Ropalolyst",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://forums.warframe.com/topic/1094942-the-jovian-concord-update-25",
+          "scope": "Ropalolyst access after Chimera Prologue and Ganymede",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Wisp",
+          "scope": "Wisp blueprints from Ropalolyst",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "Wisp Neuroptics Blueprint reward chance",
+          "version": "d8a81d7b898700dd016aacf06592e3ea"
+        }
+      ],
+      "nextAction": "Recheck Ropalolyst rewards and access when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "76e6046f27ba3e0ca8df32a34fb0684e9cdd4b5d53d48ff3340ec4e15ab1294e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint|data:node/jupiter/the-ropalolyst",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+      "sourceId": "data:node/jupiter/the-ropalolyst",
+      "scope": "wisp-blueprint",
+      "status": "verified",
+      "disposition": "Ropalolyst assassination reward",
+      "fields": {
+        "routeIds": "[\"route:wisp-ropalolyst/b8af15d12a9f750349de3ca9\"]",
+        "quantity": "1",
+        "chance": "25.81%",
+        "cost": "None",
+        "prerequisites": "Chimera Prologue; Ganymede, Jupiter",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/25-0-1",
+          "scope": "Wisp main blueprint removed from Market in favor of Ropalolyst",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://forums.warframe.com/topic/1094942-the-jovian-concord-update-25",
+          "scope": "Ropalolyst access after Chimera Prologue and Ganymede",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Wisp",
+          "scope": "Wisp blueprints from Ropalolyst",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "Wisp Systems Blueprint reward chance",
+          "version": "83a5a01a7644cb410b4dc8ceb919797f"
+        }
+      ],
+      "nextAction": "Recheck Ropalolyst rewards and access when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b588eabed802b72732f0aaba11249a2dbd39bfd62d20402afa30fffae6abe8f7"
     }
   ]
 }

@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,211 are fully verified, including 290 acquisition dispositions and 921 non-item dispositions. 23,344 remain unverified. 12,964 lack a recorded direct method or recipe. Ledger completion is 4.932%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,215 are fully verified, including 294 acquisition dispositions and 921 non-item dispositions. 23,340 remain unverified. 12,964 lack a recorded direct method or recipe. Ledger completion is 4.948%. The source queue is 14 of 840 verified.
 
-The exact-key duplicate detector reports 0 groups. The Simaris reconciliation removed 28 generic projections with priced counterparts. The contextual audit finds 39 collisions differentiated by quantity, 0 unresolved same-context groups and 0 remaining groups for the mapped vendor aliases. Broader cross-source semantic clearance remains open. The ledger records 3,480 unknown-chance routes, including 185 explicitly unpublished chances. 1 conflicting documented probability lead remains. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
+The exact-key detector reports 0 groups. The Simaris reconciliation removed 28 generic projections with priced counterparts. The contextual audit finds 39 quantity-distinct collisions and 0 unresolved same-context groups. Broader cross-source semantic clearance remains open. There are 3,476 unknown-chance routes, including 185 explicitly unpublished chances. 1 documented probability lead remains, with conflicting evidence for the Deimos Juggernaut.
 
-The preceding batch verified Voruna's two Lua Rotation C tables and Yonta exchanges. The Warframe blueprint queue contains 66 identities, with 52 certified. The Credit Market weapon blueprint queue is fully reviewed at 136 of 136.
+Wisp's four blueprints now use one Ropalolyst reward slot each. The historical Market listing was removed in Hotfix 25.0.1. The routes include the Chimera Prologue and Ganymede access requirements. The Warframe blueprint queue is 53 of 66 verified.
 
-The programmatic baseline comparison records 14,458 added, 8,159 removed and 30,578 changed route IDs, totaling 53,195 route changes. This count includes migrations and enrichment. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+The programmatic baseline comparison records 14,462 added, 8,167 removed and 30,578 changed route IDs, totaling 53,207 changes including migrations. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: investigate Wisp's Ropalolyst reward and quest access, including the first-completion blueprint and component drop opportunities. Continue the remaining Warframe mission and vendor routes, then the full catalog and source queues. The optimizer queue remains unchanged.
+Current batch and next task: verify Dante's Armatus reward rotations and Loid exchange, including alternative sources and access requirements. Continue the remaining Warframe, catalog and source queues. The optimizer queue remains unchanged.
 
 Reproduce with npx tsx scripts/buildAcquisitionSemanticReview.ts --check and npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

@@ -488,6 +488,13 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: PvP and Duelling")
             ? "permanent" : "unknown";
     }
+    if (route.sourceKind === "mission" && route.sourceId === "data:node/jupiter/the-ropalolyst"
+        && route.availability === "available" && route.context.isEvent === false
+        && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Wisp(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
+        && route.prerequisites.some(p => p.id === "quest_chimera_prologue")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: The Jovian Concord Hotfix 25.0.1" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "wfcd" && e.dataset === "WFCD mission rewards" && e.confidence === "verified"))
+        return "permanent";
     if (route.sourceKind === "mission" && route.context.nodeId && route.context.isEvent === false
         && route.evidence.some((e) => e.source === "official" && e.recordKey === "Missions")) return "permanent";
 
