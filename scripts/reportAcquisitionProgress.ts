@@ -100,6 +100,7 @@ const report = {
         implementedRouteChangesIncludingMigrations: added + removed + changed,
         dailyTributeWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:daily-tribute-warframe-blueprint/")).length,
         normalCircuitWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:normal-circuit-warframe-blueprint/")).length,
+        vorunaBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:yonta-voruna-blueprint/")).length,
         qorvexBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:qorvex-cavia/")).length,
         styanaxBlueprintsReviewed: routes.filter(r => r.sourceId === "data:vendor/kahl-garrison/chipper" && r.evidence.some(e => e.dataset === "Warframe Wiki: Styanax acquisition")).length,
         citrineBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:otak-citrine-blueprint/")).length,

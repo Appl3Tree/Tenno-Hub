@@ -1,0 +1,20 @@
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { describe, expect, it } from "vitest";
+import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
+import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
+import { auditVorunaBlueprints, vorunaBlueprints } from "./vorunaBlueprints";
+const routes = JSON.parse(gunzipSync(readFileSync("public/data/acquisition-routes.v2.auto.json.gz")).toString("utf8")).acquisitionRoutes as AcquisitionRoute[];
+const official = JSON.parse(gunzipSync(readFileSync("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8")) as {
+    rows: Array<{sourceId: string; label: string; chance: number; rotation?: string}>; sha256: string };
+describe("Voruna acquisitions", () => {
+    it("keeps both Rotation C opportunities and the Yonta exchange", () => {
+        auditVorunaBlueprints(routes, readFileSync("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
+        for (const entry of vorunaBlueprints) {
+            const current = routes.filter(r => r.rewardItemId === "items:/Lotus/Types/Recipes/WarframeRecipes/" + entry.stem + "Blueprint");
+            expect(current).toHaveLength(3);
+            expect(current.every(r => classifyRouteAvailability(r) === "permanent")).toBe(true);
+            expect(current.find(r => r.sourceKind === "vendor")?.costs[0]?.amount).toBe(entry.cost);
+        }
+    });
+});

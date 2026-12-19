@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,207 are fully verified, including 286 acquisition dispositions and 921 non-item dispositions. 23,348 remain unverified. 12,964 lack a recorded direct method or recipe. Ledger completion is 4.915%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,211 are fully verified, including 290 acquisition dispositions and 921 non-item dispositions. 23,344 remain unverified. 12,964 lack a recorded direct method or recipe. Ledger completion is 4.932%. The source queue is 14 of 840 verified.
 
 The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. The ledger records 3,508 unknown-chance routes, including 185 explicitly unpublished chances. 1 conflicting documented probability lead remains. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
 
-The latest batch verifies Qorvex's first-completion quest blueprint, the three distinct final-stage Cavia bounty drops and the Bird 3 Standing alternatives. Duplicate bounty projections were removed. The Warframe blueprint queue contains 66 identities, with 51 certified. The Credit Market weapon blueprint queue is fully reviewed at 136 of 136.
+The latest batch verifies Voruna's distinct Yuvarium and Circulus Rotation C probabilities and Yonta's Lua Thrax Plasm exchanges. The Warframe blueprint queue contains 66 identities, with 52 certified. The Credit Market weapon blueprint queue is fully reviewed at 136 of 136.
 
-The programmatic baseline comparison records 14,454 added, 8,131 removed and 30,572 changed route IDs, totaling 53,157 route changes. This count includes migrations and enrichment. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+The programmatic baseline comparison records 14,458 added, 8,131 removed and 30,578 changed route IDs, totaling 53,167 route changes. This count includes migrations and enrichment. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: verify Voruna's Lua Survival reward rotations and Lua Thrax Plasm alternative, including actual mission eligibility and vendor prices. Continue the remaining Warframe mission and vendor routes, then the full catalog and source queues. The optimizer queue remains unchanged.
+Next task: investigate Wisp's Ropalolyst reward and quest access, including the first-completion blueprint and component drop opportunities. Continue the remaining Warframe mission and vendor routes, then the full catalog and source queues. The optimizer queue remains unchanged.
 
 Reproduce with npx tsx scripts/buildWarframeBlueprintReviewQueue.ts --check and npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

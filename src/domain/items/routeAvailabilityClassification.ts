@@ -76,6 +76,15 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         if (route.context.difficulty === "Normal") return "permanent";
     }
     if (route.availability === "available"
+        && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/WolfFrame(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 32.2: Lua's Prey" && e.confidence === "verified")
+        && ((route.sourceKind === "mission" && ["data:node/lua/yuvarium", "data:node/lua/circulus"].includes(route.sourceId)
+                && route.context.rotation === "C" && route.prerequisites.some(p => p.id === "quest_the_war_within"))
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/zariman/yonta"
+                && route.prerequisites.some(p => p.id === "quest_angels_of_the_zariman")
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Voruna acquisition" && e.confidence === "verified"))))
+        return "permanent";
+    if (route.availability === "available"
         && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/ConcreteFrame(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 35: Whispers in the Walls" && e.confidence === "verified")
         && ((route.sourceKind === "quest" && route.sourceId === "data:quest/whispers-in-the-walls")

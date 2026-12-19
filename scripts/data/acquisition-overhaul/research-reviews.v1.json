@@ -135336,6 +135336,438 @@
       "nextAction": "Recheck official bounty tables and Cavia offerings when sources change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "c33cc78a36d87b82a35426951b436dcde0ec7a61ca0d863a02c58f3b08a436ca"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint|data:node/lua/yuvarium",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint",
+      "sourceId": "data:node/lua/yuvarium",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Conjunction Survival Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:7ef06e5535acd5505e8fb751\"]",
+        "quantity": "1",
+        "chance": "6.12%",
+        "cost": "None",
+        "prerequisites": "The War Within",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Blueprint, Yuvarium Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "aeb8334c5c99af49a9cafe07f804b096ba63b717af4dbe38f200bdc2dd1510db"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint|data:node/lua/circulus",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint",
+      "sourceId": "data:node/lua/circulus",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Conjunction Survival Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:b38317a8b4070f20967c9a31\"]",
+        "quantity": "1",
+        "chance": "11.54%",
+        "cost": "None",
+        "prerequisites": "The War Within",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Blueprint, Circulus Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a13ee909c9db75831ac8e4593b9fca744a2693b3c114d05a61fa10364a98956b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint|data:vendor/zariman/yonta",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint",
+      "sourceId": "data:vendor/zariman/yonta",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Yonta Lua Thrax Plasm exchange",
+      "fields": {
+        "routeIds": "[\"route:yonta-voruna-blueprint/cdca7da3814132f78f512f11\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after payment",
+        "cost": "125 Lua Thrax Plasm",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Voruna",
+          "scope": "Yonta prices in Lua Thrax Plasm",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.gosunoob.com/guides/get-voruna-warframe/",
+          "scope": "Yonta blueprint exchange prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a87d6153d8cab2e1f40e22a3dde09dc6801f09b0f7da9dae3d08df193db2ff17"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint|data:node/lua/yuvarium",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
+      "sourceId": "data:node/lua/yuvarium",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Conjunction Survival Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:0bf512bdbf078b8796bf2e49\"]",
+        "quantity": "1",
+        "chance": "4.08%",
+        "cost": "None",
+        "prerequisites": "The War Within",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Chassis Blueprint, Yuvarium Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d2282f148361844e75526ee23f930bc20f024675aa6a7a9856920a383bfe3c75"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint|data:node/lua/circulus",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
+      "sourceId": "data:node/lua/circulus",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Conjunction Survival Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:b5fe566c033ecc925adfaf8a\"]",
+        "quantity": "1",
+        "chance": "7.69%",
+        "cost": "None",
+        "prerequisites": "The War Within",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Chassis Blueprint, Circulus Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e488bd8c61cb5a3ebb6402d2f09f96f251bd591ca8e6d10f60f00482fc981ad7"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint|data:vendor/zariman/yonta",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
+      "sourceId": "data:vendor/zariman/yonta",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Yonta Lua Thrax Plasm exchange",
+      "fields": {
+        "routeIds": "[\"route:yonta-voruna-blueprint/6a2208d380a4276df2e9df28\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after payment",
+        "cost": "75 Lua Thrax Plasm",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Voruna",
+          "scope": "Yonta prices in Lua Thrax Plasm",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.gosunoob.com/guides/get-voruna-warframe/",
+          "scope": "Yonta blueprint exchange prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "73638797f9d056b5b400e9005e87e9034198fccb32d180e673d21dd8fd1dc7bf"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint|data:node/lua/circulus",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
+      "sourceId": "data:node/lua/circulus",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Conjunction Survival Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:3ad7d617db4089b7554ad870\"]",
+        "quantity": "1",
+        "chance": "7.69%",
+        "cost": "None",
+        "prerequisites": "The War Within",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Neuroptics Blueprint, Circulus Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2d80edac0cabe38a216a7913433a15a003892203fc49e44bd44e8d5fc6f9a7c2"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint|data:node/lua/yuvarium",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
+      "sourceId": "data:node/lua/yuvarium",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Conjunction Survival Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:3bca7a9b93fa6e07e2bcf10a\"]",
+        "quantity": "1",
+        "chance": "4.08%",
+        "cost": "None",
+        "prerequisites": "The War Within",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Neuroptics Blueprint, Yuvarium Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d861a1837a76dc5285fd39dcb06ebb2e34e8ec0f8de45b312192e7a8d72e230e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint|data:vendor/zariman/yonta",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
+      "sourceId": "data:vendor/zariman/yonta",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Yonta Lua Thrax Plasm exchange",
+      "fields": {
+        "routeIds": "[\"route:yonta-voruna-blueprint/136569f11aebca22ca029968\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after payment",
+        "cost": "75 Lua Thrax Plasm",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Voruna",
+          "scope": "Yonta prices in Lua Thrax Plasm",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.gosunoob.com/guides/get-voruna-warframe/",
+          "scope": "Yonta blueprint exchange prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "22832b811b6ca0b58076e4accbb403d4608b4e3c0ed2aac4180f53657e080837"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint|data:node/lua/yuvarium",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
+      "sourceId": "data:node/lua/yuvarium",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Conjunction Survival Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:327240782b5436c87f5d4bbc\"]",
+        "quantity": "1",
+        "chance": "4.08%",
+        "cost": "None",
+        "prerequisites": "The War Within",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Systems Blueprint, Yuvarium Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ee03754a19538eea1fa2096ea838a3d12ec298621e65bf64e301ac00e96e0f27"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint|data:node/lua/circulus",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
+      "sourceId": "data:node/lua/circulus",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Conjunction Survival Rotation C",
+      "fields": {
+        "routeIds": "[\"local-route:f11ec61533cc4ed4d9a6336f\"]",
+        "quantity": "1",
+        "chance": "7.69%",
+        "cost": "None",
+        "prerequisites": "The War Within",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Systems Blueprint, Circulus Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c6dd57178a6546b7b57b2471577bbdbc35db5eebbac54b7c46c0e33d47a54a7a"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint|data:vendor/zariman/yonta",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
+      "sourceId": "data:vendor/zariman/yonta",
+      "scope": "voruna-blueprint",
+      "status": "verified",
+      "disposition": "Yonta Lua Thrax Plasm exchange",
+      "fields": {
+        "routeIds": "[\"route:yonta-voruna-blueprint/d938f45e86da0bc11471877c\"]",
+        "quantity": "1",
+        "chance": "Guaranteed after payment",
+        "cost": "75 Lua Thrax Plasm",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Voruna",
+          "scope": "Yonta prices in Lua Thrax Plasm",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.gosunoob.com/guides/get-voruna-warframe/",
+          "scope": "Yonta blueprint exchange prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Lua drop tables and Yonta prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3a4cab0f5d2fda1f0707f7774ca05868a3ffa976cfd3f156ee1fe085a29f8e0e"
     }
   ]
 }

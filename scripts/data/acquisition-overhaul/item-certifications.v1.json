@@ -7733,6 +7733,194 @@
         }
       ],
       "fingerprint": "2626914d083d7d637f11fb836175d4515cab6e67bfc6cf19498365637369b904"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint|data:node/lua/yuvarium",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint|data:node/lua/circulus",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint|data:vendor/zariman/yonta"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Blueprint, Yuvarium Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Blueprint, Circulus Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "d8ffc7154ccd06f0d84c8145ab903a4e187f1f427a2fcab40b6de5dacddeee65"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint|data:node/lua/yuvarium",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint|data:node/lua/circulus",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint|data:vendor/zariman/yonta"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Chassis Blueprint, Yuvarium Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Chassis Blueprint, Circulus Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "f20d26d9e0d52d5dce2000bd55db75ac252530a7d4ae2dbb8651a932ded3e4a8"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint|data:node/lua/circulus",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint|data:node/lua/yuvarium",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint|data:vendor/zariman/yonta"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Neuroptics Blueprint, Circulus Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Neuroptics Blueprint, Yuvarium Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "bd7291d472986d785a18d56819b152a5c4524fdb8d4b2a3e8f78c885aa474dc5"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint|data:node/lua/yuvarium",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint|data:node/lua/circulus",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint|data:vendor/zariman/yonta"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Systems Blueprint, Yuvarium Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Voruna Systems Blueprint, Circulus Rotation C",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+          "scope": "Conjunction Survival access and Archimedean Yonta exchange",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "436bda28808716fc3873d5e499244e2e9bc42da02b025c520913e4b53e4e95b7"
     }
   ]
 }
