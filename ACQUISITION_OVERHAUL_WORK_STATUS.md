@@ -14,7 +14,7 @@ The programmatic baseline comparison records 14,503 added, 8,196 removed and 30,
 
 Current batch and next task: investigate Koumei's Saya's Visions rewards, access and alternatives. Remaining Warframe blueprint names are Koumei, Sirius & Orion, Temple and Uriel. Continue the full item and source queues afterward. The optimizer queue remains unchanged.
 
-The Oraxia candidate audit, focused tests (2/2), TypeScript, scoped ESLint, prerequisite audit, semantic and progress checks passed. The full regression and final acceptance remain open. See ACQUISITION_OVERHAUL_HANDOFF.md for the continuation prompt and goal.
+The Oraxia candidate audit, focused tests (2/2), TypeScript, scoped ESLint, prerequisite audit, semantic and progress checks passed. The full regression and final acceptance remain open. See ACQUISITION_OVERHAUL_HANDOFF.md for the continuation prompt and goal. The branch is published in draft PR #483 (https://github.com/Appl3Tree/Tenno-Hub/pull/483). Main advanced nine commits from the implementation base. Reconcile and revalidate on the feature branch. No merge or deployment is authorized.
 
 ## Earlier checkpoint
 

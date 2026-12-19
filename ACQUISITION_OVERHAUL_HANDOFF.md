@@ -27,9 +27,9 @@ Copy the following into the new session, along with the goal above if the sessio
 - Branch `codex/acquisition-data-overhaul-current-main`
 - Last validated implementation commit `7415c48905816253fdb94f0bd0cef87a6828e407`
 - Original implementation baseline `c76cedf4dfbcbff49242c74205b7eb015e7dcf62`
-- At handoff, local origin/main was `8dd79982a754eba83d52f09a325d73ce863e9018` and the branch was 140 commits ahead and 4 behind. Recheck the remote before integration.
-- Main advanced with automated data refresh, account API and profile import changes and a Pages build heap change. Reconcile them on the feature branch with care, regenerate and revalidate impacted artifacts, and retain all prior research. Do not assume a clean merge.
-- The branch is a work in progress. A draft PR documents it on GitHub. No merge or deployment is authorized.
+- At handoff, fetched origin/main was `2850a7eca3ea04ced40d1fea974c2bd1d2d3e2b9`. The branch was 9 commits behind main before the handoff documentation commits. Recheck the remote before integration.
+- Main advanced with an automated data refresh, account API and profile import changes, a Pages build heap change, Star Chart spoiler protection and profile and cloud refresh changes. Reconcile them on the feature branch with care, regenerate and revalidate impacted artifacts, and retain all prior research. Do not assume a clean merge.
+- The branch is published on GitHub and documented in draft PR #483 (https://github.com/Appl3Tree/Tenno-Hub/pull/483). GitHub reported it as not mergeable at creation. Reconcile latest main on the feature branch and revalidate before requesting review. No merge or deployment is authorized.
 
 ## Current ledger and acceptance
 
