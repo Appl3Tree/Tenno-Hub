@@ -531,6 +531,121 @@
       "key": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:market/credits",
       "from": "2b12632ae4a6eaa22506798774a8b6d55cb75297aba8eb4b75ebb4180c86cd4a",
       "to": "dec382edd8861b1c8d416502880bc2ea34e8ef8a8e8d1f77c38e209769f2eb69"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/StaffBlueprint|data:market/credits",
+      "from": "510cc258c1f7bad20197f23ab641ca1721d7e0ba53fcb33b7a40644a222c5194",
+      "to": "9017e4d863adad4d5e10e906901a463fb194093f93cf2b54d4066a1abe61f48a"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint|data:market/credits",
+      "from": "50ed4609448c51bfcc988b136acdce084a4aaa213e07dcd8d641cfdeba794da5",
+      "to": "f1eabb9848878284341d87263beec53ebc2a3909acb1731ca9533a38fbb25378"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint|data:market/credits",
+      "from": "27bc651ce636fa85d97b84c2e96c5b6caacec02fb22645a382229c5e1e986e29",
+      "to": "01ef361715038850ab98e0cd6247ab16540571ef8f0c02428c832a7c2861621d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint|data:market/credits",
+      "from": "5c20cf66f97cc7bc27d7c98cd7e3a95b709124b7180045c8274cd758f481dd35",
+      "to": "a0e4f134f60953a083f7a80963d63347152019952d00d426f34f79bcade30ba2"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint|data:market/credits",
+      "from": "7d87f6fbfaf3ade67abca2623b29c814375d2bcae6254846ffa4a55317b9d09e",
+      "to": "80d911dd0dcf0ebdcb3d2edfb943893f23019dd01866e9a1810f406c12af8f5c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint|data:market/credits",
+      "from": "ae242c2e6e676385b527577ec92368a8cab81548f129f4aeeedc892598c0f3b5",
+      "to": "258d5563b93029f817ebf8d0b1bb80cb136c970beb16da11b5a2ebd824d348a8"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint|data:market/credits",
+      "from": "376488cf8f59dd42d5bfd17770f597d30a829173b19897d90d449cd674424582",
+      "to": "750e2cb9552eb01c7d032ac68b2811dee1fb657e6db5c7600e5a1cb03aad46d3"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/RevenantShotgunBlueprint|data:market/credits",
+      "from": "0a1fae16aec61a01da5c4f54993a206a0dbea32d1e0e794a8d947817fd58ac44",
+      "to": "042f53406a5eb69d77aa7ed9f9ceb004b1cca04ff2440dd54e49efef2def5b72"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint|data:market/credits",
+      "from": "4d76bc71cac803bb88f95613a8d20ee4a160edba2e21a477be16c23a38d6b81c",
+      "to": "cf8474e3078002ed5223cca6be1aa6223157d2810a6f8d5cb116c9c6f31a3d4e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint|data:market/credits",
+      "from": "ef1e0a7a0638f27e90f3d9f71f8a38b4dcf83a91afd933d7c23528bb03f6e3d7",
+      "to": "b345965437ee8f43ded8a2db33ba57ba362089463c1dd212efd86fbccf69d14b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint|data:market/credits",
+      "from": "be96d28980538f0672bc9fac9d1ce72d4fb4f774045bd6cac27734f87872c07e",
+      "to": "46475454f4109d484c110f19d83cd4c3651733402b1611ef29e5ecc2865e1335"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint|data:market/credits",
+      "from": "6a5b9e22d895b689fd1b6ef4a3f8266ae7e3f021f64bfc4b5891c21a3c904620",
+      "to": "aefd277ff77aba4efab7e35d82a3302a4b2e9723723b53490482f2f9221336d2"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint|data:market/credits",
+      "from": "8758ea2bea53db3a5c95007d64b9ed9b64e9efa2789492e042165f7002549081",
+      "to": "bacb1294d15a1506f54443ee8c23e162a66829dc6a0b813dc50d0c0afa5559fc"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint|data:market/credits",
+      "from": "97d454fe4e3f33c5a1962ebe660d8225d913cc9401ab0217899c4c838123d3d1",
+      "to": "b3f2ae0a73935cef18362adec84a8d84c3d1f520a7ac4a45cb353d3c6d990ed3"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint|data:market/credits",
+      "from": "dfd86fa9af624d337fcd066d87ab8234d2c364ad146963c3be3c7de17a9576b8",
+      "to": "3f1dce507c7381aacafb0df6c711293c2231672011f6349446a74e191fcbca5a"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint|data:market/credits",
+      "from": "6e2dda0f5853aeab1f86c28976a21ef905d062b42e639a26b97359e654983077",
+      "to": "a91a6c6f0b6c47f1379650ee1872a4ac497c32c039c873f01c910e2e519bd766"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint|data:market/credits",
+      "from": "b8480df4ab0152debb729a333374a788d18117c02309963240d2da208b08f3d2",
+      "to": "4021b06868d37c7aea0ffaf220602676d7de888b8717f4031d770c74caebe6d7"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint|data:market/credits",
+      "from": "f4f7e13b07f5b85390144b1aba3199d01945a7d7c2e26e4e4566426b10845a39",
+      "to": "5a156ac0648dc935c975bd833c58867bff7d383f0e4e57bcec1aad296cf17d55"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint|data:market/credits",
+      "from": "5beb4313cf7fe0086932d8b2d54a3689fec3aa64864e4953517e4095b9240f57",
+      "to": "9ce176daf79275bdf73a0fc4aa8ed6056516230c025bb790f4c7c4008ef329d2"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint|data:market/credits",
+      "from": "10b9f961464b9dd89b9412b68ef6710bc6729197d3a31c6ddd7534f0c57d2d29",
+      "to": "7f12758f0d50a39df17001f9c389d0dabaca88cdf8530351ff7b9d252a620d8d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint|data:market/credits",
+      "from": "c26c0a226f3441f728cfe88214b1ceed4567a92cf8e8c8bd9dd31a26b0217c37",
+      "to": "053baab1b2c34c052f2d94bdc98351f40d53f2ed5ade9aeebf3654ec48e96f77"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint|data:market/credits",
+      "from": "68caf3b10fdcbfcacdf4e73ec6a81161e9e3b8dc8d3fefab997d931a09bdfa12",
+      "to": "d5c8fcbcc76480ce773dabd93bd16224c643ae44d9a75ec68d88a87b1d8a51f8"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint|data:market/credits",
+      "from": "fba2b5e00601b6867aa6133d6948e857628b0526e5e711474a9c09ecb7419c31",
+      "to": "a01ea3b015c78f64586f2290c8e50d36b0cfb2cfe320c99839e2cbe1e8b70355"
     }
   ]
 }

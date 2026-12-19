@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/StaffBlueprint",
+      "revision": 2817290,
+      "result": "/Lotus/Weapons/Tenno/Melee/Staff/Staff",
+      "price": 15000,
+      "excerpt": "The blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint",
+      "revision": 2785136,
+      "result": "/Lotus/Weapons/Tenno/Melee/Tonfa/Boltonfa/Boltonfa",
+      "price": 20000,
+      "excerpt": "The Boltace's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint",
+      "revision": 2793376,
+      "result": "/Lotus/Weapons/Tenno/Melee/Staff/SingleStaff",
+      "price": 50000,
+      "excerpt": "The Cadus's blueprint can be purchased from the [[market]] for {{Cc|50,000}}."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint",
+      "revision": 2677800,
+      "result": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PacifistShieldAndSword/PacifistShieldSword",
+      "price": 20000,
+      "excerpt": "The Cobra & Crane's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint",
+      "revision": 2644233,
+      "result": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualHeatSwords",
+      "price": 15000,
+      "excerpt": "The Dual Heat Sword's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint",
+      "revision": 2783921,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/TnWispRifle/TnWispRifle",
+      "price": 20000,
+      "excerpt": "The Fulmin's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint",
+      "revision": 2796638,
+      "result": "/Lotus/Weapons/Tenno/Pistols/TnBardPistol/TnBardPistolGun",
+      "price": 20000,
+      "excerpt": "The Pandero's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/RevenantShotgunBlueprint",
+      "revision": 2791922,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/RevenantShotgun/RevenantShotgun",
+      "price": 25000,
+      "excerpt": "The Phantasma's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint",
+      "revision": 2659374,
+      "result": "/Lotus/Weapons/Infested/Melee/Nunchaku/InfNunchuck/InfNunchuck",
+      "price": 50000,
+      "excerpt": "The Pulmonars' blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint",
+      "revision": 2814712,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/FiveShotSniper/FiveShotSniper",
+      "price": 20000,
+      "excerpt": "The Rubico's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint",
+      "revision": 2817310,
+      "result": "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
+      "price": 15000,
+      "excerpt": "The blueprint can also be purchased from the [[Market]] for {{cc|15,000}}."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint",
+      "revision": 2785081,
+      "result": "/Lotus/Weapons/Tenno/ThrowingWeapons/LiDagger/LiDagger",
+      "price": 20000,
+      "excerpt": "The Spira's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint",
+      "revision": 2805872,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/TennoTommyGun/TennoTommyGunRifle",
+      "price": 20000,
+      "excerpt": "The Stradavar's blueprint can be purchased from the [[Market]]. If [[Mastery Rank|unmastered]], it can also be obtained via the daily login system as a random reward."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint",
+      "revision": 2680005,
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/TnTwoHandedKatana/TnTwoHandedKatana",
+      "price": 20000,
+      "excerpt": "Tatsu's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint",
+      "revision": 2785101,
+      "result": "/Lotus/Weapons/Tenno/Melee/Gauntlet/BrawlerKnuckles/BrawlerKnuckles",
+      "price": 25000,
+      "excerpt": "The Tekko's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint",
+      "revision": 2814721,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/DrakeRifle/DrakeRifle",
+      "price": 20000,
+      "excerpt": "The Tiberon's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint",
+      "revision": 2785131,
+      "result": "/Lotus/Weapons/Tenno/Melee/Staff/MonkSpade/TnoMonkStaff",
+      "price": 20000,
+      "excerpt": "The Tipedo's blueprint can be purchased from the [[Market]] for {{cc|20,000}}."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint",
+      "revision": 2820488,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/TwinGrakatas",
+      "price": 20000,
+      "excerpt": "The Twin Grakata's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint",
+      "revision": 2796639,
+      "result": "/Lotus/Weapons/Grineer/Pistols/GrnQueenGuardDualPistol/GrnQueenGuardDualPistols",
+      "price": 30000,
+      "excerpt": "The Twin Rogga's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint",
+      "revision": 2785069,
+      "result": "/Lotus/Weapons/Infested/Pistols/InfestedDartPistol/InfestedDartPistol",
+      "price": 30000,
+      "excerpt": "The Tysis's blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint",
+      "revision": 2817284,
+      "result": "/Lotus/Weapons/Tenno/Pistol/RevolverPistol",
+      "price": 30000,
+      "excerpt": "The Vasto blueprint can be purchased from the [[Market]]."
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint",
+      "revision": 2781435,
+      "result": "/Lotus/Weapons/Tenno/Pistols/TnOdaliskSmg/TnOdaliskSmgPistol",
+      "price": 25000,
+      "excerpt": "{{Acquisition|The Velox's component parts can be acquired from within the [[Granum Void]]; the Barrel from Rotation C, the Receiver from Rotation C of Extended Granum Void. The main blueprint can be purchased from the [[Market]]. All components, except for the blueprint, can be [[Trading|traded]] between players.}}"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint",
+      "revision": 2813913,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrnCannon/GrnCannonWeapon",
+      "price": 30000,
+      "excerpt": "The Zarr's blueprint can be purchased from the [[Market]]."
+    }
+  ]
+}

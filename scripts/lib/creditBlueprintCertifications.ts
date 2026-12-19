@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type { AcquisitionRoute, SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import snapshot from "../data/acquisition-overhaul/credit-blueprint-certifications.v1.json";
 import research from "../data/acquisition-overhaul/credit-weapon-blueprint-review-queue.v1.json";
+import exceptions from "../data/acquisition-overhaul/credit-weapon-blueprint-exceptions.v1.json";
 
 type Recipe = { creditsCost?: number; excludeFromMarket?: boolean; resultType?: string; consumeOnUse?: boolean; tradable?: boolean };
 
@@ -11,6 +12,7 @@ export function reconcileCreditBlueprintCertifications(routes: readonly Acquisit
     const sha = createHash("sha256").update(bytes).digest("hex");
     const updates = new Map<string, AcquisitionRoute>();
     const weaponEvidence = new Map(research.entries.map(e => [e.itemId, e]));
+    const exceptionEvidence = new Map(exceptions.entries.map(e => [e.itemId, e]));
     if (snapshot.schemaVersion !== 1 || new Set(snapshot.entries.map(e => e.itemId)).size !== snapshot.entries.length) throw new Error("Review credit blueprint batch.");
     for (const entry of snapshot.entries) {
         const path = entry.itemId.slice("items:".length), recipe = recipes[path];
@@ -24,13 +26,17 @@ export function reconcileCreditBlueprintCertifications(routes: readonly Acquisit
         const consumed = "consumed" in entry && entry.consumed === true;
         if (consumed) {
             const proof = weaponEvidence.get(entry.itemId);
+            const exception = "exceptionReviewed" in entry && entry.exceptionReviewed ? exceptionEvidence.get(entry.itemId) : undefined;
+            if ("exceptionReviewed" in entry && entry.exceptionReviewed && (!exception || exception.revision !== entry.revision
+                || exception.result !== entry.result || exception.price !== entry.price || !/\[\[market\]\]/i.test(exception.excerpt)
+                || !/purchased/i.test(exception.excerpt))) throw new Error("Review exceptional blueprint evidence: " + entry.itemId);
             const title = entry.page.replaceAll("_", " ");
             const lines = proof?.acquisitionExcerpt?.split("\n").map(l => l.trim()).filter(Boolean) ?? [];
-            if (!proof || (!multiSources && (!["certified", "ready for review"].includes(proof.status) || !proof.structuralCheck))
+            if (!proof || (!multiSources && !exception && (!["certified", "ready for review"].includes(proof.status) || !proof.structuralCheck))
                 || proof.revision !== entry.revision || proof.wikiTitle !== title || proof.result !== entry.result
-                || proof.price !== entry.price || (multiSources ? !proof.acquisitionExcerpt?.includes("[[Market]]")
+                || proof.price !== entry.price || (exception ? false : multiSources ? !proof.acquisitionExcerpt?.includes("[[Market]]")
                     : lines[0] !== "The " + title + "'s blueprint can be purchased from the [[Market]].")
-                || !proof.acquisitionExcerpt?.includes("{{BuildAutomatic|type=Weapon}}") || recipe?.tradable !== false)
+                || (!exception && !proof.acquisitionExcerpt?.includes("{{BuildAutomatic|type=Weapon}}")) || recipe?.tradable !== false)
                 throw new Error("Review pinned weapon blueprint evidence: " + entry.itemId);
         }
         if ((!multiSources && matches.length !== 1) || !route || route.sourceId !== "data:market/credits" || route.rewardAlias.value !== entry.name

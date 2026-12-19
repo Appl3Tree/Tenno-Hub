@@ -5,19 +5,19 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 191,
+    "certifiedAcquisition": 214,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 1112,
-    "remainingUnverified": 23443,
+    "fullyVerifiedIncludingNonItems": 1135,
+    "remainingUnverified": 23420,
     "statuses": {
       "pending": 18777,
-      "in progress": 4663,
-      "verified": 1112,
+      "in progress": 4640,
+      "verified": 1135,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13886,
     "unprovenStructuralPath": 21740,
-    "unknownAcquisitionDisposition": 23443,
+    "unknownAcquisitionDisposition": 23420,
     "noRecordedMethodExcludingNonItems": 12965,
     "blockedAcquisition": 3
   },
@@ -41,7 +41,7 @@
     "burstonQuestRewardAdded": 1,
     "junctionWeaponRewardsAdded": 13,
     "circuitBlueprintSlotsCorrected": 29,
-    "creditBlueprintsCertified": 106,
+    "creditBlueprintsCertified": 129,
     "radiantProfitTakerSlotsReviewed": 8,
     "radiantVoidStormRewardsCorrected": 45,
     "radiantMissionIdentityCorrections": 29,
@@ -113,17 +113,17 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4663,
-      "verified": 1112,
+      "in progress": 4640,
+      "verified": 1135,
       "blocked": 3,
       "pending": 18777
     },
     "creditWeaponBlueprintInventory": {
       "total": 136,
-      "certified": 103,
-      "remaining": 33
+      "certified": 126,
+      "remaining": 10
     },
-    "itemCompletionPercent": 4.529,
+    "itemCompletionPercent": 4.622,
     "scopedFieldReviews": 12573,
     "reviewedRoutes": 15345,
     "sourceQueue": 840,
@@ -138,8 +138,8 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 1112,
-      "unverified": 23443,
+      "verified": 1135,
+      "unverified": 23420,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
@@ -405,8 +405,8 @@
     },
     "Components": {
       "identities": 2258,
-      "verified": 116,
-      "unverified": 2142,
+      "verified": 139,
+      "unverified": 2119,
       "noRecordedMethod": 353
     },
     "Resources": {

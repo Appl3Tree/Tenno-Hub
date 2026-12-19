@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,112 are fully verified, including 191 acquisition dispositions and 921 non-item dispositions. 23,443 remain unverified with unknown acquisition dispositions. 12,965 lack a recorded direct method or recipe. Ledger completion is 4.529%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,135 are fully verified, including 214 acquisition dispositions and 921 non-item dispositions. 23,420 remain unverified with unknown acquisition dispositions. 12,965 lack a recorded direct method or recipe. Ledger completion is 4.622%. The source queue is 14 of 840 verified.
 
 The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. There are 3,524 unknown-chance routes, including 150 explicitly unpublished chances. 1 documented probability lead remains conflicting. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
 
-The Credit Market weapon blueprint inventory contains 136 identities, with 103 certified and 33 awaiting individual review. The latest batch adds 126 conditional Daily Tribute alternatives for standard Market weapons. Their individual selection rates are unpublished. Existing certificates now include this alternative. These random login rewards are excluded from repeatable farming recommendations.
+The Credit Market weapon blueprint inventory contains 136 identities, with 126 certified and 10 awaiting individual review. This batch verifies 23 standard weapon blueprints using pinned Wiki acquisition sections and official recipes. Their conditional Daily Tribute alternatives are included in the certificates. Starter weapon grants and separately acquired component parts do not grant the blueprint.
 
 Against the pinned baseline, 14,342 route IDs were added, 8,090 removed, and 30,518 changed. These deltas include migrations and enrichment. Detailed measurements are generated in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: review the remaining 33 weapon blueprint exceptions, beginning with the nine Archwing weapon blueprints and their separate component sources. Continue the full item and source queues. The optimizer queue remains unchanged.
+Next task: resolve Daily Tribute eligibility for the nine remaining Archwing weapon blueprints, then reconcile the retired Market and current Simaris routes for Machete. Continue the full item and source queues. The optimizer queue remains unchanged.
 
 Reproduce the ledger with npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

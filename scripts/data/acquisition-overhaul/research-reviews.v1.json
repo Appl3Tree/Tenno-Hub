@@ -36544,14 +36544,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -36573,25 +36575,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Cobra & Crane Blueprint at items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cobra_&_Crane?oldid=2677800",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2677800"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "5c20cf66f97cc7bc27d7c98cd7e3a95b709124b7180045c8274cd758f481dd35"
+      "fingerprint": "a0e4f134f60953a083f7a80963d63347152019952d00d426f34f79bcade30ba2"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -36613,11 +36627,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Stradavar Blueprint at items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Stradavar?oldid=2805872",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2805872"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "8758ea2bea53db3a5c95007d64b9ed9b64e9efa2789492e042165f7002549081"
+      "fingerprint": "bacb1294d15a1506f54443ee8c23e162a66829dc6a0b813dc50d0c0afa5559fc"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint|data:market/credits",
@@ -36676,14 +36700,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -36705,11 +36731,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Spira Blueprint at items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Spira?oldid=2785081",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2785081"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "6a5b9e22d895b689fd1b6ef4a3f8266ae7e3f021f64bfc4b5891c21a3c904620"
+      "fingerprint": "aefd277ff77aba4efab7e35d82a3302a4b2e9723723b53490482f2f9221336d2"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint|data:market/credits",
@@ -36820,14 +36856,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -36849,11 +36887,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Rubico Blueprint at items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Rubico?oldid=2814712",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2814712"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "ef1e0a7a0638f27e90f3d9f71f8a38b4dcf83a91afd933d7c23528bb03f6e3d7"
+      "fingerprint": "b345965437ee8f43ded8a2db33ba57ba362089463c1dd212efd86fbccf69d14b"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint|data:market/credits",
@@ -37232,14 +37280,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -37261,11 +37311,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2783921",
           "scope": "Item infobox Â· Fulmin Blueprint at items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint",
           "version": "revision:2783921"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fulmin?oldid=2783921",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2783921"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "ae242c2e6e676385b527577ec92368a8cab81548f129f4aeeedc892598c0f3b5"
+      "fingerprint": "258d5563b93029f817ebf8d0b1bb80cb136c970beb16da11b5a2ebd824d348a8"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint|data:market/credits",
@@ -38337,14 +38397,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/RevenantShotgunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -38366,11 +38428,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Phantasma Blueprint at items:/Lotus/Types/Recipes/Weapons/RevenantShotgunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Phantasma?oldid=2791922",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2791922"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "0a1fae16aec61a01da5c4f54993a206a0dbea32d1e0e794a8d947817fd58ac44"
+      "fingerprint": "042f53406a5eb69d77aa7ed9f9ceb004b1cca04ff2440dd54e49efef2def5b72"
     },
     {
       "key": "items:/Lotus/Types/Recipes/SentinelRecipes/TnSentinelCrossBlueprint|data:market/credits",
@@ -39078,14 +39150,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39107,25 +39181,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Tipedo Blueprint at items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tipedo?oldid=2785131",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2785131"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b8480df4ab0152debb729a333374a788d18117c02309963240d2da208b08f3d2"
+      "fingerprint": "4021b06868d37c7aea0ffaf220602676d7de888b8717f4031d770c74caebe6d7"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39147,11 +39233,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Tekko Blueprint at items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tekko?oldid=2785101",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2785101"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "dfd86fa9af624d337fcd066d87ab8234d2c364ad146963c3be3c7de17a9576b8"
+      "fingerprint": "3f1dce507c7381aacafb0df6c711293c2231672011f6349446a74e191fcbca5a"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint|data:market/credits",
@@ -39314,14 +39410,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39343,11 +39441,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Tiberon Blueprint at items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tiberon?oldid=2814721",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2814721"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "6e2dda0f5853aeab1f86c28976a21ef905d062b42e639a26b97359e654983077"
+      "fingerprint": "a91a6c6f0b6c47f1379650ee1872a4ac497c32c039c873f01c910e2e519bd766"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint|data:market/credits",
@@ -39446,14 +39554,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39475,11 +39585,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Tatsu Blueprint at items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tatsu?oldid=2680005",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2680005"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "97d454fe4e3f33c5a1962ebe660d8225d913cc9401ab0217899c4c838123d3d1"
+      "fingerprint": "b3f2ae0a73935cef18362adec84a8d84c3d1f520a7ac4a45cb353d3c6d990ed3"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint|data:market/credits",
@@ -39538,14 +39658,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 15,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -39567,11 +39689,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Dual Heat Swords Blueprint at items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Dual_Heat_Swords?oldid=2644233",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2644233"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "7d87f6fbfaf3ade67abca2623b29c814375d2bcae6254846ffa4a55317b9d09e"
+      "fingerprint": "80d911dd0dcf0ebdcb3d2edfb943893f23019dd01866e9a1810f406c12af8f5c"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint|data:market/credits",
@@ -41141,14 +41273,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -41170,11 +41304,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Tysis Blueprint at items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Tysis?oldid=2785069",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2785069"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "10b9f961464b9dd89b9412b68ef6710bc6729197d3a31c6ddd7534f0c57d2d29"
+      "fingerprint": "7f12758f0d50a39df17001f9c389d0dabaca88cdf8530351ff7b9d252a620d8d"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ArchHookSwordBlueprint|data:market/credits",
@@ -41221,14 +41365,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -41250,11 +41396,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Boltace Blueprint at items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Boltace?oldid=2785136",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2785136"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "50ed4609448c51bfcc988b136acdce084a4aaa213e07dcd8d641cfdeba794da5"
+      "fingerprint": "f1eabb9848878284341d87263beec53ebc2a3909acb1731ca9533a38fbb25378"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint|data:market/credits",
@@ -41677,14 +41833,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -41706,11 +41864,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Pandero Blueprint at items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Pandero?oldid=2796638",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2796638"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "376488cf8f59dd42d5bfd17770f597d30a829173b19897d90d449cd674424582"
+      "fingerprint": "750e2cb9552eb01c7d032ac68b2811dee1fb657e6db5c7600e5a1cb03aad46d3"
     },
     {
       "key": "items:/Lotus/Types/Recipes/SentinelRecipes/ArcTrapSentinelBlueprint|data:market/credits",
@@ -41997,14 +42165,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 15,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42026,25 +42196,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Skana Blueprint at items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Skana?oldid=2817310",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2817310"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "be96d28980538f0672bc9fac9d1ce72d4fb4f774045bd6cac27734f87872c07e"
+      "fingerprint": "46475454f4109d484c110f19d83cd4c3651733402b1611ef29e5ecc2865e1335"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 25,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":25000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42066,11 +42248,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Velox Blueprint at items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Velox?oldid=2781435",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2781435"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "68caf3b10fdcbfcacdf4e73ec6a81161e9e3b8dc8d3fefab997d931a09bdfa12"
+      "fingerprint": "d5c8fcbcc76480ce773dabd93bd16224c643ae44d9a75ec68d88a87b1d8a51f8"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint|data:market/credits",
@@ -42206,14 +42398,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 20,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42235,25 +42429,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Twin Grakatas Blueprint at items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Twin_Grakatas?oldid=2820488",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2820488"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "f4f7e13b07f5b85390144b1aba3199d01945a7d7c2e26e4e4566426b10845a39"
+      "fingerprint": "5a156ac0648dc935c975bd833c58867bff7d383f0e4e57bcec1aad296cf17d55"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42275,11 +42481,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Vasto Blueprint at items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vasto?oldid=2817284",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2817284"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "c26c0a226f3441f728cfe88214b1ceed4567a92cf8e8c8bd9dd31a26b0217c37"
+      "fingerprint": "053baab1b2c34c052f2d94bdc98351f40d53f2ed5ade9aeebf3654ec48e96f77"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Kubrow/BlankTraitPrintBlueprint|data:market/credits",
@@ -42418,14 +42634,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/StaffBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 15,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -42447,11 +42665,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Bo Blueprint at items:/Lotus/Types/Recipes/Weapons/StaffBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Bo?oldid=2817290",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2817290"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "510cc258c1f7bad20197f23ab641ca1721d7e0ba53fcb33b7a40644a222c5194"
+      "fingerprint": "9017e4d863adad4d5e10e906901a463fb194093f93cf2b54d4066a1abe61f48a"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint|data:market/credits",
@@ -43255,14 +43483,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -43284,11 +43514,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Zarr Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Zarr?oldid=2813913",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2813913"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "fba2b5e00601b6867aa6133d6948e857628b0526e5e711474a9c09ecb7419c31"
+      "fingerprint": "a01ea3b015c78f64586f2290c8e50d36b0cfb2cfe320c99839e2cbe1e8b70355"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint|data:market/credits",
@@ -43796,14 +44036,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 30,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -43825,11 +44067,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Twin Rogga Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Twin_Rogga?oldid=2796639",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2796639"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "5beb4313cf7fe0086932d8b2d54a3689fec3aa64864e4953517e4095b9240f57"
+      "fingerprint": "9ce176daf79275bdf73a0fc4aa8ed6056516230c025bb790f4c7c4008ef329d2"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint|data:market/credits",
@@ -44320,14 +44572,16 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 50,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":50000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -44349,25 +44603,37 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Pulmonars Blueprint at items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Pulmonars?oldid=2659374",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2659374"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "4d76bc71cac803bb88f95613a8d20ee4a160edba2e21a477be16c23a38d6b81c"
+      "fingerprint": "cf8474e3078002ed5223cca6be1aa6223157d2810a6f8d5cb116c9c6f31a3d4e"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Market weapon blueprint for 50,000 Credits",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":50000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Pinned Wiki acquisition section and official recipe checked. Built starter weapons and separate component drops do not grant this blueprint.",
+        "prerequisites": "Mastery Rank applies to crafting and trading. The Market purchase has no documented item-specific rank gate."
       },
       "evidence": [
         {
@@ -44389,11 +44655,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2793376",
           "scope": "Item infobox Â· Cadus Blueprint at items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint",
           "version": "revision:2793376"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cadus?oldid=2793376",
+          "scope": "Exact weapon blueprint Market acquisition and separate component or starter grants",
+          "version": "revision:2793376"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact recipe, result and credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck the exact acquisition page and official export when either changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "27bc651ce636fa85d97b84c2e96c5b6caacec02fb22645a382229c5e1e986e29"
+      "fingerprint": "01ef361715038850ab98e0cd6247ab16540571ef8f0c02428c832a7c2861621d"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint|data:market/credits",
@@ -127017,7 +127293,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/StaffBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/b429c868383f4d6aa68dc22a\"]",
@@ -127041,7 +127317,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/4557d87034d05be557cdf396\"]",
@@ -127161,7 +127437,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/3b7724813560d840843cb7e5\"]",
@@ -127233,7 +127509,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/34f4de6fe089586972493558\"]",
@@ -127401,7 +127677,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/9077acd969648f88fa3e94fd\"]",
@@ -127641,7 +127917,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/033c408b4cab6235d925c8f4\"]",
@@ -128625,7 +128901,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/c23e9b024e671d63209c9540\"]",
@@ -128721,7 +128997,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/RevenantShotgunBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/8d9ee7817fb183ae9ea356f7\"]",
@@ -128793,7 +129069,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/5141f77c394fe3058fef0472\"]",
@@ -128889,7 +129165,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/eda7b2ba1a921529ff25e832\"]",
@@ -128985,7 +129261,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/6df2d76ba02492c07b94e8b2\"]",
@@ -129081,7 +129357,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/4269633ed375e03a471f232d\"]",
@@ -129105,7 +129381,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/89ef0dde9967149a7d753914\"]",
@@ -129153,7 +129429,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/5afb602e891ca782a3e33baa\"]",
@@ -129177,7 +129453,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/06e01379ad10dda213324474\"]",
@@ -129225,7 +129501,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/87f7b4097f1db0c4afae9a56\"]",
@@ -129273,7 +129549,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/8fd157c240927ce9f89b01a3\"]",
@@ -129345,7 +129621,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/0ac77f9f1f2e29c1a48a51df\"]",
@@ -129369,7 +129645,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/d80fd0efe3cd7d30cb12a76c\"]",
@@ -129417,7 +129693,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/5ba3dc49a0cda3b9e9eee95c\"]",
@@ -129441,7 +129717,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/45ede9b7a48c3161a2d22fa8\"]",
@@ -129489,7 +129765,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/c25e33fbde659da5bf24db50\"]",
@@ -129585,7 +129861,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint",
       "sourceId": "data:system/daily-tribute",
       "scope": "daily-tribute-weapon-blueprint",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Conditional random Daily Tribute blueprint",
       "fields": {
         "routeIds": "[\"route:daily-tribute-weapon-blueprint/4867e666f8e7465532e937bc\"]",

@@ -1092,6 +1092,236 @@
         "data:market/credits",
         "data:node/duviri/endless-tier-6"
       ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/StaffBlueprint",
+      "name": "Bo Blueprint",
+      "revision": 2817290,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Staff/Staff",
+      "page": "Bo",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint",
+      "name": "Boltace Blueprint",
+      "revision": 2785136,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Tonfa/Boltonfa/Boltonfa",
+      "page": "Boltace",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint",
+      "name": "Cadus Blueprint",
+      "revision": 2793376,
+      "price": 50000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Staff/SingleStaff",
+      "page": "Cadus",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint",
+      "name": "Cobra & Crane Blueprint",
+      "revision": 2677800,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PacifistShieldAndSword/PacifistShieldSword",
+      "page": "Cobra_&_Crane",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint",
+      "name": "Dual Heat Swords Blueprint",
+      "revision": 2644233,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualHeatSwords",
+      "page": "Dual_Heat_Swords",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint",
+      "name": "Fulmin Blueprint",
+      "revision": 2783921,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/TnWispRifle/TnWispRifle",
+      "page": "Fulmin",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint",
+      "name": "Pandero Blueprint",
+      "revision": 2796638,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Pistols/TnBardPistol/TnBardPistolGun",
+      "page": "Pandero",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/RevenantShotgunBlueprint",
+      "name": "Phantasma Blueprint",
+      "revision": 2791922,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/RevenantShotgun/RevenantShotgun",
+      "page": "Phantasma",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint",
+      "name": "Pulmonars Blueprint",
+      "revision": 2659374,
+      "price": 50000,
+      "result": "/Lotus/Weapons/Infested/Melee/Nunchaku/InfNunchuck/InfNunchuck",
+      "page": "Pulmonars",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint",
+      "name": "Rubico Blueprint",
+      "revision": 2814712,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/FiveShotSniper/FiveShotSniper",
+      "page": "Rubico",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint",
+      "name": "Skana Blueprint",
+      "revision": 2817310,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword",
+      "page": "Skana",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint",
+      "name": "Spira Blueprint",
+      "revision": 2785081,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/ThrowingWeapons/LiDagger/LiDagger",
+      "page": "Spira",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint",
+      "name": "Stradavar Blueprint",
+      "revision": 2805872,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/TennoTommyGun/TennoTommyGunRifle",
+      "page": "Stradavar",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint",
+      "name": "Tatsu Blueprint",
+      "revision": 2680005,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/TnTwoHandedKatana/TnTwoHandedKatana",
+      "page": "Tatsu",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint",
+      "name": "Tekko Blueprint",
+      "revision": 2785101,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Gauntlet/BrawlerKnuckles/BrawlerKnuckles",
+      "page": "Tekko",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint",
+      "name": "Tiberon Blueprint",
+      "revision": 2814721,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/LongGuns/DrakeRifle/DrakeRifle",
+      "page": "Tiberon",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint",
+      "name": "Tipedo Blueprint",
+      "revision": 2785131,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Staff/MonkSpade/TnoMonkStaff",
+      "page": "Tipedo",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint",
+      "name": "Twin Grakatas Blueprint",
+      "revision": 2820488,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/TwinGrakatas",
+      "page": "Twin_Grakatas",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint",
+      "name": "Twin Rogga Blueprint",
+      "revision": 2796639,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Grineer/Pistols/GrnQueenGuardDualPistol/GrnQueenGuardDualPistols",
+      "page": "Twin_Rogga",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint",
+      "name": "Tysis Blueprint",
+      "revision": 2785069,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Infested/Pistols/InfestedDartPistol/InfestedDartPistol",
+      "page": "Tysis",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint",
+      "name": "Vasto Blueprint",
+      "revision": 2817284,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Tenno/Pistol/RevolverPistol",
+      "page": "Vasto",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint",
+      "name": "Velox Blueprint",
+      "revision": 2781435,
+      "price": 25000,
+      "result": "/Lotus/Weapons/Tenno/Pistols/TnOdaliskSmg/TnOdaliskSmgPistol",
+      "page": "Velox",
+      "consumed": true,
+      "exceptionReviewed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint",
+      "name": "Zarr Blueprint",
+      "revision": 2813913,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrnCannon/GrnCannonWeapon",
+      "page": "Zarr",
+      "consumed": true,
+      "exceptionReviewed": true
     }
   ]
 }
