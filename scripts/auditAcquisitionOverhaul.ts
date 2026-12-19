@@ -1,3 +1,4 @@
+import { auditDagathBlueprints } from "./lib/dagathBlueprints";
 import { auditVoxWarframeBlueprints } from "./lib/voxWarframeBlueprints";
 import { auditQuestWarframeBlueprints } from "./lib/questWarframeBlueprints";
 import { auditTennoLabWarframeBlueprints } from "./lib/tennoLabWarframeBlueprints";
@@ -756,6 +757,8 @@ if (candidate) {
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
+    auditDagathBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
+        await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
     auditVoxWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditQuestWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditTennoLabWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
@@ -1272,6 +1275,10 @@ const macheteByKey = new Map((macheteMigrations?.migrations ?? []).map(m => [m.k
 const frameBlueprintMigrations = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/warframe-blueprint-review-migrations.v1.json", "utf8")) as {
     schemaVersion: number; migrations: Array<{ key: string; from: string; to: string; previousRoutes: typeof routes }> } : null;
 const frameBlueprintByKey = new Map((frameBlueprintMigrations?.migrations ?? []).map(m => [m.key, m]));
+const dagathMarketMigration = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/dagath-review-migrations.v1.json", "utf8")) as {
+    migrations: Array<{previousRoutes: AcquisitionRoute[]; previousReview?: {key: string; fingerprint: string}; current: Array<{key: string; fingerprint: string}>}> } : null;
+const dagathMarketByKey = new Map((dagathMarketMigration?.migrations ?? []).flatMap(m => m.previousReview
+    ? m.current.map(c => [c.key, {from: m.previousReview!.fingerprint, to: c.fingerprint}] as const) : []));
 function followMarketRefresh(key: string, fingerprint: string): string {
     const migration = marketRefreshByKey.get(key);
     const refreshed = migration?.from === fingerprint ? migration.to : fingerprint;
@@ -1280,7 +1287,9 @@ function followMarketRefresh(key: string, fingerprint: string): string {
     const machete = macheteByKey.get(key);
     const corrected = machete?.from === certified ? machete.to : certified;
     const frame = frameBlueprintByKey.get(key);
-    return frame?.from === corrected ? frame.to : corrected;
+    const framed = frame?.from === corrected ? frame.to : corrected;
+    const dagath = dagathMarketByKey.get(key);
+    return dagath?.from === framed ? dagath.to : framed;
 }
 const reviewKeys = new Set<string>();
 for (const review of reviews.reviews) {
@@ -1551,8 +1560,12 @@ if (candidate) {
         || migration.migrations.length !== 336 || new Set(migration.migrations.map(m => m.key)).size !== 336)
         throw new Error("Invalid Market source refresh migration.");
     for (const entry of migration.migrations) {
-        const facts = routeFacts.get(entry.key) as AcquisitionRoute[] | undefined;
-        if (!facts || !hex(entry.from) || !hex(entry.to) || entry.from === entry.to || byKey.get(entry.key) !== entry.to
+        const dagath = dagathMarketMigration?.migrations.find(m => m.previousReview?.key === entry.key
+            && m.previousReview.fingerprint === entry.to);
+        const facts = (dagath ? dagath.previousRoutes.filter(r => r.rewardItemId + "|" + r.sourceId === entry.key)
+            : routeFacts.get(entry.key)) as AcquisitionRoute[] | undefined;
+        if (!facts || !hex(entry.from) || !hex(entry.to) || entry.from === entry.to
+            || byKey.get(entry.key) !== followMarketRefresh(entry.key, entry.to)
             || researchFingerprint(facts) !== entry.to) throw new Error("Stale Market refresh: " + entry.key);
         const restored = facts.map(route => ({ ...route, evidence: route.evidence.map(e => {
             if (e.dataset !== "WFCD: Market item prices") return e;
@@ -1812,6 +1825,14 @@ if (candidate) {
     }
 }
 if (candidate) {
+    const dagath = JSON.parse(await readFile("scripts/data/acquisition-overhaul/dagath-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
+    if (dagath.schemaVersion !== 1 || dagath.migrations.length !== 8) throw new Error("Invalid Dagath migrations.");
+    for (const migration of dagath.migrations) {
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
+            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+            throw new Error("Stale Dagath migration: " + migration.itemId);
+    }
     const voxFrames = JSON.parse(await readFile("scripts/data/acquisition-overhaul/vox-warframe-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (voxFrames.schemaVersion !== 1 || voxFrames.migrations.length !== 2) throw new Error("Invalid Vox Warframe migrations.");
@@ -1866,6 +1887,9 @@ for (const certificate of certifications.items) {
             || (route.id.startsWith("route:daily-tribute-warframe-blueprint/") && route.sourceId === "data:system/daily-tribute"
                 && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
                 && route.evidence.some(e => e.dataset === "Warframe Wiki: Daily Tribute Warframe blueprints"))
+            || (route.id.startsWith("route:dagath-alert-2026/") && route.availability === "retired"
+                && route.sourceId === "data:transient/dagath-alerts-2026"
+                && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Dagath Alerts 2026"))
             || (route.id === "route:nezha-legacy-market-blueprint" && route.availability === "retired"
                 && route.evidence.some(e => e.dataset === "Warframe Wiki: Nezha historical Market"))
             || (route.rewardItemId === macheteBlueprintId && route.availability === "retired" && route.sourceId === "data:market/credits"

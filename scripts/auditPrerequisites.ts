@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { PREREQ_REGISTRY } from "../src/catalog/prereqs/prereqRegistry";
 import { buildPrerequisiteRelationshipAudit, findPrerequisiteRelationshipEvidenceGaps } from "../src/catalog/prereqs/prerequisiteRelationshipAudit";
 import { MILESTONE_REGISTRY } from "../src/catalog/prereqs/milestoneRegistry";
@@ -228,6 +230,17 @@ for (const milestone of MILESTONE_REGISTRY) {
 for (const [sourceId, source] of Object.entries(SOURCE_INDEX)) {
     for (const prereqId of source.prereqIds ?? []) addDownstreamUse(prereqId, `source:${sourceId}`);
 }
+// Acquisition-specific gates are downstream consumers even when a shared
+// vendor or mission has no single global prerequisite.
+const acquisitionSnapshot = JSON.parse(gunzipSync(readFileSync("public/data/acquisition-routes.v2.auto.json.gz")).toString("utf8")) as {
+    acquisitionRoutes: Array<{id: string; prerequisites: Array<{id: string}>}>
+};
+let acquisitionGateCount = 0;
+for (const route of acquisitionSnapshot.acquisitionRoutes) for (const gate of route.prerequisites) {
+    if (!idSet.has(gate.id as (typeof ids)[number])) continue;
+    addDownstreamUse(gate.id, "acquisition:" + route.id);
+    acquisitionGateCount++;
+}
 for (const { prerequisiteId, regionId } of STAR_CHART_REGION_PREREQUISITES) {
     addDownstreamUse(prerequisiteId, `star-chart:${regionId}`);
 }
@@ -353,6 +366,7 @@ const lines = [
     `- Non-blocking onboarding links: ${PREREQ_REGISTRY.reduce((n, def) => n + (def.progressionAfter?.length ?? 0), 0)}`,
     `- Milestone rollups: ${MILESTONE_REGISTRY.length}`,
     `- Source catalog entries: ${Object.keys(SOURCE_INDEX).length}`,
+    `- Acquisition route gate references to tracked prerequisites: ${acquisitionGateCount}`,
     `- Source-catalog gate relationships: ${sourceRelationshipCount} across ${sourceGatePatterns.size} exact gate patterns`,
     `- Star Chart nodes: ${STAR_CHART_DATA.nodes.length}`,
     `- Star Chart junctions: ${STAR_CHART_DATA.nodes.filter((node) => node.nodeType === "junction").length}`,

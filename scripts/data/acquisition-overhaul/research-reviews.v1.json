@@ -51067,15 +51067,16 @@
       "key": "items:/Lotus/Powersuits/Dagath/Dagath|data:market/platinum",
       "itemId": "items:/Lotus/Powersuits/Dagath/Dagath",
       "sourceId": "data:market/platinum",
-      "scope": "platinum-market-export",
-      "status": "in progress",
-      "disposition": "Visible Platinum price reconciled with the pinned item export",
+      "scope": "dagath-frame-market-price",
+      "status": "verified",
+      "disposition": "Market purchase for 325 Platinum; unsupported Abyssal Zone frame projection removed",
       "fields": {
-        "quantity": "[1,1]",
-        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
-        "cost": "[{\"currencyId\":\"currency:platinum\",\"amount\":275}]",
-        "access": "[] (unknown)",
-        "availability": "available"
+        "routeIds": "[\"route:7a5fca5c6e27f0260cbf6e4c\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "325 Platinum",
+        "prerequisites": "None",
+        "availability": "Permanent Market purchase"
       },
       "evidence": [
         {
@@ -51092,11 +51093,21 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2795750",
           "scope": "Item infobox Â· Dagath at items:/Lotus/Powersuits/Dagath/Dagath",
           "version": "revision:2795750"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+          "scope": "Instant Market purchase",
+          "version": "Update 34"
+        },
+        {
+          "url": "https://github.com/Warframe/warframe-public-export-plus",
+          "scope": "ExportWarframes platinumCost 325",
+          "version": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224"
         }
       ],
-      "nextAction": "Verify remaining acquisition alternatives and progression gates before item certification.",
+      "nextAction": "Review the separate crafting recipe before certifying the frame.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "d6f1cf0c421f5cdebf4a2287093ce1f2a860db45faac13cae4fc868370a8ba94"
+      "fingerprint": "8fbb5fc33ef127336946392ee066f2d6496ec5e0e6f2d939de4f3a95713027cb"
     },
     {
       "key": "items:/Lotus/Powersuits/ConcreteFrame/ConcreteFrame|data:market/platinum",
@@ -134292,6 +134303,274 @@
       "nextAction": "Recheck rank, cost and Circuit rotation when sources change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "ddcc19af02618026fef32ffe4c5b2ab36c6a668f40cafba7f614b6ee39f93ce1"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint|data:dojo/dagaths-hollow",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint",
+      "sourceId": "data:dojo/dagaths-hollow",
+      "scope": "dagath-blueprint-and-alert",
+      "status": "verified",
+      "disposition": "15,000 Credits after building Dagath's Hollow",
+      "fields": {
+        "routeIds": "[\"route:2e45e3a9413193fc18311818\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "15,000 Credits",
+        "prerequisites": "Clan Dojo with Dagath's Hollow",
+        "availability": "Permanent after room construction"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research/Dagath%27s_Hollow?oldid=2724942",
+          "scope": "Room construction completes research immediately",
+          "version": "revision:2724942"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+          "scope": "Dagath blueprints are obtained from Dagath's Hollow",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.destructoid.com/how-to-get-dagath-in-warframe/",
+          "scope": "15,000 Credits per blueprint corroborated by the release guide and Warplan",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/dagath-blueprint",
+          "scope": "15,000 Credits per blueprint",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck room cost and any new alerts on source refresh.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "259d6d32fdb8aaf902be403818ad98ed2a6c5554cad86a2742be70dcaf8d8be0"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint|data:transient/dagath-alerts-2026",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint",
+      "sourceId": "data:transient/dagath-alerts-2026",
+      "scope": "dagath-blueprint-and-alert",
+      "status": "verified",
+      "disposition": "Expired 2026 Dagath alert",
+      "fields": {
+        "routeIds": "[\"route:dagath-alert-2026/6dc34926b7cd18134c36e307\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "No purchase cost",
+        "prerequisites": "2026 event window",
+        "availability": "Retired"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/news/dagath-alerts-2026",
+          "scope": "Limited-time Dagath blueprint and built component alerts",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck room cost and any new alerts on source refresh.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0d75e3e2404f1e4bdcbba2da4c4242ac956abfc2d0c65c13d360dc9caf321e7c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint|data:dojo/dagaths-hollow",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+      "sourceId": "data:dojo/dagaths-hollow",
+      "scope": "dagath-blueprint-and-alert",
+      "status": "verified",
+      "disposition": "15,000 Credits after building Dagath's Hollow",
+      "fields": {
+        "routeIds": "[\"route:06184d770cb810752b673a56\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "15,000 Credits",
+        "prerequisites": "Clan Dojo with Dagath's Hollow",
+        "availability": "Permanent after room construction"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research/Dagath%27s_Hollow?oldid=2724942",
+          "scope": "Room construction completes research immediately",
+          "version": "revision:2724942"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+          "scope": "Dagath blueprints are obtained from Dagath's Hollow",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.destructoid.com/how-to-get-dagath-in-warframe/",
+          "scope": "15,000 Credits per blueprint corroborated by the release guide and Warplan",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/dagath-blueprint",
+          "scope": "15,000 Credits per blueprint",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck room cost and any new alerts on source refresh.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "370b36943736a67dc38e84d6d7fc20f5a5f99ce2a19cae9a59be8c27d4574504"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint|data:dojo/dagaths-hollow",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+      "sourceId": "data:dojo/dagaths-hollow",
+      "scope": "dagath-blueprint-and-alert",
+      "status": "verified",
+      "disposition": "15,000 Credits after building Dagath's Hollow",
+      "fields": {
+        "routeIds": "[\"route:1987be1c97faa6c03455dfba\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "15,000 Credits",
+        "prerequisites": "Clan Dojo with Dagath's Hollow",
+        "availability": "Permanent after room construction"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research/Dagath%27s_Hollow?oldid=2724942",
+          "scope": "Room construction completes research immediately",
+          "version": "revision:2724942"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+          "scope": "Dagath blueprints are obtained from Dagath's Hollow",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.destructoid.com/how-to-get-dagath-in-warframe/",
+          "scope": "15,000 Credits per blueprint corroborated by the release guide and Warplan",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/dagath-blueprint",
+          "scope": "15,000 Credits per blueprint",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck room cost and any new alerts on source refresh.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "729c99795466fd25e659fac44e825839f2be9f763471e1137d4c854ff41a1b5e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint|data:dojo/dagaths-hollow",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+      "sourceId": "data:dojo/dagaths-hollow",
+      "scope": "dagath-blueprint-and-alert",
+      "status": "verified",
+      "disposition": "15,000 Credits after building Dagath's Hollow",
+      "fields": {
+        "routeIds": "[\"route:81ec629dc3e1716c3a8c66f4\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "15,000 Credits",
+        "prerequisites": "Clan Dojo with Dagath's Hollow",
+        "availability": "Permanent after room construction"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research/Dagath%27s_Hollow?oldid=2724942",
+          "scope": "Room construction completes research immediately",
+          "version": "revision:2724942"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+          "scope": "Dagath blueprints are obtained from Dagath's Hollow",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.destructoid.com/how-to-get-dagath-in-warframe/",
+          "scope": "15,000 Credits per blueprint corroborated by the release guide and Warplan",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/dagath-blueprint",
+          "scope": "15,000 Credits per blueprint",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck room cost and any new alerts on source refresh.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f102e1896e1df03b281d54a0970a695e017caaf2ef7b8ff60ad2d8f1502a4c6d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisComponent|data:transient/dagath-alerts-2026",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisComponent",
+      "sourceId": "data:transient/dagath-alerts-2026",
+      "scope": "dagath-blueprint-and-alert",
+      "status": "verified",
+      "disposition": "Expired 2026 Dagath alert",
+      "fields": {
+        "routeIds": "[\"route:dagath-alert-2026/ae613f0cc7af4c7b8fdf0092\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "No purchase cost",
+        "prerequisites": "2026 event window",
+        "availability": "Retired"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/news/dagath-alerts-2026",
+          "scope": "Limited-time Dagath blueprint and built component alerts",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck room cost and any new alerts on source refresh.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "29f3377103f26c01655c3a85e58dfc9159ae7fe78335d0b6d0342678719809f3"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetComponent|data:transient/dagath-alerts-2026",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetComponent",
+      "sourceId": "data:transient/dagath-alerts-2026",
+      "scope": "dagath-blueprint-and-alert",
+      "status": "verified",
+      "disposition": "Expired 2026 Dagath alert",
+      "fields": {
+        "routeIds": "[\"route:dagath-alert-2026/cc998871301884bce93197ae\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "No purchase cost",
+        "prerequisites": "2026 event window",
+        "availability": "Retired"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/news/dagath-alerts-2026",
+          "scope": "Limited-time Dagath blueprint and built component alerts",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck room cost and any new alerts on source refresh.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c39446eac6ab185f27a947fb0b82a98eebc69f8526d9492aed02a482b9936aca"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsComponent|data:transient/dagath-alerts-2026",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsComponent",
+      "sourceId": "data:transient/dagath-alerts-2026",
+      "scope": "dagath-blueprint-and-alert",
+      "status": "verified",
+      "disposition": "Expired 2026 Dagath alert",
+      "fields": {
+        "routeIds": "[\"route:dagath-alert-2026/ef097de2b2dbe19684444a63\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "No purchase cost",
+        "prerequisites": "2026 event window",
+        "availability": "Retired"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/news/dagath-alerts-2026",
+          "scope": "Limited-time Dagath blueprint and built component alerts",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck room cost and any new alerts on source refresh.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ec4865fd12a2a8f4e716aedf3fab8802f4d0d92d77cd528e77d35f3f20c5dd47"
     }
   ]
 }

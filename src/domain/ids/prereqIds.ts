@@ -158,6 +158,7 @@ export const PR = {
     HUB_SANCTUM:            "hub_sanctum_anatomica",        // Sanctum Anatomica; gates Cavia; req. Whispers in the Walls
     HUB_HOLLVANIA:          "hub_hollvania",                // 1999 hub; req. The Hex
     HUB_RELAY:              "hub_relay",                    // Any Relay; gates Cephalon Simaris, Syndicates, Conclave
+    CLAN_DAGATHS_HOLLOW: "clan_room_dagaths_hollow",
     CLAN_DOJO:              "system_clan_dojo_access",      // Join or create a Clan and access its Dojo; gates clan research and dojo replication
     CLAN_DRY_DOCK:          "system_clan_dry_dock_access",  // Access a Clan Dojo with a constructed Dry Dock
 

@@ -7319,6 +7319,132 @@
         }
       ],
       "fingerprint": "19f4020cd1061b58fea65de1695c977c89961f18d9fdf8e5c08d7c902aff2f38"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint|data:dojo/dagaths-hollow",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint|data:transient/dagath-alerts-2026"
+      ],
+      "scope": "All documented Dagath blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research/Dagath%27s_Hollow?oldid=2724942",
+          "scope": "Room construction completes research immediately",
+          "version": "revision:2724942"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+          "scope": "Dagath blueprints are obtained from Dagath's Hollow",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.destructoid.com/how-to-get-dagath-in-warframe/",
+          "scope": "15,000 Credits per blueprint corroborated by the release guide and Warplan",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/dagath-blueprint",
+          "scope": "15,000 Credits per blueprint",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/news/dagath-alerts-2026",
+          "scope": "Limited-time Dagath blueprint and built component alerts",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "1b82118fa286c60cda07953ed4ce1308454e9078f5007be0352e767acf1cd630"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint|data:dojo/dagaths-hollow"
+      ],
+      "scope": "All documented Dagath blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research/Dagath%27s_Hollow?oldid=2724942",
+          "scope": "Room construction completes research immediately",
+          "version": "revision:2724942"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+          "scope": "Dagath blueprints are obtained from Dagath's Hollow",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.destructoid.com/how-to-get-dagath-in-warframe/",
+          "scope": "15,000 Credits per blueprint corroborated by the release guide and Warplan",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/dagath-blueprint",
+          "scope": "15,000 Credits per blueprint",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "1e16c18ebd2d01159948845d4d58601da08cb335a18dac385f053d68ca2e5579"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint|data:dojo/dagaths-hollow"
+      ],
+      "scope": "All documented Dagath blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research/Dagath%27s_Hollow?oldid=2724942",
+          "scope": "Room construction completes research immediately",
+          "version": "revision:2724942"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+          "scope": "Dagath blueprints are obtained from Dagath's Hollow",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.destructoid.com/how-to-get-dagath-in-warframe/",
+          "scope": "15,000 Credits per blueprint corroborated by the release guide and Warplan",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/dagath-blueprint",
+          "scope": "15,000 Credits per blueprint",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "b66b485531d75bead145dbb99bf82e95c5a3a1d8cfbfee5f2a0acd23256a5834"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint|data:dojo/dagaths-hollow"
+      ],
+      "scope": "All documented Dagath blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Research/Dagath%27s_Hollow?oldid=2724942",
+          "scope": "Room construction completes research immediately",
+          "version": "revision:2724942"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+          "scope": "Dagath blueprints are obtained from Dagath's Hollow",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://www.destructoid.com/how-to-get-dagath-in-warframe/",
+          "scope": "15,000 Credits per blueprint corroborated by the release guide and Warplan",
+          "version": "Observed 2026-12-18"
+        },
+        {
+          "url": "https://warplantool.com/warframes/dagath-blueprint",
+          "scope": "15,000 Credits per blueprint",
+          "version": "Observed 2026-12-18"
+        }
+      ],
+      "fingerprint": "470e761ada29ed6547ce19d9e1639aed31aa3aea42345e92d82e5a066b1f81a7"
     }
   ]
 }

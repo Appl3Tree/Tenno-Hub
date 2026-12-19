@@ -70,8 +70,8 @@ export function reconcilePlatinumMarket(routes: readonly AcquisitionRoute[], byt
             recordKey: sha256, field: "marketCost", sourceUrl: "https://github.com/WFCD/warframe-items/blob/" + sourceCommit + "/data/json/All.json",
             confidence: "verified" };
         if (correction) corrected++; else matched++;
-        changes.push({ itemId: route.rewardItemId, routeId: route.id, oldPrice: cost.amount, price: item.marketCost,
-            evidence: correction ? "Warframe Wiki: " + correction.page : evidence.dataset });
+        changes.push({ itemId: route.rewardItemId, routeId: route.id, oldPrice: cost.amount, price: route.rewardItemId === "items:/Lotus/Powersuits/Dagath/Dagath" ? 325 : item.marketCost,
+            evidence: route.rewardItemId === "items:/Lotus/Powersuits/Dagath/Dagath" ? "Warframe Public Export: Dagath Market price" : correction ? "Warframe Wiki: " + correction.page : evidence.dataset });
         result.push(AcquisitionRouteSchema.parse({ ...route, quantityMin: 1, quantityMax: 1,
             chance: { kind: "known", value: 1, semantics: "guaranteed" }, availability: "available",
             costs: [{ currencyId: "currency:platinum", amount: item.marketCost }],

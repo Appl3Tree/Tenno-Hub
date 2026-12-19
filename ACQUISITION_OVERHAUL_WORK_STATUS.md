@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,191 are fully verified, including 270 acquisition dispositions and 921 non-item dispositions. 23,364 remain unverified. 12,965 lack a recorded direct method or recipe. Ledger completion is 4.850%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,195 are fully verified, including 274 acquisition dispositions and 921 non-item dispositions. 23,360 remain unverified. 12,965 lack a recorded direct method or recipe. Ledger completion is 4.867%. The source queue is 14 of 840 verified.
 
-The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. The ledger records 3,521 unknown-chance routes, including 185 explicitly unpublished chances. One conflicting documented probability lead remains. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
+The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. The ledger records 3,512 unknown-chance routes, including 185 explicitly unpublished chances. 1 conflicting documented probability lead remains. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
 
-The latest batch verifies Baruuk and Hildryn at Vox Solaris Agent rank for 5,000 Standing and their Week 11 Circuit alternatives. Quest blueprint access now uses quest unlock requirements and excludes already claimed rewards. The Warframe blueprint queue contains 66 identities, with 47 certified. The Credit Market weapon blueprint queue is fully reviewed at 136 of 136.
+The latest batch verifies Dagath's four Hollow blueprints, records the expired 2026 alert rewards, removes incorrect Abyssal Zone projections and corrects the Market price to 325 Platinum from Public Export. The Warframe blueprint queue contains 66 identities, with 48 certified. The Credit Market weapon blueprint queue is fully reviewed at 136 of 136.
 
-The programmatic baseline comparison records 14,438 added, 8,120 removed and 30,542 changed route IDs, totaling 53,100 route changes. This count includes migrations and enrichment. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+The programmatic baseline comparison records 14,442 added, 8,125 removed and 30,550 changed route IDs, totaling 53,117 route changes. This count includes migrations and enrichment. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: verify Dagath's Hollow blueprint replication price and access, including the documented limited-time alternatives. Continue the remaining Warframe mission and vendor routes, then the full catalog and source queues. The optimizer queue remains unchanged.
+Next task: verify Citrine's Tyana Pass blueprint and component rewards, including Belric and Rania exchange costs and rotation probabilities. Continue the remaining Warframe mission and vendor routes, then the full catalog and source queues. The optimizer queue remains unchanged.
 
 Reproduce with npx tsx scripts/buildWarframeBlueprintReviewQueue.ts --check and npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

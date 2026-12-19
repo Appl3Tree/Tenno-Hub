@@ -14,9 +14,14 @@ export function auditWikiMarketEvidence(routes: readonly AcquisitionRoute[], byt
     for (const f of snapshot.facts) {
         const r = byId.get(f.routeId), official = f.field === "Official availability and catalog price";
         const evidence = r?.evidence.find(e => e.dataset === (official ? "Warframe official: Market availability" : "Warframe Wiki: Market revision"));
+        // The pinned Wiki price for Dagath predates the authoritative public export.
+        const supersededDagathPrice = f.routeId === "route:7a5fca5c6e27f0260cbf6e4c" && f.price === 275
+            && r?.costs[0]?.amount === 325 && r.evidence.some(e => e.source === "public-export"
+                && e.dataset === "Warframe Public Export: Dagath Market price" && e.field === "platinumCost: 325"
+                && e.recordPath === "/Lotus/Powersuits/Dagath/Dagath");
         if (!r || r.rewardItemId !== f.itemId || r.sourceId !== "data:market/" + f.currency.toLowerCase()
             || r.costs.length !== 1 || r.costs[0]?.currencyId !== "currency:" + f.currency.toLowerCase()
-            || r.costs[0]?.amount !== f.price || r.quantityMin !== 1 || r.quantityMax !== 1
+            || (!supersededDagathPrice && r.costs[0]?.amount !== f.price) || r.quantityMin !== 1 || r.quantityMax !== 1
             || r.chance.kind !== "known" || r.chance.value !== 1 || classifyRouteAvailability(r) !== "permanent"
             || !evidence || (official ? evidence.sourceUrl !== f.sourceUrl
                 : evidence.recordKey !== "revision:" + f.revision || evidence.sourceUrl !== "https://wiki.warframe.com/w/index.php?oldid=" + f.revision))

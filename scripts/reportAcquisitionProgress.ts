@@ -100,6 +100,9 @@ const report = {
         implementedRouteChangesIncludingMigrations: added + removed + changed,
         dailyTributeWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:daily-tribute-warframe-blueprint/")).length,
         normalCircuitWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:normal-circuit-warframe-blueprint/")).length,
+        dagathRoomBlueprintsReviewed: routes.filter(r => r.sourceId === "data:dojo/dagaths-hollow"
+            && r.evidence.some(e => e.dataset === "Warframe: Update 34: Abyss of Dagath")).length,
+        dagathExpiredAlertRewards: routes.filter(r => r.sourceId === "data:transient/dagath-alerts-2026" && r.availability === "retired").length,
         voxWarframeBlueprintsReviewed: routes.filter(r => r.evidence.some(e => e.dataset === "Warframe Wiki: Vox Solaris Warframe blueprints")
             && r.sourceId === "data:vendor/syndicate/vox-solaris").length,
         questWarframeBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:quest-warframe-blueprint/")).length,

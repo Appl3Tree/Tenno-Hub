@@ -3,7 +3,7 @@
   "recipeSha256": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
   "warframeSha256": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224",
   "total": 66,
-  "certified": 47,
+  "certified": 48,
   "entries": [
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
@@ -104,11 +104,12 @@
       "name": "Dagath Blueprint",
       "result": "/Lotus/Powersuits/Dagath/Dagath",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
-        "data:dojo/dagaths-hollow"
+        "data:dojo/dagaths-hollow",
+        "data:transient/dagath-alerts-2026"
       ],
-      "routeCount": 1
+      "routeCount": 2
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",

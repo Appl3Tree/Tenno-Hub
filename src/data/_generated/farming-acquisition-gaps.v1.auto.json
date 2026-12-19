@@ -4,8 +4,8 @@
   "totals": {
     "displayable": 5996,
     "legacyItemsWithHints": 4455,
-    "direct": 3104,
-    "craftableOnly": 986,
+    "direct": 3101,
+    "craftableOnly": 989,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
@@ -68,8 +68,8 @@
     },
     "component": {
       "total": 1376,
-      "direct": 815,
-      "craftableOnly": 458,
+      "direct": 812,
+      "craftableOnly": 461,
       "unresolved": 96,
       "internal": 0,
       "inherent": 0,
@@ -77,8 +77,8 @@
     },
     "Components": {
       "total": 1936,
-      "direct": 1355,
-      "craftableOnly": 404,
+      "direct": 1352,
+      "craftableOnly": 407,
       "unresolved": 173,
       "internal": 1,
       "inherent": 0,
@@ -707,7 +707,7 @@
     "market": 604,
     "mission": 617,
     "nightwave": 62,
-    "other": 388,
+    "other": 384,
     "quest": 77,
     "relic": 607,
     "vendor": 730
@@ -25913,6 +25913,52 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:hllvania-level-75-80-wf1999-bounty-rotation-c"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisComponent",
+      "name": "Dagath Chassis",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:abyssal-zone/dagath"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetComponent",
+      "name": "Dagath Neuroptics",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:abyssal-zone/dagath"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsComponent",
+      "name": "Dagath Systems",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:abyssal-zone/dagath",
+        "data:crafting"
       ]
     },
     {

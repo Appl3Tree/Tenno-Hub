@@ -23,6 +23,9 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.context.difficulty === "Normal"
             && route.evidence.some(e => e.dataset === "Warframe Wiki: Normal Circuit Warframe rotation")) return "rotational";
     }
+    if (route.sourceKind === "clan" && route.sourceId === "data:dojo/dagaths-hollow" && route.availability === "available"
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 34: Abyss of Dagath" && e.confidence === "verified")
+        && route.prerequisites.some(p => p.id === "clan_room_dagaths_hollow")) return "permanent";
     if (route.sourceKind === "clan" && route.sourceId === "data:clan/tenno-lab" && route.availability === "available"
         && route.evidence.some(e => e.dataset === "Warframe Wiki: Tenno Lab Warframe blueprint" && e.confidence === "verified")
         && route.prerequisites.some(p => p.kind === "clan-research")) return "permanent";

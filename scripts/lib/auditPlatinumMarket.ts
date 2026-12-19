@@ -12,9 +12,12 @@ export function auditPlatinumMarket(routes: readonly AcquisitionRoute[], bytes: 
     for (const r of offers) {
         const path = r.rewardItemId.slice("items:".length);
         const evidence = r.evidence.find(e => e.dataset === "WFCD: Market item prices");
+        const supersededDagathPrice = path === "/Lotus/Powersuits/Dagath/Dagath" && r.costs[0]?.amount === 325
+            && r.evidence.some(e => e.source === "public-export" && e.dataset === "Warframe Public Export: Dagath Market price"
+                && e.field === "platinumCost: 325" && e.recordPath === path);
         if (!r.rewardItemId.startsWith("items:") || !prices.has(path) || evidence?.recordPath !== path || evidence.recordKey !== sha
             || r.sourceId !== "data:market/platinum" || r.costs.length !== 1 || r.costs[0]?.currencyId !== "currency:platinum"
-            || r.costs[0]?.amount !== prices.get(path) || r.quantityMin !== 1 || r.quantityMax !== 1
+            || (!supersededDagathPrice && r.costs[0]?.amount !== prices.get(path)) || r.quantityMin !== 1 || r.quantityMax !== 1
             || r.chance.kind !== "known" || r.chance.value !== 1 || classifyRouteAvailability(r) !== "permanent")
             throw new Error("Platinum Market crosswalk changed: " + r.rewardItemId);
     }

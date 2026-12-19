@@ -199,6 +199,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:quest/mask-of-the-revenant", label: "Earn from completing Mask of the Revenant", type: "other" },
     { id: "data:quest/call-of-the-tempestarii", label: "Earn from completing Call of the Tempestarii", type: "other" },
     { id: "data:quest/heart-of-deimos", label: "Earn from completing Heart of Deimos", type: "other" },
+    { id: "data:transient/dagath-alerts-2026", label: "Dagath Alerts 2026 (ended)", type: "other" },
     // Unobtainable
     { id: "data:unobtainable/founders", label: "Unobtainable (Founders)", type: "other" },
     { id: "data:unobtainable/legacy", label: "Unobtainable legacy item", type: "other" },
@@ -359,7 +360,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:dojo/orokin-lab", label: "Research in Dojo Orokin Lab", type: "vendor", prereqIds: ["system_clan_dojo_access"] },
     { id: "data:dojo/research", label: "Research in the Dojo", type: "vendor", prereqIds: ["system_clan_dojo_access"] },
     { id: "data:clan/tenno-lab", label: "Research in Dojo Tenno Lab", type: "vendor", prereqIds: ["system_clan_dojo_access"] },
-    { id: "data:dojo/dagaths-hollow", label: "Research in Dagath’s Hollow (Dojo)", type: "vendor", prereqIds: ["system_clan_dojo_access"] },
+    { id: "data:dojo/dagaths-hollow", label: "Replicate from Dagath’s Hollow (Dojo)", type: "vendor", prereqIds: [PR.CLAN_DAGATHS_HOLLOW] },
     { id: "data:clan/join", label: "Join or create a Clan", type: "other" },
 
     // Resource buckets

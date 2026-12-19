@@ -846,6 +846,15 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Clan_Dojo", verifiedOn: "2026-11-14", classification: "required", note: "Dojo access requires clan membership and a constructed Clan Key; no quest prerequisite is listed." }]
     },
     {
+        id: PR.CLAN_DAGATHS_HOLLOW,
+        showInPlanner: false,
+        label: "Dagath's Hollow Built",
+        category: "Systems",
+        description: "Access a Clan Dojo with Dagath's Hollow constructed. Its blueprints are available immediately.",
+        prerequisites: [PR.CLAN_DOJO],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Research/Dagath%27s_Hollow?oldid=2724942", verifiedOn: "2026-12-18", classification: "required", note: "Dagath's Hollow research completes with room construction." }]
+    },
+    {
         id: PR.CLAN_DRY_DOCK,
         showInPlanner: false,
         label: "Clan Dojo Dry Dock Access",
@@ -1546,7 +1555,7 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         label: "Vox Solaris: Rank 1 (Operative)",
         category: "Syndicates",
         description: "Access Vox Solaris after The War Within and speaking to Onkko.",
-        prerequisites: [PR.WAR_WITHIN, PR.SYSTEM_ONKKO_VISITED],
+        prerequisites: [PR.SYSTEM_ONKKO_VISITED],
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Vox_Solaris_(Syndicate)?oldid=2805196", verifiedOn: "2026-12-18", classification: "required", note: "Vox Solaris access requires Vox Solaris, The War Within and visiting Onkko." }]
     },
     {
@@ -1755,6 +1764,8 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         category: "Systems",
         description: "Reach Mastery Rank 3 for documented quest access.",
         prerequisites: [],
+        progressionAfter: [PR.AWAKENING],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Mastery_Rank", verifiedOn: "2026-12-18", classification: "required", note: "Account mastery rank is an independent progression value." }],
         validatedByMasteryRank: 3
     },
     {
@@ -1764,6 +1775,8 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         category: "Systems",
         description: "Reach Mastery Rank 4 for documented quest access.",
         prerequisites: [],
+        progressionAfter: [PR.AWAKENING],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Mastery_Rank", verifiedOn: "2026-12-18", classification: "required", note: "Account mastery rank is an independent progression value." }],
         validatedByMasteryRank: 4
     },
     {
@@ -1773,6 +1786,8 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         category: "Systems",
         description: "Reach Mastery Rank 7 for documented quest access.",
         prerequisites: [],
+        progressionAfter: [PR.AWAKENING],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Mastery_Rank", verifiedOn: "2026-12-18", classification: "required", note: "Account mastery rank is an independent progression value." }],
         validatedByMasteryRank: 7
     },
     {

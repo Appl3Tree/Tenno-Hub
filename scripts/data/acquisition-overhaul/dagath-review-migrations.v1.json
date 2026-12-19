@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:2e45e3a9413193fc18311818",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint",
+          "rewardAlias": {
+            "value": "Dagath Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+            "rationale": "An explicit maintainer mapping ties this exact catalog identity to a source ID; the mapping does not specify an acquisition probability.",
+            "evidence": {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:dojo/dagaths-hollow",
+          "sourceKind": "clan",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "84a717b2fa5e544867b98bf7c22c5ff6aa299fe847698defd6e77ff5b31d1267",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint|data:dojo/dagaths-hollow",
+          "fingerprint": "259d6d32fdb8aaf902be403818ad98ed2a6c5554cad86a2742be70dcaf8d8be0"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint|data:transient/dagath-alerts-2026",
+          "fingerprint": "0d75e3e2404f1e4bdcbba2da4c4242ac956abfc2d0c65c13d360dc9caf321e7c"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:06184d770cb810752b673a56",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+          "rewardAlias": {
+            "value": "Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+            "rationale": "An explicit maintainer mapping ties this exact catalog identity to a source ID; the mapping does not specify an acquisition probability.",
+            "evidence": {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:dojo/dagaths-hollow",
+          "sourceKind": "clan",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "8392cb5b165101f692abfcc89ca8acab241d96eeca08a5a22a36fe41dd6889a4",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint|data:dojo/dagaths-hollow",
+          "fingerprint": "370b36943736a67dc38e84d6d7fc20f5a5f99ce2a19cae9a59be8c27d4574504"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:1987be1c97faa6c03455dfba",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+            "rationale": "An explicit maintainer mapping ties this exact catalog identity to a source ID; the mapping does not specify an acquisition probability.",
+            "evidence": {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:dojo/dagaths-hollow",
+          "sourceKind": "clan",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "2175504ffee62b0a9173fb28175ff439016c43bf727c97c739dd63b3add8706c",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint|data:dojo/dagaths-hollow",
+          "fingerprint": "729c99795466fd25e659fac44e825839f2be9f763471e1137d4c854ff41a1b5e"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:81ec629dc3e1716c3a8c66f4",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+            "rationale": "An explicit maintainer mapping ties this exact catalog identity to a source ID; the mapping does not specify an acquisition probability.",
+            "evidence": {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:dojo/dagaths-hollow",
+          "sourceKind": "clan",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:e8afb59fee4a5fa4ae03a180",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+          "rewardAlias": {
+            "value": "/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/overframe-gg/items.json",
+            "rationale": "The exact catalog path has explicit Clan research ingredients.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:dojo/research",
+          "sourceKind": "clan",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Clan research does not specify a reward probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+              "field": "data.ResearchIngredients",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "cc8e22af4c9ef1a93420571978c2e29202264c9d9381a235c7c5b1d22d54654a",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint|data:dojo/dagaths-hollow",
+          "fingerprint": "f102e1896e1df03b281d54a0970a695e017caaf2ef7b8ff60ad2d8f1502a4c6d"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisComponent",
+      "previousRoutes": [
+        {
+          "id": "route:46c421037a7dc75526378850",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisComponent",
+          "rewardAlias": {
+            "value": "Dagath Chassis",
+            "scope": "exact-source",
+            "sourceDataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+            "rationale": "An explicit maintainer mapping ties this exact catalog identity to a source ID; the mapping does not specify an acquisition probability.",
+            "evidence": {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathChassisComponent",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:abyssal-zone/dagath",
+          "sourceKind": "other",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "activity_abyssal_zone"
+            },
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathChassisComponent",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "e8c3ea932d5641da459e4fd22b3712345481f199082debae4e6f41339e4d1c60",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisComponent|data:transient/dagath-alerts-2026",
+          "fingerprint": "29f3377103f26c01655c3a85e58dfc9159ae7fe78335d0b6d0342678719809f3"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetComponent",
+      "previousRoutes": [
+        {
+          "id": "route:7e1184038c4ac9d64a1df0d3",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetComponent",
+          "rewardAlias": {
+            "value": "Dagath Neuroptics",
+            "scope": "exact-source",
+            "sourceDataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+            "rationale": "An explicit maintainer mapping ties this exact catalog identity to a source ID; the mapping does not specify an acquisition probability.",
+            "evidence": {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetComponent",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:abyssal-zone/dagath",
+          "sourceKind": "other",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "activity_abyssal_zone"
+            },
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetComponent",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "b92e640df17da1cd2f6d67f46d97bb3f1dde41d78b167a57543a67f2f307fd4e",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetComponent|data:transient/dagath-alerts-2026",
+          "fingerprint": "c39446eac6ab185f27a947fb0b82a98eebc69f8526d9492aed02a482b9936aca"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsComponent",
+      "previousRoutes": [
+        {
+          "id": "route:7a8ef31d652e1539e6b9653d",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsComponent",
+          "rewardAlias": {
+            "value": "Dagath Systems",
+            "scope": "exact-source",
+            "sourceDataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+            "rationale": "An explicit maintainer mapping ties this exact catalog identity to a source ID; the mapping does not specify an acquisition probability.",
+            "evidence": {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsComponent",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:abyssal-zone/dagath",
+          "sourceKind": "other",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "activity_abyssal_zone"
+            },
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsComponent",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "b488f465e57c03055f715f969c4629082066f3a02ffbd2457b7b9bd51fbd5b91",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsComponent|data:transient/dagath-alerts-2026",
+          "fingerprint": "ec4865fd12a2a8f4e716aedf3fab8802f4d0d92d77cd528e77d35f3f20c5dd47"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Powersuits/Dagath/Dagath",
+      "previousRoutes": [
+        {
+          "id": "route:7a5fca5c6e27f0260cbf6e4c",
+          "rewardItemId": "items:/Lotus/Powersuits/Dagath/Dagath",
+          "rewardAlias": {
+            "value": "Dagath",
+            "scope": "exact-source",
+            "sourceDataset": "external/overframe-gg/items.json",
+            "rationale": "The exact Overframe Lotus-path record has an explicit, visible market price; its listing is retained as a cost-based route.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Powersuits/Dagath/Dagath",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:market/platinum",
+          "sourceKind": "market",
+          "context": {
+            "vendorId": "data:market/platinum"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:platinum",
+              "amount": 275
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Powersuits/Dagath/Dagath",
+              "field": "data.PremiumPrice (superseded)",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Powersuits/Dagath/Dagath",
+              "field": "name",
+              "sourceUrl": "https://overframe.gg",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "WFCD: Market item prices",
+              "recordPath": "/Lotus/Powersuits/Dagath/Dagath",
+              "recordKey": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
+              "field": "marketCost",
+              "sourceUrl": "https://github.com/WFCD/warframe-items/blob/ff575d8d148644a32cb89847d5fa68c0d03b7464/data/json/All.json",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Dagath",
+              "field": "Market price",
+              "sourceUrl": "https://wiki.warframe.com/w/Dagath",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Market revision",
+              "recordKey": "revision:2795750",
+              "field": "Item infobox · Dagath",
+              "sourceUrl": "https://wiki.warframe.com/w/index.php?oldid=2795750",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:8e7fb4c1ead4d53dc92f945d",
+          "rewardItemId": "items:/Lotus/Powersuits/Dagath/Dagath",
+          "rewardAlias": {
+            "value": "Dagath",
+            "scope": "exact-source",
+            "sourceDataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+            "rationale": "An explicit maintainer mapping ties this exact catalog identity to a source ID; the mapping does not specify an acquisition probability.",
+            "evidence": {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Powersuits/Dagath/Dagath",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:abyssal-zone/dagath",
+          "sourceKind": "other",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "other",
+              "id": "activity_abyssal_zone"
+            },
+            {
+              "kind": "other",
+              "id": "system_clan_dojo_access"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Powersuits/Dagath/Dagath",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "0c0b51bc68f2401a72f8fa1589b25bec774ba22e8ec3677fdbde668338d18704",
+      "current": [
+        {
+          "key": "items:/Lotus/Powersuits/Dagath/Dagath|data:market/platinum",
+          "fingerprint": "8fbb5fc33ef127336946392ee066f2d6496ec5e0e6f2d939de4f3a95713027cb"
+        }
+      ],
+      "previousReview": {
+        "key": "items:/Lotus/Powersuits/Dagath/Dagath|data:market/platinum",
+        "itemId": "items:/Lotus/Powersuits/Dagath/Dagath",
+        "sourceId": "data:market/platinum",
+        "scope": "platinum-market-export",
+        "status": "in progress",
+        "disposition": "Visible Platinum price reconciled with the pinned item export",
+        "fields": {
+          "quantity": "[1,1]",
+          "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+          "cost": "[{\"currencyId\":\"currency:platinum\",\"amount\":275}]",
+          "access": "[] (unknown)",
+          "availability": "available"
+        },
+        "evidence": [
+          {
+            "url": "https://github.com/WFCD/warframe-items/blob/63945b254a005924b225d6c2f5638b00eb6d78a4/data/json/All.json",
+            "scope": "WFCD: Market item prices Â· marketCost Â· items:/Lotus/Powersuits/Dagath/Dagath",
+            "version": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/Dagath",
+            "scope": "Warframe Wiki: Dagath Â· Market price Â· items:/Lotus/Powersuits/Dagath/Dagath",
+            "version": "Observed 2026-12-16"
+          },
+          {
+            "url": "https://wiki.warframe.com/w/index.php?oldid=2795750",
+            "scope": "Item infobox Â· Dagath at items:/Lotus/Powersuits/Dagath/Dagath",
+            "version": "revision:2795750"
+          }
+        ],
+        "nextAction": "Verify remaining acquisition alternatives and progression gates before item certification.",
+        "reviewedAt": "2026-12-16",
+        "fingerprint": "d6f1cf0c421f5cdebf4a2287093ce1f2a860db45faac13cae4fc868370a8ba94"
+      }
+    }
+  ]
+}
