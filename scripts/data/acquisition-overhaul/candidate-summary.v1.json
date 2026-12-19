@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2074,
   "structuralPaths": {
-    "permanent": 2230,
+    "permanent": 2233,
     "conditional": 582,
-    "unproven": 21743
+    "unproven": 21740
   },
   "plannerObtainability": {
     "total": 5996,
@@ -26,7 +26,7 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "3455bdac5fbc44d6d6fddb7dd5ff58ef3afcbbefaa0483b636215f816960d1c6",
+  "routeSnapshotSha256": "0dff9241e92970256c00827b634127851644a31279b25ede03378d0e71994def",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
@@ -58,8 +58,8 @@
       "conditional": 9464
     },
     "availability": {
-      "available": 30306,
-      "unknown": 22252,
+      "available": 30335,
+      "unknown": 22223,
       "retired": 75,
       "temporarily-unavailable": 67
     },
@@ -71,13 +71,13 @@
     },
     "prerequisites": {
       "partially-known": 24163,
-      "unknown": 21808,
-      "known": 6669,
+      "unknown": 21779,
+      "known": 6698,
       "none": 60
     },
     "quantity": {
-      "unrecorded": 12830,
-      "recorded": 39870
+      "unrecorded": 12803,
+      "recorded": 39897
     },
     "categories": {
       "Skins": 6879,

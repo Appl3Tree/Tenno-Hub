@@ -663,3 +663,7 @@ Eight exact weapon blueprint Market purchases were checked against pinned Wiki a
 ## Credit weapon blueprint inventory checkpoint
 
 The pinned inventory covers 136 weapon blueprint identities. Sixty-one additional standard purchases are certified, with 67 exceptions retained for individual review. Candidate audit, focused tests, scoped ESLint and progress checks pass.
+
+## Normal Circuit blueprint slots checkpoint
+
+All 29 published Tier 6 blueprint slots retain their exact identities and 1.03% chances. Quantity, weekly progression and Duviri quest access are now explicit. Candidate audit, focused tests, scoped lint and progress checks pass.

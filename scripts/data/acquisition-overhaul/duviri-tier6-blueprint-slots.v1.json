@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "wikiRevision": 2832575,
+  "slots": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint",
+      "label": "Burston Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint",
+      "label": "Hind Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint",
+      "label": "Latron Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint",
+      "label": "Karak Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/StrunShotgunBlueprint",
+      "label": "Boar Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint",
+      "label": "Boltor Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint",
+      "label": "Vectis Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint",
+      "label": "Bronco Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint",
+      "label": "Furis Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
+      "label": "Kraken Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint",
+      "label": "Akbronco Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint",
+      "label": "Ballistica Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
+      "label": "Gammacor Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint",
+      "label": "Hikou Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint",
+      "label": "Kunai Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint",
+      "label": "Sonicor Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint",
+      "label": "Stug Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/CronusBlueprint",
+      "label": "Cronus Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint",
+      "label": "Dual Skana Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
+      "label": "Fang Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint",
+      "label": "Kestrel Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint",
+      "label": "Magistar Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint",
+      "label": "Ankyros Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint",
+      "label": "Dual Zoren Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint",
+      "label": "Fragor Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint",
+      "label": "Gram Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint",
+      "label": "Kogake Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint",
+      "label": "Orthos Blueprint"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint",
+      "label": "Scindo Blueprint"
+    }
+  ]
+}

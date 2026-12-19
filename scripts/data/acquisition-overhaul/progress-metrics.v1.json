@@ -16,7 +16,7 @@
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13886,
-    "unprovenStructuralPath": 21743,
+    "unprovenStructuralPath": 21740,
     "unknownAcquisitionDisposition": 23477,
     "noRecordedMethodExcludingNonItems": 12965,
     "blockedAcquisition": 3
@@ -30,13 +30,14 @@
     "conflictingProbabilityLeads": 1,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22252,
-    "unrecordedQuantityRoutes": 12830
+    "unknownAvailabilityRoutes": 22223,
+    "unrecordedQuantityRoutes": 12803
   },
   "correctionsAgainstBaseline": {
     "addedRouteIds": 14202,
     "removedRouteIds": 8090,
-    "changedExistingRouteIds": 30491,
+    "changedExistingRouteIds": 30518,
+    "circuitBlueprintSlotsCorrected": 29,
     "creditBlueprintsCertified": 72,
     "radiantProfitTakerSlotsReviewed": 8,
     "radiantVoidStormRewardsCorrected": 45,
@@ -152,10 +153,10 @@
       "unpublishedChanceRoutes": 24,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12830
+      "unrecordedQuantityRoutes": 12803
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22252,
+      "unknownAvailabilityRoutes": 22223,
       "fullConsumerReview": "open"
     },
     "durability": {
