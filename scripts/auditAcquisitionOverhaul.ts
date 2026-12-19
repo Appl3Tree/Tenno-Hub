@@ -119,6 +119,7 @@ import { buildOfficialModQuantityReviewLedger, auditOfficialEnemyModQuantities, 
 import { auditFixedOrokinCellSources } from "./lib/reconcileFixedOrokinCellSources";
 import { sha256SourceText } from "./lib/sourceTextHash";
 import { auditResearchDante } from "./lib/reconcileResearchDante";
+import { auditAdversaryWeaponRoutes } from "./lib/adversaryWeaponRoutes";
 import { auditOmniFormaSources } from "./lib/auditOmniFormaSources";
 import { OMNI_FORMA_ID } from "./lib/omniFormaMarket";
 import { buildSentinelMarketAliases } from "./lib/reconcileWikiMarketEvidence";
@@ -173,6 +174,7 @@ async function snapshot(path: string): Promise<Buffer> {
 const bytes = await snapshot("public/data/acquisition-routes.v2.auto.json.gz");
 const routes = (JSON.parse(gunzipSync(bytes).toString("utf8")) as NormalizedAcquisitionRouteDataset).acquisitionRoutes;
 if (candidate) {
+    auditAdversaryWeaponRoutes(routes, FULL_CATALOG.recordsById);
     const perita = JSON.parse((await readFile("scripts/data/acquisition-overhaul/perita-projection-crosswalk.v1.auto.json")).toString("utf8")) as { entries: PeritaProjection[]; officialSha256: string };
     const peritaOfficial = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8"));
     if (perita.officialSha256 !== peritaOfficial.sha256 || peritaOfficial.sha256 !== PERITA_OFFICIAL_SHA256) throw new Error("Stale Perita official snapshot");

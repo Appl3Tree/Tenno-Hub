@@ -219,7 +219,7 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "3709664add6fd8ffc9b0b164e9dfcaf4e11a4c80b4d0ff47f55a36cedc804d09",
+      "sha256": "8cd98e398816c0dad4c605cfe97d7e908001f0c9c4d172f59b02a8020e283234",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13605,
     "unmatchedLabels": -7945,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 17570,
-    "allRouteCount": 18575,
-    "routeRewardCatalogIds": 6793,
+    "rawDropRouteCount": 17607,
+    "allRouteCount": 18612,
+    "routeRewardCatalogIds": 6830,
     "displayableCoverage": null
   },
   "current": {
@@ -418,25 +418,25 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52959,
-    "routeRewardCatalogIds": 9385,
+    "routeCount": 52996,
+    "routeRewardCatalogIds": 9422,
     "routeRewardCatalogIdsOutsideDisplayable": 5681,
     "displayableCatalogItems": 6866,
-    "catalogItemsWithRoutes": 3704,
-    "catalogItemsWithoutRoutes": 3162,
+    "catalogItemsWithRoutes": 3741,
+    "catalogItemsWithoutRoutes": 3125,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 81,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 3155
+      "unclassifiedGap": 3118
     },
     "byCatalogCategory": {
       "Arch-Gun": {
         "total": 20,
-        "withRoutes": 14,
-        "withoutRoutes": 6
+        "withRoutes": 16,
+        "withoutRoutes": 4
       },
       "Arch-Melee": {
         "total": 8,
@@ -445,8 +445,8 @@
       },
       "archgun": {
         "total": 21,
-        "withRoutes": 15,
-        "withoutRoutes": 6
+        "withRoutes": 17,
+        "withoutRoutes": 4
       },
       "archwing": {
         "total": 5,
@@ -520,18 +520,18 @@
       },
       "melee": {
         "total": 268,
-        "withRoutes": 144,
-        "withoutRoutes": 124
+        "withRoutes": 150,
+        "withoutRoutes": 118
       },
       "Melee": {
         "total": 274,
-        "withRoutes": 142,
-        "withoutRoutes": 132
+        "withRoutes": 148,
+        "withoutRoutes": 126
       },
       "melee-bignikana": {
         "total": 5,
-        "withRoutes": 3,
-        "withoutRoutes": 2
+        "withRoutes": 4,
+        "withoutRoutes": 1
       },
       "melee-bladewhip": {
         "total": 5,
@@ -575,13 +575,13 @@
       },
       "melee-hammer": {
         "total": 16,
-        "withRoutes": 12,
-        "withoutRoutes": 4
+        "withRoutes": 13,
+        "withoutRoutes": 3
       },
       "melee-heavyblade": {
         "total": 14,
-        "withRoutes": 6,
-        "withoutRoutes": 8
+        "withRoutes": 7,
+        "withoutRoutes": 7
       },
       "melee-machete": {
         "total": 10,
@@ -610,8 +610,8 @@
       },
       "melee-scythes": {
         "total": 11,
-        "withRoutes": 6,
-        "withoutRoutes": 5
+        "withRoutes": 7,
+        "withoutRoutes": 4
       },
       "melee-sparring": {
         "total": 7,
@@ -630,8 +630,8 @@
       },
       "melee-swordshield": {
         "total": 9,
-        "withRoutes": 5,
-        "withoutRoutes": 4
+        "withRoutes": 6,
+        "withoutRoutes": 3
       },
       "melee-tonfa": {
         "total": 8,
@@ -705,28 +705,28 @@
       },
       "primary": {
         "total": 194,
-        "withRoutes": 106,
-        "withoutRoutes": 88
+        "withRoutes": 125,
+        "withoutRoutes": 69
       },
       "Primary": {
         "total": 223,
-        "withRoutes": 112,
-        "withoutRoutes": 111
+        "withRoutes": 131,
+        "withoutRoutes": 92
       },
       "primary-bow": {
         "total": 24,
-        "withRoutes": 15,
-        "withoutRoutes": 9
+        "withRoutes": 16,
+        "withoutRoutes": 8
       },
       "primary-rifle": {
         "total": 118,
-        "withRoutes": 62,
-        "withoutRoutes": 56
+        "withRoutes": 75,
+        "withoutRoutes": 43
       },
       "primary-shotgun": {
         "total": 37,
-        "withRoutes": 23,
-        "withoutRoutes": 14
+        "withRoutes": 28,
+        "withoutRoutes": 9
       },
       "primary-sniper": {
         "total": 15,
@@ -760,13 +760,13 @@
       },
       "secondary": {
         "total": 163,
-        "withRoutes": 91,
-        "withoutRoutes": 72
+        "withRoutes": 101,
+        "withoutRoutes": 62
       },
       "Secondary": {
         "total": 149,
-        "withRoutes": 91,
-        "withoutRoutes": 58
+        "withRoutes": 101,
+        "withoutRoutes": 48
       },
       "sentinel-weapon": {
         "total": 16,
@@ -790,8 +790,8 @@
       },
       "speargun": {
         "total": 6,
-        "withRoutes": 4,
-        "withoutRoutes": 2
+        "withRoutes": 5,
+        "withoutRoutes": 1
       },
       "thrown": {
         "total": 15,
@@ -810,8 +810,8 @@
       },
       "unique": {
         "total": 22,
-        "withRoutes": 10,
-        "withoutRoutes": 12
+        "withRoutes": 15,
+        "withoutRoutes": 7
       },
       "warframe": {
         "total": 114,
@@ -825,8 +825,8 @@
       },
       "weapon": {
         "total": 662,
-        "withRoutes": 357,
-        "withoutRoutes": 305
+        "withRoutes": 394,
+        "withoutRoutes": 268
       },
       "WeaponSkins": {
         "total": 20,
@@ -850,30 +850,30 @@
       "market": 1001,
       "mission": 13106,
       "nightwave": 143,
-      "other": 784,
+      "other": 816,
       "quest": 80,
       "relic": 20144,
-      "vendor": 3013
+      "vendor": 3018
     },
     "byChanceKnowledge": {
       "conditional": 9464,
-      "known": 39982,
+      "known": 40019,
       "unknown": 3513
     },
     "byCostKnowledge": {
-      "known": 7878,
-      "none": 40665,
+      "known": 7883,
+      "none": 40697,
       "partially-known": 177,
       "unknown": 4239
     },
     "byPrerequisiteKnowledge": {
-      "known": 7221,
+      "known": 7258,
       "none": 60,
       "partially-known": 24155,
       "unknown": 21523
     },
     "byAvailability": {
-      "available": 30727,
+      "available": 30764,
       "retired": 92,
       "temporarily-unavailable": 55,
       "unknown": 22085

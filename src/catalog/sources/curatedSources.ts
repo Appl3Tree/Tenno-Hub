@@ -278,6 +278,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/darvo", label: "Buy from Darvo", type: "vendor", prereqIds: ["hub_relay"] },
     { id: "data:vendor/iron-wake/palladino", label: "Buy from Palladino (Iron Wake)", type: "vendor", prereqIds: ["quest_chains_of_harrow"] },
     { id: "data:vendor/relay/aspirant-zorba", label: "Buy from Aspirant Zorba (Relay)", type: "vendor", prereqIds: ["quest_chains_of_harrow"] },
+    { id: "data:vendor/relay/ergo-glast", label: "Buy Tenet melee and speargun weapons from Ergo Glast (Relay)", type: "vendor", prereqIds: ["activity_void_storms"] },
     { id: "data:vendor/relay/varzia", label: "Buy from Varzia (Prime Resurgence)", type: "vendor", prereqIds: ["hub_relay"] },
     { id: "data:vendor/relay/legs", label: "Buy from Legs (Fortuna)", type: "vendor", prereqIds: ["hub_fortuna"] },
     { id: "data:vendor/fortuna/nightcap", label: "Buy from Nightcap (Fortuna Airlock)", type: "vendor", prereqIds: ["hub_fortuna", "quest_the_new_war"] },

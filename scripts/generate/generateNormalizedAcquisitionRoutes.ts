@@ -191,6 +191,7 @@ import { buildSpecialWarframeRoutes } from "../lib/specialWarframeRoutes";
 import { buildHighImpactResourceRoutes } from "../lib/highImpactResourceRoutes";
 import { sha256SourceText } from "../lib/sourceTextHash";
 import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
+import { buildAdversaryWeaponRoutes } from "../lib/adversaryWeaponRoutes";
 import { buildCatulastAyaRoutes } from "../lib/catulastAyaRoutes";
 import { buildPeritaThumperRoutes } from "../lib/peritaThumperRoutes";
 import { buildSalvageExtractorRoutes } from "../lib/salvageRoutes";
@@ -739,6 +740,7 @@ async function main(): Promise<void> {
     const productionReconciliation = reconcileProductionAcquisition([
         ...reconcileEternaRelic(reconcileRequiemRelics(reconcileLandingCraftBlueprints([...overriddenRoutes, ...preparedAlecaRoutes.filter((route) => route.sourceKind !== "unknown")], landingCraftRewards),
             effectiveCatalog.recordsById), effectiveCatalog.recordsById), ...wikiCircuit.routes,
+        ...buildAdversaryWeaponRoutes(effectiveCatalog.recordsById),
     ], { linkedEnemyTables });
     const names = new Map<string, Map<string, typeof effectiveCatalog.recordsById[string]>>();
     for (const record of Object.values(effectiveCatalog.recordsById)) {
@@ -1045,8 +1047,13 @@ async function main(): Promise<void> {
     const factionModsBytes = await readFile(path.join(ROOT, "external/warframe-items/raw/Mods.json"));
     const dropSync = JSON.parse(await readFile(path.join(ROOT, "external/warframe-drop-data/raw/.last-sync.json"), "utf8")) as { sourceCommitSha: string };
     // These certified reviews depend on the faction enrichment below. Reapply it after refresh.
+    const relayCertifiedIds = new Set(
+        reviewedItems.reviews
+            .filter(r => ["relay-warframe-augment", "relay-weapon-augment", "relay-faction-restore", "relay-initial-sigil"].includes(r.scope ?? ""))
+            .map(r => r.itemId),
+    );
     const augmentIds = new Set(normalCircuitAugmentIdentities(effectiveCatalog.recordsById).map(r => r.itemId));
-    const factionProtectedItems = new Set([...protectedItems].filter(id => !augmentIds.has(id)));
+    const factionProtectedItems = new Set([...protectedItems].filter(id => !augmentIds.has(id) && !relayCertifiedIds.has(id)));
     const factionOffers = reconcileFactionAugmentOffers(landingDrops.routes, JSON.parse(factionOffersBytes.toString("utf8")),
         JSON.parse(factionModsBytes.toString("utf8")), factionProtectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/faction-augment-offer-reviews.v1.auto.json.gz"),
@@ -1054,7 +1061,7 @@ async function main(): Promise<void> {
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), modsSha256: sha256SourceText(factionModsBytes.toString("utf8")),
             reviews: buildFactionAugmentReviews(factionOffers) }), 9);
     const factionWeaponOffers = reconcileFactionWeaponAugments(factionOffers, JSON.parse(factionOffersBytes.toString("utf8")),
-        JSON.parse(factionModsBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
+        JSON.parse(factionModsBytes.toString("utf8")), factionProtectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/faction-weapon-augment-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, modCommit: wfcdSync.sourceCommitSha,
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), modsSha256: sha256SourceText(factionModsBytes.toString("utf8")),
@@ -1062,7 +1069,7 @@ async function main(): Promise<void> {
     const restoreRecipeBytes = await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json"));
     const restoreRecipeSha = sha256SourceText(restoreRecipeBytes.toString("utf8"));
     const factionRestoreOffers = reconcileFactionRestoreBlueprints(factionWeaponOffers, JSON.parse(factionOffersBytes.toString("utf8")),
-        JSON.parse(restoreRecipeBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, restoreRecipeSha);
+        JSON.parse(restoreRecipeBytes.toString("utf8")), factionProtectedItems, dropSync.sourceCommitSha, restoreRecipeSha);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/faction-restore-blueprint-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha,
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), recipesSha256: restoreRecipeSha,
@@ -1071,20 +1078,20 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, recipesSha256: restoreRecipeSha, reviews: buildClanRestoreReviews(factionRestoreOffers) }), 9);
     const sigilItemsBytes = await readFile(path.join(ROOT, "external/warframe-items/raw/All.json"));
     const factionSigils = reconcileFactionSigils(factionRestoreOffers, JSON.parse(factionOffersBytes.toString("utf8")),
-        JSON.parse(sigilItemsBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
+        JSON.parse(sigilItemsBytes.toString("utf8")), factionProtectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/faction-sigil-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, itemCommit: wfcdSync.sourceCommitSha,
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), itemsSha256: sha256SourceText(sigilItemsBytes.toString("utf8")),
             reviews: buildFactionSigilReviews(factionSigils) }), 9);
     const mergedFactionSyandanas = mergeFactionSyandanaProjections(factionSigils);
     const factionCosmetics = reconcileFactionCosmetics(mergedFactionSyandanas, JSON.parse(factionOffersBytes.toString("utf8")),
-        JSON.parse(sigilItemsBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
+        JSON.parse(sigilItemsBytes.toString("utf8")), factionProtectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/faction-cosmetic-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, itemCommit: wfcdSync.sourceCommitSha,
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), itemsSha256: sha256SourceText(sigilItemsBytes.toString("utf8")),
             reviews: buildFactionCosmeticReviews(factionCosmetics) }), 9);
     const initialSigils = reconcileInitialFactionSigils(factionCosmetics, JSON.parse(factionOffersBytes.toString("utf8")),
-        JSON.parse(sigilItemsBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
+        JSON.parse(sigilItemsBytes.toString("utf8")), factionProtectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/initial-faction-sigil-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, itemCommit: wfcdSync.sourceCommitSha,
             dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), itemsSha256: sha256SourceText(sigilItemsBytes.toString("utf8")),

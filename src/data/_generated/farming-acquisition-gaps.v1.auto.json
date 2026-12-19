@@ -4,8 +4,8 @@
   "totals": {
     "displayable": 6866,
     "legacyItemsWithHints": 4992,
-    "direct": 3674,
-    "craftableOnly": 999,
+    "direct": 3711,
+    "craftableOnly": 962,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
@@ -14,8 +14,8 @@
   "byCategory": {
     "Arch-Gun": {
       "total": 20,
-      "direct": 14,
-      "craftableOnly": 6,
+      "direct": 16,
+      "craftableOnly": 4,
       "unresolved": 0,
       "internal": 0,
       "inherent": 0,
@@ -32,8 +32,8 @@
     },
     "archgun": {
       "total": 21,
-      "direct": 14,
-      "craftableOnly": 6,
+      "direct": 16,
+      "craftableOnly": 4,
       "unresolved": 0,
       "internal": 0,
       "inherent": 1,
@@ -167,8 +167,8 @@
     },
     "melee": {
       "total": 268,
-      "direct": 143,
-      "craftableOnly": 93,
+      "direct": 149,
+      "craftableOnly": 87,
       "unresolved": 8,
       "internal": 0,
       "inherent": 24,
@@ -176,8 +176,8 @@
     },
     "Melee": {
       "total": 274,
-      "direct": 141,
-      "craftableOnly": 125,
+      "direct": 147,
+      "craftableOnly": 119,
       "unresolved": 8,
       "internal": 0,
       "inherent": 0,
@@ -185,8 +185,8 @@
     },
     "melee-bignikana": {
       "total": 5,
-      "direct": 3,
-      "craftableOnly": 2,
+      "direct": 4,
+      "craftableOnly": 1,
       "unresolved": 0,
       "internal": 0,
       "inherent": 0,
@@ -266,8 +266,8 @@
     },
     "melee-hammer": {
       "total": 16,
-      "direct": 12,
-      "craftableOnly": 4,
+      "direct": 13,
+      "craftableOnly": 3,
       "unresolved": 0,
       "internal": 0,
       "inherent": 0,
@@ -275,8 +275,8 @@
     },
     "melee-heavyblade": {
       "total": 14,
-      "direct": 6,
-      "craftableOnly": 8,
+      "direct": 7,
+      "craftableOnly": 7,
       "unresolved": 0,
       "internal": 0,
       "inherent": 0,
@@ -329,8 +329,8 @@
     },
     "melee-scythes": {
       "total": 11,
-      "direct": 6,
-      "craftableOnly": 5,
+      "direct": 7,
+      "craftableOnly": 4,
       "unresolved": 0,
       "internal": 0,
       "inherent": 0,
@@ -365,8 +365,8 @@
     },
     "melee-swordshield": {
       "total": 9,
-      "direct": 5,
-      "craftableOnly": 4,
+      "direct": 6,
+      "craftableOnly": 3,
       "unresolved": 0,
       "internal": 0,
       "inherent": 0,
@@ -500,8 +500,8 @@
     },
     "primary": {
       "total": 194,
-      "direct": 106,
-      "craftableOnly": 78,
+      "direct": 125,
+      "craftableOnly": 59,
       "unresolved": 7,
       "internal": 0,
       "inherent": 3,
@@ -509,8 +509,8 @@
     },
     "Primary": {
       "total": 223,
-      "direct": 112,
-      "craftableOnly": 88,
+      "direct": 131,
+      "craftableOnly": 69,
       "unresolved": 23,
       "internal": 0,
       "inherent": 0,
@@ -518,8 +518,8 @@
     },
     "primary-bow": {
       "total": 24,
-      "direct": 15,
-      "craftableOnly": 7,
+      "direct": 16,
+      "craftableOnly": 6,
       "unresolved": 0,
       "internal": 0,
       "inherent": 2,
@@ -527,8 +527,8 @@
     },
     "primary-rifle": {
       "total": 118,
-      "direct": 62,
-      "craftableOnly": 50,
+      "direct": 75,
+      "craftableOnly": 37,
       "unresolved": 6,
       "internal": 0,
       "inherent": 0,
@@ -536,8 +536,8 @@
     },
     "primary-shotgun": {
       "total": 37,
-      "direct": 23,
-      "craftableOnly": 14,
+      "direct": 28,
+      "craftableOnly": 9,
       "unresolved": 0,
       "internal": 0,
       "inherent": 0,
@@ -599,8 +599,8 @@
     },
     "secondary": {
       "total": 163,
-      "direct": 91,
-      "craftableOnly": 58,
+      "direct": 101,
+      "craftableOnly": 48,
       "unresolved": 6,
       "internal": 0,
       "inherent": 8,
@@ -608,8 +608,8 @@
     },
     "Secondary": {
       "total": 149,
-      "direct": 91,
-      "craftableOnly": 54,
+      "direct": 101,
+      "craftableOnly": 44,
       "unresolved": 4,
       "internal": 0,
       "inherent": 0,
@@ -653,8 +653,8 @@
     },
     "speargun": {
       "total": 6,
-      "direct": 4,
-      "craftableOnly": 2,
+      "direct": 5,
+      "craftableOnly": 1,
       "unresolved": 0,
       "internal": 0,
       "inherent": 0,
@@ -689,8 +689,8 @@
     },
     "unique": {
       "total": 22,
-      "direct": 10,
-      "craftableOnly": 11,
+      "direct": 15,
+      "craftableOnly": 6,
       "unresolved": 1,
       "internal": 0,
       "inherent": 0,
@@ -716,8 +716,8 @@
     },
     "weapon": {
       "total": 662,
-      "direct": 355,
-      "craftableOnly": 239,
+      "direct": 392,
+      "craftableOnly": 202,
       "unresolved": 32,
       "internal": 0,
       "inherent": 36,
@@ -752,10 +752,10 @@
     "market": 604,
     "mission": 643,
     "nightwave": 137,
-    "other": 393,
+    "other": 425,
     "quest": 80,
     "relic": 607,
-    "vendor": 1247
+    "vendor": 1252
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
@@ -41850,158 +41850,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEArcaPlasmor/CrpBEArcaPlasmor",
-      "name": "Tenet Arca Plasmor",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-shotgun",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFerrox/CrpBEFerrox",
-      "name": "Tenet Ferrox",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "speargun",
-        "unique",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFluxRifle/CrpBEFluxRifle",
-      "name": "Tenet Flux Rifle",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEGlaxion/CrpBEGlaxion",
-      "name": "Tenet Glaxion",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEQuanta/CrpBEQuanta",
-      "name": "Tenet Quanta",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBETetra/CrpBETetra",
-      "name": "Tenet Tetra",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBECycron/CrpBECycron",
-      "name": "Tenet Cycron",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEDetron/CrpBEDetron",
-      "name": "Tenet Detron",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEPlinx/CrpBEPlinxWeapon",
-      "name": "Tenet Plinx",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
       "id": "items:/Lotus/Weapons/Corpus/LongGuns/CrpBFG/Vandal/VandalCrpBFG",
       "name": "Opticor Vandal",
       "categories": [
@@ -42017,24 +41865,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:variants/vandal"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/LongGuns/CrpBriefcaseLauncher/CrpBriefcaseLauncher",
-      "name": "Tenet Envoy",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "unique",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
       ]
     },
     {
@@ -42107,40 +41937,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/Corpus/Melee/CrpBriefcase2HKatana/CrpBriefcase2HKatana",
-      "name": "Tenet Livia",
-      "categories": [
-        "Melee",
-        "melee",
-        "melee-bignikana",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/Melee/CrpBriefcaseScythe/CrpBriefcaseScythe",
-      "name": "Tenet Grigori",
-      "categories": [
-        "Melee",
-        "melee",
-        "melee-scythes",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
       "id": "items:/Lotus/Weapons/Corpus/Melee/Glaive/CrpGhostCatcherGlaive/CrpGhostCatcherGlaive",
       "name": "Xoris",
       "categories": [
@@ -42156,23 +41952,6 @@
       "legacyHints": [
         "data:crafting",
         "data:drop:17c4664345"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/Melee/ShieldAndSword/CrpHammerShield/CrpHammerShield",
-      "name": "Tenet Agendus",
-      "categories": [
-        "Melee",
-        "melee",
-        "melee-swordshield",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:crafting"
       ]
     },
     {
@@ -42341,38 +42120,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/Pistols/CrpBriefcaseAkimbo/CrpBriefcaseAkimboPistol",
-      "name": "Tenet Diplos",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/Pistols/CrpIgniterPistol/CrpIgniterPistol",
-      "name": "Tenet Spirex",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
       ]
     },
     {
@@ -43178,23 +42925,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/Grineer/Bows/GrnBow/GrnBowWeapon",
-      "name": "Kuva Bramma",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-bow",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
       "id": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrnScopedPistolPlayer",
       "name": "Seer",
       "categories": [
@@ -43208,307 +42938,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/HeavyWeapons/GrnHeavyGrenadeLauncher",
-      "name": "Kuva Ayanga",
-      "categories": [
-        "Arch-Gun",
-        "archgun",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/HeavyWeapons/Grattler/KuvaGrattler",
-      "name": "Kuva Grattler",
-      "categories": [
-        "Arch-Gun",
-        "archgun",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Drakgoon/KuvaDrakgoon",
-      "name": "Kuva Drakgoon",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-shotgun",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hek/KuvaHekWeapon",
-      "name": "Kuva Hek",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-shotgun",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hind/KuvaHind",
-      "name": "Kuva Hind",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Karak/KuvaKarak",
-      "name": "Kuva Karak",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Kohm/KuvaKohm",
-      "name": "Kuva Kohm",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-shotgun",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Ogris/KuvaOgris",
-      "name": "Kuva Ogris",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "unique",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Quartakk/KuvaQuartakk",
-      "name": "Kuva Quartakk",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Sobek/KuvaSobek",
-      "name": "Kuva Sobek",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-shotgun",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Tonkor/KuvaTonkor",
-      "name": "Kuva Tonkor",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "unique",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Zarr/KuvaZarr",
-      "name": "Kuva Zarr",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "unique",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/Melee/Ghoulsaw/KuvaGhoulSaw",
-      "name": "Kuva Ghoulsaw",
-      "categories": [
-        "Melee",
-        "melee",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Brakk/KuvaBrakk",
-      "name": "Kuva Brakk",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Kraken/KuvaKraken",
-      "name": "Kuva Kraken",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Nukor/KuvaNukor",
-      "name": "Kuva Nukor",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Seer/KuvaSeer",
-      "name": "Kuva Seer",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Stubba/KuvaStubba",
-      "name": "Kuva Twin Stubbas",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
       ]
     },
     {
@@ -43543,23 +42972,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:variants/wraith"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/LongGuns/GrnKuvaLichRifle/GrnKuvaLichRifleWeapon",
-      "name": "Kuva Chakkhurr",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
       ]
     },
     {
@@ -43682,23 +43094,6 @@
       "legacyHints": [
         "data:crafting",
         "data:dojo/chem-lab"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/Melee/GrnKuvaLichScythe/GrnKuvaLichScytheWeapon",
-      "name": "Kuva Shildeg",
-      "categories": [
-        "Melee",
-        "melee",
-        "melee-hammer",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/kuva"
       ]
     },
     {
@@ -46889,23 +46284,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash",
-      "name": "Tenet Exec",
-      "categories": [
-        "Melee",
-        "melee",
-        "melee-heavyblade",
-        "weapon"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:lich/tenet"
       ]
     },
     {

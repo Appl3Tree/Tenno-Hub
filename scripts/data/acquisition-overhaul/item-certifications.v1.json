@@ -13848,6 +13848,616 @@
         }
       ],
       "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Lens/AttackLensGreaterBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Lens/AttackLensGreaterBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable Greater Focus Lens blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Greater_Lens",
+          "scope": "Market blueprint price (200,000 Credits) and Second Dream prerequisite",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact blueprint path, Credit price, and non-consumable recipe status",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "bffc831d9f1f49bdd7320780f097e97f6b66ad92afd17616f031348373abd9c1"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Lens/DefenseLensGreaterBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Lens/DefenseLensGreaterBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable Greater Focus Lens blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Greater_Lens",
+          "scope": "Market blueprint price (200,000 Credits) and Second Dream prerequisite",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact blueprint path, Credit price, and non-consumable recipe status",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "cfe18d01a5e7057037adc7f92d4afb9a85311e392d321e19d95741483c218e50"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Lens/PowerLensGreaterBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Lens/PowerLensGreaterBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable Greater Focus Lens blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Greater_Lens",
+          "scope": "Market blueprint price (200,000 Credits) and Second Dream prerequisite",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact blueprint path, Credit price, and non-consumable recipe status",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "4251df1e62b40a09f5ef60e191878c1fbdabe9f9ef700e57dc4103940443f6b6"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Lens/TacticLensGreaterBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Lens/TacticLensGreaterBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable Greater Focus Lens blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Greater_Lens",
+          "scope": "Market blueprint price (200,000 Credits) and Second Dream prerequisite",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact blueprint path, Credit price, and non-consumable recipe status",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "973453dced86b59d03f2af8d57254af6f0b0eb231debb155a449fb68f5f33eb0"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Lens/WardLensGreaterBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Lens/WardLensGreaterBlueprint|data:market/credits"
+      ],
+      "scope": "All current acquisition methods for the reusable Greater Focus Lens blueprint",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Greater_Lens",
+          "scope": "Market blueprint price (200,000 Credits) and Second Dream prerequisite",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Exact blueprint path, Credit price, and non-consumable recipe status",
+          "version": "Pinned ExportRecipes.json"
+        }
+      ],
+      "fingerprint": "5ae8b615e379dea846554243ac812687c1403bff0a001b938d912012625731cc"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/EntratiWristGunBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/EntratiWristGunBlueprint|data:node/deimos/armatus",
+        "items:/Lotus/Types/Recipes/Weapons/EntratiWristGunBlueprint|data:vendor/sanctum/loid"
+      ],
+      "scope": "All current acquisition methods for the Armatus / Research Dante item",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Armatus Rotation B blueprint drop chance",
+          "version": "Published drop tables"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+          "scope": "Research Dante Vessel Capillaries offering price and prerequisites",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Update 35.5 Armatus and Research Dante weapon acquisition",
+          "version": "Update 35.5"
+        }
+      ],
+      "fingerprint": "d3b1838c69fe805c480858c2da509f5afd888d514dde362aa522db2cef51330e"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/EntFistIncarnonBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/EntFistIncarnonBlueprint|data:node/deimos/armatus",
+        "items:/Lotus/Types/Recipes/Weapons/EntFistIncarnonBlueprint|data:vendor/sanctum/loid"
+      ],
+      "scope": "All current acquisition methods for the Armatus / Research Dante item",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Armatus Rotation B blueprint drop chance",
+          "version": "Published drop tables"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+          "scope": "Research Dante Vessel Capillaries offering price and prerequisites",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Update 35.5 Armatus and Research Dante weapon acquisition",
+          "version": "Update 35.5"
+        }
+      ],
+      "fingerprint": "07f371edf4dd71c2de45d8692d18f6ad8288426df3e9bd35ee9bc612275b365d"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint|data:node/deimos/armatus",
+        "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint|data:vendor/sanctum/loid"
+      ],
+      "scope": "All current acquisition methods for the Armatus / Research Dante item",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Armatus Rotation B blueprint drop chance",
+          "version": "Published drop tables"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+          "scope": "Research Dante Vessel Capillaries offering price and prerequisites",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Update 35.5 Armatus and Research Dante weapon acquisition",
+          "version": "Update 35.5"
+        }
+      ],
+      "fingerprint": "f47bfb888192c5c0580be0f224d24be9506a031453b959ada9ffad57b212cf83"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint|data:node/deimos/armatus",
+        "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint|data:vendor/sanctum/loid"
+      ],
+      "scope": "All current acquisition methods for the Armatus / Research Dante item",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Armatus Rotation B blueprint drop chance",
+          "version": "Published drop tables"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+          "scope": "Research Dante Vessel Capillaries offering price and prerequisites",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Update 35.5 Armatus and Research Dante weapon acquisition",
+          "version": "Update 35.5"
+        }
+      ],
+      "fingerprint": "428537cb2ad83e0a750d79bd5ff39aaae7baaa2dd4fe541e1f43dd9630af951d"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileDeadEndSecret",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileDeadEndSecret|data:vendor/sanctum/loid"
+      ],
+      "scope": "All current acquisition methods for the Armatus / Research Dante item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+          "scope": "Research Dante Vessel Capillaries offering price and permanent availability",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Update 35.5 Research Dante Loid shop offerings",
+          "version": "Update 35.5"
+        }
+      ],
+      "fingerprint": "f9fb1a7f4709a3ce6e7e7e9ab27c75a37be9354716f09509e5c6d6f270fda5ae"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileIntFailureMITW",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileIntFailureMITW|data:vendor/sanctum/loid"
+      ],
+      "scope": "All current acquisition methods for the Armatus / Research Dante item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?title=Loid_(Original)&oldid=2829422",
+          "scope": "Research Dante Vessel Capillaries offering price and permanent availability",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Update 35.5 Research Dante Loid shop offerings",
+          "version": "Update 35.5"
+        }
+      ],
+      "fingerprint": "2815c4d878c110e08104a9f09936a4e3ba3078b3cdadddf7b671ee13f061bb2a"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries",
+      "reviewKeys": [
+        "items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries|data:activity/armatus/demolisher-bonewidow",
+        "items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries|data:activity/armatus/demolisher-voidrig"
+      ],
+      "scope": "All current acquisition methods for the Armatus / Research Dante item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/index.php?title=Vessel_Capillaries&oldid=2817242",
+          "scope": "Demolisher Necramech Vessel Capillaries drop quantities on Normal and Steel Path Armatus",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+          "scope": "Update 35.5 Armatus Disruption Demolisher Vessel Capillaries drops",
+          "version": "Update 35.5"
+        }
+      ],
+      "fingerprint": "ad860f7ef8f175afecac5aef63c88acdaa6b016e0bfdaa4e8c7939088fca1e24"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericInfestedFishPartItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericInfestedFishPartItem|data:fishing/deimos/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "8fa5096e23daa351bdd13a440e070fa2674f2c8cfbc4b9f79df7a21fbe58cdd4"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericOrokinFishPartItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericOrokinFishPartItem|data:fishing/deimos/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "673e5843955c2a2944fd6872629c345d358abfac2fcb299261e21f40fc41e0f6"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericSharedFishPartItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericSharedFishPartItem|data:fishing/deimos/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "d1daad1d2473ac0be6dc8bd0bcfc1c39cf8bf9b567ce7322838589b9c924afda"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishAPartItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishAPartItem|data:fishing/deimos/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "84d2fb402dd6d92d2977a157dcfd9a4982460f6548e63b60ca84e71cb970ff12"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishBPartItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishBPartItem|data:fishing/deimos/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "ec51241db2e76ebaef31194adc99254ade8277c0ed34f714d1e1a1a2a827a5a4"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishCPartItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishCPartItem|data:fishing/deimos/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "7d44df5ae6254cd2986f30bc02708e9b781b0e2644df9aa116865e0bebad96f5"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishDPartItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishDPartItem|data:fishing/deimos/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "19415078053c79f7a668cf881991e99b718000d364d31c612b6390a7405009b5"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishEPartItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishEPartItem|data:fishing/deimos/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "db6fc68df574bd810c989bc574483286bc237472275a555c2983b85c10fa869e"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishAPartItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishAPartItem|data:fishing/deimos/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "793568c1d7dfd205cd47be97514b982b187981df3981449d92fcc6933b55c338"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem|data:fishing/deimos/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "5805c66e439f6aa8ff28ce6acce7e4c9c04c007853f4611c585d0c5dfd7727a7"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishCPartItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishCPartItem|data:fishing/deimos/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "26a6eb15c9c367f0d35c505fce1134d61a8357e331632b1d9b00631cd71eff93"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishMeatItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishMeatItem|data:fishing/cetus/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "3214dcf3c71e9f5300e41228fc88e71e822a721f85fef893bde64ea51fd1ead8"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishOilItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishOilItem|data:fishing/cetus/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "cb9a067dcc9bb44ad7b6d2b716b9633dd4bc39e5b8278ecf8b61980747f3fc80"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishAnoscopicSensorItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishAnoscopicSensorItem|data:fishing/fortuna/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "9acc50a76a78a18f85fa8d98066340551a699bcb7ad43f8612ae6ec60356367a"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishExaBrainItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishExaBrainItem|data:fishing/fortuna/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "cec7a560e0ead24bfbc5c0f31c01766e5dbac6fa8fb08dad6e9d91a76e74eb53"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishMuonBatteryItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishMuonBatteryItem|data:fishing/fortuna/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "84f715aad3f5e844542f294d1de47ee91ac1bbe9ab3d7a4baa31cdb7ce20e486"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishParralelBiodeItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishParralelBiodeItem|data:fishing/fortuna/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "59480ea48e1e80f233ae2ac0d86677babc3205ac161ebf17e7b9df312c4f41e5"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishRotobladeItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishRotobladeItem|data:fishing/fortuna/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "5f8803ff4de38c24e17020fd3122e15e5523e43cdf2169690bac84aeeeca52c1"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishThermalLaserItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishThermalLaserItem|data:fishing/fortuna/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "df565fd836fdadb43f7206d3b64bb645352904b42e4b1dba29a41151f249b106"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishVenedoCaseItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishVenedoCaseItem|data:fishing/fortuna/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "60c56e4e6d6fde54cfa9055e16adb107f42272ac382dfa6267b0ded8439a080b"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/GenericFishScrapItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Solaris/FishParts/GenericFishScrapItem|data:fishing/fortuna/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "4a4042defe73fb7e58f117adeadac550f86b4d8df7dcd8bbd2e9e693c86a3f66"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishDissipatorCoilItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishDissipatorCoilItem|data:fishing/fortuna/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "a0697bed5258d98ecb723b4d5a3f99abd5fa7c430cf33309dcf46f246eacc594"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishNeuralRelayItem",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishNeuralRelayItem|data:fishing/fortuna/processing"
+      ],
+      "scope": "All current fish processing acquisition routes for the item",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Exact fish species, sizes, processing NPC, and guaranteed part yield",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "fingerprint": "4bb5c911282b644cfb44fe0ebed6e634c8723bf3713d1333c2f2578868dde442"
     }
   ]
 }

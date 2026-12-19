@@ -475,6 +475,17 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "The Circuit")) return "rotational";
     if (route.sourceKind === "vendor" && route.context.rotation
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Incarnon")) return "rotational";
+    if (route.sourceId === "data:vendor/relay/ergo-glast" && route.sourceKind === "vendor"
+        && route.availability === "available" && route.context.rotation === "Ergo Glast four-day rotation"
+        && route.costs.length === 1 && route.costs[0]?.currencyId === "items:/Lotus/Types/Items/MiscItems/GranumBucks"
+        && route.costs[0]?.amount === 40
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Ergo Glast" && e.confidence === "verified")) return "rotational";
+    if (route.sourceId === "data:lich/kuva" && route.sourceKind === "other" && route.availability === "available"
+        && route.prerequisites.some(p => p.id === "activity_kuva_lich")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 26: The Old Blood" && e.confidence === "verified")) return "permanent";
+    if (route.sourceId === "data:lich/tenet" && route.sourceKind === "other" && route.availability === "available"
+        && route.prerequisites.some(p => p.id === "activity_sister_of_parvos")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 30.5: Sisters of Parvos" && e.confidence === "verified")) return "permanent";
 
     if (route.sourceKind === "mission" && route.context.gameMode === "Skirmish"
         && ["data:node/uranus/scorias-angel", "data:node/uranus/the-kuva-wytch"].includes(route.sourceId)
