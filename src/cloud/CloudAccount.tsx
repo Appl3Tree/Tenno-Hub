@@ -36,11 +36,12 @@ export function CloudBoundary({ children }: { children: ReactNode }) {
                 <p className="text-sm">{view.message}</p>
                 {view.phase === "choose" && <>
                     <p className="text-sm text-[color:var(--wf-text-muted)]">
-                        {view.conflict ? "Choose a version to keep. The other version will be replaced in this account." : "Copy this device’s local progress to your account, or begin with a new profile. Your guest data stays on this device."}
+                        {view.recovery ? "Replacing cloud progress will overwrite this account’s current profile. The guest copy will remain on this device." : view.conflict ? "Choose a version to keep. The other version will be replaced in this account." : "Copy this device’s local progress to your account, or begin with a new profile. Your guest data stays on this device."}
                     </p>
+                    {view.recovery && <p className="text-sm">Guest profile {view.recovery.displayName || "Unnamed"} · MR {view.recovery.masteryRank ?? "—"} · {view.recovery.inventoryEntries} inventory entries</p>}
                     <div className="flex flex-wrap gap-2">
-                        {view.hasCloud && <button className={button} onClick={() => cloudSync.choose("cloud")}>Use cloud progress</button>}
-                        <button className={button} onClick={() => cloudSync.choose("local")}>{view.conflict ? "Keep pending local changes" : "Copy local progress"}</button>
+                        {view.hasCloud && <button className={button} onClick={() => cloudSync.choose("cloud")}>{view.recovery ? "Keep current cloud progress" : "Use cloud progress"}</button>}
+                        <button className={button} onClick={() => cloudSync.choose("local")}>{view.recovery ? "Replace cloud with guest profile" : view.conflict ? "Keep pending local changes" : "Copy local progress"}</button>
                         {!view.hasCloud && <button className={button} onClick={() => cloudSync.choose("new")}>Start fresh</button>}
                     </div>
                 </>}
@@ -138,6 +139,7 @@ export function CloudAccountControl() {
                     <button className={button} type="button" onClick={() => changeMode("signin")}>Cancel</button>
                 </form>}
                 {view.message.startsWith("Cloud save failed") && <button className={button} disabled={busy} onClick={() => { void cloudSync.flush(); }}>Retry sync</button>}
+                <button className={button} disabled={busy || view.saving || view.message !== "Synced"} onClick={() => { setError(cloudSync.reviewGuest() ? "" : "No recoverable guest profile was found on this device."); }}>Review local guest profile</button>
                 <button className={button} disabled={busy || view.saving} onClick={() => { void signOut(); }}>Sign out</button>
             </> : <>
                 <p className="text-sm">Sign in to save your progress and use it across devices.</p>
