@@ -11,6 +11,7 @@ import {
     replaceDirectoriesAtomically,
     validateDropDataAggregateMatches,
     validateDropDataJsonFile,
+    validatePublicExportJson,
 } from "../lib/externalDataPipeline";
 import {
     buildResolvedWarframeItemsAll,
@@ -373,5 +374,33 @@ describe("safe dataset replacement", () => {
 
         await expect(readFile(path.join(targetA, "value.json"), "utf8")).resolves.toBe("old-items");
         await expect(readFile(path.join(targetB, "value.json"), "utf8")).resolves.toBe("old-drops");
+    });
+
+    it("accepts array-valued ExportEnemies.json droptables pools and rejects malformed droptables", async () => {
+        expect(() => validatePublicExportJson("ExportEnemies.json", {
+            agents: { "/Lotus/Types/Enemies/Grineer/Lancer": { name: "Lancer" } },
+            avatars: { "/Lotus/Types/Enemies/Grineer/LancerAvatar": { name: "Lancer" } },
+            droptables: {
+                "/Lotus/Types/DropTables/AcolyteDropTable": [
+                    { type: "mod", chance: 1, items: [{ type: "/Lotus/Upgrades/Mods/Test", probability: 1 }] },
+                ],
+            },
+        })).not.toThrow();
+
+        expect(() => validatePublicExportJson("ExportEnemies.json", {
+            agents: { "/Lotus/Types/Enemies/Grineer/Lancer": { name: "Lancer" } },
+            avatars: { "/Lotus/Types/Enemies/Grineer/LancerAvatar": { name: "Lancer" } },
+            droptables: {
+                "/Lotus/Types/DropTables/Broken": [{ type: "mod" }],
+            },
+        })).toThrow(/invalid entry in droptables/);
+
+        const rawDir = path.resolve(process.cwd(), "external/warframe-public-export-plus/raw");
+        const files = (await readdir(rawDir)).filter((name) => name.endsWith(".json") && !name.startsWith("."));
+        expect(files.length).toBeGreaterThanOrEqual(20);
+        for (const fileName of files) {
+            const parsed = JSON.parse(await readFile(path.join(rawDir, fileName), "utf8"));
+            expect(() => validatePublicExportJson(fileName, parsed), fileName).not.toThrow();
+        }
     });
 });

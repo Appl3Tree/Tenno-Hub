@@ -403,3 +403,70 @@ export async function makeSiblingStageDir(targetDir: string): Promise<string> {
     await mkdir(parent, { recursive: true });
     return await mkdtemp(path.join(parent, ".tenno-stage-"));
 }
+
+function isValidEnemyDropTableEntries(entry: unknown): boolean {
+    if (!Array.isArray(entry)) return false;
+    for (const pool of entry) {
+        if (!pool || typeof pool !== "object" || Array.isArray(pool)) return false;
+        const record = pool as Record<string, unknown>;
+        if (typeof record.type !== "string" || typeof record.chance !== "number" || !Array.isArray(record.items)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+export function validatePublicExportJson(fileName: string, value: unknown): void {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+        throw new Error(`${fileName}: expected a path-keyed JSON object`);
+    }
+    const records = value as Record<string, unknown>;
+    if (Object.keys(records).length === 0) throw new Error(`${fileName}: source map is empty`);
+    if (fileName === "dict.en.json") {
+        for (const [key, label] of Object.entries(records)) {
+            if (!key || typeof label !== "string") {
+                throw new Error(`${fileName}: invalid English localization entry`);
+            }
+        }
+        return;
+    }
+    if (fileName === "ExportEnemies.json" || fileName === "ExportCodex.json") {
+        if (fileName === "ExportEnemies.json" && (!records.agents || !records.avatars)) {
+            throw new Error(`${fileName}: missing agent or avatar map`);
+        }
+        for (const [group, entries] of Object.entries(records)) {
+            if (!entries || typeof entries !== "object" || Array.isArray(entries)) {
+                throw new Error(`${fileName}: invalid group ${group}`);
+            }
+            for (const [entryPath, entry] of Object.entries(entries)) {
+                if (!/^\/(Lotus|EE)\//.test(entryPath)) {
+                    throw new Error(`${fileName}: invalid entry in ${group}`);
+                }
+                if (fileName === "ExportEnemies.json" && group === "droptables") {
+                    if (!isValidEnemyDropTableEntries(entry)) {
+                        throw new Error(`${fileName}: invalid entry in ${group}`);
+                    }
+                    continue;
+                }
+                if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+                    throw new Error(`${fileName}: invalid entry in ${group}`);
+                }
+            }
+        }
+        return;
+    }
+    if (fileName === "ExportSyndicates.json") {
+        for (const [tag, entry] of Object.entries(records)) {
+            if (!tag || !entry || typeof entry !== "object" || Array.isArray(entry) ||
+                !String((entry as Record<string, unknown>).uniqueName ?? "").startsWith("/Lotus/Syndicates/")) {
+                throw new Error(`${fileName}: invalid syndicate definition`);
+            }
+        }
+        return;
+    }
+    for (const [key, record] of Object.entries(records)) {
+        if (!key.startsWith("/Lotus/") || !record || typeof record !== "object" || Array.isArray(record)) {
+            throw new Error(`${fileName}: invalid Lotus-path export record`);
+        }
+    }
+}
