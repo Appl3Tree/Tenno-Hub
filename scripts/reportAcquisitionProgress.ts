@@ -105,6 +105,7 @@ const report = {
         implementedRouteChangesIncludingMigrations: added + removed + changed,
         dailyTributeWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:daily-tribute-warframe-blueprint/")).length,
         normalCircuitWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:normal-circuit-warframe-blueprint/")).length,
+        nokkoBlueprintsReviewed: routes.filter(r => r.sourceId === "data:vendor/fortuna/nightcap" && r.evidence.some(e => e.dataset === "Warframe Wiki: Nokko acquisition")).length,
         narinBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:narin-melica/")).length,
         lavosBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:lavos-father/")).length,
         kullervoBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:kullervo-archive/")).length,

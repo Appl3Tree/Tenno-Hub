@@ -488,6 +488,14 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: PvP and Duelling")
             ? "permanent" : "unknown";
     }
+    if (route.availability === "available" && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Nokko(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
+        && route.prerequisites.some(p => p.id === "quest_the_new_war")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 40: The Vallis Undermind" && e.confidence === "verified")
+        && ((route.sourceKind === "mission" && route.sourceId.startsWith("data:transient/nokko-") && !!route.context.stageLabel)
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/fortuna/nightcap"
+                && route.prerequisites.some(p => p.id === "syndicate_nightcap" && p.minimum === 4)
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Nokko acquisition" && e.confidence === "verified"))))
+        return "permanent";
     if (route.sourceKind === "mission" && route.availability === "available"
         && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Narin(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
         && ["halako-perimeter", "the-greenway", "everview-arc", "tuvul-commons", "oro-works"].some(n => route.sourceId === "data:node/zariman/" + n)

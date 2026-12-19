@@ -8942,6 +8942,348 @@
         }
       ],
       "fingerprint": "b9b429a1f81a2fffe7d6c021cb089e4e8c0777a05fda29f18ffe6b23a39c0d94"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-weed-the-gardens-rewards",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:vendor/fortuna/nightcap",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-critter-liberation-rewards-steel-path",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-critter-liberation-rewards",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-weed-the-gardens-rewards-steel-path",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-corporate-restructuring-steel-path",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-corporate-restructuring-rewards"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "fingerprint": "494b600b5ed3922c0334f0bb89e447a7cf2577a095a153aa5b68107831cedb09"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint|data:transient/nokko-critter-liberation-rewards",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint|data:transient/nokko-critter-liberation-rewards-steel-path",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint|data:vendor/fortuna/nightcap"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Chassis Uncommon reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Chassis Uncommon reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Chassis Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Chassis Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "d096a699c0022423d392af169221cd49d71f7e4164961bdcbb89a28e39b105e8"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint|data:transient/nokko-weed-the-gardens-rewards-steel-path",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint|data:vendor/fortuna/nightcap",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint|data:transient/nokko-weed-the-gardens-rewards"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Neuroptics Uncommon reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Neuroptics Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Neuroptics Uncommon reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Neuroptics Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "fingerprint": "bf4428d7dc112d8a35df9ac7aa63390fcf8f952472988bf8b0d2d7ed0930498c"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint|data:transient/nokko-corporate-restructuring-rewards",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint|data:transient/nokko-corporate-restructuring-steel-path",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint|data:vendor/fortuna/nightcap"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Systems Uncommon reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Systems Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Systems Uncommon reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Dynamic Location Rewards"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+          "scope": "Deepmines bounty completion rewards, unlock order and Nightcap ranks",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Nokko Systems Rare reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "fingerprint": "9fc3eda1fb316b768c83e16af1819ec7487f8bccd5c2cb242188554909bd9669"
     }
   ]
 }

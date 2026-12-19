@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,243 are fully verified, including 322 acquisition dispositions and 921 non-item dispositions. 23,312 remain unverified. 12,959 lack a recorded direct method or recipe. Ledger completion is 5.062%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,247 are fully verified, including 326 acquisition dispositions and 921 non-item dispositions. 23,308 remain unverified. 12,959 lack a recorded direct method or recipe. Ledger completion is 5.078%. The source queue is 14 of 840 verified.
 
 The exact-key detector reports 0 groups. The contextual audit finds 39 quantity-distinct collisions and 0 unresolved same-context groups. Broader cross-source semantic clearance remains open. There are 3,471 unknown-chance routes, including 185 explicitly unpublished chances. 1 documented probability lead remains, with conflicting evidence for the Deimos Juggernaut.
 
-Narin's four blueprints now have documented Zariman mission and Melica exchange routes. The main blueprint has two 8.89% completion rewards; component rotations are 4.23%, 4.6% and 8.33%. The Melica offers cost 400 or 130 Entropic Kuva. The Warframe blueprint queue is 60 of 66 verified.
+Nokko's four blueprints now have 22 verified routes covering Normal and Steel Path completion rarity pools and Nightcap's Gardener exchanges. The official patch confirms one common, uncommon and rare reward per completion. The Warframe blueprint queue is 61 of 66 verified.
 
-The programmatic baseline comparison records 14,499 added, 8,196 removed and 30,586 changed route IDs, totaling 53,281 changes including migrations. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+The programmatic baseline comparison records 14,499 added, 8,196 removed and 30,608 changed route IDs, totaling 53,303 changes including migrations. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Current batch and next task: investigate Nokko's Normal and Steel Path bounty rewards and Nightcap exchanges, preserving distinct quantity and rotation opportunities. Continue the remaining Warframe, catalog and source queues. The optimizer queue remains unchanged.
+Current batch and next task: investigate Oraxia's Normal and Steel Path Duviri Murmur Invasion rewards, chest opportunities and access conditions. Continue the remaining Warframe, catalog and source queues. The optimizer queue remains unchanged.
 
 Reproduce with npx tsx scripts/buildAcquisitionSemanticReview.ts --check and npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

@@ -1,0 +1,1673 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:1c2e78fcc2bdb12a8f46b672",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.05,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:455dab4f3ba5be641012f983",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Nightcap",
+            "rationale": "The named vendor listing resolves to one exact catalog identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Nightcap",
+              "recordKey": "Nightcap offerings",
+              "field": "vendor, rank, and offering cost",
+              "sourceUrl": "https://wiki.warframe.com/w/Nightcap",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/fortuna/nightcap",
+          "sourceKind": "vendor",
+          "context": {
+            "vendorId": "data:vendor/fortuna/nightcap",
+            "locationLabel": "Buy from Nightcap (Fortuna Airlock)",
+            "variant": "Syndicate rank 4",
+            "availabilityWindow": "Blueprint"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "known",
+          "inputs": [
+            {
+              "itemId": "items:/Lotus/Types/Items/MiscItems/MushroomFood",
+              "count": 240
+            }
+          ],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "syndicate-rank",
+              "id": "syndicate_nightcap",
+              "minimum": 4
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Nightcap",
+              "recordKey": "Nightcap offerings",
+              "field": "vendor, rank, and offering cost",
+              "sourceUrl": "https://wiki.warframe.com/w/Nightcap",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:4de46eb6f8530f2fdb4bbdf2",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-critter-liberation-rewards-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards (Steel Path)/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.08,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:5bc47e4adca5dafb50b713bc",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-critter-liberation-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.05,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:9f797986df4522af0d809731",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards (Steel Path)/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.08,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:a1bbe2b5aca522601742421e",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-corporate-restructuring-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring (Steel Path)/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.08,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:a64c1491421d4f9afcb7a721",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-corporate-restructuring-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring Rewards/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.05,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "7832ed60da945087564fa5a7b8ee90df",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "3e392e0e21e433db0f46405d6a1d7ca3f3cba27d607e97431355691a6f2a7bea",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-weed-the-gardens-rewards",
+          "fingerprint": "6c33ad2ad3453f11c7eaf330e5c29d6678570336e94e82c6168857d99b62b7d1"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:vendor/fortuna/nightcap",
+          "fingerprint": "137a6e2cc76925f499ba058a25c352d38cb978fdbeb1d57beb89a4c59762cbdd"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-critter-liberation-rewards-steel-path",
+          "fingerprint": "745fde5f6c5408dcdbc792b54612b93cee0d18bd3b329bed98e8774189381719"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-critter-liberation-rewards",
+          "fingerprint": "9c794771fbeb4b09659d14c9879f2ba91463f4945fe92277e7584251399747df"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-weed-the-gardens-rewards-steel-path",
+          "fingerprint": "f37b8a66bf370d4e98e0aba9b8494fb631e253295a223c694bfd42d6345435a4"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-corporate-restructuring-steel-path",
+          "fingerprint": "0fa056006e2567c06cc4c189180166bf5daf7078f3d752880a7a2cbb4af3797f"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint|data:transient/nokko-corporate-restructuring-rewards",
+          "fingerprint": "873dd5ed3ced618889307aa60f5f943133f0e66af59a8609f826217ee1fc1daf"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:1883373316bc11cfe8766ac4",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-critter-liberation-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards/B",
+            "rotation": "B"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.025,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "bccd610c113fe4a445f15763d57ae23c",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "bccd610c113fe4a445f15763d57ae23c",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:39d6daa17ea56453797590c2",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-critter-liberation-rewards-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards (Steel Path)/B",
+            "rotation": "B"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.05,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "bccd610c113fe4a445f15763d57ae23c",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "bccd610c113fe4a445f15763d57ae23c",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:5f2fcf20f923eda8268b4a81",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-critter-liberation-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "bccd610c113fe4a445f15763d57ae23c",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "bccd610c113fe4a445f15763d57ae23c",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:92d57dc44a95ce52aa203fa6",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-critter-liberation-rewards-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Critter Liberation Rewards (Steel Path)/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "bccd610c113fe4a445f15763d57ae23c",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "bccd610c113fe4a445f15763d57ae23c",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:e90e0663fed4d715ca5ea686",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Nightcap",
+            "rationale": "The named vendor listing resolves to one exact catalog identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Nightcap",
+              "recordKey": "Nightcap offerings",
+              "field": "vendor, rank, and offering cost",
+              "sourceUrl": "https://wiki.warframe.com/w/Nightcap",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/fortuna/nightcap",
+          "sourceKind": "vendor",
+          "context": {
+            "vendorId": "data:vendor/fortuna/nightcap",
+            "locationLabel": "Buy from Nightcap (Fortuna Airlock)",
+            "variant": "Syndicate rank 4",
+            "availabilityWindow": "Blueprint"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "known",
+          "inputs": [
+            {
+              "itemId": "items:/Lotus/Types/Items/MiscItems/MushroomFood",
+              "count": 160
+            }
+          ],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "syndicate-rank",
+              "id": "syndicate_nightcap",
+              "minimum": 4
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Nightcap",
+              "recordKey": "Nightcap offerings",
+              "field": "vendor, rank, and offering cost",
+              "sourceUrl": "https://wiki.warframe.com/w/Nightcap",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "5ce6a0880ce291358f607e53a377313620ed0dd16ed028f7b5c5167679e28c3a",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint|data:transient/nokko-critter-liberation-rewards",
+          "fingerprint": "e1c611c77f26b7493ac7cc4114733d01fcbdc8a0f0df48d7fc3f6ab470c1fed0"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint|data:transient/nokko-critter-liberation-rewards-steel-path",
+          "fingerprint": "62a4a21883646e8ef7e6a524ab16d4642e895499b8e02d8f870e4d7667386de3"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint|data:vendor/fortuna/nightcap",
+          "fingerprint": "7a5e90cc462c0f84d25df101034d3e7e96dee47f7bd75574a3e3f8f1fca6c4c6"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:405fa53a08dca98f1c7adb2c",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards (Steel Path)/B",
+            "rotation": "B"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.05,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "30ef4b11a6fa8c13ca403ea44298e246",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "30ef4b11a6fa8c13ca403ea44298e246",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:4e6d9ad239b7c6389ac37a20",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Nightcap",
+            "rationale": "The named vendor listing resolves to one exact catalog identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Nightcap",
+              "recordKey": "Nightcap offerings",
+              "field": "vendor, rank, and offering cost",
+              "sourceUrl": "https://wiki.warframe.com/w/Nightcap",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/fortuna/nightcap",
+          "sourceKind": "vendor",
+          "context": {
+            "vendorId": "data:vendor/fortuna/nightcap",
+            "locationLabel": "Buy from Nightcap (Fortuna Airlock)",
+            "variant": "Syndicate rank 4",
+            "availabilityWindow": "Blueprint"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "known",
+          "inputs": [
+            {
+              "itemId": "items:/Lotus/Types/Items/MiscItems/MushroomFood",
+              "count": 160
+            }
+          ],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "syndicate-rank",
+              "id": "syndicate_nightcap",
+              "minimum": 4
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Nightcap",
+              "recordKey": "Nightcap offerings",
+              "field": "vendor, rank, and offering cost",
+              "sourceUrl": "https://wiki.warframe.com/w/Nightcap",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:540b2cb2af7104474b3465d7",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "30ef4b11a6fa8c13ca403ea44298e246",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "30ef4b11a6fa8c13ca403ea44298e246",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:a1e467e690c2c38177892a39",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards/B",
+            "rotation": "B"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.025,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "30ef4b11a6fa8c13ca403ea44298e246",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "30ef4b11a6fa8c13ca403ea44298e246",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:add64c6c41014a0a7fd443db",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-weed-the-gardens-rewards-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Weed The Gardens Rewards (Steel Path)/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "30ef4b11a6fa8c13ca403ea44298e246",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "30ef4b11a6fa8c13ca403ea44298e246",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "1281af6ac0426cac027bfe4d717653beed4a9c1026b45ad5f9861e2ad8f2bbb0",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint|data:transient/nokko-weed-the-gardens-rewards-steel-path",
+          "fingerprint": "1ff7bb56cd745f43f43a5c8f70280264e1ef5eef04c0e881659cd66016f1bea1"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint|data:vendor/fortuna/nightcap",
+          "fingerprint": "423e996e70d4a286a3699f375e443b0f3d14189b2a0df197f9b656fb35521888"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint|data:transient/nokko-weed-the-gardens-rewards",
+          "fingerprint": "8ffcbe6ae37b0fc2405957746efddaa2aa1443dd68be65520f61e80dd6bc5c0d"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:3d9efe43a6d86cf98a1268fe",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-corporate-restructuring-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring Rewards/B",
+            "rotation": "B"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.025,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "fbbe43f6cf48c774d9a0ec4a4f6ccc37",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "fbbe43f6cf48c774d9a0ec4a4f6ccc37",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:6e0c20800e3d3e97bad6146d",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-corporate-restructuring-rewards",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring Rewards/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "fbbe43f6cf48c774d9a0ec4a4f6ccc37",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "fbbe43f6cf48c774d9a0ec4a4f6ccc37",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:7d63898c133fab7896fdd810",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-corporate-restructuring-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring (Steel Path)/B",
+            "rotation": "B"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.05,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "fbbe43f6cf48c774d9a0ec4a4f6ccc37",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "fbbe43f6cf48c774d9a0ec4a4f6ccc37",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:c783038e1abed8c6948abe64",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "Warframe Wiki: Nightcap",
+            "rationale": "The named vendor listing resolves to one exact catalog identity.",
+            "evidence": {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Nightcap",
+              "recordKey": "Nightcap offerings",
+              "field": "vendor, rank, and offering cost",
+              "sourceUrl": "https://wiki.warframe.com/w/Nightcap",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/fortuna/nightcap",
+          "sourceKind": "vendor",
+          "context": {
+            "vendorId": "data:vendor/fortuna/nightcap",
+            "locationLabel": "Buy from Nightcap (Fortuna Airlock)",
+            "variant": "Syndicate rank 4",
+            "availabilityWindow": "Blueprint"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "inputDisposition": "known",
+          "inputs": [
+            {
+              "itemId": "items:/Lotus/Types/Items/MiscItems/MushroomFood",
+              "count": 160
+            }
+          ],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "syndicate-rank",
+              "id": "syndicate_nightcap",
+              "minimum": 4
+            }
+          ],
+          "availability": "available",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Nightcap",
+              "recordKey": "Nightcap offerings",
+              "field": "vendor, rank, and offering cost",
+              "sourceUrl": "https://wiki.warframe.com/w/Nightcap",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:edf8d090625312132b08d504",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Nokko Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/transientRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:transient/nokko-corporate-restructuring-steel-path",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "transientRewards/Nokko: Corporate Restructuring (Steel Path)/C",
+            "rotation": "C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.1,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "fbbe43f6cf48c774d9a0ec4a4f6ccc37",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+              "recordKey": "fbbe43f6cf48c774d9a0ec4a4f6ccc37",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Dynamic Location Rewards",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "8aadbf5e7f115d2240fb7e1d3ee944d0902a52191a28c2501ebeb7c7546f1f00",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint|data:transient/nokko-corporate-restructuring-rewards",
+          "fingerprint": "31fc108a83b496fc1ccebb1b2d4b48ba9e3632e8e6c783c849fb608e8fb5e3de"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint|data:transient/nokko-corporate-restructuring-steel-path",
+          "fingerprint": "71b56d7bbd431dc5207d35d2647f6e371a25b8a9947834e0f7fc1fc5c4c17a16"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint|data:vendor/fortuna/nightcap",
+          "fingerprint": "7deff124e47a3d6bb18097fb68b7eece679de4c04af8c84c13edf3e67818cc45"
+        }
+      ]
+    }
+  ]
+}
