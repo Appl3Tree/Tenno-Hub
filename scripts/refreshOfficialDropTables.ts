@@ -20,5 +20,5 @@ if (!parsed.sections.Missions || !parsed.sections.Relics || parsed.rows.length <
 }
 const sha256 = createHash("sha256").update(html).digest("hex");
 const snapshot = gzipSync(JSON.stringify({ schemaVersion: 1, source: OFFICIAL_DROP_TABLE_URL, sha256, ...parsed }), { level: 9 });
-await writeFileAtomically("scripts/data/official-drop-rows.v1.json.gz", snapshot);
+await writeFileAtomically("scripts/data/official-drop-rows.current.v1.json.gz", snapshot);
 console.log(JSON.stringify({ sha256, rows: parsed.rows.length, sections: parsed.sections }, null, 2));

@@ -93,6 +93,7 @@ jobs:
             external/warframe-items/raw \
             external/warframe-public-export-plus/raw \
             scripts/data/official-drop-rows.v1.json.gz \
+            scripts/data/official-drop-rows.current.v1.json.gz \
             scripts/data/wiki-circuit-rewards.v1.json \
             public/data \
             src/data/_generated
