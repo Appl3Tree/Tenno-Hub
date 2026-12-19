@@ -646,6 +646,153 @@
       "price": 20000,
       "result": "/Lotus/Weapons/Tenno/LongGuns/RepeatingCrossbow/RepeatingCrossbow",
       "consumed": true
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint",
+      "name": "Amphis Blueprint",
+      "page": "Amphis",
+      "revision": 2785129,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Melee/Staff/GrnStaff",
+      "consumed": true,
+      "multiSources": [
+        "data:junction/ceres-jupiter",
+        "data:market/credits"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint",
+      "name": "Penta Blueprint",
+      "page": "Penta",
+      "revision": 2814711,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/GrenadeLauncher",
+      "consumed": true,
+      "multiSources": [
+        "data:junction/europa-saturn",
+        "data:market/credits"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint",
+      "name": "Lecta Blueprint",
+      "page": "Lecta",
+      "revision": 2785140,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Corpus/Melee/Whip/CorpusWhipWeapon",
+      "consumed": true,
+      "multiSources": [
+        "data:junction/saturn-uranus",
+        "data:market/credits"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
+      "name": "Gammacor Blueprint",
+      "page": "Gammacor",
+      "revision": 2817273,
+      "price": 35000,
+      "result": "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray",
+      "consumed": true,
+      "multiSources": [
+        "data:junction/uranus-neptune",
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint",
+      "name": "Drakgoon Blueprint",
+      "page": "Drakgoon",
+      "revision": 2814682,
+      "price": 30000,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrineerFlakCannon/FlakCannon",
+      "consumed": true,
+      "multiSources": [
+        "data:junction/neptune-pluto",
+        "data:market/credits"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint",
+      "name": "Mire Blueprint",
+      "page": "Mire",
+      "revision": 2677244,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Infested/Melee/Swords/Mire/MireSword",
+      "consumed": true,
+      "multiSources": [
+        "data:junction/pluto-sedna",
+        "data:market/credits"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
+      "name": "Fang Blueprint",
+      "page": "Fang",
+      "revision": 2789888,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Tenno/Melee/DualDagger/DualDagger",
+      "consumed": true,
+      "multiSources": [
+        "data:junction/sedna-eris",
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
+      "name": "Kraken Blueprint",
+      "page": "Kraken",
+      "revision": 2785056,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Grineer/GrineerPistol/GrnHeavyPistol",
+      "consumed": true,
+      "multiSources": [
+        "data:junction/mars-phobos",
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint",
+      "name": "Vulkar Blueprint",
+      "page": "Vulkar",
+      "revision": 2814724,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrineerSniperRifle/GrnSniperRifle",
+      "consumed": true,
+      "multiSources": [
+        "data:junction/mars-ceres",
+        "data:market/credits"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint",
+      "name": "Cestra Blueprint",
+      "page": "Cestra",
+      "revision": 2817265,
+      "price": 20000,
+      "result": "/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/CorpusMinigun",
+      "consumed": true,
+      "multiSources": [
+        "data:junction/jupiter-europa",
+        "data:market/credits"
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint",
+      "name": "Burston Blueprint",
+      "page": "Burston",
+      "revision": 2816876,
+      "price": 15000,
+      "result": "/Lotus/Weapons/Tenno/Rifle/BurstRifle",
+      "consumed": true,
+      "multiSources": [
+        "data:market/credits",
+        "data:node/duviri/endless-tier-6",
+        "data:quest/vors-prize"
+      ]
     }
   ]
 }

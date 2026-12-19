@@ -361,6 +361,61 @@
       "key": "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint|data:market/credits",
       "from": "c0a9c1865a6a701f51327a98caf5694790f301cc4c01827104ad37ae78db5262",
       "to": "f32a31b76c775837d791db21e8085d689612ec960207103f9957171387b31ec3"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint|data:market/credits",
+      "from": "b74fdd9b07e45632350b13c6d9bc9401d0bf1a9972a243d44f898623e477efdb",
+      "to": "829797bf9df9cef751c0abedac612dbcc7be7087df94bb77f0e445a2a94bcc17"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint|data:market/credits",
+      "from": "4af8ec75713c7d027ac3c6e78eace6f5e6dbb79e6ae2549beb51ecff7514ceee",
+      "to": "7430cec87413670359cc262313662070ba9c0f3454781a941df2754afbed4a8f"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint|data:market/credits",
+      "from": "6ea0e88a659efd7aa5476d687e123f23b81ad8d233c040a563b19c582e6154a0",
+      "to": "54c6fd3ff5b4a099c40e66abb00e38cd5361bd04c5c9f5eb4e5b74fef00e8661"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:market/credits",
+      "from": "3e11141d420a2aa1aa2ed7dde4911eef6716d03139cbfcede06df9aabbd9c941",
+      "to": "0b6b131c2db489a9c1406e7bd94f544a3777921c80d98caa2b223bc986b1df33"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint|data:market/credits",
+      "from": "6007aa7cc86fc06bf971349393423d2dd82d483fab6c423e0182e1a001634301",
+      "to": "b12f104f056eeafe4cc3ba54a546861c4edc84772e4a37eed9ae6ceffffcf7da"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint|data:market/credits",
+      "from": "39f76a056afb272d681d57ad44b77cae4e9bb2fc307cdcdc8edcf306eca2cb1c",
+      "to": "c9e012b96d201b39200dcb32e3a4d8d74714e981a2ee4e4ca7a2c0770b8b93c9"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:market/credits",
+      "from": "1e973dedc5ac63ca5f2eb155eb6e7f856592818cf3209f171f5abada372763cd",
+      "to": "181eff46f3ca14ff224aa209e1e77185b343a65e50409a3b7dbfd40b7d31b7d8"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:market/credits",
+      "from": "9952ab1b608cbf899da8b2b9417d147f9c459035e65120eb14052426467d6562",
+      "to": "5747f24794d59af977bd3024b4827a9347af70ddc5ca42d29af2cb8f26d62171"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint|data:market/credits",
+      "from": "19ccc18f680041086fdab1b8ee746ea7c2d5dd61b81fbc4a1d8fd64087810a33",
+      "to": "6f4fae7bb077c0eb98f6ab203500739db832f1558f0d4c34d99ba17f48aa681b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint|data:market/credits",
+      "from": "9bfe639d6ae98fd731835db02d99c3e0decb9d74ef32cef7363d27b47f1f1fbe",
+      "to": "b98451d39562dbd3ec25ef466dfa352a514e5945aa908457bb4ba32b6dd7255f"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:market/credits",
+      "from": "67c4eb0d056a4c25f25a1f02b14704795c56fcbdeaa026a2ad1089399d0e06da",
+      "to": "82a3bccbd4ab61e88fee8fe0ecf25d83769c3965bcded567e3682a4f99652a08"
     }
   ]
 }

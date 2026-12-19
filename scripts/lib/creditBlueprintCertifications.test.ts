@@ -11,10 +11,11 @@ describe("credit blueprint acquisitions", () => {
     it("checks exact results, prices and purchase prerequisites", () => {
         auditCreditBlueprintCertifications(routes, bytes);
         for (const entry of snapshot.entries) {
-            const route = routes.find(r => r.rewardItemId === entry.itemId)!;
+            const route = routes.find(r => r.rewardItemId === entry.itemId && r.sourceId === "data:market/credits")!;
             expect(route.prerequisitesDisposition).toBe("known");
             expect(route.prerequisites).toEqual([]);
             expect(route.costs).toEqual([{ currencyId: "currency:credits", amount: entry.price }]);
+            if ("multiSources" in entry) expect(routes.filter(r => r.rewardItemId === entry.itemId).map(r => r.sourceId).sort()).toEqual(entry.multiSources);
         }
     });
     it("rejects duplicate or altered purchases", () => {

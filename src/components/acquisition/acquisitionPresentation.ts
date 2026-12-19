@@ -37,6 +37,7 @@ export function acquisitionRouteGroup(route: AcquisitionRoute): "current" | "own
     if (route.id.startsWith("route:syandana-tennogen/") && route.evidence.some(e => e.dataset === "Warframe: TennoGen 101")) return "platform";
     if (route.sourceKind === "relic" && route.context.baseRelicId) return "owned";
     if (route.id === "route:vors-prize/burston-blueprint") return "limited";
+    if (route.evidence.some(e => e.field === "Normal Circuit Tier 6 blueprint reward and chance")) return "limited";
     if (route.context.availabilityWindow === "One-time Junction completion"
         && route.evidence.some(e => e.dataset === "Warframe Update 39: Junction completion rewards")) return "limited";
     const availability = classifyRouteAvailability(route);

@@ -3361,6 +3361,316 @@
         }
       ],
       "fingerprint": "e1b7b753e2c44027d0e77157cdc774b10c13a819f6b09496b6996a8a21d14dcf"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint|data:junction/ceres-jupiter"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Amphis?oldid=2785129",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785129"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/ceres-jupiter",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "3247fbb8c88880d32c3caff21290e7a412fe5f871a1fec86f3613d17cc2fb483"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint|data:junction/europa-saturn"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Penta?oldid=2814711",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2814711"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/europa-saturn",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "7da8d2d8e482d859f4ad358a6b4c2a00141bdc3303c7125afbeef30863d25409"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint|data:junction/saturn-uranus"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Lecta?oldid=2785140",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785140"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/saturn-uranus",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "70a755b60e0c37f3f37b90a72592b9770ecfda7dc5cb5f08c0f1510e853802aa"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:junction/uranus-neptune"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Gammacor?oldid=2817273",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817273"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/uranus-neptune",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "31704ae86305d2f5123ff585a94b6caae7decd9f0d1e93f6e19d69adc706a974"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint|data:junction/neptune-pluto"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Drakgoon?oldid=2814682",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2814682"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/neptune-pluto",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "cfe9a2383db6fad90885789358c878c03dbab5dd7751cbd672b400c52a06ee2a"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint|data:junction/pluto-sedna"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Mire?oldid=2677244",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2677244"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/pluto-sedna",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "078e987681071f52714c0ba8ce59256a7ebda383c5a6e6ecf5a19a10ebff9dec"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:junction/sedna-eris"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fang?oldid=2789888",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2789888"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/sedna-eris",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "c0b02b73ed3cb9d1dabd9507b28060983812ca9d892a535cf89b6e57302c71c3"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:junction/mars-phobos"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Kraken?oldid=2785056",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785056"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/mars-phobos",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "59a525335b28c5b811241798527422729031d6d5e1e1c3edd50a0fde89521059"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint|data:junction/mars-ceres"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Vulkar?oldid=2814724",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2814724"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/mars-ceres",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "d340c9f2b91af8eff5ed74d431cca1878368268ef4a534003c78b461267753eb"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint|data:junction/jupiter-europa"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Cestra?oldid=2817265",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817265"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/jupiter-europa",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "f0ce08e6674a640047c51ec3089d4464341e8a0ea7d80448035447ae7bf81509"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:node/duviri/endless-tier-6",
+        "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:quest/vors-prize"
+      ],
+      "scope": "All documented Market, Circuit and one-time blueprint methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Burston?oldid=2816876",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2816876"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-5",
+          "scope": "Distinct documented reward opportunity: data:quest/vors-prize",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "fingerprint": "6ee848b52009aac6080ad065fdbf7c0ad40207915b3eb1d8104c42b11d1cc514"
     }
   ]
 }

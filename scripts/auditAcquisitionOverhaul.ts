@@ -1776,7 +1776,7 @@ for (const recipe of Object.values(auditRecipes).flat()) {
 }
 if (candidate) {
     if (creditBlueprintMigrations?.schemaVersion !== 1 || !creditBlueprintMigrations.reason
-        || creditBlueprintByKey.size !== 72) throw new Error("Invalid credit blueprint review migrations.");
+        || creditBlueprintByKey.size !== 83) throw new Error("Invalid credit blueprint review migrations.");
     for (const m of creditBlueprintMigrations.migrations) {
         const group = routeFacts.get(m.key) as AcquisitionRoute[] | undefined;
         const previous = group?.map(r => ({ ...r, prerequisitesDisposition: "unknown",
@@ -1794,7 +1794,11 @@ for (const certificate of certifications.items) {
     if (certifiedItems.has(certificate.itemId) || !itemRoutes.length || itemRecipes.length || !certificate.evidence?.length
         || JSON.stringify(keys) !== JSON.stringify([...certificate.reviewKeys].sort())
         || keys.some(key => reviewsByKey.get(key)?.status !== "verified")
-        || itemRoutes.some(route => !(classifyRouteAvailability(route) === "permanent" || (route.id.startsWith("route:normal-circuit-augment/") && classifyRouteAvailability(route) === "rotational")) || route.chance.kind !== "known"
+        || itemRoutes.some(route => !(classifyRouteAvailability(route) === "permanent"
+            || (route.id.startsWith("route:normal-circuit-augment/") && classifyRouteAvailability(route) === "rotational")
+            || (route.id.startsWith("route:junction-weapon-reward/") && route.evidence.some(e => e.dataset === "Warframe Update 39: Junction completion rewards"))
+            || (route.id === "route:vors-prize/burston-blueprint" && route.evidence.some(e => e.dataset === "Warframe Hotfix 36.0.5"))
+            || (route.sourceId === "data:node/duviri/endless-tier-6" && route.evidence.some(e => e.field === "Normal Circuit Tier 6 blueprint reward and chance"))) || route.chance.kind !== "known"
             || route.quantityMin === null || route.quantityMax === null
             || !["none", "known"].includes(route.inputDisposition) || !["none", "known"].includes(route.costsDisposition)
             || !["none", "known"].includes(route.prerequisitesDisposition))

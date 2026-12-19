@@ -671,3 +671,7 @@ All 29 published Tier 6 blueprint slots retain their exact identities and 1.03% 
 ## Junction and quest weapon grant checkpoint
 
 Thirteen Junction rewards and the Burston quest inbox are now recorded with exact identities and one-time access. Three Junction rewards are built weapons. Candidate audit, focused tests, scoped lint and progress checks pass.
+
+## Multi-method weapon blueprint checkpoint
+
+Eleven exact blueprints now have complete scoped reviews for their distinct Market, Circuit and Junction or quest opportunities. Candidate audit, six focused tests, scoped ESLint, TypeScript and progress checks pass. One-time rewards remain excluded from repeatable farming recommendations.

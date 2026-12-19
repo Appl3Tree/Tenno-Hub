@@ -15,19 +15,25 @@ export function reconcileCreditBlueprintCertifications(routes: readonly Acquisit
     for (const entry of snapshot.entries) {
         const path = entry.itemId.slice("items:".length), recipe = recipes[path];
         const matches = routes.filter(r => r.rewardItemId === entry.itemId);
-        const route = matches[0];
+        const multiSources = "multiSources" in entry ? entry.multiSources : undefined;
+        const route = matches.find(r => r.sourceId === "data:market/credits");
+        if (multiSources && (JSON.stringify(matches.map(r => r.sourceId).sort()) !== JSON.stringify(multiSources)
+            || matches.filter(r => r !== route).some(r => !r.evidence.some(e => e.source === "official"
+                && ["Warframe Update 39: Junction completion rewards", "Warframe Hotfix 36.0.5", "Digital Extremes published drop tables"].includes(e.dataset)))))
+            throw new Error("Review additional blueprint sources: " + entry.itemId);
         const consumed = "consumed" in entry && entry.consumed === true;
         if (consumed) {
             const proof = weaponEvidence.get(entry.itemId);
             const title = entry.page.replaceAll("_", " ");
             const lines = proof?.acquisitionExcerpt?.split("\n").map(l => l.trim()).filter(Boolean) ?? [];
-            if (!proof || !["certified", "ready for review"].includes(proof.status) || !proof.structuralCheck
+            if (!proof || (!multiSources && (!["certified", "ready for review"].includes(proof.status) || !proof.structuralCheck))
                 || proof.revision !== entry.revision || proof.wikiTitle !== title || proof.result !== entry.result
-                || proof.price !== entry.price || lines[0] !== "The " + title + "'s blueprint can be purchased from the [[Market]]."
-                || lines[1] !== "{{BuildAutomatic|type=Weapon}}" || recipe?.tradable !== false)
+                || proof.price !== entry.price || (multiSources ? !proof.acquisitionExcerpt?.includes("[[Market]]")
+                    : lines[0] !== "The " + title + "'s blueprint can be purchased from the [[Market]].")
+                || !proof.acquisitionExcerpt?.includes("{{BuildAutomatic|type=Weapon}}") || recipe?.tradable !== false)
                 throw new Error("Review pinned weapon blueprint evidence: " + entry.itemId);
         }
-        if (matches.length !== 1 || !route || route.sourceId !== "data:market/credits" || route.rewardAlias.value !== entry.name
+        if ((!multiSources && matches.length !== 1) || !route || route.sourceId !== "data:market/credits" || route.rewardAlias.value !== entry.name
             || recipe?.creditsCost !== entry.price || recipe.excludeFromMarket || recipe.resultType !== entry.result
             || recipe.consumeOnUse !== ("consumed" in entry && entry.consumed === true) || route.costs.length !== 1 || route.costs[0]?.currencyId !== "currency:credits"
             || route.costs[0].amount !== entry.price || route.inputs.length || route.prerequisites.length

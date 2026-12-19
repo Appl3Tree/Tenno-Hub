@@ -26,7 +26,7 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "125b66e9592a8a3ddeb63e079f9c946a85d6b81dd4d1aed5f51c70cba8b3c639",
+  "routeSnapshotSha256": "855f86d703d9de4d15c8929bdf9f27ed4b4de5a8e5afd34f4e30e91dbc22aba2",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
@@ -71,8 +71,8 @@
     },
     "prerequisites": {
       "partially-known": 24163,
-      "unknown": 21779,
-      "known": 6712,
+      "unknown": 21768,
+      "known": 6723,
       "none": 60
     },
     "quantity": {
@@ -1036,8 +1036,8 @@
       "verified": 14
     },
     "verifiedNonItemEntities": 921,
-    "verifiedAcquisitionItems": 157,
-    "fieldReviews": 12420,
+    "verifiedAcquisitionItems": 168,
+    "fieldReviews": 12424,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,11 +1053,11 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4093,
-    "reviewedRoutes": 15192,
+    "reviewedRoutes": 15196,
     "itemStatuses": {
       "pending": 18777,
-      "in progress": 4697,
-      "verified": 1078,
+      "in progress": 4686,
+      "verified": 1089,
       "blocked": 3
     },
     "queuedItems": 24555,

@@ -36488,14 +36488,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -36517,11 +36518,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Amphis Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Amphis?oldid=2785129",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785129"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/ceres-jupiter",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "b74fdd9b07e45632350b13c6d9bc9401d0bf1a9972a243d44f898623e477efdb"
+      "fingerprint": "829797bf9df9cef751c0abedac612dbcc7be7087df94bb77f0e445a2a94bcc17"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint|data:market/credits",
@@ -37908,14 +37924,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -37937,11 +37954,31 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Kraken Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kraken?oldid=2785056",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785056"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/mars-phobos",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "9952ab1b608cbf899da8b2b9417d147f9c459035e65120eb14052426467d6562"
+      "fingerprint": "5747f24794d59af977bd3024b4827a9347af70ddc5ca42d29af2cb8f26d62171"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint|data:market/credits",
@@ -38564,14 +38601,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -38593,11 +38631,31 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Burston Blueprint at items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Burston?oldid=2816876",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2816876"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-5",
+          "scope": "Distinct documented reward opportunity: data:quest/vors-prize",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "67c4eb0d056a4c25f25a1f02b14704795c56fcbdeaa026a2ad1089399d0e06da"
+      "fingerprint": "82a3bccbd4ab61e88fee8fe0ecf25d83769c3965bcded567e3682a4f99652a08"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint|data:market/credits",
@@ -38684,14 +38742,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -38713,11 +38772,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Penta Blueprint at items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Penta?oldid=2814711",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2814711"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/europa-saturn",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "4af8ec75713c7d027ac3c6e78eace6f5e6dbb79e6ae2549beb51ecff7514ceee"
+      "fingerprint": "7430cec87413670359cc262313662070ba9c0f3454781a941df2754afbed4a8f"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint|data:market/credits",
@@ -39816,14 +39890,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -39845,11 +39920,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Cestra Blueprint at items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cestra?oldid=2817265",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817265"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/jupiter-europa",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "9bfe639d6ae98fd731835db02d99c3e0decb9d74ef32cef7363d27b47f1f1fbe"
+      "fingerprint": "b98451d39562dbd3ec25ef466dfa352a514e5945aa908457bb4ba32b6dd7255f"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint|data:market/credits",
@@ -40104,14 +40194,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -40133,11 +40224,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Vulkar Blueprint at items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vulkar?oldid=2814724",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2814724"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/mars-ceres",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "19ccc18f680041086fdab1b8ee746ea7c2d5dd61b81fbc4a1d8fd64087810a33"
+      "fingerprint": "6f4fae7bb077c0eb98f6ab203500739db832f1558f0d4c34d99ba17f48aa681b"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint|data:market/credits",
@@ -40396,14 +40502,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":35000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -40425,11 +40532,31 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Gammacor Blueprint at items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Gammacor?oldid=2817273",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817273"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/uranus-neptune",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "3e11141d420a2aa1aa2ed7dde4911eef6716d03139cbfcede06df9aabbd9c941"
+      "fingerprint": "0b6b131c2db489a9c1406e7bd94f544a3777921c80d98caa2b223bc986b1df33"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint|data:market/credits",
@@ -40660,14 +40787,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":20000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -40689,11 +40817,31 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Fang Blueprint at items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fang?oldid=2789888",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2789888"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/sedna-eris",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "1e973dedc5ac63ca5f2eb155eb6e7f856592818cf3209f171f5abada372763cd"
+      "fingerprint": "181eff46f3ca14ff224aa209e1e77185b343a65e50409a3b7dbfd40b7d31b7d8"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint|data:market/credits",
@@ -41596,14 +41744,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":15000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -41625,11 +41774,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Mire Blueprint at items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mire?oldid=2677244",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2677244"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/pluto-sedna",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "39f76a056afb272d681d57ad44b77cae4e9bb2fc307cdcdc8edcf306eca2cb1c"
+      "fingerprint": "c9e012b96d201b39200dcb32e3a4d8d74714e981a2ee4e4ca7a2c0770b8b93c9"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint|data:market/credits",
@@ -42229,14 +42393,15 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -42258,25 +42423,41 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Drakgoon Blueprint at items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Drakgoon?oldid=2814682",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2814682"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/neptune-pluto",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "6007aa7cc86fc06bf971349393423d2dd82d483fab6c423e0182e1a001634301"
+      "fingerprint": "b12f104f056eeafe4cc3ba54a546861c4edc84772e4a37eed9ae6ceffffcf7da"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint|data:market/credits",
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
-      "disposition": "Exact exported recipe and Market price reconciled",
+      "status": "verified",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "quantity": "1",
         "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
         "cost": "[{\"currencyId\":\"currency:credits\",\"amount\":30000}]",
         "access": "[] (unknown)",
-        "availability": "Market offer"
+        "availability": "Market offer",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
@@ -42298,11 +42479,26 @@
           "url": "https://wiki.warframe.com/w/index.php?oldid=2808502",
           "scope": "Market listing Â· Lecta Blueprint at items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint",
           "version": "revision:2808502"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lecta?oldid=2785140",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785140"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/saturn-uranus",
+          "version": "Pinned source snapshot"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
+      "nextAction": "Recheck pinned evidence when the source changes.",
       "reviewedAt": "2026-12-16",
-      "fingerprint": "6ea0e88a659efd7aa5476d687e123f23b81ad8d233c040a563b19c582e6154a0"
+      "fingerprint": "54c6fd3ff5b4a099c40e66abb00e38cd5361bd04c5c9f5eb4e5b74fef00e8661"
     },
     {
       "key": "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint|data:market/credits",
@@ -124561,20 +124757,36 @@
       ],
       "fingerprint": "b47b071fb92f2a66af12d23590658c5f6cc6fb6c18d0d15d99825ea08ff60333",
       "scope": "official-one-time-weapon-reward",
-      "status": "in progress",
-      "nextAction": "Review the other acquisition methods for this identity.",
-      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "status": "verified",
+      "nextAction": "Recheck pinned evidence when the source changes.",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "routeIds": "[\"route:junction-weapon-reward/jupiter\"]",
         "quantity": "1",
         "chance": "Guaranteed on completion",
-        "availability": "One-time completion; claim state untracked"
+        "availability": "One-time completion; claim state untracked",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Official completion reward and identity",
           "version": "Update notes"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Amphis?oldid=2785129",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785129"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/ceres-jupiter",
+          "version": "Pinned source snapshot"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -124588,20 +124800,36 @@
       ],
       "fingerprint": "555c87a00ebbf9955dbbbd83cbd9d36f900edddf8ca702e0dc669395ed76d3ae",
       "scope": "official-one-time-weapon-reward",
-      "status": "in progress",
-      "nextAction": "Review the other acquisition methods for this identity.",
-      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "status": "verified",
+      "nextAction": "Recheck pinned evidence when the source changes.",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "routeIds": "[\"route:junction-weapon-reward/saturn\"]",
         "quantity": "1",
         "chance": "Guaranteed on completion",
-        "availability": "One-time completion; claim state untracked"
+        "availability": "One-time completion; claim state untracked",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Official completion reward and identity",
           "version": "Update notes"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Penta?oldid=2814711",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2814711"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/europa-saturn",
+          "version": "Pinned source snapshot"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -124615,20 +124843,36 @@
       ],
       "fingerprint": "3f06bc542263d843229b84941f75db6b0c8e53a75d8339a383a9ed819b3ef8bf",
       "scope": "official-one-time-weapon-reward",
-      "status": "in progress",
-      "nextAction": "Review the other acquisition methods for this identity.",
-      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "status": "verified",
+      "nextAction": "Recheck pinned evidence when the source changes.",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "routeIds": "[\"route:junction-weapon-reward/uranus\"]",
         "quantity": "1",
         "chance": "Guaranteed on completion",
-        "availability": "One-time completion; claim state untracked"
+        "availability": "One-time completion; claim state untracked",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Official completion reward and identity",
           "version": "Update notes"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lecta?oldid=2785140",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785140"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/saturn-uranus",
+          "version": "Pinned source snapshot"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -124642,20 +124886,41 @@
       ],
       "fingerprint": "fea576ab369d7aa5d01ce7904fafc47fb6aa1eae22015ee78746100a7cbe8aff",
       "scope": "official-one-time-weapon-reward",
-      "status": "in progress",
-      "nextAction": "Review the other acquisition methods for this identity.",
-      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "status": "verified",
+      "nextAction": "Recheck pinned evidence when the source changes.",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "routeIds": "[\"route:junction-weapon-reward/neptune\"]",
         "quantity": "1",
         "chance": "Guaranteed on completion",
-        "availability": "One-time completion; claim state untracked"
+        "availability": "One-time completion; claim state untracked",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Official completion reward and identity",
           "version": "Update notes"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Gammacor?oldid=2817273",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817273"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/uranus-neptune",
+          "version": "Pinned source snapshot"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -124669,20 +124934,36 @@
       ],
       "fingerprint": "ae6ca69cc896d7e16a6c5c93f8943e76507036cb0268d9886dfc29f891c58e1f",
       "scope": "official-one-time-weapon-reward",
-      "status": "in progress",
-      "nextAction": "Review the other acquisition methods for this identity.",
-      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "status": "verified",
+      "nextAction": "Recheck pinned evidence when the source changes.",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "routeIds": "[\"route:junction-weapon-reward/pluto\"]",
         "quantity": "1",
         "chance": "Guaranteed on completion",
-        "availability": "One-time completion; claim state untracked"
+        "availability": "One-time completion; claim state untracked",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Official completion reward and identity",
           "version": "Update notes"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Drakgoon?oldid=2814682",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2814682"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/neptune-pluto",
+          "version": "Pinned source snapshot"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -124696,20 +124977,36 @@
       ],
       "fingerprint": "b30882230447340ec20445e6628ac85c8f2de34dc5a97dc493e85ea8176dadb8",
       "scope": "official-one-time-weapon-reward",
-      "status": "in progress",
-      "nextAction": "Review the other acquisition methods for this identity.",
-      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "status": "verified",
+      "nextAction": "Recheck pinned evidence when the source changes.",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "routeIds": "[\"route:junction-weapon-reward/eris\"]",
         "quantity": "1",
         "chance": "Guaranteed on completion",
-        "availability": "One-time completion; claim state untracked"
+        "availability": "One-time completion; claim state untracked",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Official completion reward and identity",
           "version": "Update notes"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mire?oldid=2677244",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2677244"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/pluto-sedna",
+          "version": "Pinned source snapshot"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -124723,20 +125020,41 @@
       ],
       "fingerprint": "5e896f953e0620c48e0b16adc6cdc164b55e6deaf1d76b255e2088398500adf5",
       "scope": "official-one-time-weapon-reward",
-      "status": "in progress",
-      "nextAction": "Review the other acquisition methods for this identity.",
-      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "status": "verified",
+      "nextAction": "Recheck pinned evidence when the source changes.",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "routeIds": "[\"route:junction-weapon-reward/sedna\"]",
         "quantity": "1",
         "chance": "Guaranteed on completion",
-        "availability": "One-time completion; claim state untracked"
+        "availability": "One-time completion; claim state untracked",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Official completion reward and identity",
           "version": "Update notes"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Fang?oldid=2789888",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2789888"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/sedna-eris",
+          "version": "Pinned source snapshot"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -124750,20 +125068,41 @@
       ],
       "fingerprint": "ad13e7a273fc33320982f47df20de9e0ae3b15d37f246310a52dc8c2c108c8a0",
       "scope": "official-one-time-weapon-reward",
-      "status": "in progress",
-      "nextAction": "Review the other acquisition methods for this identity.",
-      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "status": "verified",
+      "nextAction": "Recheck pinned evidence when the source changes.",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "routeIds": "[\"route:junction-weapon-reward/phobos\"]",
         "quantity": "1",
         "chance": "Guaranteed on completion",
-        "availability": "One-time completion; claim state untracked"
+        "availability": "One-time completion; claim state untracked",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Official completion reward and identity",
           "version": "Update notes"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kraken?oldid=2785056",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785056"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/mars-phobos",
+          "version": "Pinned source snapshot"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -124777,20 +125116,36 @@
       ],
       "fingerprint": "34e9351ef64711d44647123e7aea1ea2bddbfe47a453bf9f02f936b81ca57b9e",
       "scope": "official-one-time-weapon-reward",
-      "status": "in progress",
-      "nextAction": "Review the other acquisition methods for this identity.",
-      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "status": "verified",
+      "nextAction": "Recheck pinned evidence when the source changes.",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "routeIds": "[\"route:junction-weapon-reward/ceres\"]",
         "quantity": "1",
         "chance": "Guaranteed on completion",
-        "availability": "One-time completion; claim state untracked"
+        "availability": "One-time completion; claim state untracked",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Official completion reward and identity",
           "version": "Update notes"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vulkar?oldid=2814724",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2814724"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/mars-ceres",
+          "version": "Pinned source snapshot"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -124804,20 +125159,36 @@
       ],
       "fingerprint": "6228f3580b37909a7e93cdd4782a0f6f2e7fd3528932048c4b279df6d25d8eb5",
       "scope": "official-one-time-weapon-reward",
-      "status": "in progress",
-      "nextAction": "Review the other acquisition methods for this identity.",
-      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "status": "verified",
+      "nextAction": "Recheck pinned evidence when the source changes.",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "routeIds": "[\"route:junction-weapon-reward/europa\"]",
         "quantity": "1",
         "chance": "Guaranteed on completion",
-        "availability": "One-time completion; claim state untracked"
+        "availability": "One-time completion; claim state untracked",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Official completion reward and identity",
           "version": "Update notes"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cestra?oldid=2817265",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817265"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/jupiter-europa",
+          "version": "Pinned source snapshot"
         }
       ],
       "reviewedAt": "2026-12-18"
@@ -124831,23 +125202,204 @@
       ],
       "fingerprint": "ca34f250503659654387178b3684a77c73357c23d193ceabf4de31a723e13a79",
       "scope": "official-one-time-weapon-reward",
-      "status": "in progress",
-      "nextAction": "Review the other acquisition methods for this identity.",
-      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "status": "verified",
+      "nextAction": "Recheck pinned evidence when the source changes.",
+      "disposition": "Distinct documented blueprint acquisition",
       "fields": {
         "routeIds": "[\"route:vors-prize/burston-blueprint\"]",
         "quantity": "1",
         "chance": "Guaranteed on completion",
-        "availability": "One-time completion; claim state untracked"
+        "availability": "One-time completion; claim state untracked",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
       },
       "evidence": [
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/36-0-5",
           "scope": "Official completion reward and identity",
           "version": "Update notes"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Burston?oldid=2816876",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2816876"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-5",
+          "scope": "Distinct documented reward opportunity: data:quest/vors-prize",
+          "version": "Pinned source snapshot"
         }
       ],
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:23e22c2714c5a80fceb51139\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Gammacor?oldid=2817273",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2817273"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/uranus-neptune",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e5ee0740a96b1c9bd56cae21b104a142efb19821e63107cca354b67613037982",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:f6dd2a12e66ca89965a350e0\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fang?oldid=2789888",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2789888"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/sedna-eris",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "659ec085ebe3b22a42a84958ddcafa09af97a47eb496a2a7aab1996686a285cf",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:819ac7822beb133b71512879\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Kraken?oldid=2785056",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2785056"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Distinct documented reward opportunity: data:junction/mars-phobos",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "714a1db65cac556296f465d26446a1e951f314db96bdf5d848148369c496940f",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:node/duviri/endless-tier-6",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint",
+      "sourceId": "data:node/duviri/endless-tier-6",
+      "scope": "normal-circuit-blueprint",
+      "status": "verified",
+      "fields": {
+        "routeIds": "[\"local-route:e08be64d1821fb581bc36f42\"]",
+        "quantity": "1",
+        "chance": "1.03% at weekly Tier 6",
+        "availability": "Weekly Normal Circuit after The Duviri Paradox",
+        "scope": "Exact reward identity, quantity, access, availability and alternatives reviewed."
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Burston?oldid=2816876",
+          "scope": "Blueprint acquisition methods and Market price",
+          "version": "revision:2816876"
+        },
+        {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
+          "scope": "Official recipe result and Credit price",
+          "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
+          "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-5",
+          "scope": "Distinct documented reward opportunity: data:quest/vors-prize",
+          "version": "Pinned source snapshot"
+        }
+      ],
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d88819b59abe9fa97788c6861e66cec3cf2984e5235cd01fe2b30e1eb1f57342",
+      "disposition": "Distinct documented blueprint acquisition",
+      "nextAction": "Recheck pinned evidence when the source changes."
     }
   ]
 }
