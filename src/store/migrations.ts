@@ -417,6 +417,11 @@ export function migrateToUserStateV2(raw: unknown): UserStateV2 | null {
         return data as UserStateV2;
     }
 
+    // A malformed versioned profile must never be treated as a legacy payload.
+    if (raw && typeof raw === "object" && "meta" in raw &&
+        raw.meta && typeof raw.meta === "object" && "schemaVersion" in raw.meta &&
+        raw.meta.schemaVersion === 2) return null;
+
     const v1 = UserStateV1Schema.safeParse(raw);
     if (v1.success) {
         const migrated: UserStateV2 = {
