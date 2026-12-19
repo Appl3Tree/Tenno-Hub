@@ -8468,6 +8468,66 @@
         }
       ],
       "fingerprint": "1f5568315a7d7baa3d96a1e16946d779194e8efab02d5ee542e679fa2e419de7"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusBlueprint|data:vendor/duviri/acrithis"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+          "scope": "Acrithis Kullervo's Archive exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "4c7e3df1403a865c412313676b8bfdfaed3b6d6e1b2cf71747f4f02a5c9b4133"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint|data:vendor/duviri/acrithis"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+          "scope": "Acrithis Kullervo's Archive exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "54338dbc5b92022714089118a41b42520a6780e807a76dc48adcc968c4b9b4a0"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint|data:vendor/duviri/acrithis"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+          "scope": "Acrithis Kullervo's Archive exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "96d3cd9517715a9166b9c9d31c9b3dfa38cb1731fe3067f820fe82cbfdda5a52"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint|data:vendor/duviri/acrithis"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+          "scope": "Acrithis Kullervo's Archive exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "145a05b3e64fd5c5391500d54c9649b919576fa89793d9cd7b01ae4727a8165f"
     }
   ]
 }

@@ -488,6 +488,12 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: PvP and Duelling")
             ? "permanent" : "unknown";
     }
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/duviri/acrithis" && route.availability === "available"
+        && route.context.variant === "Kullervo's Archive" && route.prerequisites.some(p => p.id === "quest_the_duviri_paradox")
+        && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricus(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 33.5: The Seven Crimes of Kullervo" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Kullervo acquisition" && e.confidence === "verified"))
+        return "permanent";
     if (route.sourceKind === "mission" && route.availability === "available" && route.context.stageLabel === "Final stage"
         && route.sourceId.startsWith("data:bounty/zariman/") && route.prerequisites.some(p => p.id === "quest_angels_of_the_zariman")
         && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Gyre(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)

@@ -105,6 +105,7 @@ const report = {
         implementedRouteChangesIncludingMigrations: added + removed + changed,
         dailyTributeWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:daily-tribute-warframe-blueprint/")).length,
         normalCircuitWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:normal-circuit-warframe-blueprint/")).length,
+        kullervoBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:kullervo-archive/")).length,
         gyreBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:gyre-zariman/")).length,
         follieBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:zorba-follie/")).length,
         cyteBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:cyte-amir/")).length,

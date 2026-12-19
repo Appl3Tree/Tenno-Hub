@@ -136640,6 +136640,130 @@
       "nextAction": "Recheck Zariman bounty tables when sources change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "72d7f85c958cb407b5d2afff25b15e9de1a1d50394dd3b9824e3b3b2fe205807"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusBlueprint|data:vendor/duviri/acrithis",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusBlueprint",
+      "sourceId": "data:vendor/duviri/acrithis",
+      "scope": "kullervo-blueprint",
+      "status": "verified",
+      "disposition": "Acrithis Kullervo’s Archive exchange",
+      "fields": {
+        "routeIds": "[\"route:kullervo-archive/29667f84c27c8ec2c8f3353e\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "15 Kullervo's Bane",
+        "prerequisites": "The Duviri Paradox",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+          "scope": "Acrithis Kullervo's Archive exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kullervo",
+          "scope": "Kullervo's Archive prices in Kullervo's Bane",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Acrithis' Kullervo's Archive prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6c11c31933511e542910d379b26a1a2dc78c0b33a75591f23be414793616fc02"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint|data:vendor/duviri/acrithis",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint",
+      "sourceId": "data:vendor/duviri/acrithis",
+      "scope": "kullervo-blueprint",
+      "status": "verified",
+      "disposition": "Acrithis Kullervo’s Archive exchange",
+      "fields": {
+        "routeIds": "[\"route:kullervo-archive/f4c868be2bd9431c6fab7815\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "9 Kullervo's Bane",
+        "prerequisites": "The Duviri Paradox",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+          "scope": "Acrithis Kullervo's Archive exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kullervo",
+          "scope": "Kullervo's Archive prices in Kullervo's Bane",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Acrithis' Kullervo's Archive prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "fd82656c1e5d2e176ef0a60850ff1c00af4a587b58b12a06a9e033a729cc368b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint|data:vendor/duviri/acrithis",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint",
+      "sourceId": "data:vendor/duviri/acrithis",
+      "scope": "kullervo-blueprint",
+      "status": "verified",
+      "disposition": "Acrithis Kullervo’s Archive exchange",
+      "fields": {
+        "routeIds": "[\"route:kullervo-archive/b468b25897ccb89fe8884975\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "9 Kullervo's Bane",
+        "prerequisites": "The Duviri Paradox",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+          "scope": "Acrithis Kullervo's Archive exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kullervo",
+          "scope": "Kullervo's Archive prices in Kullervo's Bane",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Acrithis' Kullervo's Archive prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "04c99e8dc4eaf7361b02d82811fb4c59748d4e4bdce96b49fcbc881bbac0cdd8"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint|data:vendor/duviri/acrithis",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint",
+      "sourceId": "data:vendor/duviri/acrithis",
+      "scope": "kullervo-blueprint",
+      "status": "verified",
+      "disposition": "Acrithis Kullervo’s Archive exchange",
+      "fields": {
+        "routeIds": "[\"route:kullervo-archive/47a2aa55f4d90c429790e6e1\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "9 Kullervo's Bane",
+        "prerequisites": "The Duviri Paradox",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+          "scope": "Acrithis Kullervo's Archive exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Kullervo",
+          "scope": "Kullervo's Archive prices in Kullervo's Bane",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Acrithis' Kullervo's Archive prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a7fa42c28c8dfd3e7c712f29b3981aa0403b01f981e14c573002e3f4fbba992e"
     }
   ]
 }

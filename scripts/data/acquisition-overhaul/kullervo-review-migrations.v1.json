@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusBlueprint",
+      "previousRoutes": [],
+      "from": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusBlueprint|data:vendor/duviri/acrithis",
+          "fingerprint": "6c11c31933511e542910d379b26a1a2dc78c0b33a75591f23be414793616fc02"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint",
+      "previousRoutes": [],
+      "from": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint|data:vendor/duviri/acrithis",
+          "fingerprint": "fd82656c1e5d2e176ef0a60850ff1c00af4a587b58b12a06a9e033a729cc368b"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint",
+      "previousRoutes": [],
+      "from": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint|data:vendor/duviri/acrithis",
+          "fingerprint": "04c99e8dc4eaf7361b02d82811fb4c59748d4e4bdce96b49fcbc881bbac0cdd8"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint",
+      "previousRoutes": [],
+      "from": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint|data:vendor/duviri/acrithis",
+          "fingerprint": "a7fa42c28c8dfd3e7c712f29b3981aa0403b01f981e14c573002e3f4fbba992e"
+        }
+      ]
+    }
+  ]
+}
