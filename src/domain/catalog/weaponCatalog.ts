@@ -2,11 +2,14 @@
 // Weapon data catalog built from All.json for the mod builder.
 
 import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
-import OVERFRAME_ITEMS_RAW from "../../../external/overframe-gg/items.json";
+import OVERFRAME_SUPPLEMENTS_RAW from "../../data/_generated/overframe-weapon-supplements.auto.json";
 import { ITEMS_CATALOG } from "./itemsCatalog";
 
 const ALL = ALL_RAW as Record<string, unknown>[];
-const OVERFRAME_ITEMS = OVERFRAME_ITEMS_RAW as Record<string, Record<string, unknown>>;
+const OVERFRAME_WEAPON_SUPPLEMENTS = OVERFRAME_SUPPLEMENTS_RAW as {
+    burstByPath: Record<string, { NumShots?: number; BurstCount?: number; BurstDelay?: number }>;
+    beastWeapons: Record<string, Record<string, unknown>>;
+};
 
 export type WeaponCategory = "Primary" | "Secondary" | "Melee" | "Arch-Gun" | "Arch-Melee" | "Companion";
 export type ModCompatName = "Rifle" | "Sniper" | "Shotgun" | "Pistol" | "Bow" | "Melee" | "Archgun" | "Archmelee";
@@ -1557,13 +1560,7 @@ function resolveAttackTrigger(uniqueName: string, attackName: string, attackInde
 }
 
 function resolveBurstBehavior(uniqueName: string): { count: number; delay?: number } | undefined {
-    const item = OVERFRAME_ITEMS[uniqueName];
-    const data = item?.data as Record<string, unknown> | undefined;
-    const behaviors = Array.isArray(data?.Behaviors) ? data.Behaviors as Record<string, unknown>[] : [];
-    const burstBehavior = behaviors.find((behavior) =>
-        String(behavior["state:Type"] ?? "").endsWith("WeaponBurstStateBehavior"),
-    );
-    const state = burstBehavior?.["state:WeaponBurstStateBehavior"] as Record<string, unknown> | undefined;
+    const state = OVERFRAME_WEAPON_SUPPLEMENTS.burstByPath[uniqueName];
     const count = Number(state?.NumShots ?? state?.BurstCount);
     const delay = Number(state?.BurstDelay);
     if (!Number.isInteger(count) || count <= 1) return undefined;
@@ -3491,7 +3488,7 @@ function parseOverframeAttackDamage(attackData: Record<string, unknown> | undefi
 }
 
 function buildOverframeBeastWeaponEntry(uniqueName: string): WeaponEntry | null {
-    const item = OVERFRAME_ITEMS[uniqueName];
+    const item = OVERFRAME_WEAPON_SUPPLEMENTS.beastWeapons[uniqueName];
     if (!item) return null;
 
     const name = String(item.name ?? "");
@@ -4193,7 +4190,7 @@ export function getWeaponCatalog(): WeaponEntry[] {
         });
     }
 
-    for (const [uniqueName] of Object.entries(OVERFRAME_ITEMS)) {
+    for (const uniqueName of Object.keys(OVERFRAME_WEAPON_SUPPLEMENTS.beastWeapons)) {
         if (seenUniqueNames.has(uniqueName)) continue;
         if (!uniqueName.includes("/BeastWeapons/")) continue;
         const fallback = buildOverframeBeastWeaponEntry(uniqueName);

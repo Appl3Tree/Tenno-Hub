@@ -48,7 +48,7 @@ export { emptyEffect, getUnmodeledDamageEffectLines } from "./modEffectUtils";
 import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
 import MODS_RAW from "../../data/_generated/mods-lean.auto.json";
 import MOD_ITEM_FALLBACKS from "../../data/modItemFallbacks.json";
-import OVERFRAME_MODS_RAW from "../../../external/overframe-gg/mods.json";
+import OVERFRAME_MODS_RAW from "../../data/_generated/overframe-builtin-stances.auto.json";
 import { ITEMS_CATALOG } from "./itemsCatalog";
 import {
     supportsStanceLikeMods,

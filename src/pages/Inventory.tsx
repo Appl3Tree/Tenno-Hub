@@ -1,20 +1,40 @@
 // ===== FILE: src/pages/Inventory.tsx =====
 // src/pages/Inventory.tsx
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   FULL_CATALOG,
   type CatalogId,
 } from "../domain/catalog/loadFullCatalog";
 import { OVERLEVEL_WEAPON_PATHS } from "../domain/catalog/overLevelWeapons";
 import { useTrackerStore } from "../store/store";
+import {
+  fmtBuildTime,
+  fmtPct,
+  fmtMult,
+  POLARITY_LABELS,
+  wikiUrl,
+  safeInt,
+  type TagFilterState,
+} from "./inventory/inventoryFormatters";
+import {
+  StatBox,
+  Label,
+  WikiLink,
+  TabButton,
+  SubTabButton,
+  PillButton,
+  SafeToSellModeButton,
+  SafeToSellRuleChip,
+  SafeToSellStatusPill,
+  FilterTagButton,
+} from "./inventory/InventoryDetailComponents";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
 import { describeAcquisitionPrerequisite } from "../components/acquisition/acquisitionPresentation";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
 import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
 import { useWorldStateData } from "../lib/useWorldStateData";
-import { WorkspaceAction, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { WorkspaceAction, WorkspaceHero, WorkspaceSection, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import {
   SAFE_TO_SELL_PROTECTION_META,
   buildWeaponIngredientIndex,
@@ -29,7 +49,6 @@ import {
   CollectionFilterDisclosure,
   CollectionFiltersToggle,
   CollectionModeBand,
-  CollectionModeButton,
   CollectionRefineBand,
   CollectionRefineGroup,
   CollectionScrollSurface,
@@ -155,7 +174,6 @@ type CompanionsTab =
   | "predasite"
   | "vulpaphyla";
 type WeaponClassTab = "all" | "primary" | "secondary" | "melee" | "companion";
-type TagFilterState = "include" | "exclude";
 
 function titleCase(s: string): string {
   if (!s) return s;
@@ -303,67 +321,6 @@ function isModularMasteryDriverPath(path: string): boolean {
   );
 }
 
-function fmtBuildTime(seconds: number): string {
-  if (seconds < 3600) return `${Math.round(seconds / 60)}m`;
-  if (seconds < 86400) return `${(seconds / 3600).toFixed(0)}h`;
-  return `${(seconds / 86400).toFixed(0)}d`;
-}
-
-function fmtPct(v: number): string {
-  return `${Math.round(v * 100)}%`;
-}
-function fmtMult(v: number): string {
-  return `${v.toFixed(1)}x`;
-}
-
-const POLARITY_LABELS: Record<string, string> = {
-  madurai: "Madurai (V)",
-  naramon: "Naramon (−)",
-  vazarin: "Vazarin (D)",
-  zenurik: "Zenurik (=)",
-  unairu: "Unairu (⬡)",
-  umbra: "Umbra (⬟)",
-};
-
-function StatBox({
-  label,
-  value,
-  color = "text-slate-200",
-}: {
-  label: string;
-  value: string | number;
-  color?: string;
-}) {
-  return (
-    <div className="rounded-[20px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-3">
-      <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-        {label}
-      </div>
-      <div className={["text-base font-semibold leading-tight", color].join(" ")}>{value}</div>
-    </div>
-  );
-}
-function Label({
-  children,
-  color = "text-slate-400",
-}: {
-  children: React.ReactNode;
-  color?: string;
-}) {
-  return (
-    <div
-      className={[
-        "mb-3 text-[11px] font-semibold uppercase tracking-[0.18em]",
-        color,
-      ].join(" ")}
-    >
-      {children}
-    </div>
-  );
-}
-
-/** Render a description string, replacing DT_ status tags and |VAR| placeholders */
-
 const DT_TO_IMG_INV: Record<string, string> = {
   dt_corrosive_color: "essentialcorrosiveglyph", dt_corrosive: "essentialcorrosiveglyph",
   dt_electricity_color: "electricmodbundleicon", dt_electricity: "electricmodbundleicon",
@@ -382,7 +339,7 @@ const DT_TO_IMG_INV: Record<string, string> = {
   dt_viral_color: "essentialviralglyph",         dt_viral: "essentialviralglyph",
 };
 
-function renderDesc(text: string, values?: Record<string, string | number>): React.ReactNode {
+function renderDesc(text: string, values?: Record<string, string | number>): ReactNode {
   const cleaned = text
     .replace(/\n/g, "\n")
     .replace(/<LINE_SEPARATOR>/g, " · ")
@@ -394,7 +351,7 @@ function renderDesc(text: string, values?: Record<string, string | number>): Rea
   const parts = cleaned.split(/(<DT_[A-Z_]+>|\|[A-Z_0-9]+\|)/);
   if (parts.length === 1) return <>{cleaned}</>;
 
-  const nodes: React.ReactNode[] = [];
+  const nodes: ReactNode[] = [];
   for (let i = 0; i < parts.length; i++) {
     const part = parts[i];
     if (part.startsWith("|") && part.endsWith("|")) {
@@ -433,169 +390,6 @@ function renderDesc(text: string, values?: Record<string, string | number>): Rea
   return <>{nodes}</>;
 }
 
-function wikiUrl(name: string): string {
-  return `https://wiki.warframe.com/w/${encodeURIComponent(name.trim().replace(/\s+/g, "_"))}`;
-}
-function WikiLink({ name }: { name: string }) {
-  return (
-    <a
-      href={wikiUrl(name)}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={`${name} on Warframe Wiki`}
-      onClick={(e) => e.stopPropagation()}
-      className="shrink-0 text-slate-600 hover:text-slate-300 transition-colors"
-      aria-label={`${name} wiki`}
-    >
-      <svg
-        className="w-3 h-3"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      >
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-        <polyline points="15 3 21 3 21 9" />
-        <line x1="10" y1="14" x2="21" y2="3" />
-      </svg>
-    </a>
-  );
-}
-
-function safeInt(v: unknown, fallback = 0): number {
-  const n = typeof v === "number" ? v : Number(v);
-  if (!Number.isFinite(n)) return fallback;
-  return Math.max(0, Math.floor(n));
-}
-
-function TabButton(props: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <CollectionModeButton active={props.active} onClick={props.onClick}>
-      {props.label}
-    </CollectionModeButton>
-  );
-}
-
-function SubTabButton(props: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return <WorkspaceSegmentedButton active={props.active} onClick={props.onClick} className="rounded-lg border border-slate-700 px-3 py-1.5 text-sm">{props.label}</WorkspaceSegmentedButton>;
-}
-
-function PillButton(props: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return <WorkspacePillButton label={props.label} active={props.active} onClick={props.onClick} />;
-}
-
-function SafeToSellModeButton(props: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      onClick={props.onClick}
-      className={[
-        "group flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left transition-all duration-200",
-        props.active
-          ? "border-cyan-700/60 bg-cyan-950/24 text-cyan-100 shadow-[0_0_0_1px_rgba(8,145,178,0.16)]"
-          : "border-slate-800/80 bg-slate-950/18 text-slate-300 hover:border-slate-700 hover:bg-slate-900/55",
-      ].join(" ")}
-    >
-      <span className="text-sm font-semibold">{props.label}</span>
-      <span
-        className={[
-          "h-2.5 w-2.5 rounded-full transition-all duration-200",
-          props.active
-            ? "bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.45)]"
-            : "bg-slate-700 group-hover:bg-slate-500",
-        ].join(" ")}
-      />
-    </button>
-  );
-}
-
-function SafeToSellRuleChip(props: {
-  label: string;
-  description: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      title={props.description}
-      onClick={props.onClick}
-      className={[
-        "group flex min-w-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-200",
-        props.active
-          ? "border-amber-700/45 bg-amber-950/18 text-amber-100 shadow-[0_0_0_1px_rgba(180,83,9,0.12)]"
-          : "border-slate-800/80 bg-slate-950/16 text-slate-300 hover:border-slate-700 hover:bg-slate-900/55",
-      ].join(" ")}
-    >
-      <span
-        className={[
-          "h-2.5 w-2.5 shrink-0 rounded-full transition-colors",
-          props.active ? "bg-amber-300 shadow-[0_0_10px_rgba(252,211,77,0.45)]" : "bg-slate-700 group-hover:bg-slate-500",
-        ].join(" ")}
-      />
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold leading-tight">{props.label}</span>
-      </span>
-      <span className={["shrink-0 text-[11px] font-medium uppercase tracking-[0.14em]", props.active ? "text-amber-200/80" : "text-slate-500 group-hover:text-slate-400"].join(" ")}>
-        {props.active ? "Keep" : "Allow"}
-      </span>
-    </button>
-  );
-}
-
-function SafeToSellStatusPill(props: {
-  tone: "safe" | "protected" | "neutral";
-  children: ReactNode;
-}) {
-  const toneClass =
-    props.tone === "safe"
-      ? "border-emerald-800/40 bg-emerald-950/20 text-emerald-200"
-      : props.tone === "protected"
-        ? "border-amber-800/40 bg-amber-950/20 text-amber-200"
-        : "border-slate-800 bg-slate-900/70 text-slate-300";
-  return <span className={["rounded-full border px-3 py-1.5 text-xs", toneClass].join(" ")}>{props.children}</span>;
-}
-
-function FilterTagButton(props: {
-  label: ReactNode;
-  state?: TagFilterState;
-  onClick: () => void;
-  title?: string;
-}) {
-  const state = props.state;
-  return (
-    <button
-      title={props.title}
-      className={[
-        "rounded-full px-3 py-1.5 text-sm border transition-colors",
-        state === "include"
-          ? "bg-slate-100 text-slate-900 border-slate-100"
-          : state === "exclude"
-            ? "bg-rose-950/30 text-rose-200 border-rose-800/70"
-            : "bg-slate-950/40 text-slate-200 border-slate-700 hover:bg-slate-900",
-      ].join(" ")}
-      onClick={props.onClick}
-    >
-      <span className={state === "exclude" ? "line-through decoration-rose-300/70" : undefined}>
-        {props.label}
-      </span>
-    </button>
-  );
-}
 
 type CategoryMeta = {
   main: string;

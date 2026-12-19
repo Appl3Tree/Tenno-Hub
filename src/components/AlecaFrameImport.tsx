@@ -16,7 +16,6 @@ import {
   type AlecaFrameReconciliationMode,
 } from "../utils/alecaFrameReconcile";
 import { exactAlecaFrameCatalogMatch } from "../utils/alecaFrameCatalogMatch";
-import { parseAlecaFrameRiven } from "../domain/rivenFingerprint";
 import { formatRivenStatValue, getCustomRivenStatDef } from "../domain/rivens";
 import { WorkspacePanel } from "./workspace/WorkspaceChrome";
 import { readAlecaFrameProgression } from "../utils/alecaFrameProgression";
@@ -128,6 +127,8 @@ export default function AlecaFrameImport() {
         decrypted,
         exactAlecaFrameCatalogMatch,
         async (entry, path, catalogId, index) => {
+          // Lazy-loaded on demand so AlecaFrameImport avoids statically bundling weaponCatalog.
+          const { parseAlecaFrameRiven } = await import("../domain/rivenFingerprint");
           const normalized = await parseAlecaFrameRiven(entry, path, catalogId, index);
           return { record: normalized.record, warnings: normalized.warnings };
         },

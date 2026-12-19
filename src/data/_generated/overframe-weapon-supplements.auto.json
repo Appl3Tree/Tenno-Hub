@@ -1,0 +1,737 @@
+{
+  "beastWeapons": {
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 90,
+                "DT_IMPACT": 0,
+                "DT_PUNCTURE": 0.5,
+                "DT_SLASH": 0.5,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.05,
+                "Type": "DT_PHYSICAL",
+                "UseNewFormat": 0
+              },
+              "criticalHitChance": 0.3,
+              "criticalHitDamageMultiplier": 2.5
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KAVAT_WEAPON"
+        ]
+      },
+      "name": "Adarza Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/ChesaPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 275,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.15,
+                "Type": "DT_IMPACT",
+                "UseNewFormat": 0
+              },
+              "criticalHitChance": 0.15,
+              "criticalHitDamageMultiplier": 1.5
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KUBROW_WEAPON"
+        ]
+      },
+      "name": "Chesa Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/CrescentVulpaphylaPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 100,
+                "DT_CORROSIVE": 0,
+                "DT_ELECTRICITY": 50,
+                "DT_EXPLOSION": 0,
+                "DT_FIRE": 0,
+                "DT_FREEZE": 0,
+                "DT_GAS": 0,
+                "DT_IMPACT": 0,
+                "DT_MAGNETIC": 0,
+                "DT_POISON": 0,
+                "DT_PUNCTURE": 50,
+                "DT_RADIANT": 0,
+                "DT_RADIATION": 0,
+                "DT_SLASH": 0,
+                "DT_VIRAL": 0,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.175,
+                "Type": "DT_PUNCTURE",
+                "UseNewFormat": 1
+              },
+              "criticalHitChance": 0.225,
+              "criticalHitDamageMultiplier": 2
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KAVAT_WEAPON"
+        ]
+      },
+      "name": "Crescent Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/HelminthPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 200,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.25,
+                "Type": "DT_SLASH",
+                "UseNewFormat": 0
+              },
+              "criticalHitChance": 0.075,
+              "criticalHitDamageMultiplier": 2.5
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KUBROW_WEAPON",
+          "HELMINTH_WEAPON"
+        ]
+      },
+      "name": "Helminth Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/HurasPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 350,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.05,
+                "Type": "DT_SLASH",
+                "UseNewFormat": 0
+              },
+              "criticalHitChance": 0.2,
+              "criticalHitDamageMultiplier": 3.5
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KUBROW_WEAPON"
+        ]
+      },
+      "name": "Huras Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/MedjayPredasitePetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 350,
+                "DT_CORROSIVE": 0,
+                "DT_ELECTRICITY": 0,
+                "DT_EXPLOSION": 0,
+                "DT_FIRE": 0,
+                "DT_FREEZE": 0,
+                "DT_GAS": 0,
+                "DT_IMPACT": 0,
+                "DT_MAGNETIC": 0,
+                "DT_POISON": 0,
+                "DT_PUNCTURE": 0,
+                "DT_RADIANT": 0,
+                "DT_RADIATION": 0,
+                "DT_SLASH": 175,
+                "DT_VIRAL": 175,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.2,
+                "Type": "DT_SLASH",
+                "UseNewFormat": 1
+              },
+              "criticalHitChance": 0.1,
+              "criticalHitDamageMultiplier": 3
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KUBROW_WEAPON"
+        ]
+      },
+      "name": "Medjay Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/PanzerVulpaphylaPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 90,
+                "DT_CORROSIVE": 0,
+                "DT_ELECTRICITY": 0,
+                "DT_EXPLOSION": 0,
+                "DT_FIRE": 0,
+                "DT_FREEZE": 0,
+                "DT_GAS": 0,
+                "DT_IMPACT": 0,
+                "DT_MAGNETIC": 0,
+                "DT_POISON": 45,
+                "DT_PUNCTURE": 0,
+                "DT_RADIANT": 0,
+                "DT_RADIATION": 0,
+                "DT_SLASH": 45,
+                "DT_VIRAL": 0,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.125,
+                "Type": "DT_SLASH",
+                "UseNewFormat": 1
+              },
+              "criticalHitChance": 0.25,
+              "criticalHitDamageMultiplier": 2
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KAVAT_WEAPON"
+        ]
+      },
+      "name": "Panzer Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/PharaohPredasitePetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 324,
+                "DT_CORROSIVE": 0,
+                "DT_ELECTRICITY": 0,
+                "DT_EXPLOSION": 0,
+                "DT_FIRE": 0,
+                "DT_FREEZE": 0,
+                "DT_GAS": 162.5,
+                "DT_IMPACT": 0,
+                "DT_MAGNETIC": 0,
+                "DT_POISON": 0,
+                "DT_PUNCTURE": 162.5,
+                "DT_RADIANT": 0,
+                "DT_RADIATION": 0,
+                "DT_SLASH": 0,
+                "DT_VIRAL": 0,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.25,
+                "Type": "DT_PUNCTURE",
+                "UseNewFormat": 1
+              },
+              "criticalHitChance": 0.075,
+              "criticalHitDamageMultiplier": 2.5
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KUBROW_WEAPON"
+        ]
+      },
+      "name": "Pharaoh Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/RaksaPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 250,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.2,
+                "Type": "DT_PUNCTURE",
+                "UseNewFormat": 0
+              },
+              "criticalHitChance": 0.075,
+              "criticalHitDamageMultiplier": 2.5
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KUBROW_WEAPON"
+        ]
+      },
+      "name": "Raksa Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/SahasaPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 300,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.05,
+                "Type": "DT_IMPACT",
+                "UseNewFormat": 0
+              },
+              "criticalHitChance": 0.1,
+              "criticalHitDamageMultiplier": 3
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KUBROW_WEAPON"
+        ]
+      },
+      "name": "Sahasa Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/SlyVulpaphylaPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 80,
+                "DT_CORROSIVE": 0,
+                "DT_ELECTRICITY": 0,
+                "DT_EXPLOSION": 0,
+                "DT_FIRE": 0,
+                "DT_FREEZE": 0,
+                "DT_GAS": 0,
+                "DT_IMPACT": 40,
+                "DT_MAGNETIC": 40,
+                "DT_POISON": 0,
+                "DT_PUNCTURE": 0,
+                "DT_RADIANT": 0,
+                "DT_RADIATION": 0,
+                "DT_SLASH": 0,
+                "DT_VIRAL": 0,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.2,
+                "Type": "DT_SLASH",
+                "UseNewFormat": 1
+              },
+              "criticalHitChance": 0.2,
+              "criticalHitDamageMultiplier": 2
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KAVAT_WEAPON"
+        ]
+      },
+      "name": "Sly Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/SmeetaPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 80,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.075,
+                "Type": "DT_SLASH",
+                "UseNewFormat": 0
+              },
+              "criticalHitChance": 0.2,
+              "criticalHitDamageMultiplier": 2
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KAVAT_WEAPON"
+        ]
+      },
+      "name": "Smeeta Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/SunikaPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 550,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.075,
+                "Type": "DT_SLASH",
+                "UseNewFormat": 0
+              },
+              "criticalHitChance": 0.075,
+              "criticalHitDamageMultiplier": 3.5
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KUBROW_WEAPON"
+        ]
+      },
+      "name": "Sunika Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/VascaPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 110,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.25,
+                "Type": "DT_SLASH",
+                "UseNewFormat": 0
+              },
+              "criticalHitChance": 0.15,
+              "criticalHitDamageMultiplier": 2
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KAVAT_WEAPON"
+        ]
+      },
+      "name": "Vasca Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/VenariPetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 40,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.3,
+                "Type": "DT_SLASH",
+                "UseNewFormat": 0
+              },
+              "criticalHitChance": 0.2,
+              "criticalHitDamageMultiplier": 2
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KAVAT_WEAPON"
+        ]
+      },
+      "name": "Venari Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/VenariPrimePetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 55,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.3,
+                "Type": "DT_SLASH",
+                "UseNewFormat": 0
+              },
+              "criticalHitChance": 0.2,
+              "criticalHitDamageMultiplier": 2
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KAVAT_WEAPON"
+        ]
+      },
+      "name": "Venari Prime Claws"
+    },
+    "/Lotus/Types/Friendly/Pets/BeastWeapons/VizierPredasitePetWeapon": {
+      "data": {
+        "Behaviors": [
+          {
+            "impact:WeaponImpactBehavior": {
+              "AttackData": {
+                "Amount": 300,
+                "DT_CORROSIVE": 150,
+                "DT_ELECTRICITY": 0,
+                "DT_EXPLOSION": 0,
+                "DT_FIRE": 0,
+                "DT_FREEZE": 0,
+                "DT_GAS": 0,
+                "DT_IMPACT": 150,
+                "DT_MAGNETIC": 0,
+                "DT_POISON": 0,
+                "DT_PUNCTURE": 0,
+                "DT_RADIANT": 0,
+                "DT_RADIATION": 0,
+                "DT_SLASH": 0,
+                "DT_VIRAL": 0,
+                "HitType": "DHT_NONE",
+                "ProcChance": 0.3,
+                "Type": "DT_IMPACT",
+                "UseNewFormat": 1
+              },
+              "criticalHitChance": 0.05,
+              "criticalHitDamageMultiplier": 3
+            },
+            "state:WeaponMeleeStateBehavior": {
+              "fireRate": 60
+            }
+          }
+        ],
+        "CompatibilityTags": [
+          "BEAST_WEAPON",
+          "KUBROW_WEAPON"
+        ]
+      },
+      "name": "Vizier Claws"
+    }
+  },
+  "burstByPath": {
+    "/Lotus/Powersuits/IronFrame/BlastWeapon": {
+      "BurstDelay": 0.4,
+      "NumShots": 4
+    },
+    "/Lotus/Powersuits/IronFrame/BlastWeaponBase": {
+      "BurstDelay": 0.4,
+      "NumShots": 4
+    },
+    "/Lotus/Powersuits/IronFrame/BlastWeaponPrime": {
+      "BurstDelay": 0.4,
+      "NumShots": 4
+    },
+    "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetComponents/HextraWeapon": {
+      "BurstDelay": 0.4,
+      "NumShots": 3
+    },
+    "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetComponents/SwarmerWeapon": {
+      "BurstDelay": 0.1,
+      "NumShots": 4
+    },
+    "/Lotus/Types/Sentinels/SentinelWeapons/BurstLaserPistol": {
+      "BurstDelay": 0.4,
+      "NumShots": 3
+    },
+    "/Lotus/Types/Sentinels/SentinelWeapons/PrimeBurstLaserPistol": {
+      "BurstDelay": 0.2,
+      "NumShots": 5
+    },
+    "/Lotus/Types/Sentinels/SentinelWeapons/PrismaBurstLaserPistol": {
+      "BurstDelay": 0.3,
+      "NumShots": 4
+    },
+    "/Lotus/Weapons/Corpus/LongGuns/CrpSentExperimentRifle/CrpSentExperimentRifle": {
+      "BurstDelay": 0.08,
+      "NumShots": 2
+    },
+    "/Lotus/Weapons/Corpus/Pistols/CrpSentAmalgPistol/CrpSentAmalgPistol": {
+      "BurstDelay": 0.08,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Grineer/GrineerPistol/GrnHeavyPistol": {
+      "BurstDelay": 0.05,
+      "NumShots": 2
+    },
+    "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hind/KuvaHind": {
+      "BurstDelay": 0.07,
+      "NumShots": 5
+    },
+    "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Quartakk/KuvaQuartakk": {
+      "BurstDelay": 0,
+      "NumShots": 4
+    },
+    "/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Kraken/KuvaKraken": {
+      "BurstDelay": 0.03,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Grineer/LongGuns/BurstRifle/GrnBurstRifle": {
+      "BurstDelay": 0.12,
+      "NumShots": 5
+    },
+    "/Lotus/Weapons/Grineer/LongGuns/GrnFourBarrelRifle/GrnFourBarrelRifleWeapon": {
+      "BurstDelay": 0,
+      "NumShots": 4
+    },
+    "/Lotus/Weapons/Grineer/LongGuns/GrnHarpoonGun/GrnHarpoonGun": {
+      "BurstDelay": 0.1,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Grineer/Pistols/GrnAmphisPistol/GrnAmphisPistol": {
+      "BurstDelay": 0,
+      "NumShots": 4
+    },
+    "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaBubonico/CodaBubonicoCannon": {
+      "BurstDelay": 0.23,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaHema": {
+      "BurstDelay": 0.1,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Infested/LongGuns/InfArmCannon/InfArmCannon": {
+      "BurstDelay": 0.23,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Infested/LongGuns/InfWFAccompanyingPri/InfestedBurstRifle": {
+      "BurstDelay": 0.1,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Infested/LongGuns/QuantaFullyInfested/InfQuantaRifle": {
+      "BurstDelay": 0.05,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Syndicates/RedVeil/Pistols/RVBallistica": {
+      "BurstDelay": 0.05,
+      "NumShots": 4
+    },
+    "/Lotus/Weapons/Tenno/Archwing/Primary/ArchBurstGun/ArchBurstGun": {
+      "BurstDelay": 0.06,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Tenno/Archwing/Primary/ThanoTechGrenadeLaunch/ThanoTechGrenadeLauncher": {
+      "BurstDelay": 0,
+      "NumShots": 2
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/DexTheThird/DexTheThird": {
+      "BurstDelay": 0.09,
+      "NumShots": 2
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/DrakeRifle/DrakeRifle": {
+      "BurstDelay": 0.06,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/GarudaCrossbow/GarudaCrossbow": {
+      "BurstDelay": 0.15,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/Gunbrella/ShrineMaidenGunbrellaWeapon": {
+      "BurstDelay": 0.1,
+      "NumShots": 5
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/PrimeBurston/PrimeBurston": {
+      "BurstDelay": 0.04,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/PrimeNagantaka/PrimeNagantakaWeapon": {
+      "BurstDelay": 0.11,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/PrimeSybaris/PrimeSybarisRifle": {
+      "BurstDelay": 0.062,
+      "NumShots": 2
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/PrimeTiberon/PrimeTiberonRifle": {
+      "BurstDelay": 0.08,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/TnModQuestRifle/TnModQuestRifleWeapon": {
+      "BurstDelay": 0.066,
+      "NumShots": 4
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/TnQuadSniper/TnQuadSniper": {
+      "BurstDelay": 0.04,
+      "NumShots": 4
+    },
+    "/Lotus/Weapons/Tenno/LongGuns/TnoLeverAction/TnoLeverActionRifle": {
+      "BurstDelay": 0.101,
+      "NumShots": 2
+    },
+    "/Lotus/Weapons/Tenno/Pistol/BurstPistol": {
+      "BurstDelay": 0.04,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow": {
+      "BurstDelay": 0.05,
+      "NumShots": 4
+    },
+    "/Lotus/Weapons/Tenno/Pistols/PrimeAkarius/PrimeAkariusWeapon": {
+      "BurstDelay": 0.12,
+      "NumShots": 2
+    },
+    "/Lotus/Weapons/Tenno/Pistols/PrimeAkjagara/AkJagaraPrime": {
+      "BurstDelay": 0,
+      "NumShots": 2
+    },
+    "/Lotus/Weapons/Tenno/Pistols/PrimeSicarus/PrimeSicarusPistol": {
+      "BurstDelay": 0.04,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Tenno/Pistols/SapientPistol/SapientPistol": {
+      "BurstDelay": 0.12,
+      "NumShots": 2
+    },
+    "/Lotus/Weapons/Tenno/Pistols/TigrisRedeemerSetPistol/TnoBladedPistols": {
+      "BurstDelay": 0,
+      "NumShots": 2
+    },
+    "/Lotus/Weapons/Tenno/Rifle/BurstRifle": {
+      "BurstDelay": 0.061,
+      "NumShots": 3
+    },
+    "/Lotus/Weapons/Thanotech/ThanoPistol/ThanotechPistol": {
+      "BurstDelay": 0,
+      "NumShots": 2
+    }
+  }
+}

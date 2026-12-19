@@ -985,7 +985,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                             </svg>
                         </button>
                         <img src={`${import.meta.env.BASE_URL}favicon-rounded-512x512.png`} alt="Tenno Hub" className="h-6 w-6 shrink-0" />
-                        <span className="truncate text-sm font-semibold text-slate-100 tracking-wide">Tenno Hub</span>
+                        <span className="hidden sm:inline truncate text-sm font-semibold text-slate-100 tracking-wide">Tenno Hub</span>
                         <div className="hidden lg:block">
                             <PageJumpPalette activePage={activePage} onSelectPage={(route) => setActivePage(route.key)} />
                         </div>

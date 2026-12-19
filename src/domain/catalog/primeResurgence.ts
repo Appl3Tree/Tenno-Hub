@@ -1,10 +1,8 @@
-import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
+import PROJECTION_DISPLAY_NAMES_RAW from "../../data/_generated/projection-display-names.auto.json";
 
-interface AllEntry {
+interface ProjectionDisplayNameEntry {
     uniqueName?: string;
     name?: string;
-    category?: string;
-    type?: string;
 }
 
 const RELIC_DISPLAY_RE = /^(Lith|Meso|Neo|Axi)\s+([A-Za-z0-9]+)\s+(?:Relic|Intact|Exceptional|Flawless|Radiant)$/i;
@@ -36,7 +34,7 @@ function toRelicKey(name: string): string | null {
     return `${match[1].toLowerCase()} ${match[2].toLowerCase()}`;
 }
 
-for (const item of ALL_RAW as AllEntry[]) {
+for (const item of PROJECTION_DISPLAY_NAMES_RAW as ProjectionDisplayNameEntry[]) {
     const path = item.uniqueName;
     if (!path) continue;
     if (!/\/Lotus\/Types\/Game\/Projections\//i.test(path)) continue;

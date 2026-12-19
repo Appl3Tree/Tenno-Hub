@@ -34,6 +34,7 @@
     "generate:approved-alecaframe": "tsx scripts/generate/generateApprovedAlecaFrame.ts",
     "generate:production-crafting": "tsx scripts/generate/generateProductionCrafting.ts",
     "generate:source-catalog": "tsx scripts/generate/generateSourceCatalog.ts",
+    "generate:bundle-supplements": "tsx scripts/generate/generateOverframeSupplements.ts",
     "pregenerate:data": "npm run generate:approved-alecaframe && tsx scripts/generate/generateQuestProfileMap.ts",
     "postgenerate:data": "npm run generate:syndicate-identities && npm run generate:codex-scan-identities && npm run generate:account-statistic-identities && npm run audit:farming-availability && npm run audit:farming-obtainability",
     "pregenerate:normalized-acquisition": "npm run generate:approved-alecaframe && npm run generate:source-catalog && npm run generate:production-crafting",

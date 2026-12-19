@@ -1,5 +1,5 @@
 import type { ModEffect, ModEntry, PrimaryDamageElement } from "./catalog/modCatalog";
-import { emptyEffect } from "./catalog/modCatalog";
+import { emptyEffect } from "./catalog/modEffectUtils";
 import type { WeaponCategory, WeaponEntry } from "./catalog/weaponCatalog";
 
 /**

@@ -1,0 +1,82 @@
+{
+  "/Lotus/Upgrades/Mods/PvPMods/Stances/PvPDualDaggersStanceOne": {
+    "data": {
+      "ArtifactPolarity": "AP_WARD",
+      "ItemCompatibility": "/Lotus/Weapons/Tenno/Melee/LotusDualDagger"
+    },
+    "name": "Biting Piranha",
+    "path": "/Lotus/Upgrades/Mods/PvPMods/Stances/PvPDualDaggersStanceOne"
+  },
+  "/Lotus/Weapons/Tenno/Melee/MeleeTrees/AtlasPunchMeleeTree": {
+    "data": {
+      "ArtifactPolarity": "AP_POWER",
+      "ItemCompatibility": "/Lotus/Powersuits/Brawler/AtlasPunchWeapon"
+    },
+    "name": "Landslide",
+    "path": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/AtlasPunchMeleeTree"
+  },
+  "/Lotus/Weapons/Tenno/Melee/MeleeTrees/BerserkerMeleeTree": {
+    "data": {
+      "ArtifactPolarity": "AP_POWER",
+      "ItemCompatibility": "/Lotus/Powersuits/Berserker/BerserkerMelee"
+    },
+    "name": "Hysteria",
+    "path": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/BerserkerMeleeTree"
+  },
+  "/Lotus/Weapons/Tenno/Melee/MeleeTrees/DoomSwordMeleeTree": {
+    "data": {
+      "ArtifactPolarity": "AP_POWER",
+      "ItemCompatibility": "/Lotus/Powersuits/Excalibur/DoomSword"
+    },
+    "name": "Exalted Blade",
+    "path": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/DoomSwordMeleeTree"
+  },
+  "/Lotus/Weapons/Tenno/Melee/MeleeTrees/GaraShankMeleeTree": {
+    "data": {
+      "ArtifactPolarity": "AP_POWER",
+      "ItemCompatibility": "/Lotus/Powersuits/Glass/GaraShankWeapon"
+    },
+    "name": "Shattered Lash",
+    "path": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/GaraShankMeleeTree"
+  },
+  "/Lotus/Weapons/Tenno/Melee/MeleeTrees/KhoraWhipclawMeleeTree": {
+    "data": {
+      "ArtifactPolarity": "AP_POWER",
+      "ItemCompatibility": "/Lotus/Powersuits/Khora/KhoraWhipclawWeapon"
+    },
+    "name": "Whipclaw",
+    "path": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/KhoraWhipclawMeleeTree"
+  },
+  "/Lotus/Weapons/Tenno/Melee/MeleeTrees/MonkeyKingStaffMeleeTreeRework": {
+    "data": {
+      "ArtifactPolarity": "AP_POWER",
+      "ItemCompatibility": "/Lotus/Powersuits/MonkeyKing/MonkeyKingStaff"
+    },
+    "name": "Primal Fury",
+    "path": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/MonkeyKingStaffMeleeTreeRework"
+  },
+  "/Lotus/Weapons/Tenno/Melee/MeleeTrees/NinjaStormMeleeTree": {
+    "data": {
+      "ArtifactPolarity": "AP_POWER",
+      "ItemCompatibility": "/Lotus/Powersuits/Ninja/NinjaStormWeapon"
+    },
+    "name": "Blade Storm",
+    "path": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/NinjaStormMeleeTree"
+  },
+  "/Lotus/Weapons/Tenno/Melee/MeleeTrees/PacifistMeleeTree": {
+    "data": {
+      "ArtifactPolarity": "AP_POWER",
+      "ItemCompatibility": "/Lotus/Powersuits/Pacifist/PacifistFist"
+    },
+    "name": "Serene Storm",
+    "path": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/PacifistMeleeTree"
+  },
+  "/Lotus/Weapons/Tenno/Melee/MeleeTrees/ReaperMeleeTree": {
+    "data": {
+      "ArtifactPolarity": "AP_POWER",
+      "ItemCompatibility": "/Lotus/Powersuits/Wraith/ReaperMeleeWeapon"
+    },
+    "name": "Ravenous Wraith",
+    "path": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/ReaperMeleeTree"
+  }
+}

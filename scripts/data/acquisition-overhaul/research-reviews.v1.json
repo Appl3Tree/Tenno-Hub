@@ -45831,7 +45831,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Lens/AttackLensGreaterBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Exact exported recipe and Market price reconciled",
       "fields": {
         "quantity": "1",
@@ -45857,8 +45857,8 @@
           "version": "revision:2808502"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
-      "reviewedAt": "2026-12-16",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "49a2f7326354779b37259a958c528f978c58f45dae211898ea4353981cb36b48"
     },
     {
@@ -45866,7 +45866,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Lens/DefenseLensGreaterBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Exact exported recipe and Market price reconciled",
       "fields": {
         "quantity": "1",
@@ -45892,8 +45892,8 @@
           "version": "revision:2808502"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
-      "reviewedAt": "2026-12-16",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "07a90b918cc2272d11ce9fc79435e7bb8e78b5a1cbeca8c40b098e82e6d7fe44"
     },
     {
@@ -45901,7 +45901,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Lens/PowerLensGreaterBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Exact exported recipe and Market price reconciled",
       "fields": {
         "quantity": "1",
@@ -45927,8 +45927,8 @@
           "version": "revision:2808502"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
-      "reviewedAt": "2026-12-16",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "90187f1b7370bbf8df7e2623b965ad9ca61a7115974dea4c5d9f662566f05c89"
     },
     {
@@ -45936,7 +45936,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Lens/TacticLensGreaterBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Exact exported recipe and Market price reconciled",
       "fields": {
         "quantity": "1",
@@ -45962,8 +45962,8 @@
           "version": "revision:2808502"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
-      "reviewedAt": "2026-12-16",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "5d593f19cec8560c0efc9679f774cd9a854d6db2d17b7ee027603a4ba25f44e6"
     },
     {
@@ -45971,7 +45971,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Lens/WardLensGreaterBlueprint",
       "sourceId": "data:market/credits",
       "scope": "market-blueprint-export",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Exact exported recipe and Market price reconciled",
       "fields": {
         "quantity": "1",
@@ -45997,8 +45997,8 @@
           "version": "revision:2808502"
         }
       ],
-      "nextAction": "Verify any untracked progression gates and other acquisition alternatives before item certification.",
-      "reviewedAt": "2026-12-16",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "2ae873c328d109284e028595e31c9738df8c29b3081cc65b37d9bb6674639b1a"
     },
     {
@@ -81641,7 +81641,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/EntFistIncarnonBlueprint",
       "sourceId": "data:node/deimos/armatus",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"local-route:4e39276a33ebe048b77ba232\"]",
@@ -81698,8 +81698,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "bc2c3240120ed2f98944cbde26c44cc00b6216903fe8931592991fb2ab2feffb"
     },
     {
@@ -81707,7 +81707,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/EntratiWristGunBlueprint",
       "sourceId": "data:node/deimos/armatus",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"local-route:508198f420321a1cf0aac814\"]",
@@ -81764,8 +81764,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "cd2bd5e58932f2e9a0491eff5d2263c3d1cf786408161041ca3fdb172c00fec1"
     },
     {
@@ -81875,7 +81875,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
       "sourceId": "data:node/deimos/armatus",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"official-route:3a9595e3d5d99af88a2b42ba\"]",
@@ -81905,8 +81905,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "f223fbe28217ad40eb31482b88870a6cd6f97d1f7a2a4acd71befe26f48b5314"
     },
     {
@@ -81914,7 +81914,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
       "sourceId": "data:node/deimos/armatus",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"route:4f445fa6cf844a844f4ea61d\"]",
@@ -81951,8 +81951,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "10fc87bae4f5cd8e2f28de2f4ce041ed54dcecd2dc0c3ac0926848b2fd4e14aa"
     },
     {
@@ -82115,7 +82115,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/EntratiWristGunBlueprint",
       "sourceId": "data:vendor/sanctum/loid",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"route:research-dante/vendor/onos\"]",
@@ -82137,8 +82137,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "0b932f31813817e86ae7dcccab8117871a00aa931ca0b697f0e55d7909e28cdf"
     },
     {
@@ -82146,7 +82146,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/EntFistIncarnonBlueprint",
       "sourceId": "data:vendor/sanctum/loid",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"route:research-dante/vendor/ruvox\"]",
@@ -82168,8 +82168,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "b7380b1488d22cbea355762df96e8bd431f443006af84036d8124a5fc307cbf8"
     },
     {
@@ -82177,7 +82177,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint",
       "sourceId": "data:vendor/sanctum/loid",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"route:research-dante/vendor/ruvox-blade\"]",
@@ -82199,8 +82199,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "869829926a8fcad1aa91c60352717f0bc7ceeb854ab9be538a38bb951f4754c1"
     },
     {
@@ -82208,7 +82208,7 @@
       "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint",
       "sourceId": "data:vendor/sanctum/loid",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"route:research-dante/vendor/ruvox-glove\"]",
@@ -82230,8 +82230,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "4b256ae0787807c647e0c6984adab1f378e7ea3dcf89ae7347bae0f2c7a92c86"
     },
     {
@@ -82239,7 +82239,7 @@
       "itemId": "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileDeadEndSecret",
       "sourceId": "data:vendor/sanctum/loid",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"route:research-dante/vendor/dantes-retreat\"]",
@@ -82261,8 +82261,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "e66f9c27941365249349a231480a5474df786e87e3a252c18b87ab0552bd099f"
     },
     {
@@ -82270,7 +82270,7 @@
       "itemId": "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileIntFailureMITW",
       "sourceId": "data:vendor/sanctum/loid",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"route:research-dante/vendor/abandoned-vessel\"]",
@@ -82292,8 +82292,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "d80a3bd5e602b0a082cd0595076c456c3ffcc86dc4db425f907ec96e1ab6e1ad"
     },
     {
@@ -82332,7 +82332,7 @@
       "itemId": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries",
       "sourceId": "data:activity/armatus/demolisher-bonewidow",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"route:research-dante/capillaries/bonewidow/normal\",\"route:research-dante/capillaries/bonewidow/steel-path\"]",
@@ -82354,8 +82354,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "5fbc3ffa5a938b3c6131497fcb7ab67951b9949b73405b6ad32c8044f522ab0a"
     },
     {
@@ -82363,7 +82363,7 @@
       "itemId": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries",
       "sourceId": "data:activity/armatus/demolisher-voidrig",
       "scope": "research-dante",
-      "status": "in progress",
+      "status": "verified",
       "disposition": "Armatus and Research Dante source facts reviewed",
       "fields": {
         "routeIds": "[\"route:research-dante/capillaries/voidrig/normal\",\"route:research-dante/capillaries/voidrig/steel-path\"]",
@@ -82385,8 +82385,8 @@
           "version": "Official patch notes"
         }
       ],
-      "nextAction": "Review remaining acquisition methods and verify the complete item dependency graph.",
-      "reviewedAt": "2026-12-17",
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
       "fingerprint": "be8fcf112dbd175c7b68b1d6567af62f5f5079d2d5029dfcb59790af71803e12"
     },
     {
@@ -150302,6 +150302,627 @@
       "nextAction": "Recheck when source evidence changes",
       "reviewedAt": "2026-12-19",
       "fingerprint": "d63f7eca384c6accc837a4299afb510f3c833d9f5c70b4925419fbe38827968f"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericInfestedFishPartItem|data:fishing/deimos/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericInfestedFishPartItem",
+      "sourceId": "data:fishing/deimos/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Daughter (Deimos)",
+      "fields": {
+        "routeIds": "[\"route:0d1015e7625b6f4e7148f697\",\"route:81ae38b341c35329608e4b8e\",\"route:d1c66bf387d893e6258424d5\"]",
+        "quantity": "[3,2,4]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Ferment Bladder fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "4f635b66ce639e3a38f5d849a86dd65e6f036b64595567dc226a8915d78cc756"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericOrokinFishPartItem|data:fishing/deimos/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericOrokinFishPartItem",
+      "sourceId": "data:fishing/deimos/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Daughter (Deimos)",
+      "fields": {
+        "routeIds": "[\"route:0576fb0e9640eb6a91643056\",\"route:0a254cac7db16797b02ebe65\",\"route:3b7c125035b41b4b40b5aef5\",\"route:3f862dc534ad9add833d6873\",\"route:588bf56255fb493fd1aeb7f2\",\"route:ff80fa9eedbec3676f9a16d9\"]",
+        "quantity": "[3,4,5,2]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Tubercular Gill System fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "139ea58187eaaef6e8d489aaaaf8af59efcf48830e87408efce5953ecc3ba1c0"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericSharedFishPartItem|data:fishing/deimos/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericSharedFishPartItem",
+      "sourceId": "data:fishing/deimos/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Daughter (Deimos)",
+      "fields": {
+        "routeIds": "[\"route:4131bb0709cba4d6b2f6b453\",\"route:94cf1bd3b0a2b397ba1d9aac\",\"route:f0de4ef363304677a26d5a43\"]",
+        "quantity": "[4,2,6]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Benign Infested Tumor fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "12e6761a1d2217410b43932df5fe375dc5a4b212581333e3ff784affba882b34"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishAPartItem|data:fishing/deimos/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishAPartItem",
+      "sourceId": "data:fishing/deimos/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Daughter (Deimos)",
+      "fields": {
+        "routeIds": "[\"route:2fe8347282ad754851729a34\",\"route:4c698a6bdc1a09236c06931d\",\"route:530d78830abc69239b57c25b\",\"route:bb6e7fb1cb3f21cfccd2d119\",\"route:d3eb264ea5888827e6411bde\",\"route:fc207b280e2a7ef4bb354811\"]",
+        "quantity": "[1,2]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Pustulent Cognitive Nodule fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "0a4c517b5381d722ec0a3726d3a5e9de3f5a9328a6913aca578688da0d916d4a"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishBPartItem|data:fishing/deimos/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishBPartItem",
+      "sourceId": "data:fishing/deimos/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Daughter (Deimos)",
+      "fields": {
+        "routeIds": "[\"route:57a141ef3efbfcec6ed9e998\",\"route:905af3be0d2b037b7de16e63\",\"route:91bc26124b14f794f48948a3\"]",
+        "quantity": "[1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Dendrite Blastoma fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "a8770fb3eba3ae2e8ac8a8638196d0698da97db7c14475fae70a874b51d916ec"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishCPartItem|data:fishing/deimos/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishCPartItem",
+      "sourceId": "data:fishing/deimos/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Daughter (Deimos)",
+      "fields": {
+        "routeIds": "[\"route:0ba0405d0dcdfc3ab55c2d45\",\"route:3538909008157567483103b9\",\"route:ad10021e182dbcc0d432889a\"]",
+        "quantity": "[4,6,2]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Saturated Muscle Mass fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "525f97ee0c2758d7122106da58855ff82f72a4037a028a92b955ea6af55a5281"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishDPartItem|data:fishing/deimos/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishDPartItem",
+      "sourceId": "data:fishing/deimos/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Daughter (Deimos)",
+      "fields": {
+        "routeIds": "[\"route:97ae8e65807cc41adfa915a8\",\"route:9d88fafd7c69bdb7aaea6572\",\"route:fa7f1b53e72f5f02cf0e019c\"]",
+        "quantity": "[3]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Waxen Sebum Deposit fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "d6d4fda68e11ab695cb5fd97562dbad9441426f1db8d65e2e4e0c54fe460f272"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishEPartItem|data:fishing/deimos/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishEPartItem",
+      "sourceId": "data:fishing/deimos/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Daughter (Deimos)",
+      "fields": {
+        "routeIds": "[\"route:4a4cfd06a4b1bdf65ac1e188\",\"route:6daec70351de29e2a4fb66ab\",\"route:b0179cc8a6c2601be96d0a86\"]",
+        "quantity": "[1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Sporulate Sac fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "e391d3d10fde2cf99266375dd900df1c011048a80d39afa9529a3323465ff1f9"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishAPartItem|data:fishing/deimos/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishAPartItem",
+      "sourceId": "data:fishing/deimos/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Daughter (Deimos)",
+      "fields": {
+        "routeIds": "[\"route:1bf9a7e75adcfa99dadb314b\",\"route:4a40d0e64512a8fdfbcd58a3\",\"route:db28ebf0f410460c568a98bb\"]",
+        "quantity": "[2]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Biotic Filter fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "b35bc99474e1d5e106572a50ef7ea843028906ac52ccff8b480ee5561db1b3f8"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem|data:fishing/deimos/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
+      "sourceId": "data:fishing/deimos/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Daughter (Deimos)",
+      "fields": {
+        "routeIds": "[\"route:86862d6c24b2d3f462eb4240\",\"route:8a771ae5f340a44368fc793a\",\"route:94d4464163cc3d97cb11770b\",\"route:9e72b3a6c7df42d64aa7fd7a\",\"route:f778422168fdf411f6586675\",\"route:f7f9a31f3e2699e071770ee0\"]",
+        "quantity": "[2,1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Spinal Core Section fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "4eda4661969d8eaddaa5bd6e709deb644a3a4e0b5feb892196a3ba18ace53002"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishCPartItem|data:fishing/deimos/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishCPartItem",
+      "sourceId": "data:fishing/deimos/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Daughter (Deimos)",
+      "fields": {
+        "routeIds": "[\"route:3baf4e396de61a87187ca41c\",\"route:9dde19ff9b06523fdcb1db52\",\"route:b8a03d6b842ec2310d5603b5\"]",
+        "quantity": "[2]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Cranial Foremount fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "4a2820eab34f9cdab8bef83372292342a50cf68eca21804cd992085232a196e5"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishMeatItem|data:fishing/cetus/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishMeatItem",
+      "sourceId": "data:fishing/cetus/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Hai-Luk (Cetus)",
+      "fields": {
+        "routeIds": "[\"route:2d4569f81771a2b04e26633f\",\"route:e90d0bf6a468915b115d0080\",\"route:ec23330aeadb22567a33d29a\"]",
+        "quantity": "[5,3]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Fish Meat fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "e2bab9f0f9994cceca6867fdffe20863ca96d579784671420cd818a6724a4a0c"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishOilItem|data:fishing/cetus/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishOilItem",
+      "sourceId": "data:fishing/cetus/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via Hai-Luk (Cetus)",
+      "fields": {
+        "routeIds": "[\"route:066aff11629a62c24234c9df\",\"route:4c9bc6704898a96e49b61eb9\",\"route:82d369b7c1f414fb1d2274b9\"]",
+        "quantity": "[2,3,1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Fish Oil fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "9ce1b5fdeb59009c593ec82c051a7a54963d97a8c62434918f52c3464d6e3def"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishAnoscopicSensorItem|data:fishing/fortuna/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishAnoscopicSensorItem",
+      "sourceId": "data:fishing/fortuna/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via The Business (Fortuna)",
+      "fields": {
+        "routeIds": "[\"route:095ad3543b533058366f90d7\",\"route:0e532222d7ee35bfcbf70e25\",\"route:ee139969413eacb8f006facc\"]",
+        "quantity": "[1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Echowinder Anoscopic Sensor fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "898444e30a93e1b62b5466bbf65da23856c56a7aeae8ec17d82f108b0a9beba4"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishExaBrainItem|data:fishing/fortuna/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishExaBrainItem",
+      "sourceId": "data:fishing/fortuna/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via The Business (Fortuna)",
+      "fields": {
+        "routeIds": "[\"route:2165a50ab279587ec6e77636\",\"route:2e23aab2a9ca8b5e7574d714\",\"route:8a0dec48a68a53b47f24704a\"]",
+        "quantity": "[1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Scrubber Exa Brain fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "d7d07ca24becd00d19182e7114043c6800bbb0e6740315736aa1df939b41bd85"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishMuonBatteryItem|data:fishing/fortuna/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishMuonBatteryItem",
+      "sourceId": "data:fishing/fortuna/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via The Business (Fortuna)",
+      "fields": {
+        "routeIds": "[\"route:039631636fd009b5cfa53e1e\",\"route:9d7f270b4b6f9e5dadc2e389\",\"route:a21e9d5cd95d76c26186a48e\"]",
+        "quantity": "[1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Brickie Muon Battery fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "e7d025e414327d55749337c149024c6709b85897fb56b74e1ffb7a6ce25ee62a"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishParralelBiodeItem|data:fishing/fortuna/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishParralelBiodeItem",
+      "sourceId": "data:fishing/fortuna/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via The Business (Fortuna)",
+      "fields": {
+        "routeIds": "[\"route:014f897ae2cf24a0f3fe1e4c\",\"route:600f316d7295d741b9b2ea1a\",\"route:976a30d64130391063932b4b\"]",
+        "quantity": "[1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Mirewinder Parallel Biode fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "400e0085af4eb55dd989f4b1aca95daf8af223d2cafd71fc6d617a3413b39cdd"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishRotobladeItem|data:fishing/fortuna/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishRotobladeItem",
+      "sourceId": "data:fishing/fortuna/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via The Business (Fortuna)",
+      "fields": {
+        "routeIds": "[\"route:1089aae4c2d4cc2e9eb5358e\",\"route:62ae5a5cc267c9aa134427eb\",\"route:9b119969753d2914b8577cbd\"]",
+        "quantity": "[1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Eye-Eye Rotoblade fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "7259b2b2b9786369e4579674dadcfd53b081aab61e88e1947ff4fc9e218588c2"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishThermalLaserItem|data:fishing/fortuna/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishThermalLaserItem",
+      "sourceId": "data:fishing/fortuna/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via The Business (Fortuna)",
+      "fields": {
+        "routeIds": "[\"route:c5195e957f9f63323e22ac47\",\"route:d03c91ff6692177b171a2242\",\"route:db70ed960482762bc0fafee6\"]",
+        "quantity": "[1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Kriller Thermal Laser fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "2b9355985128c3799e90a176876cf7f3fa78dff7ae9735f32a2cbb0b911cc99c"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishVenedoCaseItem|data:fishing/fortuna/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishVenedoCaseItem",
+      "sourceId": "data:fishing/fortuna/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via The Business (Fortuna)",
+      "fields": {
+        "routeIds": "[\"route:82e2e73daf948a318304074b\",\"route:cf7632bbcb424c11ab40936c\",\"route:e104cfd7f05dbf28ebd19ba4\"]",
+        "quantity": "[1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Sapcaddy Venedo Case fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "3c79ec0dec5cc387cdc62d5750f656409951ca8e2eb1fdd48728d35acd75da8d"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/GenericFishScrapItem|data:fishing/fortuna/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/GenericFishScrapItem",
+      "sourceId": "data:fishing/fortuna/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via The Business (Fortuna)",
+      "fields": {
+        "routeIds": "[\"route:04a78443f51c2b603526b576\",\"route:1953ba125f33a215f0592bea\",\"route:4d6d8221ac902245594f88c6\",\"route:502014672a5346c5bf658367\",\"route:5d2992630c669c01589fbee8\",\"route:5eb2f32dc137a35497c9487c\",\"route:60ed51c2b6e26532e5a474c5\",\"route:6734d4300885e8f41d9040ec\",\"route:6dfb7f75cfbb3c351811c96f\",\"route:79f8e2fa8fe42662d3d25d51\",\"route:7ad8e9b479fe50925adcc177\",\"route:81d4f1b1d254a7bb9e6e0125\",\"route:96bb85c0b3da5976ca5c53a4\",\"route:97513f8e2fe85b6da4d2e2f4\",\"route:e0798fc9fbb13862b2797968\"]",
+        "quantity": "[5,3,4,1,2,6]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Scrap fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "aa842487449bb53b6004eb3aacbd030c8fdc1eed1757f76dfc90c6e799483a80"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishDissipatorCoilItem|data:fishing/fortuna/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishDissipatorCoilItem",
+      "sourceId": "data:fishing/fortuna/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via The Business (Fortuna)",
+      "fields": {
+        "routeIds": "[\"route:41fa936a5d3e9e049e58a78f\",\"route:52a0d92c03a8dd26875eb997\",\"route:af37902dba5ca25998f9a23c\"]",
+        "quantity": "[1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Tink Dissipator Coil fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "8b452c1b2e118f6423ef2a9c0f0691bac419ac039dc707dac286951631af2261"
+    },
+    {
+      "key": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishNeuralRelayItem|data:fishing/fortuna/processing",
+      "itemId": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishNeuralRelayItem",
+      "sourceId": "data:fishing/fortuna/processing",
+      "scope": "fishing-processing",
+      "status": "verified",
+      "disposition": "Guaranteed fish processing yield via The Business (Fortuna)",
+      "fields": {
+        "routeIds": "[\"route:696e9c50e9c8cc796d2a1fdd\",\"route:846b64bd56a636b0b04a76b5\",\"route:f887d9f43958e6a64b9548ac\"]",
+        "quantity": "[1]",
+        "chance": "{\"kind\":\"known\",\"value\":1,\"semantics\":\"guaranteed\"}",
+        "inputs": "known fish species and sizes",
+        "costs": "none",
+        "prerequisites": "none (known)",
+        "availability": "permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Fishing",
+          "scope": "Recaster Neural Relay fish processing table yields and NPC",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "nextAction": "Recheck when source evidence changes.",
+      "reviewedAt": "2026-12-19",
+      "fingerprint": "30d3b7f14e354e150b78cd79c823e808b2d410b801511aec0fc66164fb6411e4"
     }
   ]
 }

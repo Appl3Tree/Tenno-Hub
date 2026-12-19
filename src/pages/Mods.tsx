@@ -1,11 +1,13 @@
 // src/pages/Mods.tsx
-import React, { useMemo, useState, useRef, useEffect } from "react";
+import React, { Suspense, useMemo, useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { isHiddenModPath } from "../domain/catalog/modCatalog";
-import { getWeaponCatalog } from "../domain/catalog/weaponCatalog";
+import { POLARITIES, polImg, type Polarity } from "./mods/rivenModalHelpers";
+
+const CustomRivenModal = React.lazy(() => import("./mods/CustomRivenModal"));
 import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
-import { CURRENT_RIVEN_STAT_MULTIPLIER, CUSTOM_RIVEN_STAT_DEFS, formatRivenStatValue, generateCustomRivenName, getCustomRivenStatDef, getCustomRivenStatDefsForWeapon, normalizeCustomRivenStats, normalizeRivenWeaponFamilyKey, type CustomRivenRecord as CustomRivenInventoryRecord, type CustomRivenStatValue } from "../domain/rivens";
+import { CURRENT_RIVEN_STAT_MULTIPLIER, formatRivenStatValue, getCustomRivenStatDef, type CustomRivenRecord as CustomRivenInventoryRecord, type CustomRivenStatValue } from "../domain/rivens";
 import { withManualReleaseDateFallback } from "../catalog/items/manualReleaseDates";
 import MODS_RAW from "../data/_generated/mods-lean.auto.json";
 import ALL_RAW from "../data/_generated/warframe-items-all-lean.auto.json";
@@ -101,76 +103,6 @@ function isLegacyFocusNodePath(path: string | undefined): boolean {
   return typeof path === "string" && path.startsWith("/Lotus/Upgrades/Focus/");
 }
 
-function getSupplementalRivenWeapons() {
-  const out = new Map<string, ReturnType<typeof getWeaponCatalog>[number]>();
-  for (const raw of ALL_RAW as Array<Record<string, unknown>>) {
-    const name = String(raw.name ?? "");
-    const uniqueName = String(raw.uniqueName ?? "");
-    const disposition = Number(raw.omegaAttenuation ?? 0);
-    const category = String(raw.category ?? "");
-    const type = String(raw.type ?? "");
-    const lowerUniqueName = uniqueName.toLowerCase();
-
-    const looksLikeKitgunChamber =
-      category === "Misc" &&
-      disposition > 0 &&
-      (lowerUniqueName.includes("/barrel/") || lowerUniqueName.includes("/barrels/")) &&
-      (lowerUniqueName.includes("/solarisunited/") || lowerUniqueName.includes("/infested/"));
-
-    if (!looksLikeKitgunChamber || !name) continue;
-
-    const weaponCategory =
-      type.toLowerCase() === "rifle" || type.toLowerCase() === "primary"
-        ? "Primary"
-        : "Secondary";
-
-    out.set(uniqueName, {
-      uniqueName,
-      name,
-      category: weaponCategory,
-      weaponType: weaponCategory === "Primary" ? "Rifle" : "Pistol",
-      modCompat: weaponCategory === "Primary" ? "Rifle" : "Pistol",
-      damage: {
-        total: 0,
-        impact: 0,
-        puncture: 0,
-        slash: 0,
-        heat: 0,
-        cold: 0,
-        electricity: 0,
-        toxin: 0,
-        blast: 0,
-        radiation: 0,
-        gas: 0,
-        magnetic: 0,
-        viral: 0,
-        corrosive: 0,
-        void: 0,
-        tau: 0,
-        true: 0,
-      },
-      critChance: 0,
-      critMultiplier: 1.5,
-      statusChance: 0,
-      fireRate: 1,
-      magazineSize: 1,
-      ammoCostPerShot: 1,
-      hasExplicitMagazineSize: false,
-      reloadTime: 0,
-      multishot: 1,
-      trigger: "Auto",
-      chargeTime: null,
-      polarities: [],
-      canOverLevel: false,
-      baseSlotCount: 8,
-      disposition,
-      attacks: [],
-      tags: [],
-      isProgenitorWeapon: false,
-    });
-  }
-  return [...out.values()].sort((a, b) => a.name.localeCompare(b.name));
-}
 
 type ModSortKey =
   | "az"
@@ -191,8 +123,6 @@ type ModSortKey =
 const ALL_MODS_BY_PATH: Record<string, AllModEntry> = {};
 // Name-based fallback — used when mods.json path doesn't match All.json uniqueName
 const ALL_MODS_BY_NAME: Record<string, AllModEntry> = {};
-// Arcane lookup by name (arcanes use name not uniqueName as key in some contexts)
-const ALL_ARCANES_BY_NAME: Record<string, AllModEntry> = {};
 for (const item of ALL_RAW as AllModEntry[]) {
   const entry = withManualReleaseDateFallback(item as AllModEntry);
   if (!entry.uniqueName) continue;
@@ -209,7 +139,6 @@ for (const item of ALL_RAW as AllModEntry[]) {
       }
     }
   } else if (entry.category === "Arcanes") {
-    if (entry.name) ALL_ARCANES_BY_NAME[entry.name] = entry as AllModEntry;
     ALL_MODS_BY_PATH[entry.uniqueName] = entry as AllModEntry;
   }
 }
@@ -309,7 +238,6 @@ type ModSubtype =
 type ModSpecialFlag = "aura" | "stance" | "exilus";
 type TagFilterState = "include" | "exclude";
 
-type Polarity = "madurai" | "vazarin" | "naramon" | "zenurik" | "umbra" | "penjaga" | "any";
 
 type ParazonFilter = "requiem" | "antivirus";
 
@@ -374,17 +302,6 @@ const MOD_SPECIAL_FLAG_LABELS: Record<ModSpecialFlag, string> = {
   exilus: "Exilus",
 };
 
-// Polarity SVG assets — use ?url so Vite returns URL strings, not React components
-const _polImgs = import.meta.glob<string>("../assets/polarities/*.svg", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const POL_IMG: Record<string, string> = {};
-for (const [p, url] of Object.entries(_polImgs)) {
-  const name = p.split("/").pop()!.replace(".svg", "").toLowerCase();
-  POL_IMG[name] = url as string;
-}
 
 // Status effect PNG assets
 const _statusImgs = import.meta.glob<string>("../assets/statuses/*.png", {
@@ -485,25 +402,6 @@ function renderStatString(stat: string): React.ReactNode {
   }
   return <>{nodes}</>;
 }
-// Helper: get polarity image URL by AP_ key
-function polImg(ap: string | undefined): string | null {
-  if (!ap) return null;
-  const key = ap.replace("AP_", "").toLowerCase();
-  // Map AP names to file names
-  const fileMap: Record<string, string> = {
-    attack: "madurai_pol",
-    defense: "vazarin_pol",
-    tactic: "naramon_pol",
-    power: "zenurik_pol",
-    umbra: "umbra_pol",
-    ward: "unairu_pol",
-    penjaga: "penjaga_pol",
-    any: "any_pol",
-  };
-  const fname = fileMap[key];
-  if (!fname) return null;
-  return POL_IMG[fname] ?? null;
-}
 
 
 /** Convert All.json polarity name (e.g. "naramon") to AP_ format (e.g. "AP_TACTIC")
@@ -524,15 +422,6 @@ function toAP(polarity: string | undefined): string | undefined {
   return POLARITY_NAME_TO_AP[polarity.toLowerCase()];
 }
 
-const POLARITIES: { key: Polarity; label: string; ap: string }[] = [
-  { key: "madurai", label: "Madurai", ap: "AP_ATTACK" },
-  { key: "vazarin", label: "Vazarin", ap: "AP_DEFENSE" },
-  { key: "naramon", label: "Naramon", ap: "AP_TACTIC" },
-  { key: "zenurik", label: "Zenurik", ap: "AP_POWER" },
-  { key: "umbra", label: "Umbra", ap: "AP_UMBRA" },
-  { key: "penjaga", label: "Penjaga", ap: "AP_PENJAGA" },
-  { key: "any", label: "Any", ap: "AP_ANY" },
-];
 const POLARITY_AP_BY_KEY: Record<Polarity, string> = Object.fromEntries(
   POLARITIES.map((entry) => [entry.key, entry.ap]),
 ) as Record<Polarity, string>;
@@ -1368,12 +1257,6 @@ function CatalogControlBand({
   />;
 }
 
-function makeRivenId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
-  }
-  return `riven_${Math.random().toString(36).slice(2, 10)}`;
-}
 
 function formatCustomRivenStatsLabel(stats: CustomRivenStatValue[]): string {
   return stats
@@ -1386,499 +1269,6 @@ function formatCustomRivenStatsLabel(stats: CustomRivenStatValue[]): string {
     .join("  ·  ");
 }
 
-function CustomRivenModal({
-  open,
-  initial,
-  onClose,
-  onSave,
-}: {
-  open: boolean;
-  initial: CustomRivenInventoryRecord | null;
-  onClose: () => void;
-  onSave: (record: CustomRivenInventoryRecord) => void;
-}) {
-  if (!open) return null;
-  const modalKey = initial ? `${initial.id}:${initial.updatedAtIso}` : "new";
-  return <CustomRivenModalInner key={modalKey} initial={initial} onClose={onClose} onSave={onSave} />;
-}
-
-function CustomRivenModalInner({
-  initial,
-  onClose,
-  onSave,
-}: {
-  initial: CustomRivenInventoryRecord | null;
-  onClose: () => void;
-  onSave: (record: CustomRivenInventoryRecord) => void;
-}) {
-  const eligibleWeapons = useMemo(
-    () => {
-      const combined = new Map<string, ReturnType<typeof getWeaponCatalog>[number]>();
-      for (const weapon of getWeaponCatalog().filter((entry) => !entry.isExalted && entry.disposition > 0)) {
-        combined.set(weapon.uniqueName, weapon);
-      }
-      for (const weapon of getSupplementalRivenWeapons()) {
-        if (!combined.has(weapon.uniqueName)) combined.set(weapon.uniqueName, weapon);
-      }
-      return [...combined.values()].sort((a, b) => a.name.localeCompare(b.name));
-    },
-    [],
-  );
-  const initialStats = initial && initial.stats.length > 0 ? normalizeCustomRivenStats(initial) : null;
-  const defaultWeapon = eligibleWeapons[0] ?? null;
-  const [weaponUniqueName, setWeaponUniqueName] = useState(
-    () => initial?.sourceWeaponUniqueName ?? defaultWeapon?.uniqueName ?? "",
-  );
-  const [weaponQuery, setWeaponQuery] = useState(
-    () => initial?.sourceWeaponName ?? defaultWeapon?.name ?? "",
-  );
-  const [weaponPickerOpen, setWeaponPickerOpen] = useState(false);
-  const [customName, setCustomName] = useState<string | null>(() => (initial ? initial.name : null));
-  const [drain, setDrain] = useState(() => initial?.drain ?? 16);
-  const [polarity, setPolarity] = useState(() => initial?.polarity ?? "");
-  const [polarityPickerOpen, setPolarityPickerOpen] = useState(false);
-  const [stats, setStats] = useState<CustomRivenStatValue[]>(() =>
-    initialStats
-      ? initialStats.map((stat) => ({ ...stat, stat: getCustomRivenStatDef(stat.stat)?.key ?? stat.stat }))
-      : [{ stat: "damage", value: 0 }, { stat: "criticalChance", value: 0 }],
-  );
-  const [statQueries, setStatQueries] = useState<string[]>(() =>
-    initialStats
-      ? initialStats.map((stat) => getCustomRivenStatDef(stat.stat)?.label ?? stat.stat)
-      : ["Damage", "Critical Chance"],
-  );
-  const [openStatPickerIndex, setOpenStatPickerIndex] = useState<number | null>(null);
-  const [statSigns, setStatSigns] = useState<Array<1 | -1>>(() =>
-    (initialStats ? initialStats.map((stat) => (stat.value < 0 ? -1 : 1)) : [1, 1]) as Array<1 | -1>,
-  );
-  const weaponPickerRef = useRef<HTMLDivElement | null>(null);
-  const polarityPickerRef = useRef<HTMLDivElement | null>(null);
-  const statPickerRefs = useRef<Array<HTMLDivElement | null>>([]);
-
-  const selectedWeapon = useMemo(
-    () => eligibleWeapons.find((weapon) => weapon.uniqueName === weaponUniqueName) ?? null,
-    [eligibleWeapons, weaponUniqueName],
-  );
-  const filteredWeapons = useMemo(() => {
-    const query = weaponQuery.trim().toLowerCase();
-    if (!query) return eligibleWeapons.slice(0, 40);
-    const direct = eligibleWeapons.filter((weapon) => weapon.name.toLowerCase().includes(query));
-    return direct.slice(0, 40);
-  }, [eligibleWeapons, weaponQuery]);
-  const availableStats = getCustomRivenStatDefsForWeapon(selectedWeapon);
-  const selectedWeaponName = selectedWeapon?.name ?? "";
-  const generatedName = useMemo(
-    () => (selectedWeaponName ? generateCustomRivenName(selectedWeaponName, stats) : ""),
-    [selectedWeaponName, stats],
-  );
-  const effectiveName = customName !== null ? customName : generatedName;
-  const saveDisabled = !selectedWeapon || !effectiveName.trim() || stats.filter((stat) => stat.value !== 0).length === 0;
-
-  useEffect(() => {
-    if (!weaponPickerOpen) return;
-    function handlePointerDown(event: MouseEvent) {
-      if (!weaponPickerRef.current?.contains(event.target as Node)) setWeaponPickerOpen(false);
-    }
-    document.addEventListener("mousedown", handlePointerDown);
-    return () => document.removeEventListener("mousedown", handlePointerDown);
-  }, [weaponPickerOpen]);
-
-  useEffect(() => {
-    if (!polarityPickerOpen) return;
-    function handlePointerDown(event: MouseEvent) {
-      if (!polarityPickerRef.current?.contains(event.target as Node)) setPolarityPickerOpen(false);
-    }
-    document.addEventListener("mousedown", handlePointerDown);
-    return () => document.removeEventListener("mousedown", handlePointerDown);
-  }, [polarityPickerOpen]);
-
-  useEffect(() => {
-    if (openStatPickerIndex === null) return;
-    const activeIndex = openStatPickerIndex;
-    function handlePointerDown(event: MouseEvent) {
-      const activeRef = statPickerRefs.current[activeIndex];
-      if (!activeRef?.contains(event.target as Node)) setOpenStatPickerIndex(null);
-    }
-    document.addEventListener("mousedown", handlePointerDown);
-    return () => document.removeEventListener("mousedown", handlePointerDown);
-  }, [openStatPickerIndex]);
-
-  function updateStat(index: number, next: Partial<CustomRivenStatValue>) {
-    setStats((prev) =>
-      prev.map((stat, i) => {
-        if (i !== index) return stat;
-        const updated = { ...stat, ...next };
-        const definition = getCustomRivenStatDef(updated.stat);
-        if (definition && !definition.canBeNegative && updated.value < 0) updated.value = Math.abs(updated.value);
-        return updated;
-      }),
-    );
-  }
-
-  function updateStatQuery(index: number, query: string) {
-    setStatQueries((prev) => prev.map((entry, i) => (i === index ? query : entry)));
-  }
-
-  function updateStatSign(index: number, nextSign: 1 | -1) {
-    setStatSigns((prev) => prev.map((sign, i) => (i === index ? nextSign : sign)));
-    setStats((prev) =>
-      prev.map((stat, i) => {
-        if (i !== index) return stat;
-        const definition = getCustomRivenStatDef(stat.stat);
-        if (!definition || !definition.canBeNegative || definition.unit === "multiplier") return stat;
-        return { ...stat, value: stat.value === 0 ? 0 : Math.abs(stat.value) * nextSign };
-      }),
-    );
-  }
-
-  function addStat() {
-    const used = new Set(stats.map((stat) => getCustomRivenStatDef(stat.stat)?.key ?? stat.stat));
-    const fallback = availableStats.find((definition) => !used.has(definition.key))?.key ?? availableStats[0]?.key ?? CUSTOM_RIVEN_STAT_DEFS[0]?.key ?? "damage";
-    if (stats.length < 4) {
-      setStats((prev) => [...prev, { stat: fallback, value: 0 }]);
-      setStatQueries((prev) => [...prev, getCustomRivenStatDef(fallback)?.label ?? fallback]);
-      setStatSigns((prev) => [...prev, 1]);
-    }
-  }
-
-  function removeStat(index: number) {
-    setStats((prev) => prev.filter((_, i) => i !== index));
-    setStatQueries((prev) => prev.filter((_, i) => i !== index));
-    setStatSigns((prev) => prev.filter((_, i) => i !== index));
-    setOpenStatPickerIndex((prev) => {
-      if (prev === null) return null;
-      if (prev === index) return null;
-      return prev > index ? prev - 1 : prev;
-    });
-  }
-
-  function handleSave() {
-    if (!selectedWeapon || !effectiveName.trim()) return;
-    const now = new Date().toISOString();
-    onSave({
-      id: initial?.id ?? makeRivenId(),
-      name: effectiveName.trim(),
-      sourceWeaponUniqueName: selectedWeapon.uniqueName,
-      sourceWeaponName: selectedWeapon.name,
-      sourceWeaponDisposition: CURRENT_RIVEN_STAT_MULTIPLIER,
-      familyKey: normalizeRivenWeaponFamilyKey(selectedWeapon.name),
-      polarity,
-      drain: Math.max(0, Math.min(18, Math.floor(drain))),
-      stats: stats.filter((stat) => stat.value !== 0),
-      createdAtIso: initial?.createdAtIso ?? now,
-      updatedAtIso: now,
-    });
-  }
-
-  function selectWeapon(nextUniqueName: string) {
-    const nextWeapon = eligibleWeapons.find((weapon) => weapon.uniqueName === nextUniqueName) ?? null;
-    setWeaponUniqueName(nextUniqueName);
-    setWeaponQuery(nextWeapon?.name ?? "");
-    setWeaponPickerOpen(false);
-  }
-
-  const selectedPolarity = POLARITIES.find((entry) => entry.key === polarity) ?? null;
-  const selectedPolarityIcon = selectedPolarity ? polImg(selectedPolarity.ap) : null;
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-5xl rounded-2xl border border-yellow-700/40 bg-slate-950 shadow-2xl shadow-black/60">
-        <div className="border-b border-yellow-800/30 bg-yellow-950/10 px-4 py-3">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <div className="text-[10px] uppercase tracking-[0.22em] text-yellow-400/70">Owned Riven</div>
-              <div className="mt-1 text-lg font-semibold text-slate-100">{initial ? "Edit Riven" : "Add Riven"}</div>
-            </div>
-            <button onClick={onClose} className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-400 hover:text-slate-200">Close</button>
-          </div>
-        </div>
-        <div className="space-y-4 px-4 py-4">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Weapon</label>
-              <div ref={weaponPickerRef} className="relative">
-                <input
-                  type="text"
-                  value={weaponQuery}
-                  onChange={(e) => {
-                    setWeaponQuery(e.target.value);
-                    setWeaponPickerOpen(true);
-                  }}
-                  onFocus={() => setWeaponPickerOpen(true)}
-                  placeholder="Search weapon..."
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600"
-                />
-                {weaponPickerOpen && (
-                  <div className="wf-popover absolute z-10 mt-2 max-h-72 w-full overflow-y-auto rounded-xl border p-1">
-                    {filteredWeapons.length > 0 ? (
-                      filteredWeapons.map((weapon) => (
-                        <button
-                          key={weapon.uniqueName}
-                          type="button"
-                          onClick={() => selectWeapon(weapon.uniqueName)}
-                          className={[
-                            "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                            weapon.uniqueName === weaponUniqueName
-                              ? "bg-cyan-950/40 text-cyan-200"
-                              : "text-slate-200 hover:bg-slate-900",
-                          ].join(" ")}
-                        >
-                          <span className="truncate">{weapon.name}</span>
-                          <span className="shrink-0 text-[11px] text-slate-500">Riven</span>
-                        </button>
-                      ))
-                    ) : (
-                      <div className="px-3 py-2 text-sm text-slate-500">No matching weapons.</div>
-                    )}
-                  </div>
-                )}
-              </div>
-              {selectedWeapon && (
-                <div className="mt-1 text-[11px] text-slate-500">
-                  Applies to weapon variants in the {selectedWeapon.name} family. Current Riven stat rolls use the shared {CURRENT_RIVEN_STAT_MULTIPLIER.toFixed(2)}× factor; older saved Rivens are normalized from their recorded legacy factor.
-                </div>
-              )}
-            </div>
-            <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Riven Name</label>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={effectiveName}
-                  onChange={(e) => setCustomName(e.target.value)}
-                  placeholder={selectedWeapon ? generatedName || `${selectedWeapon.name} Crita-Visiata` : "Weapon Prefix-CoreSuffix"}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600"
-                />
-                <button
-                  type="button"
-                  onClick={() => setCustomName(null)}
-                  disabled={!generatedName}
-                  className="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] text-slate-300 hover:text-slate-100 disabled:opacity-40"
-                >
-                  Generate
-                </button>
-              </div>
-              <div className="mt-1 text-[11px] text-slate-500">
-                Generated from the entered riven stats using the weapon prefix/core/suffix naming pattern.
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-[minmax(0,1.4fr)_260px_220px]">
-            <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Stats</label>
-              <div className="space-y-2">
-                {stats.map((stat, index) => (
-                  <div key={index} className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,190px)_40px] gap-3">
-                    <div ref={(node) => { statPickerRefs.current[index] = node; }} className="relative">
-                      <input
-                        type="text"
-                        value={statQueries[index] ?? (getCustomRivenStatDef(stat.stat)?.label ?? stat.stat)}
-                        onChange={(e) => {
-                          updateStatQuery(index, e.target.value);
-                          setOpenStatPickerIndex(index);
-                        }}
-                        onFocus={() => setOpenStatPickerIndex(index)}
-                        placeholder="Search stat..."
-                        className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 placeholder:text-slate-600"
-                      />
-                      {openStatPickerIndex === index && (
-                        <div className="wf-popover absolute z-10 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border p-1">
-                          {availableStats
-                            .filter((definition) => definition.label.toLowerCase().includes((statQueries[index] ?? "").trim().toLowerCase()))
-                            .slice(0, 30)
-                            .map((definition) => (
-                              <button
-                                key={definition.key}
-                                type="button"
-                                onClick={() => {
-                                  updateStat(index, { stat: definition.key });
-                                  updateStatQuery(index, definition.label);
-                                  setOpenStatPickerIndex(null);
-                                }}
-                                className={[
-                                  "flex w-full items-center rounded-lg px-3 py-2 text-left text-xs transition-colors",
-                                  stat.stat === definition.key ? "bg-cyan-950/40 text-cyan-200" : "text-slate-200 hover:bg-slate-900",
-                                ].join(" ")}
-                              >
-                                {definition.label}
-                              </button>
-                            ))}
-                          {availableStats.filter((definition) => definition.label.toLowerCase().includes((statQueries[index] ?? "").trim().toLowerCase())).length === 0 && (
-                            <div className="px-3 py-2 text-xs text-slate-500">No matching stats.</div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                    {(() => {
-                      const definition = getCustomRivenStatDef(stat.stat);
-                      const showSignToggle = Boolean(definition && definition.canBeNegative && definition.unit !== "multiplier");
-                      const sign = statSigns[index] ?? (stat.value < 0 ? -1 : 1);
-                      const isNegative = sign < 0;
-                      return (
-                        <div className="flex gap-2">
-                          {showSignToggle && (
-                            <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-slate-700 bg-slate-900">
-                              <button
-                                type="button"
-                                onClick={() => updateStatSign(index, 1)}
-                                className={[
-                                  "px-2 py-2 text-xs transition-colors",
-                                  !isNegative ? "bg-cyan-950/40 text-cyan-200" : "text-slate-400 hover:bg-slate-800 hover:text-slate-100",
-                                ].join(" ")}
-                                aria-label="Positive stat"
-                              >
-                                +
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => updateStatSign(index, -1)}
-                                className={[
-                                  "border-l border-slate-700 px-2 py-2 text-xs transition-colors",
-                                  isNegative ? "bg-cyan-950/40 text-cyan-200" : "text-slate-400 hover:bg-slate-800 hover:text-slate-100",
-                                ].join(" ")}
-                                aria-label="Negative stat"
-                              >
-                                -
-                              </button>
-                            </div>
-                          )}
-                          <input
-                            type="number"
-                            step={definition?.unit === "multiplier" ? "0.01" : "0.1"}
-                            value={showSignToggle ? Math.abs(stat.value) : stat.value}
-                            onChange={(e) => {
-                              const numericValue = Number(e.target.value) || 0;
-                              updateStat(index, {
-                                value: showSignToggle ? numericValue * sign : numericValue,
-                              });
-                            }}
-                            className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-right text-slate-100"
-                          />
-                        </div>
-                      );
-                    })()}
-                    <button
-                      onClick={() => removeStat(index)}
-                      disabled={stats.length <= 1}
-                      className="rounded-lg border border-slate-700 bg-slate-900 text-slate-400 hover:text-red-300 disabled:opacity-30"
-                    >
-                      ✕
-                    </button>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-2 text-[11px] text-slate-500">
-                Enter faction stats as multipliers like <span className="font-mono text-slate-300">1.55</span> for <span className="font-mono text-slate-300">x1.55</span>. Other stats use their shown raw values like <span className="font-mono text-slate-300">120</span> for <span className="font-mono text-slate-300">+120%</span>.
-              </div>
-              {stats.length < 4 && (
-                <button onClick={addStat} className="mt-2 text-[11px] text-blue-400 hover:text-blue-300">
-                  + Add stat
-                </button>
-              )}
-            </div>
-            <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Capacity</label>
-              <input
-                type="number"
-                min={0}
-                max={18}
-                value={drain}
-                onChange={(e) => setDrain(Number(e.target.value) || 0)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100"
-              />
-              <div className="mt-3">
-                <label className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Polarity</label>
-                <div ref={polarityPickerRef} className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setPolarityPickerOpen((prev) => !prev)}
-                    className="flex w-full items-center justify-between rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100"
-                  >
-                    <span className="flex items-center gap-2">
-                      {selectedPolarityIcon ? (
-                        <img src={selectedPolarityIcon} alt={selectedPolarity?.label ?? "Polarity"} className="h-4 w-4 object-contain pol-icon" />
-                      ) : (
-                        <span className="text-slate-500">○</span>
-                      )}
-                      <span>{selectedPolarity?.label ?? "None"}</span>
-                    </span>
-                    <span className="text-slate-400">{polarityPickerOpen ? "▴" : "▾"}</span>
-                  </button>
-                  {polarityPickerOpen && (
-                    <div className="wf-popover absolute z-10 mt-2 w-full rounded-xl border p-1">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPolarity("");
-                          setPolarityPickerOpen(false);
-                        }}
-                        className={[
-                          "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                          polarity === "" ? "bg-cyan-950/40 text-cyan-200" : "text-slate-200 hover:bg-slate-900",
-                        ].join(" ")}
-                      >
-                        <span className="text-slate-500">○</span>
-                        <span>None</span>
-                      </button>
-                      {POLARITIES.map((entry) => {
-                        const icon = polImg(entry.ap);
-                        return (
-                          <button
-                            key={entry.key}
-                            type="button"
-                            onClick={() => {
-                              setPolarity(entry.key);
-                              setPolarityPickerOpen(false);
-                            }}
-                            className={[
-                              "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                              polarity === entry.key ? "bg-cyan-950/40 text-cyan-200" : "text-slate-200 hover:bg-slate-900",
-                            ].join(" ")}
-                          >
-                            {icon ? (
-                              <img src={icon} alt={entry.label} className="h-4 w-4 object-contain pol-icon" />
-                            ) : (
-                              <span className="text-slate-500">○</span>
-                            )}
-                            <span>{entry.label}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-3">
-              <div className="text-[10px] uppercase tracking-wide text-slate-500">Preview</div>
-              <div className="mt-2 text-sm font-semibold text-slate-100">{effectiveName.trim() || "Unnamed Riven"}</div>
-              <div className="mt-1 text-[11px] text-slate-500">{selectedWeapon?.name ?? "Select a weapon"}</div>
-              {generatedName && generatedName !== effectiveName.trim() && (
-                <div className="mt-1 text-[11px] text-slate-500">Suggested: {generatedName}</div>
-              )}
-              <div className="mt-2 text-[11px] leading-relaxed text-slate-300">
-                {stats.some((stat) => stat.value !== 0) ? formatCustomRivenStatsLabel(stats) : "No stats entered yet."}
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-end gap-2 border-t border-slate-800 pt-4">
-            <button onClick={onClose} className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-400 hover:text-slate-200">Cancel</button>
-            <button
-              onClick={handleSave}
-              disabled={saveDisabled}
-              className="rounded-lg border border-yellow-600/50 bg-yellow-700/40 px-3 py-1.5 text-xs font-semibold text-yellow-300 hover:bg-yellow-700/60 disabled:opacity-40"
-            >
-              {initial ? "Save Riven" : "Add Riven"}
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 // ─── Rank Cost Calculator ─────────────────────────────────────────────────────
 
@@ -2671,19 +2061,23 @@ function ModsPage() {
           onClose={() => setSelectedMod(null)}
         />
       )}
-      <CustomRivenModal
-        open={rivenModalOpen}
-        initial={editingRiven}
-        onClose={() => {
-          setRivenModalOpen(false);
-          setEditingRiven(null);
-        }}
-        onSave={(record) => {
-          upsertCustomRiven(record);
-          setRivenModalOpen(false);
-          setEditingRiven(null);
-        }}
-      />
+      {rivenModalOpen && (
+        <Suspense fallback={null}>
+          <CustomRivenModal
+            open={rivenModalOpen}
+            initial={editingRiven}
+            onClose={() => {
+              setRivenModalOpen(false);
+              setEditingRiven(null);
+            }}
+            onSave={(record) => {
+              upsertCustomRiven(record);
+              setRivenModalOpen(false);
+              setEditingRiven(null);
+            }}
+          />
+        </Suspense>
+      )}
 
       <CollectionScrollSurface
         scrollportRef={scrollportRef}
