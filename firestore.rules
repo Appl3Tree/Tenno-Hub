@@ -23,6 +23,7 @@ service cloud.firestore {
         allow get, delete: if owns(uid) && chunk.matches('([0-9]|[1-5][0-9]|6[0-3])');
         allow create, update: if owns(uid)
           && chunk.matches('([0-9]|[1-5][0-9]|6[0-3])')
+          && int(chunk) < getAfter(/databases/$(database)/documents/tennoProgress/$(uid)).data.chunkCount
           && request.resource.data.keys().hasOnly(['payload'])
           && request.resource.data.payload is string
           && request.resource.data.payload.size() <= 100000;
