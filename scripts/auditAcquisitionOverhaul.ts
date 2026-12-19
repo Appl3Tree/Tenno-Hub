@@ -4,6 +4,7 @@ import { auditKoumeiBlueprints } from "./lib/koumeiBlueprints";
 import { auditSiriusOrionBlueprints } from "./lib/siriusOrionBlueprints";
 import { auditTempleBlueprints } from "./lib/templeBlueprints";
 import { auditUrielBlueprints } from "./lib/urielBlueprints";
+import { auditKahlStockRoutes } from "./lib/kahlStockRoutes";
 import { auditNokkoBlueprints } from "./lib/nokkoBlueprints";
 import { auditNarinBlueprints } from "./lib/narinBlueprints";
 import { auditLavosBlueprints } from "./lib/lavosBlueprints";
@@ -783,6 +784,7 @@ if (candidate) {
     auditSiriusOrionBlueprints(routes, finalWarframeRecipes, official.rows, official.sha256);
     auditTempleBlueprints(routes, finalWarframeRecipes, official.rows, official.sha256);
     auditUrielBlueprints(routes, finalWarframeRecipes, official.rows, official.sha256);
+    auditKahlStockRoutes(routes, FULL_CATALOG.recordsById);
     auditNokkoBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditNarinBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditLavosBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));

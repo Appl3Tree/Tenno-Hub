@@ -4,6 +4,7 @@ import { reconcileKoumeiBlueprints } from "../lib/koumeiBlueprints";
 import { reconcileSiriusOrionBlueprints } from "../lib/siriusOrionBlueprints";
 import { reconcileTempleBlueprints } from "../lib/templeBlueprints";
 import { reconcileUrielBlueprints } from "../lib/urielBlueprints";
+import { buildKahlStockRoutes } from "../lib/kahlStockRoutes";
 import { reconcileNokkoBlueprints } from "../lib/nokkoBlueprints";
 import { reconcileNarinBlueprints } from "../lib/narinBlueprints";
 import { reconcileLavosBlueprints } from "../lib/lavosBlueprints";
@@ -1147,6 +1148,7 @@ async function main(): Promise<void> {
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")), officialSnapshot.rows, officialSnapshot.sha256));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileUrielBlueprints(publishableRoutes,
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")), officialSnapshot.rows, officialSnapshot.sha256));
+    publishableRoutes.push(...buildKahlStockRoutes(effectiveCatalog.recordsById));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileNokkoBlueprints(publishableRoutes,
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")), officialSnapshot.rows, officialSnapshot.sha256));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileNarinBlueprints(publishableRoutes,

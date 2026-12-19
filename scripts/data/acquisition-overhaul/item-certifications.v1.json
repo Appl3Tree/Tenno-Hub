@@ -9893,6 +9893,3961 @@
         }
       ],
       "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/KahlCreds",
+      "reviewKeys": [
+        "items:/Lotus/Types/Items/MiscItems/KahlCreds|data:activity/kahl-garrison/break-narmer"
+      ],
+      "fingerprint": "50a96ea06442f91382b794731352c52965b8c0a0e0003f76a31a5f3d15638815",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/32-0-0",
+          "scope": "Break Narmer weekly mission Stock challenge rewards",
+          "version": "Update 32"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Stock",
+          "scope": "15 Stock per challenge, up to 105 Stock per week",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/AssassinBaitD",
+      "reviewKeys": [
+        "items:/Lotus/Types/Restoratives/Consumable/AssassinBaitD|data:nightwave/cred-offerings"
+      ],
+      "fingerprint": "985427d50d72f7243571cc57adb9ed098da5d9a6831e48313c347b0e8fc3d24a",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Nightwave/Cred_Offerings",
+          "scope": "Permanent 50 Nightwave Cred evergreen offering",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/IronFrame/IronFrameEruptionAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/IronFrame/IronFrameEruptionAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/IronFrame/IronFrameEruptionAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "7364d10be5e1a20bfc936de3b455307cb540ee5ab8df0d7c103fb831c692eead",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Infestation/InfestPassiveAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Infestation/InfestPassiveAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Infestation/InfestPassiveAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "0539a2d2cbb0a7d04ed203423b940403686f21d95dea94f0d6dbfe4e19e3176b",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Gyre/GyreOverchargedAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Gyre/GyreOverchargedAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Gyre/GyreOverchargedAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "aa05666df02cb08716cb2fa374c5cc8cb5851ff3b5c8ee2cae8f22c916f75435",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Nezha/NezhaTrailAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Nezha/NezhaTrailAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Nezha/NezhaTrailAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "0dee4a8d059e15a8fc774159ba6e6229c782945624840c0938a72fc0dc1c81a9",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/YinYang/YinYangAuraAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/YinYang/YinYangAuraAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/YinYang/YinYangAuraAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "b2fa08720769828d103ba650e9b01e77f9ef1535042f6e8118ff73271e43b4f9",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Hoplite/HopliteImpaleAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Hoplite/HopliteImpaleAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Hoplite/HopliteImpaleAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "21c1082f6f148ffe725b2a28091af7369c693b2d82d478f017129b168ca8dac1",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ember/FireBallAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ember/FireBallAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Ember/FireBallAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "727fbef8e659b4c94aef1da138fabc1dacf50aecf2e9031a14190e2696d7de2a",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamHealTenPackBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamHealTenPackBlueprint|data:vendor/syndicate/new-loka",
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamHealTenPackBlueprint|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "27d4aecf809ffe6df6ea6bba8815df500dbd2bc6bb19990769e5b54e1e801b00",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Squad_Bonus_Consumables",
+          "scope": "Exclusive Rank 3 Relay Syndicate 25,000 Standing Large x10 restore blueprint",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Jade/DaggerAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Jade/DaggerAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Jade/DaggerAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "95487fe43ff98180ce8548068c98b9b92be82fe563fe34b731edc247527157c6",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Mag/PullAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Mag/PullAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Mag/PullAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "fb2b004802a80fc5d5e1cd65078ad1fb414e42038e2dfd8f4975d982921439c1",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/BurstonPrimeMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/BurstonPrimeMod|data:vendor/syndicate/arbiters-of-hexis"
+      ],
+      "fingerprint": "d7a3385be338f46402278a0d8818cf1d6f1608decea4e55990b0ccd0c1140bc1",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/FurisMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/FurisMod|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "f2c70b7913de2b9504876d893c3534e0334007c206e056fa80c35ad184174f91",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Berserker/GrappleAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Berserker/GrappleAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Berserker/GrappleAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "e473d15c8f764481201dd728d024e3e5604f4c17dec36f104659333aa787cd1e",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Mag/BulletAttractorAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Mag/BulletAttractorAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Mag/BulletAttractorAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "0a9ce904009d82701cfa03e21100c06e0425534db7ac13a881b7a2dce57848d9",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Cowgirl/BallisticBatteryAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Cowgirl/BallisticBatteryAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Cowgirl/BallisticBatteryAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "8f56574c845961ed6dd010ea96b1344455054df2c0bccc5dbd1b9c4754a2d852",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ember/FireBlastAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ember/FireBlastAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Ember/FireBlastAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "97ac0501cbf4f034e055ef92811e5e8817898d585b8960e1e8a021f89864b066",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamShieldTenPackBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamShieldTenPackBlueprint|data:vendor/syndicate/cephalon-suda"
+      ],
+      "fingerprint": "f0a135281acf2ebc602248c3856da7598eb28377e4f079ce8e85ffa78353e7a0",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Squad_Bonus_Consumables",
+          "scope": "Exclusive Rank 3 Relay Syndicate 25,000 Standing Large x10 restore blueprint",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Harlequin/IllusionAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Harlequin/IllusionAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Harlequin/IllusionAugmentCard|data:vendor/syndicate/cephalon-suda"
+      ],
+      "fingerprint": "d30125bd7b12e68d3c8351e4c7e04a161972fae5e150a921dc07a673f3058222",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Fairy/FairyDustAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Fairy/FairyDustAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Fairy/FairyDustAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "018f0cfd37ae3c89e28d587566afcef01294da7afb86183ab943e8c9372457fc",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/ObexMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/ObexMod|data:vendor/syndicate/cephalon-suda"
+      ],
+      "fingerprint": "6c5e9fdf77e7c61d396b00221725bb3dd7f893580283f4ef2269e3d34c05c175",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Yareli/YareliBoardAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Yareli/YareliBoardAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Yareli/YareliBoardAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "c52b18a3babc75c962ac96bf2c6963b13731aa054112a86a7bfb4c56b6047a33",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Devourer/DevourerBowlAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Devourer/DevourerBowlAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Devourer/DevourerBowlAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "4a43efe35b5db594aca2727072a672b1ce609bd464af7ad621f30795db7041f3",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Jade/MindControlAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Jade/MindControlAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Jade/MindControlAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "515f0adc15972ba387c2a4535515ddc76ead65829ffb1d4cdacf8a1b61bddfcf",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Revenant/RevenantAfflictionAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Revenant/RevenantAfflictionAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Revenant/RevenantAfflictionAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "e6dcebae913c62efac59dd1433c55f18fe5959c9310012f3bef10fb87c7d34c7",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Sentient/SentientWhirlwindAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Sentient/SentientWhirlwindAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Sentient/SentientWhirlwindAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "626c087d45a813e0336bba72595c1a6b87913c814433ee9d2fc732b4ae6ee35b",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/SkanaMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/SkanaMod|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "6a25e66362474babd1e4507174b08b226ec9aa3fe3e289c5d689288e396ccc6e",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Volt/SpeedAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Volt/SpeedAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Volt/SpeedAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "542b6116e4776c54bff85e3643541ed31e28216a4166088a068086ba7f30c57c",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/DualCleaversMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/DualCleaversMod|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "4bf64d3233920d7a1ef4434e3f767e5b54fffdf46fbd12590dfde5331945747f",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Gyre/GyreSphereAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Gyre/GyreSphereAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Gyre/GyreSphereAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "21122f6428edad1efeb00ede45ac8b306273d21b22374558030f7083e51c1e92",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Frost/AvalancheAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Frost/AvalancheAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Frost/AvalancheAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "42917fb6e0430955551f3d25892896981674f8fff001b7234565278ef9bc1aa7",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Volt/ShockAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Volt/ShockAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Volt/ShockAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "befb2d923a419f9fc21290d6060cb2bd4ee3847d224f0cb9de8a4bbd7899d9b1",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Pirate/LiquifyAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Pirate/LiquifyAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Pirate/LiquifyAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "1b06fc8f5370bd88d3fa3fa36f64d37600becd099c69b6b612f745a61e4a23e7",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Garuda/GarudaBloodAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Garuda/GarudaBloodAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Garuda/GarudaBloodAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "347619245af14997362eb2b53d904d61bc21e80be42acf63a44988399a3f4c3c",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Rhino/RadialBlastAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Rhino/RadialBlastAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Rhino/RadialBlastAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "acf6b1d604c8aa54cd2ee7837284ea61dc9b59dfbcb1ae57d099d65891fc0d9f",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Mag/ShieldRegenAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Mag/ShieldRegenAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Mag/ShieldRegenAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "ad1035e40ae51e0e9675189e6f74cb81f507ab1a994bfb76f95250e4f2b4fc25",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Pagemaster/PagemasterBookAugment1Card",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Pagemaster/PagemasterBookAugment1Card|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Pagemaster/PagemasterBookAugment1Card|data:vendor/syndicate/cephalon-suda"
+      ],
+      "fingerprint": "ca1e0f6148c30cb0de67236345e2ce02a0a554a801aa346467a09823c6d1e343",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ember/FireSkinAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ember/FireSkinAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Ember/FireSkinAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "cbc9a0afe73e6850bbf47b45cf6070e389920e7aa411b88c5ca0638ae68fb562",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Runner/RunnerTransferAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Runner/RunnerTransferAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Runner/RunnerTransferAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "d36ca84f87e66ee428f1a7aa326c1b6de06a1ec59a5c3d51819e497f83c48610",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Harlequin/ObjectChangeAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Harlequin/ObjectChangeAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Harlequin/ObjectChangeAugmentCard|data:vendor/syndicate/cephalon-suda"
+      ],
+      "fingerprint": "2f17aa84eb0241cbc7830b65c73fd9c2c31ef983cc516cbc1e715161c011651f",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Tengu/TornadoAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Tengu/TornadoAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Tengu/TornadoAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "718cfd3af40947730a8fcf2ed26c3d6ec203c1702dd8f94cc89d6187932be585",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Paladin/SmiteAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Paladin/SmiteAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Paladin/SmiteAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "4788ed808c876a52509fc3f89462b6e43120d2b17c52d1160825b1b4c9f8c0d4",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Wraith/WraithSowAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Wraith/WraithSowAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Wraith/WraithSowAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "688a2b119d817ae3c12eaca89c3d92f99c10e55936543818ca09c4f9cdff302e",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Cowgirl/RussianRouletteAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Cowgirl/RussianRouletteAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Cowgirl/RussianRouletteAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "1dae5fac397c0ac9b32c0d1412405d7ebec372e66d430bc2a3f16c3503367907",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Yareli/YareliBoardAugmentTwoCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Yareli/YareliBoardAugmentTwoCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Yareli/YareliBoardAugmentTwoCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "6055616df14569a6682feeb1a1cd9423a171220afcb557bef3fd153f58869433",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Loki/SwitchAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Loki/SwitchAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Loki/SwitchAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "ca9973d0d0dc7f7a336ec3451439ecf18ef1b45490f214dc4df23a0644d8d561",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/BrokenFrame/EmbraceAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/BrokenFrame/EmbraceAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/BrokenFrame/EmbraceAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "77bf02c62426bfb27b8d4fb322be51438158d5e26cf44d2144c0712f438d0931",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Devourer/DevourerConsumeAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Devourer/DevourerConsumeAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Devourer/DevourerConsumeAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "120ee35d1b1329578e95b7bd3c2f946e4eead46040d87f926afdc036082843c6",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Necro/SoulPunchAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Necro/SoulPunchAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Necro/SoulPunchAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "017c63b959bec931ff3ff9453dc696364982d753ffb4b6f8b51ee521dad2bd4b",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Yareli/YareliDisksAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Yareli/YareliDisksAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Yareli/YareliDisksAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "a50705d08d0e2d4edd54e1afb1bfe005d0a35f88c386345f8bab43d839306e4b",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Nokko/NokkoRerootAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Nokko/NokkoRerootAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Nokko/NokkoRerootAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "0cf0fefc2d07564ca63fc82933335502f09877585ec5e2954491ad6b74305083",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Gyre/GyrePulseAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Gyre/GyrePulseAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Gyre/GyrePulseAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "7bb2203d9b75039d3bec45b4a99d0c08006cf0083a04667aafb7c339cde1cc40",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Fairy/FairyDisablePassiveMod",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Fairy/FairyDisablePassiveMod|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Fairy/FairyDisablePassiveMod|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "e33a618ccaf8d1e3bea8c0ccd8fb9d74ae5dc93e9f0655036a8a7576bc489d6d",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Sandman/SandmanBlastAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Sandman/SandmanBlastAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Sandman/SandmanBlastAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "36823deab939a3ec430de06a4ef60c4c302084cbddd75a76a54fc46dd5442bbe",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Berserker/ShieldBashAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Berserker/ShieldBashAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Berserker/ShieldBashAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "113c6dfeb854c430463b9c2fd0dfca1b267ecea8e8eb6cb51fb501fdc718d51a",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Saryn/PoisonAugmentTwoCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Saryn/PoisonAugmentTwoCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Saryn/PoisonAugmentTwoCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "1445ea7f382635a8517d698a889de358a01fc7fcdc374975eedd9dc8d14f89e3",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Werewolf/WerewolfHowlAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Werewolf/WerewolfHowlAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Werewolf/WerewolfHowlAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "e8d41a3367a2ee0fd227dfc353c0d6017986bef467dfd6d2eac9c0e7b035612b",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Brawler/BrawlerBarrierAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Brawler/BrawlerBarrierAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Brawler/BrawlerBarrierAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "d1f189f0ae8f80279f5a5d729e90ffbddd53850f596fa1848601fd1c56ebd560",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Odalisk/OdaliskDispensaryAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Odalisk/OdaliskDispensaryAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Odalisk/OdaliskDispensaryAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "158c8208d7090da6b8666177a99ad6a1047455ec50e02cc819a48eed7bf52b3f",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Dragon/DragonPeltAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Dragon/DragonPeltAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Dragon/DragonPeltAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "7a1e6d0af2dee2a4d102df9977ed76b5f4f81a6977a8f100a93064ef928575c5",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Dagath/DagathHorseAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Dagath/DagathHorseAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Dagath/DagathHorseAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "58aa285c0f95c8333164506fdb5779f0d748a62b9035c891b2dda71e3ca898fa",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Khora/KhoraCageAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Khora/KhoraCageAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Khora/KhoraCageAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "18fe3c03dc13dd86ce1f5842995148440e276174d213d75ed5f24aebd15bb07e",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Choir/ChoirPoolAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Choir/ChoirPoolAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Choir/ChoirPoolAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "684686d4a4426e6a55b485ce04ea374b0bd89dfe2b146a085bb1db00cebfef70",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Trapper/MagHoleAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Trapper/MagHoleAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Trapper/MagHoleAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "e4cc866628d214e624e235aa4cfab5342d664bbd942d37bc13484e11d457095f",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Trapper/ZapTrapAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Trapper/ZapTrapAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Trapper/ZapTrapAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "b803942c0e9fa8d9477f3d243ac01f87de128fba2638878146f2622843a296c4",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/KestrelMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/KestrelMod|data:vendor/syndicate/cephalon-suda"
+      ],
+      "fingerprint": "b22a684d751823e27a592a5969c95fb478ae450c00122545ed898740017b6d8a",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ninja/SmokeScreenAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ninja/SmokeScreenAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Ninja/SmokeScreenAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "bb40e3cf3d922ace64b07ee449248d4c5349b47ea8bb1b6a342a23d29bec240b",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Excalibur/SwordOfDoomAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Excalibur/SwordOfDoomAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Excalibur/SwordOfDoomAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "23bd6e41dbe2db4c6d57a888b558bf5a73b9edf759fa967c2534f93ba17e02ac",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Wisp/WispHarnessAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Wisp/WispHarnessAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Wisp/WispHarnessAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "bb4f83dfd899984b2d6b8a4272b5c5e1361df7d29e90bb825fc94894b22298be",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Infestation/InfestLinkAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Infestation/InfestLinkAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Infestation/InfestLinkAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "5e2faa55f64624654cf104c6b07e8af349f35e4b05919e98035ffe82812a5591",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Koumei/KoumeiStringsAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Koumei/KoumeiStringsAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Koumei/KoumeiStringsAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "bbf19e59dca7095dbf5eaf492422ebbd63def82f44988e230e3900e33da545ca",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Tengu/DiveBombAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Tengu/DiveBombAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Tengu/DiveBombAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "31ddc396da480c073da4b264d779bfc76ca9fcdb03d058b0c2866b66b94d203e",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Wisp/WispReservoirAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Wisp/WispReservoirAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Wisp/WispReservoirAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "50d474a582e18bfcc095984fa8268c32275ce5f7d9162216d7fba8b27bde0321",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Jade/ChaosAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Jade/ChaosAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Jade/ChaosAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "a9d4569f122da623dc392ee0c59d9368f218b84d4724c3345c19eeb280f92ec0",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Alchemist/AlchemistTransmuteAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Alchemist/AlchemistTransmuteAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Alchemist/AlchemistTransmuteAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "4965d30b497ad7d664e98c21609d33546f54a7c6824945a739fc28665a708924",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Volt/ShieldAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Volt/ShieldAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Volt/ShieldAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "6dd5f35f659a320d55ec43f39551048ccd9379251d4f909dfae59135f0f7fe20",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/MiterMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/MiterMod|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "de6f9d73d43309b434703cb55ea4435a10397c500cacaa45689991cc72acdcb8",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Dragon/DragonScalesAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Dragon/DragonScalesAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Dragon/DragonScalesAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "938c6d35236232255b4b12745b61feef3de6a358a670477efaf0de5685729773",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Brawler/BrawlerSummonAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Brawler/BrawlerSummonAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Brawler/BrawlerSummonAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "93a9600f12082d966fc379ec1c7fe61fda980cb9c14a995ec3c42b93e2916ad8",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/MonkeyKing/MonkeyCloudAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/MonkeyKing/MonkeyCloudAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/MonkeyKing/MonkeyCloudAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "3b5b287c685c2674074823a62b6953a7ffcadb72f938d6719347df973e313137",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Geode/GeodeGrowthsAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Geode/GeodeGrowthsAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Geode/GeodeGrowthsAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "dc62b458caaac704c03e71699f8f6aa60b14fe5385bd447b4e7f7d3391196f01",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Tengu/TenguBurstAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Tengu/TenguBurstAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Tengu/TenguBurstAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "a25d3458644c3ca7cebbd96408065772ad317666a6eb406396bbf345dc5870e7",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Wisp/WispSunAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Wisp/WispSunAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Wisp/WispSunAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "2e7015622a081964a0bf78f6af1f81ed2db1872b9b05ea5da7f792b58513ca37",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/PantheraMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/PantheraMod|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "507f04ad1af4192854fdc5f481f8060ef344165c026d3ed182b99f1cef11ad2f",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/SobekMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/SobekMod|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "1a54c66a70aeb0841f2b430d2bdb12273e7b41960744705e558cfdd715898ad0",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Trinity/BlessingAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Trinity/BlessingAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Trinity/BlessingAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "2721e889ab3b89d52e7f13b91e8b2df76c47c0bdfe353f2400d6e389e5dd8cf8",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Tengu/TurbulenceAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Tengu/TurbulenceAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Tengu/TurbulenceAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "6931ae82cbcc82f72d19bb43255edb27de8f3659b6bb39f0b097c12e8afa9908",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/AntiMatter/WormHoleAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/AntiMatter/WormHoleAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/AntiMatter/WormHoleAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "6ef5034a8402f2e8100dc2184f46390196ca1d1209b5ee63ae3b651c7260cb8e",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Gyre/GyreEnergizedAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Gyre/GyreEnergizedAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Gyre/GyreEnergizedAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "7037cab028838a7fb5f5f5455fc88cee2bdeef36d14a6f7b3aa46e333855ed67",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Saryn/WeaponPoisonAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Saryn/WeaponPoisonAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Saryn/WeaponPoisonAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "d8b62da414022da4681586f316c753a4c148bdf63478861720df333013d658be",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Temple/TemplePassiveAugment1Card",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Temple/TemplePassiveAugment1Card|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Temple/TemplePassiveAugment1Card|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "d39d73f91de7965864693c1e4f6edafa6723fbedb6881051f37578da63f6a9ff",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/PaxDuviricus/PaxBladesAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/PaxDuviricus/PaxBladesAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/PaxDuviricus/PaxBladesAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "80f42d2df10915880accaa7955f426d00dda79caed77f7c7a01402b239c8994f",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/AntiMatter/NullStarAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/AntiMatter/NullStarAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/AntiMatter/NullStarAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "ac0240277e78dc385421f66ed5977c332da891e8d1615d536d3ca48cfe49035a",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Glass/GlassShankAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Glass/GlassShankAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Glass/GlassShankAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "6306286cf630d9dd266172f555e286f4c1e3fe1bcf486f026967d1ea3fd8da92",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Odalisk/OdaliskAnchorAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Odalisk/OdaliskAnchorAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Odalisk/OdaliskAnchorAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "4af8a2af5f9149f8624dd915ebe51e779543c5291529c49e8979e0f2c64dd423",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/AntiMatter/AntiMatterDropAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/AntiMatter/AntiMatterDropAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/AntiMatter/AntiMatterDropAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "cd274faf35e9a5ab32663cfad17af1e0cdd7e840f0a1a33660ccf6f099b9d5ba",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Volt/OverloadAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Volt/OverloadAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Volt/OverloadAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "2c70306454fc9200bc30de81e4af89a62293260e81b241b6c668a23fbf6c6db0",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Pirate/TidalWaveAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Pirate/TidalWaveAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Pirate/TidalWaveAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "337e66932c502c57679b2a9e6a64247151857f41adc9b945de53ad4c677bf924",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/VulkarMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/VulkarMod|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "5711610192bce257f3ca03992623e08c4ca585c75c051875d6a27ac95b23f5ca",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Alchemist/AlchemistPassiveAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Alchemist/AlchemistPassiveAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Alchemist/AlchemistPassiveAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "cd5a8b04246e65ad815a3009449555b66cccbf3c560f6150a3863d2fd83485e4",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Werewolf/WerewolfShroudAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Werewolf/WerewolfShroudAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Werewolf/WerewolfShroudAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "ad07ef4e1ceb8ebb610c003c338bc8e614b6d5830db95761926fe7e449e99b72",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ranger/RangerBowAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ranger/RangerBowAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Ranger/RangerBowAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "5306ef66b914054b7712060fba14f6618dd28434a3c3fdc73e518cca62024cc2",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Koumei/KoumeiFortuneAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Koumei/KoumeiFortuneAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Koumei/KoumeiFortuneAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "c5f0c577426eb21c30c1482b24076671a10865af3a8c642c83c46c213d553d86",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Hoplite/HopliteArmyAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Hoplite/HopliteArmyAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Hoplite/HopliteArmyAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "628ea998bd2a063c88316e2f246b688e52dff45055677e5810a9b0da29a43686",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Paladin/ReckoningAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Paladin/ReckoningAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Paladin/ReckoningAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "9f6b5595dc1498d9416d2cb85b5c0550cf3dfdc175668ebf4eee018fe276d53b",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Devourer/DevourerRegurgitateAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Devourer/DevourerRegurgitateAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Devourer/DevourerRegurgitateAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "21c7ceea7e1c8fb6295840af1a978abb945efe459c05328f7713273a676d92d0",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Frost/IcicleAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Frost/IcicleAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Frost/IcicleAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "c0bfe9dc5fb3957a4faa359c44e495386287035f11fce0d585c43087e7f80406",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Glass/GlassShatterAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Glass/GlassShatterAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Glass/GlassShatterAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "ac30c38e255b59117e7373bf2e2526ca29773325378adebd74347f48e1f11ec4",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Infestation/InfestRuptureAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Infestation/InfestRuptureAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Infestation/InfestRuptureAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "3d4bfc86e6250388997d65737988a51ab8acd3e350d80baac3fc01e54b201bdf",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Berserker/LastStandAugmentTwoCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Berserker/LastStandAugmentTwoCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Berserker/LastStandAugmentTwoCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "989fe1b3afe5bae2f99ff4e7ee8324dcfdd47c42f6f1277231eaf097ee2aad2f",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Dagath/DagathApparitionAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Dagath/DagathApparitionAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Dagath/DagathApparitionAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "ca4cf26124a317792d4f16a7b36dab7c169c01ed2733ae1d9b494b7f21948156",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/BoltoMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/BoltoMod|data:vendor/syndicate/cephalon-suda"
+      ],
+      "fingerprint": "a6b85cf3db8ea56ad01b21709f747de713b2b79d74c24628a4e7aaaa752b23da",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Loki/DecoyAugmentTwoCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Loki/DecoyAugmentTwoCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Loki/DecoyAugmentTwoCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "01e211f3a0edd7a5a4dbb3b17f46290da14d459361a5443cd7cb0c99b85edc4a",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ranger/RangerControlAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ranger/RangerControlAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Ranger/RangerControlAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "31e2d1eb59e5bd498161a53f72c3c3085434e9eaba00e2e2e2256b0d1f612531",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Nezha/NezhaRingAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Nezha/NezhaRingAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Nezha/NezhaRingAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "6034a032512348ccedb56f314ac760228803b859463f410b2bcfedf3d29b151f",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Saryn/ShedAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Saryn/ShedAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Saryn/ShedAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "bbbe56d35507269010b711160187c9e08015add82daa724efdb138b8b692fb92",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Nezha/NezhaSpearAugmentTwoCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Nezha/NezhaSpearAugmentTwoCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Nezha/NezhaSpearAugmentTwoCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "2c31d355fe00058db9d045f98e45cbf9ee368b8278cee2b4f68a65b6d5e51f7e",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/YinYang/YinYangBurstAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/YinYang/YinYangBurstAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/YinYang/YinYangBurstAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "2cf80ad3d1883aae4c04ec644899423436ac08e78c9197ff1f347695ec1b1bb2",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Magician/VolatileAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Magician/VolatileAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Magician/VolatileAugmentCard|data:vendor/syndicate/cephalon-suda"
+      ],
+      "fingerprint": "8133eafc1ee3afcf000226c73e2e6b4dbebc4677cca15e0e06f68072b214fa3e",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ninja/TeleportToAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ninja/TeleportToAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Ninja/TeleportToAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "5e69ea0a188af8a011f251a54b6a542944200dfde3f4abb705cda198cc07ff1b",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Brawler/BrawlerPunchAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Brawler/BrawlerPunchAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Brawler/BrawlerPunchAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "1409cb4cb851b16f3745183d813b273471a7568ea85b597d6128c40e128c7255",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Pirate/KrakenAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Pirate/KrakenAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Pirate/KrakenAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "f63fda6c93bb9e88e592808093bdc1d0d16195f2462312cfc4eade66f6e78be5",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/ConcreteFrame/ConcreteWallAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/ConcreteFrame/ConcreteWallAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/ConcreteFrame/ConcreteWallAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "17b5c9d39547b5f7b3e6dde51a490b08fc83d0183591d77bc1d5e28511a50d93",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Excalibur/ExcaliburUmbraPassiveAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Excalibur/ExcaliburUmbraPassiveAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Excalibur/ExcaliburUmbraPassiveAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "324bbfab770bc4e0e79d73956148368a3652931a8ce6106e7b6fd47072020246",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/BrokenFrame/GraspAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/BrokenFrame/GraspAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/BrokenFrame/GraspAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "6cdf51bdbdc56537d6ef289a1bd275b8aa290925cc97de2878918171b99f1873",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Khora/KhoraKavatAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Khora/KhoraKavatAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Khora/KhoraKavatAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "a65a0cd799ea2d9cb505cd84f0704a1899b7294a63112fe9a0a7feca379970b7",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ranger/RangerQuiverAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ranger/RangerQuiverAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Ranger/RangerQuiverAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "bd1c0413611ccecf9afab9dca8f9effbda4f45efffe67b17bb187d2ebea54b93",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Loki/DecoyAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Loki/DecoyAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Loki/DecoyAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "5cee3818e00df64a4c1f952bb2af0329600b109aba99707dc7476fafefb47a18",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Hoplite/HopliteBashAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Hoplite/HopliteBashAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Hoplite/HopliteBashAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "2dac043e4d3068ed262813181556fe53d05e0a6b966c3567876142ac7c4b8aff",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Bard/BardMusicAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Bard/BardMusicAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Bard/BardMusicAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "d025f44aa535fff4ff477a2eb10f9510cd0e58626bca71d543ac3b326dcad243",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/LankaMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/LankaMod|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "866dc950a67cadd512e788ee25e862ce38c7f4b8ec6623a17d1756f6a5aef42c",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/ConcreteFrame/ConcreteLaserAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/ConcreteFrame/ConcreteLaserAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/ConcreteFrame/ConcreteLaserAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "bf11e325542a4e35e2f1fac4bcae1f1010470c49d2ec6308e76612d9796ff887",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Garuda/GarudaShieldAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Garuda/GarudaShieldAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Garuda/GarudaShieldAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "8b90bf66e4520298f2687cea07af6d53cf086979a0c9048c90bf411656f410ed",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Banshee/PushAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Banshee/PushAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Banshee/PushAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "7d4bb15832963b668fafafaf70bc2c75f01363db4974cc2ce372a57d7e420525",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/YinYang/YinYangSwitchAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/YinYang/YinYangSwitchAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/YinYang/YinYangSwitchAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "10439e9e39cb8020c7848d733e13c3d54179dbc21ff278f9eebc28c9eedb8287",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Dragon/DragonScalesAugmentTwoCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Dragon/DragonScalesAugmentTwoCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Dragon/DragonScalesAugmentTwoCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "092e06e457fa445509140ec4e91135ddff740066cbec97f3a945e00a8302fa66",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/SupraMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/SupraMod|data:vendor/syndicate/cephalon-suda"
+      ],
+      "fingerprint": "0ec3786b50bd65c13bbf543144fbe2418e4277d1b88c804cd882fb555f7b8d5d",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/PaxDuviricus/PaxFieldAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/PaxDuviricus/PaxFieldAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/PaxDuviricus/PaxFieldAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "085526edfd1d6ab21052eb60fe6d92848c3fb144abed2044f52d5f1f574e09a7",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/JawSwordMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/JawSwordMod|data:vendor/syndicate/arbiters-of-hexis"
+      ],
+      "fingerprint": "31549e650f03c8cd4c92a7ba834ee859a4ff39129c8c38a9512adec3e5c6e7b0",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Paladin/StairwayToHeavenAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Paladin/StairwayToHeavenAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Paladin/StairwayToHeavenAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "a6a274c9ebccb46aa649ee09111bdbbe2faf3f081e95625c1a278e58588849ef",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Necro/SearchTheDeadAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Necro/SearchTheDeadAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Necro/SearchTheDeadAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "4cc911bc6cc6844ba03ea1a7a6bcb0e52ea686484d5fab0f3bd3c0f9529f7ab9",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Devourer/DevourerPassiveAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Devourer/DevourerPassiveAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Devourer/DevourerPassiveAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "1b1cc03a7c0ad71c5f55cf12b961517a1617fdb660b3b6e996647ab7c6a3cc70",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Sandman/SandmanStormAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Sandman/SandmanStormAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Sandman/SandmanStormAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "5b8de98d45897420acd574b0c19cfe00810dc81b784adf0cd63d8d52f4471fb1",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Geode/GeodeCrystalAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Geode/GeodeCrystalAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Geode/GeodeCrystalAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "e70115743c50acd29252baf003b6262cae89617a0309b36476970b06cf2fd333",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Ninja/NinjaStormAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Ninja/NinjaStormAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Ninja/NinjaStormAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "b94b14ec9e3db8e6b701ca830a370c1c54efa8a95f370c9df282744aa2a1468e",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Brawler/BrawlerGazeAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Brawler/BrawlerGazeAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Brawler/BrawlerGazeAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "a8208355720947d3ddb6a81fd73824a5bd50929b0af0b4cd45b7d63cc0d6f51d",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Fairy/FairyLightAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Fairy/FairyLightAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Fairy/FairyLightAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "b4c249ab8295ed918d6ac5159e5fc10cf96f95d61064bc3565d20f2167f86336",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Banshee/SonarAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Banshee/SonarAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Banshee/SonarAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "d1d35b5655c4259a03987c18c92dc7bf7b339cf6aeb145ba3d88dcfeb3583e57",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamEnergyTenPackBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamEnergyTenPackBlueprint|data:vendor/syndicate/arbiters-of-hexis",
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamEnergyTenPackBlueprint|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "3e4b3b2be28a36aa19d9214d511950acf681dcdd03cc2ba7352c4ac49b303172",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Squad_Bonus_Consumables",
+          "scope": "Exclusive Rank 3 Relay Syndicate 25,000 Standing Large x10 restore blueprint",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Alchemist/SerpentAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Alchemist/SerpentAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Alchemist/SerpentAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "066b08d15958ff11d1dc1e799c7a6444d6f7b4db0fa2b1fed1c5460bfc8a01bc",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/GrinlokMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/GrinlokMod|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "9bb72af36c7bb47b974ed01612dd94aa553ac862964ffe6f233404f8e0d56ff6",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Priest/PriestCondemnAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Priest/PriestCondemnAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Priest/PriestCondemnAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "f184063fdfc4f8160d82e09abc58dc1288ba79746e0eed045a6909a2620648c2",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/EmbolistMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/EmbolistMod|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "1559129df8a1eb67ca54b7b68ab86bd4f454ead66561231ab52fdc03f9fee480",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Odalisk/OdaliskBFGAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Odalisk/OdaliskBFGAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Odalisk/OdaliskBFGAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "9f8eafb895fab28f6479f5e5dceedc8f402a40a1cd8191f36c198ba1a16460b9",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/BrokenFrame/BrokenDestructAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/BrokenFrame/BrokenDestructAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/BrokenFrame/BrokenDestructAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "c933735b1aea0f95787608812e0e338a17c29c7e97d0fd4ff6feeabc3dd3b3cb",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Banshee/SilenceAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Banshee/SilenceAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Banshee/SilenceAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "28a15eeaad7c82104ec2e4ddeb3524dff5dbecc84d140accac4d316414acad6f",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/SilvaAegisMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/SilvaAegisMod|data:vendor/syndicate/arbiters-of-hexis"
+      ],
+      "fingerprint": "715151a6547b4873322121046a777eca41c691ef54711c4fb37d0ae64e12f070",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/MonkeyKing/MonkeyStaffAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/MonkeyKing/MonkeyStaffAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/MonkeyKing/MonkeyStaffAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "8efe0d8497e25ca549da35b4340bfbc58ea1c603e0975a774f436f9ff51e8402",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Nezha/NezhaSashAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Nezha/NezhaSashAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Nezha/NezhaSashAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "07b03e8c9154582b2e17abfe122e166b90492bf50428a563f59f3eac84bab9f6",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Tengu/TenguDisablePassiveMod",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Tengu/TenguDisablePassiveMod|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Tengu/TenguDisablePassiveMod|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "f3084eed7a3e88ce21342c9c0d4f247f457fbaa506c603a560a5b2df016b1341",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Necro/TerrorTotemAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Necro/TerrorTotemAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Necro/TerrorTotemAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "31f452f797b4306b3ba10885603166afc44a3540682814df8a5160364a7264f5",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Infestation/InfestTendrilsAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Infestation/InfestTendrilsAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Infestation/InfestTendrilsAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "ce89fe147436bbc541506787f297fd08cdef9d12ef517286efbd4cdb0fbcc5c5",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/ViperMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/ViperMod|data:vendor/syndicate/arbiters-of-hexis"
+      ],
+      "fingerprint": "56af73664704ed87dc032f30538d4c0afd6d6495a495099d1522ce2aabd54437",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Pacifist/PacifistDodgeAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Pacifist/PacifistDodgeAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Pacifist/PacifistDodgeAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "ade46e11660a8cac67d541c233927df22f5e728c425bf795a2f308127d5a8d3a",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Frost/FrostPassiveAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Frost/FrostPassiveAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Frost/FrostPassiveAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "05e4867089144a5373e0789f35bbaf88281f6cc28374c454f4f9825c14b292a3",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/HekMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/HekMod|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "ab3e8d899627e61f92fcf7a66d3d702ea6d5f9bac3173ea7b34e2e3e30d89090",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/MireMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/MireMod|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "921afc4dc4d77f93f75cd644d3ba0ffc122ec355c5c3371b9effa30ef04ba98c",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/MonkeyKing/MonkeyPokeAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/MonkeyKing/MonkeyPokeAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/MonkeyKing/MonkeyPokeAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "85bb20a3266db2b88e9f2f190748a29e61e76fcc1c812fd542f27ff372e95b76",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Magician/TearInSpaceAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Magician/TearInSpaceAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Magician/TearInSpaceAugmentCard|data:vendor/syndicate/cephalon-suda"
+      ],
+      "fingerprint": "9cb3207c8605119ccce4cfc744c09bc75033086bc4d3c3d698223abb5162726c",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/YinYang/YinYangTargetAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/YinYang/YinYangTargetAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/YinYang/YinYangTargetAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "791bc7b12c979657211dd671f77cc78ca7d3300c686ac97ef757105920459f2e",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Banshee/EarthQuakeAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Banshee/EarthQuakeAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Banshee/EarthQuakeAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "94024a24a7fd419881a3b0364460088b81a72dbedaeaf07b20d3868914069bf0",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Loki/DisarmAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Loki/DisarmAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Loki/DisarmAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "41e4ef4d909ae8eb8219a505e76862c38fd8b803809a574da083f4a17da3dd59",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Runner/RunnerRushAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Runner/RunnerRushAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Runner/RunnerRushAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "45004e392de19b150def08e0410ee50c55b4a70cb9f02132c2bc9cf089085f55",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Wraith/WraithReapAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Wraith/WraithReapAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Wraith/WraithReapAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "1eda2d304130243feb0731c02fe8767c3773e26dbc48d451c2317a9985193df7",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/DarkDaggerMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/DarkDaggerMod|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "56055a9bd96eec4fcddb31f384db2c3ac28bec1934231c7b5bc77de0c63f4dc8",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Pacifist/PacifistWaveAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Pacifist/PacifistWaveAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Pacifist/PacifistWaveAugmentCard|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "5d0c03e573879714de158d663fae2b4c98e8bc6f6b502a507d1f8e6cd9de1702",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Trinity/WellOfLifeAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Trinity/WellOfLifeAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Trinity/WellOfLifeAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "beb5be35bfd646d4d5d6792658dc09120c8aa736da43b4474712f16238a3fef9",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Priest/PriestRavageAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Priest/PriestRavageAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Priest/PriestRavageAugmentCard|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "e78286fcc17206dfb4fab85326ee3f612f3bf770053f7cde1c11b00c0011c1c6",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Nezha/NezhaDisablePassiveMod",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Nezha/NezhaDisablePassiveMod|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Nezha/NezhaDisablePassiveMod|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "8b1d849263e048271f4207121c55905ecd3c72efdcd7e9f97c195ad09066aec8",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Trinity/LinkAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Trinity/LinkAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Trinity/LinkAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "a58b9cbb2bc32fcfe443d0e27f182f935bb13c3cb82530bd070133e9793147a2",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Rhino/RhinoStompAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Rhino/RhinoStompAugmentCard|data:vendor/syndicate/steel-meridian",
+        "mods:/Lotus/Powersuits/Rhino/RhinoStompAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "a1ae577414e5f02cb19415977088230b1e0fd10c66547763220d1569059f4dd4",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Excalibur/RadialBlindAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Excalibur/RadialBlindAugmentCard|data:vendor/syndicate/arbiters-of-hexis",
+        "mods:/Lotus/Powersuits/Excalibur/RadialBlindAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "5e2efbb5270cb6193a00aff1e8d6e0389cee7ab3d906ad902e5e88930c07c0c5",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/IronFrame/IronFrameBlastAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/IronFrame/IronFrameBlastAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/IronFrame/IronFrameBlastAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "12d38a7f600c016befd12d13aca163fc37e374d3d72b8983e6c53e480ec8383b",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Revenant/RevenantSentientAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Revenant/RevenantSentientAugmentCard|data:vendor/syndicate/cephalon-suda",
+        "mods:/Lotus/Powersuits/Revenant/RevenantSentientAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "a32568496599a93768a6f53e631a0fc6ba8dcddb70984d0de81a16e7182d89be",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/KunaiMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/KunaiMod|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "dd1a666917e1228dfeca581ce7722948ce074c35d70a81b2dc8ccbeb9cf21379",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Devourer/DevourerDevourAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Devourer/DevourerDevourAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Devourer/DevourerDevourAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "503e4c66f0de7004453f3c48766e1bc30df806e339b653902ad7377d4398053e",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/SpectraMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/SpectraMod|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "3a26f2e3bc41dcd2d10e953d1b4a14d7c0005540308ca92426941239ce46eee8",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Berserker/LastStandAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Berserker/LastStandAugmentCard|data:vendor/syndicate/new-loka",
+        "mods:/Lotus/Powersuits/Berserker/LastStandAugmentCard|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "2836ab1e820178c1f09de6f48e803cc0b483d20ff9f4935673e7de9d7f18d5b3",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamAmmoTenPackBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamAmmoTenPackBlueprint|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "465b2aecd630737f819a4e59bb0d472c07aca6c2a82a344e3fcdab1763defd27",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Squad_Bonus_Consumables",
+          "scope": "Exclusive Rank 3 Relay Syndicate 25,000 Standing Large x10 restore blueprint",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Powersuits/Cowgirl/RicochetArmourAugmentCard",
+      "reviewKeys": [
+        "mods:/Lotus/Powersuits/Cowgirl/RicochetArmourAugmentCard|data:vendor/syndicate/red-veil",
+        "mods:/Lotus/Powersuits/Cowgirl/RicochetArmourAugmentCard|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "445fab323943f5f309c5167fa1f9b919b32ba18a7efe1bf4db832a5b1cd0c687",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+          "scope": "Paired Rank 5 Relay Syndicate 25,000 Standing offerings (not in Normal Circuit)",
+          "version": "Observed 2026-12-19"
+        },
+        {
+          "url": "https://github.com/WFCD/warframe-drop-data",
+          "scope": "WFCD syndicate offerings corroborated with faction rank table",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "mods:/Lotus/Upgrades/Mods/Syndicate/AcridMod",
+      "reviewKeys": [
+        "mods:/Lotus/Upgrades/Mods/Syndicate/AcridMod|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "b4ec63fe9b8cdc40f96fd23da9cb2f9fbb309db9d17cc441762c9a7ec80c58b3",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Weapon_Augment_Mods",
+          "scope": "Exclusive Rank 4 Relay Syndicate 25,000 Standing weapon augment",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianA",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianA|data:syndicate/first-initiation/steel-meridian",
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianA|data:vendor/syndicate/steel-meridian"
+      ],
+      "fingerprint": "2cad7dcd05fc496c5a83f67990a03576f9f8e81d1b1d50b3056411cee9635a47",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate/Sigils",
+          "scope": "Initiation reward and Rank 0 Relay Syndicate offering",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilArbitersOfHexisA",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilArbitersOfHexisA|data:syndicate/first-initiation/arbiters-of-hexis",
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilArbitersOfHexisA|data:vendor/syndicate/arbiters-of-hexis"
+      ],
+      "fingerprint": "dac3d2a59eac5e33755fd072a2b55c38e6d3bbd4a5f3540e8b77aba8eb91ab39",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate/Sigils",
+          "scope": "Initiation reward and Rank 0 Relay Syndicate offering",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilCephalonSudaA",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilCephalonSudaA|data:syndicate/first-initiation/cephalon-suda",
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilCephalonSudaA|data:vendor/syndicate/cephalon-suda"
+      ],
+      "fingerprint": "9aeeb9d9c4457c3d7cb4347ab342bb530b577fee8e7ca72f2fa2788436698e5d",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate/Sigils",
+          "scope": "Initiation reward and Rank 0 Relay Syndicate offering",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilPerrinSequenceA",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilPerrinSequenceA|data:syndicate/first-initiation/the-perrin-sequence",
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilPerrinSequenceA|data:vendor/syndicate/the-perrin-sequence"
+      ],
+      "fingerprint": "f5eb131ec01c477aae16fabbc7ac6b52253bf7b6aa018cdc0c62205188c9c0e4",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate/Sigils",
+          "scope": "Initiation reward and Rank 0 Relay Syndicate offering",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilA",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilA|data:syndicate/first-initiation/red-veil",
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilA|data:vendor/syndicate/red-veil"
+      ],
+      "fingerprint": "daa4d4a85e9d8aef24a2c15b2f4577e3db25f7a0df3896ddf903874e454d6df8",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate/Sigils",
+          "scope": "Initiation reward and Rank 0 Relay Syndicate offering",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilNewLokaA",
+      "reviewKeys": [
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilNewLokaA|data:syndicate/first-initiation/new-loka",
+        "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilNewLokaA|data:vendor/syndicate/new-loka"
+      ],
+      "fingerprint": "cb2ee7c2606f91069e80bd86cf9571f63322483fd77df838f66277140363448b",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Syndicate/Sigils",
+          "scope": "Initiation reward and Rank 0 Relay Syndicate offering",
+          "version": "Observed 2026-12-19"
+        }
+      ],
+      "certifiedAt": "2026-12-19"
     }
   ]
 }

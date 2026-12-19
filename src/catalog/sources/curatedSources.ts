@@ -271,6 +271,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/sanctum/loid", label: "Buy from Loid (Sanctum Anatomica)", type: "vendor", prereqIds: ["hub_sanctum_anatomica"] },
     { id: "data:vendor/sanctum/bird-3/researcher", label: "Buy from Bird 3 (Cavia Researcher rank)", type: "vendor", prereqIds: ["hub_sanctum_anatomica", "syndicate_cavia_rank2"] },
     { id: "data:vendor/kahl-garrison/chipper", label: "Buy from Chipper (Kahl’s Garrison)", type: "vendor", prereqIds: ["quest_veilbreaker"] },
+    { id: "data:activity/kahl-garrison/break-narmer", label: "Earn from Break Narmer weekly missions (Kahl's Garrison)", type: "drop", prereqIds: ["quest_veilbreaker"] },
 
     // Other key vendors
     { id: "data:vendor/simaris", label: "Buy from Cephalon Simaris", type: "vendor", prereqIds: ["hub_relay"] },

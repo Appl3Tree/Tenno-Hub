@@ -480,6 +480,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && ["data:node/uranus/scorias-angel", "data:node/uranus/the-kuva-wytch"].includes(route.sourceId)
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 43: Jade Shadows: Constellations"))
         return "permanent";
+    if (route.sourceKind === "mission" && route.sourceId === "data:activity/kahl-garrison/break-narmer" && route.availability === "available"
+        && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/KahlCreds"
+        && route.prerequisites.some(p => p.id === "quest_veilbreaker")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 32: Veilbreaker" && e.confidence === "verified"))
+        return "permanent";
     if (route.sourceKind === "quest" && route.sourceId === "data:quest/jade-shadows-constellations" && route.availability === "available"
         && route.rewardItemId === "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionBlueprint"
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 43: Jade Shadows: Constellations" && e.confidence === "verified"))
