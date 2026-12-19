@@ -126603,6 +126603,3030 @@
       "fingerprint": "e871b9ffe2d925b4c2fb4ed6cb4c5c2c4c66b6f1d3c510bdc19d335c10590af3",
       "disposition": "Distinct documented blueprint acquisition",
       "nextAction": "Recheck pinned evidence when the source changes."
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/e0d2dffab76d74406e20b41a\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9a2f56bfb1f87cf2d5100269c3627dd391a5b3cbfab99aa11f80f75cda939445"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/7aa106c6700bba77d3954eca\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f9a31230d218e736e827501bde8eae7b6336cd011bd371188a1eb3bd874efe8e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/b304c222ffeaf65e75c36a14\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ee3e9ee0842fa2698e007f5f1bd12e09feeecb6e2648e55cc21fb2ed84177b0a"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/e0c813789782ec161462bbec\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5fcf38297ff5ee54c8e0803f2c0a4de4b4c465f9ce8c4086668d0d25a46f2e4d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/07d44eb382ff87d6fad37d1b\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "31dfe67f9346bb601f97ae2a3da668b3cfd55743733c5dc1968f69ee880777b4"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/d7da055df7ec117abebc04a6\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7128cf15ea874c1b760a87916f724def7c4481d590903f18c8c676f70670252c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/f0a028e5b7ad1c50a05d336a\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d857dbc966909da90871e1b1cc3bd82524103f2e584bf12d2212d9204caaa8ca"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/24de0109a0a01375e9875225\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f801c9366fff6826014e15b2b0bb2b0e8ba0824a414bc95094ae3dcca6c533c4"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/38419d0b1deace03796d4cfa\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "21147d3e249a91ad047dabe4749dd53ea7dcf828780eaae80dc94ae73f49dd57"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/76733a6ee3d357d3e884bdac\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f50cd0cac03cc779fe4aea953282c46b870f12ca6dbce5cfb07231817b857141"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/212a2843c77b61373535deb1\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b7fdb2fab28174606d584729988c7c122824fe5afe668a5064986000a007de6a"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/cf5fe6f1373eda8b3f3033b5\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5b150b106ab9adacb21d0a8953764da0bada5899233c956aeed3915ac6d75127"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/52eec2ee7fa3a17847666b4c\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0d93ca98e5389cdb72f51264f7994fa71e859c3cdc5c49ad1bac53db362c55be"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/997266d1fae249729078bca2\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2cc94b21b14a630149c103b233f744b2647b25b52121d527f63bc7c999c3b065"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/eb94efb0a38deb34566bb273\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0a92549acb7ff44676656dd7d44d4b67ebd6e14ea2c0f69901bcd01060a61fe3"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/7db64d1ddd42ac2b30c05af4\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "be1b4c5979b0e9353cc6dfe487d885d38542358ec801df77ff6d33b4707bc84d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/4bb49c1312847d6e2a3c0c26\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9c973c07995072c7e5e53adbe6e224537bc9acb11897f1716105a91ae13b68bd"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/StaffBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/StaffBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/b429c868383f4d6aa68dc22a\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5e3bfbde6e768e8b0e0a1896a1d701c2e143e13d7656686b03e1b81f00f657c8"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/4557d87034d05be557cdf396\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e698deb2d32f9a0f7230099e39c4fc4e94866a611da0816dc18740675ee8b543"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/4e1120a98f4f631f128268ca\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "dcf1dc4cd5f6f32cd5afc9653ac9aef0afe5c1f93e585985ae2e5de2a600e86b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/fbc966c3175c1334c9b46c3e\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "88e02c516cbfe714144465699efe0f1cb5a3be7cfd1f362e3fcaac63c6d10257"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/8deb53f7d040e8eaa9c3d92d\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e7d3ad5ad1d8868e3a5fdc6942e402b4964a1448e526abfda57dd2f8debc941e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/68ef6b646cd4cb00b028d5ab\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "16927e08c7d4aaec3c0d58a5d475af05aa0d44fa2e0048d26212f8bff5101282"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/3b7724813560d840843cb7e5\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2bc91c2a7dfa5a076665f8dd707d02f9b901896e74eca54b6141c72b8c9f17b4"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/074b5f159998b49c85b76eb9\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f6f71fa90d11cadf2131d2c30b2798105e30822053c03f9b90b0b3bb8d3265d1"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/fa8538c7fc3c047789328e25\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "05a5058841208b5e6143a17a6fe1507d4e4a5a17caaf428fa102030f1863775b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/34f4de6fe089586972493558\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "77a38799e772091814fe1a67265feaebb3493d027a4f30310d1b3f5e410487f1"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c3fefe8eaaa0dde327e5f822\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f460f81795f4a3707f09617c8bd67a0f7cc260fee2a94d2a081401fcc1bff654"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c331be0dea7d18c16d39a7d1\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "01019a6cfee0e10d03a89ac1164cbac2e60a1abb57d0e6e2c9864aa0f9da6793"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/125d09a221675bc8d4eaed90\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0349666143b79a6378a0a98a8c1cecdeb5e9b81df2679032b5cea1e921baa4b5"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/a38f61a3262d86cb56e8bc8a\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "32b7671979997364ba0bb116c9cd02ac4b206c72d826b1e4e7a760e33d62e18b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/25c1c7b5243c3d9a124fd182\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "62819fe431c24f8d8450a436fe939207d56370b6b2033a63b4f4742546c8cd3a"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/8be981dd776850699e8ba6ee\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2c301eb5ea6fb9d707039314c2deb1913d93d69c5626c0342f58eb96e2ba706e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/9077acd969648f88fa3e94fd\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8b57ecd57a69566681baf2fbc2396a12741b0a9ed5ff54e4ab378814f49cf0ec"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/eff5e93ab80e01d67698fb3c\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9793690cbb4a8ecfc05ce389060c5fa835075573edf3c965080a5d2cf39f7d5f"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/bba329bfd6507f77974e8c3a\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "fdd31e40149c4a0e8315157c8afdb97fc93e5136e6b48441ec625e39bd176cdb"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/4a44e4e5c9ca499c16c66f51\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3c8a54d72811d15ead11136b3ce6106dfef68d765794af613a625266e1d5a6a2"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/6119761414b04d2e7a0ab86b\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "47529c929bf56a7301f6826bfface43bbff61287a10d921aeedd2a4e2baf75b4"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/e43a31dc91c8e6bdfd82e0ec\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "938ba4994fc7042c88d01a499d9dffb84a697914073b76c6f3a1f4cae4f01d41"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/e63d4ed90cfcc5c321e9ae86\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "945f88661430193ded24bb7b3fd87a0109de414f4e96b95afbf5585e1a8e81f4"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/d2662cd81ba4c3db7758f371\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5029ad5fb3a0c76aa9c255a1b13749d4d9eec9edb2ee7996c111376eae06568f"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/1937feb2eb2339bfbdc9adf2\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "345109ac7b37d2b1df75f247c2fb7541b27d8ac56ad9b7952daf95113a4cd567"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/36c9462959099c86aaa10228\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e4d0a763e709734f444c6f8cef7b88f2ec6de54c422d09798d7b73c4c88f41a5"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/033c408b4cab6235d925c8f4\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2822209ad70cd79627ef5a7907c89aa4dddd3555b67670d36e36b75b5fafbfd5"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/d7d8970c1e1ae8190278dfc1\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7d4d5b9c795214aed4f07ed06d339336bbb7985c3356a200f132c8b01a8a8c77"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/65d5bdb7df21fc97e18dd5eb\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b7e54ce04ed765ccb5033ae0a20fafd50b9292b71c8c78694ced34f2f8f894a7"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c86581148bee4cb2e8870cd2\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d3710b5eddf7b9468aad347a514b0de27eb99ab90429b20c2e12c13eefc1d17d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/9aec5660f7e0e96583ae4f8e\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6ebf9ff83bb847bf18ccbf53b40a89fac09574f2461dd6a6a7e76a6d98e5665d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/a53f2b951aa12df9b1b4ec75\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8fc532e11d60f642ac65f27497f68eba14a706c52e5f29ce130ac930d11d7a84"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/697ab887f97704cd7caa6fdb\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6d509cc3f97734bbebfde8f9f0c52b979cf8dd9462dfc3f819f295ded0060495"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/7efbf741a870a9402d111967\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "4a74edf72545dc2013498a5dc9fb6beaf440464d6f9e2462eec32b0bd49541ad"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c8682510fb71f091b141db98\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d5bfe705beb94e76367545bbbaf35fe401be10ce754ee006fc699b5656c77ca6"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/4c633a27a02c860c42fc6ada\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "022a1cbfa1d09727bddeb783e0822c5aa4a597d5c6fd89269b2a03e3af8c66ea"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/2de5022d2ae7eb20b9b7c999\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6e6d7a702c897dc58dc6034d26fb2e76e0103a25670f01e66eed8213c52812ea"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/531857d1c9eabbcf1536412d\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a143dc9331cbca6303fd229a503a75358b483479220f25cb2a8d7c22cfad6f15"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/30d084c5bc22b04919f8af74\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f4bc675ae6f92bafaea098fc58969c48aa15701af0c567c60eee5cc31c72a714"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/f069a8b76143f8a0b5ca7507\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f91eefea4339045b714a3e56509338bd38494d098a136226636085cb2884c101"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/64f8de82a3c53ab98e53b56c\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5751661d26db23658b2c2377ca3f526ecac6369dd329038377d13e53a9cca001"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/cba1c25b273eb351198bdaf5\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0f8a4999980cc670f846fabd3660d21661cf47bfe50b3d03f12951d9b5fe7595"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c7431871a1ce3ee961172872\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "88e10f58f812b170a7c7b7797f6fae7a3ea50073850610efa942833dafb4fe36"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c11648e1b13af894863b8e35\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ccbf4eba85556d6b421cc231fb9b3403c792f8f4b3e4de89d299a5ce82b391ac"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/73cd70a069d2380b447fd332\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "907e587e8e2616a8211d9ef0dcf56df0117f0c81555b6ce69c9767c6c2eafc2d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c2af9af5259059a6b5fd4df9\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "62a997f0361d787232267c6fb307646db6e07708d0eb31a966d057828f5db1bd"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/eb86a7e972407ade5266c18c\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9de22ecea27747f59ec83895bb594a2d51c4dd04a4a2601f4d0e6a36ae92d8e5"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/701dc0a271fd60b4816a688b\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "85598921b591f84456d5291c17fbe74ab75c41d6f635bffc50313fa8173f59ea"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/7c09cff543e6d48fb66b7a64\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "34f04ef847fe26159e51a51ee329d75b2843261b5655db8666fae98c17490584"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/b0fd36288ea5a9c5f87753f8\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9671187f712844db72790c6814205043fb93b07748af2626b9a26d7a58cbd36b"
+    },
+    {
+      "key": "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/206ecde27bb75ec705cd1f57\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "39a7687246dd6b8ef53382805b442cef17733d1a50daf344eb49d2a69982fbc1"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/a43e5e8c42788da5fbbf5aee\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d5c193a2039a9679f150821760ebcd48864973598154cec207ab9c546563be38"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/d25f5b83d78977af5c9d9205\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "78e7e0cb7769e99d88a27ecf6e3bdf7a6cedf57c32e906210d159eec7ed9dd55"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/bbffaee900a1fc00207117ae\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a5bb8f42b0f8713557690b7efaf8f9c14f83f23a2eeb16e08aed00b6119407d3"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/56db7031b2f18d8d4a0b939f\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "dc73a75fcdec1ad7e30bc295ec21d0821d2986abafd6e6f0c8d1d8aecf6b8bbf"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/55125cb248645f34329b82c7\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "08251b50d29a2683254893adb6be2209a60134941c0ce3d9d37add245aa96369"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/15f3210304974c29951285e8\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "dd5f0b5cffc0763ee5931be42d8d9b9ba15c3caf8f5d24a1e85b7ffc9434fb53"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/5870aa4cb47d3a2ac4c9f464\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "efebf5f73482011dec2c8fd355c2951b19012394bb1c1fa3f8f24fa3d7cb6196"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/48bbcd9fd6914d7c22443366\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "17f6fc45f37d42f18c91a3175aa2148c6218f5a3c714ff51648810e9ff0c0c63"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/680657f4f66b346faaaf5e57\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a65359404b9938c8bced29d5fb29957e7f662a9181c1749120a111b61582b91c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/a5da3e54c33da68abe2614a6\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "55de6729f95b338d2b7e5cc4672d48c91187812daaf6e574cfce28ca4dff9767"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/f01658cf5ac07ac02f694ff5\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8ed7d7039982401a16bc6d2b59fcacc73f835a092a1c5793901cd050167d9942"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/e57e608cd872327a10b7dacd\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a67ceb717ef4ee4ece1eb41bf0c2322079fb7d1382dd9f5bbe4f830186c13240"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/cac4f9d4a20a6fc1491ac456\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9c47203ed4abc96e157c4cc0ddd549f99bc5a2fe4d9d2529b12c0904cc4cdbed"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c8e4b2be209cd57a31fa5741\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "94306515ed98ec290247e2efadd57066052c509c67689fe4e2a63d0bca3d2137"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c43bbfe4e6e0318dfd543b8d\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cf8d03d2bf10f83b8a54d60742ecd54d4e8fd5373069d1ab5104160fa704b4ef"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/bf1b6b88cf1056eaa9b992db\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cef7abf6a7020101e569e99c31548f62724589ac3d66302d16c7d70e4e88ba17"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c23e9b024e671d63209c9540\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "67984688679467dee57093b2fe9ee55819dd9c98c674e89fc47c41d01052e407"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/963bef3e3d96e0aa40e54836\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cc0b7cb5c3fe7e30b86d476c821b64c44544612816c61e97d287d3a8eccd3936"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/42ca689b56bba3cafc6fcd85\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "35c8014d5d44b44bd19f6450d66d19e3500251036cc4a28a7cc92bdeafaf7b42"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/8de96886cd492f6856b97aef\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "dde1da271d7a8699a7ace9269dc82ad3c7c0039c7f1fde0aa133d152ce00d2b4"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/RevenantShotgunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/RevenantShotgunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/8d9ee7817fb183ae9ea356f7\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "acf09c01eb1ddb7499489d1785bfd4e861040584f4ff5a87ae8ed453fae32822"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/451c154b8a73eec6c25ed39b\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "dc3f1ac85e2ff577d5845279e49180848769441e4b3288c83fae02fb3c9d97d4"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c969124e99a65e2f0b83dfbd\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f2830fdc054936ad9e8f3ecf5d6dc82df74c84436ffe0265e6fb31686ef0c6fc"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/5141f77c394fe3058fef0472\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d071bf8384c5665e8c51569624a6431c244c9ab656d97ff659b7a19b77b74245"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/7dc0d2e050ffc0612549f70f\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "70a2186ec0826fb25e9e1a94bd457dd95ae55d6ac49c5fe6f1c3ca3750217988"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/80d2b0bc1d2e95841b080625\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d9b3cbc2bffe5eeba4b5e5468ea7051916523f2a19c428f8f5cc91fda3127e5b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/ffebaf82f5aa30fd23ce6e47\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9ef2993754ff7cd9868ab6c0035b9d025d31636d46e23b6cee3938057d67e8f3"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/eda7b2ba1a921529ff25e832\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d58574f4c09df1e222df489f9d106a1de74017ba36fa04f18d070c0d322ed4e7"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/fea6ac2000ed87ea03a1364c\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "72084c9e34219d25c831d7b2f90ec737088c0518adf292058b7ec01ead75e453"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/20fd290a446cd5e33907ffa0\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "53f240248f4592a9c46f8505f481f09abb7dfb0a51b3bb77ad176f51afcb997f"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/407f6bf585706245eca6854f\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "c4486b8104f9d0c70f1c75454ecaa7bed7be2c6b6f9be4c492fdb6dc6da76c27"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/6df2d76ba02492c07b94e8b2\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8bbb86e32327d71120770e8aa47263e2cb07cac72ccc95e77dd05097de95da9d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/9437f336617cb6a28cdfd444\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "59e341d45b96a9025a14210bf5cc3b7218d47b7e6861f8bea5445df61d81ff67"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/d9c48f39ae25b4db6d4e9f5c\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7d571cedee9c74ece8d0a2a3d70d8cbc9e9d07862d5a35fdfaa0f33707df86a6"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/91c6ee9f37bd7d54e938f08f\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8a2f49dd1e678a52bd638a9a4fcf9f64408320e982971f5d5e0692347bbe9dda"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/4269633ed375e03a471f232d\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "feded68b96a0e53850c8cde843fc00be5c620aad7d02113fe70cb5aef0111018"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/89ef0dde9967149a7d753914\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "47b41d54c6959ce0e8794d608fa0ff7a59b0692ea536a2a0098f8d43e037cc84"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/77f67fe6d0e9aebd3df5cee7\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0616b824c3ed8ceb4a1afaf3efc0af7c1807b79b9f11fa71bde3fdc0c4f791cf"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/5afb602e891ca782a3e33baa\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "a48405c7ba40e8ee2198b22815daa41abbe8413cba92d59bdf69fe0561492021"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/06e01379ad10dda213324474\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "63710c6f4e39b4d411f7d2b9d1b3543622804fe3e8a2e9a3f3b866597d50ad08"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/3286e5db23a62f3b83eaaafc\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6373d8893d5de744075e3e50ab6e37e0ee0fdfef62de404daac448c7401a4be2"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/87f7b4097f1db0c4afae9a56\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d448c6200772c5c9441d48e5e5f7edb66349e65350b7e98767870b30bf05b6e3"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/7b3cf8db632bc6ed7fea782a\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "47674eacaf2a160e504a3dbe7a0e74fe2787deb3294666b1af9cf895d3d0d554"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/8fd157c240927ce9f89b01a3\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0e1f9d1e769f8a8919d070a1ad0689388816a57adf1fcb5fdecb5cbbca678227"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/acb4c816a066018929582239\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "25fbcb4e1d4c273c922304a9338f43190470afea28ed2ae6896128b107622edc"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/ae8fb9f5bb10a2f9304691ee\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d764605677dd5f8dfad7d5854c4ce44e788e56a392381ebb85f111517f5dbbce"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/0ac77f9f1f2e29c1a48a51df\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "8016d8c431d0d8571b52b29b8d5b0d4d56c9e0777695adc9e8f173cac34e2841"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/d80fd0efe3cd7d30cb12a76c\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d9a77aafd19e62697a34a66a5bf91f216580c29ffd3080b13fbc7c6fbe35f18c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/9365faf11df01ad6501bb25d\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "199c9e99ea21f44aac3d2299e5b4c9b7168e0df93e1d50a648db087ece8b09ba"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/5ba3dc49a0cda3b9e9eee95c\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "3072754a74c31bffac3420dcd21217b10cd03886375c2196ab20e18e329eae9b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/45ede9b7a48c3161a2d22fa8\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ba75f8634174df7961654a4677b213275305a5482b643a8387c849255370edbc"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/7e623a9c1cf99d4ef096694f\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "136f0b95225fbcc182846689d31db5277a29e78abd88fee5f1083817f1e16fa7"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/c25e33fbde659da5bf24db50\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "4c34ee1f718a3f15766f982cf9e3624c61d09d08455cf326e8b69e589128a3af"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/5b0dcf26d676c0401402ab91\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "b1bda0b9ffd91aa669ec5206dc7dfb692c1270753c38ffb81adda3a39109d807"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/262dbb4aaf9098a1af4f7265\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9f37702621be1042f4b30ea1605ea6f1034d5f6e7e5b853f4f923ba6d8fa5b72"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/90701b8160d9e705dd1e48ad\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "dd893df76c889f2f14c7cc80ca0968dfef13f19049eec4feefa1b9ff34bbe19f"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "in progress",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/4867e666f8e7465532e937bc\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "2b8e0d76a607e3ce2540634a2ff939e0fc42f2d770cc8a5684ecca6d4e5a6483"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint|data:system/daily-tribute",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint",
+      "sourceId": "data:system/daily-tribute",
+      "scope": "daily-tribute-weapon-blueprint",
+      "status": "verified",
+      "disposition": "Conditional random Daily Tribute blueprint",
+      "fields": {
+        "routeIds": "[\"route:daily-tribute-weapon-blueprint/eaf837e084de65f59d01689f\"]",
+        "quantity": "1",
+        "chance": "Individual selection probability unpublished",
+        "availability": "Non-milestone login while weapon is not fully mastered"
+      },
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Eligible unmastered standard Market weapon blueprints",
+          "version": "revision:2826496"
+        }
+      ],
+      "nextAction": "Recheck eligibility when the Daily Tribute rules change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "df46470a0af1a3b8493396d1dcb07e5af4c3c9bfd71a4b65f87746502c505357"
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { buildDailyTributeWeaponBlueprints } from "../lib/dailyTributeWeaponBlueprints";
 import { buildBurstonQuestReward, buildJunctionWeaponRewards } from "../lib/junctionWeaponRewards";
 import { reconcileCircuitBlueprints } from "../lib/duviriCircuitBlueprints";
 import { reconcileCreditBlueprintCertifications } from "../lib/creditBlueprintCertifications";
@@ -1105,6 +1106,9 @@ async function main(): Promise<void> {
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileCircuitBlueprints(publishableRoutes, officialSnapshot.rows, officialSnapshot.sha256));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileCreditBlueprintCertifications(publishableRoutes,
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json"))));
+    publishableRoutes.push(...buildDailyTributeWeaponBlueprints(publishableRoutes,
+        await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")),
+        await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportWeapons.json"))));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileProfitTakerRadiantRewards(publishableRoutes, officialSnapshot.rows,
         JSON.parse(relicBytes.toString("utf8")), JSON.parse(await readFile(path.join(ROOT, "external/warframe-drop-data/raw/solarisBountyRewards.json"), "utf8"))));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileRadiantVoidStormRewards(publishableRoutes, officialSnapshot.rows, JSON.parse(relicBytes.toString("utf8"))));

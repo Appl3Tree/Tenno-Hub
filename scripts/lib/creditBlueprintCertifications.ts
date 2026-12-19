@@ -14,7 +14,7 @@ export function reconcileCreditBlueprintCertifications(routes: readonly Acquisit
     if (snapshot.schemaVersion !== 1 || new Set(snapshot.entries.map(e => e.itemId)).size !== snapshot.entries.length) throw new Error("Review credit blueprint batch.");
     for (const entry of snapshot.entries) {
         const path = entry.itemId.slice("items:".length), recipe = recipes[path];
-        const matches = routes.filter(r => r.rewardItemId === entry.itemId);
+        const matches = routes.filter(r => r.rewardItemId === entry.itemId && !r.id.startsWith("route:daily-tribute-weapon-blueprint/"));
         const multiSources = "multiSources" in entry ? entry.multiSources : undefined;
         const route = matches.find(r => r.sourceId === "data:market/credits");
         if (multiSources && (JSON.stringify(matches.map(r => r.sourceId).sort()) !== JSON.stringify(multiSources)

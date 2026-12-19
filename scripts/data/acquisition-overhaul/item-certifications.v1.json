@@ -1985,7 +1985,8 @@
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -1998,14 +1999,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "d7be8521eda6215f576ee4bd684e03a7374470768aa69ce2848b7e5bca50fc55"
+      "fingerprint": "bdecbcb1558468d902fc26f90d46a1dca066a05b7976bef3b7c0a725e1574b46"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2018,14 +2025,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "4feb0952519982706bbb4d39e3095aa6bd47d5916ab0da1e5b3c2dea844d464c"
+      "fingerprint": "9f9840f6df7fe0084864c29151eb37393fc204db45eb240aa0a52005c148114e"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2038,14 +2051,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "e17c471cdb90d24d5de6646330f6483c77d78037604c7fc911ee740743da5f12"
+      "fingerprint": "8c2f504b13238f0d5b05da9adb79ad1d0fa4a79fcdbbb033add0257584bab4f5"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2058,14 +2077,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "775485152faab644c174997cdb7d61d8f65eb3eb96bc355e7da48fa3e74fe364"
+      "fingerprint": "7ad32ba3567be0858b20b03c6267e42cda97b2cf81db0c3bc227e793855f586d"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2078,14 +2103,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "f2b917339a720df54867979af3ef397f2c3e1fa782eb978bfdf0482e0282dcc9"
+      "fingerprint": "5d941cf0164c5d6f264f9ed100b9aad7ac60bc54a3025ce20f8cade0ef2c06f6"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2098,14 +2129,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "5509a90f431220bdc84ec1633e787c030a5e0c442a7492e2d64effaddbabed93"
+      "fingerprint": "dcff0174041acf2283e108af280586ad2f5c5b9784bedfd352fd35ccf0af58cf"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2118,14 +2155,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "285fce09b896fb0be11e98dfe233c015bd4a9a4eeeb336c587d236e397b42caa"
+      "fingerprint": "9a4498238a8e70dfcb0738f3085d9b9567910d469631ba966dd0dc413bb20a66"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2138,14 +2181,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "a7a46c1ff39cdeca387f202d04b282e6143f98bb8b49dd56d4c409af9527c6d8"
+      "fingerprint": "db43ac7d51d6fcd5858b6ae9e3cb056ddf0c830a4bca17f565708d20d406bf9f"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2158,14 +2207,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "6681c2c1d4540cd7f14902d136f79bec85d1199519eee68239d9131ba39cce94"
+      "fingerprint": "c8c5799892697da80d7d28fad0a9ecbfb2e3efb53b798cf92a69dd2c959050f7"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2178,14 +2233,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "3a784d032b43a03fc4e0535c98b45ea56f1618cbecba2230a133af809b87fe22"
+      "fingerprint": "f70b8bb8d839c51d51c80fddf75bd80e27b5eadf39dd4a85da3d3aafd0d70677"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2198,14 +2259,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "98baf4a214cc684b3b7a1d9b483f8c8142577d2c346da494e7df89020bbc302b"
+      "fingerprint": "ef9832461a190876bb7f41a3f243d60ce57d1a12f3682b2eca6ccd49e85333cf"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2218,14 +2285,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "900c991fba30ebdeba54a88ef1b528bbd2fc28d09f0deb27bac7a964b3a0f009"
+      "fingerprint": "33a28403a26eb8e1fcdcea637d4acfc6984f510431f891cc14e0deac06895de2"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2238,14 +2311,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "753b44cf7313d60ba8c32c549280f6b814661667f77d97302634e6c0020ecd10"
+      "fingerprint": "9919dc4ef92f18b35e41381f4ea36ed3af6cac6288fc608782d901900e3ff076"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2258,14 +2337,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "20aa937bfc5334767c6d1862f8b4e0fe5fd4464d77167a83134480e7c8fbb0e3"
+      "fingerprint": "c9f36602e0d68d15256620412761f67f037ee34c933d06f06d680f8d44397d88"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2278,14 +2363,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "69163a866a6243f398b0151dcca09309496a3e9cf3980972d57090ef4e47645a"
+      "fingerprint": "5f99e77f616fd1af39f1894c5498391f75fd589bbd46e058591a55f07fdfe822"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2298,14 +2389,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "7d0bd6e5620152a36aa99c7aeb0c4def1aea5275728423037ccdd0d04efb5501"
+      "fingerprint": "629f9f6a7c9b23aeeceec7a786aa9b0b6258de78b107c4322ecce9c9d802e345"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2318,14 +2415,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "641da6167724f3ba2f57dddc025ac635f5d126a2f859c1147245d754253abbd3"
+      "fingerprint": "49aedbf5514d2ebe0cdfe9c8f6baea36ca5371ed7699ed9a6c3cc7c64df0584a"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2338,14 +2441,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "864590c22b814bef3e89584000a26055ef01d68a9e1550c1357dac9a4bc517e4"
+      "fingerprint": "7e9a7c53c65212dbdf9e3ed492bdd2bd0abcf20a5a2552c5d48651801b9bf47f"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2358,14 +2467,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "ef9e7860f8831c999ea8e8e4b9ad0f1171d4c4fc524bb59a3b955e7fb86ff67a"
+      "fingerprint": "de4d869587fc45b0f4d81053d5621e1360c44d68e8c60d70ea0d192bd0e4111c"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2378,14 +2493,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "11b542e74adf5e7614d03353ac6ed64a0ead213a3fd996956c8cd4f7a8465786"
+      "fingerprint": "97fe40d7bfd23584f74069656e5f09f25f2b252d7e64291f81efbc7de8c9b290"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2398,14 +2519,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "a0803332af865f25d5677adfe5080b628e30640ea9c09a83031fec59495c63d9"
+      "fingerprint": "5a0cea2a6e6836c19e3153cfb7c863e77dc95ed826e09db03c8bc98ee64e8d56"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2418,14 +2545,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "be4a0d1f68bf3488d79f0efe15d6c73beb18a5df8d8a5c18a43c69aa4aacceb7"
+      "fingerprint": "76f874137c0d3599e9bd79734e7362d06704a916179e5ed5c5cb0ec104d18a46"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2438,14 +2571,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "3715068d3d67fc1361b02e473a7c986c8e9fb807c521184bb3d5a7f81404ef98"
+      "fingerprint": "a364c70360ced1d1b137ef69cdb588e154a324b3ba02908c5e65e2dc130ab801"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2458,14 +2597,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "9c84d683b13637d983247ba1ebb73e784e07d015583ed09e55eb72ee318129d8"
+      "fingerprint": "08ee62abb87cff9b32147867f8a52f45909be613a114cb025c89002c9596994f"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2478,14 +2623,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "80c2da72623e0e65cb1bd03856917d235724c5a98a1d7401added5a99329361a"
+      "fingerprint": "ea69e726d1c71453bb3ee441f0db3d69b73ffec27d581756c1fb2d73fde8bd6e"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2498,14 +2649,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "8e34fa5e18b9d6fabeab569dae233010a7a0cfec822620d7a7cb654570a4917d"
+      "fingerprint": "6b993a76fd71b5a5b7a1af180124b03d8d1160e1831912bf6ce7672a9f21acc3"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2518,14 +2675,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "e3ab291b1d8da1f3602dfc8993c91b4f92ef53daed16b1b3c695b0c28f96f9a0"
+      "fingerprint": "cfe6f7feac78659da7e0b74a776bf0e41fdfaea3bd5f616cf011dc795205530f"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2538,14 +2701,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "18371bbbd92540f095891f71d3cdb9b6af158c1b4f2bdd86eecf94334db1a8f6"
+      "fingerprint": "9ad3a904a8adc7e1b5368c9c0ce2fe03cd92201aa6ea739b59affbb2ce3bdca3"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2558,14 +2727,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "bae10be2d1075414b70fb15024ed5f9e1002b43656b1a632eb86e3cf39a5707e"
+      "fingerprint": "591ecc73d2f6314238dd79154532dd249b16ec523b6825c795743cea95f5c8de"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2578,14 +2753,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "1e46e91578c06fdc06322218d6211d4bda7ed1124b8544ce02b568c853da7b8c"
+      "fingerprint": "31630a9972f7a7ed0cb9bc7681ad8e164c34b54d87e1e43f6756f084c8eee32e"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2598,14 +2779,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "9c2b60ab233d438d4621885b4f2ccb5b44d58f593a0fb99a8741d70912650ee5"
+      "fingerprint": "6a4e970c0e517f3eeb749d1cc738d498127a560063847e00d79af3e50e9ca913"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2618,14 +2805,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "81fb3b27119bbabd07a8001e17e454d4512f9054cc3c08a6f3c6d7863a19442f"
+      "fingerprint": "23ea72ed2cb6459c3ed02159c566f51641a70660dab492e138dd2f8bd7468667"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2638,14 +2831,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "2ad892b90240b555245bdaf5700d39cb99e60815b0061b546f51a8540173cecd"
+      "fingerprint": "d080f56906ff4cad78b8f406b4e4303493c51b9bd90e1c41e9d86955358b70a0"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2658,14 +2857,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "1758212446e152bd663413885ff476dcaff84b94ff14204a4c6957d9a14e890a"
+      "fingerprint": "108cdd33bbafae43540c21414d4043fd9bcdc276951cbb69d5a2e93891805ba3"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2678,14 +2883,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "54de474cee03b28bdd78efb6afa628db506ed367b41c0af2d4a9f152dd83768d"
+      "fingerprint": "705fd6d60e3d5c813c581b4d79d3823dddd53ec5c7b337108ca470229d477d6b"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2698,14 +2909,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "7ed1673eab2d59ccedadd440dc4476fc7a456b23eed57d8d3cbdc391fced4eb5"
+      "fingerprint": "325437465c1c3e11acc85b8a3fffcc37cba919a2e66ea4a0e31d3471b114ebf5"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2718,14 +2935,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "066a327bed216cddc3d11f2095da5c7ae9f8b80c93adaa2bb65351e0f9f4c582"
+      "fingerprint": "4d716232706b1e921204c4bbaba742d912266807ea97d871afd7d54d3b446e2f"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2738,14 +2961,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "4c231c0f5fec17bb50ed380e3a1860e3d8021a3ad2f96bc3556c9811606f4dfb"
+      "fingerprint": "0f1959ca8c25bfc9edd859472c62d0a0335ba930977363718c6ba07eb89a5729"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2758,14 +2987,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "b380c568bd2c231f6923ad32eadceabbd3744118c49b0ff048cd5b66039d8e86"
+      "fingerprint": "02e683f431aae7c71ffb0f34a546a97817e6017bd56efa5423405e43b7719f3c"
     },
     {
       "itemId": "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint|data:market/credits"
+        "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint|data:market/credits",
+        "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2778,14 +3013,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "06678a033b917b10f16ee5c8e4fca210e49a7430ac93f29de7f49fe10b1c44df"
+      "fingerprint": "77c151219876cbf98ec296a08e68b0e3bc9e6441b7c77d6582ec8b6ba360256c"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2798,14 +3039,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "b5551d7051f32d7822e579669acf31f1cde6a78223742b0d20dbfb753666ee24"
+      "fingerprint": "43676b1d0292cd24d8eb0d49f2725d01c6101fed02d121b8d15a44e166186851"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2818,14 +3065,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "59b5c5b3bc18caba409275b972c4c63bbfef11f15b439841004bc5d81b15a7d1"
+      "fingerprint": "79114f7b869aac876b1b7f4817e26e91e671ec29bfdfb3ddd5f90239b39c0231"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2838,14 +3091,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "ff09699b71268a8753b4d30e823fcdf6ec9c404484b33e59102187b2ac897251"
+      "fingerprint": "12b2cc88d498c20bc470aa204be5bf2230bca6e8e9798e877982666d4459d257"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2858,14 +3117,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "b606b0623e26d5b5b9cad14cd6d0d86b2c5111c2e9458e83f2dd34614229a940"
+      "fingerprint": "8768a7d87ea0f80bb6ff151264677ceff3d1fb815cb60b18b61392dd73e4d171"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2878,14 +3143,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "f3f211c9238fd7b22a957305dca280c51628ed4da7b84a43e385f155dfacd0c4"
+      "fingerprint": "a08e6cfdfc26580bf35c3afd2522a3e943a6be8978ca0ed4faa7f07edb493cfb"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2898,14 +3169,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "bd7137e8f321c4d7c0cf0ed1ae3b903b1a13fd203b4ce80b05b12b1b11b656f6"
+      "fingerprint": "385070de8f084c21c0530538a2562d2981fa4b54471858e267c13b11f2e0ce37"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2918,14 +3195,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "a91e1b42dbc81b4dd14d2a267da6fb66a1fb06c6cb59f9f2fb430f59828c60d6"
+      "fingerprint": "8739da20db6f56ddfa84d1c8c0753563853c7659b3d9480110c5fe1944211752"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2938,14 +3221,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "0576aef30cf48f054ddeced2faeade824542ddf90174148a89e072c57c77bd85"
+      "fingerprint": "187deb771a26c488ef0c6174525b61ee24c8092b8bdb9c7357e796cbcd7a8d83"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2958,14 +3247,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "9b525629d57b283a4f2742cf00d091e087648cc5d29770b99def3f44c1619a34"
+      "fingerprint": "09898f3cf85aa37706b72d393e4969eed96be256faca64a8a2ab7c9fa00a8df7"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2978,14 +3273,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "1fe632b0fc4703660a351ff7337d5fd84a589958aacc14f3fa31a13f7caa10f9"
+      "fingerprint": "aef64e850aca437930ffaa08ccefd5dd58b7289e2e173f546512b50912b0bdac"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -2998,14 +3299,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "e01821effad5058d0ae41b94b5fd53418c00cf7508b9c7b7c98182f7b2060e20"
+      "fingerprint": "df2a5163752d2d3cec8badb9c690a7c976aa136f52e2a77ef49e75edb4c9e21b"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3018,14 +3325,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "bc3907d40eea20c6f6a12b811ee4b9ca363a1459ed4b4172b17942cfaa77ac4d"
+      "fingerprint": "f053a361938e3c4eb1ef095d111e2808dffc2d5a03b74b23067faee250565f58"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3038,14 +3351,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "48423eb1144dd546c3719369dbb3b518f5aa095edf12a1dbd8e03ced22169530"
+      "fingerprint": "b709702fa73f7ef989210670b903020627c8fea3bd4b07edf19511c9b5b8a3a5"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3058,14 +3377,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "54686bc7e3113c52417c9a019291f1fcbd8cec4631c270d06d324dfbc710bcf5"
+      "fingerprint": "9d50c412abdbe67dd7198949ca2d46bbca9456a04b63a36fa91fe2e96403aab6"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3078,14 +3403,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "9695796cc206997b6c8c30c6e9ff4b7576944d27efba2868b923f15e4b261386"
+      "fingerprint": "262b04234d8075f9b5023f7882c79fc1e7f6e6bc6e85c14724a92f249d1842e7"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3098,14 +3429,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "df558424bfd3e5b3209eac1705e6334cd4fb2077755d9235d4d54edcc3cb594e"
+      "fingerprint": "30e7ad3ec9fb26c69f024fc5530fed5303e24bc5e653f1e9c94d9fde3306ea0a"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3118,14 +3455,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "6383ee5710a45369f7077cbc3f066bef5a94a7ce4a27beef14e9ddd8b25446f1"
+      "fingerprint": "678b2dcdbad8c8e4b53dcb2d199b842a4bc1ed8434587c513b5292b230891cb1"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3138,14 +3481,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "c4dfd0feff02519b3914531fbe558e18e1a34c6e40bd08094ccd910bc554cc25"
+      "fingerprint": "676242ab2f64a6783a366cdfb4066254062511abcf99d0785835c51a16aad52b"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3158,14 +3507,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "56339758f9049f2825b88841c59ea03ca32b4c95198505749d867120ab67f2ff"
+      "fingerprint": "67997a6360c0ed20b71a0fcda31fa2ecf70204150574db07e7be857f534d2985"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3178,14 +3533,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "b4b014838a94ca97b18273b2e5bd3025a87c6802f481ca52203a734c1959c471"
+      "fingerprint": "33bba38bfe0c7a7e94600355ecc80d6c5e797fc533ff672249abd320d46b36b3"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3198,14 +3559,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "e3f388d803e5c9015de21540656332e9073156b13243d67f3b41c377b98c327a"
+      "fingerprint": "0d3acb3039e565b4350960b0012018bf1670d4c0ee99370843505f2e0280f85d"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3218,14 +3585,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "577d4cc1b71973e59dc217e3a91aa68bba0ed9d2dd027f7d39a782abfbfad7cc"
+      "fingerprint": "12d06d1f6f4c72d5c9f798a00f220f9c435cbb6e9ac3ca654c492b5673ce1782"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3238,14 +3611,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "02c7617b645d4d9754f6aa985165271d0af51b6a519070418b3333f96038903d"
+      "fingerprint": "5f297ccad2dfcca245b3ff8f0599491648f55e28c5a788a2987f57f96a896354"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3258,14 +3637,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "940c2bd406bbb50735342d66c5b8905a0d61f3a8a1c5f4713ab9555a7154e370"
+      "fingerprint": "74ec038ef36e98ce591b49ea4c05deaaf8a9e9587fc4d92fe38793e8a11bb630"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3278,14 +3663,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "448b029646f8cab6d2a16d7e74b05747af976128e7773a7e0bf5f4bca0b3a013"
+      "fingerprint": "395bee0ee77ee0439b73f527d38b88fd1875f945f3c4b2a7cf4ca8bb32fddee7"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3298,14 +3689,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "65814d5edf8736134335e57de28b00a3af8180a3c86c5a25fcc2407b8865105f"
+      "fingerprint": "563e5cbe073a37e2fab0774fc4cd37a17fa83ebf7952dc6aed638a85671a75c4"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3318,14 +3715,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "a2019769233e79ae1b80265f3044f7e7892fa0c33cee6815d71a8b7e2eff8f2f"
+      "fingerprint": "3e256bf3a124849be1a512dbc61469864372e389c131ff8c85609c303d867a0e"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3338,14 +3741,20 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "fa3fd32df12b011ee1cdffea73e67e0416f4ad631ff10f30fc332b68175179c2"
+      "fingerprint": "03bdfd3b4eeb99b6197edfddadcd9da48f9ce20a6a466d673c8b4f97b8a707a5"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint",
       "reviewKeys": [
-        "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented acquisition methods for this weapon blueprint",
       "evidence": [
@@ -3358,15 +3767,21 @@
           "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json",
           "scope": "Exact recipe, result and credit price",
           "version": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "e1b7b753e2c44027d0e77157cdc774b10c13a819f6b09496b6996a8a21d14dcf"
+      "fingerprint": "14122ab2e8b53ff6fdb75349c724d626333bc10a1a6826aa15203ae285d45fcf"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint|data:market/credits",
-        "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint|data:junction/ceres-jupiter"
+        "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint|data:junction/ceres-jupiter",
+        "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3384,15 +3799,21 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Distinct documented reward opportunity: data:junction/ceres-jupiter",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "3247fbb8c88880d32c3caff21290e7a412fe5f871a1fec86f3613d17cc2fb483"
+      "fingerprint": "3d04cc6886d303fbd0c2a104ab30f44e5bfe443cdffbd9802d148db62d08a209"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint|data:market/credits",
-        "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint|data:junction/europa-saturn"
+        "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint|data:junction/europa-saturn",
+        "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3410,15 +3831,21 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Distinct documented reward opportunity: data:junction/europa-saturn",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "7da8d2d8e482d859f4ad358a6b4c2a00141bdc3303c7125afbeef30863d25409"
+      "fingerprint": "3279a4aa50c2ee950ea30907e336bd34f6dc415794fb0f5e77ae2e649214319a"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint|data:market/credits",
-        "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint|data:junction/saturn-uranus"
+        "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint|data:junction/saturn-uranus",
+        "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3436,16 +3863,22 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Distinct documented reward opportunity: data:junction/saturn-uranus",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "70a755b60e0c37f3f37b90a72592b9770ecfda7dc5cb5f08c0f1510e853802aa"
+      "fingerprint": "da46ce8d8b10746ab9649fb142558b1b8767f2382acf2e1a4f7e82e825dbf908"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:node/duviri/endless-tier-6",
         "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:market/credits",
-        "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:junction/uranus-neptune"
+        "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:junction/uranus-neptune",
+        "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3468,15 +3901,21 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Distinct documented reward opportunity: data:junction/uranus-neptune",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "31704ae86305d2f5123ff585a94b6caae7decd9f0d1e93f6e19d69adc706a974"
+      "fingerprint": "da5d367580a9c130e699e9123ffaea362b2d9421e99c8a9370b63518f8fbe909"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint|data:market/credits",
-        "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint|data:junction/neptune-pluto"
+        "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint|data:junction/neptune-pluto",
+        "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3494,15 +3933,21 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Distinct documented reward opportunity: data:junction/neptune-pluto",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "cfe9a2383db6fad90885789358c878c03dbab5dd7751cbd672b400c52a06ee2a"
+      "fingerprint": "947b4d1be9abaae371262c09af8fb39240400293089e275f27aa2cb3675baf8c"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint|data:market/credits",
-        "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint|data:junction/pluto-sedna"
+        "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint|data:junction/pluto-sedna",
+        "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3520,16 +3965,22 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Distinct documented reward opportunity: data:junction/pluto-sedna",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "078e987681071f52714c0ba8ce59256a7ebda383c5a6e6ecf5a19a10ebff9dec"
+      "fingerprint": "90cec86e14df5db892e4951ebf8d58db1a88d1a83648d15d7fd9850ff81e6247"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:node/duviri/endless-tier-6",
         "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:market/credits",
-        "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:junction/sedna-eris"
+        "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:junction/sedna-eris",
+        "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3552,16 +4003,22 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Distinct documented reward opportunity: data:junction/sedna-eris",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "c0b02b73ed3cb9d1dabd9507b28060983812ca9d892a535cf89b6e57302c71c3"
+      "fingerprint": "005e886c18eff290ed02f1d2d8dce5e8c544de96a681e310facaff782112a5c0"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:node/duviri/endless-tier-6",
         "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:market/credits",
-        "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:junction/mars-phobos"
+        "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:junction/mars-phobos",
+        "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3584,15 +4041,21 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Distinct documented reward opportunity: data:junction/mars-phobos",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "59a525335b28c5b811241798527422729031d6d5e1e1c3edd50a0fde89521059"
+      "fingerprint": "cc562c37db9c98329b0ad8fe759c05b57418bb38e0ba4c36c54dd38a15d8b3eb"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint|data:market/credits",
-        "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint|data:junction/mars-ceres"
+        "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint|data:junction/mars-ceres",
+        "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3610,15 +4073,21 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Distinct documented reward opportunity: data:junction/mars-ceres",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "d340c9f2b91af8eff5ed74d431cca1878368268ef4a534003c78b461267753eb"
+      "fingerprint": "0d1de8be1bb04cc3a02f995197a4d2ee90cbce75bb66690aaea4c69fd240d6d5"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint|data:market/credits",
-        "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint|data:junction/jupiter-europa"
+        "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint|data:junction/jupiter-europa",
+        "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3636,16 +4105,22 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Distinct documented reward opportunity: data:junction/jupiter-europa",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "f0ce08e6674a640047c51ec3089d4464341e8a0ea7d80448035447ae7bf81509"
+      "fingerprint": "6ccd7a395ededa48ff7d41eb2b52529b10e9eaad0d928831c22aa66d2e556f8e"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:node/duviri/endless-tier-6",
         "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:market/credits",
-        "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:quest/vors-prize"
+        "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:quest/vors-prize",
+        "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3668,15 +4143,21 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/36-0-5",
           "scope": "Distinct documented reward opportunity: data:quest/vors-prize",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "6ee848b52009aac6080ad065fdbf7c0ad40207915b3eb1d8104c42b11d1cc514"
+      "fingerprint": "7d2ac16e2b201dbb7dd3e3f1fe6f9ee5afdc78483aee01b6a9451cd10d383d12"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3694,15 +4175,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "6a90a05468dc0f3339d995316a7a7977a682c071ad2fbf1972ff68f172745f2a"
+      "fingerprint": "8e3878032b95dd1c6a6e3998933f75825db734191c79f4d8783cc69389ac3818"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3720,15 +4207,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "9e998aedba56857cc5de9537bda3f47f1e0b505ed5deb0d55ce26eee3613056d"
+      "fingerprint": "e2db59057b8101bae0f08b8db57bd45f4d1b787fae4a2b5af81239d9ef04d8e1"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3746,15 +4239,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "50c6971ecf37f25d4ab48f2f612c46140ce531441bf3a0a286a7afaad921c00d"
+      "fingerprint": "1f417e923734f177b6a2657995ed2fc4b82b0ae3188ff391da16bb9d276bf0b7"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3777,15 +4276,21 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Junction grants the built weapon, not its blueprint",
           "version": "Update 39"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "cf2a6f70f688ab4b487b08843dcc34106e7cffed220e48c7282bf9cb52637298"
+      "fingerprint": "b7dc4f992fccf82883527761e2d2bc990c7816915fce0c1ff878bc21afad181e"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3803,15 +4308,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "221eb0543713144145379a26ab4e051973958012a8beb1d03bc25de6f4ffb7ec"
+      "fingerprint": "a4d0a30b2264d770e0953ce24081a31264534012c9ab4359f9ba2781335041fe"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3829,15 +4340,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "3636564b087da4abec61a0213902438dd05056462f0a80ac29127fe8edaef7c0"
+      "fingerprint": "8f080485cdbe9c870d8a774849544f79e19a8ef84d08398bbeecf3a555a138b1"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3855,15 +4372,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "c289832ff7f35abf2d188621472d708638e09ce0edd092d9b4b88463a9fce46b"
+      "fingerprint": "a530f5b0a8ac7e4598b6e1d17d4d4f89ef0796d9dc15057a8d8dfbd2f9e2263a"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3886,15 +4409,21 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Junction grants the built weapon, not its blueprint",
           "version": "Update 39"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "7a6e9b601d57ef8f34324b84ce8ea66fdb0fcf31fffc10e661961ae07962af69"
+      "fingerprint": "f085b71bfe2f7c22f6b0ff8505dfce7f916ed532f2169f44e1ff890ef50000c8"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3917,15 +4446,21 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
           "scope": "Junction grants the built weapon, not its blueprint",
           "version": "Update 39"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "bb3e24a68c7d887f27f860243a1939df647e801b44d5f0d153022df8c727f921"
+      "fingerprint": "c9781f92107105eccd4ca0f31d48ba15e5bf11b83f7a6b0f15dfc280bf61e016"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3943,15 +4478,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "53a303a47166a6469b3769e35c4304b136a8c0ef22f9ce9fc40328a716d2c160"
+      "fingerprint": "9cf402b55f13a1e93acdc80179b306b7d92a8f0dfa16570ac451bd0b5c2ad9ce"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3969,15 +4510,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "1dd9b21ccbc84854011b9c3900326438b55e6c7d645367be2066747251099961"
+      "fingerprint": "a8c8950702aa2a5fe44027f407493223a14ccc6367813161fb156cb40a257f72"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -3995,15 +4542,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "9c49b78645ad06851692bed0105e328885ac4893d170cf986675924e4aacfafc"
+      "fingerprint": "f4b488a98562751972f33a387597fb32ad5bb30912d3b58ff4401f871e66bc01"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -4021,15 +4574,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "1e169d04bd3e5b38ec6aec3d3292fe4c8654a302373a98d5afecdd55b0da82a8"
+      "fingerprint": "6bfd86dec8dd3571ce09cc4181161a47999ebb556064941ca12e418f225916e9"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -4047,15 +4606,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "a972e96276199ca05d26a3e9a69ab8f032ddce69befcf81eb884d08d90767555"
+      "fingerprint": "51b794fa5486301716aaffc6f5f6eae75add0a14abbdc094ed3c902319cb9755"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -4073,15 +4638,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "f3e109b042e21039a25ae2b58cf646003e30e90872803bef670b467e3d55ad8c"
+      "fingerprint": "9ed11d816ce5b4a546d6e515aa87404d695cd0e44995de72914bd9f8209f11d6"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -4099,15 +4670,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "e34d3f7e7af04cbbaba1f62734e4777a689ccb79b8db8038f76e5d482662e1f6"
+      "fingerprint": "d9ddfd3a19b75731dd1b2592e888826693487f34fcef0d90e68b294e607dac1a"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -4125,15 +4702,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "4c443bb1fe3782b5540747446b2a4058f636bd9decc77c8b70cadb5d7909998e"
+      "fingerprint": "804beaf4338cbb098f763c5116ffdf69e87d29561b7d96c3741efa2ad14e1b61"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -4151,15 +4734,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "6104b990a5ba0ea28d6d1f21fac5d6587fdb0ac25c5eb29e10f1e5dedce9e4ed"
+      "fingerprint": "4339ececbf53de3b025d753870d13307af0d0df327742ab8a93c3788e5284ded"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -4177,15 +4766,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "a7aafc0b2fdb65ca3aeb01b6b4dc8eef6950d2cc53a4aca6bca861e8628ec43c"
+      "fingerprint": "d26dde8037e9106d9a99d78ea67708c272f87d63a2f7f7abbb85f93b4231f646"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -4203,15 +4798,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "5889d9c9b8aad6af1f71b9a8207f2ba30f83c594a7dcf6f2ecab39fe6bebeaf5"
+      "fingerprint": "778b8b84370605b05441da0ac11af7738bfe9763f7cdc4824ba29a354f87a48b"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -4229,15 +4830,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "93b6f1b7330145daa14f0a419aa25de99b2f2c8a55ff3f03618eaa0484fe0c55"
+      "fingerprint": "b619fbc7fa6f68458d6fa701bf35607be082190fcc42860d9437687f79c921ee"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -4255,15 +4862,21 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "3cb08411e6bdfa577a4b0cf664d196f4e3e88ecb09a7cd81d6952725a813d35a"
+      "fingerprint": "ec3ad5bc2e4bce300ce481f3dfdf2b299a03d7e3105215a53aa2771054c4cf3e"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint",
       "reviewKeys": [
         "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:node/duviri/endless-tier-6",
-        "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:market/credits"
+        "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:market/credits",
+        "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint|data:system/daily-tribute"
       ],
       "scope": "All documented Market, Circuit and one-time blueprint methods",
       "evidence": [
@@ -4281,9 +4894,14 @@
           "url": "https://www.warframe.com/droptables",
           "scope": "Distinct documented reward opportunity: data:node/duviri/endless-tier-6",
           "version": "Pinned source snapshot"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Daily_Tribute?oldid=2826496",
+          "scope": "Conditional random unmastered Market blueprint eligibility",
+          "version": "revision:2826496"
         }
       ],
-      "fingerprint": "4311b1707aed3f8ff6e6ef3d29cd8aa73bd18777fa17c2381441d4b645077efc"
+      "fingerprint": "17a3a80b02e7c6794238825c6d37edbd247e1c9c02971ad3dec8d50ece93f60d"
     }
   ]
 }

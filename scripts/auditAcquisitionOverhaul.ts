@@ -1,3 +1,4 @@
+import { auditDailyTributeWeaponBlueprints } from "./lib/dailyTributeWeaponBlueprints";
 import { auditJunctionWeaponRewards } from "./lib/junctionWeaponRewards";
 import { auditCircuitBlueprints } from "./lib/duviriCircuitBlueprints";
 import { auditCreditBlueprintCertifications } from "./lib/creditBlueprintCertifications";
@@ -748,6 +749,8 @@ if (candidate) {
     auditQuestBossCellSources(routes, official.rows);
     const relicDefinitionBytes = await readFile("external/warframe-items/raw/Relics.json");
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
+    auditDailyTributeWeaponBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
+        await readFile("external/warframe-public-export-plus/raw/ExportWeapons.json"));
     auditJunctionWeaponRewards(routes, FULL_CATALOG.recordsById);
     auditCircuitBlueprints(routes, official.rows, official.sha256);
     auditCreditBlueprintCertifications(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
@@ -1796,9 +1799,12 @@ for (const certificate of certifications.items) {
         || keys.some(key => reviewsByKey.get(key)?.status !== "verified")
         || itemRoutes.some(route => !(classifyRouteAvailability(route) === "permanent"
             || (route.id.startsWith("route:normal-circuit-augment/") && classifyRouteAvailability(route) === "rotational")
+            || (route.id.startsWith("route:daily-tribute-weapon-blueprint/") && route.sourceId === "data:system/daily-tribute"
+                && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
+                && route.evidence.some(e => e.dataset === "Warframe Wiki: Daily Tribute blueprint eligibility"))
             || (route.id.startsWith("route:junction-weapon-reward/") && route.evidence.some(e => e.dataset === "Warframe Update 39: Junction completion rewards"))
             || (route.id === "route:vors-prize/burston-blueprint" && route.evidence.some(e => e.dataset === "Warframe Hotfix 36.0.5"))
-            || (route.sourceId === "data:node/duviri/endless-tier-6" && route.evidence.some(e => e.field === "Normal Circuit Tier 6 blueprint reward and chance"))) || route.chance.kind !== "known"
+            || (route.sourceId === "data:node/duviri/endless-tier-6" && route.evidence.some(e => e.field === "Normal Circuit Tier 6 blueprint reward and chance"))) || (route.chance.kind !== "known" && !route.id.startsWith("route:daily-tribute-weapon-blueprint/"))
             || route.quantityMin === null || route.quantityMax === null
             || !["none", "known"].includes(route.inputDisposition) || !["none", "known"].includes(route.costsDisposition)
             || !["none", "known"].includes(route.prerequisitesDisposition))

@@ -15,7 +15,7 @@ describe("credit blueprint acquisitions", () => {
             expect(route.prerequisitesDisposition).toBe("known");
             expect(route.prerequisites).toEqual([]);
             expect(route.costs).toEqual([{ currencyId: "currency:credits", amount: entry.price }]);
-            if ("multiSources" in entry) expect(routes.filter(r => r.rewardItemId === entry.itemId).map(r => r.sourceId).sort()).toEqual(entry.multiSources);
+            if ("multiSources" in entry) expect(routes.filter(r => r.rewardItemId === entry.itemId && !r.id.startsWith("route:daily-tribute-weapon-blueprint/")).map(r => r.sourceId).sort()).toEqual(entry.multiSources);
         }
     });
     it("rejects missing alternative methods for a certified blueprint", () => {

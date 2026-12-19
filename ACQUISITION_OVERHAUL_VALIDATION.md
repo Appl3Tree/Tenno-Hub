@@ -679,3 +679,7 @@ Eleven exact blueprints now have complete scoped reviews for their distinct Mark
 ## Market/Circuit blueprint pair checkpoint
 
 Twenty-three additional pairs have complete scoped reviews. Candidate audit, progress check, seven focused tests and scoped lint pass.
+
+## Daily Tribute blueprint eligibility checkpoint
+
+Added 126 standard Market weapon blueprint alternatives using the pinned Daily Tribute eligibility rules and official recipe and weapon exports. Individual selection probabilities are explicitly unpublished. Existing certificates include the new routes. Candidate audit, nine focused tests, scoped lint, TypeScript and progress checks pass. Archwing eligibility remains under review.

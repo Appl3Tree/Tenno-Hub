@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "wikiRevision": 2826496,
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint",
+      "name": "Afuris Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Akimbo/AkimboAutoPistols"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint",
+      "name": "Akbolto Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Akimbo/AkimboBolto"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualBroncosBlueprint",
+      "name": "Akbronco Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Akimbo/AkimboShotGun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoBladedPistolsBlueprint",
+      "name": "Akjagara Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistols/TigrisRedeemerSetPistol/TnoBladedPistols"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AklexBlueprint",
+      "name": "Aklex Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Akimbo/AkLexPistols"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualMagnusBlueprint",
+      "name": "Akmagnus Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Akimbo/DualMagnus"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AksomatiBlueprint",
+      "name": "Aksomati Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistols/SomaSidearm/AkimboSomaPistols"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualVastosBlueprint",
+      "name": "Akvasto Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Akimbo/DualVastos"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HarlequinPistolsBlueprint",
+      "name": "Akzani Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistols/HarlequinGun/HarlequinPistols"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint",
+      "name": "Amphis Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Staff/GrnStaff"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHandRocketLauncherBlueprint",
+      "name": "Angstrum Blueprint",
+      "result": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/CorpusHandRocketLauncher"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GauntletBlueprint",
+      "name": "Ankyros Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Gauntlet/Gauntlet"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint",
+      "name": "Arca Titron Blueprint",
+      "result": "/Lotus/Weapons/Corpus/Melee/Hammer/CorpusHammerWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnGlassShotgunBlueprint",
+      "name": "Astilla Blueprint",
+      "result": "/Lotus/Weapons/Tenno/LongGuns/TnGlassShotgun/TnGlassShotgunGun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeatGunBlueprint",
+      "name": "Atomos Blueprint",
+      "result": "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerWhipBlueprint",
+      "name": "Atterax Blueprint",
+      "result": "/Lotus/Weapons/Grineer/Melee/GrineerWhip/GrineerWhip"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AutoCrossBowBlueprint",
+      "name": "Ballistica Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/StaffBlueprint",
+      "name": "Bo Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Staff/Staff"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltonfaBlueprint",
+      "name": "Boltace Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Tonfa/Boltonfa/Boltonfa"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltoBlueprint",
+      "name": "Bolto Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistol/CrossBow"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoltorBlueprint",
+      "name": "Boltor Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Rifle/BoltoRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BroncoBlueprint",
+      "name": "Bronco Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistol/HandShotGun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint",
+      "name": "Burston Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Rifle/BurstRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleStaffBlueprint",
+      "name": "Cadus Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Staff/SingleStaff"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AntlerBowBlueprint",
+      "name": "Cernos Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Bows/AntlerBow/AntlerBow"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint",
+      "name": "Cestra Blueprint",
+      "result": "/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/CorpusMinigun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PacifistShieldSwordBlueprint",
+      "name": "Cobra & Crane Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PacifistShieldAndSword/PacifistShieldSword"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnHeavyShotgunBlueprint",
+      "name": "Corinth Blueprint",
+      "result": "/Lotus/Weapons/Tenno/LongGuns/TnHeavyShotgun/TnHeavyShotgunGun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoRapierBlueprint",
+      "name": "Destreza Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/TnoRapier/TnoRapier"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint",
+      "name": "Dragon Nikana Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/LowKatana"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint",
+      "name": "Drakgoon Blueprint",
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrineerFlakCannon/FlakCannon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualCleaversBlueprint",
+      "name": "Dual Cleavers Blueprint",
+      "result": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/DualCleaverWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualEtherSwordBlueprint",
+      "name": "Dual Ether Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualEtherSword"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualHeatSwordBlueprint",
+      "name": "Dual Heat Swords Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualHeatSwords"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualKamasBlueprint",
+      "name": "Dual Kamas Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/DualKamas/DualKamas"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDualSwordBlueprint",
+      "name": "Dual Keres Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/QuillSword/QuillDualSwords"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualSkanaSwordBlueprint",
+      "name": "Dual Skana Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/DualShortSword/DualShortSword"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualAxeBlueprint",
+      "name": "Dual Zoren Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Axe/DualAxeWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherScytheBlueprint",
+      "name": "Ether Reaper Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Scythe/EtherScytheWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/EtherSwordBlueprint",
+      "name": "Ether Sword Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/LongSword/EtherSword"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShapeBlastShotgunBlueprint",
+      "name": "Exergis Blueprint",
+      "result": "/Lotus/Weapons/Corpus/LongGuns/CrpShapeBlast/CrpShapeBlastShotgun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
+      "name": "Fang Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/DualDagger/DualDagger"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HammerBlueprint",
+      "name": "Fragor Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/WispRifleBlueprint",
+      "name": "Fulmin Blueprint",
+      "result": "/Lotus/Weapons/Tenno/LongGuns/TnWispRifle/TnWispRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FuraxBlueprint",
+      "name": "Furax Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Fist/Fist"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FurisBlueprint",
+      "name": "Furis Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistol/AutoPistol"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassKunaiBlueprint",
+      "name": "Fusilai Blueprint",
+      "result": "/Lotus/Weapons/Tenno/ThrowingWeapons/GlassKunai/GlassKunaiWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGreatSwordBlueprint",
+      "name": "Galatine Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/GreatSword/TennoGreatSword"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpShockGripWhipBlueprint",
+      "name": "Galvacord Blueprint",
+      "result": "/Lotus/Weapons/Corpus/Melee/Whips/CrpShockGrip/CrpShockGripWhipWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
+      "name": "Gammacor Blueprint",
+      "result": "/Lotus/Weapons/Syndicates/CephalonSuda/Pistols/CSDroidArray"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint",
+      "name": "Grakata Blueprint",
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/GrnAssaultRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GreatSwordBlueprint",
+      "name": "Gram Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/GreatSword/GreatSword"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBoomerangBlueprint",
+      "name": "Halikar Blueprint",
+      "result": "/Lotus/Weapons/Grineer/Melee/GrnBoomerang/GrnBoomerang"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHarpoonGunBlueprint",
+      "name": "Harpak Blueprint",
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrnHarpoonGun/GrnHarpoonGun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuadShotgunBlueprint",
+      "name": "Hek Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Shotgun/QuadShotgun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoStarsBlueprint",
+      "name": "Hikou Blueprint",
+      "result": "/Lotus/Weapons/Tenno/ThrowingWeapons/TennoStars"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnBurstRifleBlueprint",
+      "name": "Hind Blueprint",
+      "result": "/Lotus/Weapons/Grineer/LongGuns/BurstRifle/GrnBurstRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint",
+      "name": "Hirudo Blueprint",
+      "result": "/Lotus/Weapons/Infested/Melee/InfWFAccompanyingSparring/InfestedKogake"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/QuillDartgunBlueprint",
+      "name": "Hystrix Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistols/QuillDartgun/QuillDartGunWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SingleKamaBlueprint",
+      "name": "Kama Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/DualKamas/SingleKama"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerM16RifleBlueprint",
+      "name": "Karak Blueprint",
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrineerM16Homage/GrineerM16Rifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoKrisBlueprint",
+      "name": "Karyst Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/KrisDagger/KrisDagger"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BoomerangBlueprint",
+      "name": "Kestrel Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnPriestPistolBlueprint",
+      "name": "Knell Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistols/TnPriestPistolScope/TnPriestPistolWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KogakeBlueprint",
+      "name": "Kogake Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/BrassKnuckles/BrassKnuckles"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSparkRifleBlueprint",
+      "name": "Kohm Blueprint",
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrnSpark/GrnSparkRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
+      "name": "Kraken Blueprint",
+      "result": "/Lotus/Weapons/Grineer/GrineerPistol/GrnHeavyPistol"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/ClanTech/Chemical/GrnEgyptSwdBlueprint",
+      "name": "Krohkur Blueprint",
+      "result": "/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/GrnEgyptSwdWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTonfaBlueprint",
+      "name": "Kronen Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Tonfa/TonfaContestWinner/TennoTonfa"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnTorpedoPistolBlueprint",
+      "name": "Kulstar Blueprint",
+      "result": "/Lotus/Weapons/Grineer/Pistols/GrnTorpedoPistol/GrnTorpedoPistol"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KunaiBlueprint",
+      "name": "Kunai Blueprint",
+      "result": "/Lotus/Weapons/Tenno/ThrowingWeapons/Kunai"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LatronBlueprint",
+      "name": "Latron Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint",
+      "name": "Lecta Blueprint",
+      "result": "/Lotus/Weapons/Corpus/Melee/Whip/CorpusWhipWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfTipedoBlueprint",
+      "name": "Lesion Blueprint",
+      "result": "/Lotus/Weapons/Infested/Melee/TipedoStaff/InfTipedoStaff"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PaladinMaceBlueprint",
+      "name": "Magistar Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Maces/PaladinMace/PaladinMaceWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MagnumBlueprint",
+      "name": "Magnus Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistols/Magnum/Magnum"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint",
+      "name": "Mire Blueprint",
+      "result": "/Lotus/Weapons/Infested/Melee/Swords/Mire/MireSword"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfCernosBlueprint",
+      "name": "Mutalist Cernos Blueprint",
+      "result": "/Lotus/Weapons/Infested/Bow/InfCernosBow/InfCernos"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GarudaCrossbowBlueprint",
+      "name": "Nagantaka Blueprint",
+      "result": "/Lotus/Weapons/Tenno/LongGuns/GarudaCrossbow/GarudaCrossbow"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoCutlassBlueprint",
+      "name": "Nami Solo Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/TennoCutlass"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/NunchakuBlueprint",
+      "name": "Ninkondi Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Nunchaku/Nunchaku/Nunchaku"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/KickPunchWeaponBlueprint",
+      "name": "Obex Blueprint",
+      "result": "/Lotus/Weapons/Corpus/Melee/KickAndPunch/KickPunchWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpTonfaBlueprint",
+      "name": "Ohma Blueprint",
+      "result": "/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/PolearmBlueprint",
+      "name": "Orthos Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Polearms/PolearmWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnBardPistolBlueprint",
+      "name": "Pandero Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistols/TnBardPistol/TnBardPistolGun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMiterBlueprint",
+      "name": "Panthera Blueprint",
+      "result": "/Lotus/Weapons/Tenno/LongGuns/Miter/TnoMiter"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/HuntingBowBlueprint",
+      "name": "Paris Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Bows/HuntingBow"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint",
+      "name": "Penta Blueprint",
+      "result": "/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/GrenadeLauncher"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/RevenantShotgunBlueprint",
+      "name": "Phantasma Blueprint",
+      "result": "/Lotus/Weapons/Tenno/LongGuns/RevenantShotgun/RevenantShotgun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpBlastorWeaponBlueprint",
+      "name": "Plinx Blueprint",
+      "result": "/Lotus/Weapons/Corpus/Pistols/CrpSonificBlastor/CrpBlastorWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint",
+      "name": "Proboscis Cernos Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Bows/PrimeDerelictCernos/DerelictCernos"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfNunchuckBlueprint",
+      "name": "Pulmonars Blueprint",
+      "result": "/Lotus/Weapons/Infested/Melee/Nunchaku/InfNunchuck/InfNunchuck"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnAmphisPistolBlueprint",
+      "name": "Quatz Blueprint",
+      "result": "/Lotus/Weapons/Grineer/Pistols/GrnAmphisPistol/GrnAmphisPistol"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoGunbladeBlueprint",
+      "name": "Redeemer Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Gunblade/TnoGunblade"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnClawsBlueprint",
+      "name": "Ripkas Blueprint",
+      "result": "/Lotus/Weapons/Grineer/Melee/GrineerClaws/GrnClaws"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/FiveShotSniperBlueprint",
+      "name": "Rubico Blueprint",
+      "result": "/Lotus/Weapons/Tenno/LongGuns/FiveShotSniper/FiveShotSniper"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoGunbladeAutomaticBlueprint",
+      "name": "Sarpa Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Gunblade/GunbladeAutomatic/TnoGunbladeAutomatic"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/AxeBlueprint",
+      "name": "Scindo Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Axe/AxeWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/IceHammerBlueprint",
+      "name": "Sibear Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Hammer/IceHammer/IceHammer"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/SkanaSwordBlueprint",
+      "name": "Skana Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/LongSword/LongSword"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DoubleBarrelShotgunBlueprint",
+      "name": "Sobek Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Shotgun/DoubleBarrelShotgun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoARBlueprint",
+      "name": "Soma Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Rifle/TennoAR"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint",
+      "name": "Sonicor Blueprint",
+      "result": "/Lotus/Weapons/Corpus/Pistols/CrpAirPistol/CrpAirPistolArray"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LiDaggerBlueprint",
+      "name": "Spira Blueprint",
+      "result": "/Lotus/Weapons/Tenno/ThrowingWeapons/LiDagger/LiDagger"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoTommyGunRifleBlueprint",
+      "name": "Stradavar Blueprint",
+      "result": "/Lotus/Weapons/Tenno/LongGuns/TennoTommyGun/TennoTommyGunRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerGooGunBlueprint",
+      "name": "Stug Blueprint",
+      "result": "/Lotus/Weapons/Grineer/Pistols/GrineerCrossbow/GrineerGooGun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint",
+      "name": "Tatsu Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Swords/TnTwoHandedKatana/TnTwoHandedKatana"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BrawlerKnucklesBlueprint",
+      "name": "Tekko Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Gauntlet/BrawlerKnuckles/BrawlerKnuckles"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusUMPBlueprint",
+      "name": "Tetra Blueprint",
+      "result": "/Lotus/Weapons/Corpus/LongGuns/CorpusUMP/CorpusUMP"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DrakeRifleBlueprint",
+      "name": "Tiberon Blueprint",
+      "result": "/Lotus/Weapons/Tenno/LongGuns/DrakeRifle/DrakeRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoDoubleBarrelShotgunBlueprint",
+      "name": "Tigris Blueprint",
+      "result": "/Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TnoMonkStaffBlueprint",
+      "name": "Tipedo Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Staff/MonkSpade/TnoMonkStaff"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnGrenadeLauncherBlueprint",
+      "name": "Tonkor Blueprint",
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrnGrenadeLauncher/GrnGrenadeLauncher"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnDualFireAxeBlueprint",
+      "name": "Twin Basolk Blueprint",
+      "result": "/Lotus/Weapons/Grineer/Melee/GrnDualFireAxe/GrnDualFireAxe"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinGrakatasBlueprint",
+      "name": "Twin Grakatas Blueprint",
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/TwinGrakatas"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnQueenGuardDualPistolsBlueprint",
+      "name": "Twin Rogga Blueprint",
+      "result": "/Lotus/Weapons/Grineer/Pistols/GrnQueenGuardDualPistol/GrnQueenGuardDualPistols"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TwinViperBlueprint",
+      "name": "Twin Vipers Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Akimbo/AkimboViperPistols"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/InfestedDartPistolBlueprint",
+      "name": "Tysis Blueprint",
+      "result": "/Lotus/Weapons/Infested/Pistols/InfestedDartPistol/InfestedDartPistol"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/RevolverPistolBlueprint",
+      "name": "Vasto Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistol/RevolverPistol"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/TennoSniperRifleBlueprint",
+      "name": "Vectis Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ProteaSMGWeaponBlueprint",
+      "name": "Velox Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Pistols/TnOdaliskSmg/TnOdaliskSmgPistol"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerLightPistolBlueprint",
+      "name": "Viper Blueprint",
+      "result": "/Lotus/Weapons/Grineer/GrineerPistol/GrineerLightPistol"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GlassHammerBlueprint",
+      "name": "Volnus Blueprint",
+      "result": "/Lotus/Weapons/Tenno/Melee/Hammer/GlassHammer/GlassHammer"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint",
+      "name": "Vulkar Blueprint",
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrineerSniperRifle/GrnSniperRifle"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnCannonWeaponBlueprint",
+      "name": "Zarr Blueprint",
+      "result": "/Lotus/Weapons/Grineer/LongGuns/GrnCannon/GrnCannonWeapon"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ZhugeBlueprint",
+      "name": "Zhuge Blueprint",
+      "result": "/Lotus/Weapons/Tenno/LongGuns/RepeatingCrossbow/RepeatingCrossbow"
+    }
+  ]
+}

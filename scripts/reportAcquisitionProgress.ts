@@ -97,6 +97,7 @@ const report = {
         unknownAvailabilityRoutes: routes.filter(r => r.availability === "unknown").length,
         unrecordedQuantityRoutes: routes.filter(r => r.quantityMin === null || r.quantityMax === null).length },
     correctionsAgainstBaseline: { addedRouteIds: added, removedRouteIds: removed, changedExistingRouteIds: changed,
+        dailyTributeWeaponBlueprintsAdded: routes.filter(r => r.id.startsWith("route:daily-tribute-weapon-blueprint/")).length,
         burstonQuestRewardAdded: routes.filter(r => r.id === "route:vors-prize/burston-blueprint").length,
         junctionWeaponRewardsAdded: routes.filter(r => r.id.startsWith("route:junction-weapon-reward/")).length,
         circuitBlueprintSlotsCorrected: routes.filter(r => r.evidence.some(e => e.field === "Normal Circuit Tier 6 blueprint reward and chance")).length,
