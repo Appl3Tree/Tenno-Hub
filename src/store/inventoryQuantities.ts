@@ -1,21 +1,21 @@
 import type { Inventory } from "../domain/types";
-import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
 
 export function markQuantitySource(inventory: Inventory, key: string, source: "profile" | "alecaframe" | "manual"): void {
     inventory.quantitySources ??= {};
     inventory.quantitySources[key] = source;
 }
 
-function isArcaneKey(key: string): boolean {
-    const record = FULL_CATALOG.recordsById[key as CatalogId];
+function isArcaneKey(inventory: Inventory, key: string, path: string): boolean {
     return key.startsWith("mods:/Lotus/Upgrades/CosmeticEnhancers/") ||
-        Boolean(record?.categories.some(category => category.toLowerCase().includes("arcane")));
+        inventory.arcaneRanks?.[path] !== undefined ||
+        inventory.arcaneRankCounts?.[path] !== undefined ||
+        inventory.arcaneUnknownRankCounts?.[path] !== undefined;
 }
 
 function clearRankDistribution(inventory: Inventory, key: string, count: number): void {
     if (!key.startsWith("mods:")) return;
     const path = key.slice(5);
-    const arcane = isArcaneKey(key);
+    const arcane = isArcaneKey(inventory, key, path);
     if (arcane) {
         delete inventory.arcaneRanks?.[path];
         delete inventory.arcaneRankCounts?.[path];
@@ -35,7 +35,10 @@ function clearRankDistribution(inventory: Inventory, key: string, count: number)
 export function reconcilePackedRanks(inventory: Inventory, incoming: Partial<Inventory>): void {
     for (const [key, total] of Object.entries(incoming.counts ?? {})) {
         if (!key.startsWith("mods:") || !Number.isSafeInteger(total) || total < 0) continue;
-        const path = key.slice(5), arcane = isArcaneKey(key);
+        const path = key.slice(5), arcane = isArcaneKey(inventory, key, path)
+            || incoming.arcaneRanks?.[path] !== undefined
+            || incoming.arcaneRankCounts?.[path] !== undefined
+            || incoming.arcaneUnknownRankCounts?.[path] !== undefined;
         const exact = (arcane ? incoming.arcaneRankCounts : incoming.modRankCounts)?.[path];
         const unknown = (arcane ? incoming.arcaneUnknownRankCounts : incoming.modUnknownRankCounts)?.[path] ?? 0;
         const ranks: Record<string, number> = {};

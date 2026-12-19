@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { useTrackerStore } from "../store/store";
 import MODS_RAW from "../data/_generated/mods-lean.auto.json";
-import ALL_RAW from "../data/_generated/warframe-items-all-lean.auto.json";
+import ALL_RAW from "../../external/warframe-items/raw/Arcanes.json";
 import MOD_LOCATIONS_RAW from "../../external/warframe-drop-data/raw/modLocations.json";
 import { WorkspaceFilterGroup, WorkspacePillButton } from "../components/workspace/WorkspaceChrome";
 import {

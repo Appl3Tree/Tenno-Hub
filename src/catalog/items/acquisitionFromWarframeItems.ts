@@ -6,10 +6,10 @@ import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
 import type { AcquisitionDef } from "./acquisitionFromSources";
 import { canonicalizeWfItemsLocation } from "../sources/wfItemsLocCanonical";
 
-// warframe-items raw datasets (targeted)
-import RESOURCES from "../../../external/warframe-items/raw/Resources.json";
-import MISC from "../../../external/warframe-items/raw/Misc.json";
+// warframe-items lean dataset (Resources & Misc sliced from ALL to avoid duplicate bundle payloads)
 import ALL from "../../data/_generated/warframe-items-all-lean.auto.json";
+const RESOURCES = (ALL as WarframeItemsRow[]).filter((row) => row.category === "Resources");
+const MISC = (ALL as WarframeItemsRow[]).filter((row) => row.category === "Misc");
 
 type WarframeItemsRow = {
     name?: string | null;

@@ -17,23 +17,42 @@ import syndicateRecipeItems from "../../data/_generated/syndicate-recipe-items.a
 import syndicateExportItems from "../../data/_generated/syndicate-export-items.auto.json";
 import modsJson from "../../data/_generated/mods-lean.auto.json";
 
-// External raw sources replacing former src/data/ files
-import WARFRAMES_RAW from "../../../external/warframe-items/raw/Warframes.json";
-import PRIMARY_RAW from "../../../external/warframe-items/raw/Primary.json";
-import SECONDARY_RAW from "../../../external/warframe-items/raw/Secondary.json";
-import MELEE_RAW from "../../../external/warframe-items/raw/Melee.json";
-import ARCHWING_RAW from "../../../external/warframe-items/raw/Archwing.json";
-import ARCH_GUN_RAW from "../../../external/warframe-items/raw/Arch-Gun.json";
-import ARCH_MELEE_RAW from "../../../external/warframe-items/raw/Arch-Melee.json";
-import SENTINELS_RAW from "../../../external/warframe-items/raw/Sentinels.json";
-import SENTINEL_WEAPONS_RAW from "../../../external/warframe-items/raw/SentinelWeapons.json";
-import PETS_RAW from "../../../external/warframe-items/raw/Pets.json";
-import RESOURCES_RAW from "../../../external/warframe-items/raw/Resources.json";
-import MISC_RAW from "../../../external/warframe-items/raw/Misc.json";
-import GEAR_RAW from "../../../external/warframe-items/raw/Gear.json";
-import RAILJACK_RAW from "../../../external/warframe-items/raw/Railjack.json";
-import MODS_EXT_RAW from "../../../external/warframe-items/raw/Mods.json";
-import ARCANES_RAW from "../../../external/warframe-items/raw/Arcanes.json";
+// Reuse the shared lean WFCD dataset instead of bundling 16 duplicate raw category JSONs
+import WFCD_ALL_LEAN_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
+
+type WfcdLeanItem = Record<string, unknown>;
+
+const WFCD_BY_CATEGORY = (() => {
+    const grouped = new Map<string, WfcdLeanItem[]>();
+    for (const rawItem of WFCD_ALL_LEAN_RAW as WfcdLeanItem[]) {
+        const cat = typeof rawItem?.category === "string" ? rawItem.category : "";
+        if (!cat) continue;
+        let bucket = grouped.get(cat);
+        if (!bucket) {
+            bucket = [];
+            grouped.set(cat, bucket);
+        }
+        bucket.push(rawItem);
+    }
+    return grouped;
+})();
+
+const WARFRAMES_RAW = WFCD_BY_CATEGORY.get("Warframes") ?? [];
+const PRIMARY_RAW = WFCD_BY_CATEGORY.get("Primary") ?? [];
+const SECONDARY_RAW = WFCD_BY_CATEGORY.get("Secondary") ?? [];
+const MELEE_RAW = WFCD_BY_CATEGORY.get("Melee") ?? [];
+const ARCHWING_RAW = WFCD_BY_CATEGORY.get("Archwing") ?? [];
+const ARCH_GUN_RAW = WFCD_BY_CATEGORY.get("Arch-Gun") ?? [];
+const ARCH_MELEE_RAW = WFCD_BY_CATEGORY.get("Arch-Melee") ?? [];
+const SENTINELS_RAW = WFCD_BY_CATEGORY.get("Sentinels") ?? [];
+const SENTINEL_WEAPONS_RAW: WfcdLeanItem[] = []; // Already included under Primary in All.json
+const PETS_RAW = WFCD_BY_CATEGORY.get("Pets") ?? [];
+const RESOURCES_RAW = WFCD_BY_CATEGORY.get("Resources") ?? [];
+const MISC_RAW = WFCD_BY_CATEGORY.get("Misc") ?? [];
+const GEAR_RAW = WFCD_BY_CATEGORY.get("Gear") ?? [];
+const RAILJACK_RAW = WFCD_BY_CATEGORY.get("Railjack") ?? [];
+const MODS_EXT_RAW = WFCD_BY_CATEGORY.get("Mods") ?? [];
+const ARCANES_RAW = WFCD_BY_CATEGORY.get("Arcanes") ?? [];
 
 export type CatalogSource =
     | "items"

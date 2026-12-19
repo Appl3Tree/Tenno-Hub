@@ -1,4 +1,4 @@
-import { canRevealSpoilerRegion, TAU_PROLOGUE_PREREQUISITES } from "../../domain/logic/farmingPlannerAccess";
+import { canRevealSpoilerRegion, TAU_PROLOGUE_PREREQUISITES } from "../../domain/logic/spoilerRegionAccess";
 
 export { TAU_PROLOGUE_PREREQUISITES };
 
