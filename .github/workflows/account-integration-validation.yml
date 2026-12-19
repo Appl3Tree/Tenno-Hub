@@ -38,3 +38,23 @@ jobs:
       - run: npx tsc -b --pretty false
         env:
           NODE_OPTIONS: --max-old-space-size=6144
+
+  firebase-emulators:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Run Firebase Auth & Firestore Emulator E2E suite
+        run: >-
+          npx --yes firebase-tools@13 emulators:exec
+          --project demo-tenno-hub
+          --only auth,firestore
+          "node scripts/testFirestoreRulesEmulator.mjs"

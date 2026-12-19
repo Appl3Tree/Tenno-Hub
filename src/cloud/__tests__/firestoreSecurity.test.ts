@@ -628,9 +628,12 @@ describe("firestore emulator runner readiness", () => {
     it("configures firebase.json and emulator REST rules E2E test script", () => {
         const firebaseJson = JSON.parse(readFileSync(resolve(process.cwd(), "firebase.json"), "utf8")) as {
             firestore?: { rules?: string; indexes?: string };
+            emulators?: { auth?: { port?: number }; firestore?: { port?: number } };
         };
         expect(firebaseJson.firestore?.rules).toBe("firestore.rules");
         expect(firebaseJson.firestore?.indexes).toBe("firestore.indexes.json");
+        expect(firebaseJson.emulators?.auth?.port).toBe(9099);
+        expect(firebaseJson.emulators?.firestore?.port).toBe(8080);
 
         const rules = readFileSync(resolve(process.cwd(), "firestore.rules"), "utf8");
         expect(rules).toContain("allow delete: if owns(uid);");
@@ -638,6 +641,10 @@ describe("firestore emulator runner readiness", () => {
 
         const emulatorScript = readFileSync(resolve(process.cwd(), "scripts/testFirestoreRulesEmulator.mjs"), "utf8");
         expect(emulatorScript).toContain("FIRESTORE_EMULATOR_HOST");
+        expect(emulatorScript).toContain("FIREBASE_AUTH_EMULATOR_HOST");
+        expect(emulatorScript).toContain("signUp");
+        expect(emulatorScript).toContain("signInWithPassword");
+        expect(emulatorScript).toContain("delete owner Auth account");
         expect(emulatorScript).toContain("tennoProgress/");
         expect(emulatorScript).toContain("/chunks/");
         expect(emulatorScript).toContain(":commit");
