@@ -16,7 +16,7 @@ import { computeCapacity, countPolarityChanges } from "../capacityCalc";
 import { type ConditionalState } from "../damageCalc";
 
 describe("Mausolon selectable-profile fixed-window oracle", () => {
-    it("matches a seeded six-mod, four-slot 5s Avg DPS oracle for both Auto profiles", { timeout: 300000 }, () => {
+    it("matches a seeded six-mod, four-slot 5s Avg DPS oracle for both Auto profiles", { timeout: 300000, tags: ["exhaustive"] }, () => {
         let seed = 20261131;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;

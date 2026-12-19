@@ -13,7 +13,7 @@ import { computeCapacity } from "../capacityCalc";
 import { getArcaneEffectAtRank } from "../arcaneEffects";
 
 describe("shared optimizer sparse owned-rank oracle", () => {
-    it("selects an open Arcane around locked main mods using the finite objective", { timeout: 60_000 }, () => {
+    it("selects an open Arcane around locked main mods using the finite objective", { timeout: 60_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime")!;
         const locked = getModsForWeapon(weapon).find((mod) => mod.name === "Serration")!;
         const makeArcane = (name: string, effect: Partial<typeof locked.effect>): ArcaneEntry => ({
@@ -43,7 +43,7 @@ describe("shared optimizer sparse owned-rank oracle", () => {
         }
     });
 
-    it("jointly checks open mods and Arcane choices around a locked mod", { timeout: 300_000 }, () => {
+    it("jointly checks open mods and Arcane choices around a locked mod", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Lex Prime")!;
         const available = getModsForWeapon(weapon);
         const locked = available.find((mod) => mod.name === "Hornet Strike")!;
@@ -77,7 +77,7 @@ describe("shared optimizer sparse owned-rank oracle", () => {
     });
 
 
-    it("honors owned ranks and one Forma with a locked slot", { timeout: 300_000 }, () => {
+    it("honors owned ranks and one Forma with a locked slot", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime")!;
         const available = getModsForWeapon(weapon);
         const locked = available.find((mod) => mod.name === "Serration")!;
@@ -128,7 +128,7 @@ describe("shared optimizer sparse owned-rank oracle", () => {
         }
     });
 
-    it("refines open slots around a locked mod against an exhaustive finite oracle", { timeout: 300_000 }, () => {
+    it("refines open slots around a locked mod against an exhaustive finite oracle", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         for (const [name, lockedName, options] of [
             ["Braton Prime", "Serration", ["Split Chamber", "Point Strike", "Malignant Force"]],
             ["Lex Prime", "Hornet Strike", ["Barrel Diffusion", "Pistol Gambit", "Pistol Pestilence"]],
@@ -179,7 +179,7 @@ describe("shared optimizer sparse owned-rank oracle", () => {
         }
     });
 
-    it("matches exhaustive Expected TTK across three weapon classes", { timeout: 300_000 }, () => {
+    it("matches exhaustive Expected TTK across three weapon classes", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weapon: "Braton Prime", mods: ["Serration", "Split Chamber", "Malignant Force"] },
             { weapon: "Lex Prime", mods: ["Hornet Strike", "Barrel Diffusion", "Pistol Pestilence"] },
@@ -241,7 +241,7 @@ describe("shared optimizer sparse owned-rank oracle", () => {
         }
     });
 
-    it("matches exhaustive mixed-defense scores across rifle, pistol and melee slot layouts", { timeout: 300_000 }, () => {
+    it("matches exhaustive mixed-defense scores across rifle, pistol and melee slot layouts", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weapon: "Braton Prime", mods: ["Serration", "Split Chamber", "Point Strike", "Malignant Force"] },
             { weapon: "Lex Prime", mods: ["Hornet Strike", "Barrel Diffusion", "Pistol Gambit", "Pistol Pestilence"] },
@@ -311,7 +311,7 @@ describe("shared optimizer sparse owned-rank oracle", () => {
         }
     });
 
-    it("jointly matches an exact owned-rank and Arcane oracle across three weapon classes", { timeout: 300_000 }, () => {
+    it("jointly matches an exact owned-rank and Arcane oracle across three weapon classes", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weapon: "Braton Prime", category: "Primary", locked: "Serration", mods: ["Split Chamber", "Point Strike", "Malignant Force"] },
             { weapon: "Lex Prime", category: "Secondary", locked: "Hornet Strike", mods: ["Barrel Diffusion", "Pistol Gambit", "Pistol Pestilence"] },

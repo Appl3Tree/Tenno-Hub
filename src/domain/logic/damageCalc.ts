@@ -2764,9 +2764,12 @@ export function calculateBuild(
     const isBattacorAltFireAttack = weapon.name === "Battacor" &&
         (weapon.selectedAttackName === "Secondary Fire" || weapon.selectedAttackName === "Secondary Fire AoE");
     const battacorAltFireChargeMultiplier = isBattacorAltFireAttack ? battacorAltFireChargeCount : 1;
-    const weaponBaseDamage = Object.fromEntries(
-        DAMAGE_KEYS.map((key) => [key, weapon.damage[key] * chargeDamageScale * battacorAltFireChargeMultiplier]),
-    ) as Record<DamageKey, number>;
+    const baseDamageScale = chargeDamageScale * battacorAltFireChargeMultiplier;
+    const weaponBaseDamage = emptyBreakdown();
+    for (let i = 0; i < DAMAGE_KEYS.length; i++) {
+        const key = DAMAGE_KEYS[i]!;
+        weaponBaseDamage[key] = weapon.damage[key] * baseDamageScale;
+    }
     if (isSpontaneousSingularityImpact) {
         for (const key of DAMAGE_KEYS) {
             weaponBaseDamage[key] *= spontaneousSingularityExpectedExplosionShare;
@@ -3216,7 +3219,7 @@ export function calculateBuild(
         procWeightBreakdown[key] = quantizeDamageContribution(rawBreakdown[key], totalBase);
     }
 
-    const procChanceByType: Partial<Record<DamageKey, number>> = {};
+    let procChanceByType: Partial<Record<DamageKey, number>> = {};
     const statusDamageWeightTotal = STATUS_DAMAGE_TYPES.reduce((sum, key) => {
         return statusImmuneTypes.has(key) ? sum : sum + procWeightBreakdown[key];
     }, 0);
@@ -3335,7 +3338,9 @@ export function calculateBuild(
     // bonuses as ordinary rolls, but it does not use damage-type weighting.
     for (const effect of mods) {
         if (!attackCanHitTarget) break;
-        for (const [type, baseChance] of Object.entries(effect?.independentStatusProcChanceByType ?? {}) as Array<[StatusDamageType, number]>) {
+        const independentProcs = effect?.independentStatusProcChanceByType;
+        if (!independentProcs) continue;
+        for (const [type, baseChance] of Object.entries(independentProcs) as Array<[StatusDamageType, number]>) {
             if (!Number.isFinite(baseChance) || baseChance <= 0) continue;
             const chanceWithMods = baseChance * (
                 1 + statusChanceBonus + selectedAreaDamageStatusChanceBonus + comboStatusChanceBonus * comboTiersAboveBase
@@ -3358,22 +3363,28 @@ export function calculateBuild(
         }
     }
     const procCountsPerShotByType: Partial<Record<DamageKey, number>> = {};
-    for (const type of STATUS_DAMAGE_TYPES) {
+    let averageProcsPerShot = 0;
+    for (let i = 0; i < STATUS_DAMAGE_TYPES.length; i++) {
+        const type = STATUS_DAMAGE_TYPES[i]!;
         const ordinaryMultiplier = type === "tau" ? 1 : tauStatusChanceMultiplier;
         const ordinaryProcs = baseProcsPerShot * (baseProcChanceByType[type] ?? 0) * ordinaryMultiplier;
         const total = ordinaryProcs + (extraProcsPerShot[type] ?? 0);
-        if (total > 0) procCountsPerShotByType[type] = total;
-    }
-    const averageProcsPerShot = Object.values(procCountsPerShotByType).reduce((sum, value) => sum + (value ?? 0), 0);
-    if (averageProcsPerShot > 0) {
-        for (const key of DAMAGE_KEYS) delete procChanceByType[key];
-        for (const [type, count] of Object.entries(procCountsPerShotByType) as Array<[DamageKey, number]>) {
-            procChanceByType[type] = count / averageProcsPerShot;
+        if (total > 0) {
+            procCountsPerShotByType[type] = total;
+            averageProcsPerShot += total;
         }
     }
     const procRatePerSecondByType: Partial<Record<DamageKey, number>> = {};
-    for (const [type, perShot] of Object.entries(procCountsPerShotByType) as Array<[DamageKey, number]>) {
-        procRatePerSecondByType[type] = perShot * fireRate;
+    if (averageProcsPerShot > 0) {
+        procChanceByType = {};
+        for (let i = 0; i < STATUS_DAMAGE_TYPES.length; i++) {
+            const type = STATUS_DAMAGE_TYPES[i]!;
+            const count = procCountsPerShotByType[type];
+            if (count !== undefined) {
+                procChanceByType[type] = count / averageProcsPerShot;
+                procRatePerSecondByType[type] = count * fireRate;
+            }
+        }
     }
 
     const expectedStacksByType: Partial<Record<DamageKey, number>> = {};
@@ -4033,7 +4044,7 @@ export function calculateBuild(
         reloadTimeWithoutDirectHitBuff,
         reloadSpeedBonus,
         directHitReloadSpeedBonus: canUseDirectHitReloadSpeedRule ? directHitReloadSpeedBonus : 0,
-        ...(directHitReloadSpeedRule ? { directHitReloadSpeedRule } : {}),
+        directHitReloadSpeedRule,
         reloadTime,
         firstAttackDamageMultiplier: damageRampMultipliers.firstAttack,
         freshMagazineDamageMultiplier: damageRampMultipliers.freshMagazineAverage,

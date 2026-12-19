@@ -94,7 +94,7 @@ describe("Flux Overdrive rank and Burst snapshot", () => {
         expect(result.ranks[selectedIndex]).toBe(2);
     });
 
-    it("matches seeded exhaustive owned-rank Burst winners across targets and oscillation snapshots", { timeout: 120_000 }, () => {
+    it("matches seeded exhaustive owned-rank Burst winners across targets and oscillation snapshots", { timeout: 120_000, tags: ["exhaustive"] }, () => {
         let seed = 20261177;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
