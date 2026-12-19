@@ -8,6 +8,23 @@ export type FarmingRouteAccess = {
     prerequisites: AcquisitionRoute["prerequisites"];
 };
 
+const STABLE_EXPORT_SYNDICATE_SOURCES = new Set([
+    "data:vendor/syndicate/steel-meridian",
+    "data:vendor/syndicate/arbiters-of-hexis",
+    "data:vendor/syndicate/cephalon-suda",
+    "data:vendor/syndicate/the-perrin-sequence",
+    "data:vendor/syndicate/red-veil",
+    "data:vendor/syndicate/new-loka",
+    "data:vendor/syndicate/the-holdfasts",
+    "data:vendor/syndicate/necraloid",
+    "data:vendor/syndicate/the-quills",
+    "data:vendor/syndicate/vox-solaris",
+    "data:vendor/syndicate/conclave",
+    "data:vendor/syndicate/solaris-united",
+    "data:vendor/syndicate/entrati",
+    "data:vendor/syndicate/cephalon-simaris",
+]);
+
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
     if (route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified")) {
@@ -614,5 +631,13 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
 
     if (route.sourceKind === "mission" && route.context.nodeId && route.context.isEvent === false
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Region Resource")) return "permanent";
+    if (route.sourceKind === "vendor" && route.availability === "available"
+        && STABLE_EXPORT_SYNDICATE_SOURCES.has(route.sourceId)
+        && route.evidence.some((e) => e.source === "public-export"
+            && e.dataset === "Warframe Public Export: ExportSyndicates.json" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "clan" && route.availability === "available"
+        && route.prerequisites.some((p) => p.id === "system_clan_dojo_access")
+        && route.evidence.some((e) => e.source === "public-export"
+            && e.dataset === "Warframe Public Export: ExportRecipes.json" && e.confidence === "verified")) return "permanent";
     return "unknown";
 }

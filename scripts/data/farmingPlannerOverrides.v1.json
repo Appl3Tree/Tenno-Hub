@@ -3413,6 +3413,47 @@
         }
       ],
       "expectedBeforeSha256": "e1ae9df3d1d7b62b088ed0b133cdb801920708e2cb2509db649e9262684b4007"
+    },
+    {
+      "id": "source.railjack.proxima",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:railjack/proxima",
+      "scope": { "id": "data:railjack/proxima" },
+      "rationale": "Railjack Proxima missions and their asteroid and enemy pickups are a direct resource source.",
+      "evidence": [{ "source": "wiki", "dataset": "Warframe Wiki: Empyrean", "recordKey": "Proxima resource pickups", "field": "Proxima resource pickups", "sourceUrl": "https://wiki.warframe.com/w/Empyrean", "confidence": "verified" }],
+      "value": { "id": "data:railjack/proxima", "label": "Railjack Proxima missions and pickups", "type": "drop", "prereqIds": ["system_railjack_owned"] }
+    },
+    {
+      "id": "source.deimos.kdrive-races",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:activity/deimos/k-drive-races",
+      "scope": { "id": "data:activity/deimos/k-drive-races" },
+      "rationale": "Infested K-Drive component parts are obtained from Deimos K-Drive races.",
+      "evidence": [{ "source": "wiki", "dataset": "Warframe Wiki: Feverspine", "recordKey": "Deimos K-Drive race rewards", "field": "Deimos K-Drive race rewards", "sourceUrl": "https://wiki.warframe.com/w/Feverspine", "confidence": "verified" }],
+      "value": { "id": "data:activity/deimos/k-drive-races", "label": "Deimos K-Drive races", "type": "drop", "prereqIds": ["hub_necralisk"] }
+    },
+    {
+      "id": "source.duviri.enigma-puzzles",
+      "entity": "source",
+      "operation": "replace",
+      "targetKey": "data:duviri/enigma",
+      "scope": { "id": "data:duviri/enigma" },
+      "rationale": "Enigma Gyrum puzzles are a current Duviri source for Cinta and its component blueprints.",
+      "evidence": [{ "source": "wiki", "dataset": "Warframe Wiki: Enigma", "recordKey": "Enigma Gyrum puzzle rewards", "field": "Enigma Gyrum puzzle rewards", "sourceUrl": "https://wiki.warframe.com/w/Enigma_Puzzles", "confidence": "verified" }],
+      "value": { "id": "data:duviri/enigma", "label": "Solve Enigma Gyrum puzzles in Duviri", "type": "drop", "prereqIds": ["quest_the_duviri_paradox"] },
+      "expectedBeforeSha256": "b417c3ad971b0c99dd782517027b2c052bda7e8f0b441359c85bcfa03fb2e29b"
+    },
+    {
+      "id": "source.tau.chief-neressh",
+      "entity": "source",
+      "operation": "add",
+      "targetKey": "data:vendor/tau/chief-neressh",
+      "scope": { "id": "data:vendor/tau/chief-neressh" },
+      "rationale": "Chief Neressh is the Cleaving Glaive vendor for the named Sump, Signa, Skaut and Sclera rewards.",
+      "evidence": [{ "source": "wiki", "dataset": "Warframe Wiki: Chief Neressh", "recordKey": "Wares", "field": "Chief Neressh wares and standing costs", "sourceUrl": "https://wiki.warframe.com/w/Chief_Neressh", "confidence": "verified" }],
+      "value": { "id": "data:vendor/tau/chief-neressh", "label": "Buy from Chief Neressh (Cleaving Glaive)", "type": "vendor", "prereqIds": ["quest_tau"] }
     }
   ]
 }

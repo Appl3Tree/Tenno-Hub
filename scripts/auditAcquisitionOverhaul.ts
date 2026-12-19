@@ -1332,9 +1332,18 @@ const dec18MainReconcile = candidate ? JSON.parse(await readFile("scripts/data/a
     certificationMigrations: Array<{ itemId: string; from: string; to: string }>;
 } : null;
 const dec18ReconcileByKey = new Map((dec18MainReconcile?.migrations ?? []).map(m => [m.key, m]));
+const dec19MainReconcile = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/dec19-main-reconcile-migration.v1.json", "utf8")) as {
+    schemaVersion: number; reason: string; previousAllSha256: string; currentAllSha256: string;
+    previousAllUrl: string; currentAllUrl: string;
+    migrations: Array<{ key: string; scope: string; from: string; to: string }>;
+    certificationMigrations: Array<{ itemId: string; from: string; to: string }>;
+} : null;
+const dec19ReconcileByKey = new Map((dec19MainReconcile?.migrations ?? []).map(m => [m.key, m]));
 function followDec18Reconcile(key: string, fingerprint: string): string {
     const entry = dec18ReconcileByKey.get(key);
-    return entry?.from === fingerprint ? entry.to : fingerprint;
+    const dec18 = entry?.from === fingerprint ? entry.to : fingerprint;
+    const refreshed = dec19ReconcileByKey.get(key);
+    return refreshed?.from === dec18 ? refreshed.to : dec18;
 }
 function followMarketRefresh(key: string, fingerprint: string): string {
     const migration = marketRefreshByKey.get(key);
@@ -1612,19 +1621,29 @@ if (candidate) {
 if (candidate) {
     const migration = marketRefresh!;
     const dec18 = dec18MainReconcile!;
+    const dec19 = dec19MainReconcile!;
     const currentAllSha = hashText(await readFile("external/warframe-items/raw/All.json"));
     const currentRecipesSha = hashText(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     const byKey = new Map(reviews.reviews.map((review: {key: string; fingerprint?: string}) => [review.key, review.fingerprint]));
     const hex = (value: string) => /^[a-f0-9]{64}$/.test(value);
     if (dec18.schemaVersion !== 1 || !dec18.reason
         || dec18.previousAllSha256 !== migration.currentSourceSha256
-        || dec18.currentAllSha256 !== currentAllSha
+        || dec18.currentAllSha256 !== dec19.previousAllSha256
         || dec18.currentRecipesSha256 !== currentRecipesSha
         || !dec18.migrations.length || new Set(dec18.migrations.map(m => m.key)).size !== dec18.migrations.length)
         throw new Error("Invalid Dec 18 main reconcile migration.");
     for (const entry of dec18.migrations) {
-        if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to || byKey.get(entry.key) !== entry.to)
+        if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to
+            || (dec19ReconcileByKey.get(entry.key)?.from ?? byKey.get(entry.key)) !== entry.to)
             throw new Error("Stale Dec 18 reconcile entry: " + entry.key);
+    }
+    if (dec19.schemaVersion !== 1 || !dec19.reason || dec19.previousAllSha256 !== dec18.currentAllSha256
+        || dec19.currentAllSha256 !== currentAllSha || !dec19.migrations.length
+        || new Set(dec19.migrations.map(m => m.key)).size !== dec19.migrations.length)
+        throw new Error("Invalid Dec 19 reconcile migration.");
+    for (const entry of dec19.migrations) {
+        if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to || byKey.get(entry.key) !== entry.to)
+            throw new Error("Stale Dec 19 reconcile entry: " + entry.key);
     }
     if (migration.schemaVersion !== 1 || !migration.reason
         || migration.currentSourceSha256 !== dec18.previousAllSha256 || !hex(migration.previousSourceSha256)
@@ -1636,7 +1655,9 @@ if (candidate) {
         const rawFacts = (dagath ? dagath.previousRoutes.filter(r => r.rewardItemId + "|" + r.sourceId === entry.key)
             : routeFacts.get(entry.key)) as AcquisitionRoute[] | undefined;
         const facts = dagath ? rawFacts : rawFacts?.map(route => ({ ...route, evidence: route.evidence.map(e =>
-            e.dataset === "WFCD: Market item prices" && e.recordKey === dec18.currentAllSha256 && e.sourceUrl === dec18.currentAllUrl
+            e.dataset === "WFCD: Market item prices"
+            && ((e.recordKey === dec19.currentAllSha256 && e.sourceUrl === dec19.currentAllUrl)
+                || (e.recordKey === dec18.currentAllSha256 && e.sourceUrl === dec18.currentAllUrl))
                 ? { ...e, recordKey: dec18.previousAllSha256, sourceUrl: dec18.previousAllUrl } : e) }));
         if (!facts || !hex(entry.from) || !hex(entry.to) || entry.from === entry.to
             || byKey.get(entry.key) !== followMarketRefresh(entry.key, entry.to)
@@ -1852,7 +1873,7 @@ if (candidate) {
 }
 const certifications = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-certifications.v1.json", "utf8")) : { items: [] };
 const nonItemSourceBytes = candidate ? await readFile("external/warframe-items/raw/All.json") : null;
-if (nonItemSourceBytes && hashText(nonItemSourceBytes) !== "0cd42f80ef9f151def9202fc1264f74ca5961296ac8eb2734dbda629f1b0fcb8")
+if (nonItemSourceBytes && hashText(nonItemSourceBytes) !== "c5ddb7c95bd6f5d29d47f68b010a3712350a5cf435a0e628790ca324120a863d")
     throw new Error("Review non-item dispositions against the updated WFCD source.");
 const nonItemDispositions = nonItemSourceBytes ? buildNonItemDispositions(items, JSON.parse(nonItemSourceBytes.toString("utf8")),
     id => Boolean(catalog[id as keyof typeof catalog]?.isInventoryItem)) : [];

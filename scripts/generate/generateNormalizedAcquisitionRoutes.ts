@@ -189,6 +189,8 @@ import { buildCetusGatheringReviews, buildFortunaGatheringReviews } from "../lib
 import { buildEntratiTokenExchangeRoutes } from "../lib/entratiTokenExchangeRoutes";
 import { buildSpecialWarframeRoutes } from "../lib/specialWarframeRoutes";
 import { buildHighImpactResourceRoutes } from "../lib/highImpactResourceRoutes";
+import { buildMilestone4AcquisitionRoutes, buildMilestone4IngredientRoutes } from "../lib/milestone4AcquisitionRoutes";
+import { reconcileMilestone4B } from "../lib/reconcileMilestone4B";
 import { sha256SourceText } from "../lib/sourceTextHash";
 import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
 import { buildAdversaryWeaponRoutes } from "../lib/adversaryWeaponRoutes";
@@ -626,6 +628,8 @@ async function main(): Promise<void> {
         ...buildConstellationTalentRoutes(effectiveCatalog.recordsById),
         ...buildHighImpactResourceRoutes(effectiveCatalog.recordsById),
         ...buildPriorityResourceRoutes(effectiveCatalog.recordsById),
+        ...buildMilestone4AcquisitionRoutes(effectiveCatalog.recordsById, officialRows),
+        ...buildMilestone4IngredientRoutes(effectiveCatalog.recordsById),
         ...buildCatulastAyaRoutes(effectiveCatalog.recordsById),
         ...buildPeritaThumperRoutes(effectiveCatalog.recordsById),
         buildSalvageJunctionTaskRoute(),
@@ -1021,7 +1025,11 @@ async function main(): Promise<void> {
         effectiveCatalog.recordsById, officialSnapshot.sha256);
     const reviewedItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/research-reviews.v1.json"), "utf8")) as { reviews: Array<{ itemId: string; routeIds?: string[]; scope?: string }> };
     const coveredItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-source-coverage.v1.json"), "utf8")) as { items: Array<{ itemId: string }> };
-    const protectedItems = protectedQuantityItems(reviewedItems.reviews, coveredItems.items);
+    const milestone4BScopes = new Set(["syndicate-vendor-offering", "clan-lab-research"]);
+    const protectedItems = protectedQuantityItems(
+        reviewedItems.reviews.filter(r => !milestone4BScopes.has(r.scope ?? "")),
+        coveredItems.items,
+    );
     const itemQuantities = fillOfficialItemQuantities(
         fillOfficialMissionModQuantities(enemyQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256),
         officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256, protectedItems);
@@ -1133,7 +1141,14 @@ async function main(): Promise<void> {
     const perita = reconcilePeritaProjections(jade.routes, officialSnapshot.rows);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/perita-projection-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: perita.removed }, null, 2) + "\n");
-    const publishableRoutes = [...annotateConflictingTables(reconcileDistinctEnemyModTables(perita.routes, officialRows), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
+    const milestone4BFinal = reconcileMilestone4B(perita.routes, {
+        recipeBytes: await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")),
+        syndicateBytes: await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportSyndicates.json")),
+        allItemsBytes: await readFile(path.join(ROOT, "external/warframe-items/raw/All.json")),
+        blueprintsDbText: await readFile(path.join(ROOT, "external/wiki/blueprintsDatabase.txt"), "utf8"),
+        protectedItems,
+    });
+    const publishableRoutes = [...annotateConflictingTables(reconcileDistinctEnemyModTables(milestone4BFinal.routes, officialRows), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
         ...buildWeeklyTrackBoosters(officialRows, effectiveCatalog.recordsById)];
     publishableRoutes.push(...buildJunctionWeaponRewards(effectiveCatalog.recordsById), buildBurstonQuestReward(effectiveCatalog.recordsById));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileCircuitBlueprints(publishableRoutes, officialSnapshot.rows, officialSnapshot.sha256));

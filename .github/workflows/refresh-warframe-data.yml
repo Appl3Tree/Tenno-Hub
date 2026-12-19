@@ -96,6 +96,7 @@ jobs:
             scripts/data/official-drop-rows.v1.json.gz \
             scripts/data/official-drop-rows.current.v1.json.gz \
             scripts/data/wiki-circuit-rewards.v1.json \
+            scripts/data/acquisition-overhaul \
             public/data \
             src/data/_generated
 

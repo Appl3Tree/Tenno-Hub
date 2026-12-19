@@ -13411,7 +13411,7 @@
       },
       "alternateRoute": {
         "another source covers this item": {
-          "count": 4996,
+          "count": 4997,
           "examples": [
             {
               "routeId": "local-route:00054f64afd27b94b7efbc48",
@@ -13441,7 +13441,7 @@
           ]
         },
         "no other source covers this item": {
-          "count": 238,
+          "count": 237,
           "examples": [
             {
               "routeId": "local-route:04ecb561ac923688afc11d6d",

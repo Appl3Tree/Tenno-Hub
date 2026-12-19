@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sourcePath": "external/warframe-items/raw/All.json",
-  "sourceSha256": "0cd42f80ef9f151def9202fc1264f74ca5961296ac8eb2734dbda629f1b0fcb8",
+  "sourceSha256": "c5ddb7c95bd6f5d29d47f68b010a3712350a5cf435a0e628790ca324120a863d",
   "count": 921,
   "scope": "Exact non-inventory catalog-only Enemy, Node and legacy Silver Grove quest records"
 }
