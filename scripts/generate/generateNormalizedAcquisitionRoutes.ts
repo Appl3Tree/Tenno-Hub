@@ -58,6 +58,8 @@ import { buildQuestBossRegionalResources } from "../lib/questBossRegionalResourc
 import { buildAmbulasRegionalResources } from "../lib/ambulasRegionalResources";
 import { reconcileIsolationVaultRelicSummaries } from "../lib/isolationVaultRelicSummaries";
 import { normalizeResolvedConclaveVariantSlots, buildConclaveVariantSlotCrosswalk } from "../lib/conclaveResourceRewards";
+import { reconcileCoreResourceFacts } from "../lib/reconcileCoreResourceFacts";
+import { CORE_RESOURCE_IDS, isCompleteCoreRoute } from "../lib/boundedAcquisitionCertifications";
 import { normalizeWeeklyTrackBoosters, buildWeeklyTrackBoosters, buildWeeklyTrackBoosterReviews } from "../lib/weeklyTrackBoosters";
 import { annotateConflictingTables, buildConflictingTableReviews } from "../lib/conflictingPublishedTables";
 import { normalizeCorpusRamsledRows, reconcileCorpusRamsled, buildCorpusRamsledReviews } from "../lib/corpusRamsledResources";
@@ -1252,6 +1254,21 @@ async function main(): Promise<void> {
             previous: railjackEnemies.previous.sort((a,b) => a.id.localeCompare(b.id)) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-tempest-crosswalk.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, entries: conclave.removed }), 9);
+    const coreResourceNodes = JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Node.json"), "utf8"));
+    publishableRoutes.splice(0, publishableRoutes.length,
+        ...reconcileCoreResourceFacts(publishableRoutes, officialRows, officialSnapshot.sha256, coreResourceNodes));
+    const boundedCoreReview = CORE_RESOURCE_IDS.map(itemId => {
+        const itemRoutes = publishableRoutes.filter(route => route.rewardItemId === itemId).sort((a, b) => a.id.localeCompare(b.id));
+        return { itemId, routeFingerprint: researchFingerprint(itemRoutes), completeRouteCount: itemRoutes.filter(isCompleteCoreRoute).length,
+            excludedRouteCount: itemRoutes.filter(route => !isCompleteCoreRoute(route)).length };
+    });
+    const boundedRelicItemIds = [...new Set(publishableRoutes.filter(route => route.sourceKind === "relic").map(route => route.rewardItemId))]
+        .filter(itemId => publishableRoutes.filter(route => route.rewardItemId === itemId).every(route => route.sourceKind === "relic"))
+        .sort((a, b) => a.localeCompare(b));
+    await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/bounded-resource-review-ledger.v1.json"), JSON.stringify({
+        schemaVersion: 1, core: boundedCoreReview,
+        relicOpening: { itemCount: boundedRelicItemIds.length, routeCount: boundedRelicItemIds.reduce((count, itemId) => count + publishableRoutes.filter(route => route.rewardItemId === itemId).length, 0), itemIds: boundedRelicItemIds },
+    }, null, 2) + "\n");
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             entries: buildConclaveVariantSlotCrosswalk(publishableRoutes, officialRows) }, null, 2) + "\n");

@@ -149,6 +149,7 @@ import { auditRegionalBossResourceRoutes } from "./lib/regionalBossResourceRoute
 import { auditRegionalEnemyResourceRoutes } from "./lib/regionalEnemyResourceRoutes";
 import { SOURCE_INDEX_BASE } from "../src/catalog/sources/sourceCatalogBuilder";
 import { auditRegionalResourceFacts } from "./lib/auditRegionalResourceFacts";
+import { auditCoreResourceFacts } from "./lib/reconcileCoreResourceFacts";
 import { buildLandingCraftRewardIndex } from "./lib/landingCraftRewardIndex";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
@@ -161,6 +162,7 @@ import { routeSemanticMatchKey } from "./lib/normalizedAcquisitionRoutes";
 import { researchFingerprint } from "./lib/researchFingerprint";
 import { acquisitionDependencyPaths } from "./lib/acquisitionDependencyPaths";
 import { classifyRouteAvailability } from "../src/domain/items/routeAvailabilityClassification";
+import { buildBoundedCoreResourceReviews, buildRelicOpeningReviews, validateBoundedCertification, validateBoundedReviewLedger, type BoundedCertification, type BoundedReviewLedger } from "./lib/boundedAcquisitionCertifications";
 
 const hash = (data: Buffer | string) => createHash("sha256").update(data).digest("hex");
 const hashText = (data: Buffer) => sha256SourceText(data.toString("utf8"));
@@ -294,6 +296,8 @@ if (candidate) {
         throw new Error("Nitain evergreen offering changed.");
 
     const official = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8"));
+    auditCoreResourceFacts(routes, official.rows, official.sha256,
+        JSON.parse(await readFile("external/warframe-items/raw/Node.json", "utf8")));
     normalizeFormaContainerRows(official.rows);
     auditOmniFormaSources(routes, official.rows);
     const nitainMissions = reconcileNitainMissionSources(routes, official.rows, official.sha256);
@@ -1287,7 +1291,7 @@ if (candidate) {
     const crosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/conclave-tempest-crosswalk.v1.auto.json.gz")).toString("utf8"));
     auditConclaveTempest(routes, crosswalk.entries);
 }
-const scopedReviews = candidate ? [...buildSalvageExtractorReviews(routes), ...buildConclaveTempestReviews(routes), ...buildNormalCircuitAugmentReviews(routes), ...buildDistinctEnemyModReviews(routes), ...buildLinkedEnemyModReviews(routes), ...buildHydrolystFuryReviews(routes), ...buildBailiffFlowReviews(routes), ...buildVayHekModReviews(routes), ...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildCetusGatheringReviews(routes), ...buildThumperResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
+const scopedReviews = candidate ? [...buildBoundedCoreResourceReviews(routes), ...buildRelicOpeningReviews(routes), ...buildSalvageExtractorReviews(routes), ...buildConclaveTempestReviews(routes), ...buildNormalCircuitAugmentReviews(routes), ...buildDistinctEnemyModReviews(routes), ...buildLinkedEnemyModReviews(routes), ...buildHydrolystFuryReviews(routes), ...buildBailiffFlowReviews(routes), ...buildVayHekModReviews(routes), ...buildConflictingTableReviews(routes), ...buildCorpusRamsledReviews(routes), ...buildFactionAugmentReviews(routes), ...buildFactionWeaponAugmentReviews(routes), ...buildFactionRestoreReviews(routes), ...buildClanRestoreReviews(routes), ...buildFactionSigilReviews(routes), ...buildFactionCosmeticReviews(routes), ...buildGrandmotherDecorationReviews(routes), ...buildGrandmotherFixedReviews(routes), ...buildDeimosSurfaceResourceReviews(routes), ...buildFortunaGatheringReviews(routes), ...buildCetusGatheringReviews(routes), ...buildThumperResourceReviews(routes), ...buildVendorIdentityReviews(routes), ...buildNetracellLanthornReviews(routes), ...buildVoidSurplusReviews(routes), ...buildGalleonReviews(routes), ...buildGhoulWeaponReviews(routes), ...buildOrphixReviews(routes), ...buildIcebindReviews(routes), ...buildKullervoBaneReviews(routes), ...buildMesoD1FormaReviews(routes), ...buildSortieReviews(routes), ...buildWeeklyTrackBoosterReviews(routes), ...buildAbyssalReviews(routes), ...buildEternaReviews(routes), ...buildFergolyteReviews(routes), ...buildScuttlerReviews(routes), ...buildTauSpecimenReviews(routes), ...buildIdentifiedModReviews(routes), ...buildProfitTakerPhase3Reviews(routes), ...buildProfitTakerPhases124Reviews(routes), ...buildInitialFactionSigilReviews(routes), ...buildFactionSpecterReviews(routes), ...buildSyndicatePackAyaReviews(routes)] : [];
 const scopedByItem = new Map<string, typeof scopedReviews>();
 const scopedByRoute = new Map<string, string>();
 for (const review of scopedReviews) {
@@ -1872,6 +1876,10 @@ if (candidate) {
         throw new Error("Stale regional source registration review");
 }
 const certifications = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-certifications.v1.json", "utf8")) : { items: [] };
+if (candidate) {
+    const boundedLedger = JSON.parse(await readFile("scripts/data/acquisition-overhaul/bounded-resource-review-ledger.v1.json", "utf8")) as BoundedReviewLedger;
+    validateBoundedReviewLedger(boundedLedger, routes, certifications.items as BoundedCertification[]);
+}
 const nonItemSourceBytes = candidate ? await readFile("external/warframe-items/raw/All.json") : null;
 if (nonItemSourceBytes && hashText(nonItemSourceBytes) !== "c5ddb7c95bd6f5d29d47f68b010a3712350a5cf435a0e628790ca324120a863d")
     throw new Error("Review non-item dispositions against the updated WFCD source.");
@@ -2101,6 +2109,11 @@ if (candidate) {
 for (const certificate of certifications.items) {
     const itemRoutes = [...(routesByItem.get(certificate.itemId) ?? [])].sort((a, b) => a.id.localeCompare(b.id));
     const itemRecipes = [...(recipesByOutput.get(certificate.itemId) ?? [])].sort((a, b) => a.id.localeCompare(b.id));
+    if (certificate.scope === "bounded-core-resource" || certificate.scope === "relic-opening") {
+        validateBoundedCertification(certificate as BoundedCertification, itemRoutes, itemRecipes);
+        certifiedItems.add(certificate.itemId);
+        continue;
+    }
     const keys = [...new Set(itemRoutes.map(route => route.rewardItemId + "|" + route.sourceId))].sort();
     if (certifiedItems.has(certificate.itemId) || !itemRoutes.length || itemRecipes.length || !certificate.evidence?.length
         || JSON.stringify(keys) !== JSON.stringify([...certificate.reviewKeys].sort())
