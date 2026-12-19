@@ -1,6 +1,6 @@
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { formatSourceDisplayLabel } from "../../utils/sourceLabels";
-import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
+import ALL_RAW from "../../data/_generated/inventory-item-meta.auto.json";
 import ITEM_DROPS_DERIVED from "../../data/_generated/item-drops-derived.byUniqueName.auto.json";
 import missionRewardsJson from "../../../external/warframe-drop-data/raw/missionRewards.json";
 import resourceByAvatarJson from "../../../external/warframe-drop-data/raw/resourceByAvatar.json";

@@ -1,7 +1,7 @@
 import { prepareCatalogSearchIndex, searchPreparedCatalogIndex } from "./catalogSearchIndex";
 import { getResourceRewardInventoryId } from "../catalog/resourceRewardRecords";
 import { TIMED_BOOSTER_EFFECT_IDS } from "../items/timedBoosterEffects";
-import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
+import ALL_RAW from "../../data/_generated/inventory-item-meta.auto.json";
 import { FULL_CATALOG, type CatalogId, type CatalogSource } from "../catalog/loadFullCatalog";
 import { getManualReleaseDateFallback, withManualReleaseDateFallback } from "../../catalog/items/manualReleaseDates";
 import type { SearchDetailRef } from "./searchDetailHash";

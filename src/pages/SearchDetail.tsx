@@ -45,6 +45,7 @@ import {
     type SearchDetailRef,
     type SearchEntityRecord,
 } from "../domain/search/globalSearch";
+import { loadEntityDetail, type EntityDetail } from "../domain/catalog/entityDetailsLoader";
 
 type DropEntry = {
     chance: number;
@@ -770,7 +771,23 @@ export default function SearchDetail(props: {
     const mode = props.mode ?? "page";
 
     const entity = useMemo(() => (detailRef ? getSearchEntity(detailRef) : null), [detailRef]);
-    const entry = useMemo(() => (detailRef ? getSearchEntityData(detailRef) : null), [detailRef]);
+    const baseEntry = useMemo(() => (detailRef ? getSearchEntityData(detailRef) : null), [detailRef]);
+    const [lazyDetail, setLazyDetail] = useState<EntityDetail | null>(null);
+    useEffect(() => {
+        if (!detailRef?.id) return;
+        let cancelled = false;
+        void loadEntityDetail(detailRef.id).then((detail) => {
+            if (!cancelled) setLazyDetail(detail);
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [detailRef?.id]);
+    const entry = useMemo<SearchEntityRecord | null>(() => {
+        if (!baseEntry) return lazyDetail;
+        if (!lazyDetail || lazyDetail.uniqueName !== detailRef?.id) return baseEntry;
+        return { ...baseEntry, ...lazyDetail };
+    }, [baseEntry, detailRef?.id, lazyDetail]);
     const rawLotusData = useMemo(() => {
         if (!entry || typeof entry !== "object") return null;
         const data = (entry as Record<string, unknown>).data;

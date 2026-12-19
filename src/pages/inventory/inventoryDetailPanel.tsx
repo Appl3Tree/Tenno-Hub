@@ -1,4 +1,3 @@
-import { type ReactNode, type RefObject } from "react";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import {
   fmtBuildTime,
@@ -21,7 +20,9 @@ import { SAFE_TO_SELL_PROTECTION_META } from "../../domain/logic/safeToSell";
 import { getEntityImageUrl } from "../../utils/entityImage";
 import { type createCatalogSourceAccessEvaluator } from "../../domain/logic/sharedRequirementCatalog";
 import { type WorldStateData } from "../../lib/worldStateCache";
-import { getAllEntry } from "./inventorySourceHelpers";
+import { useEffect, useState, type ReactNode, type RefObject } from "react";
+import { loadEntityDetail, type EntityDetail } from "../../domain/catalog/entityDetailsLoader";
+import { getAllEntry, type AllItemEntry } from "./inventorySourceHelpers";
 import { formatReleaseDate, resolveRecordPath } from "./inventoryClassification";
 import { checkMastered, type SellSafetyInfo } from "./inventoryRows";
 
@@ -132,11 +133,25 @@ export function InventoryDetailPanel({
   sellSafetyById,
   evaluateSourceAccess,
 }: InventoryDetailPanelProps) {
-  if (!selectedDetailId) return null;
-  const rec = FULL_CATALOG.recordsById[selectedDetailId];
-  const name = rec?.displayName ?? String(selectedDetailId);
-  const uniqueName = String(selectedDetailId).replace(/^[^:]+:/, "");
-  const allE = getAllEntry(uniqueName, name);
+  const rec = selectedDetailId ? FULL_CATALOG.recordsById[selectedDetailId] : undefined;
+  const name = rec?.displayName ?? (selectedDetailId ? String(selectedDetailId) : "");
+  const uniqueName = selectedDetailId ? String(selectedDetailId).replace(/^[^:]+:/, "") : "";
+  const [lazyDetail, setLazyDetail] = useState<EntityDetail | null>(null);
+  useEffect(() => {
+    if (!uniqueName) return;
+    let cancelled = false;
+    void loadEntityDetail(uniqueName).then((detail) => {
+      if (!cancelled) setLazyDetail(detail);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [uniqueName]);
+  if (!selectedDetailId || !rec) return null;
+  const baseAllE = getAllEntry(uniqueName, name);
+  const allE: AllItemEntry | null = baseAllE
+    ? (lazyDetail && lazyDetail.uniqueName === uniqueName ? { ...baseAllE, ...(lazyDetail as Partial<AllItemEntry>) } : baseAllE)
+    : ((lazyDetail && lazyDetail.uniqueName === uniqueName ? lazyDetail : null) as AllItemEntry | null);
   const imageUrl = getEntityImageUrl(allE);
   const sellSafety = sellSafetyById.get(String(selectedDetailId));
   const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];

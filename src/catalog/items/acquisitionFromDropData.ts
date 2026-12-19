@@ -28,7 +28,7 @@ import enemyBlueprintTablesJson from "../../../external/warframe-drop-data/raw/e
 import { MANUAL_ACQUISITION_BY_CATALOG_ID } from "./manualAcquisitionByCatalogId";
 
 // warframe-items raw (name aliasing to avoid generic “Barrels/Blades” displayName collisions)
-import WARFRAME_ITEMS_ALL from "../../data/_generated/warframe-items-all-lean.auto.json";
+import WARFRAME_ITEMS_ALL from "../../data/_generated/wfitems-names.auto.json";
 
 export type AcquisitionDef = {
     sources: string[];
@@ -253,31 +253,10 @@ function sourcesForRelicProjection(rec: unknown): { key: string | null; sources:
 
 function buildWfItemsUniqueNameToNameIndex(): Record<string, string> {
     const out: Record<string, string> = Object.create(null);
-
-    const stack: unknown[] = [WARFRAME_ITEMS_ALL as unknown];
-    while (stack.length > 0) {
-        const node = stack.pop();
-
-        if (Array.isArray(node)) {
-            for (const v of node) stack.push(v);
-            continue;
-        }
-
-        if (!node || typeof node !== "object") continue;
-
-        const obj = node as Record<string, unknown>;
-        for (const v of Object.values(obj)) stack.push(v);
-
-        const uniqueName = typeof obj.uniqueName === "string" ? obj.uniqueName : null;
-        const name = typeof obj.name === "string" ? obj.name : null;
-        if (!uniqueName || !name) continue;
-
-        const clean = name.trim();
-        if (!clean) continue;
-
-        if (!out[uniqueName]) out[uniqueName] = clean;
+    for (const [uniqueName, name] of Object.entries(WARFRAME_ITEMS_ALL as Record<string, unknown>)) {
+        if (typeof name !== "string" || !name.trim()) continue;
+        out[uniqueName] = name.trim();
     }
-
     return out;
 }
 

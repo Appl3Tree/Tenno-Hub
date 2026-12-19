@@ -12,7 +12,7 @@ import {
   type CustomRivenRecord as CustomRivenInventoryRecord,
   type CustomRivenStatValue,
 } from "../../domain/rivens";
-import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
+import ALL_RAW from "../../data/_generated/weapons-lean.auto.json";
 import { makeRivenId, POLARITIES, polImg } from "./rivenModalHelpers";
 
 function getSupplementalRivenWeapons() {

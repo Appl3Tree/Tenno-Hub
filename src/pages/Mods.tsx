@@ -3,6 +3,7 @@ import React, { Suspense, useMemo, useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { isHiddenModPath } from "../domain/catalog/modCatalog";
+import { loadEntityDetail, type EntityDetail } from "../domain/catalog/entityDetailsLoader";
 import { POLARITIES, polImg, type Polarity } from "./mods/rivenModalHelpers";
 
 const CustomRivenModal = React.lazy(() => import("./mods/CustomRivenModal"));
@@ -10,7 +11,7 @@ import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
 import { CURRENT_RIVEN_STAT_MULTIPLIER, formatRivenStatValue, getCustomRivenStatDef, type CustomRivenRecord as CustomRivenInventoryRecord, type CustomRivenStatValue } from "../domain/rivens";
 import { withManualReleaseDateFallback } from "../catalog/items/manualReleaseDates";
 import MODS_RAW from "../data/_generated/mods-lean.auto.json";
-import ALL_RAW from "../data/_generated/warframe-items-all-lean.auto.json";
+import ALL_RAW from "../data/_generated/wfcd-mods-catalog.auto.json";
 import { WorkspaceAction, WorkspaceFilterGroup, WorkspacePillButton } from "../components/workspace/WorkspaceChrome";
 import {
   CollectionChipRail,
@@ -1453,7 +1454,20 @@ function ModModal({
   const key = modKey(entry.path);
   const owned = counts[key] ?? 0;
   const data = entry.data;
-  const allEntry = ALL_MODS_BY_PATH[entry.path] ?? ALL_MODS_BY_NAME[entry.name ?? ""];
+  const [lazyDetail, setLazyDetail] = useState<EntityDetail | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    void loadEntityDetail(entry.path).then((detail) => {
+      if (!cancelled) setLazyDetail(detail);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [entry.path]);
+  const baseAllEntry = ALL_MODS_BY_PATH[entry.path] ?? ALL_MODS_BY_NAME[entry.name ?? ""];
+  const allEntry: AllModEntry | undefined = baseAllEntry
+    ? (lazyDetail && lazyDetail.uniqueName === entry.path ? { ...baseAllEntry, ...(lazyDetail as Partial<AllModEntry>) } : baseAllEntry)
+    : (lazyDetail && lazyDetail.uniqueName === entry.path ? (lazyDetail as unknown as AllModEntry) : undefined);
 
   const maxRank = isRiven
     ? (data?.FusionLimitRange?.[1] ?? 8)

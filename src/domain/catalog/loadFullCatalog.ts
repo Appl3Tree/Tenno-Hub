@@ -18,7 +18,7 @@ import syndicateExportItems from "../../data/_generated/syndicate-export-items.a
 import modsJson from "../../data/_generated/mods-lean.auto.json";
 
 // Reuse the shared lean WFCD dataset instead of bundling 16 duplicate raw category JSONs
-import WFCD_ALL_LEAN_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
+import WFCD_ALL_LEAN_RAW from "../../data/_generated/full-catalog-wfcd-lean.auto.json";
 
 type WfcdLeanItem = Record<string, unknown>;
 

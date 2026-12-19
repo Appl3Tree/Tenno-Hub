@@ -45,7 +45,7 @@ import {
     VILE_DISCHARGE_MOD_PATH,
 } from "./modEffectUtils";
 export { emptyEffect, getUnmodeledDamageEffectLines } from "./modEffectUtils";
-import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
+import ALL_RAW from "../../data/_generated/wfcd-mods-catalog.auto.json";
 import MODS_RAW from "../../data/_generated/mods-lean.auto.json";
 import MOD_ITEM_FALLBACKS from "../../data/modItemFallbacks.json";
 import OVERFRAME_MODS_RAW from "../../data/_generated/overframe-builtin-stances.auto.json";
@@ -2593,7 +2593,7 @@ function buildCaches(): ModCaches {
             incompatibilityTags: meta?.incompatibilityTags ?? [],
             triggerRestriction: detectTriggerRestriction(name),
             itemCompatibilityPath: meta?.itemCompatibilityPath,
-            isPveEligible: isPveEligibleMod(path, item.drops),
+            isPveEligible: typeof item.isPveEligible === "boolean" ? item.isPveEligible : isPveEligibleMod(path, item.drops),
         };
     }
 

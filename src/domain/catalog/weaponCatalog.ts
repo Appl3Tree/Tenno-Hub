@@ -1,7 +1,7 @@
 // src/domain/catalog/weaponCatalog.ts
 // Weapon data catalog built from All.json for the mod builder.
 
-import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
+import ALL_RAW from "../../data/_generated/weapons-lean.auto.json";
 import OVERFRAME_SUPPLEMENTS_RAW from "../../data/_generated/overframe-weapon-supplements.auto.json";
 import { ITEMS_CATALOG } from "./itemsCatalog";
 

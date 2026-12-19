@@ -3,7 +3,7 @@ import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
 
 import wfcdReqJson from "../../data/_generated/wfcd-requirements.byCatalogId.auto.json";
-import allItemsLeanJson from "../../data/_generated/warframe-items-all-lean.auto.json";
+import allItemsLeanJson from "../../data/_generated/item-components-lean.auto.json";
 import { getWikiBlueprintRequirements } from "./wikiBlueprintRequirements";
 import { getProductionRecipesForOutput, getProductionRecipesForBlueprint } from "../../domain/items/productionFarmingRecipes";
 
