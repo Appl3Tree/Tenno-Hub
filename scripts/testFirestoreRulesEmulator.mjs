@@ -17,7 +17,8 @@ const host = process.env.FIRESTORE_EMULATOR_HOST || "127.0.0.1:8080";
 const authHost = process.env.FIREBASE_AUTH_EMULATOR_HOST || "127.0.0.1:9099";
 const projectId = process.env.GCLOUD_PROJECT || process.env.GOOGLE_CLOUD_PROJECT || "demo-tenno-hub";
 const database = "(default)";
-const baseUrl = `http://${host}/v1/projects/${encodeURIComponent(projectId)}/databases/${encodeURIComponent(database)}/documents`;
+const resourceRoot = `projects/${projectId}/databases/${database}/documents`;
+const baseUrl = `http://${host}/v1/${resourceRoot}`;
 const authUrl = `http://${authHost}/identitytoolkit.googleapis.com/v1/accounts`;
 const runId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 const password = `Tenno-${runId}-Pass!`;
@@ -38,9 +39,10 @@ function manifestFields(revision, chunkCount) {
     };
 }
 function chunkFields(payload) { return { payload: stringValue(payload) }; }
-function documentName(path) { return `${baseUrl}/${path}`; }
-function update(path, fields) { return { update: { name: documentName(path), fields } }; }
-function remove(path) { return { delete: documentName(path) }; }
+function documentUrl(path) { return `${baseUrl}/${path}`; }
+function documentResourceName(path) { return `${resourceRoot}/${path}`; }
+function update(path, fields) { return { update: { name: documentResourceName(path), fields } }; }
+function remove(path) { return { delete: documentResourceName(path) }; }
 
 async function request(method, url, token, body) {
     const response = await fetch(url, {
@@ -114,10 +116,10 @@ async function run() {
         update(`${rootPath}/chunks/1`, chunkFields("second")),
     ]);
     await expectStatus("owner root read", "GET", rootName, ownerToken, 200);
-    await expectStatus("owner chunk read", "GET", documentName(`${rootPath}/chunks/1`), ownerToken, 200);
+    await expectStatus("owner chunk read", "GET", documentUrl(`${rootPath}/chunks/1`), ownerToken, 200);
 
     await expectStatus("cross-user root read", "GET", rootName, otherToken, 403);
-    await expectStatus("cross-user chunk read", "GET", documentName(`${rootPath}/chunks/0`), otherToken, 403);
+    await expectStatus("cross-user chunk read", "GET", documentUrl(`${rootPath}/chunks/0`), otherToken, 403);
     await expectStatus(
         "cross-user root write",
         "PATCH",
@@ -126,12 +128,12 @@ async function run() {
         403,
         { fields: manifestFields(2, 2) },
     );
-    await expectStatus("cross-user chunk delete", "DELETE", documentName(`${rootPath}/chunks/0`), otherToken, 403);
+    await expectStatus("cross-user chunk delete", "DELETE", documentUrl(`${rootPath}/chunks/0`), otherToken, 403);
 
     await expectStatus(
         "chunk index at chunkCount",
         "PATCH",
-        documentName(`${rootPath}/chunks/2`),
+        documentUrl(`${rootPath}/chunks/2`),
         ownerToken,
         403,
         { fields: chunkFields("out of bounds") },
@@ -139,7 +141,7 @@ async function run() {
     await expectStatus(
         "chunk index 64",
         "PATCH",
-        documentName(`${rootPath}/chunks/64`),
+        documentUrl(`${rootPath}/chunks/64`),
         ownerToken,
         403,
         { fields: chunkFields("out of bounds") },
@@ -147,7 +149,7 @@ async function run() {
     await expectStatus(
         "non-string chunk payload",
         "PATCH",
-        documentName(`${rootPath}/chunks/0`),
+        documentUrl(`${rootPath}/chunks/0`),
         ownerToken,
         403,
         { fields: { payload: intValue(123) } },
@@ -155,7 +157,7 @@ async function run() {
     await expectStatus(
         "extra chunk field",
         "PATCH",
-        documentName(`${rootPath}/chunks/0`),
+        documentUrl(`${rootPath}/chunks/0`),
         ownerToken,
         403,
         { fields: { ...chunkFields("x"), extra: stringValue("nope") } },
@@ -163,7 +165,7 @@ async function run() {
     await expectStatus(
         "oversized chunk payload",
         "PATCH",
-        documentName(`${rootPath}/chunks/0`),
+        documentUrl(`${rootPath}/chunks/0`),
         ownerToken,
         403,
         { fields: chunkFields("x".repeat(100001)) },
@@ -199,7 +201,7 @@ async function run() {
         update(`${rootPath}/chunks/0`, chunkFields("compacted")),
         remove(`${rootPath}/chunks/1`),
     ]);
-    await expectStatus("stale trailing chunk removed on shrink", "GET", documentName(`${rootPath}/chunks/1`), ownerToken, 404);
+    await expectStatus("stale trailing chunk removed on shrink", "GET", documentUrl(`${rootPath}/chunks/1`), ownerToken, 404);
     await expectStatus(
         "stale writer conflict (revision 2 again) rejected",
         "PATCH",
@@ -220,7 +222,7 @@ async function run() {
         remove(rootPath),
     ]);
     await expectStatus("deleted root is gone", "GET", rootName, freshOwnerToken, 404);
-    await expectStatus("deleted chunk zero is gone", "GET", documentName(`${rootPath}/chunks/0`), freshOwnerToken, 404);
+    await expectStatus("deleted chunk zero is gone", "GET", documentUrl(`${rootPath}/chunks/0`), freshOwnerToken, 404);
 
     await authRequest("delete owner Auth account after cloud wipe", "delete", 200, { idToken: freshOwnerToken });
     await authRequest("deleted owner cannot sign in", "signInWithPassword", 400, {
