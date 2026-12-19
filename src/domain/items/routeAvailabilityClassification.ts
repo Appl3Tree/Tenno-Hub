@@ -10,6 +10,16 @@ export type FarmingRouteAccess = {
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified")) {
+        if (route.sourceKind === "quest" && route.sourceId.startsWith("data:quest/")
+            && route.evidence.some(e => e.dataset === "Warframe Wiki: Warframe quest blueprint")) return "permanent";
+        if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/syndicate/cephalon-simaris"
+            && route.evidence.some(e => e.dataset === "Warframe Wiki: Simaris Warframe blueprint")
+            && route.prerequisites.some(p => p.kind === "quest")) return "permanent";
+        if (route.sourceKind === "circuit" && route.sourceId === "data:node/duviri/the-circuit"
+            && route.context.difficulty === "Normal"
+            && route.evidence.some(e => e.dataset === "Warframe Wiki: Normal Circuit Warframe rotation")) return "rotational";
+    }
     if (route.sourceKind === "clan" && route.sourceId === "data:clan/tenno-lab" && route.availability === "available"
         && route.evidence.some(e => e.dataset === "Warframe Wiki: Tenno Lab Warframe blueprint" && e.confidence === "verified")
         && route.prerequisites.some(p => p.kind === "clan-research")) return "permanent";

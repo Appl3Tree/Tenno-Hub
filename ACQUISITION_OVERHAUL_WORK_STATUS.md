@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,175 are fully verified, including 254 acquisition dispositions and 921 non-item dispositions. 23,380 remain unverified. 12,965 lack a recorded direct method or recipe. Ledger completion is 4.785%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,189 are fully verified, including 268 acquisition dispositions and 921 non-item dispositions. 23,366 remain unverified. 12,965 lack a recorded direct method or recipe. Ledger completion is 4.842%. The source queue is 14 of 840 verified.
 
-The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. The ledger records 3,553 unknown-chance routes, including 185 explicitly unpublished chances. One conflicting documented probability lead remains. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
+The exact-key duplicate detector reports 0 groups. Cross-source semantic clearance remains open. The ledger records 3,523 unknown-chance routes, including 185 explicitly unpublished chances. One conflicting documented probability lead remains. The official 5% Deimos Juggernaut intention conflicts with a possible live 90% bug reported by the Wiki.
 
-The latest batch verifies five Tenno Lab main blueprints for 35,000 Credits after clan research. Nezha's former 100,000-Credit Market sale is retired. The Warframe blueprint queue contains 66 identities, with 31 certified. The Credit Market weapon blueprint queue is fully reviewed at 136 of 136.
+The latest batch verifies 14 quest Warframe main blueprints, their 50,000-Standing Simaris replacements and 10 weekly Normal Circuit choices. The preceding batch verified five Tenno Lab blueprints and retired Nezha's former Market sale. The Warframe blueprint queue contains 66 identities, with 45 certified. The Credit Market weapon blueprint queue is fully reviewed at 136 of 136.
 
-The programmatic baseline comparison records 14,398 added, 8,090 removed and 30,523 changed route IDs, totaling 53,011 route changes. This count includes migrations and enrichment. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+The programmatic baseline comparison records 14,436 added, 8,120 removed and 30,523 changed route IDs, totaling 53,079 route changes. This count includes migrations and enrichment. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Next task: research the remaining Warframe blueprint methods, starting with Atlas and the quest replacement rules, then Dagath's Dojo acquisition. Continue the full catalog and source queues. The optimizer queue remains unchanged.
+Next task: research the remaining Warframe blueprint methods, starting with Baruuk and Hildryn in the Vox Solaris offerings, then Dagath's Dojo acquisition. Continue the full catalog and source queues. The optimizer queue remains unchanged.
 
 Reproduce with npx tsx scripts/buildWarframeBlueprintReviewQueue.ts --check and npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

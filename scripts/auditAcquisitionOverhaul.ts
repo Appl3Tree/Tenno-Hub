@@ -1,3 +1,4 @@
+import { auditQuestWarframeBlueprints } from "./lib/questWarframeBlueprints";
 import { auditTennoLabWarframeBlueprints } from "./lib/tennoLabWarframeBlueprints";
 import { auditMarketWarframeBlueprints } from "./lib/marketWarframeBlueprints";
 import { auditMacheteBlueprint, macheteBlueprintId } from "./lib/macheteBlueprint";
@@ -754,6 +755,7 @@ if (candidate) {
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
+    auditQuestWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditTennoLabWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditMacheteBlueprint(routes);
     auditDailyTributeWeaponBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
@@ -1808,6 +1810,14 @@ if (candidate) {
     }
 }
 if (candidate) {
+    const questFrames = JSON.parse(await readFile("scripts/data/acquisition-overhaul/quest-warframe-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
+    if (questFrames.schemaVersion !== 1 || questFrames.migrations.length !== 14) throw new Error("Invalid quest Warframe migrations.");
+    for (const migration of questFrames.migrations) {
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
+            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+            throw new Error("Stale quest Warframe migration: " + migration.itemId);
+    }
     const tennoLabMigration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/tenno-lab-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{ oldKey: string; key: string; from: string; to: string; previousRoutes: typeof routes }> };
     if (tennoLabMigration.schemaVersion !== 1 || tennoLabMigration.migrations.length !== 5) throw new Error("Invalid Tenno Lab review migration.");

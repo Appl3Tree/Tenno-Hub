@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "simarisRevision": 2827805,
+  "circuitRevision": 2832575,
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+      "result": "/Lotus/Powersuits/Brawler/Brawler",
+      "name": "Atlas",
+      "questPage": "The_Jordas_Precept",
+      "questRevision": 2823599,
+      "prerequisite": "JORDAS_PRECEPT",
+      "questSlug": "the-jordas-precept",
+      "circuitWeek": 7
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+      "result": "/Lotus/Powersuits/Dragon/Dragon",
+      "name": "Chroma",
+      "questPage": "The_New_Strange",
+      "questRevision": 2834353,
+      "prerequisite": "NEW_STRANGE",
+      "questSlug": "the-new-strange",
+      "circuitWeek": 7
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+      "result": "/Lotus/Powersuits/Glass/Glass",
+      "name": "Gara",
+      "questPage": "Saya's_Vigil",
+      "questRevision": 2792512,
+      "prerequisite": "SAYA_VIGIL",
+      "questSlug": "sayas-vigil",
+      "circuitWeek": 10
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+      "result": "/Lotus/Powersuits/Garuda/Garuda",
+      "name": "Garuda",
+      "questPage": "Vox_Solaris_(Quest)",
+      "questRevision": 2775212,
+      "prerequisite": "VOX_SOLARIS",
+      "questSlug": "vox-solaris",
+      "circuitWeek": 11
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+      "result": "/Lotus/Powersuits/Priest/Priest",
+      "name": "Harrow",
+      "questPage": "Chains_of_Harrow",
+      "questRevision": 2833531,
+      "prerequisite": "CHAINS_HARROW",
+      "questSlug": "chains-of-harrow",
+      "circuitWeek": 9
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+      "result": "/Lotus/Powersuits/Sandman/Sandman",
+      "name": "Inaros",
+      "questPage": "Sands_of_Inaros",
+      "questRevision": 2822768,
+      "prerequisite": "SANDS_INAROS",
+      "questSlug": "sands-of-inaros",
+      "circuitWeek": 8
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+      "result": "/Lotus/Powersuits/Infestation/Infestation",
+      "name": "Nidus",
+      "questPage": "The_Glast_Gambit",
+      "questRevision": 2792810,
+      "prerequisite": "GLAST_GAMBIT",
+      "questSlug": "the-glast-gambit",
+      "circuitWeek": 9
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+      "result": "/Lotus/Powersuits/Bard/Bard",
+      "name": "Octavia",
+      "questPage": "Octavia's_Anthem",
+      "questRevision": 2738630,
+      "prerequisite": "OCTAVIA_ANTHEM",
+      "questSlug": "octavias-anthem",
+      "circuitWeek": 9
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+      "result": "/Lotus/Powersuits/Odalisk/Odalisk",
+      "name": "Protea",
+      "questPage": "The_Deadlock_Protocol",
+      "questRevision": 2795851,
+      "prerequisite": "DEADLOCK_PROTOCOL",
+      "questSlug": "the-deadlock-protocol",
+      "circuitWeek": null
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+      "result": "/Lotus/Powersuits/Revenant/Revenant",
+      "name": "Revenant",
+      "questPage": "Mask_of_the_Revenant",
+      "questRevision": 2825441,
+      "prerequisite": "MASK_REVENANT",
+      "questSlug": "mask-of-the-revenant",
+      "circuitWeek": 10
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+      "result": "/Lotus/Powersuits/Wraith/Wraith",
+      "name": "Sevagoth",
+      "questPage": "Call_of_the_Tempestarii",
+      "questRevision": 2833532,
+      "prerequisite": "CALL_TEMPESTARII",
+      "questSlug": "call-of-the-tempestarii",
+      "circuitWeek": null
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+      "result": "/Lotus/Powersuits/Fairy/Fairy",
+      "name": "Titania",
+      "questPage": "The_Silver_Grove",
+      "questRevision": 2827553,
+      "prerequisite": "SILVER_GROVE",
+      "questSlug": "the-silver-grove",
+      "circuitWeek": 8
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+      "result": "/Lotus/Powersuits/BrokenFrame/BrokenFrame",
+      "name": "Xaku",
+      "questPage": "Heart_of_Deimos",
+      "questRevision": 2820824,
+      "prerequisite": "HEART_OF_DEIMOS",
+      "questSlug": "heart-of-deimos",
+      "circuitWeek": null
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+      "result": "/Lotus/Powersuits/Yareli/Yareli",
+      "name": "Yareli",
+      "questPage": "The_Waverider",
+      "questRevision": 2825525,
+      "prerequisite": "WAVERIDER",
+      "questSlug": "the-waverider",
+      "circuitWeek": null
+    }
+  ]
+}

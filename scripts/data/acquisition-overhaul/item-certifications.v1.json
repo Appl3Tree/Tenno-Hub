@@ -6763,6 +6763,480 @@
         }
       ],
       "fingerprint": "5b15e9a6da6cbd17d5eb0ceeafc378e19bcf482548d6ffa91e6d90371a14d24d"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint|data:node/duviri/the-circuit",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint|data:quest/the-jordas-precept",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Atlas is a week 7 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Jordas_Precept?oldid=2823599",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2823599"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Jordas_Precept?oldid=2823599",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2823599"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Atlas Blueprint costs 50,000 Standing after The Jordas Precept",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Jordas_Precept?oldid=2823599",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2823599"
+        }
+      ],
+      "fingerprint": "f479828b9d7b9996274bc5ae208039dd56f6fd1db4c5741387adc25ac8d29fb7"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint|data:node/duviri/the-circuit",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint|data:quest/the-new-strange",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Chroma is a week 7 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_New_Strange?oldid=2834353",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2834353"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_New_Strange?oldid=2834353",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2834353"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Chroma Blueprint costs 50,000 Standing after The New Strange",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_New_Strange?oldid=2834353",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2834353"
+        }
+      ],
+      "fingerprint": "8d4757bd39a4dc7bcf46785f9416095895bcc346a82b9e584bc04a3e5e94ee24"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint|data:node/duviri/the-circuit",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint|data:quest/sayas-vigil",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Gara is a week 10 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Saya's_Vigil?oldid=2792512",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2792512"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Saya's_Vigil?oldid=2792512",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2792512"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Gara Blueprint costs 50,000 Standing after Saya's Vigil",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Saya's_Vigil?oldid=2792512",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2792512"
+        }
+      ],
+      "fingerprint": "2d3c0d7f26d45d754d5e52c2098ca56e174ccdb39ff6039f8b1571ef65a4dd45"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint|data:node/duviri/the-circuit",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint|data:quest/vox-solaris",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Garuda is a week 11 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vox_Solaris_(Quest)?oldid=2775212",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2775212"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vox_Solaris_(Quest)?oldid=2775212",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2775212"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Garuda Blueprint costs 50,000 Standing after Vox Solaris (Quest)",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Vox_Solaris_(Quest)?oldid=2775212",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2775212"
+        }
+      ],
+      "fingerprint": "9b7468bacc49f4670d28c6e53c83d125cd758516033af7521a802aad01efb280"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint|data:node/duviri/the-circuit",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint|data:quest/chains-of-harrow",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Harrow is a week 9 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Chains_of_Harrow?oldid=2833531",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2833531"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Chains_of_Harrow?oldid=2833531",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2833531"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Harrow Blueprint costs 50,000 Standing after Chains of Harrow",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Chains_of_Harrow?oldid=2833531",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2833531"
+        }
+      ],
+      "fingerprint": "416554d731379391e710ada7ad22f3a6852e83d026f2da3912261377b99d6a26"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint|data:node/duviri/the-circuit",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint|data:quest/sands-of-inaros",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Inaros is a week 8 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Sands_of_Inaros?oldid=2822768",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2822768"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Sands_of_Inaros?oldid=2822768",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2822768"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Inaros Blueprint costs 50,000 Standing after Sands of Inaros",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Sands_of_Inaros?oldid=2822768",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2822768"
+        }
+      ],
+      "fingerprint": "4beeafa5ba1a80d8aaa1ba7cfa6950d72ddee85b13fb42d7981cdbe0374c07db"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint|data:node/duviri/the-circuit",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint|data:quest/the-glast-gambit",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Nidus is a week 9 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Glast_Gambit?oldid=2792810",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2792810"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Glast_Gambit?oldid=2792810",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2792810"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Nidus Blueprint costs 50,000 Standing after The Glast Gambit",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Glast_Gambit?oldid=2792810",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2792810"
+        }
+      ],
+      "fingerprint": "31ee7c9d661d27f04c94640fa19be7b114d633affa62205d590f296ad03fe741"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint|data:node/duviri/the-circuit",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint|data:quest/octavias-anthem",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Octavia is a week 9 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Octavia's_Anthem?oldid=2738630",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2738630"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Octavia's_Anthem?oldid=2738630",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2738630"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Octavia Blueprint costs 50,000 Standing after Octavia's Anthem",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Octavia's_Anthem?oldid=2738630",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2738630"
+        }
+      ],
+      "fingerprint": "f99cab5eba248ec196705ce44655d7261ae437f22a7aab0dbb6b5084b05a7a00"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint|data:quest/the-deadlock-protocol",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Deadlock_Protocol?oldid=2795851",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2795851"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Protea Blueprint costs 50,000 Standing after The Deadlock Protocol",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Deadlock_Protocol?oldid=2795851",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2795851"
+        }
+      ],
+      "fingerprint": "f2c03d510704af3db011e2809c62c02575baf821c8fa00618c191ecb50b12781"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint|data:node/duviri/the-circuit",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint|data:quest/mask-of-the-revenant",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Revenant is a week 10 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mask_of_the_Revenant?oldid=2825441",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2825441"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mask_of_the_Revenant?oldid=2825441",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2825441"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Revenant Blueprint costs 50,000 Standing after Mask of the Revenant",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Mask_of_the_Revenant?oldid=2825441",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2825441"
+        }
+      ],
+      "fingerprint": "31f4cccc95e905034d6ddd2395f280624d0b5ab945d3f524eb2b662c92903bcc"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint|data:quest/call-of-the-tempestarii",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Call_of_the_Tempestarii?oldid=2833532",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2833532"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Sevagoth Blueprint costs 50,000 Standing after Call of the Tempestarii",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Call_of_the_Tempestarii?oldid=2833532",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2833532"
+        }
+      ],
+      "fingerprint": "f0e23c941360366f25aa778bb87107fe7d81951e6b8126f320f0c2faa07d41a0"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint|data:node/duviri/the-circuit",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint|data:quest/the-silver-grove",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+          "scope": "Titania is a week 8 Normal Circuit choice at Tier 10",
+          "version": "revision:2832575"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Silver_Grove?oldid=2827553",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2827553"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Silver_Grove?oldid=2827553",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2827553"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Titania Blueprint costs 50,000 Standing after The Silver Grove",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Silver_Grove?oldid=2827553",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2827553"
+        }
+      ],
+      "fingerprint": "506a1caac0991e290ab9a667b3442ab41a34fd6dfda31d2a62e2358414aff019"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint|data:quest/heart-of-deimos",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/Heart_of_Deimos?oldid=2820824",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2820824"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Xaku Blueprint costs 50,000 Standing after Heart of Deimos",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Heart_of_Deimos?oldid=2820824",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2820824"
+        }
+      ],
+      "fingerprint": "cfd0b4644dc559b05b5fcf1153b54c2b6bd75edb3afd9b0dcc19e5f62b5d4e64"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint|data:quest/the-waverider",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint|data:vendor/syndicate/cephalon-simaris"
+      ],
+      "scope": "All documented main blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://wiki.warframe.com/w/The_Waverider?oldid=2825525",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2825525"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Cephalon_Simaris?oldid=2827805",
+          "scope": "Yareli Blueprint costs 50,000 Standing after The Waverider",
+          "version": "revision:2827805"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/The_Waverider?oldid=2825525",
+          "scope": "First quest completion grants the main blueprint",
+          "version": "revision:2825525"
+        }
+      ],
+      "fingerprint": "7f3e67e06a2d4ee7d456033e7eec89a8d41b54d592f4bd25fd1032f9b9bc3aa6"
     }
   ]
 }

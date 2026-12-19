@@ -219,7 +219,7 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "945a881912a27f692160a5834d1501d84a0be2b75988375f4ebea5dac6c1254d",
+      "sha256": "be409d9f9e239e6054f7320b943e2e3caf0d7aa5f89b0210c45f68a6486e281d",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,8 +405,8 @@
     "resolvedSourceRows": 13514,
     "unmatchedLabels": -7860,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 17507,
-    "allRouteCount": 18512,
+    "rawDropRouteCount": 17515,
+    "allRouteCount": 18520,
     "routeRewardCatalogIds": 6767,
     "displayableCoverage": null
   },
@@ -418,7 +418,7 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52896,
+    "routeCount": 52904,
     "routeRewardCatalogIds": 9359,
     "routeRewardCatalogIdsOutsideDisplayable": 6228,
     "displayableCatalogItems": 5996,
@@ -816,7 +816,7 @@
     },
     "bySourceKind": {
       "alert": 2,
-      "circuit": 114,
+      "circuit": 123,
       "clan": 211,
       "crafting": 5010,
       "enemy": 9121,
@@ -826,32 +826,32 @@
       "mission": 13113,
       "nightwave": 143,
       "other": 788,
-      "quest": 64,
+      "quest": 77,
       "relic": 20144,
-      "vendor": 2962
+      "vendor": 2948
     },
     "byChanceKnowledge": {
       "conditional": 9464,
-      "known": 39879,
-      "unknown": 3553
+      "known": 39917,
+      "unknown": 3523
     },
     "byCostKnowledge": {
       "known": 7796,
-      "none": 40621,
+      "none": 40643,
       "partially-known": 177,
-      "unknown": 4302
+      "unknown": 4288
     },
     "byPrerequisiteKnowledge": {
-      "known": 6992,
+      "known": 7030,
       "none": 60,
-      "partially-known": 24157,
-      "unknown": 21687
+      "partially-known": 24155,
+      "unknown": 21659
     },
     "byAvailability": {
-      "available": 30535,
+      "available": 30573,
       "retired": 76,
       "temporarily-unavailable": 67,
-      "unknown": 22218
+      "unknown": 22188
     },
     "maintainerOverrides": {
       "schemaVersion": 1,

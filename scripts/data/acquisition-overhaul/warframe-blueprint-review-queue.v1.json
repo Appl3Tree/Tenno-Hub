@@ -3,7 +3,7 @@
   "recipeSha256": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
   "warframeSha256": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224",
   "total": 66,
-  "certified": 31,
+  "certified": 45,
   "entries": [
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
@@ -23,11 +23,13 @@
       "name": "Atlas Blueprint",
       "result": "/Lotus/Powersuits/Brawler/Brawler",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:node/duviri/the-circuit",
+        "data:quest/the-jordas-precept",
         "data:vendor/syndicate/cephalon-simaris"
       ],
-      "routeCount": 2
+      "routeCount": 3
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint",
@@ -68,13 +70,13 @@
       "name": "Chroma Blueprint",
       "result": "/Lotus/Powersuits/Dragon/Dragon",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
-        "data:duviri/circuit/warframe-rewards",
+        "data:node/duviri/the-circuit",
         "data:quest/the-new-strange",
         "data:vendor/syndicate/cephalon-simaris"
       ],
-      "routeCount": 4
+      "routeCount": 3
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
@@ -187,22 +189,26 @@
       "name": "Gara Blueprint",
       "result": "/Lotus/Powersuits/Glass/Glass",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:node/duviri/the-circuit",
+        "data:quest/sayas-vigil",
         "data:vendor/syndicate/cephalon-simaris"
       ],
-      "routeCount": 2
+      "routeCount": 3
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
       "name": "Garuda Blueprint",
       "result": "/Lotus/Powersuits/Garuda/Garuda",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:node/duviri/the-circuit",
+        "data:quest/vox-solaris",
         "data:vendor/syndicate/cephalon-simaris"
       ],
-      "routeCount": 2
+      "routeCount": 3
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
@@ -245,11 +251,13 @@
       "name": "Harrow Blueprint",
       "result": "/Lotus/Powersuits/Priest/Priest",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:node/duviri/the-circuit",
+        "data:quest/chains-of-harrow",
         "data:vendor/syndicate/cephalon-simaris"
       ],
-      "routeCount": 2
+      "routeCount": 3
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint",
@@ -280,11 +288,13 @@
       "name": "Inaros Blueprint",
       "result": "/Lotus/Powersuits/Sandman/Sandman",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:node/duviri/the-circuit",
+        "data:quest/sands-of-inaros",
         "data:vendor/syndicate/cephalon-simaris"
       ],
-      "routeCount": 2
+      "routeCount": 3
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
@@ -464,11 +474,13 @@
       "name": "Nidus Blueprint",
       "result": "/Lotus/Powersuits/Infestation/Infestation",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:node/duviri/the-circuit",
+        "data:quest/the-glast-gambit",
         "data:vendor/syndicate/cephalon-simaris"
       ],
-      "routeCount": 2
+      "routeCount": 3
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
@@ -531,11 +543,13 @@
       "name": "Octavia Blueprint",
       "result": "/Lotus/Powersuits/Bard/Bard",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:node/duviri/the-circuit",
+        "data:quest/octavias-anthem",
         "data:vendor/syndicate/cephalon-simaris"
       ],
-      "routeCount": 2
+      "routeCount": 3
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
@@ -554,8 +568,9 @@
       "name": "Protea Blueprint",
       "result": "/Lotus/Powersuits/Odalisk/Odalisk",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:quest/the-deadlock-protocol",
         "data:vendor/syndicate/cephalon-simaris"
       ],
       "routeCount": 2
@@ -574,11 +589,13 @@
       "name": "Revenant Blueprint",
       "result": "/Lotus/Powersuits/Revenant/Revenant",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:node/duviri/the-circuit",
+        "data:quest/mask-of-the-revenant",
         "data:vendor/syndicate/cephalon-simaris"
       ],
-      "routeCount": 2
+      "routeCount": 3
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
@@ -611,8 +628,9 @@
       "name": "Sevagoth Blueprint",
       "result": "/Lotus/Powersuits/Wraith/Wraith",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:quest/call-of-the-tempestarii",
         "data:vendor/syndicate/cephalon-simaris"
       ],
       "routeCount": 2
@@ -658,11 +676,13 @@
       "name": "Titania Blueprint",
       "result": "/Lotus/Powersuits/Fairy/Fairy",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:node/duviri/the-circuit",
+        "data:quest/the-silver-grove",
         "data:vendor/syndicate/cephalon-simaris"
       ],
-      "routeCount": 2
+      "routeCount": 3
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
@@ -763,8 +783,9 @@
       "name": "Xaku Blueprint",
       "result": "/Lotus/Powersuits/BrokenFrame/BrokenFrame",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:quest/heart-of-deimos",
         "data:vendor/syndicate/cephalon-simaris"
       ],
       "routeCount": 2
@@ -774,8 +795,9 @@
       "name": "Yareli Blueprint",
       "result": "/Lotus/Powersuits/Yareli/Yareli",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
+        "data:quest/the-waverider",
         "data:vendor/syndicate/cephalon-simaris"
       ],
       "routeCount": 2

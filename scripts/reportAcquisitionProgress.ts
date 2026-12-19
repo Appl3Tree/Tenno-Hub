@@ -100,6 +100,10 @@ const report = {
         implementedRouteChangesIncludingMigrations: added + removed + changed,
         dailyTributeWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:daily-tribute-warframe-blueprint/")).length,
         normalCircuitWarframeBlueprintsAdded: routes.filter(r => r.id.startsWith("route:normal-circuit-warframe-blueprint/")).length,
+        questWarframeBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:quest-warframe-blueprint/")).length,
+        simarisWarframeBlueprintsReviewed: routes.filter(r => r.id.startsWith("route:simaris-warframe-blueprint/")).length,
+        questWarframeCircuitAlternatives: routes.filter(r => r.id.startsWith("route:normal-circuit-warframe-blueprint/")
+            && r.evidence.some(e => e.dataset === "Warframe Wiki: Normal Circuit Warframe rotation")).length,
         tennoLabWarframeBlueprintsReviewed: routes.filter(r => r.sourceId === "data:clan/tenno-lab"
             && r.evidence.some(e => e.dataset === "Warframe Wiki: Tenno Lab Warframe blueprint")).length,
         nezhaHistoricalMarketSalesRetired: routes.filter(r => r.id === "route:nezha-legacy-market-blueprint" && r.availability === "retired").length,

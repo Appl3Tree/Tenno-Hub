@@ -191,6 +191,14 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:quest/the-duviri-paradox", label: "Earn from completing The Duviri Paradox", type: "other", prereqIds: ["junction_saturn_uranus"] },
     { id: "data:quest/vox-solaris", label: "Earn from completing Vox Solaris", type: "other", prereqIds: ["hub_fortuna"] },
 
+    { id: "data:quest/sayas-vigil", label: "Earn from completing Saya's Vigil", type: "other" },
+    { id: "data:quest/chains-of-harrow", label: "Earn from completing Chains of Harrow", type: "other" },
+    { id: "data:quest/sands-of-inaros", label: "Earn from completing Sands of Inaros", type: "other" },
+    { id: "data:quest/the-glast-gambit", label: "Earn from completing The Glast Gambit", type: "other" },
+    { id: "data:quest/the-deadlock-protocol", label: "Earn from completing The Deadlock Protocol", type: "other" },
+    { id: "data:quest/mask-of-the-revenant", label: "Earn from completing Mask of the Revenant", type: "other" },
+    { id: "data:quest/call-of-the-tempestarii", label: "Earn from completing Call of the Tempestarii", type: "other" },
+    { id: "data:quest/heart-of-deimos", label: "Earn from completing Heart of Deimos", type: "other" },
     // Unobtainable
     { id: "data:unobtainable/founders", label: "Unobtainable (Founders)", type: "other" },
     { id: "data:unobtainable/legacy", label: "Unobtainable legacy item", type: "other" },

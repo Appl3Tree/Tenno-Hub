@@ -1,0 +1,2369 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:774d682109d2c18a925eaf34",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+          "rewardAlias": {
+            "value": "Atlas Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete The Jordas Precept",
+            "variant": "complete the jordas precept"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:738d629fd929b4dbaa870f74",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+          "rewardAlias": {
+            "value": "Atlas Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete The Jordas Precept",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "34d9e8ce0496b31a7c360443c8428e2f",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "34d9e8ce0496b31a7c360443c8428e2f",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "9129481697ab3e4bb25f99efa8c2866010b25f92aead22d997ac7a13d38ab862",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "e1dffc015f60b80f00223c2e0380a4da9e5b55afb491bd5460e685a24bf7516c"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint|data:quest/the-jordas-precept",
+          "fingerprint": "2c055135c91f50e3b1486dce0b7a33fad57008dbef264ec1d4b1bb3943858a45"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "5c4a08b3a4aeb44de04a1bb00c066d817b8469a1a3a87d8fefe4b40818e5865f"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:7f6356281221fbe8265fa7db",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+          "rewardAlias": {
+            "value": "Chroma Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete The New Strange",
+            "variant": "complete the new strange"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:4c73be68b1e42d3e07b3ec64",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+          "rewardAlias": {
+            "value": "Chroma Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+            "rationale": "An explicit maintainer mapping ties this exact catalog identity to a source ID; the mapping does not specify an acquisition probability.",
+            "evidence": {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:duviri/circuit/warframe-rewards",
+          "sourceKind": "circuit",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_the_duviri_paradox"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:96a5f14e188d24cdc2617324",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+          "rewardAlias": {
+            "value": "Chroma Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+            "rationale": "An explicit maintainer mapping ties this exact catalog identity to a source ID; the mapping does not specify an acquisition probability.",
+            "evidence": {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:quest/the-new-strange",
+          "sourceKind": "quest",
+          "context": {},
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "node",
+              "id": "junction_jupiter_europa"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_stolen_dreams"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "maintainer",
+              "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "sourceIds",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:9d02c162d268f21e219c5c43",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+          "rewardAlias": {
+            "value": "Chroma Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete The New Strange",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "02724e760fdca94d4f0b4abc12a500ca",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "02724e760fdca94d4f0b4abc12a500ca",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "e35e8851e1f85ec9db7ca75a6bd2b625971fa3c73af99255101c2703f5afc284",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "e7d78b0e5bc3e97c932e5212ae5b678a0d1582f34408c5baed55be259b80790c"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint|data:quest/the-new-strange",
+          "fingerprint": "68610df3567769fd43e3a3278d87f17e9382808a184708a16dbd19f2ab99737b"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "b29fe6161176ab36e44453cd30620b30f8360ffeab298c6835bd44dbb6cd2708"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:14fe8ef3842df525b56e4aa0",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+          "rewardAlias": {
+            "value": "Gara Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete Saya's Vigil",
+            "variant": "complete saya's vigil"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:ed2c1b75e515fbb6198a13c5",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+          "rewardAlias": {
+            "value": "Gara Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete Saya's Vigil",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "4a76ccce8cd54b04c378e8c1fb90d566",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "4a76ccce8cd54b04c378e8c1fb90d566",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "aa254db35ee822f948b10df0455f73d49e445e6ae97f35d760dfc00b1676b4f5",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "25200618b558089f91035966e47fa717812bb58155f5cda004a7ba1b29017b79"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint|data:quest/sayas-vigil",
+          "fingerprint": "85940ab05723d2361da38de1611c5b3ecf9fb6d42d9c0d256499f1c8d128a013"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "9892bb36afb9f8da924143a611ab8940c3ddf5d1a4e80235d356bfc1cee232be"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:bd88cffe771147095101eedd",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+          "rewardAlias": {
+            "value": "Garuda Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete Vox Solaris (Quest)",
+            "variant": "complete vox solaris (quest)"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:d2a2e2bedddd01c7be12573b",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+          "rewardAlias": {
+            "value": "Garuda Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete Vox Solaris (Quest)",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "2b324a4e9c5ec3d7049247a83e19b2c3",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "2b324a4e9c5ec3d7049247a83e19b2c3",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "fe437658d701752c27803cbcac5cfacc59f5a9796b047ff687346cfa86d03ac5",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "0c0e04ea92c08a460294150f5dde766fb0cd921f5d470d774d3bee5737309502"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint|data:quest/vox-solaris",
+          "fingerprint": "70a8b0bd63c5bb836f8c7acc443aa0c370719b88594d5228ad716cf3eb85c4f4"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "fd21231eb461171270cc052f72303d8a3b348d3a8aed7c828aa9fd347c733340"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:5a1c63a9a7010c344a8c7988",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+          "rewardAlias": {
+            "value": "Harrow Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete Chains of Harrow",
+            "variant": "complete chains of harrow"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:670e52a8be4d986aafc9a029",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+          "rewardAlias": {
+            "value": "Harrow Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete Chains of Harrow",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "afdaab856e0351ff683d1702c8f8b5f1",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "afdaab856e0351ff683d1702c8f8b5f1",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "bdcddc8e99573f7e757aa3ffd98af3dac51b492622e263d28d9714e74fe1a0cc",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "37db2d1904c2573ea1a38cad06b9b093b0610ecbb5bef9225e9256d53ca88998"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint|data:quest/chains-of-harrow",
+          "fingerprint": "8c438be7882d675082bbc5198d3c8eb8073d23b2b1390d338d404a43c42de56c"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "caf2ea2e01599cb2ef18447779dcd1389a34c83e43c5a650119311d709f8b812"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:0ef07ed6fc935f129edc44c6",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+          "rewardAlias": {
+            "value": "Inaros Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete Sands of Inaros",
+            "variant": "complete sands of inaros"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:294633450b643d444d773e5f",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+          "rewardAlias": {
+            "value": "Inaros Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete Sands of Inaros",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "20051ef57a99607d529a4fd8380a7333",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "20051ef57a99607d529a4fd8380a7333",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "39d06896c14d074681fd1e493d0a43bec8a6e4f39132f3db0c5912bffcec0cf2",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "30f9b792c14e025b55892aba7ed9ceeb80266dd73105cc57536ea3caa8629651"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint|data:quest/sands-of-inaros",
+          "fingerprint": "5612fde6ea32befed3c6c9d7f8153250f0f7ea3d66af6f1ac28c10b208e07630"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "729ea0453575e5caf13d48b39031fdcc9bc281a4d126cf769a1a74d47e97ab80"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:067a2d31af6fa10a4134e1f7",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+          "rewardAlias": {
+            "value": "Nidus Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete The Glast Gambit",
+            "variant": "complete the glast gambit"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:9c28bb9db1426f98894d14d7",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+          "rewardAlias": {
+            "value": "Nidus Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete The Glast Gambit",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "c1e7d01cc1bf67346cf0a201bf0d50d2",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "c1e7d01cc1bf67346cf0a201bf0d50d2",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "6d2b737ecaa7077d381dffd7457f581a92e8f84a9a85cec68b291df407ea5ccb",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "0dd2d30d54c675c0775bcc504c73e830e2b9986adc5599ffbcb72c6033065417"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint|data:quest/the-glast-gambit",
+          "fingerprint": "0e8e93db1d77b01d976f1bbb76d8b1220623f297d89efc533fc447d8bc5f0adb"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "8be7fc655a5f2ef8a790e0c8e14bdd86c710e81a585d8a521fce8cb512d36200"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:ef7b9fed379e8c34a21cf408",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+          "rewardAlias": {
+            "value": "Octavia Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete Octavia's Anthem",
+            "variant": "complete octavia's anthem"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:cd4f3df2e8c2c2576e5ea446",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+          "rewardAlias": {
+            "value": "Octavia Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete Octavia's Anthem",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "2e226270a755f00f0a5a041b3e8f06ab",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "2e226270a755f00f0a5a041b3e8f06ab",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "aa41cee19d80c145a2f3a68340103477a11d3852e6dd9d031df9ac7cdd62fb9e",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "5961668e77050c4bf142d3a0b4a69bf21e2144f2b3d46f6e5ebea4ab09136d33"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint|data:quest/octavias-anthem",
+          "fingerprint": "37e491e571165b71c65b8c0dee4b25b166265016c1deadd817a346f8417dc3a8"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "f66308cf223b1b5ea84dcc3fa8138dc10ee538aa510b515014775e6534805229"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:23d778b5d3e0dbc784ff9b23",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+          "rewardAlias": {
+            "value": "Protea Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete The Deadlock Protocol",
+            "variant": "complete the deadlock protocol"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:c43a6801272893e756186f68",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+          "rewardAlias": {
+            "value": "Protea Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete The Deadlock Protocol",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "4968086f6a1e37af6d81d3cf3785b99d",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "4968086f6a1e37af6d81d3cf3785b99d",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "b7c6f695310324dbeac8e0d185ab57ab441209176e34dd1c0a2ab11cc5c271ca",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint|data:quest/the-deadlock-protocol",
+          "fingerprint": "5a556f9fc656df1326599039b25e2fae71c2ded3fd78a9c8f18e328850141c93"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "94d5b73567a3ca09ef0d5ed0749274c5f1fa5e0a6907d5af2303346595881940"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:67c4a0080b85c020000949a5",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+          "rewardAlias": {
+            "value": "Revenant Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete Mask of the Revenant",
+            "variant": "complete mask of the revenant"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:f00f3e1b1062e75b2768197b",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+          "rewardAlias": {
+            "value": "Revenant Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete Mask of the Revenant",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "0add53320cf0635d56e9627dc41588f9",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "0add53320cf0635d56e9627dc41588f9",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "8169a5b6140af50df6cbcc85f191113c23d5bfcc2aeba2fc245b119aea9b43e3",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "9e6e8e108fc4eaa3d3c48fddaa09da5a839822009097f4862ff0a6620d59bde7"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint|data:quest/mask-of-the-revenant",
+          "fingerprint": "e799c39cb383afd5eb42071583f63eac88843bc42affae2876b10fcd0ec224b5"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "fcc5ae7246c08ff52f56bc1fdb67e94396f97fae315443756670dcb6feedea84"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:809b16a5c9c45c15c5dae41b",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+          "rewardAlias": {
+            "value": "Sevagoth Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete Call of the Tempestarii",
+            "variant": "complete call of the tempestarii"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:1358f84addc2f987dee87074",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+          "rewardAlias": {
+            "value": "Sevagoth Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete Call of the Tempestarii",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "0a3fdca4bdc8fbd20d878006cba3b9f7",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "0a3fdca4bdc8fbd20d878006cba3b9f7",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "1afab6181a2816dcb703c1f89c47793fba7db9a1a8e9fcceada2912438603dc1",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint|data:quest/call-of-the-tempestarii",
+          "fingerprint": "a35644d8b7c57123ab08f10afc870b466c1fea32deccc45a666c0258b590594c"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "ed2de40cacad8c6d5ba0299ff7074988828b9c0d0952a758bc8991d71ff34497"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:8d897f4fbf96c9b906a493e0",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+          "rewardAlias": {
+            "value": "Titania Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete The Silver Grove",
+            "variant": "complete the silver grove"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:78b3a35f40627ee6d9f0c9b7",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+          "rewardAlias": {
+            "value": "Titania Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete The Silver Grove",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "1df23197cb11ba4c9a8e0ef9f48613c7",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "1df23197cb11ba4c9a8e0ef9f48613c7",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "b0a8eaa9c89529bc27b20f19685dbdee89683f6f0dc136615a19f214070f43dd",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint|data:node/duviri/the-circuit",
+          "fingerprint": "906430a63dbb3c6c8940e49d3ffb915f388b3968f7777c8f7cfd7cbb4c1f3442"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint|data:quest/the-silver-grove",
+          "fingerprint": "df5f9bd42193dafeddd7268ed3ece5f478c2fc911ff3eb5a7e3d701974f911a8"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "243ebf53c04704b232d4026330f7dab256b7fbed5727568a85fa7ae1d3f201a4"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:4927336624ceea07ff40dbd7",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+          "rewardAlias": {
+            "value": "Xaku Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete Heart of Deimos",
+            "variant": "complete heart of deimos"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:f583ef3602214d424108c6a2",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+          "rewardAlias": {
+            "value": "Xaku Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete Heart of Deimos",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "698739aef4fe41acbfab256b69de3c67",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "698739aef4fe41acbfab256b69de3c67",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "3800b9d3403881e93a4a5825d8671a8e29c6122b4cae3ee3249a34b7d259e652",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint|data:quest/heart-of-deimos",
+          "fingerprint": "8e456311c6f57b644916222b3ecfd21d663360316b2fd16dec5628808a0a5b13"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "d46b0447372b9f9791281f1bb4e960bf7c34b8e6b591f5cae0a239c8b349beb7"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:589a9778ea5d3b5d5ed315be",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+          "rewardAlias": {
+            "value": "Yareli Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris",
+            "locationLabel": "Cephalon Simaris, Complete The Waverider",
+            "variant": "complete the waverider"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:fd4e22605461fffc509ca2e5",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+          "rewardAlias": {
+            "value": "Yareli Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Cephalon Simaris/Cephalon Simaris, Complete The Waverider",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 50000
+            }
+          ],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "6b1db2a041d864a99e9980b7caa9edfb",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "6b1db2a041d864a99e9980b7caa9edfb",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "71e9256e573c9229a786b98dab15bb4a1b1c1c0725ab02f804769d2249e2a545",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint|data:quest/the-waverider",
+          "fingerprint": "50519899657854fce4ee5e6be29b108334e7f4de8d20e79daa5136cd117b9acc"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint|data:vendor/syndicate/cephalon-simaris",
+          "fingerprint": "dcadc4c3ce4a768191decc2188393299d8c10c34fc5371b9a6eed44f2c3c3192"
+        }
+      ]
+    }
+  ]
+}

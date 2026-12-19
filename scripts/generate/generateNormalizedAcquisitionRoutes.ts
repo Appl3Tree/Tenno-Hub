@@ -1,3 +1,4 @@
+import { reconcileQuestWarframeBlueprints } from "../lib/questWarframeBlueprints";
 import { reconcileTennoLabWarframeBlueprints } from "../lib/tennoLabWarframeBlueprints";
 import { reconcileMarketWarframeBlueprints } from "../lib/marketWarframeBlueprints";
 import { reconcileMacheteBlueprint } from "../lib/macheteBlueprint";
@@ -1115,6 +1116,8 @@ async function main(): Promise<void> {
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileMarketWarframeBlueprints(publishableRoutes,
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")),
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportWarframes.json"))));
+    publishableRoutes.splice(0, publishableRoutes.length, ...reconcileQuestWarframeBlueprints(publishableRoutes,
+        await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json"))));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileTennoLabWarframeBlueprints(publishableRoutes,
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json"))));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileMacheteBlueprint(publishableRoutes));
