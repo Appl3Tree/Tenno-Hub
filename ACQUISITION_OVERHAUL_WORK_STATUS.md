@@ -4,15 +4,15 @@
 
 Branch codex/acquisition-data-overhaul-current-main in the isolated acquisition worktree. The original checkout remains untouched.
 
-The ledger contains 24,555 identities. 1,235 are fully verified, including 314 acquisition dispositions and 921 non-item dispositions. 23,320 remain unverified. 12,959 lack a recorded direct method or recipe. Ledger completion is 5.030%. The source queue is 14 of 840 verified.
+The ledger contains 24,555 identities. 1,239 are fully verified, including 318 acquisition dispositions and 921 non-item dispositions. 23,316 remain unverified. 12,959 lack a recorded direct method or recipe. Ledger completion is 5.046%. The source queue is 14 of 840 verified.
 
-The exact-key detector reports 0 groups. The Simaris reconciliation removed 28 generic projections with priced counterparts. The contextual audit finds 39 quantity-distinct collisions and 0 unresolved same-context groups. Broader cross-source semantic clearance remains open. There are 3,476 unknown-chance routes, including 185 explicitly unpublished chances. 1 documented probability lead remains, with conflicting evidence for the Deimos Juggernaut.
+The exact-key detector reports 0 groups. The contextual audit finds 39 quantity-distinct collisions and 0 unresolved same-context groups. Broader cross-source semantic clearance remains open. There are 3,471 unknown-chance routes, including 185 explicitly unpublished chances. 1 documented probability lead remains, with conflicting evidence for the Deimos Juggernaut.
 
-Kullervo's blueprints now use Acrithis' Archive exchanges for the documented Bane costs. The existing Normal and Steel Path Bane rewards remain distinct. Gyre's five Zariman bounty tiers are verified. The Warframe blueprint queue is 58 of 66 verified.
+Lavos's four blueprints now use Father's 5,000 Entrati Standing offers at ranks 2 and 3. Historical Orphix Venom distributions are retired and excluded from farming. Direct offers misassigned to crafted component identities were removed and archived. The Warframe blueprint queue is 59 of 66 verified.
 
-The programmatic baseline comparison records 14,491 added, 8,191 removed and 30,577 changed route IDs, totaling 53,259 changes including migrations. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
+The programmatic baseline comparison records 14,495 added, 8,196 removed and 30,577 changed route IDs, totaling 53,268 changes including migrations. Detailed measurements are in scripts/data/acquisition-overhaul/progress-metrics.v1.json.
 
-Current batch and next task: investigate Lavos's Deimos bounties, Father exchanges and the retired Operation: Orphix Venom route. Continue the remaining Warframe, catalog and source queues. The optimizer queue remains unchanged.
+Current batch and next task: investigate Narin's Halako Perimeter and The Greenway rewards, their rotations and prerequisites, and reconcile all alternative methods. Continue the remaining Warframe, catalog and source queues. The optimizer queue remains unchanged.
 
 Reproduce with npx tsx scripts/buildAcquisitionSemanticReview.ts --check and npx tsx scripts/reportAcquisitionProgress.ts --check. Full acceptance remains open. No pull request, merge or deployment has been performed.
 

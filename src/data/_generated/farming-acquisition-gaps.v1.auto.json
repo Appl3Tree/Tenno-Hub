@@ -4,8 +4,8 @@
   "totals": {
     "displayable": 5996,
     "legacyItemsWithHints": 4455,
-    "direct": 3107,
-    "craftableOnly": 989,
+    "direct": 3104,
+    "craftableOnly": 992,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
@@ -68,8 +68,8 @@
     },
     "component": {
       "total": 1376,
-      "direct": 812,
-      "craftableOnly": 461,
+      "direct": 809,
+      "craftableOnly": 464,
       "unresolved": 96,
       "internal": 0,
       "inherent": 0,
@@ -77,8 +77,8 @@
     },
     "Components": {
       "total": 1936,
-      "direct": 1355,
-      "craftableOnly": 407,
+      "direct": 1352,
+      "craftableOnly": 410,
       "unresolved": 170,
       "internal": 1,
       "inherent": 0,
@@ -702,7 +702,7 @@
     "circuit": 88,
     "clan": 209,
     "enemy": 292,
-    "event": 60,
+    "event": 56,
     "invasion": 35,
     "market": 604,
     "mission": 617,
@@ -27667,6 +27667,44 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisComponent",
+      "name": "Lavos Chassis",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:169e33def9",
+        "data:vendor/deimos/father",
+        "data:vendor/syndicate/entrati",
+        "data:wfitems:loc:operation-orphix-venom-rotation-a",
+        "data:wfitems:loc:operation-orphix-venom-rotation-c"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetComponent",
+      "name": "Lavos Neuroptics",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:169e33def9",
+        "data:vendor/deimos/father",
+        "data:vendor/syndicate/entrati",
+        "data:wfitems:loc:operation-orphix-venom-rotation-a",
+        "data:wfitems:loc:operation-orphix-venom-rotation-c"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosPrimeChassisComponent",
       "name": "Lavos Prime Chassis",
       "categories": [
@@ -27723,6 +27761,25 @@
         "data:relic/meso/l3",
         "data:relic/meso/l4",
         "data:relic/meso/l5"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsComponent",
+      "name": "Lavos Systems",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:169e33def9",
+        "data:vendor/deimos/father",
+        "data:vendor/syndicate/entrati",
+        "data:wfitems:loc:operation-orphix-venom-rotation-a",
+        "data:wfitems:loc:operation-orphix-venom-rotation-c"
       ]
     },
     {

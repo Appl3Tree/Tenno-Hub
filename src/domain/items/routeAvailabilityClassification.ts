@@ -488,6 +488,13 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: PvP and Duelling")
             ? "permanent" : "unknown";
     }
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/deimos/father" && route.availability === "available"
+        && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/Lavos(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
+        && route.prerequisites.some(p => p.id === "quest_heart_of_deimos")
+        && route.prerequisites.some(p => p.id === (route.rewardItemId.endsWith("/LavosBlueprint") ? "syndicate_entrati_rank2" : "syndicate_entrati_rank3"))
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Orphix Venom Hotfix 29.6.8" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Lavos acquisition" && e.confidence === "verified"))
+        return "permanent";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/duviri/acrithis" && route.availability === "available"
         && route.context.variant === "Kullervo's Archive" && route.prerequisites.some(p => p.id === "quest_the_duviri_paradox")
         && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricus(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)

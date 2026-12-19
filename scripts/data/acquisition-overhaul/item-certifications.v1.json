@@ -8528,6 +8528,190 @@
         }
       ],
       "fingerprint": "145a05b3e64fd5c5391500d54c9649b919576fa89793d9cd7b01ae4727a8165f"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint|data:vendor/deimos/father",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint|data:key/operation-orphix-venom"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://forums.warframe.com/topic/1246499-orphix-venom-hotfix-2968-29681/",
+          "scope": "Father offers Lavos blueprints at Entrati ranks 2 and 3",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "8f0f4a27871f9e5d1acc652a9d8d99e5d70d8256b3dc601e360c0dfa3fea0d96"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint|data:vendor/deimos/father",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint|data:key/operation-orphix-venom"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://forums.warframe.com/topic/1246499-orphix-venom-hotfix-2968-29681/",
+          "scope": "Father offers Lavos blueprints at Entrati ranks 2 and 3",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "ff4cb9146aeeb5e575c90c48d32e4fccf15d166520159ea0fee0c193603fc93f"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint|data:vendor/deimos/father",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint|data:key/operation-orphix-venom"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://forums.warframe.com/topic/1246499-orphix-venom-hotfix-2968-29681/",
+          "scope": "Father offers Lavos blueprints at Entrati ranks 2 and 3",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "16b1aea43e952639dda9065c35320f16367f6c819366d0011d0eba2a87cc7f56"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint|data:vendor/deimos/father",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint|data:key/operation-orphix-venom"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://forums.warframe.com/topic/1246499-orphix-venom-hotfix-2968-29681/",
+          "scope": "Father offers Lavos blueprints at Entrati ranks 2 and 3",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "cd0e17e82ac8e1b9576420fa98f4df3be9a5e4f79636b407315cc67b6476269f"
     }
   ]
 }

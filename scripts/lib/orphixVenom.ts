@@ -137,7 +137,8 @@ export function auditOrphix(routes: readonly AcquisitionRoute[], rows: OfficialR
             && r.context.tableId === "orphix-venom/published-" + (index + 1) + "/" + row.rotation);
         const r = matches[0];
         if (matches.length !== 1 || !r || r.chance.kind !== "known" || r.chance.value !== row.chance
-            || r.sourceKind !== "event" || r.availability !== "temporarily-unavailable" || !r.context.isEvent) throw new Error("Invalid Orphix slot: " + row.label);
+            || r.sourceKind !== "event" || !(r.availability === "temporarily-unavailable"
+                || r.availability === "retired" && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/Lavos(?:Chassis|Helmet|Systems)?Blueprint$/.test(r.rewardItemId)) || !r.context.isEvent) throw new Error("Invalid Orphix slot: " + row.label);
     }
     for (const entry of removed) if (byId.has(entry.removedId) || !/^[a-f0-9]{64}$/.test(entry.fingerprint)
         || !entry.targetIds.length || entry.targetIds.some(id => byId.get(id)?.rewardItemId !== entry.itemId))

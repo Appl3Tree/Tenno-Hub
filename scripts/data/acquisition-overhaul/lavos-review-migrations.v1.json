@@ -1,0 +1,1609 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:c702c7c4305e902ed835a495",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:vendor/deimos/father",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "json/Components.json",
+            "vendorId": "data:vendor/deimos/father",
+            "locationLabel": "Entrati (Father), Acquaintance",
+            "variant": "acquaintance"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization."
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "unknown",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:dd7ddbf15f990bfce46b8fd6",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/entrati",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Entrati/Entrati (Father), Acquaintance",
+            "vendorId": "data:vendor/syndicate/entrati"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/entrati",
+              "amount": 5000
+            }
+          ],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "syndicate-rank",
+              "id": "syndicate_entrati_rank2"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "9e14b10ec70485370667a8622b921ded",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "9e14b10ec70485370667a8622b921ded",
+              "field": "prerequisite rank (place)",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "9e14b10ec70485370667a8622b921ded",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "route:orphix-venom/1afe2f3c771e2cd0036ab0ae",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-3/C",
+            "rotation": "C",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Published distribution 3; difficulty unspecified",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.057699999999999994,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9e14b10ec70485370667a8622b921ded",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9e14b10ec70485370667a8622b921ded",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:orphix-venom/b940e43dc5e7ccfbe7091221",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-1/C",
+            "rotation": "C",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Original event reward table",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0556,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9e14b10ec70485370667a8622b921ded",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9e14b10ec70485370667a8622b921ded",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Operation Orphix Venom",
+              "field": "AABC rotation and original event reward table",
+              "sourceUrl": "https://wiki.warframe.com/w/Operation:_Orphix_Venom",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:orphix-venom/c567631ba7efb5beb440d46f",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-2/A",
+            "rotation": "A",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Published distribution 2; difficulty unspecified",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.11109999999999999,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9e14b10ec70485370667a8622b921ded",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9e14b10ec70485370667a8622b921ded",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "acfa25b9d656a0964f810f03c32fb78914ef3c3a458cb0d0c5ccb522854ad2bc",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint|data:vendor/deimos/father",
+          "fingerprint": "0bedf88a5f80f8953aa55c52cf1c1eec42f44e1bc0af56326399318746d68287"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint|data:key/operation-orphix-venom",
+          "fingerprint": "5914e6a1474545a031788d604bbb1a0f3fa98509c4798d65b6069ed7b2830d1d"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:orphix-venom/020fe7d64ed29a138a752f7e",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-1/C",
+            "rotation": "C",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Original event reward table",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0556,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9336fd0a313d9407d281e9325dce7564",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9336fd0a313d9407d281e9325dce7564",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Operation Orphix Venom",
+              "field": "AABC rotation and original event reward table",
+              "sourceUrl": "https://wiki.warframe.com/w/Operation:_Orphix_Venom",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:orphix-venom/176255e73dded2366dd9db3d",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-3/C",
+            "rotation": "C",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Published distribution 3; difficulty unspecified",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.057699999999999994,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9336fd0a313d9407d281e9325dce7564",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9336fd0a313d9407d281e9325dce7564",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:orphix-venom/58a9e1fd6c3f312e1bb717eb",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-2/A",
+            "rotation": "A",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Published distribution 2; difficulty unspecified",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.11109999999999999,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9336fd0a313d9407d281e9325dce7564",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "9336fd0a313d9407d281e9325dce7564",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "e43d4ca400d62637d4405b15fb5f1dd695077fccda1d2ec8b65966d605a16bfe",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint|data:vendor/deimos/father",
+          "fingerprint": "85615cd3f157cffbed6c80c195e21032e1948a7369fc1e237de87c3837e1c9fd"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint|data:key/operation-orphix-venom",
+          "fingerprint": "9dc3e01c822880d8ed1445f2c8d1daa614c48848ec0ef462637161adf0421e96"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisComponent",
+      "previousRoutes": [
+        {
+          "id": "route:5dba2e4558392482d73f67be",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisComponent",
+          "rewardAlias": {
+            "value": "Lavos Chassis",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosChassisComponent",
+              "field": "name",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/entrati",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Entrati/Entrati (Father), Associate",
+            "vendorId": "data:vendor/syndicate/entrati"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/entrati",
+              "amount": 5000
+            }
+          ],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "syndicate-rank",
+              "id": "syndicate_entrati_rank3"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosChassisComponent",
+              "field": "name",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "c6b9f5b9eff71e1dbc9924beb46e270f",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "c6b9f5b9eff71e1dbc9924beb46e270f",
+              "field": "prerequisite rank (place)",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "c6b9f5b9eff71e1dbc9924beb46e270f",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "0a4e51947df6db317c90488341dbdbdbaf629a71433363c954cc5767b9b68beb",
+      "current": []
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:orphix-venom/2570d0c7bda2a84531e62156",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-1/C",
+            "rotation": "C",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Original event reward table",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0556,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "8caf3fdbf228c6a5c555d7e312bfa7fd",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "8caf3fdbf228c6a5c555d7e312bfa7fd",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Operation Orphix Venom",
+              "field": "AABC rotation and original event reward table",
+              "sourceUrl": "https://wiki.warframe.com/w/Operation:_Orphix_Venom",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:orphix-venom/3505b0ed68070e3a44984cd2",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-2/A",
+            "rotation": "A",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Published distribution 2; difficulty unspecified",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.11109999999999999,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "8caf3fdbf228c6a5c555d7e312bfa7fd",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "8caf3fdbf228c6a5c555d7e312bfa7fd",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:orphix-venom/efcb3bd161489e8fb4685a6d",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-3/C",
+            "rotation": "C",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Published distribution 3; difficulty unspecified",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.057699999999999994,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "8caf3fdbf228c6a5c555d7e312bfa7fd",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "8caf3fdbf228c6a5c555d7e312bfa7fd",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "ca0abaf4cb2922cced67eaad9f7ceb42e16302585fe3c47f104aa71e5ad1f211",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint|data:vendor/deimos/father",
+          "fingerprint": "215b5ee478d7d43a9bb8305b13f09ac0eea261f59f50372c42df7c7d19ea1f2a"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint|data:key/operation-orphix-venom",
+          "fingerprint": "7443845e8eddc4121361642a3003cfa06333493cc82f01e209aa9379c5eccceb"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetComponent",
+      "previousRoutes": [
+        {
+          "id": "route:6d3b10dd38be22c9070d6246",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetComponent",
+          "rewardAlias": {
+            "value": "Lavos Neuroptics",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetComponent",
+              "field": "name",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/entrati",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Entrati/Entrati (Father), Associate",
+            "vendorId": "data:vendor/syndicate/entrati"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/entrati",
+              "amount": 5000
+            }
+          ],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "syndicate-rank",
+              "id": "syndicate_entrati_rank3"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetComponent",
+              "field": "name",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "76255bce22a68e668e94cb232c2d7c4b",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "76255bce22a68e668e94cb232c2d7c4b",
+              "field": "prerequisite rank (place)",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "76255bce22a68e668e94cb232c2d7c4b",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "4074952737f9e45d6eb813ebebb94fbf5b5b341edd551a1e90336a2942dca6f0",
+      "current": []
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "route:orphix-venom/b748e33e5fda4ea286d3bb63",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-2/A",
+            "rotation": "A",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Published distribution 2; difficulty unspecified",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.11109999999999999,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "63c7562487d952febc2c01d949432e98",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "63c7562487d952febc2c01d949432e98",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:orphix-venom/c6501bf53ea05c87533b676c",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-1/C",
+            "rotation": "C",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Original event reward table",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0556,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "63c7562487d952febc2c01d949432e98",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "63c7562487d952febc2c01d949432e98",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "Warframe Wiki: Operation Orphix Venom",
+              "field": "AABC rotation and original event reward table",
+              "sourceUrl": "https://wiki.warframe.com/w/Operation:_Orphix_Venom",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "route:orphix-venom/c9cf464515b0a4d412866223",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Lavos Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/keyRewards.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:key/operation-orphix-venom",
+          "sourceKind": "event",
+          "context": {
+            "tableId": "orphix-venom/published-3/C",
+            "rotation": "C",
+            "isEvent": true,
+            "locationLabel": "Operation: Orphix Venom",
+            "variant": "Published distribution 3; difficulty unspecified",
+            "availabilityWindow": "Historical operation; ended"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.057699999999999994,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "quest",
+              "id": "quest_heart_of_deimos"
+            },
+            {
+              "kind": "quest",
+              "id": "quest_the_war_within"
+            }
+          ],
+          "availability": "temporarily-unavailable",
+          "evidence": [
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "63c7562487d952febc2c01d949432e98",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+              "recordKey": "63c7562487d952febc2c01d949432e98",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "Tenno-Hub canonical catalog",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+              "field": "displayName",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "field": "Orphix Venom published reward distributions",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Orphix Venom: Update 29.6.5",
+              "field": "Limited-time operation and access",
+              "sourceUrl": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "89275d34870238c96c1bdec4c17af743b8d20dae0871654739816327e7157154",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint|data:vendor/deimos/father",
+          "fingerprint": "fb1264c9f243e70ea871cb666373336d1cf77f13ced29a4900a5569fd09e66be"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint|data:key/operation-orphix-venom",
+          "fingerprint": "08411580b3271962144f2298cde14358d62eff10601e9c6acca7a1e4979d5476"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsComponent",
+      "previousRoutes": [
+        {
+          "id": "route:8fda400cb31c202f0fa8007d",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsComponent",
+          "rewardAlias": {
+            "value": "Lavos Systems",
+            "scope": "exact-source",
+            "sourceDataset": "external/warframe-drop-data/raw/syndicates.json",
+            "rationale": "This source label matched one exact Lotus-path catalog alias within its source dataset; ambiguous labels were left unresolved and the enclosing record was not used.",
+            "evidence": {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsComponent",
+              "field": "name",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            }
+          },
+          "sourceId": "data:vendor/syndicate/entrati",
+          "sourceKind": "vendor",
+          "context": {
+            "tableId": "syndicates/Entrati/Entrati (Father), Associate",
+            "vendorId": "data:vendor/syndicate/entrati"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "unknown",
+            "reason": "Vendor listing availability is not an acquisition probability."
+          },
+          "inputDisposition": "none",
+          "inputs": [],
+          "costsDisposition": "known",
+          "costs": [
+            {
+              "currencyId": "currency:standing/entrati",
+              "amount": 5000
+            }
+          ],
+          "prerequisitesDisposition": "partially-known",
+          "prerequisites": [
+            {
+              "kind": "syndicate-rank",
+              "id": "syndicate_entrati_rank3"
+            }
+          ],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsComponent",
+              "field": "name",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "5bda1ff9ca88dc6558cae5ba857c7578",
+              "field": "item",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "5bda1ff9ca88dc6558cae5ba857c7578",
+              "field": "prerequisite rank (place)",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            },
+            {
+              "source": "warframe-wiki",
+              "dataset": "external/warframe-drop-data/raw/syndicates.json",
+              "recordKey": "5bda1ff9ca88dc6558cae5ba857c7578",
+              "field": "standing",
+              "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "59720b696fecdce032c6f760b1ce6be8ce03d5a6798ee431615fe73de1d8a257",
+      "current": []
+    }
+  ]
+}

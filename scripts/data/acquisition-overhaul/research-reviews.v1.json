@@ -136764,6 +136764,354 @@
       "nextAction": "Recheck Acrithis' Kullervo's Archive prices when sources change.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "a7fa42c28c8dfd3e7c712f29b3981aa0403b01f981e14c573002e3f4fbba992e"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint|data:vendor/deimos/father",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+      "sourceId": "data:vendor/deimos/father",
+      "scope": "lavos-blueprint",
+      "status": "verified",
+      "disposition": "Father's Entrati exchange",
+      "fields": {
+        "routeIds": "[\"route:lavos-father/e3fc6daff0b92fa2a0316795\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "5000 Entrati Standing",
+        "prerequisites": "Heart of Deimos and Acquaintance",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://forums.warframe.com/topic/1246499-orphix-venom-hotfix-2968-29681/",
+          "scope": "Father offers Lavos blueprints at Entrati ranks 2 and 3",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lavos",
+          "scope": "Father's 5,000 Entrati Standing blueprint prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Father offers and historical event source changes.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "0bedf88a5f80f8953aa55c52cf1c1eec42f44e1bc0af56326399318746d68287"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint|data:key/operation-orphix-venom",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+      "sourceId": "data:key/operation-orphix-venom",
+      "scope": "lavos-blueprint",
+      "status": "verified",
+      "disposition": "Historical Orphix Venom reward distributions",
+      "fields": {
+        "routeIds": "[\"route:orphix-venom/1afe2f3c771e2cd0036ab0ae\",\"route:orphix-venom/b940e43dc5e7ccfbe7091221\",\"route:orphix-venom/c567631ba7efb5beb440d46f\"]",
+        "quantity": "1",
+        "chance": "Published table slots",
+        "cost": "None",
+        "prerequisites": "Historical operation access",
+        "availability": "Retired"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Operation:_Orphix_Venom",
+          "scope": "AABC rotation and original event reward table",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Father offers and historical event source changes.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5914e6a1474545a031788d604bbb1a0f3fa98509c4798d65b6069ed7b2830d1d"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint|data:vendor/deimos/father",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+      "sourceId": "data:vendor/deimos/father",
+      "scope": "lavos-blueprint",
+      "status": "verified",
+      "disposition": "Father's Entrati exchange",
+      "fields": {
+        "routeIds": "[\"route:lavos-father/8fa626c84a29392c12eac25a\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "5000 Entrati Standing",
+        "prerequisites": "Heart of Deimos and Associate",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://forums.warframe.com/topic/1246499-orphix-venom-hotfix-2968-29681/",
+          "scope": "Father offers Lavos blueprints at Entrati ranks 2 and 3",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lavos",
+          "scope": "Father's 5,000 Entrati Standing blueprint prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Father offers and historical event source changes.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "85615cd3f157cffbed6c80c195e21032e1948a7369fc1e237de87c3837e1c9fd"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint|data:key/operation-orphix-venom",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+      "sourceId": "data:key/operation-orphix-venom",
+      "scope": "lavos-blueprint",
+      "status": "verified",
+      "disposition": "Historical Orphix Venom reward distributions",
+      "fields": {
+        "routeIds": "[\"route:orphix-venom/020fe7d64ed29a138a752f7e\",\"route:orphix-venom/176255e73dded2366dd9db3d\",\"route:orphix-venom/58a9e1fd6c3f312e1bb717eb\"]",
+        "quantity": "1",
+        "chance": "Published table slots",
+        "cost": "None",
+        "prerequisites": "Historical operation access",
+        "availability": "Retired"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Operation:_Orphix_Venom",
+          "scope": "AABC rotation and original event reward table",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Father offers and historical event source changes.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "9dc3e01c822880d8ed1445f2c8d1daa614c48848ec0ef462637161adf0421e96"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint|data:vendor/deimos/father",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+      "sourceId": "data:vendor/deimos/father",
+      "scope": "lavos-blueprint",
+      "status": "verified",
+      "disposition": "Father's Entrati exchange",
+      "fields": {
+        "routeIds": "[\"route:lavos-father/83ca7b28006ae81cf6f19f3d\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "5000 Entrati Standing",
+        "prerequisites": "Heart of Deimos and Associate",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://forums.warframe.com/topic/1246499-orphix-venom-hotfix-2968-29681/",
+          "scope": "Father offers Lavos blueprints at Entrati ranks 2 and 3",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lavos",
+          "scope": "Father's 5,000 Entrati Standing blueprint prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Father offers and historical event source changes.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "215b5ee478d7d43a9bb8305b13f09ac0eea261f59f50372c42df7c7d19ea1f2a"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint|data:key/operation-orphix-venom",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+      "sourceId": "data:key/operation-orphix-venom",
+      "scope": "lavos-blueprint",
+      "status": "verified",
+      "disposition": "Historical Orphix Venom reward distributions",
+      "fields": {
+        "routeIds": "[\"route:orphix-venom/2570d0c7bda2a84531e62156\",\"route:orphix-venom/3505b0ed68070e3a44984cd2\",\"route:orphix-venom/efcb3bd161489e8fb4685a6d\"]",
+        "quantity": "1",
+        "chance": "Published table slots",
+        "cost": "None",
+        "prerequisites": "Historical operation access",
+        "availability": "Retired"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Operation:_Orphix_Venom",
+          "scope": "AABC rotation and original event reward table",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Father offers and historical event source changes.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "7443845e8eddc4121361642a3003cfa06333493cc82f01e209aa9379c5eccceb"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint|data:vendor/deimos/father",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+      "sourceId": "data:vendor/deimos/father",
+      "scope": "lavos-blueprint",
+      "status": "verified",
+      "disposition": "Father's Entrati exchange",
+      "fields": {
+        "routeIds": "[\"route:lavos-father/6412d8ad7dc60f90a58a4176\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "5000 Entrati Standing",
+        "prerequisites": "Heart of Deimos and Associate",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://forums.warframe.com/topic/1246499-orphix-venom-hotfix-2968-29681/",
+          "scope": "Father offers Lavos blueprints at Entrati ranks 2 and 3",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Lavos",
+          "scope": "Father's 5,000 Entrati Standing blueprint prices",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Father offers and historical event source changes.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "fb1264c9f243e70ea871cb666373336d1cf77f13ced29a4900a5569fd09e66be"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint|data:key/operation-orphix-venom",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+      "sourceId": "data:key/operation-orphix-venom",
+      "scope": "lavos-blueprint",
+      "status": "verified",
+      "disposition": "Historical Orphix Venom reward distributions",
+      "fields": {
+        "routeIds": "[\"route:orphix-venom/b748e33e5fda4ea286d3bb63\",\"route:orphix-venom/c6501bf53ea05c87533b676c\",\"route:orphix-venom/c9cf464515b0a4d412866223\"]",
+        "quantity": "1",
+        "chance": "Published table slots",
+        "cost": "None",
+        "prerequisites": "Historical operation access",
+        "availability": "Retired"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Operation:_Orphix_Venom",
+          "scope": "AABC rotation and original event reward table",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Orphix Venom published reward distributions",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/switch/29-6-5",
+          "scope": "Limited-time operation and access",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Father offers and historical event source changes.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "08411580b3271962144f2298cde14358d62eff10601e9c6acca7a1e4979d5476"
     }
   ]
 }

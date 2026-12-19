@@ -5,26 +5,26 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 314,
+    "certifiedAcquisition": 318,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 1235,
-    "remainingUnverified": 23320,
+    "fullyVerifiedIncludingNonItems": 1239,
+    "remainingUnverified": 23316,
     "statuses": {
       "pending": 18716,
-      "in progress": 4601,
-      "verified": 1235,
+      "in progress": 4597,
+      "verified": 1239,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13880,
-    "unprovenStructuralPath": 21677,
-    "unknownAcquisitionDisposition": 23320,
+    "unprovenStructuralPath": 21673,
+    "unknownAcquisitionDisposition": 23316,
     "noRecordedMethodExcludingNonItems": 12959,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52888,
+    "routes": 52887,
     "recipes": 1889,
-    "unknownChanceRoutes": 3476,
+    "unknownChanceRoutes": 3471,
     "explicitlyUnpublishedChanceRoutes": 185,
     "missingDocumentedProbabilityLeads": 1,
     "conflictingProbabilityLeads": 1,
@@ -37,16 +37,17 @@
     "simarisVendorAliasesRemoved": 28,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22095,
-    "unrecordedQuantityRoutes": 12679
+    "unknownAvailabilityRoutes": 22090,
+    "unrecordedQuantityRoutes": 12674
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 14491,
-    "removedRouteIds": 8191,
+    "addedRouteIds": 14495,
+    "removedRouteIds": 8196,
     "changedExistingRouteIds": 30577,
-    "implementedRouteChangesIncludingMigrations": 53259,
+    "implementedRouteChangesIncludingMigrations": 53268,
     "dailyTributeWarframeBlueprintsAdded": 25,
     "normalCircuitWarframeBlueprintsAdded": 33,
+    "lavosBlueprintsReviewed": 4,
     "kullervoBlueprintsReviewed": 4,
     "gyreBlueprintsReviewed": 5,
     "follieBlueprintsReviewed": 4,
@@ -142,8 +143,8 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4601,
-      "verified": 1235,
+      "in progress": 4597,
+      "verified": 1239,
       "blocked": 3,
       "pending": 18716
     },
@@ -154,12 +155,12 @@
     },
     "warframeBlueprintInventory": {
       "total": 66,
-      "certified": 58,
-      "remaining": 8
+      "certified": 59,
+      "remaining": 7
     },
-    "itemCompletionPercent": 5.03,
-    "scopedFieldReviews": 12745,
-    "reviewedRoutes": 15517,
+    "itemCompletionPercent": 5.046,
+    "scopedFieldReviews": 12753,
+    "reviewedRoutes": 15521,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -172,8 +173,8 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 1235,
-      "unverified": 23320,
+      "verified": 1239,
+      "unverified": 23316,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
@@ -186,19 +187,19 @@
       "verifiedSourceReviews": 14
     },
     "fields": {
-      "unknownChanceRoutes": 3476,
+      "unknownChanceRoutes": 3471,
       "unpublishedChanceRoutes": 185,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12679
+      "unrecordedQuantityRoutes": 12674
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22095,
+      "unknownAvailabilityRoutes": 22090,
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 12745,
-      "reviewedRoutes": 15517,
+      "scopedFieldReviews": 12753,
+      "reviewedRoutes": 15521,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
@@ -235,8 +236,8 @@
     },
     "Uncategorized": {
       "identities": 817,
-      "verified": 36,
-      "unverified": 781,
+      "verified": 39,
+      "unverified": 778,
       "noRecordedMethod": 389
     },
     "Mods": {
@@ -439,8 +440,8 @@
     },
     "Components": {
       "identities": 2258,
-      "verified": 206,
-      "unverified": 2052,
+      "verified": 207,
+      "unverified": 2051,
       "noRecordedMethod": 350
     },
     "Resources": {

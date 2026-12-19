@@ -1,4 +1,5 @@
 import { auditSimarisVendorAliases, readSimarisVendorAliasCrosswalk } from "./lib/reconcileSimarisVendorAliases";
+import { auditLavosBlueprints } from "./lib/lavosBlueprints";
 import { auditKullervoBlueprints } from "./lib/kullervoBlueprints";
 import { auditGyreBlueprints } from "./lib/gyreBlueprints";
 import { auditFollieBlueprints } from "./lib/follieBlueprints";
@@ -769,6 +770,7 @@ if (candidate) {
     auditMarketWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
     auditSimarisVendorAliases(routes, readSimarisVendorAliasCrosswalk());
+    auditLavosBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditKullervoBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditGyreBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditFollieBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
@@ -1377,7 +1379,7 @@ for (const review of reviews.reviews) {
     }
     if (!review.fingerprint) continue;
     const facts = review.scope === "recipe" ? recipesById.get(review.sourceId)
-        : ["railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana", "expanded-syandana-market", "prime-syandana", "seasonal-vendor-cosmetic", "solstice-reward"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
+        : ["lavos-blueprint", "railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana", "expanded-syandana-market", "prime-syandana", "seasonal-vendor-cosmetic", "solstice-reward"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
             .sort((a,b) => (a as { id: string }).id.localeCompare((b as { id: string }).id)) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);
@@ -1857,6 +1859,15 @@ if (candidate) {
             researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
             throw new Error("Stale Dagath migration: " + migration.itemId);
     }
+    const lavos = JSON.parse(await readFile("scripts/data/acquisition-overhaul/lavos-review-migrations.v1.json", "utf8")) as {
+        schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
+    if (lavos.schemaVersion !== 1 || lavos.migrations.length !== 7) throw new Error("Invalid Lavos migrations.");
+    for (const migration of lavos.migrations) {
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
+            researchFingerprint([...(routeFacts.get(c.key) ?? [])].sort((a,b) => (a as {id: string}).id.localeCompare((b as {id: string}).id))) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint)
+            || (!migration.current.length && routes.some(r => r.rewardItemId === migration.itemId && r.sourceId === "data:vendor/syndicate/entrati")))
+            throw new Error("Stale Lavos migration: " + migration.itemId);
+    }
     const kullervo = JSON.parse(await readFile("scripts/data/acquisition-overhaul/kullervo-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (kullervo.schemaVersion !== 1 || kullervo.migrations.length !== 4) throw new Error("Invalid Kullervo migrations.");
@@ -1985,6 +1996,9 @@ for (const certificate of certifications.items) {
         || JSON.stringify(keys) !== JSON.stringify([...certificate.reviewKeys].sort())
         || keys.some(key => reviewsByKey.get(key)?.status !== "verified")
         || itemRoutes.some(route => !(classifyRouteAvailability(route) === "permanent"
+            || (route.rewardItemId.startsWith("items:/Lotus/Types/Recipes/WarframeRecipes/Lavos") && route.availability === "retired"
+                && route.sourceId === "data:key/operation-orphix-venom" && route.evidence.some(e => e.source === "official"
+                    && e.dataset === "Digital Extremes published drop tables"))
             || (route.id.startsWith("route:normal-circuit-warframe-blueprint/") && classifyRouteAvailability(route) === "rotational")
             || (route.id.startsWith("route:daily-tribute-warframe-blueprint/") && route.sourceId === "data:system/daily-tribute"
                 && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
